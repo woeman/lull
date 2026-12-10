@@ -418,3 +418,25 @@ header:before,header:after{max-width:250px;height:9px;opacity:.75;border:0;backg
   .lab.is-calcium-journey .dossier{grid-row:1}
   .lab.is-calcium-journey .rail{grid-row:2;overflow:auto}
 }
+.console-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;background:#16201b}
+.display-toggle{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border:1px solid #817557;border-left:0;background:linear-gradient(#2f382b,#18201b);color:#ead7a9;font:12px var(--panel-mono),monospace;cursor:pointer}
+.display-toggle svg{width:18px;height:18px}.display-toggle[aria-pressed=true]{color:#c3e9d2}
+.deck-expanded,.deck-expanded body{overflow:hidden;overscroll-behavior:none}
+.deck-expanded .console{position:fixed;z-index:100;inset:0;max-width:none;box-sizing:border-box;height:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;isolation:isolate;background:#101a17;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.deck-expanded .console-head{position:sticky;top:0;z-index:10;flex:none}
+@media(min-width:741px){.deck-expanded .console .lab{height:auto;min-height:0;flex:1}}
+@media(max-width:740px){.display-toggle{padding:0 10px}.display-toggle span{display:none}
+.deck-expanded .lab{flex:none}.deck-expanded .screen{--view-height:calc(100dvh - 62px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:var(--view-height);min-height:var(--view-height)}
+.deck-expanded .screen[data-framing=wide]{height:var(--view-height);min-height:var(--view-height);--view-height:calc(100dvh - 62px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+.chem-magnifier{position:absolute;z-index:4;right:8px;bottom:8px;display:flex;align-items:center;background:linear-gradient(160deg,#28362cec,#101e1bee);border:1px solid #96886c;border-radius:3px;box-shadow:0 2px 6px #061110a6}
+.magnify-key{min-width:44px;height:44px;border:0;color:#e2d7b8;background:transparent;font:18px/1 var(--panel-mono),monospace;cursor:pointer;touch-action:manipulation}
+.magnify-key+button{border-left:1px solid #726c55}.magnify-key output{pointer-events:none;font-size:12px;color:#b9ddc3}.magnify-key:disabled{opacity:.4;cursor:default}.magnify-key:focus-visible,.display-toggle:focus-visible{outline:2px solid #f6d69b;outline-offset:-3px}
+.screen:has(.chem-magnifier) .screen-label{max-width:calc(100% - 160px)}.stage .atom,.stage .compound,.stage .calcium-specimen{touch-action:none}
+@media(max-height:520px) and (orientation:landscape){.deck-expanded .room-controls{top:4px}.deck-expanded .lab{min-height:0}.deck-expanded .rail{max-height:38dvh;overflow:auto}}
+
+@media(max-width:440px){
+  .console-head .tabs{min-width:0;gap:2px;padding:3px}
+  .console-head .tabs button{min-width:0;padding:5px 2px;gap:3px;font-size:clamp(9px,2.65vw,11px);letter-spacing:.02em}
+  .console-head .tabs button .module-icon{width:13px;height:13px}
+}
