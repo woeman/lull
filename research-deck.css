@@ -669,3 +669,7 @@ html[data-quiet=plain] body>.ship>header>*:not(a):not(button){opacity:.45}
 .tunnel-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .tunnel-links>span{flex-basis:100%;font:11px var(--panel-mono),monospace;letter-spacing:.12em;text-transform:uppercase;color:#9fb8ad}
 .tunnel-links button{min-height:30px;padding:3px 8px;font-size:12px}
+.tunnel-steps button{flex:1 1 0}
+.tunnel-steps button:disabled{opacity:.4}
+.astro-record input[type=search]{width:100%;min-height:40px;padding:6px 10px;font:14px var(--panel-mono),monospace;color:#e8f6ef;background:#0b1714;border:1px solid #937c5573;border-radius:4px}
+.station-zoom[hidden]{display:none}

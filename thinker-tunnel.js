@@ -1,31 +1,41 @@
-// Time tunnel of thinkers, shared by the Economics and Politics stations.
-// Time runs along the tunnel; each school of thought is a coloured lane around it;
-// lines join thinkers to those they influenced. Fly along time, roll the tunnel, tap a thinker.
+// Thinkers through time, shared by the Economics, Politics and Philosophy stations.
+// Default view: a timeline. Time runs left to right and each school of thought has its own row, so every
+// thinker sits at a fixed, readable place. Tap a thinker to see who influenced them and whom they influenced.
+// Optional view: the same thinkers in a 3D tunnel you can fly along.
 globalThis.lullThinkerTunnel=function(D,{api,kit,renderer,noun='thinker',intro,credit}){
   const {box,action}=api,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TURN=Math.PI*2;
-  // Time is stretched where thinkers are dense: ancient centuries are compressed, the last two expanded.
-  const KNOTS=[[-800,0],[1400,.2],[1750,.4],[1900,.62],[2030,1]];
-  const U=y=>{for(let i=1;i<KNOTS.length;i++){const [y0,u0]=KNOTS[i-1],[y1,u1]=KNOTS[i];if(y<=y1||i===KNOTS.length-1)return u0+(clamp(y,y0,y1)-y0)/(y1-y0)*(u1-u0);}return 1;};
-  const Y=u=>{for(let i=1;i<KNOTS.length;i++){const [y0,u0]=KNOTS[i-1],[y1,u1]=KNOTS[i];if(u<=u1||i===KNOTS.length-1)return y0+(clamp(u,u0,u1)-u0)/(u1-u0)*(y1-y0);}return 2030;};
+  // Time is stretched where thinkers are dense: three quarters of the axis follows how many thinkers lived
+  // before each year, one quarter follows plain years, so busy centuries get room and quiet ones shrink.
+  const years=D.thinkers.map(t=>t[6]).sort((a,b)=>a-b),y0=years[0]-40,y1=Math.max(years.at(-1)+20,2030);
+  const cdf=y=>{if(y<=years[0])return 0;if(y>=years.at(-1))return 1;let lo=0,hi=years.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(years[m]<=y)lo=m;else hi=m;}const f=(y-years[lo])/((years[hi]-years[lo])||1);return (lo+f)/(years.length-1);};
+  const U=y=>{y=clamp(y,y0,y1);return .75*cdf(y)+.25*(y-y0)/(y1-y0);};
+  const Y=u=>{let lo=y0,hi=y1;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(U(m)<u)lo=m;else hi=m;}return (lo+hi)/2;};
   const yearText=y=>y<0?Math.round(-y)+' BC':String(Math.round(y));
   const S=D.schools.length,LEN=11;
-  const colour=s=>{const h=(s*137.5)%360/360,l=s%2?.62:.55,sat=.7,a=sat*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));};return [f(0),f(8),f(4)];};
-  const css=c=>'rgb('+c.map(v=>Math.round(v*255)).join(',')+')';
-  // Place each thinker: x along time, around the tunnel by school, spread a little so neighbours do not overlap.
+  const colour=s=>{const h=(s*137.5)%360/360,l=s%2?.66:.6,sat=.7,a=sat*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));};return [f(0),f(8),f(4)];};
+  const css=(c,a=1)=>'rgba('+c.map(v=>Math.round(v*255)).join(',')+','+a+')';
   const seen={};const nodes=D.thinkers.map(([name,dates,from,work,idea,school,year],i)=>{
     const k=seen[school]=(seen[school]||0)+1,ang=school/S*TURN+((k%3)-1)*.07,r=1+((k*7)%5-2)*.05;
     return {i,name,dates,from,work,idea,school,year,u:U(year),ang,r};});
   const into=nodes.map(()=>[]),out=nodes.map(()=>[]);for(const [a,b] of D.edges){out[a].push(b);into[b].push(a);}
-  const state={sel:null,school:-1,focus:.5,roll:0,zoom:1,idle:0};
-  let infoBox=null,slider=null,sliderOut=null,hits=[];
+  const byTime=nodes.map(n=>n.i).sort((a,b)=>nodes[a].year-nodes[b].year||nodes[a].name.localeCompare(nodes[b].name));
+  // Rows ordered by when each school flourished, so the timeline reads from top left to bottom right.
+  const mean=D.schools.map((_,s)=>{const m=nodes.filter(n=>n.school===s);return m.reduce((a,n)=>a+n.u,0)/(m.length||1);});
+  const rowOf=[];D.schools.map((_,s)=>s).sort((a,b)=>mean[a]-mean[b]).forEach((s,r)=>rowOf[s]=r);
+  const state={mode:'timeline',sel:null,school:-1,focus:.5,roll:0,zoom:1,idle:0,a:0,b:1};
+  let infoBox=null,slider=null,sliderOut=null,sliderRow=null,hits=[],laneHits=[],plot=[0,1];
+  const keepInView=n=>{const span=state.b-state.a;if(n.u<state.a+span*.08||n.u>state.b-span*.08){state.a=clamp(n.u-span/2,0,1-span);state.b=state.a+span;}};
   function select(i,move=true){
-    state.sel=i;const n=nodes[i];if(move)state.focus=n.u;state.roll=-n.ang+Math.PI*.5+.35;
+    state.sel=i;const n=nodes[i];
+    if(move){state.focus=n.u;keepInView(n);}state.roll=-n.ang+Math.PI*.5+.35;
     if(slider){slider.value=Math.round(state.focus*1000);sliderOut.textContent=yearText(Y(state.focus));}
     show();api.repaint();
   }
+  function step(d){const k=state.sel===null?(d>0?-1:byTime.length):byTime.indexOf(state.sel);select(byTime[clamp(k+d,0,byTime.length-1)]);}
   function show(){
-    if(!infoBox)return;const pick=infoBox.parentElement?.querySelector('select[data-thinker]');if(pick)pick.value=state.sel??'';
-    if(state.sel===null){infoBox.replaceChildren(box('p','physics-guide','Choose a '+noun+' from the list or tap a point in the tunnel.'));return;}
+    if(!infoBox)return;const root=infoBox.parentElement,pick=root?.querySelector('select[data-thinker]');if(pick)pick.value=state.sel??'';
+    root?.querySelectorAll('[data-step]').forEach(b=>{const k=state.sel===null?-1:byTime.indexOf(state.sel);b.disabled=b.dataset.step==='-1'?k<=0:k>=byTime.length-1;});
+    if(state.sel===null){infoBox.replaceChildren(box('p','physics-guide','Tap a dot, search for a name, or press Next to walk through them in order.'));return;}
     const n=nodes[state.sel];
     infoBox.replaceChildren(box('h3','astro-name',n.name));
     infoBox.insertAdjacentHTML('beforeend',api.facts({'Lived':n.dates,'From':n.from,'School':D.schools[n.school],'Key work':n.work}));
@@ -36,26 +46,101 @@ globalThis.lullThinkerTunnel=function(D,{api,kit,renderer,noun='thinker',intro,c
     }
     api.note('thinker:'+n.name,n.name);
   }
+  function setMode(m){state.mode=m;infoBox?.parentElement?.querySelectorAll('[data-tunnel-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tunnelMode===m)));if(sliderRow)sliderRow.hidden=m!=='tunnel';zoomBar&&(zoomBar.hidden=m!=='timeline');api.repaint();}
   function panel(el){
     el.append(box('p','physics-guide',intro));
-    const pick=box('select','');pick.dataset.thinker='';pick.setAttribute('aria-label','Choose a '+noun);pick.append(new Option('Choose a '+noun+'…',''));
-    D.schools.forEach((s,si)=>{const g=document.createElement('optgroup');g.label=s;nodes.filter(n=>n.school===si).forEach(n=>g.append(new Option(n.name,n.i)));pick.append(g);});
+    // Search by name, or step through in order of time.
+    const find=box('input','');find.type='search';find.placeholder='Type a name…';find.setAttribute('aria-label','Find a '+noun);find.dataset.thinkerSearch='';
+    const listId='thinkers-'+Math.random().toString(36).slice(2,8),dl=document.createElement('datalist');dl.id=listId;find.setAttribute('list',listId);
+    for(const i of byTime)dl.append(new Option(nodes[i].name));
+    find.oninput=()=>{const q=find.value.trim().toLowerCase();if(!q)return;const hit=nodes.find(n=>n.name.toLowerCase()===q)||(q.length>=4&&nodes.filter(n=>n.name.toLowerCase().includes(q)).length===1?nodes.find(n=>n.name.toLowerCase().includes(q)):null);if(hit)select(hit.i);};
+    const l0=box('label','physics-range');l0.append(box('span','','Find'),find,dl);el.append(l0);
+    const steps=box('div','physics-buttons tunnel-steps');
+    const prev=action('◀ Earlier',()=>step(-1));prev.dataset.step='-1';const next=action('Later ▶',()=>step(1));next.dataset.step='1';steps.append(prev,next);el.append(steps);
+    const pick=box('select','');pick.dataset.thinker='';pick.setAttribute('aria-label','Choose a '+noun);pick.append(new Option('Or choose from the list…',''));
+    D.schools.forEach((s,si)=>{const g=document.createElement('optgroup');g.label=s;nodes.filter(n=>n.school===si).sort((a,b)=>a.year-b.year).forEach(n=>g.append(new Option(n.name,n.i)));pick.append(g);});
     pick.onchange=()=>{if(pick.value!=='')select(Number(pick.value));};
     const l1=box('label','physics-range');l1.append(box('span','',noun[0].toUpperCase()+noun.slice(1)),pick);el.append(l1);
-    const lab=box('label','physics-range');slider=box('input','');slider.type='range';slider.min=0;slider.max=1000;slider.value=Math.round(state.focus*1000);sliderOut=box('output','',yearText(Y(state.focus)));
-    slider.oninput=()=>{state.focus=Number(slider.value)/1000;sliderOut.textContent=yearText(Y(state.focus));api.repaint();};
-    lab.append(box('span','','Travel through time'),slider,sliderOut);el.append(lab);
     infoBox=box('div','astro-info');el.append(infoBox);
     const legend=box('div','tunnel-legend');
     const all=action('All schools',()=>{state.school=-1;mark();api.repaint();});all.dataset.school='-1';legend.append(all);
-    D.schools.forEach((s,si)=>{const b=action(s,()=>{state.school=state.school===si?-1:si;mark();api.repaint();});b.dataset.school=si;b.style.setProperty('--key',css(colour(si)));legend.append(b);});
-    const mark=()=>legend.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.school)===state.school)));mark();
+    D.schools.map((s,si)=>si).sort((a,b)=>rowOf[a]-rowOf[b]).forEach(si=>{const b=action(D.schools[si],()=>{state.school=state.school===si?-1:si;mark();api.repaint();});b.dataset.school=si;b.style.setProperty('--key',css(colour(si)));legend.append(b);});
+    const mark=()=>legend.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.school)===state.school)));mark();markSchools=mark;
     el.append(box('p','physics-note','Schools, tap to highlight one:'),legend);
-    el.append(box('p','physics-note','Each '+noun+' is placed at about age 35. Lines join a '+noun+' to later ones they influenced as teacher, collaborator or acknowledged source; most real influence was wider than these lines show.'));
+    const modes=box('div','physics-buttons tunnel-modes');
+    for(const [m,label] of [['timeline','Timeline'],['tunnel','3D tunnel']]){const b=action(label,()=>setMode(m));b.dataset.tunnelMode=m;modes.append(b);}
+    el.append(box('p','physics-note','View:'),modes);
+    sliderRow=box('label','physics-range');slider=box('input','');slider.type='range';slider.min=0;slider.max=1000;slider.value=Math.round(state.focus*1000);sliderOut=box('output','',yearText(Y(state.focus)));
+    slider.oninput=()=>{state.focus=Number(slider.value)/1000;sliderOut.textContent=yearText(Y(state.focus));api.repaint();};
+    sliderRow.append(box('span','','Travel through time'),slider,sliderOut);el.append(sliderRow);
+    el.append(box('p','physics-note','Each '+noun+' is placed at about age 35. Lines join a '+noun+' to those they learned from and those they influenced; real influence was wider than these lines show.'));
     const c=box('p','physics-note');c.innerHTML=credit;el.append(c);
-    show();
+    setMode(state.mode);show();
   }
-  function draw(w,h){
+  let markSchools=()=>{};
+  // ---- Timeline ----
+  function drawTimeline(w,h){
+    const L=clamp(w*.19,84,190),R=14,T=30,B=44,lh=(h-T-B)/S,span=state.b-state.a;
+    const X=u=>L+(u-state.a)/span*(w-L-R);plot=[L,w-R];
+    const strokes=[],points=[],labels=[],rows=[];hits=[];laneHits=[];
+    // Year grid: pick round years that are at least 70 px apart.
+    const ticks=[];let last=-1e9;
+    for(const yr of [-600,-500,-400,-300,-200,-100,1,200,400,600,800,1000,1200,1400,1500,1600,1650,1700,1750,1800,1825,1850,1875,1900,1910,1920,1930,1940,1950,1960,1970,1980,1990,2000,2010,2020]){const x=X(U(yr));if(x<L-1||x>w-R+1||x-last<70)continue;last=x;ticks.push([yr,x]);strokes.push({points:[[x,T],[x,h-B]],color:[.6,.9,.8,.10],width:1});}
+    for(let s=0;s<S;s++){
+      const r=rowOf[s],y=T+(r+.5)*lh,on=state.school===-1||state.school===s;
+      strokes.push({points:[[L,y],[w-R,y]],color:[...colour(s),on?(state.school===s?.5:.2):.06],width:state.school===s?2:1});
+      rows.push([s,y,on]);laneHits.push([T+r*lh,T+(r+1)*lh,s]);
+    }
+    const linked=state.sel===null?new Set():new Set([...into[state.sel],...out[state.sel]]);
+    const pos=nodes.map(n=>[X(n.u),T+(rowOf[n.school]+.5)*lh]);
+    // Influence lines for the chosen thinker only, as arcs: gold from teachers, teal to those they influenced.
+    if(state.sel!==null){
+      const arc=(a,b,col)=>{const [x0,y0]=pos[a],[x1,y1]=pos[b],mx=(x0+x1)/2,my=Math.min(y0,y1)-Math.max(18,Math.abs(x1-x0)*.18),pts=[];for(let k=0;k<=24;k++){const t=k/24,q=1-t;pts.push([q*q*x0+2*q*t*mx+t*t*x1,q*q*y0+2*q*t*my+t*t*y1]);}strokes.push({points:pts,color:col,width:2});};
+      for(const j of into[state.sel])arc(j,state.sel,[1,.82,.45,.9]);
+      for(const j of out[state.sel])arc(state.sel,j,[.45,.95,.85,.9]);
+    }
+    for(const n of nodes){
+      const [x,y]=pos[n.i];if(x<L-6||x>w-R+6)continue;
+      const on=state.school===-1||state.school===n.school,sel=state.sel===n.i,link=linked.has(n.i);
+      points.push({x,y,size:sel?20:link?15:11,color:[...(sel?[1,.88,.6]:colour(n.school)),on||link?1:.2]});
+      hits.push({x,y,r:Math.max(7,lh*.45),pick:()=>select(n.i,false)});
+      if(on||sel||link)labels.push(x>w-R-150?[n.name,x-9,y,sel,!sel&&!link,'right']:[n.name,x+9,y,sel,!sel&&!link,'left']);
+    }
+    renderer.strokes(strokes);renderer.points(points);
+    const fs=Math.round(clamp(lh*.62,9,12));
+    return g=>{
+      // School names in a column on the left.
+      g.save();g.fillStyle='rgba(4,10,12,.92)';g.fillRect(0,0,L-4,h);g.textBaseline='middle';g.textAlign='right';
+      g.font='600 '+clamp(fs,9,11)+'px ui-monospace, SFMono-Regular, Menlo, monospace';
+      for(const [s,y,on] of rows){let t=D.schools[s];while(g.measureText(t).width>L-16&&t.length>4)t=t.slice(0,-2).trimEnd()+'…';t=t.replace(/……$/,'…');g.fillStyle=css(colour(s),on?1:.35);g.fillText(t,L-10,y);}
+      g.textAlign='center';g.fillStyle='rgba(220,240,230,.8)';g.font='600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      for(const [yr,x] of ticks)g.fillText(yearText(yr),x,T-14);
+      g.restore();
+      kit.labels(g,labels,'700 '+fs+'px ui-monospace, SFMono-Regular, Menlo, monospace',{chip:true,stay:true,gap:Math.max(lh*.9,fs*1.5)});
+    };
+  }
+  let zoomBar=null;
+  function zoomTime(f,cx){const span=state.b-state.a,ns=clamp(span/f,.04,1),c=cx===undefined?(state.a+state.b)/2:cx;state.a=clamp(c-(c-state.a)*ns/span,0,1-ns);state.b=state.a+ns;}
+  function attach(canvas,repaint){
+    kit.gestures(canvas,{repaint,turn:(dx,dy)=>turn(dx,dy),zoom:f=>zoom(f),tap:(x,y)=>tap(x,y)});
+    zoomBar=document.createElement('div');zoomBar.className='station-zoom';
+    for(const [text,label,act] of [['+','Zoom in on time',()=>zoomTime(1.5,state.sel!==null?nodes[state.sel].u:undefined)],['−','Zoom out on time',()=>zoomTime(1/1.5)],['All','Show all of time',()=>{state.a=0;state.b=1;}]]){
+      const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label',label);b.onclick=()=>{act();repaint();};zoomBar.append(b);
+    }
+    canvas.parentElement?.append(zoomBar);zoomBar.hidden=state.mode!=='timeline';
+  }
+  function turn(dx,dy){
+    state.idle=performance.now();
+    if(state.mode==='timeline'){const span=state.b-state.a,d=-dx/Math.max(1,plot[1]-plot[0])*span;state.a=clamp(state.a+d,0,1-span);state.b=state.a+span;return;}
+    state.focus=clamp(state.focus-dx*.0009/state.zoom,0,1);state.roll+=dy*.01;if(slider){slider.value=Math.round(state.focus*1000);sliderOut.textContent=yearText(Y(state.focus));}
+  }
+  function zoom(f){if(state.mode==='timeline')zoomTime(f);else state.zoom=clamp(state.zoom*f,.6,3);}
+  function tap(x,y){
+    let best=null,bd=Infinity;for(const h of hits){const d=Math.hypot(h.x-x,h.y-y)-h.r;if(d<bd){bd=d;best=h;}}
+    if(best&&bd<4){best.pick();return;}
+    if(state.mode==='timeline'&&x<plot[0]){const lane=laneHits.find(([a,b])=>y>=a&&y<b);if(lane){state.school=state.school===lane[2]?-1:lane[2];markSchools();api.repaint();}}
+  }
+  function drawTunnel(w,h){
     if(state.sel===null&&performance.now()-state.idle>6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)state.roll+=.0025;
     const yaw=.62,cy=Math.cos(yaw),sy=Math.sin(yaw),pit=.18,cp=Math.cos(pit),sp=Math.sin(pit);
     const scale=Math.min(w,h)*.36*state.zoom,cx=w/2,cyy=h*.5,DIST=4.6;
@@ -97,10 +182,8 @@ globalThis.lullThinkerTunnel=function(D,{api,kit,renderer,noun='thinker',intro,c
     const grad=g.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.6);grad.addColorStop(0,'rgba(7,17,20,.9)');grad.addColorStop(1,'rgba(3,8,10,.95)');g.fillStyle=grad;g.fill();
     g.strokeStyle='rgba(170,230,210,.28)';g.lineWidth=1;g.stroke();g.clip();}
   return {
-    panel,draw,state,backdrop,
-    turn(dx,dy){state.idle=performance.now();state.focus=clamp(state.focus-dx*.0009/state.zoom,0,1);state.roll+=dy*.01;if(slider){slider.value=Math.round(state.focus*1000);sliderOut.textContent=yearText(Y(state.focus));}},
-    zoom(f){state.zoom=clamp(state.zoom*f,.6,3);},
-    tap(x,y){let best=null,bd=Infinity;for(const h of hits){const d=Math.hypot(h.x-x,h.y-y)-h.r;if(d<bd||(Math.abs(d-bd)<2&&h.z>best.z)){bd=d;best=h;}}if(best&&bd<6)best.pick();},
+    panel,state,backdrop,attach,turn,zoom,tap,
+    draw:(w,h)=>state.mode==='timeline'?drawTimeline(w,h):drawTunnel(w,h),
     open(name){const i=nodes.findIndex(n=>n.name===name);if(i>=0)select(i);},
     total:nodes.length
   };

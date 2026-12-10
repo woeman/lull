@@ -227,6 +227,15 @@ try {
       const info = () => page.locator('#dossier .astro-info').innerText();
       await page.selectOption('select[data-thinker]', { label: 'Immanuel Kant' }); await page.waitForTimeout(300);
       check(/Critique of Pure Reason/.test(await info()) && /Influenced by[\s\S]*David Hume/i.test(await info()), 'Kant shows key work and influences' + query);
+      await page.fill('[data-thinker-search]', 'Simone de Beauvoir'); await page.waitForTimeout(300);
+      check((await page.locator('#dossier .astro-name').innerText()) === 'Simone de Beauvoir', 'search finds a philosopher by name' + query);
+      await page.click('[data-step="1"]'); await page.waitForTimeout(300);
+      check((await page.locator('#dossier .astro-name').innerText()) !== 'Simone de Beauvoir', 'Later steps to the next philosopher in time' + query);
+      await page.click('[data-step="-1"]'); await page.waitForTimeout(300);
+      check((await page.locator('#dossier .astro-name').innerText()) === 'Simone de Beauvoir', 'Earlier steps back' + query);
+      await page.click('[data-tunnel-mode="tunnel"]'); await page.waitForTimeout(300);
+      check(await page.locator('[data-tunnel-mode="tunnel"]').getAttribute('aria-pressed') === 'true' && await page.locator('.station-zoom').isHidden(), 'the 3D tunnel is still available as a view' + query);
+      await page.click('[data-tunnel-mode="timeline"]'); await page.waitForTimeout(300);
       await page.click('[data-philosophy="questions"]'); await page.waitForTimeout(900);
       await page.selectOption('select[data-card]', { label: 'Compatibilism' }); await page.waitForTimeout(300);
       check(/Are we free/i.test(await info()), 'big question card names its question' + query);

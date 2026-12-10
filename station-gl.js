@@ -210,13 +210,13 @@ void main(){vec2 f=gl_FragCoord.xy/r;int k=int(vk+.5);float t=1.;
   // opts.all keeps every label where it is (for layouts that already avoid overlaps).
   function labels(g,list,font='600 11px ui-monospace, SFMono-Regular, Menlo, monospace',opts={}){
     g.font=font;g.textBaseline='middle';
-    const size=parseFloat(/(\d+(?:\.\d+)?)px/.exec(font)?.[1]||11),padX=opts.chip?size*.55:0,gap=opts.chip?size*1.9:13;
+    const size=parseFloat(/(\d+(?:\.\d+)?)px/.exec(font)?.[1]||11),padX=opts.chip?size*.55:0,gap=opts.gap||(opts.chip?size*1.9:13);
     const placed=[],rank=l=>(l[3]?2:0)+(l[4]?0:1);list=[...list].sort((a,b)=>rank(b)-rank(a));
     for(let [text,x,y,on,dim,align='center'] of list){
       const width=g.measureText(text).width,left=align==='right'?x-width:align==='left'?x:x-width/2;
       const clash=yy=>placed.some(([l,t,wd])=>left-padX<l+wd+4&&l<left+width+padX+4&&Math.abs(t-yy)<gap);
       // Chips slide up or down to make room instead of disappearing.
-      if(!opts.all&&clash(y)){const free=opts.chip?[1,-1,2,-2].map(k=>y+k*gap).find(yy=>!clash(yy)):undefined;if(free===undefined)continue;y=free;}
+      if(!opts.all&&clash(y)){const free=opts.chip&&!opts.stay?[1,-1,2,-2].map(k=>y+k*gap).find(yy=>!clash(yy)):undefined;if(free===undefined)continue;y=free;}
       placed.push([left-padX,y,width+padX*2]);g.textAlign=align;
       if(opts.chip){
         const hgt=size*1.55,rx=left-padX,ry=y-hgt/2,rw=width+padX*2;
