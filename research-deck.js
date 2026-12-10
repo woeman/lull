@@ -1171,7 +1171,8 @@ const lazyStations={
   biology:{name:'Biology',rail:'Life sciences',title:'Cells, genes and ecosystems',total:29,loading:'Downloading cell models and specimens.'},
   mathematics:{name:'Mathematics',rail:'Mathematics',title:'Shapes, surfaces and change',total:16,loading:'Preparing surfaces and solids.'},
   history:{name:'History',rail:'Society',title:'Empires and borders',total:48,loading:'Downloading historical maps.'},
-  economics:{name:'Economics',rail:'Society',title:'Wealth, trade, markets and economists',total:140,loading:'Downloading income data, trade routes and economists.'}
+  economics:{name:'Economics',rail:'Society',title:'Wealth, trade, markets and economists',total:140,loading:'Downloading income data, trade routes and economists.'},
+  politics:{name:'Politics',rail:'Society',title:'Thinkers, ideas and systems',total:290,loading:'Downloading political thinkers, ideas and landmarks.'}
 };
 let stationSession=null,stationRequest=0,stationPending=null;
 function renderLazyStation(){

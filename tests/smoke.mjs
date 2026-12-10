@@ -216,6 +216,39 @@ try {
       await ctx.close();
     }
   }
+  { // Politics loads on first visit: thinkers tunnel, boards of ideologies, ideas and systems, landmarks globe, Progress.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
+      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      const early = loaded.has('politics-thinkers.js');
+      await page.click('#tab-politics'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
+      check(!early && loaded.has('politics-thinkers.js') && await page.evaluate("stationSession.webgl") === !query, 'politics loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      const info = () => page.locator('#dossier .astro-info').innerText();
+      await page.selectOption('select[data-thinker]', { label: 'John Locke' }); await page.waitForTimeout(300);
+      check(/Two Treatises/.test(await info()) && /Influenced by[\s\S]*Thomas Hobbes/i.test(await info()), 'Locke shows key work and influences' + query);
+      await page.click('[data-politics="ideologies"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Classical liberalism' }); await page.waitForTimeout(300);
+      check(/19th-century Britain/.test(await info()), 'ideology card shows its high point' + query);
+      await page.click('#dossier .tunnel-links button:text-is("John Locke")'); await page.waitForTimeout(1200);
+      check((await page.locator('#dossier .astro-name').innerText()) === 'John Locke' && await page.locator('[data-politics="thinkers"]').getAttribute('aria-pressed') === 'true', 'ideology links into the thinkers tunnel' + query);
+      await page.click('[data-politics="concepts"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Harm principle' }); await page.waitForTimeout(300);
+      check(/Mill/.test(await info()) && /harm to others/.test(await info()), 'key idea card explains the harm principle' + query);
+      const box = await page.locator('canvas.station-view').boundingBox();
+      await page.mouse.click(box.x + box.width * .1, box.y + box.height * .2); await page.waitForTimeout(300);
+      check((await page.locator('#dossier .astro-name').innerText()) !== 'Harm principle', 'tapping a card on the board selects it' + query);
+      await page.click('[data-politics="systems"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Federation' }); await page.waitForTimeout(300);
+      check(/divided between national and state/.test(await info()), 'systems card explains a federation' + query);
+      await page.click('[data-politics="landmarks"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-landmark]', { label: '1215 · Magna Carta' }); await page.waitForTimeout(300);
+      check(/Runnymede/.test(await info()), 'landmark shows place and meaning' + query);
+      check(await page.evaluate("lullProfile.data.politics.length") >= 5, 'politics progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Politics' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
   { // The room menu switches rooms, the ship artwork can be faded and is remembered, and flat diagrams zoom.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
     await page.goto(base + '/index.html', { waitUntil: 'load' });

@@ -38,11 +38,13 @@ In [History](https://woeman.github.io/lull/#history), turn a globe of the worldâ
 
 In [Economics](https://woeman.github.io/lull/#economics), scrub a globe of income per person from 1820 to 2022 (Maddison Project Database via Our World in Data), follow seven historic and modern trade routes, and shift supply and demand in a market for coffee. A 3D time tunnel places 118 economists from Guan Zhong in ancient China to the present along a time axis, with each school of thought as a coloured lane and lines showing who influenced whom; tap anyone for their key work and main idea.
 
+In [Politics](https://woeman.github.io/lull/#politics), fly through a 3D time tunnel of 126 political thinkers from Solon and Confucius to the present, linked by influence; browse boards of 31 ideologies, 61 key ideas and 28 systems of government and voting; and watch 44 landmark documents and turning points appear on a globe as time moves forward.
+
 Flat diagrams sit on a solid board with zoom buttons. The **Room** menu under the stations switches the shipâ€™s room and can fade the ship artwork to *Faded* or *Plain*; the choice is saved on the device.
 
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
-Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history and economics credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
+Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history, economics and politics credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
 
 ## Development
 
