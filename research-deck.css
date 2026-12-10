@@ -559,3 +559,32 @@ canvas.hologram.specimen-view{filter:none}
 @keyframes film-leak{0%{opacity:.18}40%{opacity:.34}100%{opacity:.24}}
 html[data-ambient=paused] .film-grain,html[data-ambient=paused] .film-lift,html[data-ambient=paused] .film-leak{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.film-grain,.film-lift,.film-leak{animation:none}}
+/* Learner profile: the Progress page of the field journal (profile.js). */
+.field-journal-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.profile-page{gap:14px}
+.profile-section{display:grid;gap:9px;padding-bottom:12px;border-bottom:1px solid #9c865d55}
+.profile-section:last-child{border-bottom:0}
+.field-journal .profile-section h3{font-size:22px;margin:0}
+.profile-page input[type=text]{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #86907c;background:#152623;color:#f0ebd9;padding:7px;border-radius:2px;font:16px Georgia,serif}
+.profile-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+.profile-facts div{padding:8px;border:1px solid #a38d6688;background:#1c2b26}
+.profile-facts dt,.profile-meter small,.profile-links small,.profile-note{font:10px/1.35 var(--panel-mono),monospace;color:#cabd9c}
+.profile-facts dd{margin:3px 0 0;font:italic 19px/1.15 Georgia,serif;color:#f2d6a0}
+.profile-meter{display:grid;gap:4px}
+.profile-meter-head{display:flex;justify-content:space-between;gap:8px;font:13px/1.3 var(--panel-mono),monospace;color:#e9ddbf}
+.profile-meter-head strong{font-weight:normal;color:#fce1ab;white-space:nowrap}
+.profile-bar{height:7px;border:1px solid #8e7d5c;background:#0f1d1a}
+.profile-bar span{display:block;height:100%;background:linear-gradient(90deg,#9eebcd,#e5ca91)}
+.profile-elements{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;margin:2px 0 6px}
+.profile-elements span{display:grid;place-content:center;aspect-ratio:1;font:8px var(--panel-mono),monospace;color:#7f8c7d;background:#14231e;border:1px solid #2f4239;overflow:hidden}
+.profile-elements .is-seen{color:#1c2620;background:#c9e9c9;border-color:#e5ca91}
+.profile-links{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.profile-links small{flex-basis:100%}
+.profile-links .field-link{margin:0}
+.profile-recent{display:grid;gap:6px}
+.profile-recent .field-file{min-height:44px;padding:7px 11px}
+.profile-actions{display:flex;flex-wrap:wrap;gap:6px}
+.profile-actions button{min-height:44px}
+.profile-note{margin:0;font-size:12px}
+.profile-page .field-save{color:#cabd9c;min-height:1.3em}
+@media(max-width:680px){.field-journal-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-elements span{font-size:0}}

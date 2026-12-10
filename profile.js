@@ -1,0 +1,213 @@
+// LULL learner profile.
+// Keeps a private, local record of what has been explored on board: which
+// structures, elements, places and instruments have been studied, flag quiz
+// results, active study time per station and the days studied. Everything is
+// stored in this browser under `lull.profile`; nothing is sent anywhere.
+// Investigation progress is not copied here: it is read live from the existing
+// `lull.field.*` and `lull.quen.*` saves so earlier work always counts.
+// research-deck.js reports activity through note/station/flagAnswer/filed and
+// supplies totals and navigation through connect().
+globalThis.lullProfile=(()=>{
+  const KEY='lull.profile',RECENT=8,IDLE=120000,TICK=15000;
+  const stations=['anatomy','chemistry','geography','physics'];
+  const stationNames={anatomy:'Anatomy',chemistry:'Chemistry',geography:'Geography',physics:'Physics'};
+  const kinds={anatomy:'Structure',element:'Element',place:'Place',lab:'Instrument',filed:'Investigation filed'};
+  const blank=()=>({version:1,name:'',started:new Date().toISOString(),days:[],time:{anatomy:0,chemistry:0,geography:0,physics:0},
+    anatomy:[],element:[],place:[],lab:[],filed:[],flags:{answered:0,correct:0,streak:0,best:0,known:[]},recent:[]});
+  let deck=null,station='',lastInput=0,saveTimer=0,stored=true;
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+  const strings=list=>Array.isArray(list)?[...new Set(list.filter(v=>typeof v==='string'))]:[];
+
+  function read(){
+    const p=blank();let old=null;
+    try{old=JSON.parse(localStorage.getItem(KEY));}catch{}
+    if(!old||typeof old!=='object')return p;
+    if(typeof old.name==='string')p.name=old.name.slice(0,60);
+    if(typeof old.started==='string'&&!isNaN(Date.parse(old.started)))p.started=old.started;
+    for(const k of ['days','anatomy','element','place','lab','filed'])p[k]=strings(old[k]);
+    for(const s of stations)if(Number.isFinite(old.time?.[s])&&old.time[s]>0)p.time[s]=old.time[s];
+    const f=old.flags||{};
+    for(const k of ['answered','correct','streak','best'])if(Number.isInteger(f[k])&&f[k]>0)p.flags[k]=f[k];
+    p.flags.known=strings(f.known);
+    if(Array.isArray(old.recent))p.recent=old.recent.filter(r=>r&&typeof r.kind==='string'&&typeof r.id==='string'&&typeof r.label==='string'&&Object.hasOwn(kinds,r.kind)).slice(0,RECENT);
+    return p;
+  }
+  let p=read();
+  function save(){
+    clearTimeout(saveTimer);saveTimer=0;
+    try{localStorage.setItem(KEY,JSON.stringify(p));stored=true;}catch{stored=false;}
+  }
+  function later(){if(!saveTimer)saveTimer=setTimeout(save,1500);}
+  addEventListener('pagehide',()=>{if(saveTimer)save();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveTimer)save();});
+
+  function studiedToday(){const d=today();if(!p.days.includes(d)){p.days.push(d);later();}}
+  function remember(kind,id,label){
+    p.recent=[{kind,id,label,at:new Date().toISOString()},...p.recent.filter(r=>r.kind!==kind||r.id!==id)].slice(0,RECENT);
+  }
+  // Something was looked at: kind is anatomy, element, place or lab.
+  function note(kind,id,label=id){
+    if(!Object.hasOwn(kinds,kind)||kind==='filed'||typeof id!=='string'||!id)return;
+    if(!p[kind].includes(id))p[kind].push(id);
+    remember(kind,id,String(label));studiedToday();later();
+  }
+  function filed(key,title=key){
+    if(typeof key!=='string'||p.filed.includes(key))return;
+    p.filed.push(key);remember('filed',key,String(title));studiedToday();later();
+  }
+  function flagAnswer(code,correct){
+    const f=p.flags;f.answered++;
+    if(correct){f.correct++;f.streak++;f.best=Math.max(f.best,f.streak);if(!f.known.includes(code))f.known.push(code);}
+    else f.streak=0;
+    studiedToday();later();
+  }
+  // Study time counts only while the page is visible and someone has used it in the last two minutes.
+  function setStation(name){if(stations.includes(name))station=name;}
+  function active(){lastInput=Date.now();}
+  for(const type of ['pointerdown','keydown','wheel','touchstart'])addEventListener(type,active,{passive:true,capture:true});
+  setInterval(()=>{
+    if(!station||document.hidden||Date.now()-lastInput>IDLE)return;
+    p.time[station]+=TICK/1000;studiedToday();later();
+  },TICK);
+
+  // ---- Progress page --------------------------------------------------------
+  function box(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+  function button(text,fn,cls='signal-secondary'){const b=box('button',cls,text);b.type='button';b.onclick=fn;return b;}
+  function duration(seconds){
+    const m=Math.round(seconds/60);if(m<1)return seconds>0?'under a minute':'none yet';
+    const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):m+' min';
+  }
+  function streakDays(){
+    const set=new Set(p.days);let n=0;const d=new Date();
+    if(!set.has(today()))d.setDate(d.getDate()-1);
+    for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!set.has(k))break;n++;d.setDate(d.getDate()-1);}
+    return n;
+  }
+  function meter(label,value,total,detail){
+    const row=box('div','profile-meter'),head=box('div','profile-meter-head');
+    head.append(box('span','',label),box('strong','',total?value+' / '+total:String(value)));
+    const bar=box('div','profile-bar');bar.setAttribute('role','img');
+    const pct=total?Math.min(100,Math.round(value/total*100)):0;
+    bar.setAttribute('aria-label',total?label+': '+value+' of '+total+' ('+pct+'%)':label+': '+value);
+    const fill=box('span','');fill.style.width=(total?Math.max(value?2:0,pct):0)+'%';bar.append(fill);
+    row.append(head,bar);if(detail)row.append(box('small','',detail));return row;
+  }
+  // Standard 18-column layout, with the lanthanides and actinides on rows 9 and 10.
+  function cell(n){
+    const starts=[1,3,11,19,37,55,87,119];let period=starts.findIndex(s=>n<s);
+    const i=n-starts[period-1];
+    if(period===1)return [1,n===1?1:18];
+    if(period<=3)return [period,i<2?i+1:i+11];
+    if(period<=5)return [period,i+1];
+    if(i<2)return [period,i+1];
+    if(i<17)return [period+3,i+1];
+    return [period,i-13];
+  }
+  function elementTable(seen){
+    const grid=box('div','profile-elements');grid.setAttribute('role','img');
+    const list=deck?.elements||[];
+    grid.setAttribute('aria-label','Periodic table: '+seen.size+' of '+list.length+' elements studied');
+    for(const [i,e] of list.entries()){
+      const [row,col]=cell(i+1),c=box('span',seen.has(e.symbol)?'is-seen':'',e.symbol);
+      c.title=e.name+(seen.has(e.symbol)?' · studied':'');c.style.gridArea=row+'/'+col;grid.append(c);
+    }
+    return grid;
+  }
+  function section(title){const s=box('section','profile-section');s.append(box('h3','',title));return s;}
+  function go(kind,id){deck?.open?.[kind]?.(id);}
+
+  function render(body,close){
+    p=read();if(saveTimer)save();
+    const t=deck?.totals?.()||{},cases=deck?.cases?.()||[],filedCount=cases.filter(c=>c.filed).length;
+    body.classList.add('profile-page');
+
+    const who=section('Learner');
+    const nameLabel=box('label','signal-field','Name (optional, kept on this device)'),name=box('input','');
+    name.type='text';name.maxLength=60;name.autocomplete='off';name.value=p.name;name.placeholder='Add a name';
+    name.oninput=()=>{p.name=name.value.slice(0,60);later();};nameLabel.append(name);
+    const since=new Date(p.started),days=p.days.length,streak=streakDays();
+    const facts=box('dl','profile-facts');
+    for(const [k,v] of [['Days studied',String(days)],['Days in a row',streak?String(streak):'—'],['Active study time',duration(stations.reduce((a,s)=>a+p.time[s],0))],['Tracking since',since.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})]]){
+      const d=box('div','');d.append(box('dt','',k),box('dd','',v));facts.append(d);
+    }
+    who.append(nameLabel,facts);body.append(who);
+
+    const st=section('Stations');
+    const flags=p.flags,accuracy=flags.answered?Math.round(flags.correct/flags.answered*100)+'% correct over '+flags.answered+' answers · best run '+flags.best:'No quiz answers yet';
+    st.append(
+      meter('Anatomy · structures inspected',p.anatomy.length,t.anatomy,'Time here: '+duration(p.time.anatomy)),
+      meter('Chemistry · elements studied',p.element.length,t.elements,'Time here: '+duration(p.time.chemistry)),
+      elementTable(new Set(p.element)),
+      meter('Geography · places looked up',p.place.length,0,'Time here: '+duration(p.time.geography)),
+      meter('Flag quiz · flags identified',flags.known.length,t.flags,accuracy),
+      meter('Physics · instruments used',p.lab.length,t.labs,'Time here: '+duration(p.time.physics))
+    );
+    body.append(st);
+
+    const inv=section('Investigations');
+    inv.append(meter('Investigations filed',filedCount,cases.length,null));
+    const open=cases.filter(c=>!c.filed);
+    if(open.length){
+      const list=box('div','profile-links');list.append(box('small','','Still open'));
+      for(const c of open)list.append(button(c.title+' ↗',()=>{close();go('case',c.key);},'field-link'));
+      inv.append(list);
+    }
+    const labsLeft=Object.entries(deck?.labs||{}).filter(([k])=>!p.lab.includes(k));
+    if(labsLeft.length){
+      const list=box('div','profile-links');list.append(box('small','','Instruments not yet used'));
+      for(const [k,n] of labsLeft)list.append(button(n+' ↗',()=>{close();go('lab',k);},'field-link'));
+      inv.append(list);
+    }
+    body.append(inv);
+
+    const rec=section('Recently explored');
+    if(p.recent.length){
+      const list=box('div','profile-recent');
+      for(const r of p.recent){
+        const kind=r.kind==='filed'?'case':r.kind;
+        const b=button('',()=>{close();go(kind,r.id);},'field-file');
+        const cap=box('span','field-file-caption');cap.append(box('small','',kinds[r.kind]),box('strong','',r.label));
+        b.append(cap,box('span','field-file-status','↗'));list.append(b);
+      }
+      rec.append(list);
+    }else rec.append(box('p','field-empty','Nothing yet. Inspect a structure, study an element or open an instrument and it will appear here.'));
+    body.append(rec);
+
+    const keep=section('Your data');
+    keep.append(box('p','profile-note',stored?'Your profile and investigations are saved in this browser only. Download a backup to move them to another device.':'Browser storage is unavailable, so this profile lasts only for this visit.'));
+    const row=box('div','profile-actions'),status=box('small','field-save','');status.setAttribute('role','status');status.dataset.profileStatus='';
+    const file=box('input','');file.type='file';file.accept='application/json,.json';file.hidden=true;
+    file.onchange=async()=>{
+      const f=file.files[0];file.value='';if(!f)return;
+      try{status.textContent=restore(JSON.parse(await f.text()))+' saves restored. Reloading…';setTimeout(()=>location.reload(),900);}
+      catch(e){status.textContent='That file is not a LULL backup.';}
+    };
+    const clear=button('Clear tracking',()=>{
+      if(clear.dataset.armed){localStorage.removeItem(KEY);p=blank();save();body.replaceChildren();render(body,close);body.querySelector('[data-profile-status]').textContent='Tracking cleared. Investigations and pinned evidence were kept.';return;}
+      clear.dataset.armed='1';clear.textContent='Press again to clear tracking';
+      status.textContent='This clears the counts on this page. Investigations and pinned evidence stay.';
+    });
+    row.append(button('Download backup',download),button('Restore backup',()=>file.click()),clear,file);
+    keep.append(row,status);body.append(keep);
+  }
+
+  // ---- Backup ---------------------------------------------------------------
+  function ours(key){return key&&(key.startsWith('lull.')||key.startsWith('lull-'));}
+  function download(){
+    if(saveTimer)save();
+    const data={};
+    try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(ours(k))data[k]=localStorage.getItem(k);}}catch{}
+    const blob=new Blob([JSON.stringify({app:'lull',backup:1,saved:new Date().toISOString(),data},null,1)],{type:'application/json'});
+    const a=box('a','');a.href=URL.createObjectURL(blob);a.download='lull-backup-'+today()+'.json';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }
+  function restore(backup){
+    if(backup?.app!=='lull'||!backup.data||typeof backup.data!=='object')throw new Error('not a backup');
+    const entries=Object.entries(backup.data).filter(([k,v])=>ours(k)&&typeof v==='string');
+    clearTimeout(saveTimer);saveTimer=0;
+    for(const [k,v] of entries)localStorage.setItem(k,v);
+    p=read();return entries.length;
+  }
+
+  return {note,filed,flagAnswer,station:setStation,render,connect(adapter){deck=adapter;},get data(){return p;}};
+})();

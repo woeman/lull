@@ -304,6 +304,7 @@ function placeDossier(record,state){
   localFacts??=JSON.parse(el('local-facts').textContent);
   const c=state.country,r=state.county||state.province||c;
   if(!r){record.append(box('h3','','Earth'),box('p','',getMapCountries().length+' countries, territories and map units'));return;}
+  if(c)learner()?.note('place',c.code,c.name);
   const local=r!==c,p=survey.profiles[c.code]||{},national=p.context?survey.profiles[p.context]:p;
   const stats=localFacts[r.code],estimate=stats?.[1],official=stats?.[3]==='US';
   const flag=flagByCode.get(c.code)||flagByCode.get(p.flagContext);
@@ -1141,6 +1142,8 @@ function newFlag() {
 function facts(entries) {
   return '<dl class="facts">'+Object.entries(entries).map(([key,value])=>`<dt>${key}</dt><dd>${value}</dd>`).join('')+'</dl>';
 }
+// Learner profile hooks (profile.js). A function declaration so it can be used anywhere in this file.
+function learner(){return globalThis.lullProfile;}
 function dossier(kicker,title,body) {
   el('dossier').innerHTML=`<div class="eyebrow">${kicker}</div><h2>${title}</h2>${body}`;
 }
@@ -2260,6 +2263,7 @@ function anatomyRecord(entry) {
   if(!entry){chip.removeAttribute('style');delete chip.dataset.direction;}
   chip.hidden=!entry;
   chip.textContent=entry?.name||'';
+  if(entry)learner()?.note('anatomy',entry.name);
   result.replaceChildren();clearPartReadout();
   if(!entry){if(specimenMode)result.append(action('Examine the heart',()=>{const heart=anatomyByName.get('Heart');if(layer!=='organs'&&layer!=='combined'){layer='organs';renderAnatomy();}revealAtlasPart(heart);viewer.focus(heart,true);}));result.append(box('p','atlas-tally',modelParts.skeleton.length+' bones · '+modelParts.organs.length+' organ entries · '+modelParts.muscles.length+' muscle entries'));return;}
   result.append(box('h3','',entry.name));
@@ -2792,6 +2796,7 @@ function drawChemistryRecord(){
 function renderElement(){
   const e=elements[elementIndex],s=chemistryState;
   syncSignalLamp(e);
+  if(s.symbol!==e.symbol)learner()?.note('element',e.symbol,e.name);
   if(s.symbol!==e.symbol){if(s.panel==='scale')s.panel=s.scaleReturn;s.symbol=e.symbol;s.expanded=false;s.specimen=null;s.temp=293.15;el('dossier').scrollTop=0;}
   mountSpectrum(e,labChemistry[e.symbol].lines);
   drawChemistryRecord();
@@ -2820,6 +2825,7 @@ function renderFlag() {
     selectedFlag=Number(choice.dataset.answer);
     answered++;
     if(selectedFlag===flagIndex) score++;
+    learner()?.flagAnswer(flag.code,selectedFlag===flagIndex);
     showResult();
     clearTimeout(journeyTimer);
     journeyTimer=setTimeout(()=>{if(mode==='geography'&&geographyMode==='flags'&&flagShelf==='quiz')visitPlace(flag.code,true);},1050);
@@ -2843,7 +2849,7 @@ function showModule(next) {
     el('stage').replaceChildren();
     el('stage').classList.remove('is-hologram');
   }
-  mode=next;
+  mode=next;learner()?.station(mode);
   for(const tab of tabs) {
     const active=tab.dataset.mode===mode;
     tab.setAttribute('aria-selected',String(active));
@@ -3906,6 +3912,7 @@ function renderResearchPlate(){
   el('dossier').scrollTop=0;
   const instrument=inSignal?amberInvestigation(panel):file?mountFieldCase(panel,file):{orbit:orbitalLab,spectrum:spectroscopyBench,wave:waveTank,gas:gasPiston,string:stringBench,optics:opticsRail,induction:inductionBench,echo:echoSounder}[physicsLab](panel);
   if(!file&&!inSignal){
+    learner()?.note('lab',physicsLab,physicsLabs[physicsLab]);
     const featured={orbit:'missing-moon',wave:'quiet-buoy',gas:'noon-shadow',string:'borrowed-note'}[physicsLab];
     if(featured)panel.prepend(fieldEntry(featured));else if(physicsLab==='spectrum')panel.prepend(signalEntry());
     panel.append(caseDirectoryButton());
@@ -4377,6 +4384,7 @@ function signalMatches(symbol){
 const signalLog=readSignal();
 let signalOpen=false,signalSaved=true,signalArt=null,chemistryVisited=false;
 function saveSignal(){
+  if(signalLog.stage==='filed')learner()?.filed('amber-signal','The Amber Signal');
   try{localStorage.setItem(signalStoreKey,JSON.stringify(signalLog));signalSaved=true;}
   catch{signalSaved=false;}
 }
@@ -4697,6 +4705,7 @@ function caseRead(key){
   try{return JSON.parse(localStorage.getItem('lull.field.'+key))||{};}catch{return {};}
 }
 function caseWrite(key,value){
+  if(value?.complete&&Object.hasOwn(fieldCases,key))learner()?.filed(key,caseTitles[key]);
   try{localStorage.setItem('lull.field.'+key,JSON.stringify(value));return true;}catch{return false;}
 }
 function caseState(key,defaults){
@@ -4773,11 +4782,12 @@ function showCasebook(section='cases',focusKey=''){
     titles.lastChild.id='field-journal-title';
     const close=fieldButton('Close ×','journal-close',()=>dialog.close(),'cabinet-exit');top.append(titles,close);
     const menu=box('div','field-journal-menu');
-    for(const [k,name] of [['cases','Investigations'],['benches','Benches'],['pins','Pinned evidence']]){
+    for(const [k,name] of [['cases','Investigations'],['benches','Benches'],['pins','Pinned evidence'],['progress','Progress']]){
       const b=fieldButton(name,'journal-'+k,()=>{display(k);dialog.querySelector('[aria-pressed=true]').focus();});
       b.setAttribute('aria-pressed',String(which===k));menu.append(b);
     }
     dialog.append(top,menu);const body=box('div',which==='pins'?'field-pages':'field-catalog');dialog.append(body);
+    if(which==='progress'){if(learner())learner().render(body,()=>dialog.close());else body.append(box('p','field-empty','Progress tracking is unavailable.'));return;}
     const keys=[...Object.keys(fieldCases),'amber-signal'];
     if(which==='cases'){
       for(const key of keys){
@@ -4806,7 +4816,33 @@ function showCasebook(section='cases',focusKey=''){
   display(section);if(!dialog.open)dialog.showModal();
   if(focusKey)dialog.querySelector('[data-pin="'+focusKey+'"]')?.scrollIntoView({block:'nearest'});
 }
+function connectLearnerProfile(){
+  const casesFiled=()=>[...Object.keys(fieldCases),'amber-signal'].map(key=>({key,title:caseTitles[key],
+    filed:fieldCases[key]?!!(caseCache.get(key)||caseRead(key)).complete:signalLog.stage==='filed'}));
+  const leave=()=>{leaveSignalRoute();stationTrip=null;viewingFieldAtlas=false;};
+  learner()?.connect({
+    elements:elements.map(e=>({symbol:e.symbol,name:e.name})),labs:physicsLabs,cases:casesFiled,
+    totals:()=>({anatomy:anatomyByName.size,elements:elements.length,flags:flags.length,labs:Object.keys(physicsLabs).length}),
+    open:{
+      anatomy(name){
+        const entry=anatomyByName.get(name);if(!entry)return;leave();
+        layer={bone:'skeleton',tooth:'skeleton',organ:'organs',muscle:'muscles'}[entry.kind]||'combined';
+        try{history.replaceState(null,'','#anatomy');}catch{}
+        fadeProjection(()=>{showModule('anatomy');revealAtlasPart(entry,true);});
+      },
+      element(symbol){
+        const i=elements.findIndex(e=>e.symbol===symbol);if(i<0)return;leave();elementIndex=i;
+        try{history.replaceState(null,'','#chemistry');}catch{}
+        fadeProjection(()=>showModule('chemistry'));
+      },
+      place(code){leave();if(mode!=='geography')showModule('geography');visitPlace(code,false);},
+      lab:id=>openWorkbench(id),
+      case(key){if(key==='amber-signal'){openAmberSignal();focusSignalTitle();}else openFieldCase(key);}
+    }
+  });
+}
 function installCasebook(){
+  connectLearnerProfile();
   const openJournal=()=>showCasebook(Object.keys(caseTitles).some(k=>readPin(k))?'pins':'cases');
   const open=fieldButton('Field journal','journal',openJournal,'field-journal-port');
   open.setAttribute('aria-label','Open field journal');open.setAttribute('aria-haspopup','dialog');
