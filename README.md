@@ -4,7 +4,7 @@
 
 Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and eight physics benches. Five illustrated rooms share a single projection deck.
 
-On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and offline atlases (about 89 MB of unpacked app files, with a further 7.4 MB on first opening the realistic anatomy plates). The separate Bookshelf is a much smaller entry point.
+On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and offline atlases (about 89 MB of unpacked app files, with realistic specimens fetched in small groups of up to about 2 MB as you explore). The separate Bookshelf is a much smaller entry point.
 
 To run a local copy, download and extract the repository, then open `index.html` in a modern browser. Keep the companion files together. Drag a finger to turn the anatomy model, tap a structure to identify it, or open Projection settings for a detailed view of the face or hands. Drag the globe to rotate it and pinch with two fingers to zoom.
 
@@ -18,7 +18,9 @@ The [Quen field journal](https://woeman.github.io/lull/#field-journal) opens all
 
 Start [The Torn Ensign](https://woeman.github.io/lull/#torn-ensign) to compare a scrap of cloth with the Terran flags and plot four candidate ports. In The Borrowed Note, identify a wire using pitch and density. In The White Fragment, compare mineral composition with ground sections of bone and enamel. In The Third Tremor, measure three seismograms and plot their distance bands on Earth. The journal’s Benches tab also opens the string bench, optics rail, induction bench and echo sounder. Each accepts a pin and a field note. The seismic and sounding records are simulated.
 
-[Examine the heart](https://woeman.github.io/lull/#heart-specimen) in the realistic Anatomy view. Choose a structure, isolate it and drag to rotate. The dissection selector exposes source-modelled structures where available, including valve leaflets, bronchial branches and renal pyramids. The heart, coronary vessels, lungs and kidney specimens use the HuBMAP Human Reference Atlas. Tissue colours are illustrative. The Hologram switch restores the Quen projection.
+[Examine the heart](https://woeman.github.io/lull/#heart-specimen) in the realistic Anatomy view. Choose a structure, isolate it and drag to rotate. Tap **Parts** on the display to search the atlas or inspect a specimen. Choose **Open cutaway** to expose the inner surfaces, or choose an individual component to isolate it. Tap a surface to read its name and function. The on-display **−**, **+** and **Reset** controls change magnification or return to the whole figure.
+
+[Open an eye cutaway](https://woeman.github.io/lull/#eye-specimen) to explore 23 named surfaces, including the retina, iris and lens. All 206 bones, 78 organ entries, 535 muscle entries and 28 teeth have specimen studies. The HuBMAP organ models include valves, airway branches and renal pyramids. The Z-Anatomy attachment export adds origin or insertion footprints to 284 muscle entries and selected bone landmarks. Parts also includes landmark notes and labelled tissue schematics. Individual 3D selection depends on the source segmentation. Tissue colours are illustrative. The Hologram switch restores the Quen projection.
 
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
