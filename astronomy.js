@@ -171,12 +171,14 @@ function phaseIndex(psi){const q=Math.round(psi/90)%4;if(Math.abs(psi-Math.round
         const draw=state.view==='system'?drawSystem:state.view==='sky'?drawSky:drawMoon;
         const overlay=draw(w,h,t);
         renderer.end();
+        g.canvas.parentElement?.classList.toggle('is-night',state.view==='sky');
         if(state.view==='sky'){
-          // A dark planetarium glass so faint stars read against the room.
+          // Night falls over the whole room, deepest at the centre, so faint stars read as they would outdoors.
+          g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(1,3,9,.80)';g.fillRect(0,0,g.canvas.width,g.canvas.height);g.restore();
           g.save();g.translate(w/2,h/2);g.scale(w/h,1);
-          const glass=g.createRadialGradient(0,0,0,0,0,h/2);
-          glass.addColorStop(0,'rgba(3,12,16,.62)');glass.addColorStop(.75,'rgba(3,12,16,.42)');glass.addColorStop(1,'rgba(3,12,16,0)');
-          g.fillStyle=glass;g.fillRect(-h/2,-h/2,h,h);g.restore();
+          const glass=g.createRadialGradient(0,0,0,0,0,h*.5);
+          glass.addColorStop(0,'rgba(0,2,7,.75)');glass.addColorStop(.7,'rgba(0,2,7,.5)');glass.addColorStop(1,'rgba(0,2,7,0)');
+          g.fillStyle=glass;g.fillRect(-h*.5,-h*.5,h,h);g.restore();
         }
         g.drawImage(renderer.canvas,0,0,w,h);
         overlay?.(g);
@@ -528,7 +530,7 @@ function phaseIndex(psi){const q=Math.round(psi/90)%4;if(Math.abs(psi-Math.round
         else if(id?.startsWith('con:')){state.view='sky';stars();build();selectConstellation(id.slice(4),true);}
       },
       get webgl(){return renderer.webgl;},
-      dispose(){disposed=true;clearInterval(timer);renderer.release();}
+      dispose(){disposed=true;clearInterval(timer);renderer.release();document.getElementById('stage')?.classList.remove('is-night');}
     };
   }
   return {mount,total:8+1+1+88};

@@ -250,7 +250,7 @@
 
     // ---- Food web ----
     function panelEco(panel){
-      panel.append(box('p','physics-guide','Arrows show energy flowing from food to feeder. Producers capture sunlight; each step up keeps only about 10% of the energy, so there are far fewer predators than plants.'));
+      panel.append(box('p','physics-guide','Arrows show energy flowing from food to feeder. Producers capture sunlight; each step up keeps only about 10% of the energy, so there are far fewer predators than plants. The bands on the left show how much of the producers’ energy reaches each level.'));
       const pick=box('select','');pick.setAttribute('aria-label','Choose a species');for(const name of Object.keys(SPECIES))pick.append(new Option(name,name));
       pick.value=state.species;pick.onchange=()=>{state.species=pick.value;showSpecies();repaint();};
       const label=box('label','physics-range');label.append(box('span','','Species'),pick);panel.append(label);
@@ -273,7 +273,7 @@
       const scale=name=>{if(state.otters)return 1;if(name==='Sea urchins')return 1.7;if(name==='Giant kelp')return .45;if(name==='Sea otter')return 0;if(name==='Abalone')return 1.2;return 1;};
       const strokes=[],points=[],spheres=[],labels=[];
       // Energy pyramid bands behind the web.
-      const fills=[];for(let l=0;l<5;l++){const y=bottom-(bottom-top)*l/4,half=sx*(1.15-l*.2);fills.push({points:[[cx-half,y-18],[cx+half,y-18],[cx+half,y+18],[cx-half,y+18]],color:[.25,.45,.40,.16],pattern:0});labels.push([LEVELS[l]+' · '+[100,10,1,.1,.01][l]+'% energy',cx-sx*1.18,y-26,false,true,'left']);}
+      const fills=[];for(let l=0;l<5;l++){const y=bottom-(bottom-top)*l/4,half=sx*(1.15-l*.2);fills.push({points:[[cx-half,y-18],[cx+half,y-18],[cx+half,y+18],[cx-half,y+18]],color:[.25,.45,.40,.16],pattern:0});labels.push([['Producers','Primary','Secondary','Tertiary','Apex'][l]+' · '+[100,10,1,.1,.01][l]+'%',Math.max(12,cx-sx*1.18),y,false,true,'left']);}
       renderer.fills(fills);
       const r0=Math.min(w,h)*.035;
       for(const [a,b] of EATS){
@@ -291,10 +291,11 @@
         const k=scale(name),p=pos[name],on=name===state.species;if(k===0){labels.push([name+' (removed)',p[0],p[1],on,true]);continue;}
         spheres.push({x:p[0],y:p[1],r:r0*Math.sqrt(k),kind:'cell',color:on?[1,.85,.55]:s.color,light:[-.4,.6,.7],seed:name.length,glow:on?1.4:1});
         hits.push({x:p[0],y:p[1],r:r0*1.2,z:0,pick:()=>{state.species=name;showSpecies();repaint();}});
-        labels.push([name,p[0],p[1]+r0*Math.sqrt(k)+11,on]);
+        labels.push([name,p[0],p[1]+r0*Math.sqrt(k)+14,on]);
       }
       renderer.spheres(spheres);renderer.points(points);
-      return g=>kit.labels(g,labels,'600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace');
+      const px=Math.round(Math.max(11,Math.min(14,w/62)));
+      return g=>kit.labels(g,labels,'700 '+px+'px ui-monospace, SFMono-Regular, Menlo, monospace',{chip:true});
     }
 
     build();

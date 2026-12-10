@@ -206,13 +206,25 @@ void main(){vec2 f=gl_FragCoord.xy/r;int k=int(vk+.5);float t=1.;
     };
   }
   // Labels as [text, x, y, selected, dim, align]; a label that would overlap one already placed is skipped.
-  function labels(g,list,font='600 11px ui-monospace, SFMono-Regular, Menlo, monospace'){
+  // Labels: [text,x,y,on,dim,align]. opts.chip draws each on a dark rounded plate so it reads over busy backgrounds.
+  function labels(g,list,font='600 11px ui-monospace, SFMono-Regular, Menlo, monospace',opts={}){
     g.font=font;g.textBaseline='middle';
-    const placed=[];list=[...list].sort((a,b)=>(b[3]?1:0)-(a[3]?1:0));
-    for(const [text,x,y,on,dim,align='center'] of list){
+    const size=parseFloat(/(\d+(?:\.\d+)?)px/.exec(font)?.[1]||11),padX=opts.chip?size*.55:0,gap=opts.chip?size*1.9:13;
+    const placed=[],rank=l=>(l[3]?2:0)+(l[4]?0:1);list=[...list].sort((a,b)=>rank(b)-rank(a));
+    for(let [text,x,y,on,dim,align='center'] of list){
       const width=g.measureText(text).width,left=align==='right'?x-width:align==='left'?x:x-width/2;
-      if(placed.some(([l,t,wd])=>left<l+wd+4&&l<left+width+4&&Math.abs(t-y)<13))continue;
-      placed.push([left,y,width]);g.textAlign=align;
+      const clash=yy=>placed.some(([l,t,wd])=>left-padX<l+wd+4&&l<left+width+padX+4&&Math.abs(t-yy)<gap);
+      // Chips slide up or down to make room instead of disappearing.
+      if(clash(y)){const free=opts.chip?[1,-1,2,-2].map(k=>y+k*gap).find(yy=>!clash(yy)):undefined;if(free===undefined)continue;y=free;}
+      placed.push([left-padX,y,width+padX*2]);g.textAlign=align;
+      if(opts.chip){
+        const hgt=size*1.55,rx=left-padX,ry=y-hgt/2,rw=width+padX*2;
+        g.beginPath();g.roundRect?g.roundRect(rx,ry,rw,hgt,hgt*.3):g.rect(rx,ry,rw,hgt);
+        g.fillStyle=on?'rgba(58,34,6,.92)':'rgba(4,14,12,.84)';g.fill();
+        g.strokeStyle=on?'rgba(255,214,150,.95)':dim?'rgba(150,210,190,.35)':'rgba(170,235,210,.55)';g.lineWidth=1;g.stroke();
+        g.fillStyle=on?'#ffe6b8':dim?'rgba(205,236,222,.88)':'#f2fff8';g.fillText(text,x,y+.5);
+        continue;
+      }
       g.fillStyle=on?'#ffe0a8':dim?'rgba(190,230,214,.6)':'rgba(214,244,230,.9)';
       g.shadowColor='#000';g.shadowBlur=4;g.fillText(text,x,y);g.shadowBlur=0;
     }
