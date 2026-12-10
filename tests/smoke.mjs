@@ -39,6 +39,15 @@ try {
     check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
+  { // Stations are grouped into bays, and the arrow keys still move through every station.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
+    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    const bays = await page.$$eval('.tab-bay', bays => bays.map(b => b.querySelector('.bay-label').textContent + ':' + [...b.querySelectorAll('[role=tab]')].map(t => t.dataset.mode).join(',')));
+    check(bays[0].startsWith('Life:anatomy') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography'), 'stations grouped by science: ' + bays.join(' | '));
+    await page.focus('#tab-anatomy'); await page.keyboard.press('End'); await page.keyboard.press('ArrowRight');
+    check(await page.evaluate("document.activeElement.id") === 'tab-anatomy', 'tab keys wrap across bays');
+    await ctx.close();
+  }
   { // An investigation can send the globe to a site before the atlas has arrived.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
     await page.goto(base + '/index.html#noon-shadow', { waitUntil: 'load' }); await page.waitForTimeout(1000);
