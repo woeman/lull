@@ -14,6 +14,8 @@ In the [Physics lab](https://woeman.github.io/lull/#physics), touch the moon, dr
 
 In [The Amber Signal](https://woeman.github.io/lull/#amber-signal), resolve an unknown optical signal, measure its peaks, and test an element from Chemistry against both wavelengths. File your finding in the Quen observation log or download a copy. Progress and field notes stay in your browser.
 
+The [Quen field journal](https://woeman.github.io/lull/#field-journal) opens all five investigations. Start with [The Quiet Buoy](https://woeman.github.io/lull/#quiet-buoy) to test wave cancellation. Reconstruct four timed sightings in The Missing Moon, measure an equinox shadow and inspect candidate sites on Earth in The Noon Shadow, or follow the three left middle-ear bones in The Listening Cabinet. Pin the current instrument plate from any case and add a reflection. The journal stores one plate per case in the current browser.
+
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
 Anatomy, map, flag and terrain credits and licences are included in the app. Optional live terrain and the three bookshelf destinations use the internet.
