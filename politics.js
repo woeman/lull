@@ -25,7 +25,7 @@
     const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make(),flatView=kit.flatView();
     const I=globalThis.lullPoliticsIdeas,E=globalThis.lullEconomicsData;
     const tunnel=globalThis.lullThinkerTunnel(globalThis.lullPoliticsThinkers,{api,kit,renderer,noun:'thinker',
-      intro:'Political thought as a tunnel through time. Each coloured lane running along it is a tradition or school, each point a thinker, and the lines show who drew on whom. Drag sideways to travel through time, drag up or down to roll the tunnel, and tap a point to read about that person.',
+      intro:'Political thinkers on a timeline. Time runs from left to right and each tradition has its own row. Tap a dot to read about that thinker and see who they drew on and whom they influenced. Drag sideways or use the zoom buttons to look closer.',
       credit:'Thinkers, dates and key works follow the reference notes <i>Political Thought: A History</i> supplied for LULL, checked against Encyclopaedia Britannica. Summaries are written for LULL.'});
     const toThinker=name=>api.fade(()=>{state.view='thinkers';build();tunnel.open(name);});
     const boardCredit='Grouping and examples follow the reference notes <i>Political Thought: A History</i> supplied for LULL, checked against Encyclopaedia Britannica. Explanations are written for LULL.';
@@ -52,7 +52,7 @@
       api.dossier('Politics',{thinkers:'Political thinkers through time',landmarks:'Landmarks in political history'}[v]||B.title,'<div class="physics-record astro-record"></div>');
       const panel=api.dossierEl.querySelector('.astro-record');
       if(v==='thinkers')tunnel.panel(panel);else if(v==='landmarks')panelLandmarks(panel);else boards[v].panel(panel);
-      const hint=v==='thinkers'?'Drag sideways to travel through time · tap a thinker':v==='landmarks'?'Drag to turn · tap a landmark':B.title+' · tap a card · zoom with the buttons';
+      const hint=v==='thinkers'?'Tap a dot to read about a thinker · drag to move along time':v==='landmarks'?'Drag to turn · tap a landmark':B.title+' · tap a card · zoom with the buttons';
       api.label(hint);
       const FLAT=!!B;if(v!==flatView.for){Object.assign(flatView,kit.flatView(),{for:v});}
       canvas=api.projection('station-view politics',hint,(g,w,h,t)=>{
@@ -66,7 +66,7 @@
       canvas.tabIndex=0;
       const tapAt=(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd){bd=d;best=hit;}}if(best&&bd<10)best.pick();};
       if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:(x,y)=>boards[v].tap(x,y),turn:null});return;}
-      if(v==='thinkers'){kit.gestures(canvas,{repaint,turn:(dx,dy)=>tunnel.turn(dx,dy),zoom:f=>tunnel.zoom(f),tap:(x,y)=>tunnel.tap(x,y)});return;}
+      if(v==='thinkers'){tunnel.attach(canvas,repaint);return;}
       kit.gestures(canvas,{repaint,
         turn:(dx,dy)=>{const [w,h]=[canvas.clientWidth,canvas.clientHeight],k=60/(Math.min(w,h)*.42*state.zoom);state.lon-=dx*k;state.lat=clamp(state.lat+dy*k,-80,80);state.idle=performance.now();},
         zoom:f=>{state.zoom=clamp(state.zoom*f,.7,5);state.idle=performance.now();},tap:tapAt});

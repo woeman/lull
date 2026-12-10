@@ -44,7 +44,7 @@
     const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make(),flatView=kit.flatView(),D=globalThis.lullEconomicsData;
     const state={view:'wealth',year:D.years.length-1,lon:20,lat:20,zoom:1,idle:0,pick:'CHN',route:'Silk Roads',dS:0,sS:0,scenario:null};
     const T=globalThis.lullEconomicsThinkers,tunnel=globalThis.lullThinkerTunnel(T,{api,kit,renderer,noun:'economist',
-      intro:'Economic ideas as a tunnel through time. Each coloured lane running along it is a school of thought, each point an economist, and the lines show who learned from whom. Drag sideways to travel through time, drag up or down to roll the tunnel, and tap a point to read about that person.',
+      intro:'Economists on a timeline. Time runs from left to right and each school of thought has its own row. Tap a dot to read about that economist and see who they learned from and whom they influenced. Drag sideways or use the zoom buttons to look closer.',
       credit:'Economists, schools and key works follow the reference notes <i>Economics, Money and Finance</i> supplied for LULL, checked against the Nobel Prize records and Encyclopaedia Britannica. Summaries are written for LULL.'});
     let canvas=null,hits=[],size=[1,1],infoBox=null,range=null,yearOut=null,sdBox=null;
     const repaint=()=>api.repaint();
@@ -69,7 +69,7 @@
       api.dossier('Economics',{wealth:'Income per person, 1820 to 2022',trade:'Trade routes',market:'Supply and demand',thinkers:'Economists through time'}[state.view],'<div class="physics-record astro-record"></div>');
       const panel=api.dossierEl.querySelector('.astro-record');
       ({wealth:panelWealth,trade:panelTrade,market:panelMarket,thinkers:tunnel.panel})[state.view](panel);
-      const hint={wealth:'Income per person in '+D.years[state.year]+' · drag to turn, tap a country',trade:'Trade routes · drag to turn, tap a route',market:'A market for coffee · drag the sliders',thinkers:'Drag sideways to travel through time · tap an economist'}[state.view];
+      const hint={wealth:'Income per person in '+D.years[state.year]+' · drag to turn, tap a country',trade:'Trade routes · drag to turn, tap a route',market:'A market for coffee · drag the sliders',thinkers:'Tap a dot to read about an economist · drag to move along time'}[state.view];
       api.label(hint);
       const draw={wealth:drawWealth,trade:drawTrade,market:drawMarket,thinkers:(w,h)=>tunnel.draw(w,h)}[state.view];
       const FLAT=state.view==='market';if(state.view!==flatView.for){Object.assign(flatView,kit.flatView(),{for:state.view});}
@@ -82,7 +82,7 @@
       const globe=state.view!=='market'&&state.view!=='thinkers';
       const tapAt=(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=hit.poly?(hit.poly.some(p=>kit.inside(p,x,y))?-hit.rank:Infinity):Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd){bd=d;best=hit;}}if(best&&bd<10)best.pick();};
       if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:tapAt,turn:null});return;}
-      if(state.view==='thinkers'){kit.gestures(canvas,{repaint,turn:(dx,dy)=>tunnel.turn(dx,dy),zoom:f=>tunnel.zoom(f),tap:(x,y)=>tunnel.tap(x,y)});return;}
+      if(state.view==='thinkers'){tunnel.attach(canvas,repaint);return;}
       kit.gestures(canvas,{repaint,
         turn:globe?(dx,dy)=>{const k=60/(Math.min(...size)*.42*state.zoom);state.lon-=dx*k;state.lat=clamp(state.lat+dy*k,-80,80);state.idle=performance.now();}:null,
         zoom:globe?f=>{state.zoom=clamp(state.zoom*f,.7,5);state.idle=performance.now();}:null,

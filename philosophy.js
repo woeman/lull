@@ -10,7 +10,7 @@
     const kit=globalThis.lullStationGL,renderer=kit.make(),flatView=kit.flatView();
     const T=globalThis.lullPhilosophyThinkers,I=globalThis.lullPhilosophyIdeas;
     const tunnel=globalThis.lullThinkerTunnel(T,{api,kit,renderer,noun:'philosopher',
-      intro:'Philosophy as a tunnel through time, from ancient Greece, India and China to today. Each coloured lane is a tradition or movement, each point a philosopher, and the lines show who learned from or answered whom. Drag sideways to travel through time, drag up or down to roll the tunnel, and tap a point to read about that person.',
+      intro:'Philosophers on a timeline, from ancient Greece, India and China to today. Time runs from left to right and each tradition or movement has its own row. Tap a dot to read about that philosopher and see who they learned from and whom they influenced. Drag sideways or use the zoom buttons to look closer.',
       credit:CREDIT});
     const state={view:'thinkers'};
     const toThinker=name=>api.fade(()=>{state.view='thinkers';build();tunnel.open(name);});
@@ -35,7 +35,7 @@
       api.dossier('Philosophy',{thinkers:'Philosophers through time',questions:'Big questions',experiments:'Thought experiments'}[v],'<div class="physics-record astro-record"></div>');
       const panel=api.dossierEl.querySelector('.astro-record');
       if(FLAT)boards[v].panel(panel);else tunnel.panel(panel);
-      const hint=FLAT?{questions:'Big questions',experiments:'Thought experiments'}[v]+' · tap a card · zoom with the buttons':'Drag sideways to travel through time · tap a philosopher';
+      const hint=FLAT?{questions:'Big questions',experiments:'Thought experiments'}[v]+' · tap a card · zoom with the buttons':'Tap a dot to read about a philosopher · drag to move along time';
       api.label(hint);
       if(v!==flatView.for){Object.assign(flatView,kit.flatView(),{for:v});}
       canvas=api.projection('station-view philosophy',hint,(g,w,h,t)=>{
@@ -46,7 +46,7 @@
       });
       canvas.tabIndex=0;
       if(FLAT)kit.flatGestures(canvas,flatView,{repaint,tap:(x,y)=>boards[v].tap(x,y),turn:null});
-      else kit.gestures(canvas,{repaint,turn:(dx,dy)=>tunnel.turn(dx,dy),zoom:f=>tunnel.zoom(f),tap:(x,y)=>tunnel.tap(x,y)});
+      else tunnel.attach(canvas,repaint);
     }
     build();
     return {
