@@ -43,7 +43,7 @@ try {
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
     await page.goto(base + '/index.html', { waitUntil: 'load' });
     const bays = await page.$$eval('.tab-bay', bays => bays.map(b => b.querySelector('.bay-label').textContent + ':' + [...b.querySelectorAll('[role=tab]')].map(t => t.dataset.mode).join(',')));
-    check(bays[0].startsWith('Life:anatomy') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,astronomy'), 'stations grouped by science: ' + bays.join(' | '));
+    check(bays[0].startsWith('Life:anatomy') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy'), 'stations grouped by science: ' + bays.join(' | '));
     await page.focus('#tab-anatomy'); await page.keyboard.press('End'); await page.keyboard.press('ArrowRight');
     check(await page.evaluate("document.activeElement.id") === 'tab-anatomy', 'tab keys wrap across bays');
     await ctx.close();
@@ -101,6 +101,28 @@ try {
       await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2 + 30, { steps: 5 }); await page.mouse.up();
       check(await page.evaluate("JSON.parse(localStorage.getItem('lull.profile')||'{}').astronomy?.includes('planet:Mars') || lullProfile.data.astronomy.includes('planet:Mars')"), 'astronomy progress recorded' + query);
       check(errors.length === 0, 'no script errors in Astronomy' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Geology loads on first visit, every view draws, and taps report to Progress.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
+      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      const early = loaded.has('geology.js') || loaded.has('geology-data.js');
+      await page.click('#tab-geology'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
+      check(!early && loaded.has('geology-data.js') && await page.evaluate("stationSession.webgl") === !query, 'geology loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('.astro-record select', '0'); await page.waitForTimeout(300);
+      check((await page.locator('#dossier').innerText()).includes('Hawaiian hotspot'), 'volcano facts shown' + query);
+      for (const view of ['layers', 'cycle', 'time']) {
+        await page.click('[data-geology="' + view + '"]'); await page.waitForTimeout(900);
+        const box = await page.locator('#stage canvas').boundingBox();
+        await page.mouse.click(box.x + box.width * (view === 'time' ? .29 : view === 'layers' ? .2 : .5), box.y + box.height * (view === 'cycle' ? .18 : .5));
+        await page.waitForTimeout(300);
+      }
+      const seen = await page.evaluate("lullProfile.data.geology");
+      check(seen.includes('volcano:Kīlauea') && seen.some(id => id.startsWith('layer:')) && seen.some(id => id.startsWith('time:')), 'geology progress recorded' + query + ': ' + seen.join(', '));
+      check(errors.length === 0, 'no script errors in Geology' + query + (errors.length ? ': ' + errors.join('; ') : ''));
       await ctx.close();
     }
   }
