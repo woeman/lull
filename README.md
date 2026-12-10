@@ -12,6 +12,8 @@ Browse bones and muscles by region and organs by system. In Chemistry, tap the n
 
 In the [Physics lab](https://woeman.github.io/lull/#physics), touch the moon, drag in the direction of travel, and release to launch. The spectroscopy bench uses the element selected in Chemistry. In the wave tank, drag the two sources to change the interference pattern. In the gas piston, drag the brass handle or adjust the temperature to see the pressure change.
 
+In [The Amber Signal](https://woeman.github.io/lull/#amber-signal), resolve an unknown optical signal, measure its peaks, and test an element from Chemistry against both wavelengths. File your finding in the Quen observation log or download a copy. Progress and field notes stay in your browser.
+
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
 Anatomy, map, flag and terrain credits and licences are included in the app. Optional live terrain and the three bookshelf destinations use the internet.
