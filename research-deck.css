@@ -541,3 +541,7 @@ canvas.hologram.specimen-view{filter:none}
   html:not(.deck-expanded) .part-readout .part-options button{min-height:38px}
   .deck-expanded .lab>.part-readout{grid-area:1 / 1}
 }
+
+/* Shown while the Earth atlas data is fetched on first use */
+.stage .atlas-loading{margin:0;max-width:30ch;text-align:center;font:600 .9rem/1.5 var(--mono);letter-spacing:.06em;color:var(--accent);text-shadow:0 0 8px #85d8bb70}
+.stage .atlas-loading .control{margin-top:.8rem}

@@ -1,0 +1,11 @@
+{
+  "name": "lull",
+  "private": true,
+  "description": "LULL · Quen Research Vessel. A static site: no build step is needed to run it.",
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

@@ -58,7 +58,9 @@ function makeBoundaryLayers(metadata,updated){
     while(!closed&&inflating<2&&queue.length){
       const e=queue.shift();inflating++;
       (async()=>{
-        const raw=atob(document.getElementById('atlas-'+e.level+'-'+e.iso).textContent);
+        const id='atlas-'+e.level+'-'+e.iso;
+        if(!document.getElementById(id))await loadDataGroup('boundaries');
+        const raw=atob(document.getElementById(id).textContent);
         const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
         let text;
         if(typeof DecompressionStream==='function'){
@@ -283,8 +285,13 @@ function switchGeography(next){
 }
 function openFlag(code){archiveCode=code;flagShelf='archive';switchGeography('flags');}
 function visitPlace(code,fromQuiz){
-  const place=findPlace(code);if(!place)return;
-  quizReturn=fromQuiz;switchGeography('globe');earthViewer.travel(place);
+  if(!earthDataReady()){
+    quizReturn=fromQuiz;switchGeography('globe');
+    earthViewer?.whenReady?.(()=>{const place=findPlace(code);if(place)earthViewer.travel(place);});
+  }else{
+    const place=findPlace(code);if(!place)return;
+    quizReturn=fromQuiz;switchGeography('globe');earthViewer.travel(place);
+  }
   const screen=document.querySelector('.screen');if(screen.getBoundingClientRect().bottom<innerHeight*.3)screen.scrollIntoView({block:'start',behavior:'instant'});
 }
 function nextQuestion(){quizReturn=false;newFlag();flagShelf='quiz';switchGeography('flags');}
@@ -1009,9 +1016,42 @@ function renderGeography(){
     };
     controls.append(b);
   }
-  if(geographyMode==='globe'){earthViewer=createEarthAtlas();}
+  if(geographyMode==='globe'){earthViewer=earthDataReady()?createEarthAtlas():deferredEarthAtlas();}
   else presentFlag();
   mountAtlasCaseEntry('geography');
+}
+
+// The Earth atlas data (about 60 MB) is fetched the first time the globe opens,
+// not with the page. Until it arrives, this stand-in keeps the viewer's interface
+// and replays any calls on the real globe.
+const earthDataIds=['geo-data','map-units','local-facts','depth-index','boundary-index'];
+function earthDataReady(){return earthDataIds.every(id=>el(id));}
+function deferredEarthAtlas(){
+  const stage=el('stage'),calls=[],ready=[];let disposed=false;
+  const viewer={
+    travel(...args){calls.push(['travel',args]);},
+    surveySite(...args){calls.push(['surveySite',args]);},
+    redraw(){},
+    whenReady(fn){ready.push(fn);},
+    dispose(){disposed=true;}
+  };
+  dossier('Earth atlas','Terrestrial survey','<p class="atlas-scale">Loading countries, terrain and boundaries…</p>');
+  el('screen-label').textContent='Earth atlas · loading';
+  function load(){
+    stage.innerHTML='<p class="atlas-loading" role="status">Charting the Earth atlas…</p>';
+    loadDataGroup('earth').then(()=>{
+      if(disposed||earthViewer!==viewer||mode!=='geography'||geographyMode!=='globe')return;
+      earthViewer=null;renderGeography();roomMotion.refresh();
+      for(const [name,args] of calls)earthViewer?.[name](...args);
+      for(const fn of ready)fn();
+    },()=>{
+      if(disposed)return;
+      stage.innerHTML='<p class="atlas-loading" role="status">The Earth atlas could not be loaded.</p>';
+      stage.firstElementChild.append(' ',action('Try again',load));
+    });
+  }
+  load();
+  return viewer;
 }
 
 function showElementIndex(){
