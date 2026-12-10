@@ -43,7 +43,7 @@ try {
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
     await page.goto(base + '/index.html', { waitUntil: 'load' });
     const bays = await page.$$eval('.tab-bay', bays => bays.map(b => b.querySelector('.bay-label').textContent + ':' + [...b.querySelectorAll('[role=tab]')].map(t => t.dataset.mode).join(',')));
-    check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy') && bays[3].startsWith('Reason:mathematics') && bays[4].startsWith('Society:history'), 'stations grouped by science: ' + bays.join(' | '));
+    check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy') && bays[3].startsWith('Reason:mathematics') && bays[4].startsWith('Society:history,economics'), 'stations grouped by science: ' + bays.join(' | '));
     await page.focus('#tab-anatomy'); await page.keyboard.press('End'); await page.keyboard.press('ArrowRight');
     check(await page.evaluate("document.activeElement.id") === 'tab-anatomy', 'tab keys wrap across bays');
     await ctx.close();
@@ -180,10 +180,49 @@ try {
       const text = await page.locator('#dossier').innerText();
       check(text.includes('Genghis Khan') && /1279/.test(await page.locator('.astro-record output').innerText()), 'jumping to an empire shows its year and notes' + query);
       await page.click('[data-history="timeline"]'); await page.waitForTimeout(900);
+      await page.selectOption('.astro-record select', 'Inca Empire'); await page.waitForTimeout(900);
+      check((await page.locator('#dossier').innerText()).includes('quipu'), 'timeline dropdown chooses an empire' + query);
       check(await page.evaluate("lullProfile.data.history.length") >= 2, 'history progress recorded' + query);
       check(errors.length === 0, 'no script errors in History' + query + (errors.length ? ': ' + errors.join('; ') : ''));
       await ctx.close();
     }
+  }
+  { // Economics loads its data on first visit, shows incomes, routes and a working market, and reports to Progress.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
+      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      const early = loaded.has('economics-data.js');
+      await page.click('#tab-economics'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
+      check(!early && loaded.has('economics-data.js') && await page.evaluate("stationSession.webgl") === !query, 'economics loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('.astro-record select', 'KOR'); await page.waitForTimeout(400);
+      check(/\$41,280/.test(await page.locator('#dossier').innerText()), 'South Korea 2022 income shown' + query);
+      await page.click('[data-economics="trade"]'); await page.waitForTimeout(900);
+      await page.click('[data-route="Manila galleons"]'); await page.waitForTimeout(300);
+      check((await page.locator('#dossier').innerText()).includes('Acapulco'), 'trade route notes shown' + query);
+      await page.click('[data-economics="market"]'); await page.waitForTimeout(900);
+      await page.click('[data-scenario="Frost destroys coffee crops"]'); await page.waitForTimeout(300);
+      check(/price[\s\S]*\(up\)[\s\S]*quantity[\s\S]*\(down\)/i.test(await page.locator('#dossier').innerText()), 'a supply cut raises the price and lowers the quantity' + query);
+      check(await page.evaluate("lullProfile.data.economics.length") >= 3, 'economics progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Economics' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // The room menu switches rooms, the ship artwork can be faded and is remembered, and flat diagrams zoom.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    check(!(await page.locator('[data-style="pulp"]').isVisible()), 'room choices stay tucked away until asked for');
+    await page.click('.room-menu summary'); await page.click('[data-style="pulp"]');
+    check(await page.evaluate("document.documentElement.dataset.theme") === 'pulp' && (await page.locator('.room-current').innerText()).includes('Pulp'), 'room menu switches room');
+    await page.click('.room-menu summary'); await page.click('[data-quiet="plain"]');
+    await page.reload({ waitUntil: 'load' });
+    check(await page.evaluate("document.documentElement.dataset.quiet") === 'plain', 'faded ship artwork is remembered');
+    await page.click('#tab-geology'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
+    await page.click('[data-geology="time"]'); await page.waitForTimeout(900);
+    await page.click('.station-zoom button[aria-label="Zoom in"]'); await page.waitForTimeout(300);
+    check(await page.locator('.station-zoom').isVisible(), 'flat diagrams have zoom controls');
+    check(errors.length === 0, 'no script errors with the room menu and zoom' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
   }
   { // The globe relief is drawn with WebGL and matches the Canvas 2D fallback.
     const pixels = async query => {

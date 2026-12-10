@@ -9,11 +9,11 @@
 // supplies totals and navigation through connect().
 globalThis.lullProfile=(()=>{
   const KEY='lull.profile',RECENT=8,IDLE=120000,TICK=15000;
-  const stations=['anatomy','chemistry','geography','physics','astronomy','geology','biology','mathematics','history'];
-  const stationNames={anatomy:'Anatomy',chemistry:'Chemistry',geography:'Geography',physics:'Physics',astronomy:'Astronomy',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History'};
-  const kinds={anatomy:'Structure',element:'Element',place:'Place',lab:'Instrument',astronomy:'Sky object',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',filed:'Investigation filed'};
-  const blank=()=>({version:1,name:'',started:new Date().toISOString(),days:[],time:{anatomy:0,chemistry:0,geography:0,physics:0,astronomy:0,geology:0,biology:0,mathematics:0,history:0},
-    anatomy:[],element:[],place:[],lab:[],astronomy:[],geology:[],biology:[],mathematics:[],history:[],filed:[],flags:{answered:0,correct:0,streak:0,best:0,known:[]},recent:[]});
+  const stations=['anatomy','chemistry','geography','physics','astronomy','geology','biology','mathematics','history','economics'];
+  const stationNames={anatomy:'Anatomy',chemistry:'Chemistry',geography:'Geography',physics:'Physics',astronomy:'Astronomy',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',economics:'Economics'};
+  const kinds={anatomy:'Structure',element:'Element',place:'Place',lab:'Instrument',astronomy:'Sky object',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',economics:'Economics',filed:'Investigation filed'};
+  const blank=()=>({version:1,name:'',started:new Date().toISOString(),days:[],time:{anatomy:0,chemistry:0,geography:0,physics:0,astronomy:0,geology:0,biology:0,mathematics:0,history:0,economics:0},
+    anatomy:[],element:[],place:[],lab:[],astronomy:[],geology:[],biology:[],mathematics:[],history:[],economics:[],filed:[],flags:{answered:0,correct:0,streak:0,best:0,known:[]},recent:[]});
   let deck=null,station='',lastInput=0,saveTimer=0,stored=true;
   const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
   const strings=list=>Array.isArray(list)?[...new Set(list.filter(v=>typeof v==='string'))]:[];
@@ -24,7 +24,7 @@ globalThis.lullProfile=(()=>{
     if(!old||typeof old!=='object')return p;
     if(typeof old.name==='string')p.name=old.name.slice(0,60);
     if(typeof old.started==='string'&&!isNaN(Date.parse(old.started)))p.started=old.started;
-    for(const k of ['days','anatomy','element','place','lab','astronomy','geology','biology','mathematics','history','filed'])p[k]=strings(old[k]);
+    for(const k of ['days','anatomy','element','place','lab','astronomy','geology','biology','mathematics','history','economics','filed'])p[k]=strings(old[k]);
     for(const s of stations)if(Number.isFinite(old.time?.[s])&&old.time[s]>0)p.time[s]=old.time[s];
     const f=old.flags||{};
     for(const k of ['answered','correct','streak','best'])if(Number.isInteger(f[k])&&f[k]>0)p.flags[k]=f[k];
@@ -145,7 +145,8 @@ globalThis.lullProfile=(()=>{
       meter('Geology · plates, volcanoes, earthquakes, rocks and time spans studied',p.geology.length,t.geology,'Time here: '+duration(p.time.geology)),
       meter('Astronomy · planets, Sun, Moon and constellations studied',p.astronomy.length,t.astronomy,'Time here: '+duration(p.time.astronomy)),
       meter('Mathematics · surfaces, solids, conics and calculus ideas explored',p.mathematics.length,t.mathematics,'Time here: '+duration(p.time.mathematics)),
-      meter('History · empires and years explored',p.history.length,t.history,'Time here: '+duration(p.time.history))
+      meter('History · empires and years explored',p.history.length,t.history,'Time here: '+duration(p.time.history)),
+      meter('Economics · income years, trade routes and market changes explored',p.economics.length,t.economics,'Time here: '+duration(p.time.economics))
     );
     body.append(st);
 

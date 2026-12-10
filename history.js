@@ -38,7 +38,7 @@
   const PRECISION={1:'Approximate',2:'Moderately precise',3:'Fixed by international law'};
 
   function mount(api){
-    const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make(),D=globalThis.lullHistoryData;
+    const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make(),flatView=kit.flatView(),D=globalThis.lullHistoryData;
     const state={view:'map',index:D.years.findIndex(y=>y.year===200),lon:30,lat:25,zoom:1,idle:0,pick:null,empire:'Roman Empire',playing:false};
     let canvas=null,hits=[],size=[1,1],infoBox=null,timer=null,range=null,yearOut=null;
     const repaint=()=>api.repaint();
@@ -79,16 +79,20 @@
       (state.view==='map'?panelMap:panelTimeline)(panel);
       const hint=state.view==='map'?'World in '+yearText(D.years[state.index].year)+' · drag to turn, tap a country':'Empires through time · tap an empire';
       api.label(hint);
-      canvas=api.projection('station-view history',hint,(g,w,h)=>{
+      const FLAT=state.view==='timeline';if(state.view!==flatView.for){Object.assign(flatView,kit.flatView(),{for:state.view});}
+      canvas=api.projection('station-view history',hint,(g,w,h,t)=>{
+        size=[w,h];if(FLAT){g.save();g.translate(-w/2,-h/2);kit.flatPaint(g,w,h,t,renderer,flatView,(W,H,tt)=>(state.view==='map'?drawMap:drawTimeline)(W,H,tt));g.restore();return;}
         size=[w,h];renderer.begin(w,h,Math.min(2,devicePixelRatio||1));
         g.save();g.translate(-w/2,-h/2);const overlay=(state.view==='map'?drawMap:drawTimeline)(w,h);renderer.end();g.drawImage(renderer.canvas,0,0,w,h);overlay?.(g);g.restore();
       });
       canvas.tabIndex=0;
       const globe=state.view==='map';
+      const tapAt=(x,y)=>{let best=null;for(const hit of hits){if(hit.poly?hit.poly.some(p=>kit.inside(p,x,y)):Math.hypot(hit.x-x,hit.y-y)<hit.r){if(!best||hit.area<best.area)best=hit;}}best?.pick();};
+      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:tapAt,turn:null});return;}
       kit.gestures(canvas,{repaint,
         turn:globe?(dx,dy)=>{const k=60/(Math.min(...size)*.42*state.zoom);state.lon-=dx*k;state.lat=clamp(state.lat+dy*k,-80,80);state.idle=performance.now();}:null,
         zoom:globe?f=>{state.zoom=clamp(state.zoom*f,.7,5);state.idle=performance.now();}:null,
-        tap:(x,y)=>{let best=null;for(const hit of hits){if(hit.poly?hit.poly.some(p=>kit.inside(p,x,y)):Math.hypot(hit.x-x,hit.y-y)<hit.r){if(!best||hit.area<best.area)best=hit;}}best?.pick();}});
+        tap:tapAt});
     }
 
     // ---- World map through time ----
@@ -184,6 +188,10 @@
     // ---- Timeline of empires ----
     function panelTimeline(panel){
       panel.append(box('p','physics-guide','Twenty large empires on one time line, from 2050 BC to 1997. Long bars are not always the most powerful states; tap one to see it on the map.'));
+      const pick=box('select','');pick.setAttribute('aria-label','Choose an empire');
+      for(const x of EMPIRES)pick.append(new Option(x[0]+' · '+yearText(x[3])+' to '+yearText(x[4]),x[0]));
+      pick.value=state.empire;pick.onchange=()=>{state.empire=pick.value;api.fade(build);};
+      const l2=box('label','physics-range');l2.append(box('span','','Empire'),pick);panel.append(l2);
       infoBox=box('div','astro-info');panel.append(infoBox);
       const e=EMPIRES.find(x=>x[0]===state.empire)||EMPIRES[5];
       infoBox.replaceChildren(box('h3','astro-name',e[0]));

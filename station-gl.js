@@ -246,5 +246,34 @@ void main(){vec2 f=gl_FragCoord.xy/r;int k=int(vk+.5);float t=1.;
     return out;
   }
   function inside(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;}
-  return {make,gestures,labels,clip,inside};
+  // Flat diagrams (timelines, charts, cross-sections) sit on a solid board and can be zoomed and panned.
+  // view = {z, x, y}: zoom factor and pan offset in CSS pixels of the zoomed drawing.
+  const flatView=()=>({z:1,x:0,y:0});
+  function flatClamp(view,w,h){view.z=Math.max(1,Math.min(4,view.z));view.x=Math.max(0,Math.min(w*view.z-w,view.x));view.y=Math.max(0,Math.min(h*view.z-h,view.y));}
+  // Paints a flat diagram: draw(W, H, t) lays out the diagram at the zoomed size and returns an optional 2D overlay.
+  function flatPaint(g,w,h,t,renderer,view,draw){
+    flatClamp(view,w,h);
+    const pad=6,W=w*view.z,H=h*view.z;
+    g.save();g.beginPath();g.roundRect?g.roundRect(pad,pad,w-pad*2,h-pad*2,12):g.rect(pad,pad,w-pad*2,h-pad*2);
+    g.fillStyle='rgba(5,12,11,.9)';g.fill();g.strokeStyle='rgba(170,230,210,.28)';g.lineWidth=1;g.stroke();g.clip();
+    renderer.begin(W,H,Math.max(.5,Math.min(2,devicePixelRatio||1,4096/W,4096/H)));
+    g.translate(-view.x,-view.y);
+    const overlay=draw(W,H,t);renderer.end();g.drawImage(renderer.canvas,0,0,W,H);overlay?.(g);
+    g.restore();
+  }
+  // Gestures for a flat diagram: pinch, wheel and the zoom buttons zoom about the centre; dragging pans
+  // unless the station passes its own drag (turn). Taps are mapped back into diagram coordinates.
+  function flatGestures(c,view,{repaint,tap,turn}){
+    const size=()=>[c.clientWidth,c.clientHeight];
+    const zoomBy=f=>{const [w,h]=size(),cx=(view.x+w/2)/view.z,cy=(view.y+h/2)/view.z;view.z=Math.max(1,Math.min(4,view.z*f));view.x=cx*view.z-w/2;view.y=cy*view.z-h/2;flatClamp(view,w,h);};
+    gestures(c,{repaint,zoom:zoomBy,
+      turn:turn?(dx,dy)=>turn(dx/view.z,dy/view.z):(dx,dy)=>{view.x-=dx;view.y-=dy;flatClamp(view,...size());},
+      tap:tap?(x,y)=>tap(x+view.x,y+view.y):null});
+    const bar=document.createElement('div');bar.className='station-zoom';
+    for(const [text,label,act] of [['+','Zoom in',()=>zoomBy(1.4)],['−','Zoom out',()=>zoomBy(1/1.4)],['1:1','Reset zoom',()=>{view.z=1;view.x=0;view.y=0;}]]){
+      const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label',label);b.onclick=()=>{act();repaint();};bar.append(b);
+    }
+    c.parentElement?.append(bar);
+  }
+  return {make,gestures,labels,clip,inside,flatView,flatPaint,flatGestures};
 })();

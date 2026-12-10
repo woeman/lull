@@ -36,9 +36,13 @@ In [Mathematics](https://woeman.github.io/lull/#mathematics), turn surfaces such
 
 In [History](https://woeman.github.io/lull/#history), turn a globe of the world’s borders at 28 moments from 2000 BC to 2010, play them in sequence, or jump to one of twenty major empires; a timeline lines those empires up against each other. History opens a new Society group.
 
+In [Economics](https://woeman.github.io/lull/#economics), scrub a globe of income per person from 1820 to 2022 (Maddison Project Database via Our World in Data), follow seven historic and modern trade routes, and shift supply and demand in a market for coffee.
+
+Flat diagrams sit on a solid board with zoom buttons. The **Room** menu under the stations switches the ship’s room and can fade the ship artwork to *Faded* or *Plain*; the choice is saved on the device.
+
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
-Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics and history credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
+Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history and economics credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
 
 ## Development
 

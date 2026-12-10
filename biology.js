@@ -52,7 +52,7 @@
   const LEVELS=['Producers','Primary consumers','Secondary consumers','Tertiary consumers','Apex predator'];
 
   function mount(api){
-    const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make();
+    const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make(),flatView=kit.flatView();
     const state={view:'cell',cell:'animal',yaw:.6,pitch:-.35,zoom:1,idle:0,organelle:'Nucleus',offset:0,variant:false,bp:null,spin:true,species:'Sea otter',otters:true};
     let canvas=null,hits=[],size=[1,1],infoBox=null,dnaBox=null;
     const repaint=()=>api.repaint();
@@ -72,16 +72,20 @@
       const hint={cell:(state.cell==='animal'?'Animal':'Plant')+' cell · drag to turn, tap a part',dna:'DNA double helix · drag to turn, tap a base pair',eco:'Kelp forest · tap a species'}[state.view];
       api.label(hint);
       const draw={cell:drawCell,dna:drawDna,eco:drawEco}[state.view];
+      const FLAT=state.view==='eco';if(state.view!==flatView.for){Object.assign(flatView,kit.flatView(),{for:state.view});}
       canvas=api.projection('station-view biology',hint,(g,w,h,t)=>{
+        size=[w,h];if(FLAT){g.save();g.translate(-w/2,-h/2);kit.flatPaint(g,w,h,t,renderer,flatView,(W,H,tt)=>draw(W,H,tt));g.restore();return;}
         size=[w,h];renderer.begin(w,h,Math.min(2,devicePixelRatio||1));
         g.save();g.translate(-w/2,-h/2);const overlay=draw(w,h,t);renderer.end();g.drawImage(renderer.canvas,0,0,w,h);overlay?.(g);g.restore();
       });
       canvas.tabIndex=0;
       const rotates=state.view!=='eco';
+      const tapAt=(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd||(d===bd&&hit.z>best.z)){bd=d;best=hit;}}if(best&&bd<12)best.pick();};
+      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:tapAt,turn:null});return;}
       kit.gestures(canvas,{repaint,
         turn:rotates?(dx,dy)=>{state.yaw+=dx*.01;state.pitch=clamp(state.pitch+dy*.008,-1.3,1.3);state.idle=performance.now();}:null,
         zoom:rotates?f=>{state.zoom=clamp(state.zoom*f,.6,3);}:null,
-        tap:(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd||(d===bd&&hit.z>best.z)){bd=d;best=hit;}}if(best&&bd<12)best.pick();}});
+        tap:tapAt});
     }
     const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
     function camera(w,h,scale){
