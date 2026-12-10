@@ -34,6 +34,8 @@ In [Astronomy](https://woeman.github.io/lull/#astronomy), the Solar system orrer
 
 In [Mathematics](https://woeman.github.io/lull/#mathematics), turn surfaces such as the saddle and the monkey saddle with their level curves and a movable slice, inspect the five Platonic solids with their duals and Euler’s formula, tilt a plane through a double cone to cut a circle, ellipse, parabola or hyperbola, and see the derivative as a tangent slope and the integral as a Riemann sum. Mathematics sits in a new Reason group on the second row of the station bar.
 
+In [Philosophy](https://woeman.github.io/lull/#philosophy), travel a 3D time tunnel of 90 philosophers from Greek, Indian, Chinese, Islamic, Jewish, European, American and African traditions, linked by who learned from whom; compare the main answers to seven big questions; and try 23 famous thought experiments, from Plato's cave to the Chinese room.
+
 In [History](https://woeman.github.io/lull/#history), turn a globe of the world’s borders at 28 moments from 2000 BC to 2010, play them in sequence, or jump to one of twenty major empires; a timeline lines those empires up against each other. History opens a new Society group.
 
 In [Economics](https://woeman.github.io/lull/#economics), scrub a globe of income per person from 1820 to 2022 (Maddison Project Database via Our World in Data), follow seven historic and modern trade routes, and shift supply and demand in a market for coffee. A 3D time tunnel places 118 economists from Guan Zhong in ancient China to the present along a time axis, with each school of thought as a coloured lane and lines showing who influenced whom; tap anyone for their key work and main idea.
@@ -44,7 +46,7 @@ Flat diagrams sit on a solid board with zoom buttons. The **Room** menu under th
 
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
-Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history, economics and politics credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
+Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history, economics, politics and philosophy credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
 
 ## Development
 

@@ -43,7 +43,7 @@ try {
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
     await page.goto(base + '/index.html', { waitUntil: 'load' });
     const bays = await page.$$eval('.tab-bay', bays => bays.map(b => b.querySelector('.bay-label').textContent + ':' + [...b.querySelectorAll('[role=tab]')].map(t => t.dataset.mode).join(',')));
-    check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy') && bays[3].startsWith('Reason:mathematics') && bays[4].startsWith('Society:history,economics'), 'stations grouped by science: ' + bays.join(' | '));
+    check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy') && bays[3].startsWith('Reason:mathematics,philosophy') && bays[4].startsWith('Society:history,economics'), 'stations grouped by science: ' + bays.join(' | '));
     await page.focus('#tab-anatomy'); await page.keyboard.press('End'); await page.keyboard.press('ArrowRight');
     check(await page.evaluate("document.activeElement.id") === 'tab-anatomy', 'tab keys wrap across bays');
     await ctx.close();
@@ -213,6 +213,30 @@ try {
       check(await page.locator('.tunnel-legend [data-school="9"]').getAttribute('aria-pressed') === 'true', 'a school can be highlighted' + query);
       check(await page.evaluate("lullProfile.data.economics.length") >= 3, 'economics progress recorded' + query);
       check(errors.length === 0, 'no script errors in Economics' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Philosophy loads on first visit: philosophers tunnel, big questions, thought experiments, Progress.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
+      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      const early = loaded.has('philosophy-data.js');
+      await page.click('#tab-philosophy'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
+      check(!early && loaded.has('philosophy-data.js') && await page.evaluate("stationSession.webgl") === !query, 'philosophy loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      const info = () => page.locator('#dossier .astro-info').innerText();
+      await page.selectOption('select[data-thinker]', { label: 'Immanuel Kant' }); await page.waitForTimeout(300);
+      check(/Critique of Pure Reason/.test(await info()) && /Influenced by[\s\S]*David Hume/i.test(await info()), 'Kant shows key work and influences' + query);
+      await page.click('[data-philosophy="questions"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Compatibilism' }); await page.waitForTimeout(300);
+      check(/Are we free/i.test(await info()), 'big question card names its question' + query);
+      await page.click('#dossier .tunnel-links button:text-is("David Hume")'); await page.waitForTimeout(1200);
+      check((await page.locator('#dossier .astro-name').innerText()) === 'David Hume', 'answer card links into the philosophers tunnel' + query);
+      await page.click('[data-philosophy="experiments"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'The trolley problem' }); await page.waitForTimeout(300);
+      check(/Philippa Foot/.test(await info()), 'thought experiment shows where it comes from' + query);
+      check(await page.evaluate("lullProfile.data.philosophy.length") >= 3, 'philosophy progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Philosophy' + query + (errors.length ? ': ' + errors.join('; ') : ''));
       await ctx.close();
     }
   }
