@@ -80,9 +80,9 @@
   };
 
   function mount(api){
-    const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make();
+    const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make(),flatView=kit.flatView();
     const state={view:'surface',surface:'Saddle',slice:0,solid:'Dodecahedron',dual:false,tilt:30,offset:.6,fn:'x²',calc:'slope',x0:null,n:8,yaw:.7,pitch:-.45,zoom:1,idle:0};
-    let canvas=null,infoBox=null;
+    let canvas=null,infoBox=null,size=[1,1];
     const repaint=()=>api.repaint();
     // Projected points carry a depth in slot 2, which the renderer would read as alpha: pass x and y only.
     const strokes2d=list=>renderer.strokes(list.map(s=>({...s,points:s.points.map(p=>p&&[p[0],p[1]])})));
@@ -111,17 +111,21 @@
       const hint={surface:'Surface · drag to turn',solid:'Platonic solid · drag to turn',conic:'Double cone · drag to turn',calc:'Graph · drag to move the point'}[state.view];
       api.label(hint);
       const draw={surface:drawSurface,solid:drawSolid,conic:drawConic,calc:drawCalc}[state.view];
+      const FLAT=state.view==='calc';if(state.view!==flatView.for){Object.assign(flatView,kit.flatView(),{for:state.view});}
       canvas=api.projection('station-view mathematics',hint,(g,w,h,t)=>{
+        size=[w,h];if(FLAT){g.save();g.translate(-w/2,-h/2);kit.flatPaint(g,w,h,t,renderer,flatView,(W,H,tt)=>draw(W,H,tt));g.restore();return;}
         renderer.begin(w,h,Math.min(2,devicePixelRatio||1));
         g.save();g.translate(-w/2,-h/2);const overlay=draw(w,h,t);renderer.end();g.drawImage(renderer.canvas,0,0,w,h);overlay?.(g);g.restore();
       });
       canvas.tabIndex=0;
       const flat=state.view==='calc';
+      const tapAt=flat?(x)=>{const F=FUNCTIONS[state.fn],w=canvas.clientWidth*flatView.z;state.x0=clamp(F.range[0]+(x-w*.1)/(w*.8)*(F.range[1]-F.range[0]),F.range[0]+.05,F.range[1]-.05);syncCalc();repaint();}:null;
+      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:tapAt,turn:(dx)=>{const F=FUNCTIONS[state.fn],span=F.range[1]-F.range[0];state.x0=clamp(state.x0+dx*span/(canvas.clientWidth*.8),F.range[0]+.05,F.range[1]-.05);syncCalc();}});return;}
       kit.gestures(canvas,{repaint,
         turn:flat?(dx)=>{const F=FUNCTIONS[state.fn],span=F.range[1]-F.range[0];state.x0=clamp(state.x0+dx*span/(canvas.clientWidth*.8),F.range[0]+.05,F.range[1]-.05);syncCalc();}
           :(dx,dy)=>{state.yaw+=dx*.01;state.pitch=clamp(state.pitch+dy*.008,-1.4,1.4);state.idle=performance.now();},
         zoom:flat?null:f=>{state.zoom=clamp(state.zoom*f,.6,2.6);},
-        tap:flat?(x)=>{const F=FUNCTIONS[state.fn],w=canvas.clientWidth;state.x0=clamp(F.range[0]+(x-w*.1)/(w*.8)*(F.range[1]-F.range[0]),F.range[0]+.05,F.range[1]-.05);syncCalc();repaint();}:null});
+        tap:tapAt});
     }
     function camera(w,h,scale){
       if(!still()&&performance.now()-state.idle>5000)state.yaw+=.003;

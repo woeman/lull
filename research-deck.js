@@ -1170,7 +1170,8 @@ const lazyStations={
   geology:{name:'Geology',rail:'Survey',title:'Rocks and plates',total:92,loading:'Downloading plate maps and rock records.'},
   biology:{name:'Biology',rail:'Life sciences',title:'Cells, genes and ecosystems',total:29,loading:'Downloading cell models and specimens.'},
   mathematics:{name:'Mathematics',rail:'Mathematics',title:'Shapes, surfaces and change',total:16,loading:'Preparing surfaces and solids.'},
-  history:{name:'History',rail:'Society',title:'Empires and borders',total:48,loading:'Downloading historical maps.'}
+  history:{name:'History',rail:'Society',title:'Empires and borders',total:48,loading:'Downloading historical maps.'},
+  economics:{name:'Economics',rail:'Society',title:'Wealth, trade and markets',total:22,loading:'Downloading income data and trade routes.'}
 };
 let stationSession=null,stationRequest=0,stationPending=null;
 function renderLazyStation(){
@@ -4654,6 +4655,7 @@ function setStyle(style){
   document.documentElement.dataset.theme=style;
   roomMotion.setRoom(style);
   for(const card of styleCards) card.setAttribute('aria-pressed',String(card.dataset.style===style));
+  const current=document.querySelector('.room-current'),chosen=styleCards.find(card=>card.dataset.style===style);if(current&&chosen)current.textContent=chosen.textContent.trim();
   try {localStorage.setItem('lull-theme',style);} catch {}
 }
 let preferred='deck';
@@ -4661,8 +4663,17 @@ try {
   const saved=localStorage.getItem('lull-theme');
   if(styleCards.some(card=>card.dataset.style===saved)) preferred=saved;
 } catch {}
-for(const card of styleCards) card.onclick=()=>setStyle(card.dataset.style);
+for(const card of styleCards) card.onclick=()=>{setStyle(card.dataset.style);card.closest('details')?.removeAttribute('open');};
 setStyle(preferred);
+// Ship artwork: full, faded or plain. Fading dims the room painting and the themed panels around the stations.
+const quietButtons=[...document.querySelectorAll('[data-quiet]')];
+function setQuiet(level){
+  if(level==='full')delete document.documentElement.dataset.quiet;else document.documentElement.dataset.quiet=level;
+  for(const b of quietButtons)b.setAttribute('aria-pressed',String(b.dataset.quiet===level));
+  try {localStorage.setItem('lull.quiet',level);} catch {}
+}
+for(const b of quietButtons)b.onclick=()=>setQuiet(b.dataset.quiet);
+try {const q=localStorage.getItem('lull.quiet');setQuiet(['faded','plain'].includes(q)?q:'full');} catch {setQuiet('full');}
 newFlag();
 // Local receiver readings are simulated, rounded air wavelengths with an instrument uncertainty.
 const signalPeaks=[589.01,589.60],signalTolerance=.03;

@@ -128,7 +128,7 @@
   function unit(lon,lat){lon*=RAD;lat*=RAD;return [Math.cos(lat)*Math.cos(lon),Math.cos(lat)*Math.sin(lon),Math.sin(lat)];}
 
   function mount(api){
-    const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make(),D=globalThis.lullGeologyData;
+    const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make(),flatView=kit.flatView(),D=globalThis.lullGeologyData;
     const state={view:'plates',lon:-30,lat:20,zoom:1,idle:0,show:{boundaries:true,volcanoes:true,quakes:true},pick:null,layer:0,node:'igneous',process:null,period:null};
     let canvas=null,hits=[],size=[1,1],infoBox=null;
     const repaint=()=>api.repaint();
@@ -150,15 +150,19 @@
       const hint={plates:'Plate tectonics · drag to turn the globe',layers:'Grand Canyon · tap a layer',cycle:'Rock cycle · tap a rock or a process',time:'Geologic time · tap an eon or period'}[state.view];
       api.label(hint);
       const draw={plates:drawPlates,layers:drawLayers,cycle:drawCycle,time:drawTime}[state.view];
+      const FLAT=state.view!=='plates';if(state.view!==flatView.for){Object.assign(flatView,kit.flatView(),{for:state.view});}
       canvas=api.projection('station-view geology',hint,(g,w,h,t)=>{
+        size=[w,h];if(FLAT){g.save();g.translate(-w/2,-h/2);kit.flatPaint(g,w,h,t,renderer,flatView,(W,H,tt)=>draw(W,H,tt));g.restore();return;}
         size=[w,h];renderer.begin(w,h,Math.min(2,devicePixelRatio||1));
         g.save();g.translate(-w/2,-h/2);const overlay=draw(w,h,t);renderer.end();g.drawImage(renderer.canvas,0,0,w,h);overlay?.(g);g.restore();
       });
       canvas.tabIndex=0;
+      const tapAt=(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=hit.poly?(kit.inside(hit.poly,x,y)?-1:Infinity):Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd){bd=d;best=hit;}}if(best&&bd<14)best.pick();};
+      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:tapAt,turn:null});return;}
       kit.gestures(canvas,{repaint,
         turn:state.view==='plates'?(dx,dy)=>{const k=60/(Math.min(...size)*.42*state.zoom);state.lon-=dx*k;state.lat=clamp(state.lat+dy*k,-85,85);state.idle=performance.now();}:null,
         zoom:state.view==='plates'?f=>{state.zoom=clamp(state.zoom*f,.7,5);state.idle=performance.now();}:null,
-        tap:(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=hit.poly?(kit.inside(hit.poly,x,y)?-1:Infinity):Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd){bd=d;best=hit;}}if(best&&bd<14)best.pick();}});
+        tap:tapAt});
     }
 
     // ---- Plate tectonics ----
@@ -380,7 +384,7 @@
         labels.push([n.name,p[0],p[1]+R+13,state.node===k&&state.process===null]);
         return {x:p[0],y:p[1],r:R,kind:n.kind,color:n.color,light:[-.5,.6,.65],seed:k.length,spin:t*.08,tilt:k==='metamorphic'?.5:0,detail:k==='sedimentary'?.6:k==='metamorphic'?.2:0,glow:n.kind==='sun'?1.7:state.node===k&&state.process===null?1.3:1};});
       renderer.spheres(spheres);renderer.points(points);
-      return g=>kit.labels(g,labels,'600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace');
+      return g=>kit.labels(g,labels,'700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace',{chip:true});
     }
 
     // ---- Geologic time ----

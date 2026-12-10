@@ -633,3 +633,32 @@ html[data-ambient=paused] .film-grain,html[data-ambient=paused] .film-lift,html[
 .tab-bay[data-bay=reason],.tab-bay[data-bay=society]{flex:0 1 calc(var(--bay-size)*(100% - 24px)/7)}
 .bay-break+.tab-bay{margin-left:0;padding-left:0;border-left:0;box-shadow:none}
 @media(max-width:740px){.tab-bay[data-bay=reason],.tab-bay[data-bay=society]{flex:var(--bay-size) 1 1px}}
+/* Zoom buttons for flat station diagrams. */
+.station-zoom{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:4px}
+.station-zoom button{min-width:30px;height:28px;padding:0 8px;border:1px solid #7fa79a66;border-radius:4px;background:#07110fd9;color:#dff5ec;font:600 13px/1 var(--panel-mono),monospace;cursor:pointer}
+.station-zoom button:hover,.station-zoom button:focus-visible{border-color:#b9f0dc;color:#fff}
+/* Room switcher: a small menu instead of a strip of large cards. */
+.room-menu{display:flex;justify-content:flex-end;margin:8px 0 4px;position:relative;font:12px/1.2 var(--panel-mono),monospace;color:#cfc3a3}
+.room-menu summary{list-style:none;cursor:pointer;padding:5px 10px;border:1px solid #74695366;border-radius:4px;background:#121813cc;opacity:.75}
+.room-menu summary::-webkit-details-marker{display:none}
+.room-menu summary:hover,.room-menu[open] summary,.room-menu summary:focus-visible{opacity:1;border-color:#a99b7a}
+.room-menu-label{letter-spacing:.12em;text-transform:uppercase;font-size:10px;color:#9f957c}
+.room-menu summary:after{content:' ▾';color:#9f957c}
+.room-menu-panel{position:absolute;right:0;bottom:calc(100% + 6px);z-index:20;width:min(420px,92vw);padding:10px;border:1px solid #74695388;border-radius:6px;background:#121813f5;box-shadow:0 8px 24px #000a}
+.room-menu .deck-styles{display:grid;grid-template-columns:1fr;gap:4px;padding:0}
+.room-menu .style-card{grid-column:auto!important;flex-direction:row;align-items:center}
+.room-menu .style-card img{width:64px;aspect-ratio:1.8;flex:none}
+.room-menu .style-card span{min-height:0;padding:4px 10px;font-size:12px}
+.room-quiet{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #74695355}
+.room-quiet span{flex:1;letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:#9f957c}
+.room-quiet button{padding:5px 10px;border:1px solid #74695388;border-radius:3px;background:#1a211c;color:#dcc8a7;font:inherit;cursor:pointer}
+.room-quiet button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#222c24}
+/* Faded and plain ship artwork. The stations sit above the veil (the stage is z-index 2). */
+.scene-frame:before{content:'';position:absolute;inset:0;z-index:1;background:#050908;opacity:0;pointer-events:none;transition:opacity .4s}
+html[data-quiet=faded] .scene-frame:before{opacity:.84}
+html[data-quiet=plain] .scene-frame:before{opacity:.97}
+html[data-quiet] .ship{background-image:none!important;background-color:#141916!important;box-shadow:none!important}
+html[data-quiet] .tabs,html[data-quiet] .tabs button{background-image:none!important}
+html[data-quiet=plain] .tabs button{background:#1b221e!important;box-shadow:none!important}
+html[data-quiet=plain] .lab,html[data-quiet=plain] .screen{box-shadow:none!important}
+html[data-quiet=plain] body>.ship>header>*:not(a):not(button){opacity:.45}
