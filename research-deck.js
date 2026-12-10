@@ -872,7 +872,7 @@ function createEarthAtlas(){
 let subjectPainter=null,earthViewer=null,geographyMode='globe',lastProjectionTime=0;
 const clothImages=new Map();
 function dropProjection(){
-  endCalciumJourney();
+  endCalciumJourney();document.querySelector('.chem-magnifier')?.remove();
   clearTimeout(journeyTimer);subjectPainter=null;document.querySelector('.spectroscope')?.remove();
   if(earthViewer){earthViewer.dispose();earthViewer=null;}
 }
@@ -895,6 +895,8 @@ function fadeProjection(swap){
 }
 function sharedProjection(kind,label,paint){
   const stage=el('stage');
+  const magnified=['atom','compound','calcium-specimen'].includes(kind);
+  if(magnified)mountChemZoom();
   stage.innerHTML='<canvas role="img" class="subject-canvas '+kind+'"></canvas>';
   const c=stage.firstElementChild;c.setAttribute('aria-label',label);
   const g=c.getContext('2d'),mirror=document.querySelector('.holo-mirror'),silver=mirror.getContext('2d');
@@ -903,16 +905,17 @@ function sharedProjection(kind,label,paint){
     if(!w||!h)return;
     if(c.width!==Math.round(w*ratio)||c.height!==Math.round(h*ratio)){c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);}
     g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,w,h);
-    g.save();g.translate(w/2,h/2);paint(g,w,h,t);g.restore();
+    g.save();g.translate(w*(.5+(magnified?chemCamera.x:0)),h*(.5+(magnified?chemCamera.y:0)));paint(g,w,h,t,magnified?chemCamera.k:1);g.restore();
     const mw=Math.round(w);if(mirror.width!==mw||mirror.height!==30){mirror.width=mw;mirror.height=30;}
     silver.setTransform(1,0,0,-1,0,30);silver.clearRect(0,0,mw,30);silver.drawImage(c,0,0,mw,30);
   };
   subjectPainter(lastProjectionTime);
 }
 function atomProjection(symbol,name,shells,mass,expanded=false,outer=false){
+  useChemCamera(symbol+(expanded?' nucleus':' atom'));
   const cluster=nucleusCluster(shells.reduce((a,b)=>a+b,0),mass),orbit=[];
-  sharedProjection('atom',name+' atom with '+shells.join(', ')+' electrons by shell',(g,w,h,t)=>{
-    const size=Math.min(w*.40,h*.392),turn=t*2*Math.PI/76;
+  sharedProjection('atom',name+' atom with '+shells.join(', ')+' electrons by shell',(g,w,h,t,zoom)=>{
+    const size=Math.min(w*.40,h*.392)*zoom,turn=t*2*Math.PI/76;
     const dots=[];orbit.length=0;
     shells.forEach((count,i)=>{
       const r=size*(shells.length<=3?.54+.46*(i+1)/shells.length:.29+.71*i/(shells.length-1));
@@ -940,12 +943,13 @@ function atomProjection(symbol,name,shells,mass,expanded=false,outer=false){
     if(!expanded)dots.filter(p=>p[2]>=0).forEach(electron);
   });
   const canvas=el('stage').firstElementChild;
-  canvas.onclick=e=>{
-    const r=canvas.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
-    const radius=Math.min(r.width*.40,r.height*.392);
+  attachChemGestures(canvas,{tap:(px,py)=>{
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const x=px-chemCamera.x*w,y=py-chemCamera.y*h;
+    const radius=Math.min(w*.40,h*.392)*chemCamera.k;
     if(Math.hypot(x,y)<=Math.max(22,radius*(expanded?.82:.24))){selectChemPanel('nucleus',true);return;}
     if(orbit.some(p=>Math.hypot(p[0]-x,p[1]-y)<18))selectChemPanel('bonding');
-  };
+  }});
 }
 function flagProjection(flag,anonymous){
   const {ratio,name}=flag;
@@ -1686,10 +1690,11 @@ for(const [a,b,name] of [['Na','Cl','Sodium chloride'],['K','Cl','Potassium chlo
 }
 const specimenColors={H:'#d8ece5',C:'#738f94',O:'#dc8071',N:'#809fd4',S:'#d9b467',Cl:'#8bc19a',F:'#8fd2bb',Br:'#c58e73',I:'#b299cf',Na:'#be9bd4',K:'#bf99bd',Ca:'#b6c98c',Si:'#b7aba0'};
 function projectCompound(spec){
-  let yaw=.25,pitch=.18,last=null;
+  useChemCamera('compound '+spec.name);
+  let yaw=.25,pitch=.18;
   const extent=Math.max(...spec.atoms.map(([,x,y,z])=>Math.hypot(x,y,z)));
-  sharedProjection('compound',spec.name+' · '+spec.formula,(g,w,h,t)=>{
-    const scale=Math.min(h*.34,w*.33)/(extent+.28),a=yaw+.18*Math.sin(t/12)+t*.055;
+  sharedProjection('compound',spec.name+' · '+spec.formula,(g,w,h,t,zoom)=>{
+    const scale=Math.min(h*.34,w*.33)*zoom/(extent+.28),a=yaw+.18*Math.sin(t/12)+t*.055;
     const points=spec.atoms.map(([symbol,x,y,z])=>{
       const d=z*Math.cos(a)-x*Math.sin(a);
       const depth=y*Math.sin(pitch)+d*Math.cos(pitch);
@@ -1719,10 +1724,9 @@ function projectCompound(spec){
     }
   });
   const c=el('stage').firstElementChild;
-  c.onpointerdown=e=>{if(!e.isPrimary)return;c.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY];};
-  c.onpointermove=e=>{if(!last||!e.isPrimary)return;yaw+=(e.clientX-last[0])*.015;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-last[1])*.015));last=[e.clientX,e.clientY];subjectPainter(lastProjectionTime);};
-  c.onlostpointercapture=()=>{last=null;};c.tabIndex=0;
-  c.onkeydown=e=>{const turn={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(turn){e.preventDefault();yaw+=turn[0];pitch+=turn[1];subjectPainter(lastProjectionTime);}};
+  attachChemGestures(c,{turn:(dx,dy)=>{
+    yaw+=dx*.015;pitch=Math.max(-1.5,Math.min(1.5,pitch+dy*.015));subjectPainter(lastProjectionTime);
+  },home:()=>{yaw=.25;pitch=.18;subjectPainter(lastProjectionTime);}});
 }
 
 const nucleonSites=[];
@@ -1899,6 +1903,7 @@ function endCalciumJourney(){
   el('lab').classList.remove('is-calcium-journey');
 }
 function projectCalciumStop(stop){
+  useChemCamera('scale '+stop.name);
   const entry=stop.mesh?anatomyByName.get(stop.mesh):null;
   const label=el('screen-label');
   label.replaceChildren(document.createTextNode(stop.name));
@@ -1907,11 +1912,15 @@ function projectCalciumStop(stop){
   bar.setAttribute('aria-hidden','true');
   scaleReadout.append(bar,stop.bar+(entry?' · approx.':' · schematic'));
   label.append(scaleReadout);
-  let yaw=.38,pitch=.42,dirty=true,lastWidth,lastHeight,drag=null;
-  sharedProjection('calcium-specimen',stop.name+'. Drag or use arrow keys to rotate. Home resets the view.',(g,w,h)=>{
+  let yaw=.38,pitch=.42,dirty=true,lastWidth,lastHeight,lastCameraRevision;
+  sharedProjection('calcium-specimen',stop.name+'. Drag or use arrow keys to rotate. Home resets the view.',(g,w,h,t,magnification)=>{
     const size=Math.min(w*.49,h*.70);
-    const scale=size/(entry?.span||stop.span);
-    bar.style.width=stop.length*scale+'px';
+    const scale=size*magnification/(entry?.span||stop.span);
+    let length=stop.length;
+    while(length*scale>Math.min(100,w*.25))length/=2;
+    const units=stop.bar.split(' ')[1],caption=length+' '+units+(entry?' · approx.':' · schematic');
+    if(scaleReadout.lastChild.textContent!==caption)scaleReadout.lastChild.textContent=caption;
+    bar.style.width=length*scale+'px';
     if(entry){
       calciumProjector??=makeAtlasProjector([anatomyByName.get('Left upper central incisor'),anatomyByName.get('Mandible')]);
       const width=g.canvas.width,height=g.canvas.height;
@@ -1929,8 +1938,8 @@ function projectCalciumStop(stop){
   const canvas=el('stage').firstElementChild;
   const paint=subjectPainter;
   subjectPainter=t=>{
-    if(!dirty&&lastWidth===canvas.clientWidth&&lastHeight===canvas.clientHeight)return;
-    lastWidth=canvas.clientWidth;lastHeight=canvas.clientHeight;dirty=false;
+    if(!dirty&&lastWidth===canvas.clientWidth&&lastHeight===canvas.clientHeight&&lastCameraRevision===chemCamera.revision)return;
+    lastWidth=canvas.clientWidth;lastHeight=canvas.clientHeight;lastCameraRevision=chemCamera.revision;dirty=false;
     paint(t);
   };
   canvas.tabIndex=0;
@@ -1938,24 +1947,8 @@ function projectCalciumStop(stop){
     pitch=Math.max(-1.4,Math.min(1.4,pitch));
     dirty=true;subjectPainter(lastProjectionTime);
   }
-  canvas.onpointerdown=event=>{
-    if(!event.isPrimary||event.button!==0)return;
-    canvas.setPointerCapture(event.pointerId);
-    drag=[event.clientX,event.clientY];
-  };
-  canvas.onpointermove=event=>{
-    if(!drag||!event.isPrimary)return;
-    yaw+=(event.clientX-drag[0])*.012;pitch+=(event.clientY-drag[1])*.012;
-    drag=[event.clientX,event.clientY];redraw();
-  };
-  canvas.onlostpointercapture=()=>{drag=null;};
-  canvas.onkeydown=event=>{
-    const movement={ArrowLeft:[-.14,0],ArrowRight:[.14,0],ArrowUp:[0,-.14],ArrowDown:[0,.14]}[event.key];
-    if(movement){yaw+=movement[0];pitch+=movement[1];}
-    else if(event.key==='Home'){yaw=.38;pitch=.42;}
-    else return;
-    event.preventDefault();redraw();
-  };
+  attachChemGestures(canvas,{turn:(dx,dy)=>{yaw+=dx*.012;pitch+=dy*.012;redraw();},
+    home:()=>{yaw=.38;pitch=.42;redraw();}});
 }
 
 function mountCalciumJourney(content){
@@ -3253,6 +3246,137 @@ function makeRoomMotion(){
   return {setRoom,refresh:draw};
 }
 
+// A single viewport for the deck keeps module tabs and exit reachable on phones.
+function installDeckDisplay(){
+  const deck=document.querySelector('.console'),button=document.querySelector('.display-toggle');
+  const root=document.documentElement,siblings=Array.from(deck.parentElement.children).filter(n=>n!==deck);
+  let active=false,native=false,pending=false,oldScroll=0,inerted=[];
+  const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  function show(){
+    oldScroll=window.scrollY;active=true;root.classList.add('deck-expanded');deck.scrollTop=0;
+    inerted=siblings.filter(n=>!n.inert);for(const n of inerted)n.inert=true;
+    button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Exit fullscreen');
+    button.title='Exit fullscreen';button.lastElementChild.textContent='Exit fullscreen';
+  }
+  function restore(){
+    if(!active)return;active=native=false;root.classList.remove('deck-expanded');
+    for(const n of inerted)n.inert=false;inerted=[];
+    button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Fullscreen');
+    button.title='Fullscreen';button.lastElementChild.textContent='Fullscreen';
+    button.focus({preventScroll:true});window.scrollTo(0,oldScroll);
+  }
+  async function leave(){
+    const exit=document.exitFullscreen||document.webkitExitFullscreen;
+    if(native&&fullscreenElement()&&exit){
+      try{await exit.call(document);}catch{if(fullscreenElement())return;}
+    }
+    restore();
+  }
+  button.onclick=async()=>{
+    if(pending)return;
+    if(active){await leave();return;}
+    const request=root.requestFullscreen||root.webkitRequestFullscreen;
+    if(!request||document.fullscreenEnabled===false){show();return;}
+    pending=true;
+    try{
+      const transition=request.call(root);
+      show();await transition;native=!!fullscreenElement();
+    }catch{if(!active)show();}
+    finally{pending=false;}
+  };
+  function sync(){if(fullscreenElement()===root)native=true;else if(native)restore();}
+  document.addEventListener('fullscreenchange',sync);
+  document.addEventListener('webkitfullscreenchange',sync);
+  document.addEventListener('keydown',e=>{
+    if(active&&e.key==='Escape'&&!document.querySelector('dialog[open]')){e.preventDefault();leave();}
+  });
+}
+
+const chemCamera={key:null,k:1,x:0,y:0,revision:0};
+const chemZoomMin=.5,chemZoomMax=8;
+function reportChemZoom(){
+  const bar=document.querySelector('.chem-magnifier');if(!bar)return;
+  const label=Number(chemCamera.k.toFixed(2))+'×';
+  bar.querySelector('output').textContent=label;
+  bar.querySelector('[data-mag="fit"]').setAttribute('aria-label','Reset chemistry zoom, currently '+label);
+  bar.querySelector('[data-mag="out"]').disabled=chemCamera.k<=chemZoomMin;
+  bar.querySelector('[data-mag="in"]').disabled=chemCamera.k>=chemZoomMax;
+}
+function useChemCamera(key){
+  if(chemCamera.key!==key)Object.assign(chemCamera,{key,k:1,x:0,y:0,revision:chemCamera.revision+1});
+  reportChemZoom();
+}
+function changeChemView(canvas,next,from=[0,0],to=from){
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const c=chemCamera,k=Math.min(chemZoomMax,Math.max(chemZoomMin,next)),ratio=k/c.k;
+  const limit=Math.max(0,(k-1)/2);
+  function shift(old,size,a,b){return Math.max(-limit,Math.min(limit,(b-(a-old*size)*ratio)/size));}
+  c.x=shift(c.x,w,from[0],to[0]);c.y=shift(c.y,h,from[1],to[1]);c.k=k;c.revision++;
+  reportChemZoom();subjectPainter?.(lastProjectionTime);
+}
+function mountChemZoom(){
+  let bar=document.querySelector('.chem-magnifier');
+  if(bar)return;
+  bar=box('div','chem-magnifier');bar.setAttribute('role','group');bar.setAttribute('aria-label','Chemistry magnification');
+  for(const [key,text,label] of [['out','−','Zoom out chemistry'],['fit','','Reset chemistry zoom'],['in','+','Zoom in chemistry']]){
+    const b=action(text,()=>{
+      const c=el('stage').querySelector('canvas');if(!c)return;
+      changeChemView(c,key==='fit'?1:chemCamera.k*(key==='in'?1.25:.8));
+    },'magnify-key');b.dataset.mag=key;b.title=label;b.setAttribute('aria-label',label);
+    if(key==='fit')b.append(box('output','', '1×'));bar.append(b);
+  }
+  document.querySelector('.screen').append(bar);reportChemZoom();
+}
+function attachChemGestures(canvas,{tap,turn,home}={}){
+  canvas.tabIndex=0;
+  const points=new Map();let start=null,moved=false,multi=false;
+  function position(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2];}
+  function pair(){
+    const [a,b]=points.values();
+    return {mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],gap:Math.hypot(b[0]-a[0],b[1]-a[1])};
+  }
+  canvas.onpointerdown=e=>{
+    if(e.button!==0||points.size>=2)return;
+    const p=position(e);canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,p);
+    if(points.size===1){start=p;moved=multi=false;}else multi=true;
+  };
+  canvas.onpointermove=e=>{
+    const old=points.get(e.pointerId);if(!old)return;
+    const p=position(e),previous=points.size===2?pair():null;points.set(e.pointerId,p);
+    if(previous){
+      const now=pair();if(previous.gap>1&&now.gap>1)changeChemView(canvas,chemCamera.k*now.gap/previous.gap,previous.mid,now.mid);
+    }else if(!multi){
+      if(!moved&&Math.hypot(p[0]-start[0],p[1]-start[1])<4)return;
+      const base=moved?old:start;moved=true;
+      if(turn)turn(p[0]-base[0],p[1]-base[1]);
+      else if(chemCamera.k>1)changeChemView(canvas,chemCamera.k,base,p);
+    }
+  };
+  canvas.onpointerup=e=>{
+    if(!points.delete(e.pointerId))return;
+    if(!points.size&&!multi&&!moved&&tap)tap(...position(e));
+  };
+  canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(points.delete(e.pointerId))multi=true;};
+  canvas.addEventListener('wheel',e=>{
+    if(!e.deltaY)return;e.preventDefault();
+    const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);
+    changeChemView(canvas,chemCamera.k*Math.exp(Math.max(-1,Math.min(1,-delta*.002))),position(e));
+  },{passive:false});
+  canvas.onkeydown=e=>{
+    const k=e.key;
+    if(['+','=','-','0'].includes(k))changeChemView(canvas,k==='0'?1:chemCamera.k*(k==='-'?.8:1.25));
+    else if(k==='Home'){changeChemView(canvas,1);home?.();}
+    else if(k==='Enter'&&tap)tap(chemCamera.x*canvas.clientWidth,chemCamera.y*canvas.clientHeight);
+    else{
+      const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[k];
+      if(!d)return;
+      if(turn)turn(...d);else changeChemView(canvas,chemCamera.k,[0,0],d);
+    }
+    e.preventDefault();
+  };
+}
+
+installDeckDisplay();
 const roomMotion=makeRoomMotion();
 const styleCards=[...document.querySelectorAll('[data-style]')];
 function setStyle(style){
