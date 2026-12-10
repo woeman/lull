@@ -588,3 +588,19 @@ html[data-ambient=paused] .film-grain,html[data-ambient=paused] .film-lift,html[
 .profile-note{margin:0;font-size:12px}
 .profile-page .field-save{color:#cabd9c;min-height:1.3em}
 @media(max-width:680px){.field-journal-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-elements span{font-size:0}}
+
+/* Station bays: the sciences are grouped as Life, Matter & Energy and Earth & Space. */
+.console-head .tabs{display:flex;align-items:stretch;gap:0}
+.tab-bay{display:flex;flex-direction:column;flex:var(--bay-size,1) 1 0;min-width:0;gap:3px}
+.tab-bay+.tab-bay{margin-left:6px;padding-left:6px;border-left:1px solid #88684966;box-shadow:inset 1px 0 #00000059}
+.console-head .tabs .bay-label{display:flex;align-items:center;gap:7px;min-width:0;padding:1px 2px 0;font:600 9px/1.25 var(--panel-mono);letter-spacing:.2em;text-transform:uppercase;color:#b5a785;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.console-head .tabs .bay-label:after{content:'';flex:1;min-width:8px;height:1px;background:linear-gradient(90deg,#a4906a8c,#a4906a00)}
+.console-head .tab-bay:has([aria-selected=true]) .bay-label{color:#ccffeb;text-shadow:0 0 6px #7cffbf55}
+.bay-tabs{display:flex;flex:1;gap:3px;min-width:0}
+.bay-tabs button{flex:1 1 0;min-width:0}
+@media(max-width:740px){.tab-bay+.tab-bay{margin-left:4px;padding-left:4px}.console-head .tabs .bay-label{font-size:8px;letter-spacing:.14em}}
+@media(max-width:500px){
+.console-head .tabs{display:flex;flex-wrap:wrap;row-gap:4px}
+.tab-bay[data-bay=earth]{flex-basis:100%;margin-left:0;padding-left:0;border-left:0;box-shadow:none}
+.console-head .tabs .bay-label{font-size:7.5px;letter-spacing:.12em;gap:5px}
+}

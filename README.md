@@ -2,6 +2,8 @@
 
 [Open the research deck](https://woeman.github.io/lull/) · [Open the Bookshelf](https://woeman.github.io/lull/bookshelf.html)
 
+The stations are grouped by science: **Life** (Anatomy), **Matter & Energy** (Chemistry, Physics) and **Earth & Space** (Geography).
+
 Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and eight physics benches. Five illustrated rooms share a single projection deck.
 
 On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and the anatomy atlas (about 25 MB). The Earth atlas (about 30 MB, plus about 30 MB of regional boundaries as you zoom in) downloads the first time you open the globe, and realistic specimens are fetched in small groups of up to about 2 MB as you explore. Everything the deck has loaded is kept for offline use, so stations you have visited keep working without a connection. You can also add LULL to your home screen as an app. The separate Bookshelf is a much smaller entry point.
