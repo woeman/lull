@@ -368,3 +368,52 @@ header:before,header:after{max-width:250px;height:9px;opacity:.75;border:0;backg
 .shelf-book:focus-visible,.cabinet-exit:focus-visible,.shelf-port:focus-visible{outline:3px solid #bcf7da;outline-offset:3px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.shelf-book{transition:transform .23s ease,filter .23s ease}.shelf-book:hover{transform:translateY(-6px) rotate(-1deg);filter:brightness(1.12)}}
 @media(max-width:620px){.shelf-port{padding:0 9px;min-width:40px}.shelf-port span{display:none}.cabinet-dialog{width:94vw}.cabinet-books{grid-template-columns:1fr;gap:9px;padding:9px 8px 12px}.shelf-book{aspect-ratio:auto;min-height:89px;justify-content:center;padding:13px 34px 12px 64px;border-left-width:5px;box-shadow:2px -1px #aa976c,4px -2px #756749,4px 4px 5px #0007}.shelf-book:before{background-image:linear-gradient(90deg,var(--leather) 24%,transparent 120%),var(--cover);background-position:center,center 44%}.shelf-book:after{inset:5px 4px 5px 6px}.shelf-mark{width:32px;height:32px;left:18px;top:50%;transform:translateY(-50%)}.shelf-title{font-size:27px}.shelf-kind{margin:0 0 4px;font-size:9px}.shelf-arrow{position:absolute;right:14px;top:50%;margin:-8px 0 0}.cabinet-kicker{font-size:9px}.cabinet-top{align-items:center}.cabinet-exit{padding:8px}}
+
+/* Calcium scale journey */
+.calcium-launch{width:100%;min-height:44px;margin-bottom:8px}
+.calcium-dial{padding:0 5px 4px;margin:0;border:1px solid #8c7653;min-width:0;background:#132522}
+.calcium-dial legend{margin-inline:auto;padding:0 .55em;color:#f5d9a7;font:14px var(--panel-mono),monospace}
+.calcium-detents{position:relative;height:126px;margin-inline:auto;width:min(100%,230px)}
+.calcium-knob,.calcium-detent{position:absolute;left:50%;bottom:0}
+.calcium-knob{
+  width:65px;height:65px;border:2px solid #ddba7b;border-radius:50%;
+  transform:translateX(-50%) rotate(var(--turn, -80deg));
+  background:radial-gradient(circle,#8c6437 42%,transparent 43%),repeating-conic-gradient(#b28a53 0deg 7deg,#72512d 7deg 10deg);
+  box-shadow:inset 0 0 0 4px #4f3727,0 4px 8px #000a;
+}
+.calcium-knob::after{
+  content:'';position:absolute;left:calc(50% - 2px);top:5px;width:4px;height:16px;
+  background:#fff1c9;border-radius:2px;box-shadow:0 0 5px #fff1c972;
+}
+.calcium-detent{
+  display:grid;place-items:center;width:44px;height:44px;
+  transform:translate(-50%,-10.5px) rotate(var(--angle)) translateY(-70px) rotate(calc(-1 * var(--angle)));
+  cursor:pointer;
+}
+.calcium-detent input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.calcium-detent span{
+  display:grid;place-items:center;width:32px;height:32px;pointer-events:none;
+  border:1px solid #a98b5d;border-radius:50%;background:#29352d;color:#ffe4b4;
+  font:14px var(--panel-mono),monospace;
+}
+.calcium-detent input:checked + span{background:#ead19f;color:#252017;border-color:#fff1c9;font-weight:bold}
+.calcium-detent input:focus-visible + span{outline:2px solid #fff;outline-offset:3px}
+.calcium-stop h3{margin:12px 0 2px;color:#f1d6af;font:20px/1.2 var(--serif)}
+.calcium-stop p,.calcium-source{margin:5px 0}
+.calcium-stop .calcium-dimension{color:#f4d9a9}
+.calcium-specimen{touch-action:none;cursor:grab;outline-offset:-4px;filter:drop-shadow(0 0 4px #83cfbd65)}
+.calcium-specimen:active{cursor:grabbing}
+.calcium-specimen:focus-visible{outline:2px solid #fff1c9}
+.calcium-scale-readout{display:flex;align-items:center;gap:8px}
+.calcium-scale-bar{display:block;height:7px;border:1px solid currentColor;border-top:0;box-sizing:border-box}
+@media(max-width:740px){
+  .lab.is-calcium-journey .dossier{grid-row:2}
+  .lab.is-calcium-journey .rail{grid-row:3}
+}
+.is-calcium-journey .dossier > .eyebrow,.is-calcium-journey .dossier > h2,.is-calcium-journey .chem-identity{display:none}
+.is-calcium-journey .chem-tabs{margin:10px 0 0}
+@media(min-width:741px){
+  .lab.is-calcium-journey{grid-template-rows:minmax(0,1fr) clamp(135px,21svh,190px)}
+  .lab.is-calcium-journey .dossier{grid-row:1}
+  .lab.is-calcium-journey .rail{grid-row:2;overflow:auto}
+}
