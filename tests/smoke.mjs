@@ -58,6 +58,23 @@ try {
     check(true, 'retry after a failed atlas download');
     await ctx.close();
   }
+  { // The Progress page records study and counts investigations saved before it existed.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+    await ctx.addInitScript(() => { if (!localStorage.getItem('lull.field.noon-shadow')) localStorage.setItem('lull.field.noon-shadow', '{"complete":true}'); });
+    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    await page.click('#tab-chemistry'); await page.waitForTimeout(800);
+    await page.selectOption('#element-select', '10'); await page.waitForTimeout(500);
+    await page.click('.field-journal-port'); await page.click('[data-field="journal-progress"]');
+    const text = await page.locator('.field-journal').innerText();
+    check(/elements studied\s*2 \/ 118/.test(text), 'progress counts studied elements');
+    check(/Investigations filed\s*1 \/ 9/.test(text), 'progress counts an investigation filed before tracking');
+    await page.locator('.profile-recent .field-file', { hasText: 'Sodium' }).click(); await page.waitForTimeout(500);
+    check(await page.evaluate("mode") === 'chemistry' && (await page.locator('#element-select').inputValue()) === '10', 'recently explored link returns to the element');
+    await page.reload({ waitUntil: 'load' });
+    check(await page.evaluate("JSON.parse(localStorage.getItem('lull.profile')).element.includes('Na')"), 'profile survives a reload');
+    check(errors.length === 0, 'no script errors on the Progress page' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
   { // After one visit the deck and the atlas work offline.
     const ctx = await browser.newContext(), page = await ctx.newPage(), errors = watch(page);
     await page.goto(base + '/', { waitUntil: 'load' });
