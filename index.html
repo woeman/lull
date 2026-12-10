@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="LULL">
-<link rel="stylesheet" href="research-deck.css?v=f524a44c99d5">
+<link rel="stylesheet" href="research-deck.css?v=06a5756bd592">
 </head>
 <body>
 <div class="ship">
@@ -40,7 +40,7 @@
 <button class="display-toggle" type="button" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg><span>Fullscreen</span></button></div>
   <section id="lab" class="lab" role="tabpanel" aria-labelledby="tab-anatomy">
     <div class="rail"><div class="eyebrow" id="control-label"></div><h2 id="control-title"></h2><div class="controls" id="controls"></div></div>
-    <div class="screen"><div class="readout screen-label" id="screen-label"></div><div class="scene-frame"><canvas class="room-motion" aria-hidden="true"></canvas><canvas class="projection-optics" aria-hidden="true"></canvas><canvas class="holo-mirror" aria-hidden="true"></canvas><div class="stage" id="stage"></div></div><div class="room-controls"><button type="button" class="room-framing" aria-pressed="false">Wide view</button><button type="button" class="motion-toggle">Pause motion</button></div></div>
+    <div class="screen"><div class="readout screen-label" id="screen-label"></div><div class="scene-frame"><canvas class="room-motion" aria-hidden="true"></canvas><canvas class="projection-optics" aria-hidden="true"></canvas><canvas class="holo-mirror" aria-hidden="true"></canvas><div class="film-grade" aria-hidden="true"></div><div class="film-lift" aria-hidden="true"></div><div class="film-leak" aria-hidden="true"></div><div class="film-grain" aria-hidden="true"></div><div class="stage" id="stage"></div></div><div class="room-controls"><button type="button" class="room-framing" aria-pressed="false">Wide view</button><button type="button" class="motion-toggle">Pause motion</button></div></div>
     <article class="dossier" id="dossier"></article>
   </section>
 </main>
@@ -86,7 +86,7 @@ function loadDataGroup(name){
 </script>
 <script src="flags-and-profiles.js?v=9b7040c88ac2"></script>
 <script src="human-atlas.js?v=675fa6a9869c"></script>
-<script src="research-deck.js?v=a54b9fbb783c"></script>
+<script src="research-deck.js?v=1e0f640ccdd0"></script>
 <script>
 // Offline support: the service worker keeps a copy of every file the deck has loaded.
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
