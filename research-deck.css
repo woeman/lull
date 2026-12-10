@@ -464,3 +464,30 @@ header:before,header:after{max-width:250px;height:9px;opacity:.75;border:0;backg
   .deck-expanded .lab[aria-labelledby="tab-physics"] .screen{--view-height:calc(100dvh - 130px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:500px){.console-head .tabs button{flex-direction:column;gap:2px;padding:4px 1px;letter-spacing:0;min-width:0}.console-head .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0}.console-head .tabs button .module-icon{width:14px;height:14px}}
+/* A field envelope, enamel receiver keys and an ivory paper observation slip. */
+.signal-entry{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:7px 10px;color:#f2d7a6;border:1px solid #ab895b;border-radius:2px;text-align:left;cursor:pointer;background:linear-gradient(101deg,#43372be8,#272a23e6 40%,#363125ee),var(--patina) center/245px;box-shadow:inset 0 0 0 2px #171e19,0 2px 5px #0005}
+.signal-entry-lines{width:30px;height:32px;flex:none;background:linear-gradient(90deg,transparent 0 40%,#9a7045 41%,#ffe0a2 45%,#bc8e54 50%,transparent 55% 64%,#e5ba76 69%,transparent 74%),#151e1b;border-inline:1px solid #77684a}
+.signal-entry-copy{display:grid;gap:2px;flex:1}.signal-entry-copy small,.signal-date,.signal-tested,.signal-progress,.signal-peak small,.signal-field,.signal-rack legend{font:10px/1.4 var(--panel-mono),monospace;letter-spacing:.045em}
+.signal-entry-copy small,.signal-date{letter-spacing:.12em;text-transform:uppercase}.signal-entry-copy strong{font:italic 20px/1.05 var(--serif),Georgia,serif}.signal-arrow{font-size:20px;color:#dfb777}
+.dossier:has(.signal-record)>h2{font:normal clamp(29px,2.8vw,43px)/1.02 var(--serif),Georgia,serif;letter-spacing:-.025em;color:#f2dbb3;margin:5px 0 13px}
+.signal-record{gap:12px;color:#e8e2cb;min-width:0}
+.signal-progress{display:flex;list-style:none;padding:0;margin:0 0 2px;color:#afb4a4;gap:4px}
+.signal-progress li{flex:1;padding-top:4px;min-width:0;border-top:2px solid #556356}
+.signal-progress li.done{border-color:#93b59d;color:#c2d4b5}.signal-progress li[aria-current]{border-color:#e4b46c;color:#f5d395}
+.signal-subtitle{font:italic 25px/1.15 var(--serif),Georgia,serif;color:#eccb93;margin:3px 0 -5px}.signal-prose{font:16px/1.45 var(--serif),Georgia,serif;color:#e1dfc9}
+.signal-record button,.signal-chem-return{min-height:44px;cursor:pointer;touch-action:manipulation}
+.signal-primary,.signal-secondary,.signal-peak,.signal-lamp,.signal-exit{border-radius:2px;padding:7px 10px;font:13px/1.25 var(--panel-mono),monospace}
+.signal-primary{background:linear-gradient(112deg,#e5ca91,#c7a673 77%,#c0a77c);border:1px solid #ecd7a9;color:#202920;box-shadow:inset 0 0 0 2px #b399705c,0 2px 4px #10151088}
+.signal-secondary,.signal-peak,.signal-lamp{background:linear-gradient(115deg,#33413a,#202e29);color:#dce2c8;border:1px solid #84917c}
+.signal-record button:disabled{opacity:.53;cursor:default}.signal-exit{color:#c8c8ad;border:0;border-top:1px solid #94806155;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.signal-observations{display:flex;gap:7px}.signal-peak{display:grid;flex:1;text-align:left;gap:4px;min-width:0}.signal-peak strong{font:15px/1.2 var(--panel-mono),monospace;color:#f3d7a1}.signal-peak[aria-pressed=true]{border-color:#cea56b;background:#393a2b}
+.signal-rack{margin:0;padding:5px 0 0;border:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.signal-rack legend,.signal-field{color:#dbd9be}.signal-lamp{padding:5px 1px;display:grid;place-items:center;gap:2px}.signal-lamp b{font:20px/1.1 var(--serif),Georgia,serif;color:#cdebd2}.signal-lamp small{font-size:9px}.signal-lamp[aria-pressed=true]{border-color:#c9aa79;box-shadow:inset 0 -2px #e4c38a}
+.signal-tested{color:#c4c6ac}.signal-result:not(:empty),.signal-validation:not(:empty){display:grid;gap:4px;border-left:2px solid #c8ab74;padding:6px 9px;background:#0a201c70;font-size:13px}.signal-validation:empty{display:none}.signal-result b{color:#efd59f}
+.signal-field{display:grid;gap:4px;font-size:12px}.signal-field select,.signal-field textarea{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid #86907c;background:#152623;color:#f0ebd9;padding:7px;border-radius:2px;font:15px var(--serif),Georgia,serif}.signal-field textarea{resize:vertical}
+.signal-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.signal-sheet{background:linear-gradient(116deg,#eee2bded,#d7c699f5),var(--patina) center/170px;color:#343b31;padding:14px 13px 12px;box-shadow:0 2px 6px #07120e88;border-top:3px double #806e4f}
+.signal-sheet h3{font:italic 26px/1.1 var(--serif),Georgia,serif;color:#3b4738;margin:5px 0 8px}.signal-sheet p,.signal-sheet blockquote{font:15px/1.4 var(--serif),Georgia,serif}.signal-sheet blockquote{white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0;border-left:2px solid #8c7855;padding-left:8px}
+.signal-sheet a{color:#374f42;font:11px var(--panel-mono),monospace}.signal-table{border-collapse:collapse;width:100%;margin:10px 0;font:11px/1.5 var(--panel-mono),monospace}.signal-table :is(td,th){padding:3px 1px;border-bottom:1px solid #897c5e80;text-align:left}.signal-chem-return{grid-column:1/-1}
+.dossier .signal-sheet p,.dossier .signal-sheet blockquote{color:#303d32}
+.signal-record :is(button,select,textarea):focus-visible,.signal-entry:focus-visible,.signal-chem-return:focus-visible{outline:2px solid #ffdf9c;outline-offset:2px}
+@media(max-width:740px){.signal-field select,.signal-field textarea{font-size:16px}.signal-peak,.signal-primary,.signal-secondary{min-height:46px}.signal-sheet{padding:16px}}
