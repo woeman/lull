@@ -18,9 +18,9 @@
     SUB:['convergent','Subduction zone'],OCB:['convergent','Oceanic convergent boundary'],CCB:['convergent','Continental collision zone']
   };
   const MOTION={
-    divergent:{name:'Divergent',color:[.45,1,.78],text:'The plates move apart. Hot rock rises, melts as the pressure drops, and forms new crust: new ocean floor along mid-ocean ridges such as the Mid-Atlantic Ridge, or a widening rift valley on land such as the East African Rift.'},
-    convergent:{name:'Convergent',color:[1,.48,.32],text:'The plates move together. Where ocean crust meets another plate it sinks into the mantle at a subduction zone, making deep trenches, chains of volcanoes and the largest earthquakes. Where two continents meet, neither sinks and the crust crumples into mountains such as the Himalaya.'},
-    transform:{name:'Transform',color:[1,.86,.36],text:'The plates slide past each other sideways. Crust is neither made nor destroyed, but friction locks the plates until they slip in earthquakes, as along the San Andreas Fault.'}
+    divergent:{name:'Divergent',color:[.28,.72,1],text:'The plates move apart. Hot rock rises, melts as the pressure drops, and forms new crust: new ocean floor along mid-ocean ridges such as the Mid-Atlantic Ridge, or a widening rift valley on land such as the East African Rift.'},
+    convergent:{name:'Convergent',color:[1,.26,.20],text:'The plates move together. Where ocean crust meets another plate it sinks into the mantle at a subduction zone, making deep trenches, chains of volcanoes and the largest earthquakes. Where two continents meet, neither sinks and the crust crumples into mountains such as the Himalaya.'},
+    transform:{name:'Transform',color:[1,.86,.14],text:'The plates slide past each other sideways. Crust is neither made nor destroyed, but friction locks the plates until they slip in earthquakes, as along the San Andreas Fault.'}
   };
   const PLATE_LABELS={NA:[-100,48],PA:[-150,-5],AF:[18,2],AN:[60,-78],EU:[60,55],AU:[133,-25],SA:[-58,-15],SO:[44,-8],NZ:[-95,-17],IN:[78,14],SU:[110,2],PS:[134,18],AR:[46,23],CA:[-76,15],CO:[-95,8],SC:[-45,-57]};
   // Volcanoes: [name, country, lon, lat, type, setting, note]
@@ -165,8 +165,8 @@
     function panelPlates(panel){
       panel.append(box('p','physics-guide','Earth’s rigid outer shell is broken into plates that move a few centimetres a year, about as fast as fingernails grow. Most earthquakes and volcanoes happen where plates meet.'));
       const legend=box('div','geo-legend');
-      for(const [key,m] of Object.entries(MOTION)){const b=action(m.name+' boundaries',()=>{state.pick={type:'motion',key};showPick();repaint();},'control geo-key');b.style.setProperty('--key','rgb('+m.color.map(v=>Math.round(v*255)).join(',')+')');legend.append(b);}
-      panel.append(legend);
+      for(const [key,m] of Object.entries(MOTION)){const b=action(m.name+' boundaries',()=>{state.pick={type:'motion',key};showPick();repaint();},'control geo-key');b.style.setProperty('--key','rgb('+m.color.map(v=>Math.round(v*255)).join(',')+')');b.dataset.motion=key;legend.append(b);}
+      panel.append(legend);panel.append(box('p','physics-note','Line styles follow geological maps: a double line where plates spread apart, dashes where they slide past each other, and teeth along subduction zones pointing towards the plate on top.'));
       infoBox=box('div','astro-info');panel.append(infoBox);
       const row=box('div','physics-buttons');
       for(const [key,text] of [['boundaries','Boundaries'],['volcanoes','Volcanoes'],['quakes','Earthquakes']]){
@@ -204,24 +204,42 @@
       const f=[c0*cl,c0*sl,s0],e=[-sl,cl,0],n=[-s0*cl,-s0*sl,c0];
       const project=v=>{const z=v[0]*f[0]+v[1]*f[1]+v[2]*f[2];return [cx+R*(v[0]*e[0]+v[1]*e[1]+v[2]*e[2]),cy-R*(v[0]*n[0]+v[1]*n[1]+v[2]*n[2]),z];};
       hits=[];
-      renderer.spheres([{x:cx,y:cy,r:R,kind:'globe',color:[.06,.20,.26],glow:1.08,alpha:.95}]);
+      renderer.spheres([{x:cx,y:cy,r:R,kind:'globe',color:[.04,.13,.18],glow:1.08,alpha:.96}]);
       const strokes=[];
-      for(const ring of land){let pts=[];for(const v of ring){const p=project(v);pts.push(p[2]>0?[p[0],p[1]]:null);}strokes.push({points:pts,color:[.62,.92,.80,.55],width:1,closed:true});}
+      for(const ring of land){let pts=[];for(const v of ring){const p=project(v);pts.push(p[2]>0?[p[0],p[1]]:null);}strokes.push({points:pts,color:[.86,.80,.64,.42],width:.9,closed:true});}
       // Graticule
       for(let la=-60;la<=60;la+=30){const pts=[];for(let lo=-180;lo<=180;lo+=5){const p=project(unit(lo,la));pts.push(p[2]>0?[p[0],p[1]]:null);}strokes.push({points:pts,color:[.5,.8,.75,.12],width:1});}
       for(let lo=-180;lo<180;lo+=30){const pts=[];for(let la=-90;la<=90;la+=5){const p=project(unit(lo,la));pts.push(p[2]>0?[p[0],p[1]]:null);}strokes.push({points:pts,color:[.5,.8,.75,.12],width:1});}
       renderer.strokes(strokes);
       const labels=[];
       if(state.show.boundaries){
-        const b=[];const sel=state.pick?.type==='motion'?state.pick.key:state.pick?.type==='step'?BOUNDARY[state.pick.step.cls][0]:null;
+        // Each kind of boundary gets its own colour and line style, as on geological maps:
+        // divergent = double line, transform = dashes, convergent = solid with teeth on the overriding plate.
+        const casing=[],b=[],teeth=[];const sel=state.pick?.type==='motion'?state.pick.key:state.pick?.type==='step'?BOUNDARY[state.pick.step.cls][0]:null;
+        let dash=0,tooth=0;
         for(const s of steps){
           const p=project(s.a),q=project(s.b);if(p[2]<=0||q[2]<=0)continue;
-          const motion=BOUNDARY[s.cls][0],col=MOTION[motion].color,on=!sel||sel===motion;
-          b.push({points:[[p[0],p[1]],[q[0],q[1]]],color:[...col,on?.9:.25],width:(1.1+Math.min(s.v,120)/60)*(state.pick?.step===s?2.2:1)});
-          hits.push({x:(p[0]+q[0])/2,y:(p[1]+q[1])/2,r:3,pick:()=>{state.pick={type:'step',step:s};showPick();repaint();}});
+          const motion=BOUNDARY[s.cls][0],col=MOTION[motion].color,on=!sel||sel===motion,picked=state.pick?.step===s;
+          const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy)||1,nx=dy/len,ny=-dx/len,a=on?1:.22,wd=(motion==='convergent'?2.6:2)*(picked?1.8:1);
+          casing.push({points:[[p[0],p[1]],[q[0],q[1]]],color:[0,0,0,.6*a],width:motion==='divergent'?wd*3.4:wd+3});
+          if(motion==='divergent'){for(const k of [-1,1])b.push({points:[[p[0]+nx*k*1.9,p[1]+ny*k*1.9],[q[0]+nx*k*1.9,q[1]+ny*k*1.9]],color:[...col,a],width:wd*.75});}
+          else if(motion==='transform'){
+            // 6 px dashes with 4 px gaps, carried along the boundary from step to step.
+            let u=0;while(u<len){const phase=dash%10,run=phase<6?Math.min(6-phase,len-u):Math.min(10-phase,len-u);
+              if(phase<6)b.push({points:[[p[0]+dx*u/len,p[1]+dy*u/len],[p[0]+dx*(u+run)/len,p[1]+dy*(u+run)/len]],color:[...col,a],width:wd});
+              u+=run;dash+=run;}
+          }else{
+            b.push({points:[[p[0],p[1]],[q[0],q[1]]],color:[...col,a],width:wd});
+            // PB2002 names subduction as A\B (A sinks under B) or A/B (B sinks under A); the first plate lies to the left.
+            const side=s.name.includes('\\')?-1:s.name.includes('/')?1:0;tooth+=len;
+            if(side&&tooth>13){tooth=0;const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],ox=nx*side,oy=ny*side,ux=dx/len,uy=dy/len;
+              teeth.push({points:[[m[0]-ux*3.4,m[1]-uy*3.4],[m[0]+ux*3.4,m[1]+uy*3.4],[m[0]+ox*5.5,m[1]+oy*5.5]],color:[...col,a],pattern:0});}
+          }
+          hits.push({x:(p[0]+q[0])/2,y:(p[1]+q[1])/2,r:4,pick:()=>{state.pick={type:'step',step:s};showPick();repaint();}});
         }
+        renderer.strokes(casing);renderer.fills(teeth);
         renderer.strokes(b);
-        for(const [code,[lo,la]] of Object.entries(PLATE_LABELS)){const p=project(unit(lo,la));if(p[2]>.25)labels.push([(D.plates[code]||code).toUpperCase(),p[0],p[1],false,true]);}
+        for(const [code,[lo,la]] of Object.entries(PLATE_LABELS)){const p=project(unit(lo,la));if(p[2]>.3)labels.push([(D.plates[code]||code).toUpperCase(),p[0],p[1],false,true]);}
       }
       const marks=[];
       if(state.show.quakes)QUAKES.forEach((q,i)=>{const p=project(unit(q[3],q[4]));if(p[2]<=0)return;const r=3+(q[2]-8.3)*9;marks.push(['q',p[0],p[1],r,state.pick?.type==='quake'&&state.pick.i===i]);hits.push({x:p[0],y:p[1],r,pick:()=>{state.pick={type:'quake',i};showPick();repaint();}});});
@@ -232,7 +250,7 @@
           if(type==='v'){g.moveTo(x,y-r);g.lineTo(x+r*.9,y+r*.6);g.lineTo(x-r*.9,y+r*.6);g.closePath();g.fillStyle=on?'#ffe0a8':'rgba(255,120,70,.92)';g.fill();g.strokeStyle='#2a0c05';g.lineWidth=1;g.stroke();}
           else{g.arc(x,y,r,0,TURN);g.fillStyle=on?'rgba(255,224,168,.45)':'rgba(220,170,255,.28)';g.fill();g.strokeStyle=on?'#ffe0a8':'rgba(230,200,255,.9)';g.lineWidth=1.2;g.stroke();}
         }
-        kit.labels(g,labels,'600 10px ui-monospace, SFMono-Regular, Menlo, monospace');
+        kit.labels(g,labels,'700 '+Math.round(Math.max(10,Math.min(12,w/80)))+'px ui-monospace, SFMono-Regular, Menlo, monospace',{chip:true});
       };
     }
 
