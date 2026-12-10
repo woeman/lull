@@ -2,9 +2,9 @@
 
 [Open the research deck](https://woeman.github.io/lull/) · [Open the Bookshelf](https://woeman.github.io/lull/bookshelf.html)
 
-Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and four physics experiments. Five illustrated rooms share a single projection deck.
+Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and eight physics benches. Five illustrated rooms share a single projection deck.
 
-On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and offline atlases (about 89 MB of unpacked app files). The separate Bookshelf is a much smaller entry point.
+On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and offline atlases (about 89 MB of unpacked app files, with a further 8 MB on first opening the realistic anatomy plates). The separate Bookshelf is a much smaller entry point.
 
 To run a local copy, download and extract the repository, then open `index.html` in a modern browser. Keep the companion files together. Drag a finger to turn the anatomy model, tap a structure to identify it, or open Projection settings for a detailed view of the face or hands. Drag the globe to rotate it and pinch with two fingers to zoom.
 
@@ -14,7 +14,11 @@ In the [Physics lab](https://woeman.github.io/lull/#physics), touch the moon, dr
 
 In [The Amber Signal](https://woeman.github.io/lull/#amber-signal), resolve an unknown optical signal, measure its peaks, and test an element from Chemistry against both wavelengths. File your finding in the Quen observation log or download a copy. Progress and field notes stay in your browser.
 
-The [Quen field journal](https://woeman.github.io/lull/#field-journal) opens all five investigations. Start with [The Quiet Buoy](https://woeman.github.io/lull/#quiet-buoy) to test wave cancellation. Reconstruct four timed sightings in The Missing Moon, measure an equinox shadow and inspect candidate sites on Earth in The Noon Shadow, or follow the three left middle-ear bones in The Listening Cabinet. Pin the current instrument plate from any case and add a reflection. The journal stores one plate per case in the current browser.
+The [Quen field journal](https://woeman.github.io/lull/#field-journal) opens all nine investigations. Start with [The Quiet Buoy](https://woeman.github.io/lull/#quiet-buoy) to test wave cancellation. Reconstruct four timed sightings in The Missing Moon, measure an equinox shadow and inspect candidate sites on Earth in The Noon Shadow, or follow the three left middle-ear bones in The Listening Cabinet. Pin the current instrument plate from any case and add a reflection. The journal stores one plate per case in the current browser.
+
+Start [The Torn Ensign](https://woeman.github.io/lull/#torn-ensign) to compare a scrap of cloth with the Terran flags and plot four candidate ports. In The Borrowed Note, identify a wire using pitch and density. In The White Fragment, compare mineral composition with ground sections of bone and enamel. In The Third Tremor, measure three seismograms and plot their distance bands on Earth. The journal’s Benches tab also opens the string bench, optics rail, induction bench and echo sounder. Each accepts a pin and a field note. The seismic and sounding records are simulated.
+
+[Examine the heart](https://woeman.github.io/lull/#heart-specimen) in the realistic Anatomy view. Choose a structure, isolate it and drag to rotate. The dissection selector exposes source-modelled structures where available, including valve leaflets, bronchial branches and renal pyramids. The heart, coronary vessels, lungs and kidney specimens use the HuBMAP Human Reference Atlas. Tissue colours are illustrative. The Hologram switch restores the Quen projection.
 
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
