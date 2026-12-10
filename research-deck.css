@@ -514,3 +514,6 @@ header:before,header:after{max-width:250px;height:9px;opacity:.75;border:0;backg
 canvas.hologram.specimen-view{filter:none}
 #picked-part[data-direction=specimen]{transform:translateX(-50%);pointer-events:none}
 #picked-part[data-direction=specimen]::before,#picked-part[data-direction=specimen]::after{display:none}
+.field-journal-menu{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.1fr)}
+.field-journal-menu button{min-width:0;padding-inline:4px;white-space:normal;line-height:1.25}
+.field-file,.field-file-caption{min-width:0}.field-file-caption{overflow-wrap:anywhere}

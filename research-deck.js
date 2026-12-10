@@ -121,7 +121,7 @@ const terrainSettings={style:'relief',live:true};
 const heightPalette=[[-10000,26,56,79],[-1200,47,96,119],[-1,92,149,154],[0,142,170,125],[300,142,164,116],[1300,182,169,125],[2900,177,144,115],[4300,170,151,143],[5900,210,202,183],[8900,250,247,230]];
 let embeddedDepth;
 function elevationLayers(redraw){
-  embeddedDepth??=JSON.parse(el('depth-index').textContent);
+  embeddedDepth??=JSON.parse(el('depth-index')?.textContent||'{}');
   const cache=new Map(),pending=new Map(),miss=new Map();
   let active=true;
   function inflate(key,z){
@@ -1545,6 +1545,23 @@ function openHeartStudy(){
   specimenMode=true;layer='organs';showModule('anatomy');
   const heart=anatomyByName.get('Heart');revealAtlasPart(heart);viewer.focus(heart,true);
 }
+const specimenFrames=new Map();
+function specimenFrame(entry,section){
+  const detail=!!detailedSurfaces[entry.name],row=detailedSurfaces[entry.name]||contextSurfaces[entry.name];
+  if(!row)return entry;
+  const id=entry.name+'/'+section+'/'+detail;
+  if(specimenFrames.has(id))return specimenFrames.get(id);
+  const base=atlasMeshes().find(m=>m.name===entry.name);
+  const m=detail?detailModel(base,base.name):meshData(base);
+  const visible=studyLayers[section]?.[1],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  for(let i=0;i<m.xyz.length;i+=3){
+    if(visible?.length&&!visible.includes(m.materials[i/3]))continue;
+    for(let j=0;j<3;j++){const v=m.xyz[i+j]*.1;lo[j]=Math.min(lo[j],v);hi[j]=Math.max(hi[j],v);}
+  }
+  if(!Number.isFinite(lo[0]))return entry;
+  const frame={center:lo.map((v,i)=>(v+hi[i])/2),span:Math.max(...hi.map((v,i)=>v-lo[i]))};
+  specimenFrames.set(id,frame);return frame;
+}
 // Short teaching notes shared by the left and right sides of paired structures.
 const atlasNotes={
   'lung':'Exchanges oxygen and carbon dioxide across the alveoli.',
@@ -1670,8 +1687,9 @@ function createHologram(canvas, onSelect) {
   function rotate(dx,dy){yaw+=dx;pitch=Math.max(-.82,Math.min(.82,pitch+dy));queue();}
   function reset(){yaw=-.17;pitch=.025;pivot=[0,0,0];zoom=1;isolated=false;if(selected?.specimen)selected=null;queue();}
   function focus(entry,alone=false){
-    if(!entry)return;if(selected!==entry||!alone)section='';selected=entry;isolated=alone||!!entry.specimen;pivot=entry.center;
-    zoom=Math.max(1,Math.min(230,(realistic&&isolated?1260:910)/Math.max(2,entry.span)));queue();
+    if(!entry)return;if(selected!==entry||!alone)section='';selected=entry;isolated=alone||!!entry.specimen;
+    const frame=realistic&&isolated?specimenFrame(entry,section):entry;pivot=frame.center;
+    zoom=Math.max(1,Math.min(230,(realistic&&isolated?1260:910)/Math.max(2,frame.span)));queue();
   }
   function framing(key){
     if(key==='whole'){reset();return;}
@@ -1715,7 +1733,7 @@ function createHologram(canvas, onSelect) {
     setLayer(next){if(layer!==next||isolated){pivot=[0,0,0];zoom=1;}layer=next;section='';selected=null;isolated=false;queue();},
     select(entry){if(selected!==entry)section='';if(isolated||entry?.specimen){if(entry)focus(entry,true);else reset();}selected=entry;queue();},
     currentStudy(){return section;},
-    study(entry,value){focus(entry,true);section=value;queue();},
+    study(entry,value){selected=entry;section=value;focus(entry,true);},
     appearance(value){if(value)fetchSpecimens();else section='';realistic=value;canvas.classList.toggle('specimen-view',value);queue();},
     focus,framing,skin(value){skin=value;queue();},
     rotate,reset,

@@ -4,7 +4,7 @@
 
 Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and eight physics benches. Five illustrated rooms share a single projection deck.
 
-On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and offline atlases (about 89 MB of unpacked app files, with a further 8 MB on first opening the realistic anatomy plates). The separate Bookshelf is a much smaller entry point.
+On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and offline atlases (about 89 MB of unpacked app files, with a further 7.4 MB on first opening the realistic anatomy plates). The separate Bookshelf is a much smaller entry point.
 
 To run a local copy, download and extract the repository, then open `index.html` in a modern browser. Keep the companion files together. Drag a finger to turn the anatomy model, tap a structure to identify it, or open Projection settings for a detailed view of the face or hands. Drag the globe to rotate it and pinch with two fingers to zoom.
 
