@@ -604,3 +604,13 @@ html[data-ambient=paused] .film-grain,html[data-ambient=paused] .film-lift,html[
 .tab-bay[data-bay=earth]{flex-basis:100%;margin-left:0;padding-left:0;border-left:0;box-shadow:none}
 .console-head .tabs .bay-label{font-size:7.5px;letter-spacing:.12em;gap:5px}
 }
+
+/* Stations that load on first visit (Astronomy). */
+.stage .subject-canvas.station-view{touch-action:none;cursor:grab}
+.stage .subject-canvas.station-view:active{cursor:grabbing}
+.stage .subject-canvas.station-view:focus-visible{outline:1px solid #9ce5d0;outline-offset:-4px}
+.astro-info{display:grid;gap:10px}
+.astro-info h3.astro-name{margin:0;font-weight:400;font-size:24px;color:#f4dfb3}
+.astro-record select{width:100%;min-height:44px}
+.astro-clock{font:14px var(--panel-mono),monospace;color:#bce8d5}
+.station-loading{min-height:3em}

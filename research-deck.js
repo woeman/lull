@@ -1162,7 +1162,48 @@ function createEarthAtlas(){
 
 let subjectPainter=null,earthViewer=null,geographyMode='globe',lastProjectionTime=0;
 const clothImages=new Map();
+// Stations that fetch their code and data the first time they open (astronomy.js and
+// its companions, listed in lullDataGroups in index.html). Each registers itself on
+// globalThis.lullStations with mount(api) -> {open(id), dispose()}.
+const lazyStations={
+  astronomy:{name:'Astronomy',rail:'Observatory',title:'Sky and solar system',noun:'objects studied',total:98}
+};
+let stationSession=null,stationRequest=0,stationPending=null;
+function renderLazyStation(){
+  const key=mode,info=lazyStations[key],request=++stationRequest;
+  const mount=()=>{
+    if(request!==stationRequest||mode!==key)return;
+    const api={
+      controls:el('controls'),dossierEl:el('dossier'),box,action,facts,
+      dossier:(kicker,title,body)=>{dossier(kicker,title,body);el('dossier').scrollTop=0;},
+      label:text=>{el('screen-label').textContent=text;},
+      note:(id,label)=>learner()?.note(key,id,label),
+      projection:(kind,label,paint)=>{sharedProjection(kind,label,paint);return el('stage').firstElementChild;},
+      repaint:()=>subjectPainter?.(lastProjectionTime),
+      fade:fadeProjection,
+      openLab:id=>openWorkbench(id)
+    };
+    stationSession=globalThis.lullStations[key].mount(api);
+    if(stationPending){stationSession.open?.(stationPending);stationPending=null;}
+    roomMotion.refresh();
+  };
+  if(globalThis.lullStations?.[key]){mount();return;}
+  el('stage').replaceChildren();el('screen-label').textContent=info.name+' · loading';
+  dossier(info.name,'Loading the '+info.name+' station','<p class="physics-note station-loading" role="status">Downloading star charts and instruments. This happens once; afterwards the station also works offline.</p>');
+  loadDataGroup(key).then(()=>{if(request===stationRequest&&mode===key)fadeProjection(mount);}).catch(()=>{
+    if(request!==stationRequest||mode!==key)return;
+    dossier(info.name,'The '+info.name+' station did not load','<p class="physics-note" role="status">Check the connection and try again.</p>');
+    el('dossier').append(action('Try again',()=>renderLazyStation()));
+  });
+}
+function openLazyStation(key,id){
+  stationPending=id;
+  if(mode===key&&stationSession){stationSession.open?.(id);stationPending=null;return;}
+  try{history.replaceState(null,'','#'+key);}catch{}
+  fadeProjection(()=>showModule(key));
+}
 function dropProjection(){
+  stationRequest++;stationSession?.dispose();stationSession=null;
   unmountPhysics();
   endCalciumJourney();document.querySelector('.chem-magnifier')?.remove();
   clearTimeout(journeyTimer);subjectPainter=null;document.querySelector('.spectroscope')?.remove();
@@ -3127,8 +3168,8 @@ function showModule(next) {
     tab.tabIndex=active?0:-1;
   }
   el('lab').setAttribute('aria-labelledby','tab-'+mode);
-  el('control-label').textContent={anatomy:'Projection layers',chemistry:'Element selector',geography:'Geography',physics:'Physics'}[mode];
-  el('control-title').textContent={anatomy:'Body systems',chemistry:'Atomic matter',geography:'Geography modes',physics:'Instrument rack'}[mode];
+  el('control-label').textContent=lazyStations[mode]?.rail??{anatomy:'Projection layers',chemistry:'Element selector',geography:'Geography',physics:'Physics'}[mode];
+  el('control-title').textContent=lazyStations[mode]?.title??{anatomy:'Body systems',chemistry:'Atomic matter',geography:'Geography modes',physics:'Instrument rack'}[mode];
   const controls=el('controls');
   controls.replaceChildren();
   if(nativeFieldPlate()){
@@ -3159,6 +3200,8 @@ function showModule(next) {
     const browse=document.createElement('button');browse.type='button';browse.className='control index-launch';browse.textContent='Periodic table';browse.setAttribute('aria-haspopup','dialog');browse.onclick=showElementIndex;
     controls.append(select,browse);
     renderElement();
+  } else if(lazyStations[mode]) {
+    renderLazyStation();
   } else {
     if(mode==='physics')renderPhysics();else renderGeography();
   }
@@ -5093,7 +5136,8 @@ function connectLearnerProfile(){
   const leave=()=>{leaveSignalRoute();stationTrip=null;viewingFieldAtlas=false;};
   learner()?.connect({
     elements:elements.map(e=>({symbol:e.symbol,name:e.name})),labs:physicsLabs,cases:casesFiled,
-    totals:()=>({anatomy:anatomyByName.size,elements:elements.length,flags:flags.length,labs:Object.keys(physicsLabs).length}),
+    totals:()=>({anatomy:anatomyByName.size,elements:elements.length,flags:flags.length,labs:Object.keys(physicsLabs).length,
+      ...Object.fromEntries(Object.entries(lazyStations).map(([k,v])=>[k,v.total]))}),
     open:{
       anatomy(name){
         const entry=anatomyByName.get(name);if(!entry)return;leave();
@@ -5108,6 +5152,7 @@ function connectLearnerProfile(){
       },
       place(code){leave();if(mode!=='geography')showModule('geography');visitPlace(code,false);},
       lab:id=>openWorkbench(id),
+      ...Object.fromEntries(Object.keys(lazyStations).map(k=>[k,id=>{leave();openLazyStation(k,id);}])),
       case(key){if(key==='amber-signal'){openAmberSignal();focusSignalTitle();}else openFieldCase(key);}
     }
   });
@@ -5125,7 +5170,7 @@ function installCasebook(){
   else if(Object.values(benchRoutes).includes(route))openWorkbench(Object.keys(benchRoutes).find(id=>benchRoutes[id]===route));
   else if(Object.hasOwn(fieldCases,route))openFieldCase(route);
   else if(route==='amber-signal')openAmberSignal(true);
-  else{selectModule(route==='field-journal'?'physics':['physics','geography','anatomy'].includes(route)?route:mode);if(route==='field-journal')showCasebook('cases');}
+  else{selectModule(route==='field-journal'?'physics':['physics','geography','anatomy',...Object.keys(lazyStations)].includes(route)?route:mode);if(route==='field-journal')showCasebook('cases');}
 }
 function mountFieldCase(panel,file){
   const key=activeFieldCase;panel.classList.add('field-record');
