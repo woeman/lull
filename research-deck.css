@@ -662,3 +662,10 @@ html[data-quiet] .tabs,html[data-quiet] .tabs button{background-image:none!impor
 html[data-quiet=plain] .tabs button{background:#1b221e!important;box-shadow:none!important}
 html[data-quiet=plain] .lab,html[data-quiet=plain] .screen{box-shadow:none!important}
 html[data-quiet=plain] body>.ship>header>*:not(a):not(button){opacity:.45}
+/* Time tunnel of thinkers (Economics, Politics). */
+.tunnel-legend{display:flex;flex-wrap:wrap;gap:4px}
+.tunnel-legend button{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 8px;font-size:11px;text-align:left}
+.tunnel-legend button[data-school]:not([data-school="-1"]):before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--key);box-shadow:0 0 6px var(--key)}
+.tunnel-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tunnel-links>span{flex-basis:100%;font:11px var(--panel-mono),monospace;letter-spacing:.12em;text-transform:uppercase;color:#9fb8ad}
+.tunnel-links button{min-height:30px;padding:3px 8px;font-size:12px}

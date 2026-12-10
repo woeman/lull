@@ -43,6 +43,9 @@
   function mount(api){
     const {box,action}=api,kit=globalThis.lullStationGL,renderer=kit.make(),flatView=kit.flatView(),D=globalThis.lullEconomicsData;
     const state={view:'wealth',year:D.years.length-1,lon:20,lat:20,zoom:1,idle:0,pick:'CHN',route:'Silk Roads',dS:0,sS:0,scenario:null};
+    const T=globalThis.lullEconomicsThinkers,tunnel=globalThis.lullThinkerTunnel(T,{api,kit,renderer,noun:'economist',
+      intro:'Economic ideas as a tunnel through time. Each coloured lane running along it is a school of thought, each point an economist, and the lines show who learned from whom. Drag sideways to travel through time, drag up or down to roll the tunnel, and tap a point to read about that person.',
+      credit:'Economists, schools and key works follow the reference notes <i>Economics, Money and Finance</i> supplied for LULL, checked against the Nobel Prize records and Encyclopaedia Britannica. Summaries are written for LULL.'});
     let canvas=null,hits=[],size=[1,1],infoBox=null,range=null,yearOut=null,sdBox=null;
     const repaint=()=>api.repaint();
     const countries=D.countries.map(([iso,name,rings,gdp,pop])=>({iso,name,gdp,pop,rings:rings.map(flat=>{const pts=[];for(let k=0;k<flat.length;k+=2)pts.push(unit(flat[k]/10,flat[k+1]/10));return pts;}),
@@ -56,29 +59,30 @@
     const css=c=>'rgb('+c.map(v=>Math.round(v*255)).join(',')+')';
     function rail(){
       const c=api.controls;c.replaceChildren();
-      for(const [key,label] of [['wealth','Wealth around the world'],['trade','Trade routes'],['market','Supply and demand']]){
+      for(const [key,label] of [['wealth','Wealth around the world'],['trade','Trade routes'],['market','Supply and demand'],['thinkers','Economists and schools']]){
         const b=action(label,()=>{if(state.view!==key)api.fade(()=>{state.view=key;build();});});b.dataset.economics=key;b.setAttribute('aria-pressed',String(state.view===key));c.append(b);
       }
     }
     function credit(html){const p=box('p','physics-note');p.innerHTML=html;return p;}
     function build(){
       rail();
-      api.dossier('Economics',{wealth:'Income per person, 1820 to 2022',trade:'Trade routes',market:'Supply and demand'}[state.view],'<div class="physics-record astro-record"></div>');
+      api.dossier('Economics',{wealth:'Income per person, 1820 to 2022',trade:'Trade routes',market:'Supply and demand',thinkers:'Economists through time'}[state.view],'<div class="physics-record astro-record"></div>');
       const panel=api.dossierEl.querySelector('.astro-record');
-      ({wealth:panelWealth,trade:panelTrade,market:panelMarket})[state.view](panel);
-      const hint={wealth:'Income per person in '+D.years[state.year]+' · drag to turn, tap a country',trade:'Trade routes · drag to turn, tap a route',market:'A market for coffee · drag the sliders'}[state.view];
+      ({wealth:panelWealth,trade:panelTrade,market:panelMarket,thinkers:tunnel.panel})[state.view](panel);
+      const hint={wealth:'Income per person in '+D.years[state.year]+' · drag to turn, tap a country',trade:'Trade routes · drag to turn, tap a route',market:'A market for coffee · drag the sliders',thinkers:'Drag sideways to travel through time · tap an economist'}[state.view];
       api.label(hint);
-      const draw={wealth:drawWealth,trade:drawTrade,market:drawMarket}[state.view];
+      const draw={wealth:drawWealth,trade:drawTrade,market:drawMarket,thinkers:(w,h)=>tunnel.draw(w,h)}[state.view];
       const FLAT=state.view==='market';if(state.view!==flatView.for){Object.assign(flatView,kit.flatView(),{for:state.view});}
       canvas=api.projection('station-view economics',hint,(g,w,h,t)=>{
         size=[w,h];if(FLAT){g.save();g.translate(-w/2,-h/2);kit.flatPaint(g,w,h,t,renderer,flatView,(W,H,tt)=>draw(W,H,tt));g.restore();return;}
         size=[w,h];renderer.begin(w,h,Math.min(2,devicePixelRatio||1));
-        g.save();g.translate(-w/2,-h/2);const overlay=draw(w,h,t);renderer.end();g.drawImage(renderer.canvas,0,0,w,h);overlay?.(g);g.restore();
+        g.save();g.translate(-w/2,-h/2);const overlay=draw(w,h,t);renderer.end();if(state.view==='thinkers')tunnel.backdrop(g,w,h);g.drawImage(renderer.canvas,0,0,w,h);overlay?.(g);g.restore();
       });
       canvas.tabIndex=0;
-      const globe=state.view!=='market';
+      const globe=state.view!=='market'&&state.view!=='thinkers';
       const tapAt=(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=hit.poly?(hit.poly.some(p=>kit.inside(p,x,y))?-hit.rank:Infinity):Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd){bd=d;best=hit;}}if(best&&bd<10)best.pick();};
       if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:tapAt,turn:null});return;}
+      if(state.view==='thinkers'){kit.gestures(canvas,{repaint,turn:(dx,dy)=>tunnel.turn(dx,dy),zoom:f=>tunnel.zoom(f),tap:(x,y)=>tunnel.tap(x,y)});return;}
       kit.gestures(canvas,{repaint,
         turn:globe?(dx,dy)=>{const k=60/(Math.min(...size)*.42*state.zoom);state.lon-=dx*k;state.lat=clamp(state.lat+dy*k,-80,80);state.idle=performance.now();}:null,
         zoom:globe?f=>{state.zoom=clamp(state.zoom*f,.7,5);state.idle=performance.now();}:null,
@@ -255,6 +259,7 @@
         const [kind,...rest]=String(id).split(':'),key=rest.join(':');
         if(kind==='route'&&ROUTES.some(r=>r[0]===key)){state.view='trade';state.route=key;}
         else if(kind==='market'){state.view='market';const s=SCENARIOS.find(x=>x[0]===key);if(s){state.dS=s[1];state.sS=s[2];state.scenario=s[0];}}
+        else if(kind==='thinker'){state.view='thinkers';build();tunnel.open(key);return;}
         else if(kind==='year'){state.view='wealth';const i=D.years.indexOf(Number(key));if(i>=0)state.year=i;}
         build();
       },
@@ -262,6 +267,6 @@
       dispose(){renderer.release();}
     };
   }
-  // Trackable: snapshot years (1820, 1870, 1913 and each decade 1950 to 2020), trade routes, market scenarios.
-  return {mount,total:3+8+ROUTES.length+SCENARIOS.length,_test:{ROUTES,SCENARIOS}};
+  // Trackable: snapshot years (1820, 1870, 1913 and each decade 1950 to 2020), trade routes, market scenarios, economists.
+  return {mount,total:3+8+ROUTES.length+SCENARIOS.length+(globalThis.lullEconomicsThinkers?.thinkers.length||0),_test:{ROUTES,SCENARIOS}};
 })();

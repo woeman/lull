@@ -203,6 +203,14 @@ try {
       await page.click('[data-economics="market"]'); await page.waitForTimeout(900);
       await page.click('[data-scenario="Frost destroys coffee crops"]'); await page.waitForTimeout(300);
       check(/price[\s\S]*\(up\)[\s\S]*quantity[\s\S]*\(down\)/i.test(await page.locator('#dossier').innerText()), 'a supply cut raises the price and lowers the quantity' + query);
+      await page.click('[data-economics="thinkers"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-thinker]', { label: 'John Maynard Keynes' }); await page.waitForTimeout(300);
+      let info = await page.locator('#dossier .astro-info').innerText();
+      check(info.includes('The General Theory') && /Influenced by[\s\S]*Alfred Marshall/i.test(info) && info.includes('Hyman Minsky'), 'Keynes shows key work and influences' + query);
+      await page.click('#dossier .tunnel-links button:text-is("Hyman Minsky")'); await page.waitForTimeout(300);
+      check((await page.locator('#dossier .astro-name').innerText()) === 'Hyman Minsky', 'influence link opens the next economist' + query);
+      await page.click('.tunnel-legend [data-school="9"]'); await page.waitForTimeout(200);
+      check(await page.locator('.tunnel-legend [data-school="9"]').getAttribute('aria-pressed') === 'true', 'a school can be highlighted' + query);
       check(await page.evaluate("lullProfile.data.economics.length") >= 3, 'economics progress recorded' + query);
       check(errors.length === 0, 'no script errors in Economics' + query + (errors.length ? ': ' + errors.join('; ') : ''));
       await ctx.close();

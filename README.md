@@ -36,7 +36,7 @@ In [Mathematics](https://woeman.github.io/lull/#mathematics), turn surfaces such
 
 In [History](https://woeman.github.io/lull/#history), turn a globe of the world’s borders at 28 moments from 2000 BC to 2010, play them in sequence, or jump to one of twenty major empires; a timeline lines those empires up against each other. History opens a new Society group.
 
-In [Economics](https://woeman.github.io/lull/#economics), scrub a globe of income per person from 1820 to 2022 (Maddison Project Database via Our World in Data), follow seven historic and modern trade routes, and shift supply and demand in a market for coffee.
+In [Economics](https://woeman.github.io/lull/#economics), scrub a globe of income per person from 1820 to 2022 (Maddison Project Database via Our World in Data), follow seven historic and modern trade routes, and shift supply and demand in a market for coffee. A 3D time tunnel places 118 economists from Guan Zhong in ancient China to the present along a time axis, with each school of thought as a coloured lane and lines showing who influenced whom; tap anyone for their key work and main idea.
 
 Flat diagrams sit on a solid board with zoom buttons. The **Room** menu under the stations switches the ship’s room and can fade the ship artwork to *Faded* or *Plain*; the choice is saved on the device.
 
