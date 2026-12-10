@@ -1989,9 +1989,9 @@ function mountCalciumJourney(content){
   const back=action('Return to Calcium',()=>{
     chemistryState.panel=chemistryState.scaleReturn;
     drawChemistryRecord();
-    el('calcium-launch').focus({preventScroll:true});
-  });
-  content.append(back);
+    el('calcium-launch').focus();
+  },'control calcium-return');
+  content.prepend(back);
   select(chemistryState.scaleStop);
 }
 

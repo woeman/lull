@@ -370,7 +370,8 @@ header:before,header:after{max-width:250px;height:9px;opacity:.75;border:0;backg
 @media(max-width:620px){.shelf-port{padding:0 9px;min-width:40px}.shelf-port span{display:none}.cabinet-dialog{width:94vw}.cabinet-books{grid-template-columns:1fr;gap:9px;padding:9px 8px 12px}.shelf-book{aspect-ratio:auto;min-height:89px;justify-content:center;padding:13px 34px 12px 64px;border-left-width:5px;box-shadow:2px -1px #aa976c,4px -2px #756749,4px 4px 5px #0007}.shelf-book:before{background-image:linear-gradient(90deg,var(--leather) 24%,transparent 120%),var(--cover);background-position:center,center 44%}.shelf-book:after{inset:5px 4px 5px 6px}.shelf-mark{width:32px;height:32px;left:18px;top:50%;transform:translateY(-50%)}.shelf-title{font-size:27px}.shelf-kind{margin:0 0 4px;font-size:9px}.shelf-arrow{position:absolute;right:14px;top:50%;margin:-8px 0 0}.cabinet-kicker{font-size:9px}.cabinet-top{align-items:center}.cabinet-exit{padding:8px}}
 
 /* Calcium scale journey */
-.calcium-launch{width:100%;min-height:44px;margin-bottom:8px}
+.calcium-launch,.calcium-return{min-height:44px;margin-bottom:8px}
+.calcium-launch{width:100%}
 .calcium-dial{padding:0 5px 4px;margin:0;border:1px solid #8c7653;min-width:0;background:#132522}
 .calcium-dial legend{margin-inline:auto;padding:0 .55em;color:#f5d9a7;font:14px var(--panel-mono),monospace}
 .calcium-detents{position:relative;height:126px;margin-inline:auto;width:min(100%,230px)}
