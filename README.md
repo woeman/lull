@@ -34,9 +34,11 @@ In [Astronomy](https://woeman.github.io/lull/#astronomy), the Solar system orrer
 
 In [Mathematics](https://woeman.github.io/lull/#mathematics), turn surfaces such as the saddle and the monkey saddle with their level curves and a movable slice, inspect the five Platonic solids with their duals and Euler’s formula, tilt a plane through a double cone to cut a circle, ellipse, parabola or hyperbola, and see the derivative as a tangent slope and the integral as a Riemann sum. Mathematics sits in a new Reason group on the second row of the station bar.
 
+In [History](https://woeman.github.io/lull/#history), turn a globe of the world’s borders at 28 moments from 2000 BC to 2010, play them in sequence, or jump to one of twenty major empires; a timeline lines those empires up against each other. History opens a new Society group.
+
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
-Anatomy, biology, map, flag, terrain, geology, astronomy and mathematics credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
+Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics and history credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
 
 ## Development
 
@@ -47,3 +49,5 @@ New stations are listed in `lazyStations` in `research-deck.js` and load their f
 The globe's relief is drawn with WebGL, with the original Canvas 2D renderer as the fallback where WebGL is unavailable. Add `?renderer=canvas` to the address to force the fallback when comparing the two.
 
 To run the smoke tests: `npm install`, `npx playwright install chromium`, then `npm test`.
+
+Historical borders in `history-data.js` are simplified from [historical-basemaps](https://github.com/aourednik/historical-basemaps) by André Ourednik and contributors, licensed under the GNU GPL v3; `tools/build-history-data.py` rebuilds the file from the upstream GeoJSON.
