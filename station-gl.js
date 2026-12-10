@@ -5,11 +5,12 @@
 //   strokes  [{points:[[x,y],...], color:[r,g,b,a], width, closed}]
 //   points   [{x, y, size, color:[r,g,b,a]}]            soft glowing dots
 //   spheres  [{x, y, r, kind, color:[r,g,b], light:[x,y,z], spin, tilt, seed}]
+//   fills    [{points:[[x,y],...] (convex), color:[r,g,b,a], pattern}]   patterned rock and tissue fills
 // Spheres are shaded per pixel (lit side, terminator and a surface pattern
 // chosen by kind). The result is a canvas the station copies into the shared
 // projection. Where WebGL is unavailable the same calls draw with Canvas 2D.
 globalThis.lullStationGL=(()=>{
-  const SPHERE_KINDS={sun:0,rock:1,bands:2,earth:3,moon:4,cell:5,glass:6,ice:7};
+  const SPHERE_KINDS={sun:0,rock:1,bands:2,earth:3,moon:4,cell:5,glass:6,ice:7,globe:8};
   const vertexStroke=`attribute vec2 p;attribute vec4 c;attribute float e;uniform vec2 v;varying vec4 vc;varying float ve;
 void main(){gl_Position=vec4(p.x/v.x*2.-1.,1.-p.y/v.y*2.,0.,1.);vc=c;ve=e;}`;
   const fragmentStroke=`precision mediump float;varying vec4 vc;varying float ve;
@@ -56,11 +57,28 @@ void main(){
   else if(kind==5){float g=fbm(sp*2.);base=vcol*(.75+.4*g);}
   else if(kind==6){float g=fbm(sp*1.4);base=vcol*(.6+.5*g);float rim=pow(1.-nrm.z,2.);gl_FragColor=vec4((base*.45+vcol*rim)*vk.w,(.30+.6*rim)*vk.w);return;}
   else if(kind==7){float g=fbm(sp*1.2);base=vcol*(.85+.25*g);}
+  else if(kind==8){float rim=pow(1.-nrm.z,2.5);base=vcol*(.55+.45*nrm.z)+vec3(.25,.6,.55)*rim;gl_FragColor=vec4(base*vk.w*.85,vk.w*(.72+.25*rim));return;}
   vec3 L=normalize(vlit);float d=dot(nrm,L);float lit=emit>0.?1.:smoothstep(-.06,.22,d)*(.18+.82*max(d,0.))+.035;
   if(emit<=0.&&kind!=4)lit+=.12*pow(1.-nrm.z,3.)*smoothstep(-.3,.3,d);
   // Night sides fade toward transparency, as in the rest of the hologram deck.
   vec3 col=base*lit;float a=vk.w*(emit>0.?1.:mix(.2,1.,smoothstep(-.15,.25,d)));gl_FragColor=vec4(col*a,a);}`;
 
+  const vertexFill=`attribute vec2 p;attribute vec4 c;attribute float k;uniform vec2 v;varying vec4 vc;varying float vk;
+void main(){gl_Position=vec4(p.x/v.x*2.-1.,1.-p.y/v.y*2.,0.,1.);vc=c;vk=k;}`;
+  // Patterns are drawn in screen space: 1 sandstone, 2 shale, 3 limestone, 4 conglomerate, 5 granite, 6 schist, 7 basalt, 8 dolomite, 9 tissue.
+  const fragmentFill=`precision mediump float;varying vec4 vc;varying float vk;uniform float r;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){vec2 f=gl_FragCoord.xy/r;int k=int(vk+.5);float t=1.;
+  if(k==1){t=.9+.2*step(.82,h(floor(f*1.)));}
+  else if(k==2){t=.88+.16*step(.5,fract(f.y/3.));}
+  else if(k==3){vec2 b=vec2(f.x/14.+.5*step(.5,fract(f.y/14.)),f.y/7.);t=.86+.14*step(.08,fract(b.x))*step(.12,fract(b.y));}
+  else if(k==4){vec2 c=floor(f/7.);vec2 o=fract(f/7.)-.5;float d=length(o+(vec2(h(c),h(c+3.))-.5)*.4);t=.82+.3*(1.-step(.28+.12*h(c+7.),d));}
+  else if(k==5){vec2 c=floor(f/4.);t=.8+.35*h(c);}
+  else if(k==6){t=.85+.2*step(.5,fract((f.y+f.x*.35+sin(f.x*.08)*4.)/4.));}
+  else if(k==7){vec2 b=vec2(f.x/9.+.5*step(.5,fract(f.y/18.)),f.y/18.);t=.8+.2*step(.1,fract(b.x));}
+  else if(k==8){vec2 b=vec2(f.x/10.+.5*step(.5,fract(f.y/10.)),f.y/10.);t=.9+.12*step(.07,fract(b.x))*step(.1,fract(b.y))+.05*h(floor(f/3.));}
+  else if(k==9){t=.88+.12*sin(f.x*.21+sin(f.y*.17)*2.);}
+  gl_FragColor=vec4(vc.rgb*t*vc.a,vc.a);}`;
   function compile(gl,vs,fs){
     const prog=gl.createProgram();
     for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
@@ -98,7 +116,7 @@ void main(){
     let ratio=1,width=0,height=0;
     if(gl){
       try{
-        const progs={stroke:compile(gl,vertexStroke,fragmentStroke),point:compile(gl,vertexPoint,fragmentPoint),sphere:compile(gl,vertexSphere,fragmentSphere)};
+        const progs={stroke:compile(gl,vertexStroke,fragmentStroke),point:compile(gl,vertexPoint,fragmentPoint),sphere:compile(gl,vertexSphere,fragmentSphere),fill:compile(gl,vertexFill,fragmentFill)};
         const buffer=gl.createBuffer();
         const bind=(prog,layout)=>{
           gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
@@ -129,6 +147,11 @@ void main(){
                 out.push(cx+u*R,cy+v*R,u,-v,kind,glow,s.seed||0,s.alpha??1,c[0],c[1],c[2],lx,ly,lz,s.spin||0,s.tilt||0,s.detail||0);
             }
             draw(progs.sphere,[['p',2],['q',2],['k',4],['col',3],['lit',3],['x',3]],new Float32Array(out),'TRIANGLES');},
+          fills(list){const out=[];
+            for(const f of list){const pts=f.points;if(!pts||pts.length<3)continue;const [r,g,b,a=1]=f.color;
+              for(let i=1;i+1<pts.length;i++)for(const q of [pts[0],pts[i],pts[i+1]])out.push(q[0]*ratio,q[1]*ratio,r,g,b,a,f.pattern||0);}
+            if(!out.length)return;gl.useProgram(progs.fill);gl.uniform1f(gl.getUniformLocation(progs.fill,'r'),ratio);
+            draw(progs.fill,[['p',2],['c',4],['k',1]],new Float32Array(out),'TRIANGLES');},
           end(){gl.flush();},
           release(){gl.getExtension('WEBGL_lose_context')?.loseContext();}
         };
@@ -152,8 +175,63 @@ void main(){
           if(s.kind==='sun'){const g=c2.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*(s.glow||1));g.addColorStop(0,'#fff2c8');g.addColorStop(1/(s.glow||1),'#ffb347');g.addColorStop(1,'#ffb34700');c2.fillStyle=g;}
           else{const g=c2.createRadialGradient(s.x+lx*s.r*.5,s.y-ly*s.r*.5,s.r*.1,s.x,s.y,s.r);g.addColorStop(0,css([...c,1]));g.addColorStop(1,css([c[0]*.15,c[1]*.15,c[2]*.15,1]));c2.fillStyle=g;}
           c2.globalAlpha=s.alpha??1;c2.beginPath();c2.arc(s.x,s.y,s.kind==='sun'?s.r*(s.glow||1):s.r,0,7);c2.fill();c2.globalAlpha=1;}},
+      fills(list){c2.globalCompositeOperation='source-over';
+        for(const f of list){if(!f.points||f.points.length<3)continue;c2.fillStyle=css(f.color);c2.beginPath();f.points.forEach((p,i)=>i?c2.lineTo(p[0],p[1]):c2.moveTo(p[0],p[1]));c2.closePath();c2.fill();}},
       end(){},release(){}
     };
   }
-  return {make};
+  // Pointer, wheel and key handling shared by the stations: drag turns, two fingers or the wheel zoom, a still tap picks.
+  function gestures(c,{turn,zoom,tap,repaint}){
+    const pointers=new Map();let start=null,pinch=0,moved=false;
+    c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);moved=false;start=[e.clientX,e.clientY];
+      if(pointers.size===2){const [a,b]=[...pointers.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}};
+    c.onpointermove=e=>{
+      if(!pointers.has(e.pointerId))return;
+      const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
+      if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch&&zoom)zoom(d/pinch);pinch=d;moved=true;repaint();return;}
+      if(Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)moved=true;
+      if(moved&&turn){turn(e.clientX-prev[0],e.clientY-prev[1]);repaint();}
+    };
+    const end=e=>{
+      if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);pinch=0;
+      if(!moved&&e.type==='pointerup'&&!pointers.size&&tap){const r=c.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top);}
+    };
+    c.onpointerup=c.onpointercancel=end;
+    c.onwheel=zoom?e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015));repaint();}:null;
+    c.onkeydown=e=>{
+      const k={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];
+      if(k&&turn){turn(...k);repaint();e.preventDefault();}
+      else if(zoom&&(e.key==='+'||e.key==='=')){zoom(1.15);repaint();}
+      else if(zoom&&e.key==='-'){zoom(1/1.15);repaint();}
+    };
+  }
+  // Labels as [text, x, y, selected, dim, align]; a label that would overlap one already placed is skipped.
+  function labels(g,list,font='600 11px ui-monospace, SFMono-Regular, Menlo, monospace'){
+    g.font=font;g.textBaseline='middle';
+    const placed=[];list=[...list].sort((a,b)=>(b[3]?1:0)-(a[3]?1:0));
+    for(const [text,x,y,on,dim,align='center'] of list){
+      const width=g.measureText(text).width,left=align==='right'?x-width:align==='left'?x:x-width/2;
+      if(placed.some(([l,t,wd])=>left<l+wd+4&&l<left+width+4&&Math.abs(t-y)<13))continue;
+      placed.push([left,y,width]);g.textAlign=align;
+      g.fillStyle=on?'#ffe0a8':dim?'rgba(190,230,214,.6)':'rgba(214,244,230,.9)';
+      g.shadowColor='#000';g.shadowBlur=4;g.fillText(text,x,y);g.shadowBlur=0;
+    }
+  }
+  // Sutherland-Hodgman: clip a convex polygon by another convex polygon (both [[x,y],...]).
+  function clip(subject,window){
+    let out=subject;
+    const area=window.reduce((a,p,i)=>{const q=window[(i+1)%window.length];return a+p[0]*q[1]-q[0]*p[1];},0),sign=Math.sign(area)||1;
+    for(let i=0;i<window.length&&out.length;i++){
+      const a=window[i],b=window[(i+1)%window.length],inside=p=>sign*((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]))>=0;
+      const input=out;out=[];
+      for(let j=0;j<input.length;j++){
+        const p=input[j],q=input[(j+1)%input.length],pin=inside(p),qin=inside(q);
+        if(pin)out.push(p);
+        if(pin!==qin){const d=(b[0]-a[0])*(q[1]-p[1])-(b[1]-a[1])*(q[0]-p[0]);if(d){const t=((b[0]-a[0])*(a[1]-p[1])-(b[1]-a[1])*(a[0]-p[0]))/d;out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]);}}
+      }
+    }
+    return out;
+  }
+  function inside(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;}
+  return {make,gestures,labels,clip,inside};
 })();

@@ -1166,7 +1166,8 @@ const clothImages=new Map();
 // its companions, listed in lullDataGroups in index.html). Each registers itself on
 // globalThis.lullStations with mount(api) -> {open(id), dispose()}.
 const lazyStations={
-  astronomy:{name:'Astronomy',rail:'Observatory',title:'Sky and solar system',noun:'objects studied',total:98}
+  astronomy:{name:'Astronomy',rail:'Observatory',title:'Sky and solar system',total:98,loading:'Downloading star charts and instruments.'},
+  geology:{name:'Geology',rail:'Survey',title:'Rocks and plates',total:92,loading:'Downloading plate maps and rock records.'}
 };
 let stationSession=null,stationRequest=0,stationPending=null;
 function renderLazyStation(){
@@ -1189,7 +1190,7 @@ function renderLazyStation(){
   };
   if(globalThis.lullStations?.[key]){mount();return;}
   el('stage').replaceChildren();el('screen-label').textContent=info.name+' · loading';
-  dossier(info.name,'Loading the '+info.name+' station','<p class="physics-note station-loading" role="status">Downloading star charts and instruments. This happens once; afterwards the station also works offline.</p>');
+  dossier(info.name,'Loading the '+info.name+' station','<p class="physics-note station-loading" role="status">'+info.loading+' This happens once; afterwards the station also works offline.</p>');
   loadDataGroup(key).then(()=>{if(request===stationRequest&&mode===key)fadeProjection(mount);}).catch(()=>{
     if(request!==stationRequest||mode!==key)return;
     dossier(info.name,'The '+info.name+' station did not load','<p class="physics-note" role="status">Check the connection and try again.</p>');
@@ -5137,7 +5138,7 @@ function connectLearnerProfile(){
   learner()?.connect({
     elements:elements.map(e=>({symbol:e.symbol,name:e.name})),labs:physicsLabs,cases:casesFiled,
     totals:()=>({anatomy:anatomyByName.size,elements:elements.length,flags:flags.length,labs:Object.keys(physicsLabs).length,
-      ...Object.fromEntries(Object.entries(lazyStations).map(([k,v])=>[k,v.total]))}),
+      ...Object.fromEntries(Object.entries(lazyStations).map(([k,v])=>[k,globalThis.lullStations?.[k]?.total??v.total]))}),
     open:{
       anatomy(name){
         const entry=anatomyByName.get(name);if(!entry)return;leave();

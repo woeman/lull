@@ -614,3 +614,6 @@ html[data-ambient=paused] .film-grain,html[data-ambient=paused] .film-lift,html[
 .astro-record select{width:100%;min-height:44px}
 .astro-clock{font:14px var(--panel-mono),monospace;color:#bce8d5}
 .station-loading{min-height:3em}
+.geo-legend{display:grid;gap:5px}
+.geo-legend .geo-key{display:flex;align-items:center;gap:10px;text-align:left}
+.geo-legend .geo-key:before{content:'';flex:none;width:22px;height:3px;border-radius:2px;background:var(--key);box-shadow:0 0 6px var(--key)}
