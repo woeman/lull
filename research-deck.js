@@ -3033,7 +3033,7 @@ function sampleDeckLights(t,plate,layout,projecting){
   const lamps=plate.lights.map((_,i)=>{
     const breath=wave(t*tau/(13.2+1.65*(i%5))+i*2.31);
     const wick=.52+.23*Math.sin(t*.83+i*2)+.17*Math.sin(t*.53-i)+.08*Math.sin(t*1.23+i);
-    return .16+.69*breath+.065*wick;
+    return .44+.32*breath+.12*wick;
   });
   const terminalTime=t*.31;
   const tubes=(plate.displays||[]).map((_,i)=>{
@@ -3321,123 +3321,30 @@ function drawPadLights(ctx,layout,state){
   }
   ctx.restore();
 }
-// Sample azimuth in the tilted ring plane. A lane carries its dust around
-// both sides of the orbit; the rear arc disappears behind the planet.
-function makeRingMaterial({art,key,planet,ringPath,offscreen}){
-  if(key==='pulp')return pulpOrbit(offscreen);
-  const geometry={
-    deck:  {cx:769,cy:132.5,a:390,b:20.8,slope:-.289,inner:.48,rate:.024},
-    hybrid:{cx:609,cy:162.5,a:350,b:21,slope:-.286,inner:.44,rate:.028}
-  }[key];
-  if(!geometry)return null;
-  const {cx,cy,a,b,slope,inner,rate}=geometry;
-  const left=Math.max(0,Math.floor(cx-a)-2),top=Math.max(0,Math.floor(cy-b-Math.abs(slope)*(800-cx))-3);
-  const width=Math.min(800-left,Math.ceil(cx+a)-left+2),height=Math.ceil(cy+b+Math.abs(slope)*a-top+3);
-  const canvas=offscreen(width,height),g=canvas.getContext('2d',{willReadFrequently:true});
-  g.drawImage(art,-left,-top,800,450);
-  const pigment=g.getImageData(0,0,width,height).data;
-  const pixels=g.createImageData(width,height),indices=[],angles=[],lanes=[],gains=[];
-  const [px,py,rx,ry]=planet;
-  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-    const xx=x+left+.5,yy=y+top+.5;
-    const u=(xx-cx)/a,v=(yy-cy-slope*(xx-cx))/b,r=Math.hypot(u,v);
-    if(r<=inner||r>=1)continue;
-    const onDisc=((xx-px)/rx)**2+((yy-py)/ry)**2<1;
-    if(onDisc&&v<=0)continue;
-    const i=y*width+x,p=i*4,red=pigment[p],green=pigment[p+1],blue=pigment[p+2];
-    const edge=Math.min(1,(1-r)*24,(r-inner)*18,onDisc?v*16:1);
-    // Follow the painted dust, allowing the open blue gaps between lanes to show.
-    const warm=Math.max(0,Math.min(1,(red-green-1)/21));
-    const lit=Math.min(1,(.53*red+.27*green+.2*blue)/106);
-    const gain=edge*warm*lit;
-    if(gain<.015)continue;
-    indices.push(p);angles.push((Math.atan2(v,u)/(2*Math.PI)+1)*1024);
-    lanes.push(Math.min(23,Math.floor((r-inner)/(1-inner)*24)));gains.push(gain);
-  }
-  // Neighbouring lanes share long dusty sectors, with narrower streaks winding
-  // past one another. A periodic lookup keeps playback light on small screens.
-  const textures=[],speeds=[];
-  for(let lane=0;lane<24;lane++){
-    const r=inner+(1-inner)*(lane+.5)/24;
-    const strip=new Float32Array(1024);
-    for(let j=0;j<1024;j++){
-      const theta=j*Math.PI/512;
-      const fine=Math.cos(13*theta+r*7+.58*Math.sin(theta*3-r*5));
-      const clump=Math.max(0,.57*Math.cos(4*theta+r*2)+.43*Math.cos(7*theta-r*3));
-      strip[j]=.52*Math.cos(3*theta+r*3.4)+.24*fine+.57*clump**2-.08;
-    }
-    textures.push(strip);speeds.push(rate*1024/(2*Math.PI*r**1.25));
-  }
-  return (ctx,t)=>{
-    const offsets=speeds.map(speed=>t*speed);
-    for(let k=0;k<indices.length;k++){
-      const lane=lanes[k],u=angles[k]-offsets[lane],j=Math.floor(u),f=u-j,s= textures[lane];
-      const density=s[j&1023]*(1-f)+s[(j+1)&1023]*f,p=indices[k],bright=density>0;
-      pixels.data[p]=bright?255:40;pixels.data[p+1]=bright?218:25;pixels.data[p+2]=bright?170:48;
-      pixels.data[p+3]=Math.abs(density)*gains[k]*(bright?108:88);
-    }
-    g.putImageData(pixels,0,0);ctx.drawImage(canvas,left,top);
-  };
-}
-
-// Project a single inclined annulus. Its far side is occulted by the gas giant.
-function pulpOrbit(offscreen){
-  const cx=564,cy=139,rx=97.5,ry=88.8,a=185,b=24,inner=.655,tilt=-.336;
-  const cs=Math.cos(tilt),sn=Math.sin(tilt),x0=385,y0=72,w=359,h=137,ss=2;
-  const layer=offscreen(w*ss,h*ss),g=layer.getContext('2d'),pixels=g.createImageData(layer.width,layer.height);
-  const entries=[],n=1024,light=new Float32Array(n);
-  for(let j=0;j<n;j++){const t=j*2*Math.PI/n;light[j]=.62*Math.sin(3*t)+.25*Math.sin(7*t+.5)+.13*Math.cos(13*t);}
-  const smooth=(x)=>Math.min(1,Math.max(0,x));
-  for(let y=0;y<layer.height;y++)for(let x=0;x<layer.width;x++){
-    const dx=x0+(x+.5)/ss-cx,dy=y0+(y+.5)/ss-cy,u=(dx*cs+dy*sn)/a,v=(-dx*sn+dy*cs)/b,r=Math.hypot(u,v);
-    if(r<=inner||r>=1)continue;
-    const disc=(dx/rx)**2+(dy/ry)**2;
-    if(v<0&&disc<1)continue;
-    const q=(r-inner)/(1-inner),angle=Math.atan2(v,u),index=(y*layer.width+x)*4;
-    const ink=.55+.24*Math.cos(38*q+.35*Math.sin(3*q))+.13*Math.cos(105*q)+.06*Math.cos(181*q);
-    const gap=1-.94*Math.exp(-(((q-.64)/.026)**2))-.70*Math.exp(-(((q-.15)/.024)**2));
-    const edge=Math.min(smooth((1-r)*115),smooth((r-inner)*105),v<0?smooth((disc-1)*65):1);
-    const grain=.99+.012*Math.sin(29*angle+18*q);
-    const shadow=v<0&&u>.2?smooth((disc-1)/.48):1;
-    const lit=smooth(ink)*grain*(.98-.06*Math.cos(angle-.4));
-    entries.push([index,(angle/(2*Math.PI)+1)*n,1/(r**1.45),lit,Math.round(255*edge*gap*(.80+.17*ink)*shadow)]);
-  }
-  return (ctx,t)=>{
-    for(const [i,angle,rate,lit,alpha] of entries){
-      const pos=angle-t*5.4*rate,j=Math.floor(pos),f=pos-j,drift=light[j&1023]*(1-f)+light[(j+1)&1023]*f;
-      const d=lit*(1+.11*drift);pixels.data[i]=107+155*d;pixels.data[i+1]=54+136*d;pixels.data[i+2]=60+47*d;pixels.data[i+3]=alpha;
-    }
-    g.putImageData(pixels,0,0);ctx.drawImage(layer,x0,y0,w,h);
-  };
-}
-// Cyclic weather maps rotate in longitude. Their lighting and silhouettes stay
-// in the original painting's coordinate system, including window occlusion.
+// Cloud banks drift across the open sky. Planets, moons and rings keep the
+// painted surfaces of the original illustration: an earlier version re-rendered
+// them every frame from noise maps, which smeared their detail.
 function makeWeather(renderer){
-  const {ctx,art,sky,ringPath,plate,key,offscreen,ellipsePath,random,cloudSheet}=renderer;
+  const {ctx,art,sky,key,offscreen,cloudSheet}=renderer;
   const W=800,H=450,tau=2*Math.PI;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const ease=(lo,hi,v)=>{const u=clamp((v-lo)/(hi-lo),0,1);return u*u*(3-2*u);};
   const rooms={
     archive:{
-      bodies:[[663,266,209,151,'earth',-.25,.009]],
       wind:.78,cold:[70,108,129],warm:[211,219,211],
       cloudOpacity:.49
     },
     deck:{
-      bodies:[[769,258,192,192,'gas',-.29,.012],[591,115,7.4,7.4,'moon',-.30,.021]],
       wind:1.02,cold:[104,91,125],warm:[240,173,136],
     },
     pulp:{
-      bodies:[[564,139,97.5,88.8,'gas',-.32,.018],[228,83,14,14,'earth',.13,.026]],
       wind:1.45,cold:[130,130,151],warm:[255,206,125],
     },
     field:{
-      bodies:[[680,101,27.6,27.6,'moon',-.13,.018],[775,255,37,35,'globe',.19,.013,true]],
       wind:4.6,cold:[153,167,164],warm:[251,224,177],
       cloudOpacity:.83
     },
     hybrid:{
-      bodies:[[609,222,147,147,'gas',-.28,.014],[182,132,13.3,13.3,'moon',-.25,.024],[287,143,25.6,25.6,'earth',-.30,.019],[696,258,23,27,'globe',.09,.016,true]],
       wind:1.21,cold:[92,112,144],warm:[226,195,161],
     }
   };
@@ -3445,158 +3352,6 @@ function makeWeather(renderer){
   const image=offscreen(W,H),g=image.getContext('2d',{willReadFrequently:true});
   g.drawImage(art,0,0,W,H);
   const original=g.getImageData(0,0,W,H).data;
-  const mask=offscreen(W,H),mg=mask.getContext('2d',{willReadFrequently:true});
-  const rand=random(5819);
-  function noiseField(){
-    const pitch=128,values=Float32Array.from({length:pitch*pitch},rand);
-    return (x,y,period=pitch)=>{
-      const ix=Math.floor(x),iy=Math.floor(y);
-      let fx=x-ix,fy=y-iy;fx*=fx*(3-2*fx);fy*=fy*(3-2*fy);
-      const a=(iy&127)*pitch,b=((iy+1)&127)*pitch,i=ix&(period-1),j=(ix+1)&(period-1);
-      return (values[a+i]*(1-fx)+values[a+j]*fx)*(1-fy)+(values[b+i]*(1-fx)+values[b+j]*fx)*fy;
-    };
-  }
-  // The archive painting shows only the left limb, split across three pieces
-  // of glazing. Register the shared projected sphere to that painted arc.
-  const archiveLimb=[[115,663],[120,633],[125,609],[130,590],[135,576.5],[140,563.5],
-    [145,552],[150,542],[155,532],[160,523.5],[165,516],[170,509],[175,502.8],
-    [180,497],[185,491.7],[190,487],[195,483],[200,479],[205,475.5],[210,472],
-    [215,469.6],[220,467.1],[225,464.9],[230,463],[235,461.1],[240,459.4],
-    [245,457.9],[250,456.8],[255,455.8],[260,455],[267,454.3],[280,454.6],[295,457.4]];
-  function limbAt(y){
-    const k=archiveLimb.findIndex(point=>point[0]>=y);
-    if(k<0)return archiveLimb[archiveLimb.length-1][1];
-    if(k===0)return archiveLimb[0][1];
-    const a=archiveLimb[k-1],b=archiveLimb[k];
-    return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);
-  }
-  function buildBody([cx,cy,rx,ry,kind,tilt,speed,cabinet]){
-    mg.clearRect(0,0,W,H);mg.save();
-    if(!cabinet)mg.clip(sky);
-    mg.fillStyle='white';
-    const archiveDisc=key==='archive';
-    if(archiveDisc){
-      const limb=new Path2D();limb.moveTo(cx,archiveLimb[0][0]);
-      for(const [y,x] of archiveLimb)limb.lineTo(x,y);
-      limb.lineTo(W,295);limb.lineTo(W,115);limb.closePath();mg.fill(limb);
-    }else mg.fill(ellipsePath([cx,cy,rx,ry]));
-    if(kind==='gas'&&ringPath&&key!=='pulp'){
-      mg.globalCompositeOperation='destination-out';mg.filter='blur(1px)';mg.fill(ringPath);
-    }
-    mg.restore();
-    const x0=clamp(Math.floor(cx-rx),0,W),x1=clamp(Math.ceil(cx+rx),0,W);
-    const y0=clamp(Math.floor(cy-ry),0,H),y1=clamp(Math.ceil(cy+ry),0,H);
-    const w=x1-x0,h=y1-y0,surface=offscreen(w,h),out=surface.getContext('2d'),pixels=out.createImageData(w,h);
-    const alpha=mg.getImageData(x0,y0,w,h).data;
-    const indices=[],textureRows=[],longitudes=[],source=[],lighting=[];
-    const c=Math.cos(tilt),s=Math.sin(tilt);
-    const rowScales=Float32Array.from({length:h},(_,y)=>{
-      if(!archiveDisc)return 1/rx;
-      const ny=(y+y0+.5-cy)/ry;
-      return Math.sqrt(Math.max(0,1-ny*ny))/Math.max(1,cx-limbAt(y+y0+.5));
-    });
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-      const i=y*w+x; if(alpha[4*i+3]<12)continue;
-      const nx=(x+x0+.5-cx)*rowScales[y],ny=(y+y0+.5-cy)/ry,nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny));
-      const ex=nx*c+ny*s,ey=ny*c-nx*s;
-      const longitude=Math.atan2(ex,nz);
-      const latitude=Math.asin(clamp(ey,-1,1));
-      indices.push(i);textureRows.push(clamp((latitude/Math.PI+.5)*127,0,126.999));
-      longitudes.push(256+longitude/tau*512);
-      const o=((y+y0)*W+x+x0)*4;
-      source.push(original[o],original[o+1],original[o+2]);
-      const illumination=clamp(.36+.68*nz-.22*nx-.16*ny,.18,1);
-      lighting.push(illumination*(.22+.78*ease(9,115,(original[o]+original[o+1]+original[o+2])/3)));
-      // Atmospheric perspective softens both the tangent at the limb and the distant horizon.
-      const edge=ease(.065,key==='archive'?.34:.24,nz);
-      const horizon=key==='archive'?1-.94*ease(233,273,y+y0):1;
-      pixels.data[i*4+3]=Math.round(alpha[4*i+3]*edge*horizon*(kind==='globe'?.51:(kind==='moon'?.71:.82)));
-    }
-    const tint=kind==='gas'?[255,202,166]:kind==='globe'?[231,204,132]:[225,233,239];
-    return {surface,out,pixels,tint,indices:Uint32Array.from(indices),rows:Float32Array.from(textureRows),u:Float32Array.from(longitudes),source:Uint8Array.from(source),light:Float32Array.from(lighting),x0,y0,kind,speed:(kind==='gas'||kind==='earth')?speed*1.55:speed,cabinet:!!cabinet};
-  }
-  // A seamless relief map supplies recognizable storm spirals, trade-wind bands,
-  // cloud islands or crater shadows as each painted globe turns.
-  const bodies=config.bodies.map(buildBody);
-  const noise=noiseField(),textures={};
-  const gasStorms=[[.19,.46,.063,.036,3.1],[.46,.35,.058,.043,-3.8],[.64,.61,.077,.048,4.1],[.88,.48,.053,.039,-3.4]];
-  const earthStorms=[[.16,.53,.065,.057,3.6],[.43,.39,.065,.067,-3.8],[.69,.62,.075,.055,3.3],[.88,.36,.060,.065,-3.5]];
-  for(const kind of new Set(bodies.map(b=>b.kind))){
-    const map=new Float32Array(512*128);
-    for(let y=0;y<128;y++)for(let x=0;x<512;x++){
-      const u=x/512,v=y/128;
-      let sample;
-      if(kind==='gas'||kind==='earth'){
-        // Warp the cloud sheet around persistent storm centres. With less fine
-        // noise, an individual curl stays recognizable while it crosses a pane.
-        let lon=u,lat=v;
-        const storms=kind==='gas'?gasStorms:earthStorms;
-        for(const [cx,cy,rx,ry,spin] of storms){
-          const dx=((u-cx+1.5)%1-.5)/rx,dy=(v-cy)/ry;
-          const d=dx*dx+dy*dy;
-          if(d>=4)continue;
-          const angle=spin*Math.exp(-d)*(1-d*.25)**2,c=Math.cos(angle),s=Math.sin(angle);
-          lon+=rx*(dx*(c-1)-dy*s);lat+=ry*(dx*s+dy*(c-1));
-        }
-        const front=noise(lon*8,lat*9,8)-.5;
-        const curls=noise(lon*32+2*front,lat*28+4*front,32)-.5;
-        if(kind==='gas'){
-          const billow=noise(lon*32+2.4*front,lat*18+2*curls,32)-.5;
-          const belt=lat+.019*Math.sin(lon*tau*5+lat*9)+.030*front+.019*curls;
-          const broad=Math.sin(belt*tau*9),ribbon=Math.sin(belt*tau*20+front*3);
-          // Rolled edges and intervening shadows travel laterally along each belt.
-          const crest=Math.sin(lon*tau*18+lat*20+5*front+2.5*curls);
-          sample=.28*broad+.27*ribbon+billow*.82+curls*.39+.32*crest;
-        }else{
-          const deck=noise(lon*16+2*front,lat*13+2.5*curls,16);
-          const ribbon=Math.cos((lat+.050*front+.023*curls)*tau*12+lon*tau*2);
-          sample=clamp((deck-.49)*2.5+curls*.65+.24*ribbon,-1,1);
-        }
-      }else{
-        const q=noise(u*32,v*11),r=noise(u*64+q*3,v*27+q*5),fine=noise(u*128,v*67);
-        sample=clamp((q*.38+r*.46+fine*.16-.49)*3.45,-1,1);
-        if(kind==='moon')sample+=.20*Math.sin(15*(q+r));
-      }
-      map[y*512+x]=sample;
-    }
-    if(kind==='globe'||kind==='moon'){
-      for(let y=0;y<128;y++)for(let x=480;x<512;x++){
-        const blend=ease(480,511,x);
-        const i=y*512+x;map[i]=map[i]*(1-blend)+map[y*512+511-x]*blend;
-      }
-    }
-    textures[kind]=map;
-  }
-  function spheres(t,cabinet=false,target=ctx){
-    for(const m of bodies){
-      if(m.cabinet!==cabinet)continue;
-      const tex=textures[m.kind],shift=t*m.speed*512/tau,data=m.pixels.data;
-      const earth=m.kind==='earth',gas=m.kind==='gas';
-      for(let k=0;k<m.indices.length;k++){
-        const u=m.u[k]+shift,ix=Math.floor(u),f=u-ix,row=m.rows[k];
-        const row0=Math.floor(row)*512,fy=row%1,lo=ix&511,hi=(ix+1)&511;
-        const v0=tex[row0+lo]*(1-f)+tex[row0+hi]*f;
-        const v1=tex[row0+512+lo]*(1-f)+tex[row0+512+hi]*f;
-        const value=(v0+(v1-v0)*fy)*.79;
-        const p=4*m.indices[k],o=3*k;
-        const highlight=Math.max(0,value),shadow=Math.min(0,value);
-        const light=highlight*m.light[k];
-        let baseGain,tintGain;
-        if(earth){
-          tintGain=ease(.01,.72,highlight)*.67*m.light[k];
-          baseGain=1-tintGain+shadow*.19;
-        }else if(gas){
-          tintGain=.87*light;
-          baseGain=1-.39*light+shadow*.61;
-        }else{
-          tintGain=.48*light;
-          baseGain=1+shadow*.34-highlight*.21;
-        }
-        for(let j=0;j<3;j++)data[p+j]=m.source[o+j]*baseGain+m.tint[j]*tintGain;
-      }
-      m.out.putImageData(m.pixels,0,0);target.drawImage(m.surface,m.x0,m.y0);
-    }
-  }
   // These transparent matte-painted banks have real silhouettes. Each bank
   // moves intact across open sky and is only clipped by the physical scenery.
   const cloudRows=[[0,392],[395,230],[634,253]];
@@ -3669,7 +3424,7 @@ function makeWeather(renderer){
       ctx.drawImage(fieldClouds,0,0);
     }
   }
-  return {spheres,movingClouds};
+  return {movingClouds};
 }
 // Scene coordinates follow the original illustrations on an 800 × 450 plate.
 const roomPlates = {
@@ -3737,10 +3492,19 @@ function loadScenery(name){
   return decodedScenery.get(name);
 }
 const skyBlue='118,210,219';
+// Painted planets and moons on each plate (centre and radii, 800 × 450 units).
+// Twinkling stars are kept off them.
+const paintedBodies={
+  archive:[[663,266,209,151]],
+  deck:[[769,258,192,192],[591,115,7.4,7.4]],
+  pulp:[[564,139,97.5,88.8],[228,83,14,14]],
+  field:[[680,101,27.6,27.6]],
+  hybrid:[[609,222,147,147],[182,132,13.3,13.3],[287,143,25.6,25.6]]
+};
 function makeRoomMotion(){
   const canvas=document.querySelector('.room-motion'),frame=canvas.parentElement,screen=frame.closest('.screen');
   const display=canvas.getContext('2d'),optics=frame.querySelector('.projection-optics');
-  let floorLight,ringMaterial,terminals=[];
+  let floorLight,terminals=[];
   const stage=frame.querySelector('.stage');
   const skyLayer=offscreen(960,540),outside=skyLayer.getContext('2d');
   let ctx=outside;
@@ -3750,6 +3514,8 @@ function makeRoomMotion(){
   let plate,key,art,skyMatte,forest,weather,request=0,last=0,elapsed=0,revision=0,inView=true,manual=null;
   let panes=[],sky=new Path2D(),ringPath,stars=[];
   const sin=Math.sin,cos=Math.cos;
+  // Motes of dust drift up through the projector beam: [offset across the beam, start height, speed, size, seed].
+  const dustRandom=random(91127),dust=Array.from({length:26},()=>{const r=dustRandom;return [1.7*r()-.85,r(),.6+.7*r(),.55+.75*r(),r()*turn];});
   function offscreen(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
   function ellipsePath([x,y,rx,ry]){
     const p=new Path2D();p.ellipse(x,y,rx,ry,0,0,turn);return p;
@@ -3810,15 +3576,26 @@ function makeRoomMotion(){
       }
     });
   }
+  function beamDust(t,{crown,pad},charge){
+    const span=pad-crown,strength=.3+.7*charge;
+    for(const [offset,start,speed,size,seed] of dust){
+      const rise=(start+t*speed*.016)%1,y=pad-6-rise*(span-10),width=12+46*(y-crown)/span;
+      const u=offset+.1*sin(t*.23+seed),x=400+u*width;
+      const a=strength*Math.exp(-1.9*u*u)*sin(Math.PI*rise)*(.45+.55*(.5+.5*sin(t*.9+seed*3)));
+      if(a<.02)continue;
+      ctx.fillStyle='rgba(190,255,236,'+(a*.16).toFixed(3)+')';
+      ctx.beginPath();ctx.arc(x,y,size*2.4,0,turn);ctx.fill();
+      ctx.fillStyle='rgba(226,255,244,'+(a*.75).toFixed(3)+')';
+      ctx.beginPath();ctx.arc(x,y,size*.55,0,turn);ctx.fill();
+    }
+  }
   function draw(){
     lastProjectionTime=elapsed;
     if(subjectPainter&&mode!=='physics'&&!nativeFieldPlate())subjectPainter(elapsed);
     if(!weather)return;
     const scale=canvas.width/unit;
     ctx=outside;
-    ctx.setTransform(scale,0,0,canvas.height/H,0,0);ctx.clearRect(0,0,unit,H);
-    weather.spheres(elapsed);
-    if(ringMaterial)ringMaterial(ctx,elapsed);
+    ctx.setTransform(skyLayer.width/unit,0,0,skyLayer.height/H,0,0);ctx.clearRect(0,0,unit,H);
     weather.movingClouds(elapsed);heavens(elapsed);
     if(skyMatte){
       ctx.save();ctx.globalCompositeOperation='destination-in';
@@ -3831,12 +3608,25 @@ function makeRoomMotion(){
     frame.style.setProperty('--projector-light',lights.charge.toFixed(4));
     terminals.forEach((tube,i)=>tube.sample(lights.tubes[i]));
     floorLight(ctx,lights,terminals);
+    beamDust(elapsed,layout,lights.charge);
     if(forest)forest(elapsed);
-    weather.spheres(elapsed,true,display);
     terminals.forEach((tube,i)=>tube.draw(ctx,lights.tubes[i].status,lightPool));
     lanterns(elapsed,lights.lamps);
     drawPadLights(ctx,layout,lights);
   }
+  // Match the canvas to its displayed size (up to 1.5x pixel density, about the painting's own resolution) so stars,
+  // flames and screens stay as sharp as the painting behind them.
+  function fitCanvas(){
+    const density=Math.min(1.5,devicePixelRatio||1);
+    const w=Math.max(320,Math.min(1920,Math.round(frame.clientWidth*density)));
+    const h=Math.max(180,Math.round(w*(frame.clientHeight||frame.clientWidth*9/16)/(frame.clientWidth||16)));
+    if(canvas.width===w&&canvas.height===h)return false;
+    // The sky (soft clouds and stars) is composed at display size, which keeps
+    // the per-frame matte cheap on machines that draw canvases in software.
+    canvas.width=w;canvas.height=h;
+    skyLayer.width=Math.round(w/density);skyLayer.height=Math.round(h/density);return true;
+  }
+  new ResizeObserver(()=>{if(fitCanvas()&&weather)draw();}).observe(frame);
   function moving(){return manual===null?!reduced.matches:manual;}
   function updatePlayback(){
     const animate=moving();
@@ -3847,7 +3637,7 @@ function makeRoomMotion(){
   }
   function tick(now){
     request=0;
-    const interval=document.documentElement.clientWidth<700?60:48;
+    const interval=1000/30-4;
     if(!last)last=now;
     if(now-last>=interval){
       // Playback resets last when paused or hidden. Use active wall time so a
@@ -3860,7 +3650,7 @@ function makeRoomMotion(){
   function setRoom(style){
     const current=++revision;key=style;plate=roomPlates[key];
     cancelAnimationFrame(request);request=0;weather=null;forest=null;skyMatte=null;elapsed=0;last=0;
-    canvas.width=960;canvas.height=540;
+    fitCanvas();
     const layout=deckOptics[key];
     frame.style.setProperty('--pad-position',(100*layout.pad/H)+'%');
     frame.style.setProperty('--projector-light','0');
@@ -3885,17 +3675,16 @@ function makeRoomMotion(){
       terminals=makeTerminals(plate,layout,key,offscreen);
       const rng=random(key==='pulp'?957:469),particles=[];
       ctx.save();ctx.setTransform(1,0,0,1,0,0);
-      const body=plate.planet?ellipsePath(plate.planet):null;
+      const bodies=(paintedBodies[key]||[]).map(([x,y,rx,ry])=>ellipsePath([x,y,rx+3,ry+3]));
       const clouds=(plate.clouds||[]).map(p=>new Path2D(p));
       for(let i=0;i<4000&&particles.length<(plate.stars||0);i++){
         const x=rng()*unit,y=rng()*280;
-        if(!ctx.isPointInPath(sky,x,y)||(body&&ctx.isPointInPath(body,x,y))||(ringPath&&ctx.isPointInPath(ringPath,x,y))||clouds.some(p=>ctx.isPointInPath(p,x,y)))continue;
+        if(!ctx.isPointInPath(sky,x,y)||bodies.some(p=>ctx.isPointInPath(p,x,y))||(ringPath&&ctx.isPointInPath(ringPath,x,y))||clouds.some(p=>ctx.isPointInPath(p,x,y)))continue;
         particles.push([x,y,.45+rng()*.9,.42+rng()*1.75,rng()*turn]);
       }
       ctx.restore();stars=particles;
-      weather=makeWeather({ctx:outside,art,sky,ringPath,plate,key,offscreen,ellipsePath,random,cloudSheet});
+      weather=makeWeather({ctx:outside,art,sky,key,offscreen,cloudSheet});
       floorLight=makeFloorReflections(art,layout,offscreen);
-      ringMaterial=makeRingMaterial({art,key,planet:plate.planet,ringPath,offscreen});
       if(key==='field')forest=makeForest({ctx:display,offscreen,random},assets);
       draw();updatePlayback();
     };
