@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="LULL">
-<link rel="stylesheet" href="research-deck.css?v=0b158ccd18be">
+<link rel="stylesheet" href="research-deck.css?v=e454bd4eceed">
 </head>
 <body>
 <div class="ship">
@@ -44,6 +44,10 @@
       <button role="tab" aria-describedby="bay-earth" id="tab-geography" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="geography"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M4 8.3c4 1.3 12 1.3 16 0M3 12h18M4 15.7c4-1.3 12-1.3 16 0"/></svg><span aria-hidden="true">◎</span>Geography</button>
       <button role="tab" aria-describedby="bay-earth" id="tab-geology" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="geology"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20 9 7l4 6 3-4 6 11Z"/><path d="M3 15h18M5 11h3m8 2h4" opacity=".7"/></svg>Geology</button>
       <button role="tab" aria-describedby="bay-earth" id="tab-astronomy" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="astronomy"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="13" r="5"/><ellipse cx="11" cy="13" rx="10" ry="3.2" transform="rotate(-18 11 13)"/><path d="m19 2 .8 2.2 2.2.8-2.2.8L19 8l-.8-2.2-2.2-.8 2.2-.8Z"/></svg>Astronomy</button>
+    </div></div>
+    <div class="bay-break" role="none"></div>
+    <div class="tab-bay" role="none" data-bay="reason" style="--bay-size:1"><span class="bay-label" id="bay-reason" aria-hidden="true">Reason</span><div class="bay-tabs" role="none">
+      <button role="tab" aria-describedby="bay-reason" id="tab-mathematics" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="mathematics"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V3M3 21h18"/><path d="M5 18c3-1 4-12 8-12s4 6 8 5"/><path d="m12 15 4-2 4 2-4 2Z" opacity=".7"/></svg>Mathematics</button>
     </div></div>
   </div>
 <button class="display-toggle" type="button" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg><span>Fullscreen</span></button></div>
@@ -88,6 +92,10 @@ const lullDataGroups={
     'station-gl.js?v=5c07ea35d9ac',
     'biology.js?v=25e1e5087283'
   ],
+  mathematics:[
+    'station-gl.js?v=5c07ea35d9ac',
+    'mathematics.js?v=6bbea1d8f344'
+  ],
   boundaries:[
     'boundaries-1.js?v=c5425356ad61',
     'boundaries-2.js?v=17b94a2eaaff',
@@ -110,8 +118,8 @@ function loadDataGroup(name){
 </script>
 <script src="flags-and-profiles.js?v=9b7040c88ac2"></script>
 <script src="human-atlas.js?v=675fa6a9869c"></script>
-<script src="profile.js?v=989d57f0c5aa"></script>
-<script src="research-deck.js?v=f7f44381d2dd"></script>
+<script src="profile.js?v=bc77cb2cd6c5"></script>
+<script src="research-deck.js?v=5c8f91bc3403"></script>
 <script>
 // Offline support: the service worker keeps a copy of every file the deck has loaded.
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
