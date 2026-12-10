@@ -4,7 +4,7 @@
 
 Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and eight physics benches. Five illustrated rooms share a single projection deck.
 
-On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and offline atlases (about 89 MB of unpacked app files, with realistic specimens fetched in small groups of up to about 2 MB as you explore). The separate Bookshelf is a much smaller entry point.
+On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and the anatomy atlas (about 25 MB). The Earth atlas (about 30 MB, plus about 30 MB of regional boundaries as you zoom in) downloads the first time you open the globe, and realistic specimens are fetched in small groups of up to about 2 MB as you explore. Everything the deck has loaded is kept for offline use, so stations you have visited keep working without a connection. You can also add LULL to your home screen as an app. The separate Bookshelf is a much smaller entry point.
 
 To run a local copy, download and extract the repository, then open `index.html` in a modern browser. Keep the companion files together. Drag a finger to turn the anatomy model, tap a structure to identify it, or open Projection settings for a detailed view of the face or hands. Drag the globe to rotate it and pinch with two fingers to zoom.
 
@@ -25,3 +25,9 @@ Start [The Torn Ensign](https://woeman.github.io/lull/#torn-ensign) to compare a
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
 Anatomy, map, flag and terrain credits and licences are included in the app. Optional live terrain and the three bookshelf destinations use the internet.
+
+## Development
+
+LULL is a static site with no build step. Files loaded with a `?v=` content hash in `index.html` (the first 12 characters of the file's SHA-256) are cached permanently by the service worker (`sw.js`), so update the hash whenever such a file changes. The Earth atlas files are listed in `lullDataGroups` in `index.html`.
+
+To run the smoke tests: `npm install`, `npx playwright install chromium`, then `npm test`.

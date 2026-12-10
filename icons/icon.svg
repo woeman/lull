@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#191b16"/>
+<circle cx="256" cy="256" r="200" fill="#24251b"/>
+<svg x="96" y="127" width="320" height="257" viewBox="0 0 102 82" fill="none">
+<defs><linearGradient id="quen-alloy" x1=".23" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff1bd"/><stop offset=".28" stop-color="#b57943"/><stop offset=".48" stop-color="#ffdda7"/><stop offset=".68" stop-color="#875430"/><stop offset="1" stop-color="#ffd198"/></linearGradient></defs>
+<g stroke="url(#quen-alloy)"><circle cx="50" cy="41" r="30.5" stroke-width=".7" opacity=".7"/><path d="M50 5v6m0 60v6M15 41h5m60 0h5" opacity=".7"/>
+<path d="M32 56c-8-12-4-32 10-40 11-6 24-3 31 6-11-5-21-5-29 1-11 8-15 21-12 33Z" fill="url(#quen-alloy)" stroke-width=".5"/>
+<path d="M40 62c4-7 8-13 10-24l2-18 7 21 8 10-11-3-16 14Z" fill="url(#quen-alloy)" stroke-width=".6"/>
+<ellipse cx="50.5" cy="43" rx="47" ry="9.7" transform="rotate(-21 50.5 43)" stroke-width="1.7"/>
+<path d="M20 66c12-9 36-16 46-18" stroke-width=".65"/></g>
+<path d="m80 19 1.5 4.1 4.5 1.1-4.3 1.6-1.3 4.6-1.4-4.2-4.6-1.5 4.3-1.4Z" fill="#bbffe9"/>
+</svg>
+</svg>

@@ -1,0 +1,76 @@
+// Smoke test for the research deck. Run with `npm test` after `npm install`
+// (and `npx playwright install chromium` the first time).
+// Set CHROME_PATH to use an installed Chrome instead of Playwright's browser.
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '') || 'index.html';
+  try { const body = await readFile(join(root, path)); res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' }); res.end(body); }
+  catch { res.writeHead(404); res.end(); }
+}).listen(0);
+const base = 'http://localhost:' + server.address().port;
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+const failures = [];
+const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
+const watch = page => { const errors = []; page.on('pageerror', e => errors.push(e.message)); return errors; };
+const globe = page => page.waitForFunction("document.querySelector('.earth-globe')", null, { timeout: 120000 });
+
+try {
+  { // Every station opens, and the Earth atlas is fetched only when the globe opens.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+    const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
+    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    check(await page.locator('#hologram').count() === 1, 'anatomy hologram on first load');
+    check(!loaded.has('earth-atlas.js') && !loaded.has('boundaries-1.js'), 'Earth atlas not downloaded with the page');
+    for (const tab of ['chemistry', 'physics', 'anatomy']) { await page.click('#tab-' + tab); await page.waitForTimeout(800); }
+    await page.click('#tab-geography'); await globe(page);
+    check(loaded.has('earth-atlas.js'), 'Earth atlas downloaded when the globe opens');
+    for (let i = 0; i < 6; i++) await page.click('.atlas-zoom button[aria-label="Zoom in"]');
+    await page.waitForTimeout(4000);
+    check(loaded.has('boundaries-1.js'), 'boundary packs downloaded on zoom');
+    await page.click('[data-geo="flags"]'); await page.waitForTimeout(800);
+    check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
+  { // An investigation can send the globe to a site before the atlas has arrived.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+    await page.goto(base + '/index.html#noon-shadow', { waitUntil: 'load' }); await page.waitForTimeout(1000);
+    await page.getByText('Inspect site on Earth').first().click(); await globe(page);
+    check(errors.length === 0, 'Noon Shadow opens the globe' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await page.evaluate("geographyMode='flags'; showModule('anatomy'); showModule('geography'); visitPlace('FRA',true)");
+    await page.waitForTimeout(2500);
+    check((await page.locator('#atlas-record').innerText()).includes('France'), 'flag quiz travels to the answer');
+    await ctx.close();
+  }
+  { // A failed download offers a retry.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
+    let block = true; await page.route('**/elevation.js*', r => block ? r.abort() : r.continue());
+    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    await page.click('#tab-geography'); await page.getByText('Try again').waitFor({ timeout: 60000 });
+    block = false; await page.getByText('Try again').click(); await globe(page);
+    check(true, 'retry after a failed atlas download');
+    await ctx.close();
+  }
+  { // After one visit the deck and the atlas work offline.
+    const ctx = await browser.newContext(), page = await ctx.newPage(), errors = watch(page);
+    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(3000);
+    await page.click('#tab-geography'); await globe(page); await page.waitForTimeout(2000);
+    await ctx.setOffline(true);
+    await page.reload({ waitUntil: 'load' });
+    check(await page.locator('#hologram').count() === 1, 'deck reloads offline');
+    await page.click('#tab-geography'); await globe(page);
+    check(errors.length === 0, 'globe opens offline' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
+} finally {
+  await browser.close(); server.close();
+}
+if (failures.length) { console.error(failures.length + ' check(s) failed'); process.exit(1); }
