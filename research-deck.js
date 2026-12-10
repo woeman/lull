@@ -872,6 +872,7 @@ function createEarthAtlas(){
 let subjectPainter=null,earthViewer=null,geographyMode='globe',lastProjectionTime=0;
 const clothImages=new Map();
 function dropProjection(){
+  unmountPhysics();
   endCalciumJourney();document.querySelector('.chem-magnifier')?.remove();
   clearTimeout(journeyTimer);subjectPainter=null;document.querySelector('.spectroscope')?.remove();
   if(earthViewer){earthViewer.dispose();earthViewer=null;}
@@ -1757,10 +1758,10 @@ function spectrumColour(nm){
   const t=(nm-a[0])/(b[0]-a[0]||1);
   return 'rgb('+a.slice(1).map((v,k)=>Math.round(v+(b[k+1]-v)*t)).join(',')+')';
 }
-function mountSpectrum(element,lines){
+function mountSpectrum(element,lines,{host=null,onLine=null}={}){
   document.querySelector('.spectroscope')?.remove();
   const unit=document.createElement('section');unit.className='spectroscope';unit.setAttribute('aria-label','Visible emission spectrum');
-  el('controls').closest('.rail').prepend(unit);
+  (host||el('controls').closest('.rail')).prepend(unit);
   unit.innerHTML='<div class="spec-head"><span>Emission spectrum</span><b></b></div><button type="button" class="spec-field" aria-label="Select a spectral line by wavelength"></button><div class="spec-axis"><span></span><span>nm · air</span><span></span></div>';
   unit.querySelector('b').textContent=element.symbol+' I';
   const plot=unit.querySelector('.spec-field'),axis=unit.querySelector('.spec-axis');
@@ -1789,6 +1790,7 @@ function mountSpectrum(element,lines){
     plot.setAttribute('aria-label','Spectrum of '+element.name+', selected '+lines[selected][0]+' nanometres. Use arrow keys to choose a line.');
     const strength=lines[selected][1];
     select.title=strength===null?'Relative intensity unreported':'Tabulated relative intensity '+strength;
+    if(onLine)onLine(lines[selected]);
   }
   plot.onclick=e=>{
     if(e.detail===0){zoom=!zoom;draw();return;}
@@ -2165,8 +2167,8 @@ function showModule(next) {
     tab.tabIndex=active?0:-1;
   }
   el('lab').setAttribute('aria-labelledby','tab-'+mode);
-  el('control-label').textContent={anatomy:'Projection layers',chemistry:'Element selector',geography:'Geography'}[mode];
-  el('control-title').textContent={anatomy:'Body systems',chemistry:'Atomic matter',geography:'Geography modes'}[mode];
+  el('control-label').textContent={anatomy:'Projection layers',chemistry:'Element selector',geography:'Geography',physics:'Physics'}[mode];
+  el('control-title').textContent={anatomy:'Body systems',chemistry:'Atomic matter',geography:'Geography modes',physics:'Instrument rack'}[mode];
   const controls=el('controls');
   controls.replaceChildren();
   if(mode==='anatomy') {
@@ -2213,7 +2215,7 @@ function showModule(next) {
     controls.append(select,browse);
     renderElement();
   } else {
-    renderGeography();
+    if(mode==='physics')renderPhysics();else renderGeography();
   }
   roomMotion.refresh();
 }
@@ -3142,7 +3144,7 @@ function makeRoomMotion(){
   }
   function draw(){
     lastProjectionTime=elapsed;
-    if(subjectPainter)subjectPainter(elapsed);
+    if(subjectPainter&&mode!=='physics')subjectPainter(elapsed);
     if(!weather)return;
     const scale=canvas.width/unit;
     ctx=outside;
@@ -3376,6 +3378,451 @@ function attachChemGestures(canvas,{tap,turn,home}={}){
   };
 }
 
+// Each instrument paints in the same 300 × 204 coordinate system above the pad.
+const physicsLabs = {orbit:'Orbital lab', spectrum:'Spectroscopy bench', wave:'Wave tank', gas:'Gas piston'};
+let physicsLab = 'orbit', physicsSession = null;
+const physClamp = (v,lo,hi) => Math.max(lo, Math.min(hi,v));
+const physTurn = Math.PI*2;
+
+function unmountPhysics(){
+  physicsSession?.dispose();
+  physicsSession = null;
+}
+function renderPhysics(){
+  const controls = el('controls');
+  controls.replaceChildren();
+  for(const [key,name] of Object.entries(physicsLabs)){
+    const button = action(name, () => {
+      if(key===physicsLab)return;
+      fadeProjection(() => {
+        dropProjection(); physicsLab=key; renderPhysics();
+        controls.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      });
+    });
+    button.dataset.experiment=key;
+    if(key==='spectrum'){
+      button.replaceChildren(box('span','experiment-long',name),box('span','experiment-short','Spectrum'));
+      button.setAttribute('aria-label',name);
+    }
+    button.setAttribute('aria-pressed',String(key===physicsLab));
+    controls.append(button);
+  }
+  const title=physicsLabs[physicsLab];
+  dossier('Physics',title,'<div class="physics-record"></div>');
+  const panel=document.querySelector('.physics-record');
+  el('dossier').scrollTop=0;
+  const instrument={orbit:orbitalLab,spectrum:spectroscopyBench,wave:waveTank,gas:gasPiston}[physicsLab](panel);
+  el('screen-label').textContent=instrument.hint;
+  const screen=document.querySelector('.screen');
+  let scale=1;
+  sharedProjection('physics-instrument',title+'. '+instrument.hint,(g,w,h)=>{
+    scale=Math.min((Math.min(w,screen.clientWidth)-8)/300,(Math.min(h,screen.clientHeight*.82)-6)/204,2.8);
+    if(scale<=0)return;
+    g.scale(scale,scale);
+    drawPhysicsGlass(g);
+    g.save();
+    g.beginPath();g.rect(-146,-98,292,196);g.clip();
+    instrument.draw(g);
+    g.restore();
+  });
+  const canvas=el('stage').firstElementChild;
+  function pointer(e){
+    const r=canvas.getBoundingClientRect();
+    return {x:(e.clientX-r.left-r.width/2)/scale,y:(e.clientY-r.top-r.height/2)/scale};
+  }
+  function paint(){ subjectPainter?.(lastProjectionTime); }
+  let held=null;
+  if(instrument.down){
+    canvas.onpointerdown=e=>{
+      if(e.button!==0||held!==null)return;
+      const p=pointer(e);
+      if(Math.abs(p.x)>147||Math.abs(p.y)>98||instrument.down(p)===false)return;
+      held=e.pointerId;canvas.setPointerCapture(held);wake();
+    };
+    canvas.onpointermove=e=>{if(e.pointerId===held){instrument.move(pointer(e));paint();}};
+    canvas.onpointerup=e=>{if(e.pointerId===held){held=null;instrument.up(pointer(e));wake();}};
+    canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.pointerId===held){held=null;instrument.cancel?.();wake();}};
+  }
+  // Simulation time advances only while this instrument is visible. The room has its own clock.
+  let frame=0,last=0,visible=false,disposed=false;
+  function schedule(){
+    if(!frame&&!disposed&&visible&&!document.hidden&&instrument.running?.())frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=0;
+    if(disposed||!visible||document.hidden||!instrument.running?.()){last=0;return;}
+    if(!last)last=now;
+    if(now-last>=32){
+      instrument.advance(Math.min(.10,(now-last)/1000));last=now;paint();
+    }
+    schedule();
+  }
+  function wake(){paint();if(!instrument.running?.())last=0;schedule();}
+  function visibility(){last=0;cancelAnimationFrame(frame);frame=0;schedule();}
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;visibility();});
+  observer.observe(canvas);document.addEventListener('visibilitychange',visibility);
+  physicsSession={wake,dispose(){
+    disposed=true;cancelAnimationFrame(frame);observer.disconnect();
+    document.removeEventListener('visibilitychange',visibility);
+    if(held!==null)instrument.cancel?.();
+  }};
+  instrument.update?.();wake();
+}
+function physicsRefresh(){ physicsSession?.wake(); }
+function drawPhysicsGlass(g){
+  const tint=g.createLinearGradient(0,-102,30,102);
+  tint.addColorStop(0,'rgba(10,35,37,.90)');tint.addColorStop(.65,'rgba(5,23,28,.88)');tint.addColorStop(1,'rgba(15,38,38,.9)');
+  g.beginPath();g.roundRect(-148,-100,296,200,8);g.fillStyle=tint;g.fill();
+  g.strokeStyle='#87cebf';g.lineWidth=.8;g.stroke();
+  g.strokeStyle='#739d8b40';g.strokeRect(-144,-96,288,192);
+  for(const x of [-138,138])for(const y of [-90,90]){
+    g.fillStyle='#bda779';g.fillRect(x-1,y-1,2,2);
+  }
+}
+function physLine(g,x,y,u,v,colour,width=1){
+  g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=colour;g.lineWidth=width;g.stroke();
+}
+function physText(g,text,x,y,colour='#c0d2bb',size=9,align='left'){
+  g.font=size+'px ui-monospace,monospace';g.textAlign=align;g.fillStyle=colour;g.fillText(text,x,y);
+}
+function physBall(g,x,y,r,light,dark){
+  const halo=g.createRadialGradient(x,y,r*.65,x,y,r*1.6);
+  halo.addColorStop(0,'#9cead53c');halo.addColorStop(1,'#8ee8ff00');
+  g.fillStyle=halo;g.fillRect(x-r*1.6,y-r*1.6,r*3.2,r*3.2);
+  const fill=g.createRadialGradient(x-r*.4,y-r*.45,0,x,y,r*1.05);
+  fill.addColorStop(0,light);fill.addColorStop(.76,dark);fill.addColorStop(1,'#16333c');
+  g.beginPath();g.arc(x,y,r,0,physTurn);g.fillStyle=fill;g.fill();
+  g.strokeStyle=light;g.lineWidth=.65;g.stroke();
+}
+function physRange(panel,name,min,max,step,value,fmt,change){
+  const label=box('label','physics-range'),caption=box('span','',name),out=box('output','');
+  const input=document.createElement('input');
+  input.type='range';input.min=min;input.max=max;input.step=step;input.value=value;
+  input.setAttribute('aria-label',name);
+  caption.append(out);label.append(caption,input);panel.append(label);
+  function set(v){input.value=v;out.textContent=fmt(Number(input.value));input.setAttribute('aria-valuetext',out.textContent);}
+  set(value);
+  input.oninput=()=>{set(input.value);change(Number(input.value));physicsRefresh();};
+  return set;
+}
+function physButtons(panel){
+  const row=box('div','physics-buttons');panel.append(row);
+  return (text,fn)=>{const b=action(text,()=>{fn();physicsRefresh();});row.append(b);return b;};
+}
+function physMeter(panel,names){
+  const meter=box('dl','physics-meter'),values=names.map(name=>{
+    const item=box('div',''),out=box('dd','');item.append(box('dt','',name),out);meter.append(item);return out;
+  });
+  panel.append(meter);
+  return (...readings)=>readings.forEach((s,i)=>{if(values[i].textContent!==s)values[i].textContent=s;});
+}
+
+// A fixed centre of gravity. Units are common to the predictor and the live integrator.
+const orbitMu=120000, planetRadius=16;
+function orbitStep(body,dt){
+  const r=Math.hypot(body.x,body.y),a=-orbitMu/(r*r*r);
+  body.vx+=body.x*a*dt/2;body.vy+=body.y*a*dt/2;
+  body.x+=body.vx*dt;body.y+=body.vy*dt;
+  const r2=Math.hypot(body.x,body.y),b=-orbitMu/Math.max(1,r2*r2*r2);
+  body.vx+=body.x*b*dt/2;body.vy+=body.y*b*dt/2;
+  return r2;
+}
+function orbitForecast(initial){
+  const body={...initial},points=[[body.x,body.y]];
+  const energy=(body.vx**2+body.vy**2)/2-orbitMu/Math.hypot(body.x,body.y);
+  const duration=energy<0?Math.min(40,physTurn*Math.sqrt((-orbitMu/(2*energy))**3/orbitMu)):30;
+  for(let i=1;i<=Math.ceil(duration*60);i++){
+    const radius=orbitStep(body,1/60);
+    if(i%5===0)points.push([body.x,body.y]);
+    if(radius<planetRadius+3||radius>590)break;
+  }
+  return points;
+}
+const orbitState={initial:{x:-68,y:0,vx:0,vy:-Math.sqrt(orbitMu/68)},phase:'ready',body:null,forecast:[],trace:[],previous:[],camera:1,carry:0,trailTime:0};
+function orbitalLab(panel){
+  const s=orbitState;
+  if(!s.forecast.length)s.forecast=orbitForecast(s.initial);
+  panel.append(box('p','physics-guide','Touch the moon, drag in the direction it should travel, then release. A longer arrow launches it faster. Start on empty glass to place a new moon.'));
+  const meter=physMeter(panel,['Orbit','Launch speed','Distance']);
+  let aim=null,backup=null;
+  const world=p=>({x:p.x*s.camera,y:p.y*s.camera});
+  function configure(x,y,vx,vy){
+    s.initial={x,y,vx,vy};s.body=null;s.phase='ready';s.forecast=orbitForecast(s.initial);update();
+  }
+  function archive(){if(s.trace.length>2)s.previous=s.trace;s.trace=[];}
+  function launch(){
+    s.body={...s.initial};s.trace=[[s.body.x,s.body.y]];s.carry=s.trailTime=0;s.phase='flying';update();
+  }
+  function preset(ratio){
+    archive();s.camera=1;configure(-68,0,0,-Math.sqrt(orbitMu/68)*ratio);
+  }
+  const presets=physButtons(panel);
+  presets('Circular',()=>preset(1));presets('Elliptical',()=>preset(.80));presets('Escape',()=>preset(1.48));
+  const buttons=physButtons(panel);
+  const play=buttons('Launch moon',()=>{
+    if(s.phase==='flying')s.phase='paused';
+    else if(s.phase==='paused')s.phase='flying';
+    else{archive();launch();}
+    update();
+  });
+  buttons('Reset orbit',()=>{preset(1);s.previous=[];});
+  function stateLabel(){
+    if(s.phase==='impact')return 'Impact';
+    if(s.phase==='escaped')return 'Escaped';
+    const {x,y,vx,vy}=s.initial,r=Math.hypot(x,y),energy=(vx*vx+vy*vy)/2-orbitMu/r;
+    const h=x*vy-y*vx,e=Math.sqrt(Math.max(0,1+2*energy*h*h/orbitMu**2));
+    const approaching=x*vx+y*vy<0;
+    if(h*h/orbitMu/(1+e)<=planetRadius+3&&(energy<0||approaching))return 'Intercept';
+    return energy>=0?'Escape path':e<.025?'Circular':'Elliptical';
+  }
+  function update(){
+    const b=s.body||s.initial,r=Math.hypot(s.initial.x,s.initial.y);
+    meter(stateLabel(),(Math.hypot(s.initial.vx,s.initial.vy)/Math.sqrt(orbitMu/r)).toFixed(2)+' × circular',(Math.hypot(b.x,b.y)/planetRadius).toFixed(1)+' radii');
+    play.textContent=({ready:'Launch moon',flying:'Pause orbit',paused:'Resume orbit',impact:'Relaunch',escaped:'Relaunch'})[s.phase];
+  }
+  function path(g,points,color,dash=[]){
+    if(!points.length)return;
+    g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x/s.camera,y/s.camera):g.moveTo(x/s.camera,y/s.camera));
+    g.setLineDash(dash);g.lineWidth=1.1;g.strokeStyle=color;g.stroke();g.setLineDash([]);
+  }
+  function setVector(p){
+    const vx=p.x-aim.touchX,vy=p.y-aim.touchY;
+    const factor=Math.min(1,110/Math.max(.01,Math.hypot(vx,vy)));
+    configure(aim.x,aim.y,vx*factor,vy*factor);
+  }
+  return {hint:'Drag the moon to launch',update,running:()=>s.phase==='flying',
+    down(p){
+      const b=s.body||s.initial,u=world(p),near=Math.hypot(u.x-b.x,u.y-b.y)<20*s.camera;
+      if(!near&&Math.hypot(u.x,u.y)<planetRadius+5)return false;
+      backup={...s};aim={x:near?b.x:u.x,y:near?b.y:u.y,touchX:p.x,touchY:p.y};
+      archive();configure(aim.x,aim.y,s.initial.vx,s.initial.vy);return true;
+    },
+    move(p){if(aim)setVector(p);},
+    up(p){
+      if(!aim)return;
+      if(Math.hypot(p.x-aim.touchX,p.y-aim.touchY)>4){setVector(p);launch();}
+      else{const r=Math.hypot(aim.x,aim.y),v=Math.sqrt(orbitMu/r);configure(aim.x,aim.y,-aim.y/r*v,aim.x/r*v);}
+      aim=backup=null;update();
+    },
+    cancel(){if(backup)Object.assign(s,backup);aim=backup=null;update();},
+    advance(dt){
+      s.carry+=dt;
+      while(s.carry>=1/120){
+        const r=orbitStep(s.body,1/120);s.carry-=1/120;s.trailTime+=1/120;
+        if(s.trailTime>=.065){s.trace.push([s.body.x,s.body.y]);if(s.trace.length>730)s.trace.shift();s.trailTime=0;}
+        s.camera=Math.max(s.camera,Math.abs(s.body.x)/128,Math.abs(s.body.y)/75);
+        if(r<=planetRadius+3){s.phase='impact';break;}
+        if(r>570&&(s.body.vx**2+s.body.vy**2)/2>orbitMu/r){s.phase='escaped';break;}
+      }
+      update();
+    },
+    draw(g){
+      const b=s.body||s.initial;
+      for(let r=32;r<=170;r+=32){
+        g.beginPath();g.arc(0,0,r/s.camera,0,physTurn);g.strokeStyle='#90d8c321';g.lineWidth=.6;g.stroke();
+      }
+      physLine(g,-140,0,140,0,'#98d2bb32',.6);physLine(g,0,-87,0,87,'#98d2bb32',.6);
+      path(g,s.previous,'#e8b67988',[1,3]);path(g,s.forecast,'#9ad6c0b8',[3,4]);path(g,s.trace,'#b8ffe7');
+      physBall(g,0,0,planetRadius/s.camera,'#d7ead2','#457e7e');
+      const x=b.x/s.camera,y=b.y/s.camera;
+      physBall(g,x,y,Math.max(3.4,5/s.camera),'#fff0ce','#c48c51');
+      if(s.phase==='ready'){
+        const vx=s.initial.vx,vy=s.initial.vy,angle=Math.atan2(vy,vx),ex=x+vx,ey=y+vy;
+        physLine(g,x,y,ex,ey,'#ffcb82',1.7);
+        for(const side of [-.52,.52])physLine(g,ex,ey,ex-7*Math.cos(angle+side),ey-7*Math.sin(angle+side),'#ffcb82',1.6);
+        g.beginPath();g.arc(x,y,10,0,physTurn);g.strokeStyle='#f8cf8fa0';g.stroke();
+      }
+      physText(g,'ORBITAL PLOT',-130,-78);physText(g,s.phase.toUpperCase(),131,-78,'#f0c996',9,'right');
+      physText(g,'··· predicted',-130,86,'#b3d8c5',8);if(s.previous.length)physText(g,'··· previous',130,86,'#ebba80',8,'right');
+    }
+  };
+}
+
+const gratingState={density:600};
+function spectroscopyBench(panel){
+  const element=elements[elementIndex],data=labChemistry[element.symbol],lines=data.lines;
+  let selected=null;
+  const angle=nm=>Math.asin(Number(nm)*gratingState.density/1e6);
+  const meter=physMeter(panel,['Lamp','Wavelength','First order']);
+  function update(){
+    meter(element.name,selected?selected[0]+' nm':'Unavailable',selected?(angle(selected[0])*180/Math.PI).toFixed(2)+'°':'—');
+  }
+  panel.append(box('p','physics-guide','Change the grating spacing and watch the light spread. Choose a spectral line to measure its first-order diffraction angle.'));
+  physRange(panel,'Grating density',300,1200,10,gratingState.density,v=>v+' lines/mm',v=>{gratingState.density=v;update();});
+  const spectrum=box('div','physics-spectrum');panel.append(spectrum);
+  mountSpectrum(element,lines,{host:spectrum,onLine:line=>{selected=line;update();physicsRefresh();}});
+  const change=action('Change element in Chemistry',()=>{selectModule('chemistry');el('element-select').focus();});
+  panel.append(change);
+  const source=data.spectrumSource==='ASD'?['https://physics.nist.gov/PhysRefData/ASD/lines_form.html','NIST Atomic Spectra Database']:['https://physics.nist.gov/PhysRefData/Handbook/periodictable.htm','NIST Handbook'];
+  const note=box('p','physics-note','Neutral atoms · visible lines in air. '),link=box('a','',source[1]);link.href=source[0];link.target='_blank';link.rel='noopener';note.append(link);panel.append(note);
+  const strongest=lines.slice().sort((a,b)=>(b[1]||0)-(a[1]||0)).slice(0,18);
+  return {hint:element.name+' · diffraction grating',update,draw(g){
+    const x=-34,y=45,r=130;
+    physText(g,'OPTICAL BENCH',-130,-78);physText(g,element.symbol+' I',129,-78,'#f1c698',11,'right');
+    // A constant-radius detector makes each ray meet its true polar angle.
+    g.beginPath();g.arc(x,y,r,-Math.PI*.395,0);g.lineWidth=3;g.strokeStyle='#9eb4a1';g.stroke();
+    for(let deg=0;deg<=70;deg+=5){
+      const a=-deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),len=deg%15===0?6:3;
+      physLine(g,x+(r+1)*c,y+(r+1)*s,x+(r+len)*c,y+(r+len)*s,'#e2c59a',.7);
+      if(deg%30===0)physText(g,deg+'°',x+(r+12)*c,y+(r+12)*s+2,'#d6c6a5',8,'center');
+    }
+    physLine(g,x,y,x+r,y,'#769992',.8);
+    if(selected){
+      physLine(g,-100,y,x,y,'#fddea3',3);
+      for(const row of strongest){
+        const a=angle(row[0]);g.globalAlpha=.23;
+        physLine(g,x,y,x+r*Math.cos(a),y-r*Math.sin(a),spectrumColour(+row[0]),1.2);
+      }
+      g.globalAlpha=1;
+      const a=angle(selected[0]),ex=x+r*Math.cos(a),ey=y-r*Math.sin(a),colour=spectrumColour(+selected[0]);
+      physLine(g,x,y,ex,ey,colour,2.2);
+      g.beginPath();g.arc(ex,ey,4,0,physTurn);g.fillStyle=colour;g.fill();
+      g.beginPath();g.arc(x,y,30,-a,0);g.strokeStyle='#e0c998';g.lineWidth=1;g.stroke();
+    }else physText(g,'No visible lines in the reference',0,-38,'#ebd5b1',10,'center');
+    g.fillStyle='#132e30';g.strokeStyle='#bfb191';g.lineWidth=1;
+    g.beginPath();g.roundRect(-123,y-17,25,34,6);g.fill();g.stroke();
+    physText(g,element.symbol,-110,y+4,'#fbdbac',12,'center');
+    for(let i=-12;i<=12;i+=3)physLine(g,x-3,y+i+2,x+4,y+i-2,'#a6e5dc',1.5);
+    physText(g,'LAMP',-110,82,'#d8ccb0',9,'center');physText(g,'GRATING',x,82,'#d8ccb0',9,'center');
+  }};
+}
+
+const waveState={sources:[{x:-32,y:0},{x:32,y:0}],frequency:1.2,opposed:false,time:0,playing:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+const waterWidth=250,waterHeight=124,waterScale=12.5,waveSpeed=4.8;
+function waveTank(panel){
+  const s=waveState,nx=126,ny=63;
+  const field=document.createElement('canvas');field.width=nx;field.height=ny;
+  const ctx=field.getContext('2d'),pixels=ctx.createImageData(nx,ny);
+  const cosines=new Float32Array(nx*ny),sines=new Float32Array(nx*ny);
+  let held=-1,previous=null;
+  function separation(){return Math.hypot(s.sources[0].x-s.sources[1].x,s.sources[0].y-s.sources[1].y)/waterScale;}
+  function prepare(){
+    // Sum the two continuous circular wave trains before mapping displacement to colour.
+    const k=physTurn*s.frequency/(waveSpeed*waterScale);
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const x=(i/(nx-1)-.5)*waterWidth,y=(j/(ny-1)-.5)*waterHeight;
+      let a=0,b=0;
+      s.sources.forEach((source,n)=>{
+        const r=Math.hypot(x-source.x,y-source.y);
+        const phase=k*r+(n&&s.opposed?Math.PI:0),amp=.5/Math.sqrt(1+r/165);
+        a+=amp*Math.cos(phase);b+=amp*Math.sin(phase);
+      });
+      cosines[j*nx+i]=a;sines[j*nx+i]=b;
+    }
+  }
+  panel.append(box('p','physics-guide','Drag either ripple source, or tap the water to move the nearer one. Where crests meet troughs, a quiet band forms.'));
+  const meter=physMeter(panel,['Wave speed','Wavelength']);
+  const syncFrequency=physRange(panel,'Frequency',.4,2.4,.1,s.frequency,v=>v.toFixed(1)+' Hz',v=>{s.frequency=v;prepare();update();});
+  const syncSpacing=physRange(panel,'Source separation',0,20.9,.1,separation(),v=>v.toFixed(1)+' cm',v=>{
+    // Preserve the direction where the separation fits, otherwise use the full tank diagonal.
+    let dx=s.sources[1].x-s.sources[0].x,dy=s.sources[1].y-s.sources[0].y;
+    const d=Math.hypot(dx,dy);dx=d?dx/d:1;dy=d?dy/d:0;
+    const half=v*waterScale/2;
+    if(Math.abs(half*dx)>119||Math.abs(half*dy)>54){const len=Math.hypot(119,54);dx=119/len;dy=54/len;}
+    s.sources=[{x:-dx*half,y:-dy*half},{x:dx*half,y:dy*half}];
+    prepare();update();
+  });
+  const buttons=physButtons(panel);
+  const play=buttons('',()=>{s.playing=!s.playing;update();});
+  const phase=buttons('',()=>{s.opposed=!s.opposed;prepare();update();});
+  buttons('Reset tank',()=>{s.sources=[{x:-32,y:0},{x:32,y:0}];s.frequency=1.2;s.opposed=false;s.time=0;prepare();update();});
+  function update(){
+    meter(waveSpeed+' cm/s',(waveSpeed/s.frequency).toFixed(1)+' cm');syncFrequency(s.frequency);syncSpacing(separation());
+    play.textContent=s.playing?'Pause waves':'Start waves';phase.textContent=s.opposed?'Phase · 180°':'Phase · 0°';phase.setAttribute('aria-pressed',String(s.opposed));
+  }
+  function move(p){
+    if(held<0)return;
+    s.sources[held]={x:physClamp(p.x,-119,119),y:physClamp(p.y,-54,54)};prepare();update();
+  }
+  prepare();
+  return {hint:'Drag the two ripple sources',update,running:()=>s.playing,advance(dt){s.time=(s.time+dt)%(1e5);},
+    down(p){
+      if(Math.abs(p.x)>125||Math.abs(p.y)>62)return false;
+      held=Math.hypot(p.x-s.sources[0].x,p.y-s.sources[0].y)<=Math.hypot(p.x-s.sources[1].x,p.y-s.sources[1].y)?0:1;
+      previous={...s.sources[held]};move(p);return true;
+    },move,up(p){move(p);held=-1;},cancel(){if(held>=0)s.sources[held]=previous;held=-1;prepare();update();},
+    draw(g){
+      const t=s.time*s.frequency*physTurn,a=Math.cos(t),b=Math.sin(t),rgba=pixels.data;
+      for(let i=0,j=0;i<cosines.length;i++,j+=4){
+        const z=cosines[i]*a+sines[i]*b,crest=Math.max(0,z),trough=Math.max(0,-z);
+        rgba[j]=20+crest*162+trough*12;rgba[j+1]=62+crest*166-trough*38;rgba[j+2]=69+crest*139-trough*24;rgba[j+3]=245;
+      }
+      ctx.putImageData(pixels,0,0);g.drawImage(field,-125,-62,250,124);
+      g.strokeStyle='#a7d1b5';g.lineWidth=.8;g.strokeRect(-125,-62,250,124);
+      for(let i=0;i<=20;i++){const x=-125+i*waterScale;physLine(g,x,63,x,i%5===0?68:65,'#aabfaa',.8);}
+      for(const [i,p] of s.sources.entries()){
+        g.beginPath();g.arc(p.x,p.y,6,0,physTurn);g.fillStyle='#152a2c';g.fill();g.strokeStyle='#f7d9a3';g.stroke();
+        physText(g,i?'B':'A',p.x,p.y+2.8,'#ffe3b6',8,'center');
+      }
+      physText(g,'RIPPLE FIELD',-130,-78);physText(g,'20 cm',125,81,'#e5d0a8',9,'right');
+    }};
+}
+
+const gasState={temp:300,volume:.5,playing:!matchMedia('(prefers-reduced-motion: reduce)').matches,particles:null};
+const chamberLeft=-122,chamberTop=-48,chamberHeight=94,chamberFullWidth=206;
+function gasPiston(panel){
+  const s=gasState;
+  // Reflecting tracer particles sample a 2D Maxwell velocity distribution.
+  // The readout uses a 3D ideal gas containing 0.010 mol of neon.
+  if(!s.particles){
+    let seed=137;
+    const random=()=>{seed=seed*16807%2147483647;return seed/2147483647;};
+    s.particles=Array.from({length:52},()=>{
+      const speed=22*Math.sqrt(-2*Math.log(Math.max(.0001,random()))),a=random()*physTurn;
+      return {x:random(),y:random(),vx:speed*Math.cos(a),vy:speed*Math.sin(a)};
+    });
+  }
+  const width=()=>chamberFullWidth*s.volume/.8;
+  let previous=null;
+  panel.append(box('p','physics-guide','Drag the brass piston to compress the neon. A thermostat holds the selected temperature as the volume changes.'));
+  const meter=physMeter(panel,['Pressure','Volume','RMS speed']);
+  const syncTemp=physRange(panel,'Temperature',100,750,5,s.temp,v=>v+' K',v=>{s.temp=v;update();});
+  const syncVolume=physRange(panel,'Chamber volume',.20,.80,.01,s.volume,v=>v.toFixed(2)+' L',v=>{s.volume=v;update();});
+  const buttons=physButtons(panel);
+  const play=buttons('',()=>{s.playing=!s.playing;update();});buttons('Reset piston',()=>{s.temp=300;s.volume=.5;update();});
+  panel.append(box('p','physics-note','0.010 mol neon · ideal gas. Dots represent a sample of the gas. RMS is the root-mean-square molecular speed.'));
+  function pressure(){return .010*8.314462618*s.temp/s.volume;}
+  function update(){
+    meter(pressure().toFixed(1)+' kPa',s.volume.toFixed(2)+' L',Math.round(Math.sqrt(3*8.314462618*s.temp/.0201797))+' m/s');
+    syncVolume(s.volume);syncTemp(s.temp);play.textContent=s.playing?'Pause particles':'Start particles';
+  }
+  function move(p){
+    s.volume=Math.round(100*physClamp((p.x-chamberLeft-gripOffset)/chamberFullWidth*.8,.2,.8))/100;update();
+  }
+  let gripOffset=0;
+  function reflect(p,axis,vel,dt){
+    const a=p[axis]+dt*p[vel];
+    if(a<0||a>1)p[vel]*=-1;
+    p[axis]=a<0?-a:a>1?2-a:a;
+  }
+  return {hint:'Drag the brass piston',update,running:()=>s.playing,
+    down(p){
+      const edge=chamberLeft+width();
+      if(Math.abs(p.y)>53||p.x<edge-17||p.x>Math.min(145,edge+55))return false;
+      previous=s.volume;gripOffset=p.x-edge;return true;
+    },move,up(p){move(p);previous=null;},cancel(){if(previous!==null)s.volume=previous;previous=null;update();},
+    advance(dt){
+      const t=dt*Math.sqrt(s.temp/300);
+      for(const p of s.particles){reflect(p,'x','vx',t/(width()-6));reflect(p,'y','vy',t/(chamberHeight-6));}
+    },
+    draw(g){
+      const w=width(),edge=chamberLeft+w;
+      physText(g,'ISOTHERMAL PISTON',-130,-78);physText(g,'Ne',130,-78,'#f3c588',12,'right');
+      g.fillStyle='#0c242b';g.fillRect(chamberLeft,chamberTop,chamberFullWidth,chamberHeight);
+      const light=g.createLinearGradient(chamberLeft,0,edge,0);light.addColorStop(0,'#44685d5c');light.addColorStop(.85,'#1e454455');light.addColorStop(1,'#c6ae6c44');
+      g.fillStyle=light;g.fillRect(chamberLeft,chamberTop,w,chamberHeight);
+      g.fillStyle='#efbb8f';
+      for(const p of s.particles){const x=chamberLeft+3+p.x*(w-6),y=chamberTop+3+p.y*(chamberHeight-6);g.beginPath();g.arc(x,y,1.75,0,physTurn);g.fill();}
+      g.strokeStyle='#c2cbb8';g.lineWidth=1.5;g.strokeRect(chamberLeft,chamberTop,chamberFullWidth,chamberHeight);
+      for(const sign of [-1,1])physLine(g,chamberLeft,sign*51,86,sign*51,'#8a9e8e',1);
+      const brass=g.createLinearGradient(edge-3,0,edge+9,0);brass.addColorStop(0,'#897049');brass.addColorStop(.35,'#f1d39c');brass.addColorStop(.75,'#c2a070');brass.addColorStop(1,'#6e5e43');
+      g.fillStyle=brass;g.fillRect(edge-3,-50,12,98);
+      physLine(g,edge+9,0,edge+48,0,'#bfa577',5);physLine(g,edge+48,-13,edge+48,13,'#dfc69b',4);
+      for(let i=0;i<=8;i++){const x=chamberLeft+chamberFullWidth*i/8;physLine(g,x,56,x,i%2===0?62:59,'#aabfaa',.8);}
+      physText(g,'0 L',chamberLeft,76);physText(g,'0.8 L',84,76,'#c0d2bb',9,'right');
+    }};
+}
+
 installDeckDisplay();
 const roomMotion=makeRoomMotion();
 const styleCards=[...document.querySelectorAll('[data-style]')];
@@ -3393,7 +3840,7 @@ try {
 for(const card of styleCards) card.onclick=()=>setStyle(card.dataset.style);
 setStyle(preferred);
 newFlag();
-selectModule(mode);
+selectModule(location.hash==='#physics'?'physics':mode);
 document.querySelector('.shelf-port').addEventListener('click',event=>{
       const shelf=document.getElementById('vessel-library');
       if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!shelf.showModal)return;
