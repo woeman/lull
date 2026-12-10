@@ -43,7 +43,7 @@ try {
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
     await page.goto(base + '/index.html', { waitUntil: 'load' });
     const bays = await page.$$eval('.tab-bay', bays => bays.map(b => b.querySelector('.bay-label').textContent + ':' + [...b.querySelectorAll('[role=tab]')].map(t => t.dataset.mode).join(',')));
-    check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy') && bays[3].startsWith('Reason:mathematics'), 'stations grouped by science: ' + bays.join(' | '));
+    check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy') && bays[3].startsWith('Reason:mathematics') && bays[4].startsWith('Society:history'), 'stations grouped by science: ' + bays.join(' | '));
     await page.focus('#tab-anatomy'); await page.keyboard.press('End'); await page.keyboard.press('ArrowRight');
     check(await page.evaluate("document.activeElement.id") === 'tab-anatomy', 'tab keys wrap across bays');
     await ctx.close();
@@ -164,6 +164,24 @@ try {
       const calcText = await page.locator('#dossier').innerText(); check(/slope there/i.test(calcText), 'calculus view shows the slope' + query + (/slope there/i.test(calcText) ? '' : ': ' + calcText.slice(0, 200)));
       check(await page.evaluate("lullProfile.data.mathematics.length") >= 4, 'mathematics progress recorded' + query);
       check(errors.length === 0, 'no script errors in Mathematics' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // History loads its maps on first visit, steps through time, and reports to Progress.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
+      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      const early = loaded.has('history-data.js');
+      await page.click('#tab-history'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
+      check(!early && loaded.has('history-data.js') && await page.evaluate("stationSession.webgl") === !query, 'history loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      check(await page.evaluate("lullHistoryData.years.length === 28 && lullStations.history._test.EMPIRES.every(e => lullHistoryData.years.some(y => y.year === e[2] && y.p.some(p => e[1].includes(lullHistoryData.names[p[1]]) || e[1].includes(lullHistoryData.names[p[0]]))))"), 'every empire appears in its snapshot year' + query);
+      await page.selectOption('.astro-record select', 'Mongol Empire'); await page.waitForTimeout(900);
+      const text = await page.locator('#dossier').innerText();
+      check(text.includes('Genghis Khan') && /1279/.test(await page.locator('.astro-record output').innerText()), 'jumping to an empire shows its year and notes' + query);
+      await page.click('[data-history="timeline"]'); await page.waitForTimeout(900);
+      check(await page.evaluate("lullProfile.data.history.length") >= 2, 'history progress recorded' + query);
+      check(errors.length === 0, 'no script errors in History' + query + (errors.length ? ': ' + errors.join('; ') : ''));
       await ctx.close();
     }
   }
