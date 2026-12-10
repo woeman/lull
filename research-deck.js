@@ -1080,10 +1080,11 @@ function dossier(kicker,title,body) {
   el('dossier').innerHTML=`<div class="eyebrow">${kicker}</div><h2>${title}</h2>${body}`;
 }
 const atlasSource=lullAnatomyData;
-const modelParts={skeleton:[],organs:[],muscles:[]};
+const modelParts={skeleton:[],organs:[],muscles:[],teeth:[]};
+const atlasEntries=[...atlasSource.records,...(atlasSource.teeth||[])];
 const anatomyByName=new Map();
-for(const entry of atlasSource.records){
-  modelParts[{bone:'skeleton',organ:'organs',muscle:'muscles'}[entry.kind]].push(entry);
+for(const entry of atlasEntries){
+  modelParts[{bone:'skeleton',organ:'organs',muscle:'muscles',tooth:'teeth'}[entry.kind]].push(entry);
   anatomyByName.set(entry.name,entry);
 }
 for(const list of Object.values(modelParts))list.sort((a,b)=>a.name.localeCompare(b.name));
@@ -1091,11 +1092,11 @@ let decodedAtlas;
 function atlasMeshes(){
   if(decodedAtlas)return decodedAtlas;
   const pigments={Brain:[.52,.80,.87],Heart:[.99,.38,.29],Liver:[.82,.47,.29],Stomach:[.97,.66,.39],Trachea:[.73,.90,.84],'Spinal cord':[.80,.84,.60]};
-  decodedAtlas=[...atlasSource.records.filter(r=>r.name!=='Skin'),...atlasSource.details].map((r,i)=>{
+  decodedAtlas=[...atlasEntries.filter(r=>r.name!=='Skin'),...atlasSource.details].map((r,i)=>{
     const entry=anatomyByName.get(r.for||r.name),kind=r.kind;
-    const color=kind==='shell'?[.42,.76,.69]:kind==='bone'?[.80,.85,.72]:kind==='iris'?[.26,.49,.45]:kind==='muscle'?[.76,.43,.37]:
+    const color=kind==='shell'?[.42,.76,.69]:kind==='tooth'?[.94,.92,.77]:kind==='bone'?[.80,.85,.72]:kind==='iris'?[.26,.49,.45]:kind==='muscle'?[.76,.43,.37]:
       pigments[r.name]||(r.name.endsWith('eye')?[.74,.83,.74]:r.name.endsWith('lung')?[.91,.60,.47]:[.84,.49,.34]);
-    return {id:i+1,key:atlasSource.records.indexOf(entry)+1,entry,name:r.name,kind,color,center:r.center};
+    return {id:i+1,key:atlasEntries.indexOf(entry)+1,entry,name:r.name,kind,material:r.cranial?'skull':kind,color,center:r.center};
   });return decodedAtlas;
 }
 const anatomyGroups=new Map();
@@ -1118,17 +1119,25 @@ function meshData(m){
   m.xyz=new Int16Array(nv*3);for(let axis=0;axis<3;axis++)deltas(m.xyz,nv,axis,3);
   m.normals=new Int8Array(bytes.buffer,bytes.byteOffset+off,nv*3);off+=nv*3;
   if(m.kind==='shell'){m.crease=new Int8Array(bytes.buffer,bytes.byteOffset+off,nv);off+=nv;}
-  m.indices=new Uint16Array(ni);deltas(m.indices,ni,0,1);return m;
+  m.indices=new Uint16Array(ni);deltas(m.indices,ni,0,1);
+  if(m.entry.cranial)m.crease=new Int8Array(bytes.buffer,bytes.byteOffset+off,nv);
+  return m;
 }
-function atlasPasses(layer){
-  return layer==='combined'?[['bone',.77],['organ',.78],['iris',.95],['shell',1]]:
-    layer==='muscles'?[['bone',.15],['muscle',.96],['shell',.35]]:layer==='organs'?[['bone',.15],['organ',1],['iris',.96],['shell',.63]]:[['bone',1]];
+function atlasPasses(layer,selected){
+  if(layer==='combined'&&selected?.kind==='organ'&&selected.center[1]>635){
+    return [['bone',.77],['skull',.30],['organ',.78],['iris',.95],['shell',1]];
+  }
+  return layer==='combined'?[['bone',.77],['organ',.78],['iris',.95],['skull',.97],['shell',1]]:
+    layer==='muscles'?[['skeleton',.15],['muscle',.96],['shell',.35]]:layer==='organs'?[['skeleton',.15],['organ',1],['iris',.96],['shell',.63]]:[['skeleton',1]];
+}
+function passIncludes(pass,mesh){
+  return pass==='skeleton'?(mesh.material==='skull'||mesh.kind==='bone'):mesh.material===pass;
 }
 function viewPasses(state){
   if(state.isolated&&state.selected){
-    const e=state.selected;return e.name==='Skin'?[['shell',1]]:e.name.endsWith(' eye')?[['organ',1],['iris',1]]:[[e.kind,1]];
+    const e=state.selected;return e.name==='Skin'?[['shell',1]]:e.name.endsWith(' eye')?[['organ',1],['iris',1]]:[[e.cranial?'skull':e.kind,1]];
   }
-  return atlasPasses(state.layer);
+  return atlasPasses(state.layer,state.selected);
 }
 function inView(m,state){return state.isolated?m.entry===state.selected:!m.entry.specimen;}
 function makeAtlasProjector(){
@@ -1159,7 +1168,7 @@ function makeAtlasProjector(){
     varying vec3 N,local,color;
     varying vec4 code;
     varying float cavity;
-    uniform float shell,alpha,picking,skinLevel,innerVeil;
+    uniform float shell,alpha,picking,skinLevel,innerVeil,showSkull,boneShadow;
     uniform vec2 chosen;
     void main(){
       if(picking>.5){gl_FragColor=vec4(code.rg,0.,1.);return;}
@@ -1169,7 +1178,9 @@ function makeAtlasProjector(){
       vec3 c=color*(.51+.53*light)+vec3(.64,.84,.76)*(.15*rim+.08*pow(light,7.));
       float face=smoothstep(577.,679.,local.y);
       float hands=smoothstep(205.,252.,abs(local.x))*(1.-smoothstep(27.,95.,local.y))*smoothstep(-200.,-152.,local.y);
-      float a=alpha*(1.-innerVeil*clamp(skinLevel,0.,1.)*max(.76*face,.48*hands));
+      bool selected=distance(code.ba,chosen)<.001;
+      float a=alpha*(1.-innerVeil*max(.91*face,.48*hands*clamp(skinLevel,0.,1.))*(selected?0.:1.));
+      c*=1.-boneShadow*clamp(cavity,0.,1.);
       if(shell>.5){
         float relief=max(hands,face);
         float split=.5+.5*dot(n,normalize(vec3(-.82,.4,.33)));
@@ -1177,8 +1188,9 @@ function makeAtlasProjector(){
         float shade=clamp(.18+.60*split+.16*fill-.27*max(0.,cavity),0.,1.);
         c=mix(vec3(.105,.24,.245),vec3(.79,.88,.80),shade)+vec3(.06,.10,.09)*rim;
         a=skinLevel*alpha*(.13+.18*split+.14*rim+relief*(.39+.22*split));
+        a=mix(a,skinLevel*alpha*(.024+.12*rim),showSkull*face);
       }
-      if(distance(code.ba,chosen)<.001&&shell<.5)c=mix(c,vec3(1.,.86,.44),.65);
+      if(selected&&shell<.5)c=mix(c,vec3(1.,.86,.44),.65);
       a=clamp(a,0.,1.);gl_FragColor=vec4(c*a,a);
     }`;
   function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
@@ -1186,7 +1198,7 @@ function makeAtlasProjector(){
   for(const sh of [shader(gl.VERTEX_SHADER,vert),shader(gl.FRAGMENT_SHADER,frag)]){gl.attachShader(program,sh);gl.deleteShader(sh);}
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return makeSoftwareAtlas();
   gl.useProgram(program);
-  const u=Object.fromEntries(['pivot','rotation','screenScale','picking','shell','alpha','chosen','skinLevel','innerVeil'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const u=Object.fromEntries(['pivot','rotation','screenScale','picking','shell','alpha','chosen','skinLevel','innerVeil','showSkull','boneShadow'].map(k=>[k,gl.getUniformLocation(program,k)]));
   const at=Object.fromEntries(['pos','norm','pigment','identity','crease'].map(k=>[k,gl.getAttribLocation(program,k)]));
   for(const loc of Object.values(at))gl.enableVertexAttribArray(loc);
   const models=atlasMeshes(),batches=new Map();
@@ -1207,7 +1219,7 @@ function makeAtlasProjector(){
   function groups(kind,specimen){
     const key=kind+(specimen?' ref':'');if(batches.has(key))return batches.get(key);
     const result=[];let list=[],size=0;
-    for(const m of models.filter(m=>m.kind===kind&&!!m.entry.specimen===specimen)){
+    for(const m of models.filter(m=>passIncludes(kind,m)&&!!m.entry.specimen===specimen)){
       meshData(m);const n=m.xyz.length/3;if(n+size>65535){result.push(batch(list));list=[];size=0;}
       list.push(m);size+=n;
     }
@@ -1243,10 +1255,12 @@ function makeAtlasProjector(){
     gl.uniform2f(u.screenScale,2*scale/w,2*scale/h);gl.uniform3fv(u.pivot,pivot);
     gl.uniform4f(u.rotation,Math.sin(yaw),Math.cos(yaw),Math.sin(pitch),Math.cos(pitch));
     gl.uniform1f(u.picking,+pick);gl.uniform1f(u.skinLevel,skin);
-    const key=selected?atlasSource.records.indexOf(selected)+1:0;
+    const key=selected?atlasEntries.indexOf(selected)+1:0;
+    const fullBody=latest.layer==='combined'&&!isolated;
+    gl.uniform1f(u.showSkull,+fullBody);
     gl.uniform2f(u.chosen,(key&255)/255,(key>>8)/255);
     for(const [kind,alpha] of viewPasses(latest)){
-      if(pick&&((kind==='shell'&&!isolated)||(kind==='bone'&&!isolated&&['organs','muscles'].includes(latest.layer))))continue;
+      if(pick&&!isolated&&(kind==='shell'||(kind==='skeleton'&&latest.layer!=='skeleton')))continue;
       const list=groups(kind,!!selected?.specimen&&isolated);
       function pass(){
         for(const b of list){
@@ -1259,7 +1273,9 @@ function makeAtlasProjector(){
       gl.bindTexture(gl.TEXTURE_2D,null);for(const loc of Object.values(at))gl.enableVertexAttribArray(loc);
       gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);
       gl.clear(pick?gl.DEPTH_BUFFER_BIT:gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(u.innerVeil,+(latest.layer==='combined'&&!isolated&&(kind==='organ'||kind==='bone')));gl.uniform1f(u.alpha,alpha);gl.uniform1f(u.shell,+(kind==='shell'));pass();
+      gl.uniform1f(u.innerVeil,+(fullBody&&['bone','organ','iris'].includes(kind)));
+      gl.uniform1f(u.boneShadow,kind==='skeleton'||kind==='skull'?(isolated?.26:.88):0);
+      gl.uniform1f(u.alpha,alpha);gl.uniform1f(u.shell,+(kind==='shell'));pass();
       if(!pick){
         gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(composite);
         gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -1282,7 +1298,7 @@ function makeAtlasProjector(){
 function makeSoftwareAtlas(){
   const surface=document.createElement('canvas'),ctx=surface.getContext('2d');
   const meshes=atlasMeshes().map(m=>Object.create(m));
-  let ids,depth,rgba,owner,shade,edge;
+  let ids,depth,rgba,owner,shade,edge,opacity;
   function render(state){
     let {w,h,yaw,pitch,zoom,layer,selected,skin,pivot,isolated}=state;
     
@@ -1291,17 +1307,19 @@ function makeSoftwareAtlas(){
     if(w!==surface.width||h!==surface.height||!rgba){
       surface.width=w;surface.height=h;
       ids=new Uint16Array(w*h);owner=new Uint16Array(w*h);depth=new Float32Array(w*h);
-      shade=new Float32Array(w*h);edge=new Float32Array(w*h);
+      shade=new Float32Array(w*h);edge=new Float32Array(w*h);opacity=new Float32Array(w*h);
       rgba=ctx.createImageData(w,h);
     }
     ids.fill(0);rgba.data.fill(0);
     const sx=Math.sin(yaw),cx=Math.cos(yaw),sy=Math.sin(pitch),cy=Math.cos(pitch);
     const scale=Math.min(h*.00052,w*.00152)*zoom;
+    const fullBody=layer==='combined'&&!isolated;
+    function smooth(lo,hi,x){const v=Math.min(1,Math.max(0,(x-lo)/(hi-lo)));return v*v*(3-2*v);}
     for(const [kind,alpha] of viewPasses(state)){
       depth.fill(-Infinity);owner.fill(0);
       for(const m of meshes){
-        if(m.kind!==kind||!inView(m,state))continue;
-        if(!m.view){meshData(Object.getPrototypeOf(m));m.view=new Float32Array(m.xyz.length);m.light=new Float32Array(m.xyz.length/3);m.edge=new Float32Array(m.xyz.length/3);}
+        if(!passIncludes(kind,m)||!inView(m,state))continue;
+        if(!m.view){meshData(Object.getPrototypeOf(m));m.view=new Float32Array(m.xyz.length);m.light=new Float32Array(m.xyz.length/3);m.edge=new Float32Array(m.xyz.length/3);m.opacity=new Float32Array(m.xyz.length/3);}
         const v=m.view;
         for(let i=0;i<v.length;i+=3){
           const x=m.xyz[i]*.1-pivot[0],y=m.xyz[i+1]*.1-pivot[1],z=m.xyz[i+2]*.1-pivot[2],d=z*cx-x*sx;
@@ -1309,9 +1327,28 @@ function makeSoftwareAtlas(){
           v[i]=w*.5+(x*cx+z*sx)*s;v[i+1]=h*.5075-(y*cy-d*sy)*s;v[i+2]=vz;
           const nx=m.normals[i]/127,ny=m.normals[i+1]/127,nz=m.normals[i+2]/127;
           const nd=nz*cx-nx*sx,zz=ny*sy+nd*cy,sign=zz<0?-1:1;
-          m.light[i/3]=Math.max(0,sign*(-.57*(nx*cx+nz*sx)+.49*(ny*cy-nd*sy)+.66*zz));
-          m.edge[i/3]=(1-Math.min(1,Math.abs(zz)))**2;
-          if(kind==='shell'||layer==='combined'&&(kind==='bone'||kind==='organ')){const hand=Math.abs(m.xyz[i])>2350&&m.xyz[i+1]<1200&&m.xyz[i+1]>-2400;const face=Math.max(0,Math.min(1,(m.xyz[i+1]*.1-580)/100));m.edge[i/3]+=3*Math.max(+hand,face);m.light[i/3]=Math.max(0,m.light[i/3]-.36*Math.max(0,(m.crease?.[i/3]||0)/127));}
+          const ix=i/3,rx=sign*(nx*cx+nz*sx),ry=sign*(ny*cy-nd*sy),rz=sign*zz;
+          const light=Math.max(0,-.56*rx+.52*ry+.66*rz),rim=(1-Math.min(1,rz))**2;
+          const cavity=Math.max(0,(m.crease?.[ix]||0)/127);
+          let face=0,hands=0,a=alpha;
+          if(fullBody||kind==='shell'){
+            const height=m.xyz[i+1]*.1;
+            face=smooth(577,679,height);
+            hands=smooth(205,252,Math.abs(m.xyz[i])*.1)*(1-smooth(27,95,height))*smooth(-200,-152,height);
+          }
+          if(kind==='shell'){
+            const split=.5+.5*(-.845*rx+.412*ry+.34*rz),fill=.5+.5*(.354*rx-.188*ry+.917*rz);
+            m.light[ix]=Math.max(0,Math.min(1,.18+.60*split+.16*fill-.27*cavity));
+            m.edge[ix]=rim;
+            const density=.13+.18*split+.14*rim+Math.max(hands,face)*(.39+.22*split);
+            a=skin*alpha*(density+(fullBody?face:0)*(.024+.12*rim-density));
+          }else{
+            const exposure=1-(m.entry.cranial?(isolated?.26:.88)*cavity:0);
+            m.light[ix]=(.51+.53*light)*exposure;
+            m.edge[ix]=(.15*rim+.08*light**7)*exposure;
+            if(fullBody&&kind!=='skull'&&m.entry!==selected)a*=1-Math.max(.91*face,.48*hands*Math.min(1,skin));
+          }
+          m.opacity[ix]=Math.min(1,Math.max(0,a));
         }
         for(let i=0;i<m.indices.length;i+=3){
           const a=m.indices[i]*3,b=m.indices[i+1]*3,c=m.indices[i+2]*3;
@@ -1326,6 +1363,7 @@ function makeSoftwareAtlas(){
             owner[k]=m.id;depth[k]=z;
             shade[k]=f*m.light[a/3]+u*m.light[b/3]+t*m.light[c/3];
             edge[k]=f*m.edge[a/3]+u*m.edge[b/3]+t*m.edge[c/3];
+            opacity[k]=f*m.opacity[a/3]+u*m.opacity[b/3]+t*m.opacity[c/3];
           }
         }
       }
@@ -1333,13 +1371,12 @@ function makeSoftwareAtlas(){
         if(!owner[k])continue;
         const m=meshes[owner[k]-1],key=shade[k],rim=edge[k],shell=kind==='shell';
         if(isolated||(!shell&&(layer==='muscles'?kind==='muscle':layer!=='organs'||kind==='organ'||kind==='iris')))ids[k]=owner[k];
-        const detail=rim>1;
-        const a=shell?Math.min(1,skin*alpha*(.16+.21*key+.12*(detail?rim-3:rim)+(detail?.4+.2*key:0))):alpha*(detail&&!isolated&&layer==='combined'?1-.64*Math.min(1,skin):1);
+        const a=opacity[k];if(a<=0)continue;
         const old=rgba.data[k*4+3]/255,out=a+old*(1-a);
         for(let j=0;j<3;j++){
-          const base=shell?([.14,.30,.32][j]+[.68,.58,.45][j]*(.26+.55*key)+.05*(detail?rim-3:rim)):
-            m.color[j]*(.54+.52*key)+[.70,.91,.86][j]*(.13*(detail?rim-3:rim)+.09*key**7);
-          const color=m.entry&&m.entry===selected?.3*base+.7*[1,.9,.48][j]:base;
+          const base=shell?([.105,.24,.245][j]+[.685,.64,.555][j]*key+[.06,.10,.09][j]*rim):
+            m.color[j]*key+[.64,.84,.76][j]*rim;
+          const color=!shell&&m.entry===selected?.35*base+.65*[1,.86,.44][j]:base;
           rgba.data[4*k+j]=(Math.min(1,color)*255*a+rgba.data[4*k+j]*old*(1-a))/out;
         }
         rgba.data[k*4+3]=out*255;
@@ -1557,7 +1594,7 @@ let skinDensity=1;
 function renderAnatomy(){
   const item=anatomy[layer],stage=el('stage');
   el('screen-label').textContent='Anatomy hologram · '+item.name;
-  const parts=layer==='combined'?[...modelParts.skeleton,...modelParts.organs]:modelParts[layer];
+  const parts=layer==='combined'?[...modelParts.skeleton,...modelParts.teeth,...modelParts.organs]:layer==='skeleton'?[...modelParts.skeleton,...modelParts.teeth]:modelParts[layer];
   let canvas=el('hologram');
   if(!canvas){
     stage.classList.add('is-hologram');
@@ -1573,7 +1610,7 @@ function renderAnatomy(){
   viewer.setLayer(layer);viewer.skin(skinDensity);
   for(const button of el('controls').children)if(button.dataset.layer)button.setAttribute('aria-pressed',String(button.dataset.layer===layer));
   dossier('Anatomy projector','Inspect anatomy',`<div class="structure-finder"><input id="anatomy-search" type="search" autocomplete="off" placeholder="Find a structure…" aria-label="Filter anatomical structures"><select id="structure" aria-label="Anatomical structure"></select></div><div id="anatomy-record" aria-live="polite"></div>
-    <details class="anatomy-optics"><summary>Projection settings</summary><label class="atlas-label">Frame<select id="anatomy-frame"><option value="whole">Whole figure</option><option value="face">Face in detail</option><option value="left">Left hand</option><option value="right">Right hand</option></select></label><label class="atlas-label" id="skin-setting">Skin density<input id="skin-density" type="range" min="0" max="1.25" step=".05" value="${skinDensity}"></label></details>`);
+    <details class="anatomy-optics"><summary>Projection settings</summary><label class="atlas-label">Frame<select id="anatomy-frame"><option value="whole">Whole figure</option><option value="face">${layer==='skeleton'||layer==='combined'?'Skull in detail':'Head in detail'}</option><option value="left">Left hand</option><option value="right">Right hand</option></select></label><label class="atlas-label" id="skin-setting">Skin density<input id="skin-density" type="range" min="0" max="1.25" step=".05" value="${skinDensity}"></label></details>`);
   el('skin-setting').hidden=layer==='skeleton';
   const select=el('structure'),search=el('anatomy-search');
   select.anatomyParts=parts;
