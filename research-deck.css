@@ -627,3 +627,9 @@ html[data-ambient=paused] .film-grain,html[data-ambient=paused] .film-lift,html[
 /* Night sky: the room falls dark around the star map. */
 .stage{transition:box-shadow .6s ease}
 .stage.is-night{box-shadow:0 0 0 200vmax rgba(1,3,9,.8)}
+/* Second row of the station bar: Reason and Society. Bays keep the same tab width as the sciences row. */
+.console-head .tabs{flex-wrap:wrap;row-gap:5px}
+.bay-break{flex-basis:100%;height:0}
+.tab-bay[data-bay=reason],.tab-bay[data-bay=society]{flex:0 1 calc(var(--bay-size)*(100% - 24px)/7)}
+.bay-break+.tab-bay{margin-left:0;padding-left:0;border-left:0;box-shadow:none}
+@media(max-width:740px){.tab-bay[data-bay=reason],.tab-bay[data-bay=society]{flex:var(--bay-size) 1 1px}}

@@ -32,9 +32,11 @@ In [Geology](https://woeman.github.io/lull/#geology), turn a globe of the tecton
 
 In [Astronomy](https://woeman.github.io/lull/#astronomy), the Solar system orrery places the planets where they are on any date between 1800 and 2050, using NASA JPL orbital elements. Run time forward, turn the view, switch to true distances, and tap a planet for its NASA fact sheet figures. The Night sky shows every star to magnitude 6 with the 88 constellations, plus where the Sun, Moon and planets are today. Moon phases shows the Moon as lit by the Sun on any day, with the next Full and New Moon. The station's code and star catalogue (about 0.4 MB) download the first time it opens.
 
+In [Mathematics](https://woeman.github.io/lull/#mathematics), turn surfaces such as the saddle and the monkey saddle with their level curves and a movable slice, inspect the five Platonic solids with their duals and Euler’s formula, tilt a plane through a double cone to cut a circle, ellipse, parabola or hyperbola, and see the derivative as a tangent slope and the integral as a Riemann sum. Mathematics sits in a new Reason group on the second row of the station bar.
+
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
-Anatomy, biology, map, flag, terrain, geology and astronomy credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
+Anatomy, biology, map, flag, terrain, geology, astronomy and mathematics credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
 
 ## Development
 

@@ -43,7 +43,7 @@ try {
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
     await page.goto(base + '/index.html', { waitUntil: 'load' });
     const bays = await page.$$eval('.tab-bay', bays => bays.map(b => b.querySelector('.bay-label').textContent + ':' + [...b.querySelectorAll('[role=tab]')].map(t => t.dataset.mode).join(',')));
-    check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy'), 'stations grouped by science: ' + bays.join(' | '));
+    check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy') && bays[3].startsWith('Reason:mathematics'), 'stations grouped by science: ' + bays.join(' | '));
     await page.focus('#tab-anatomy'); await page.keyboard.press('End'); await page.keyboard.press('ArrowRight');
     check(await page.evaluate("document.activeElement.id") === 'tab-anatomy', 'tab keys wrap across bays');
     await ctx.close();
@@ -144,6 +144,26 @@ try {
       const box = await page.locator('#stage canvas').boundingBox(); await page.mouse.click(box.x + box.width / 2, box.y + box.height * .7);
       check(await page.evaluate("lullProfile.data.biology.length") >= 3, 'biology progress recorded' + query);
       check(errors.length === 0, 'no script errors in Biology' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Mathematics loads on first visit, builds correct solids and conics, and reports to Progress.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
+      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      const early = loaded.has('mathematics.js');
+      await page.click('#tab-mathematics'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
+      check(!early && loaded.has('mathematics.js') && await page.evaluate("stationSession.webgl") === !query, 'mathematics loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      const counts = await page.evaluate("Object.entries(lullStations.mathematics._test.SOLIDS).map(([k,s])=>k+':'+s.verts.length+'/'+s.edges.length+'/'+s.faces.length).join(' ')");
+      check(counts === 'Tetrahedron:4/6/4 Cube:8/12/6 Octahedron:6/12/8 Dodecahedron:20/30/12 Icosahedron:12/30/20' + '', 'Platonic solids have the right vertices, edges and faces' + query + (query ? '' : ': ' + counts));
+      check(await page.evaluate("['Circle','Ellipse','Parabola','Hyperbola'].join()===[0,30,60,80].map(lullStations.mathematics._test.conicFor).join()"), 'plane tilt gives the right conic' + query);
+      await page.selectOption('.astro-record select', 'Paraboloid'); await page.waitForTimeout(900);
+      check((await page.locator('#dossier').innerText()).includes('x² + y²'), 'surface facts shown' + query);
+      for (const view of ['solid', 'conic', 'calc']) { await page.click(`[data-maths="${view}"]`); await page.waitForTimeout(900); }
+      const calcText = await page.locator('#dossier').innerText(); check(/slope there/i.test(calcText), 'calculus view shows the slope' + query + (/slope there/i.test(calcText) ? '' : ': ' + calcText.slice(0, 200)));
+      check(await page.evaluate("lullProfile.data.mathematics.length") >= 4, 'mathematics progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Mathematics' + query + (errors.length ? ': ' + errors.join('; ') : ''));
       await ctx.close();
     }
   }
