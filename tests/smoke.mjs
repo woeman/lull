@@ -43,7 +43,7 @@ try {
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
     await page.goto(base + '/index.html', { waitUntil: 'load' });
     const bays = await page.$$eval('.tab-bay', bays => bays.map(b => b.querySelector('.bay-label').textContent + ':' + [...b.querySelectorAll('[role=tab]')].map(t => t.dataset.mode).join(',')));
-    check(bays[0].startsWith('Life:anatomy') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography'), 'stations grouped by science: ' + bays.join(' | '));
+    check(bays[0].startsWith('Life:anatomy') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,astronomy'), 'stations grouped by science: ' + bays.join(' | '));
     await page.focus('#tab-anatomy'); await page.keyboard.press('End'); await page.keyboard.press('ArrowRight');
     check(await page.evaluate("document.activeElement.id") === 'tab-anatomy', 'tab keys wrap across bays');
     await ctx.close();
@@ -83,6 +83,26 @@ try {
     check(await page.evaluate("JSON.parse(localStorage.getItem('lull.profile')).element.includes('Na')"), 'profile survives a reload');
     check(errors.length === 0, 'no script errors on the Progress page' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
+  }
+  { // Astronomy loads on first visit, draws with WebGL (or Canvas 2D on request) and reports to Progress.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
+      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      const early = loaded.has('astronomy.js') || loaded.has('astronomy-data.js');
+      await page.click('#tab-astronomy'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
+      check(!early && loaded.has('astronomy-data.js'), 'astronomy data loads only when the station opens' + query);
+      check(await page.evaluate("stationSession.webgl") === !query, 'astronomy renderer is ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('.astro-record select', 'Mars'); await page.waitForTimeout(300);
+      check((await page.locator('#dossier').innerText()).includes('Olympus Mons'), 'planet facts shown' + query);
+      for (const view of ['sky', 'moon', 'system']) { await page.click('[data-astro="' + view + '"]'); await page.waitForTimeout(900); }
+      const box = await page.locator('#stage canvas').boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down();
+      await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2 + 30, { steps: 5 }); await page.mouse.up();
+      check(await page.evaluate("JSON.parse(localStorage.getItem('lull.profile')||'{}').astronomy?.includes('planet:Mars') || lullProfile.data.astronomy.includes('planet:Mars')"), 'astronomy progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Astronomy' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
   }
   { // The globe relief is drawn with WebGL and matches the Canvas 2D fallback.
     const pixels = async query => {

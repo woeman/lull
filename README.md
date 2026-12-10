@@ -2,7 +2,7 @@
 
 [Open the research deck](https://woeman.github.io/lull/) · [Open the Bookshelf](https://woeman.github.io/lull/bookshelf.html)
 
-The stations are grouped by science: **Life** (Anatomy), **Matter & Energy** (Chemistry, Physics) and **Earth & Space** (Geography).
+The stations are grouped by science: **Life** (Anatomy), **Matter & Energy** (Chemistry, Physics) and **Earth & Space** (Geography, Astronomy).
 
 Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and eight physics benches. Five illustrated rooms share a single projection deck.
 
@@ -26,13 +26,17 @@ The journal’s **Progress** page keeps a private learner profile on this device
 
 [Open an eye cutaway](https://woeman.github.io/lull/#eye-specimen) to explore 23 named surfaces, including the retina, iris and lens. All 206 bones, 78 organ entries, 535 muscle entries and 28 teeth have specimen studies. The HuBMAP organ models include valves, airway branches and renal pyramids. The Z-Anatomy attachment export adds origin or insertion footprints to 284 muscle entries and selected bone landmarks. Parts also includes landmark notes and labelled tissue schematics. Individual 3D selection depends on the source segmentation. Tissue colours are illustrative. The Hologram switch restores the Quen projection.
 
+In [Astronomy](https://woeman.github.io/lull/#astronomy), the Solar system orrery places the planets where they are on any date between 1800 and 2050, using NASA JPL orbital elements. Run time forward, turn the view, switch to true distances, and tap a planet for its NASA fact sheet figures. The Night sky shows every star to magnitude 6 with the 88 constellations, plus where the Sun, Moon and planets are today. Moon phases shows the Moon as lit by the Sun on any day, with the next Full and New Moon. The station's code and star catalogue (about 0.4 MB) download the first time it opens.
+
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
-Anatomy, map, flag and terrain credits and licences are included in the app. Optional live terrain and the three bookshelf destinations use the internet.
+Anatomy, map, flag, terrain and astronomy credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Optional live terrain and the three bookshelf destinations use the internet.
 
 ## Development
 
 LULL is a static site with no build step. Files loaded with a `?v=` content hash in `index.html` (the first 12 characters of the file's SHA-256) are cached permanently by the service worker (`sw.js`), so update the hash whenever such a file changes. The Earth atlas files are listed in `lullDataGroups` in `index.html`. The learner profile lives in `profile.js`, which loads before `research-deck.js`; the deck reports activity to it through `learner()` and connects totals and navigation in `connectLearnerProfile()`. It stores its own record in `lull.profile` and reads investigation progress from the existing `lull.field.*` and `lull.quen.*` saves.
+
+New stations are listed in `lazyStations` in `research-deck.js` and load their files (listed in `lullDataGroups`) the first time they open. Each registers itself on `globalThis.lullStations` and draws through `station-gl.js`, a small shared WebGL renderer with a Canvas 2D fallback.
 
 The globe's relief is drawn with WebGL, with the original Canvas 2D renderer as the fallback where WebGL is unavailable. Add `?renderer=canvas` to the address to force the fallback when comparing the two.
 
