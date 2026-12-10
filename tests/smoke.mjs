@@ -75,6 +75,22 @@ try {
     check(errors.length === 0, 'no script errors on the Progress page' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
+  { // The globe relief is drawn with WebGL and matches the Canvas 2D fallback.
+    const pixels = async query => {
+      const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 }), page = await ctx.newPage(), errors = watch(page);
+      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.click('#tab-geography'); await globe(page);
+      await page.evaluate("globeState.autoSpin=false; terrainSettings.live=false; Object.assign(globeState,{lon:86.925,lat:27.988,zoom:240}); earthViewer.redraw()");
+      await page.waitForTimeout(6000); await page.evaluate('earthViewer.redraw()'); await page.waitForTimeout(500);
+      const result = await page.evaluate("({gpu: !!globeRaster, data: Array.from(document.querySelector('.earth-globe').getContext('2d').getImageData(0, 0, 300, 300).data)})");
+      await ctx.close(); return { ...result, errors };
+    };
+    const gpu = await pixels(''), canvas = await pixels('?renderer=canvas');
+    check(gpu.gpu && !canvas.gpu, 'globe relief uses WebGL, ?renderer=canvas uses Canvas 2D');
+    let worst = 0; for (let i = 0; i < gpu.data.length; i++) worst = Math.max(worst, Math.abs(gpu.data[i] - canvas.data[i]));
+    check(worst <= 4, 'WebGL and Canvas 2D relief match (largest channel difference ' + worst + ')');
+    check(!gpu.errors.length && !canvas.errors.length, 'no script errors in either renderer');
+  }
   { // After one visit the deck and the atlas work offline.
     const ctx = await browser.newContext(), page = await ctx.newPage(), errors = watch(page);
     await page.goto(base + '/', { waitUntil: 'load' });

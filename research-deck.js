@@ -398,6 +398,202 @@ function reliefTexture(encoded){
     return {w:c.width,h:c.height,pixels:g.getImageData(0,0,c.width,c.height).data};
   });
 }
+// GPU relief for the globe. It reproduces the Canvas 2D raster in terrainImage(),
+// which stays as the fallback where WebGL or high-precision shaders are missing
+// (or with ?renderer=canvas). Four passes: relief, study sheets, elevation grids,
+// hologram grade. Sheets and grids are positioned relative to the view centre so
+// they stay steady at the deepest zoom.
+let globeRaster;
+function makeGlobeRaster(){
+  if(/[?&]renderer=canvas\b/.test(location.search))return null;
+  const surface=document.createElement('canvas');
+  let gl=null;
+  try{gl=surface.getContext('webgl',{alpha:true,antialias:false,depth:true,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:true});}catch{}
+  if(!gl)return null;
+  const high=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);
+  if(!high||high.precision<23)return null;
+  const maxSize=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  const raster={lost:false};
+  surface.addEventListener('webglcontextlost',()=>{raster.lost=true;});
+  const vert='attribute vec2 corner;uniform vec4 rect;uniform vec2 size;void main(){vec2 p=rect.xy+corner*rect.zw;gl_Position=vec4(p.x/size.x*2.-1.,1.-p.y/size.y*2.,0.,1.);}';
+  const common=`precision highp float;
+    uniform vec2 size;uniform vec3 disc;uniform float inv,cb,sb,baseLon;
+    const float PI=3.141592653589793,TAU=6.283185307179586;
+    vec3 n;float du,dS;
+    bool locate(){
+      vec2 px=vec2(gl_FragCoord.x-.5,size.y-gl_FragCoord.y-.5);
+      float dy=disc.y-px.y-.5;
+      if(px.y<floor(disc.y-disc.z)||px.y>=disc.y+disc.z)return false;
+      float reach=sqrt(max(0.,disc.z*disc.z-dy*dy));
+      if(px.x<ceil(disc.x-reach)||px.x>=disc.x+reach)return false;
+      float nx=(px.x+.5-disc.x)*inv,ny=dy*inv,r2=nx*nx+ny*ny;
+      n=vec3(nx,ny,sqrt(max(0.,1.-r2)));
+      float east=n.z*cb-ny*sb;
+      du=nx==0.&&east==0.?0.:atan(nx,east)/TAU;
+      dS=ny*cb-r2/(1.+n.z)*sb;
+      return true;
+    }
+    vec3 shade(vec3 t){return (t*255.*(.67+.34*n.z-.15*n.x+.13*n.y)*vec3(.92,.96,.96)+vec3(2.,8.,8.))/255.;}
+    float atanh1(float q){return abs(q)<.01?q*(1.+q*q*(1./3.+q*q*.2)):.5*log((1.+q)/(1.-q));}
+    float dMerc(){float s=clamp(sb+dS,-1.,1.);return -atanh1(dS/(1.-s*sb))/TAU;}
+    vec2 sheetAt(vec4 s){return vec2(s.x+(du-floor(baseLon+du))*s.z,s.y+dMerc()*s.z);}
+    float edgeOf(vec2 p){return min(min(p.x,1.-p.x),min(p.y,1.-p.y));}
+  `;
+  const sources={
+    relief:`uniform sampler2D image;uniform vec3 tile;
+      void main(){
+        if(!locate())discard;
+        float u=baseLon+du;u-=floor(u);
+        float v=clamp(.5-asin(clamp(n.y*cb+n.z*sb,-1.,1.))/PI,0.,.999999);
+        vec2 uv=vec2(u,v);
+        if(tile.z>.5){vec2 c=floor(uv*vec2(16.,8.));if(c!=tile.xy)discard;uv=uv*vec2(16.,8.)-tile.xy;}
+        gl_FragColor=vec4(shade(texture2D(image,uv).rgb),1.);
+      }`,
+    sheet:`uniform sampler2D image;uniform vec4 sheet;
+      void main(){
+        if(!locate())discard;
+        vec2 p=sheetAt(sheet);float edge=edgeOf(p);if(edge<=0.)discard;
+        gl_FragColor=vec4(shade(texture2D(image,p).rgb),min(1.,edge*20.)*sheet.w);
+      }`,
+    grid:`uniform sampler2D image,base;uniform vec4 cell;uniform float texels;uniform vec4 sheets[8];uniform int sheetCount;
+      vec3 bilinear(vec2 uv){
+        vec2 f=clamp(uv*texels-.5,0.,texels-1.),i=floor(f),d=f-i,j=min(i+1.,texels-1.);
+        vec3 a=texture2D(image,(i+.5)/texels).rgb,b=texture2D(image,(vec2(j.x,i.y)+.5)/texels).rgb;
+        vec3 c=texture2D(image,(vec2(i.x,j.y)+.5)/texels).rgb,e=texture2D(image,(j+.5)/texels).rgb;
+        return mix(mix(a,b,d.x),mix(c,e,d.x),d.y);
+      }
+      void main(){
+        if(!locate())discard;
+        float lx=cell.x+du*cell.z;lx-=cell.z*floor(lx/cell.z);
+        float ly=cell.y+dMerc()*cell.z;
+        if(lx>=1.||ly<0.||ly>=1.)discard;
+        float scale=0.;
+        for(int i=0;i<8;i++){if(i>=sheetCount)break;if(sheets[i].w>.5&&edgeOf(sheetAt(sheets[i]))>0.)scale=max(scale,3.*sheets[i].z);}
+        float blend=cell.z<scale?0.:cell.w;
+        vec3 dst=floor(texture2D(base,gl_FragCoord.xy/size).rgb*255.+.5);
+        float water=texture2D(image,(min(floor(vec2(lx,ly)*texels),texels-1.)+.5)/texels).a;
+        if(water>.5&&dst.b>dst.r+8.)blend*=.18;
+        dst/=255.;
+        gl_FragColor=vec4(dst+blend*(shade(bilinear(vec2(lx,ly)))-dst),1.);
+      }`,
+    copy:'uniform sampler2D base;void main(){gl_FragColor=texture2D(base,gl_FragCoord.xy/size);}',
+    grade:`uniform sampler2D base;uniform float holo;
+      void main(){
+        if(!locate())discard;
+        vec3 d=floor(texture2D(base,gl_FragCoord.xy/size).rgb*255.+.5);
+        float glow=(1.-n.z)*(1.-n.z)*holo,luma=.25*d.r+.58*d.g+.17*d.b;
+        vec3 c=d+(vec3(.59,1.04,1.01)*luma+vec3(12.,16.,14.)-d)*vec3(.58,.63,.58)*holo+glow*vec3(18.,74.,65.);
+        c=floor(clamp(c,0.,255.)+.5)/255.;
+        float a=floor(clamp(255.-(37.+18.*n.z)*holo,0.,255.)+.5)/255.;
+        gl_FragColor=vec4(c*a,a);
+      }`
+  };
+  function shader(type,src){
+    const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;
+  }
+  const programs={};
+  try{
+    for(const [name,src] of Object.entries(sources)){
+      const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vert));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,common+src));
+      gl.bindAttribLocation(p,0,'corner');gl.linkProgram(p);
+      if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+      const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const name=gl.getActiveUniform(p,i).name.replace('[0]','');u[name]=gl.getUniformLocation(p,name);}
+      programs[name]={p,u};
+    }
+  }catch(error){console.warn('Globe relief falls back to Canvas 2D:',error.message);return null;}
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  gl.disable(gl.DITHER);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  function sampling(filter){
+    for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,filter],[gl.TEXTURE_MAG_FILTER,filter]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  }
+  // Uploaded textures, keyed by the decoded image they came from.
+  const textures=new Map();let bytes=0,frame=0;
+  function texture(src,heights){
+    let t=textures.get(src);
+    if(!t){
+      if(src.w>maxSize||src.h>maxSize)throw Error('Relief texture too large');
+      let pixels=new Uint8Array(src.pixels.buffer,src.pixels.byteOffset,src.pixels.length);
+      if(heights){pixels=pixels.slice();for(let i=0;i<heights.length;i++)pixels[4*i+3]=heights[i]===0?255:0;}
+      const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);sampling(heights?gl.NEAREST:gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,src.w,src.h,0,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+      t={tex,size:src.w*src.h*4};textures.set(src,t);bytes+=t.size;
+    }
+    t.used=frame;return t.tex;
+  }
+  function trim(){
+    if(bytes<=96e6)return;
+    for(const [src,t] of [...textures].sort((a,b)=>a[1].used-b[1].used)){
+      if(bytes<=96e6||t.used===frame)break;
+      gl.deleteTexture(t.tex);textures.delete(src);bytes-=t.size;
+    }
+  }
+  // Two colour targets: relief and sheets, then the same with elevation grids.
+  const targets=[0,1].map(()=>({fb:gl.createFramebuffer(),tex:gl.createTexture()})),depth=gl.createRenderbuffer();
+  let tw=0,th=0;
+  function resize(w,h){
+    if(w===tw&&h===th)return;tw=w;th=h;
+    gl.bindRenderbuffer(gl.RENDERBUFFER,depth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);
+    for(const t of targets){
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t.tex);sampling(gl.NEAREST);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,t.fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t.tex,0);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Globe framebuffer incomplete');
+    }
+  }
+  let view,active;
+  function use(name){
+    active=programs[name];gl.useProgram(active.p);const u=active.u;
+    gl.uniform2f(u.size,view.w,view.h);
+    if(u.disc){gl.uniform3f(u.disc,view.cx,view.cy,view.aperture);gl.uniform1f(u.inv,1/view.radius);gl.uniform1f(u.cb,view.cb);gl.uniform1f(u.sb,view.sb);gl.uniform1f(u.baseLon,view.baseLon);}
+    return u;
+  }
+  function bind(unit,tex){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);}
+  function rect(r){gl.uniform4f(active.u.rect,r[0],r[1],r[2],r[3]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+  function sheetUniform(s){return [(view.baseLon-s.layer.u)/s.layer.span,(view.merc-s.layer.v)/s.layer.span,1/s.layer.span,s.opacity];}
+  raster.render=f=>{
+    view=f;frame++;const {w,h}=f,whole=[0,0,w,h];
+    if(surface.width!==w||surface.height!==h){surface.width=w;surface.height=h;}
+    resize(w,h);gl.viewport(0,0,w,h);
+    gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,targets[0].fb);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    let u=use('relief');gl.uniform1i(u.image,0);
+    gl.uniform3f(u.tile,0,0,0);bind(0,texture(f.overview));rect(whole);
+    for(const [id,tile,r] of f.tiles){gl.uniform3f(u.tile,id%16,Math.floor(id/16),1);bind(0,texture(tile));rect(r);}
+    if(f.sheets.length){
+      u=use('sheet');gl.uniform1i(u.image,0);
+      gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
+      for(const s of f.sheets){if(!s.rect)continue;gl.uniform4fv(u.sheet,sheetUniform(s));bind(0,texture(s.texture));rect(s.rect);}
+      gl.disable(gl.BLEND);
+    }
+    let result=targets[0].tex;
+    if(f.cells.length){
+      gl.bindFramebuffer(gl.FRAMEBUFFER,targets[1].fb);
+      u=use('copy');gl.uniform1i(u.base,1);bind(1,result);rect(whole);
+      gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);gl.depthMask(true);
+      u=use('grid');gl.uniform1i(u.image,0);gl.uniform1i(u.base,1);
+      const scales=f.sheets.filter(s=>s.opacity>.5).slice(0,8);
+      gl.uniform1i(u.sheetCount,scales.length);if(scales.length)gl.uniform4fv(u.sheets,scales.flatMap(sheetUniform));
+      // Cells arrive finest grid first. The depth test keeps the first grid to reach each pixel.
+      for(const c of f.cells){
+        const n=c.grid.n;
+        gl.uniform4f(u.cell,((f.baseLon*n-c.grid.west-c.ix+n/2)%n+n)%n-n/2,f.merc*n-c.grid.north-c.iy,n,c.grid.z===4?.37:.91);
+        gl.uniform1f(u.texels,c.tile.texture.w);bind(0,texture(c.tile.texture,c.tile.a));rect(c.rect);
+      }
+      gl.disable(gl.DEPTH_TEST);result=targets[1].tex;
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.clear(gl.COLOR_BUFFER_BIT);
+    u=use('grade');gl.uniform1i(u.base,1);gl.uniform1f(u.holo,f.holo);bind(1,result);rect(whole);
+    bind(1,null);bind(0,null);trim();
+    if(gl.isContextLost())raster.lost=true;
+    return surface;
+  };
+  raster.release=()=>{for(const t of textures.values())gl.deleteTexture(t.tex);textures.clear();bytes=0;};
+  return raster;
+}
 function createEarthAtlas(){
   let surveyMark=null;
   getMapCountries();
@@ -435,6 +631,7 @@ function createEarthAtlas(){
   const topoHelp=box('p','atlas-instruction','Closer zooms reveal hillshade and contours. Live terrain loads finer elevation tiles when connected.');
   live.after(topoHelp);
   const depthLayers=elevationLayers(queue);
+  if(globeRaster===undefined)globeRaster=makeGlobeRaster();
   const countrySelect=el('atlas-country'),provinceSelect=el('atlas-province'),countySelect=el('atlas-county'),peakSelect=el('atlas-peak');
   let disposed=false,raf=0,overview=null,radius=1,pixelRatio=1,loading=0,selectionSerial=0;
   const subdivisions=makeBoundaryLayers(boundaryIndex,()=>{if(!disposed){divisionSelects();queue();}});
@@ -541,9 +738,77 @@ function createEarthAtlas(){
       dst[o+ch]+=opacity*(color-dst[o+ch]);
     }
   }
+  // For the GPU path: which relief tiles, study sheets and elevation cells cover the
+  // disc, found on a coarse lattice with the same arithmetic as the per-pixel loop below.
+  // Each gets a padded screen rectangle to draw in; the shaders decide each pixel exactly.
+  function terrainGpu(w,h,cx,cy,aperture,sheets,grids){
+    const step=Math.max(3,Math.round(aperture/90)),pad=step+2;
+    const needed=new Set(),tileRects=new Map(),sheetRects=new Map(),cellRects=new Map();
+    let centerSheet=null,centerTile=null,centerHeight=0;
+    const baseLon=state.lon/360+.5,b=state.lat*radians,cb=Math.cos(b),sb=Math.sin(b);
+    const detailed=state.zoom>=3.5,inv=1/radius,depthScale=1/(2*Math.PI);
+    function grow(map,key,x,y,make){
+      const r=map.get(key);
+      if(r){r.x0=Math.min(r.x0,x);r.x1=Math.max(r.x1,x);r.y0=Math.min(r.y0,y);r.y1=Math.max(r.y1,y);}
+      else map.set(key,Object.assign(make?make():{},{x0:x,x1:x,y0:y,y1:y}));
+    }
+    function visit(x,y){
+      const center=x===Math.floor(cx)&&y===Math.floor(cy);
+      const dy=cy-y-.5,nx=(x+.5-cx)*inv,ny=dy*inv,nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny));
+      let u=baseLon+Math.atan2(nx,nz*cb-ny*sb)*depthScale;u-=Math.floor(u);
+      const sinLat=limit(ny*cb+nz*sb,-1,1),worldU=u,v=limit(.5-Math.asin(sinLat)/Math.PI,0,.999999);
+      if(detailed){const id=Math.floor(v*8)*16+Math.floor(u*16);needed.add(id);if(reliefCache.has(id))grow(tileRects,id,x,y);}
+      if(!sheets.length&&!grids.length)return;
+      const mercY=.5-Math.atanh(sinLat)*depthScale;let sheetScale=0;
+      for(const sheet of sheets){
+        const {layer,opacity}=sheet,sx=(worldU-layer.u)/layer.span,sy=(mercY-layer.v)/layer.span;
+        if(Math.min(sx,1-sx,sy,1-sy)<=0)continue;
+        grow(sheetRects,sheet,x,y);
+        if(opacity>.5){sheetScale=Math.max(sheetScale,3/layer.span);if(center)centerSheet=sheet;}
+      }
+      for(const grid of grids){
+        const tx=worldU*grid.n,ty=mercY*grid.n;
+        let ix=Math.floor(tx)-grid.west;ix=(ix%grid.n+grid.n)%grid.n;
+        const iy=Math.floor(ty)-grid.north;
+        if(ix>=grid.width||iy<0||iy>=grid.height)continue;
+        const tile=grid.cells[iy*grid.width+ix];if(!tile)continue;
+        grow(cellRects,tile,x,y,()=>({grid,tile,ix,iy}));
+        if(center&&grid.n>=sheetScale){
+          const fx=tx-Math.floor(tx),fy=ty-Math.floor(ty);
+          centerTile=tile;centerHeight=tile.a[Math.min(tile.n-1,Math.floor(fy*tile.n))*tile.n+Math.min(tile.n-1,Math.floor(fx*tile.n))];
+        }
+        break;
+      }
+    }
+    const top=Math.max(0,Math.floor(cy-aperture)),bottom=Math.min(h,cy+aperture);
+    const rows=[];for(let y=top;y<bottom;y+=step)rows.push(y);rows.push(Math.ceil(bottom)-1);
+    for(const y of rows){
+      const dy=cy-y-.5,reach=Math.sqrt(Math.max(0,aperture*aperture-dy*dy));
+      const left=Math.max(0,Math.ceil(cx-reach)),right=Math.min(w,cx+reach);
+      if(left>=right)continue;
+      for(let x=left;x<right;x+=step)visit(x,y);
+      visit(Math.ceil(right)-1,y);
+    }
+    visit(Math.floor(cx),Math.floor(cy));
+    const box=r=>{const x=Math.max(0,r.x0-pad),y=Math.max(0,r.y0-pad);return [x,y,Math.min(w,r.x1+pad+1)-x,Math.min(h,r.y1+pad+1)-y];};
+    const cells=[];
+    for(const grid of grids)for(const r of cellRects.values())if(r.grid===grid)cells.push(Object.assign(r,{rect:box(r)}));
+    const surface=globeRaster.render({w,h,cx,cy,aperture,radius,cb,sb,baseLon,merc:.5-Math.atanh(limit(sb,-1,1))*depthScale,holo:1/Math.sqrt(state.zoom),overview,
+      tiles:[...tileRects].map(([id,r])=>[id,reliefCache.get(id),box(r)]),
+      sheets:sheets.map(s=>({...s,rect:sheetRects.has(s)?box(sheetRects.get(s)):null})),cells});
+    return {needed,centerSheet,centerTile,centerHeight,surface};
+  }
   let raster=null;
   function terrainImage(w,h,cx,cy,aperture){
-    const sheets=interacting?[]:locationStudies(),grids=interacting?[]:depthLayers.plan(state,radius);let centerSheet=null,centerTile=null,centerHeight=0;
+    const sheets=interacting?[]:locationStudies(),grids=interacting?[]:depthLayers.plan(state,radius);
+    if(globeRaster&&!globeRaster.lost){
+      try{
+        const found=terrainGpu(w,h,cx,cy,aperture,sheets,grids);
+        g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='copy';g.drawImage(found.surface,0,0);g.restore();
+        terrainFound(found);return;
+      }catch(error){console.warn('Globe relief falls back to Canvas 2D:',error);globeRaster=null;}
+    }
+    let centerSheet=null,centerTile=null,centerHeight=0;
     if(!raster||raster.width!==w||raster.height!==h)raster=g.createImageData(w,h);
     const image=raster,dst=image.data;
     const needed=new Set(),baseLon=state.lon/360+.5,b=state.lat*radians,cb=Math.cos(b),sb=Math.sin(b);
@@ -599,12 +864,16 @@ function createEarthAtlas(){
         dst[o+3]=255-(37+18*nz)*holo;
       }
     }
+    g.putImageData(image,0,0);
+    terrainFound({needed,centerSheet,centerTile,centerHeight});
+  }
+  function terrainFound({needed,centerSheet,centerTile,centerHeight}){
     el('atlas-scale').textContent=centerSheet?centerSheet.site.name+' · '+centerSheet.layer.interval+' m contours':state.zoom>100?'Regional atlas · generalized boundaries':'';
     if(centerTile){const detail=Math.round(centerHeight).toLocaleString()+' m at centre · '+(terrainSettings.style==='elevation'?'elevation tint':centerTile.interval+' m contours')+' · '+Math.round(centerTile.spacing).toLocaleString()+' m grid';el('atlas-scale').textContent=(centerSheet?centerSheet.site.name+' · ':'')+detail+(centerTile.embedded?' · offline sheet':' · live tile');}
     tileQueue.clear();
     for(const id of needed)if(!reliefCache.has(id)&&!pending.has(id)&&!failed.has(id))tileQueue.add(id);
     for(const id of reliefCache.keys())if(reliefCache.size>24&&!needed.has(id))reliefCache.delete(id);
-    loadTiles();g.putImageData(image,0,0);
+    loadTiles();
   }
   function visibleBox(box,halfLat,halfLon){
     if(box[1]>state.lat+halfLat||box[3]<state.lat-halfLat)return false;
@@ -617,7 +886,9 @@ function createEarthAtlas(){
   }
   function draw(){
     raf=0;if(disposed)return;
-    pixelRatio=Math.min(devicePixelRatio||1,2,(interacting?240:flight||state.autoSpin&&document.documentElement.dataset.ambient==='playing'?405:640)/Math.max(1,canvas.clientWidth));
+    // The Canvas 2D relief drops resolution while moving; the GPU relief keeps it.
+    const moving=interacting||flight||state.autoSpin&&document.documentElement.dataset.ambient==='playing';
+    pixelRatio=Math.min(devicePixelRatio||1,2,(globeRaster&&!globeRaster.lost?1440:interacting?240:moving?405:640)/Math.max(1,canvas.clientWidth));
     const w=Math.max(1,Math.round(canvas.clientWidth*pixelRatio)),h=Math.max(1,Math.round(canvas.clientHeight*pixelRatio));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     const cx=w/2,cy=h/2,aperture=Math.min(cx,cy)*.95;
@@ -736,7 +1007,7 @@ function createEarthAtlas(){
     if(delta<0){drawTurn=t;return;}
     if(!state.autoSpin||!delta)return;
     state.lon=wrapLongitude(state.lon+delta*1.5/state.zoom);
-    if(t-drawTurn>=.085){drawTurn=t;queue();}
+    if(t-drawTurn>=(globeRaster&&!globeRaster.lost?.03:.085)){drawTurn=t;queue();}
   };
   showSpin();
   function focus(lon,lat,zoom){
@@ -886,7 +1157,7 @@ function createEarthAtlas(){
     surveyMark=site;
     state.country=pickRecord(countries,site.lon,site.lat);state.province=state.county=state.study=state.summit=null;
     focus(site.lon,site.lat,site.zoom||12);report();
-  },dispose(){disposed=true;clearTimeout(settleTimer);cancelAnimationFrame(flight);badge.remove();zoomBar.remove();depthLayers.dispose();subdivisions.dispose();cancelAnimationFrame(raf);resize.disconnect();tileQueue.clear();stage.classList.remove('is-globe');}};
+  },dispose(){disposed=true;clearTimeout(settleTimer);cancelAnimationFrame(flight);badge.remove();zoomBar.remove();depthLayers.dispose();subdivisions.dispose();globeRaster?.release();cancelAnimationFrame(raf);resize.disconnect();tileQueue.clear();stage.classList.remove('is-globe');}};
 }
 
 let subjectPainter=null,earthViewer=null,geographyMode='globe',lastProjectionTime=0;
