@@ -1170,6 +1170,7 @@ const lazyStations={
   geology:{name:'Geology',rail:'Survey',title:'Rocks and plates',total:92,loading:'Downloading plate maps and rock records.'},
   biology:{name:'Biology',rail:'Life sciences',title:'Cells, genes and ecosystems',total:29,loading:'Downloading cell models and specimens.'},
   mathematics:{name:'Mathematics',rail:'Mathematics',title:'Shapes, surfaces and change',total:16,loading:'Preparing surfaces and solids.'},
+  philosophy:{name:'Philosophy',rail:'Philosophy',title:'Thinkers, questions and thought experiments',total:154,loading:'Downloading philosophers and questions.'},
   history:{name:'History',rail:'Society',title:'Empires and borders',total:48,loading:'Downloading historical maps.'},
   economics:{name:'Economics',rail:'Society',title:'Wealth, trade, markets and economists',total:140,loading:'Downloading income data, trade routes and economists.'},
   politics:{name:'Politics',rail:'Society',title:'Thinkers, ideas and systems',total:290,loading:'Downloading political thinkers, ideas and landmarks.'}

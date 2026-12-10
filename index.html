@@ -46,8 +46,9 @@
       <button role="tab" aria-describedby="bay-earth" id="tab-astronomy" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="astronomy"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="13" r="5"/><ellipse cx="11" cy="13" rx="10" ry="3.2" transform="rotate(-18 11 13)"/><path d="m19 2 .8 2.2 2.2.8-2.2.8L19 8l-.8-2.2-2.2-.8 2.2-.8Z"/></svg>Astronomy</button>
     </div></div>
     <div class="bay-break" role="none"></div>
-    <div class="tab-bay" role="none" data-bay="reason" style="--bay-size:1"><span class="bay-label" id="bay-reason" aria-hidden="true">Reason</span><div class="bay-tabs" role="none">
+    <div class="tab-bay" role="none" data-bay="reason" style="--bay-size:2"><span class="bay-label" id="bay-reason" aria-hidden="true">Reason</span><div class="bay-tabs" role="none">
       <button role="tab" aria-describedby="bay-reason" id="tab-mathematics" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="mathematics"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V3M3 21h18"/><path d="M5 18c3-1 4-12 8-12s4 6 8 5"/><path d="m12 15 4-2 4 2-4 2Z" opacity=".7"/></svg>Mathematics</button>
+      <button role="tab" aria-describedby="bay-reason" id="tab-philosophy" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="philosophy"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3Z"/><path d="M9.5 20h5M10.5 17v-3m3 3v-3" opacity=".7"/></svg>Philosophy</button>
     </div></div>
     <div class="tab-bay" role="none" data-bay="society" style="--bay-size:3"><span class="bay-label" id="bay-society" aria-hidden="true">Society</span><div class="bay-tabs" role="none">
       <button role="tab" aria-describedby="bay-society" id="tab-history" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="history"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9"/><path d="M9 19h6l-3-3Z" opacity=".7"/></svg>History</button>
@@ -101,6 +102,13 @@ const lullDataGroups={
     'station-gl.js?v=b5f220391125',
     'mathematics.js?v=fdda4c07fd34'
   ],
+  philosophy:[
+    'station-gl.js?v=b5f220391125',
+    'thinker-tunnel.js?v=0d6515a8ff9b',
+    'card-board.js?v=2dd067881f56',
+    'philosophy-data.js?v=39b10a053f8b',
+    'philosophy.js?v=938187c343fb'
+  ],
   history:[
     'station-gl.js?v=b5f220391125',
     'history-data.js?v=114049981ee1',
@@ -117,9 +125,10 @@ const lullDataGroups={
     'station-gl.js?v=b5f220391125',
     'economics-data.js?v=d010fbe33438',
     'thinker-tunnel.js?v=0d6515a8ff9b',
+    'card-board.js?v=2dd067881f56',
     'politics-thinkers.js?v=d4116cdd084c',
     'politics-ideas.js?v=0fa1b8e403ac',
-    'politics.js?v=429aa20d481c'
+    'politics.js?v=9e22f5f2a7c4'
   ],
   boundaries:[
     'boundaries-1.js?v=c5425356ad61',
@@ -143,8 +152,8 @@ function loadDataGroup(name){
 </script>
 <script src="flags-and-profiles.js?v=9b7040c88ac2"></script>
 <script src="human-atlas.js?v=675fa6a9869c"></script>
-<script src="profile.js?v=6e12a00e7d86"></script>
-<script src="research-deck.js?v=9163fa9e47ab"></script>
+<script src="profile.js?v=a41ec0c9629d"></script>
+<script src="research-deck.js?v=fa95ead6b7c8"></script>
 <script>
 // Offline support: the service worker keeps a copy of every file the deck has loaded.
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){

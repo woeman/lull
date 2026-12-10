@@ -1,6 +1,6 @@
 // Politics station: political thinkers in a 3D time tunnel, boards of ideologies, key ideas and
 // systems of government, and a globe of landmark documents and turning points.
-// Loaded with station-gl.js, economics-data.js (country outlines), thinker-tunnel.js,
+// Loaded with station-gl.js, economics-data.js (country outlines), thinker-tunnel.js, card-board.js,
 // politics-thinkers.js and politics-ideas.js the first time the station opens.
 //
 // Sources
@@ -16,8 +16,6 @@
     concepts:{title:'Key ideas',noun:'idea',intro:'The big ideas of political thought, grouped by the question they answer. Tap a card for who came up with it and what it means.',fields:['Who and when','What it means']},
     systems:{title:'Systems of government',noun:'system',intro:'How countries are actually governed: who holds power, how the government is formed, how power is divided across territory, and how votes become seats. Tap a card for how it works and examples.',fields:['Examples','How it works']}
   };
-  const colour=(s,n)=>{const h=(s/n*.85+.05)%1,l=.6,sat=.55,a=sat*Math.min(l,1-l),f=k=>{const x=(k+h*12)%12;return l-a*Math.max(-1,Math.min(x-3,9-x,1));};return [f(0),f(8),f(4)];};
-  const css=(c,a=1)=>'rgba('+c.map(v=>Math.round(v*255)).join(',')+','+a+')';
   // Landmark timeline: ancient centuries compressed, modern ones stretched.
   const KNOTS=[[-1800,0],[0,.2],[1500,.38],[1800,.58],[2020,1]];
   const toU=y=>{for(let i=1;i<KNOTS.length;i++){const [y0,u0]=KNOTS[i-1],[y1,u1]=KNOTS[i];if(y<=y1||i===KNOTS.length-1)return u0+(clamp(y,y0,y1)-y0)/(y1-y0)*(u1-u0);}return 1;};
@@ -29,7 +27,14 @@
     const tunnel=globalThis.lullThinkerTunnel(globalThis.lullPoliticsThinkers,{api,kit,renderer,noun:'thinker',
       intro:'Political thought as a tunnel through time. Each coloured lane running along it is a tradition or school, each point a thinker, and the lines show who drew on whom. Drag sideways to travel through time, drag up or down to roll the tunnel, and tap a point to read about that person.',
       credit:'Thinkers, dates and key works follow the reference notes <i>Political Thought: A History</i> supplied for LULL, checked against Encyclopaedia Britannica. Summaries are written for LULL.'});
-    const state={view:'thinkers',pick:{ideologies:null,concepts:null,systems:null},mark:I.landmarks.length-1,until:1,lon:10,lat:35,zoom:1,idle:0};
+    const toThinker=name=>api.fade(()=>{state.view='thinkers';build();tunnel.open(name);});
+    const boardCredit='Grouping and examples follow the reference notes <i>Political Thought: A History</i> supplied for LULL, checked against Encyclopaedia Britannica. Explanations are written for LULL.';
+    const boards={
+      ideologies:globalThis.lullCardBoard(I.ideologies,{api,noun:'ideology',note:'ideology',intro:BOARDS.ideologies.intro,credit:boardCredit,thinkers:globalThis.lullPoliticsThinkers.thinkers,openThinker:toThinker,facts:(it,g)=>({'Family':g,'Key thinkers':it[1],'High point':it[3]})}),
+      concepts:globalThis.lullCardBoard(I.concepts,{api,noun:'idea',note:'concept',intro:BOARDS.concepts.intro,credit:boardCredit,thinkers:globalThis.lullPoliticsThinkers.thinkers,openThinker:toThinker,facts:(it,g)=>({'Group':g,'Who and when':it[1]})}),
+      systems:globalThis.lullCardBoard(I.systems,{api,noun:'system',note:'system',intro:BOARDS.systems.intro,credit:boardCredit,facts:(it,g)=>({'Group':g,'Examples':it[1]})})
+    };
+    const state={view:'thinkers',mark:I.landmarks.length-1,until:1,lon:10,lat:35,zoom:1,idle:0};
     let canvas=null,hits=[],infoBox=null;
     const repaint=()=>api.repaint();
     const countries=E.countries.map(([iso,name,rings])=>({rings:rings.map(flat=>{const pts=[];for(let k=0;k<flat.length;k+=2)pts.push(unit(flat[k]/10,flat[k+1]/10));return pts;})}));
@@ -46,84 +51,25 @@
       rail();const v=state.view,B=BOARDS[v];
       api.dossier('Politics',{thinkers:'Political thinkers through time',landmarks:'Landmarks in political history'}[v]||B.title,'<div class="physics-record astro-record"></div>');
       const panel=api.dossierEl.querySelector('.astro-record');
-      if(v==='thinkers')tunnel.panel(panel);else if(v==='landmarks')panelLandmarks(panel);else panelBoard(panel,v);
+      if(v==='thinkers')tunnel.panel(panel);else if(v==='landmarks')panelLandmarks(panel);else boards[v].panel(panel);
       const hint=v==='thinkers'?'Drag sideways to travel through time · tap a thinker':v==='landmarks'?'Drag to turn · tap a landmark':B.title+' · tap a card · zoom with the buttons';
       api.label(hint);
       const FLAT=!!B;if(v!==flatView.for){Object.assign(flatView,kit.flatView(),{for:v});}
       canvas=api.projection('station-view politics',hint,(g,w,h,t)=>{
         g.save();g.translate(-w/2,-h/2);
-        if(FLAT){kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>drawBoard(W,H,v));g.restore();return;}
+        if(FLAT){kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>boards[v].draw(W,H));g.restore();return;}
         renderer.begin(w,h,Math.min(2,devicePixelRatio||1));
         const overlay=v==='thinkers'?tunnel.draw(w,h):drawLandmarks(w,h);renderer.end();
         if(v==='thinkers')tunnel.backdrop(g,w,h);
         g.drawImage(renderer.canvas,0,0,w,h);overlay?.(g);g.restore();
       });
       canvas.tabIndex=0;
-      const tapAt=(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=hit.rect?(x>=hit.rect[0]&&x<=hit.rect[0]+hit.rect[2]&&y>=hit.rect[1]&&y<=hit.rect[1]+hit.rect[3]?-1:Infinity):Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd){bd=d;best=hit;}}if(best&&bd<10)best.pick();};
-      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:tapAt,turn:null});return;}
+      const tapAt=(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd){bd=d;best=hit;}}if(best&&bd<10)best.pick();};
+      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:(x,y)=>boards[v].tap(x,y),turn:null});return;}
       if(v==='thinkers'){kit.gestures(canvas,{repaint,turn:(dx,dy)=>tunnel.turn(dx,dy),zoom:f=>tunnel.zoom(f),tap:(x,y)=>tunnel.tap(x,y)});return;}
       kit.gestures(canvas,{repaint,
         turn:(dx,dy)=>{const [w,h]=[canvas.clientWidth,canvas.clientHeight],k=60/(Math.min(w,h)*.42*state.zoom);state.lon-=dx*k;state.lat=clamp(state.lat+dy*k,-80,80);state.idle=performance.now();},
         zoom:f=>{state.zoom=clamp(state.zoom*f,.7,5);state.idle=performance.now();},tap:tapAt});
-    }
-
-    // ---- Boards of cards (ideologies, key ideas, systems) ----
-    function panelBoard(panel,v){
-      const B=BOARDS[v],groups=I[v];
-      panel.append(box('p','physics-guide',B.intro));
-      const pick=box('select','');pick.dataset.card=v;pick.setAttribute('aria-label','Choose an '+B.noun);pick.append(new Option('Choose '+(B.noun==='system'?'a ':'an ')+B.noun+'…',''));
-      groups.forEach(([g,items],gi)=>{const og=document.createElement('optgroup');og.label=g;items.forEach((it,ii)=>og.append(new Option(it[0],gi+':'+ii)));pick.append(og);});
-      pick.onchange=()=>{if(pick.value){const [gi,ii]=pick.value.split(':').map(Number);choose(v,gi,ii);}};
-      const l=box('label','physics-range');l.append(box('span','',B.noun[0].toUpperCase()+B.noun.slice(1)),pick);panel.append(l);
-      infoBox=box('div','astro-info');panel.append(infoBox);
-      panel.append(credit('Grouping and examples follow the reference notes <i>Political Thought: A History</i> supplied for LULL, checked against Encyclopaedia Britannica. Explanations are written for LULL.'));
-      showCard(v);
-    }
-    function choose(v,gi,ii){state.pick[v]=[gi,ii];showCard(v);repaint();}
-    function showCard(v){
-      if(!infoBox)return;const B=BOARDS[v],p=state.pick[v],pick=api.dossierEl.querySelector('select[data-card]');
-      if(pick)pick.value=p?p.join(':'):'';
-      if(!p){infoBox.replaceChildren(box('p','physics-guide','Tap a card on the board or choose from the list.'));return;}
-      const [group,items]=I[v][p[0]],it=items[p[1]];
-      infoBox.replaceChildren(box('h3','astro-name',it[0]));
-      const facts={'Group':group};
-      if(v==='ideologies'){facts['Key thinkers']=it[1];facts['High point']=it[3];}else facts[B.fields[0]]=it[1];
-      infoBox.insertAdjacentHTML('beforeend',api.facts(facts));
-      infoBox.append(box('p','physics-guide',it[2]));
-      // Link to thinkers in the tunnel whose names appear here.
-      const T=globalThis.lullPoliticsThinkers.thinkers,found=T.filter(t=>{const last=t[0].split(' ').at(-1);return last.length>3&&new RegExp('\\b'+last+'\\b').test(it[1]);});
-      if(found.length){const row=box('div','tunnel-links');row.append(box('span','','Meet them in the tunnel'));for(const t of found.slice(0,4))row.append(action(t[0],()=>api.fade(()=>{state.view='thinkers';build();tunnel.open(t[0]);})));infoBox.append(row);}
-      api.note(v.slice(0,-1)+':'+it[0],it[0]);
-    }
-    function wrap(g,text,max){const words=text.split(' '),lines=[];let line='';for(const w of words){const t=line?line+' '+w:w;if(g.measureText(t).width>max&&line){lines.push(line);line=w;}else line=t;}if(line)lines.push(line);return lines;}
-    function drawBoard(W,H,v){
-      hits=[];const groups=I[v],n=groups.length,pad=Math.max(10,W*.015);
-      const cols=W/n>=105?n:clamp(Math.floor(W/130),1,n),rows=Math.ceil(n/cols),cw=(W-pad*2)/cols,gh=(H-pad*2)/rows,sel=state.pick[v];
-      const fs=Math.round(clamp(cw/12,10,13));
-      return g=>{
-        g.save();g.textBaseline='middle';
-        groups.forEach(([name,items],gi)=>{
-          const gx=pad+(gi%cols)*cw,gy=pad+Math.floor(gi/cols)*gh,c=colour(gi,n),inner=cw-8;
-          g.font='700 '+(fs-1)+'px ui-monospace, SFMono-Regular, Menlo, monospace';
-          const head=wrap(g,name.toUpperCase(),inner-6).slice(0,2),hh=head.length*(fs+2)+10;
-          g.fillStyle=css(c.map(x=>Math.min(1,x*.6+.4)));head.forEach((t,k)=>{g.textAlign='left';g.fillText(t,gx+6,gy+8+k*(fs+2)+fs/2);});
-          g.fillStyle=css(c,.7);g.fillRect(gx+6,gy+hh,inner-6,2);
-          const top=gy+hh+8,avail=gh-hh-14,ch=Math.min(fs*3.6,avail/items.length-4);
-          g.font='600 '+fs+'px ui-monospace, SFMono-Regular, Menlo, monospace';
-          items.forEach((it,ii)=>{
-            const x=gx+4,y=top+ii*(ch+4),on=sel&&sel[0]===gi&&sel[1]===ii;
-            g.beginPath();g.roundRect?g.roundRect(x,y,inner,ch,6):g.rect(x,y,inner,ch);
-            g.fillStyle=on?'rgba(255,224,168,.95)':css(c.map(x=>x*.28),.95);g.fill();
-            g.strokeStyle=on?'#fff2d6':css(c,.55);g.lineWidth=on?2:1;g.stroke();
-            g.fillStyle=on?'#1b1a12':'#f2efe4';g.textAlign='center';
-            // Shrink the text until the whole name fits on the card.
-            let size=fs,lines;for(;;){g.font='600 '+size+'px ui-monospace, SFMono-Regular, Menlo, monospace';lines=wrap(g,it[0],inner-10);if(size<=8||(lines.length*(size+2)<=ch-2&&lines.every(t=>g.measureText(t).width<=inner-6)))break;size-=.5;}
-            lines.forEach((t,k)=>g.fillText(t,x+inner/2,y+ch/2+(k-(lines.length-1)/2)*(size+2)));
-            hits.push({rect:[x,y,inner,ch],pick:()=>choose(v,gi,ii)});
-          });
-        });
-        g.restore();
-      };
     }
 
     // ---- Landmarks on a globe ----
@@ -191,7 +137,7 @@
         const [kind,...rest]=String(id).split(':'),key=rest.join(':');
         if(kind==='thinker'){state.view='thinkers';build();tunnel.open(key);return;}
         if(kind==='landmark'){const i=landmarks.findIndex(m=>m.name===key);if(i>=0){state.view='landmarks';state.mark=i;state.until=Math.max(state.until,toU(landmarks[i].year));}}
-        for(const v of Object.keys(BOARDS))if(kind===v.slice(0,-1))I[v].forEach(([,items],gi)=>items.forEach((it,ii)=>{if(it[0]===key){state.view=v;state.pick[v]=[gi,ii];}}));
+        for(const [v,note] of [['ideologies','ideology'],['concepts','concept'],['systems','system']])if(kind===note){state.view=v;boards[v].open(key);}
         build();
       },
       get webgl(){return renderer.webgl;},
