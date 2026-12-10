@@ -43,7 +43,7 @@ try {
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
     await page.goto(base + '/index.html', { waitUntil: 'load' });
     const bays = await page.$$eval('.tab-bay', bays => bays.map(b => b.querySelector('.bay-label').textContent + ':' + [...b.querySelectorAll('[role=tab]')].map(t => t.dataset.mode).join(',')));
-    check(bays[0].startsWith('Life:anatomy') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy'), 'stations grouped by science: ' + bays.join(' | '));
+    check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy'), 'stations grouped by science: ' + bays.join(' | '));
     await page.focus('#tab-anatomy'); await page.keyboard.press('End'); await page.keyboard.press('ArrowRight');
     check(await page.evaluate("document.activeElement.id") === 'tab-anatomy', 'tab keys wrap across bays');
     await ctx.close();
@@ -123,6 +123,27 @@ try {
       const seen = await page.evaluate("lullProfile.data.geology");
       check(seen.includes('volcano:Kīlauea') && seen.some(id => id.startsWith('layer:')) && seen.some(id => id.startsWith('time:')), 'geology progress recorded' + query + ': ' + seen.join(', '));
       check(errors.length === 0, 'no script errors in Geology' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Biology loads on first visit, translates its gene correctly, and reports to Progress.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
+      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      const early = loaded.has('biology.js');
+      await page.click('#tab-biology'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
+      check(!early && loaded.has('biology.js') && await page.evaluate("stationSession.webgl") === !query, 'biology loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('.astro-record select', 'Mitochondria'); await page.waitForTimeout(300);
+      check((await page.locator('#dossier').innerText()).includes('ATP'), 'organelle facts shown' + query);
+      await page.click('[data-biology="dna"]'); await page.waitForTimeout(900);
+      check(await page.evaluate("document.querySelector('.dna-protein').textContent") === 'MVHLTPEEKSAVTALWGKVNVDEVGGEALGR', 'HBB gene translates to beta-globin' + query);
+      await page.getByText('Sickle-cell variant').click(); await page.waitForTimeout(300);
+      check(await page.evaluate("document.querySelector('.dna-protein').textContent.slice(0, 8)") === 'MVHLTPVE', 'sickle-cell variant changes Glu to Val' + query);
+      await page.click('[data-biology="eco"]'); await page.waitForTimeout(900);
+      const box = await page.locator('#stage canvas').boundingBox(); await page.mouse.click(box.x + box.width / 2, box.y + box.height * .7);
+      check(await page.evaluate("lullProfile.data.biology.length") >= 3, 'biology progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Biology' + query + (errors.length ? ': ' + errors.join('; ') : ''));
       await ctx.close();
     }
   }

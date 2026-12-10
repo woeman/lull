@@ -617,3 +617,7 @@ html[data-ambient=paused] .film-grain,html[data-ambient=paused] .film-lift,html[
 .geo-legend{display:grid;gap:5px}
 .geo-legend .geo-key{display:flex;align-items:center;gap:10px;text-align:left}
 .geo-legend .geo-key:before{content:'';flex:none;width:22px;height:3px;border-radius:2px;background:var(--key);box-shadow:0 0 6px var(--key)}
+.dna-protein{display:flex;flex-wrap:wrap;gap:3px;margin:0;font:13px var(--panel-mono),monospace}
+.dna-protein span{min-width:1.6em;padding:3px 0;text-align:center;border:1px solid #937c5573;color:#bce8d5}
+.dna-protein .is-on{color:#1b1a12;background:#ffe0a8}
+.dna-protein .is-variant{border-color:#ff7a5c;box-shadow:inset 0 -2px #ff7a5c}

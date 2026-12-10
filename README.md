@@ -2,7 +2,7 @@
 
 [Open the research deck](https://woeman.github.io/lull/) · [Open the Bookshelf](https://woeman.github.io/lull/bookshelf.html)
 
-The stations are grouped by science: **Life** (Anatomy), **Matter & Energy** (Chemistry, Physics) and **Earth & Space** (Geography, Geology, Astronomy).
+The stations are grouped by science: **Life** (Anatomy, Biology), **Matter & Energy** (Chemistry, Physics) and **Earth & Space** (Geography, Geology, Astronomy).
 
 Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and eight physics benches. Five illustrated rooms share a single projection deck.
 
@@ -26,13 +26,15 @@ The journal’s **Progress** page keeps a private learner profile on this device
 
 [Open an eye cutaway](https://woeman.github.io/lull/#eye-specimen) to explore 23 named surfaces, including the retina, iris and lens. All 206 bones, 78 organ entries, 535 muscle entries and 28 teeth have specimen studies. The HuBMAP organ models include valves, airway branches and renal pyramids. The Z-Anatomy attachment export adds origin or insertion footprints to 284 muscle entries and selected bone landmarks. Parts also includes landmark notes and labelled tissue schematics. Individual 3D selection depends on the source segmentation. Tissue colours are illustrative. The Hologram switch restores the Quen projection.
 
+In [Biology](https://woeman.github.io/lull/#biology), turn 3D animal and plant cells and tap their structures. DNA and genes shows a double helix built from the start of the human haemoglobin gene (HBB): step along it codon by codon through messenger RNA to the protein, and switch on the single-letter change behind sickle-cell disease. The Food web follows energy through a kelp forest, and removing the sea otters shows a trophic cascade.
+
 In [Geology](https://woeman.github.io/lull/#geology), turn a globe of the tectonic plates with every boundary coloured as divergent, convergent or transform (PB2002), 28 well-known volcanoes and the largest earthquakes recorded since 1900. Rock layers is a cross-section of the Grand Canyon from the Kaibab rim to the Vishnu Schist, with National Park Service ages. The Rock cycle links igneous, sedimentary and metamorphic rock, and Geologic time sets the eons and periods of the ICS chart side by side.
 
 In [Astronomy](https://woeman.github.io/lull/#astronomy), the Solar system orrery places the planets where they are on any date between 1800 and 2050, using NASA JPL orbital elements. Run time forward, turn the view, switch to true distances, and tap a planet for its NASA fact sheet figures. The Night sky shows every star to magnitude 6 with the 88 constellations, plus where the Sun, Moon and planets are today. Moon phases shows the Moon as lit by the Sun on any day, with the next Full and New Moon. The station's code and star catalogue (about 0.4 MB) download the first time it opens.
 
 The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
 
-Anatomy, map, flag, terrain, geology and astronomy credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
+Anatomy, biology, map, flag, terrain, geology and astronomy credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
 
 ## Development
 
