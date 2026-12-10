@@ -32,4 +32,6 @@ Anatomy, map, flag and terrain credits and licences are included in the app. Opt
 
 LULL is a static site with no build step. Files loaded with a `?v=` content hash in `index.html` (the first 12 characters of the file's SHA-256) are cached permanently by the service worker (`sw.js`), so update the hash whenever such a file changes. The Earth atlas files are listed in `lullDataGroups` in `index.html`. The learner profile lives in `profile.js`, which loads before `research-deck.js`; the deck reports activity to it through `learner()` and connects totals and navigation in `connectLearnerProfile()`. It stores its own record in `lull.profile` and reads investigation progress from the existing `lull.field.*` and `lull.quen.*` saves.
 
+The globe's relief is drawn with WebGL, with the original Canvas 2D renderer as the fallback where WebGL is unavailable. Add `?renderer=canvas` to the address to force the fallback when comparing the two.
+
 To run the smoke tests: `npm install`, `npx playwright install chromium`, then `npm test`.
