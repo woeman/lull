@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="LULL">
-<link rel="stylesheet" href="research-deck.css?v=d4c0607b7dbc">
+<link rel="stylesheet" href="research-deck.css?v=9caf64917941">
 </head>
 <body>
 <div class="ship">
@@ -32,8 +32,9 @@
 
 <main class="console">
   <div class="console-head"><div class="tabs" role="tablist" aria-label="Research module">
-    <div class="tab-bay" role="none" data-bay="life" style="--bay-size:1"><span class="bay-label" id="bay-life" aria-hidden="true">Life</span><div class="bay-tabs" role="none">
+    <div class="tab-bay" role="none" data-bay="life" style="--bay-size:2"><span class="bay-label" id="bay-life" aria-hidden="true">Life</span><div class="bay-tabs" role="none">
       <button role="tab" aria-describedby="bay-life" id="tab-anatomy" aria-controls="lab" aria-selected="true" data-mode="anatomy"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M9 4C6 5 3 8 3 13s2 6 4 7m8-16c3 1 6 4 6 9s-2 6-4 7M5 8c1 2 3 3 5 3m-6 1c2 2 4 3 6 3m-5 1 4 2m10-10c-1 2-3 3-5 3m6 1c-2 2-4 3-6 3m5 1-4 2"/></svg><span aria-hidden="true">✚</span>Anatomy</button>
+      <button role="tab" aria-describedby="bay-life" id="tab-biology" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="biology"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12s10 3 10 6"/><path d="M8.5 6h7M8 18h8M10 9.5h4M10 14.5h4" opacity=".7"/></svg>Biology</button>
     </div></div>
     <div class="tab-bay" role="none" data-bay="matter" style="--bay-size:2"><span class="bay-label" id="bay-matter" aria-hidden="true">Matter &amp; Energy</span><div class="bay-tabs" role="none">
       <button role="tab" aria-describedby="bay-matter" id="tab-chemistry" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="chemistry"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span aria-hidden="true">◎</span>Chemistry</button>
@@ -64,7 +65,7 @@ function installAtlasData(type,id,text){
   document.body.appendChild(node);
 }
 // The large Earth atlases load only when the globe first opens (see deferredEarthAtlas in research-deck.js).
-// Station groups (astronomy, geology) load the first time that station opens (see lazyStations in research-deck.js).
+// Station groups (astronomy, geology, biology) load the first time that station opens (see lazyStations in research-deck.js).
 const lullDataGroups={
   earth:[
     'earth-atlas.js?v=b612b9d7e478',
@@ -82,6 +83,10 @@ const lullDataGroups={
     'station-gl.js?v=25ff4dd3386e',
     'geology-data.js?v=927d75ce8b7c',
     'geology.js?v=ba8a3572d391'
+  ],
+  biology:[
+    'station-gl.js?v=25ff4dd3386e',
+    'biology.js?v=baddf4118804'
   ],
   boundaries:[
     'boundaries-1.js?v=c5425356ad61',
@@ -105,8 +110,8 @@ function loadDataGroup(name){
 </script>
 <script src="flags-and-profiles.js?v=9b7040c88ac2"></script>
 <script src="human-atlas.js?v=675fa6a9869c"></script>
-<script src="profile.js?v=bf8d73203705"></script>
-<script src="research-deck.js?v=ea7cd749a478"></script>
+<script src="profile.js?v=989d57f0c5aa"></script>
+<script src="research-deck.js?v=f7f44381d2dd"></script>
 <script>
 // Offline support: the service worker keeps a copy of every file the deck has loaded.
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){

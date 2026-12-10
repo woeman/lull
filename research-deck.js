@@ -1167,7 +1167,8 @@ const clothImages=new Map();
 // globalThis.lullStations with mount(api) -> {open(id), dispose()}.
 const lazyStations={
   astronomy:{name:'Astronomy',rail:'Observatory',title:'Sky and solar system',total:98,loading:'Downloading star charts and instruments.'},
-  geology:{name:'Geology',rail:'Survey',title:'Rocks and plates',total:92,loading:'Downloading plate maps and rock records.'}
+  geology:{name:'Geology',rail:'Survey',title:'Rocks and plates',total:92,loading:'Downloading plate maps and rock records.'},
+  biology:{name:'Biology',rail:'Life sciences',title:'Cells, genes and ecosystems',total:29,loading:'Downloading cell models and specimens.'}
 };
 let stationSession=null,stationRequest=0,stationPending=null;
 function renderLazyStation(){

@@ -9,11 +9,11 @@
 // supplies totals and navigation through connect().
 globalThis.lullProfile=(()=>{
   const KEY='lull.profile',RECENT=8,IDLE=120000,TICK=15000;
-  const stations=['anatomy','chemistry','geography','physics','astronomy','geology'];
-  const stationNames={anatomy:'Anatomy',chemistry:'Chemistry',geography:'Geography',physics:'Physics',astronomy:'Astronomy',geology:'Geology'};
-  const kinds={anatomy:'Structure',element:'Element',place:'Place',lab:'Instrument',astronomy:'Sky object',geology:'Geology',filed:'Investigation filed'};
-  const blank=()=>({version:1,name:'',started:new Date().toISOString(),days:[],time:{anatomy:0,chemistry:0,geography:0,physics:0,astronomy:0,geology:0},
-    anatomy:[],element:[],place:[],lab:[],astronomy:[],geology:[],filed:[],flags:{answered:0,correct:0,streak:0,best:0,known:[]},recent:[]});
+  const stations=['anatomy','chemistry','geography','physics','astronomy','geology','biology'];
+  const stationNames={anatomy:'Anatomy',chemistry:'Chemistry',geography:'Geography',physics:'Physics',astronomy:'Astronomy',geology:'Geology',biology:'Biology'};
+  const kinds={anatomy:'Structure',element:'Element',place:'Place',lab:'Instrument',astronomy:'Sky object',geology:'Geology',biology:'Biology',filed:'Investigation filed'};
+  const blank=()=>({version:1,name:'',started:new Date().toISOString(),days:[],time:{anatomy:0,chemistry:0,geography:0,physics:0,astronomy:0,geology:0,biology:0},
+    anatomy:[],element:[],place:[],lab:[],astronomy:[],geology:[],biology:[],filed:[],flags:{answered:0,correct:0,streak:0,best:0,known:[]},recent:[]});
   let deck=null,station='',lastInput=0,saveTimer=0,stored=true;
   const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
   const strings=list=>Array.isArray(list)?[...new Set(list.filter(v=>typeof v==='string'))]:[];
@@ -24,7 +24,7 @@ globalThis.lullProfile=(()=>{
     if(!old||typeof old!=='object')return p;
     if(typeof old.name==='string')p.name=old.name.slice(0,60);
     if(typeof old.started==='string'&&!isNaN(Date.parse(old.started)))p.started=old.started;
-    for(const k of ['days','anatomy','element','place','lab','astronomy','geology','filed'])p[k]=strings(old[k]);
+    for(const k of ['days','anatomy','element','place','lab','astronomy','geology','biology','filed'])p[k]=strings(old[k]);
     for(const s of stations)if(Number.isFinite(old.time?.[s])&&old.time[s]>0)p.time[s]=old.time[s];
     const f=old.flags||{};
     for(const k of ['answered','correct','streak','best'])if(Number.isInteger(f[k])&&f[k]>0)p.flags[k]=f[k];
@@ -136,6 +136,7 @@ globalThis.lullProfile=(()=>{
     const flags=p.flags,accuracy=flags.answered?Math.round(flags.correct/flags.answered*100)+'% correct over '+flags.answered+' answers · best run '+flags.best:'No quiz answers yet';
     st.append(
       meter('Anatomy · structures inspected',p.anatomy.length,t.anatomy,'Time here: '+duration(p.time.anatomy)),
+      meter('Biology · cell structures, DNA topics and species studied',p.biology.length,t.biology,'Time here: '+duration(p.time.biology)),
       meter('Chemistry · elements studied',p.element.length,t.elements,'Time here: '+duration(p.time.chemistry)),
       elementTable(new Set(p.element)),
       meter('Geography · places looked up',p.place.length,0,'Time here: '+duration(p.time.geography)),
