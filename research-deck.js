@@ -4197,7 +4197,7 @@ function attachChemGestures(canvas,{tap,turn,home}={}){
 }
 
 // Each instrument paints in the same 300 × 204 coordinate system above the pad.
-const physicsLabs = {orbit:'Orbital lab', spectrum:'Spectroscopy bench', wave:'Wave tank', gas:'Gas piston',string:'String bench',optics:'Optics rail',induction:'Induction',echo:'Echo sounder'};
+const physicsLabs = {orbit:'Orbital lab', spectrum:'Spectroscopy bench', wave:'Wave tank', gas:'Gas piston',string:'String bench',optics:'Optics rail',induction:'Induction',echo:'Echo sounder',massspec:'Mass spectrometer'};
 let physicsLab = 'orbit', physicsSession = null;
 const physClamp = (v,lo,hi) => Math.max(lo, Math.min(hi,v));
 const physTurn = Math.PI*2;
@@ -4218,8 +4218,8 @@ function renderPhysics(){
       });
     });
     button.dataset.experiment=key;
-    if(key==='spectrum'){
-      button.replaceChildren(box('span','experiment-long',name),box('span','experiment-short','Spectrum'));
+    if(key==='spectrum'||key==='massspec'){
+      button.replaceChildren(box('span','experiment-long',name),box('span','experiment-short',key==='spectrum'?'Spectrum':'Mass spec'));
       button.setAttribute('aria-label',name);
     }
     button.setAttribute('aria-pressed',String(key===physicsLab));
@@ -4235,7 +4235,7 @@ function renderResearchPlate(){
   dossier(inSignal?'Quen optical archive · Case 01':file?file.department:'Physics',title,'<div class="physics-record"></div>');
   const panel=document.querySelector('.physics-record');
   el('dossier').scrollTop=0;
-  const instrument=inSignal?amberInvestigation(panel):file?mountFieldCase(panel,file):{orbit:orbitalLab,spectrum:spectroscopyBench,wave:waveTank,gas:gasPiston,string:stringBench,optics:opticsRail,induction:inductionBench,echo:echoSounder}[physicsLab](panel);
+  const instrument=inSignal?amberInvestigation(panel):file?mountFieldCase(panel,file):{orbit:orbitalLab,spectrum:spectroscopyBench,wave:waveTank,gas:gasPiston,string:stringBench,optics:opticsRail,induction:inductionBench,echo:echoSounder,massspec:massSpectrometer}[physicsLab](panel);
   if(!file&&!inSignal){
     learner()?.note('lab',physicsLab,physicsLabs[physicsLab]);
     const featured={orbit:'missing-moon',wave:'quiet-buoy',gas:'noon-shadow',string:'borrowed-note'}[physicsLab];
@@ -5030,8 +5030,8 @@ const fieldCases={
 };
 const caseTitles=Object.fromEntries(Object.entries(fieldCases).map(([k,v])=>[k,v.title]));
 caseTitles['amber-signal']='The Amber Signal';
-const benchNames={string:'String bench',optics:'Optics rail',induction:'Induction bench',echo:'Echo sounder'};
-const benchRoutes={string:'string-bench',optics:'optics-rail',induction:'induction-bench',echo:'echo-sounder'};
+const benchNames={string:'String bench',optics:'Optics rail',induction:'Induction bench',echo:'Echo sounder',massspec:'Mass spectrometer'};
+const benchRoutes={string:'string-bench',optics:'optics-rail',induction:'induction-bench',echo:'echo-sounder',massspec:'mass-spectrometer'};
 let stationTrip=null;
 for(const [id,n] of Object.entries(benchNames))caseTitles[benchRoutes[id]]=n;
 let activeFieldCase='',journalDialog,viewingFieldAtlas=false;
@@ -5556,6 +5556,10 @@ function mountTripControls(){
   }else if(task==='retina'){
     fieldGuide(panel,'The crystalline lens and cornea focus an inverted image on the retina. Compare the eye with the screen on the optics rail.');
     queueMicrotask(()=>{const entry=anatomyByName.get('Left eye');if(el('structure')&&entry){revealAtlasPart(entry);viewer.focus(entry,true);}});
+  }else if(task==='isotope-check'){
+    fieldGuide(panel,'Isotope patterns in a mass spectrum follow these natural abundances. Open an element’s nucleus to compare its stable isotopes.');
+    const row=physButtons(panel);
+    for(const symbol of ['Cl','Br','S','B','Xe','Hg'])row(symbol,()=>{elementIndex=signalLamp(symbol).number-1;el('element-select').value=elementIndex;chemistryState.panel='nucleus';renderElement();});
   }else if(task==='sounding-map'){
     fieldGuide(panel,'Locate the ocean settings for these simulated profiles. Actual depth varies along each crossing.');
     const row=physButtons(panel);
