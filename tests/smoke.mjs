@@ -17,6 +17,14 @@ const server = createServer(async (req, res) => {
 const base = 'http://localhost:' + server.address().port;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+// The plain view is the default. Most checks drive the illustrated view, so each context starts
+// there unless a test passes plainDefault (or ?view=plain, which wins and is remembered).
+const launchContext = browser.newContext.bind(browser);
+browser.newContext = async (options = {}) => {
+  const { plainDefault, ...rest } = options, ctx = await launchContext(rest);
+  if (!plainDefault) await ctx.addInitScript(() => { try { if (!localStorage.getItem('lull.view')) localStorage.setItem('lull.view', 'illustrated'); } catch {} });
+  return ctx;
+};
 const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
 const watch = page => { const errors = []; page.on('pageerror', e => errors.push(e.message)); return errors; };
@@ -70,9 +78,20 @@ try {
     await page.click('.field-journal-port');
     check(await page.locator('[data-field="journal-cases"]').count() === 0 && await page.locator('[data-field="journal-progress"]').count() === 1, 'plain journal keeps benches and progress only');
     await page.keyboard.press('Escape');
-    await page.click('.view-switch'); await page.waitForLoadState('load');
+    await Promise.all([page.waitForEvent('load'), page.click('.view-switch')]);
     check(await page.evaluate("!document.documentElement.dataset.view"), 'switch returns to the illustrated view');
     check(errors.length === 0, 'no script errors in the plain view' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
+  { // A first visit opens the plain view, and the switch works both ways with a station in the address.
+    const ctx = await browser.newContext({ serviceWorkers: 'block', plainDefault: true }), page = await ctx.newPage(), errors = watch(page);
+    await page.goto(base + '/index.html#geography', { waitUntil: 'load' });
+    check(await page.evaluate("document.documentElement.dataset.view") === 'plain', 'plain view is the default');
+    await Promise.all([page.waitForEvent('load'), page.click('.view-switch')]);
+    check(await page.evaluate("!document.documentElement.dataset.view"), 'switch opens the illustrated view from #geography');
+    await Promise.all([page.waitForEvent('load'), page.click('.view-switch')]);
+    check(await page.evaluate("document.documentElement.dataset.view") === 'plain', 'switch goes back to the plain view');
+    check(errors.length === 0, 'no script errors switching views' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
   { // A failed download offers a retry.

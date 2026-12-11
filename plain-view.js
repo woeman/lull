@@ -57,9 +57,12 @@
   // The switch between the two views. It reloads the page so each view starts clean.
   function choose(view) {
     try { localStorage.setItem('lull.view', view); } catch {}
+    // Drop any ?view= and reload. location.replace() to the same address with a
+    // #station hash only scrolls, so it would not change the view.
     const url = new URL(location.href);
     url.searchParams.delete('view');
-    location.replace(url);
+    try { history.replaceState(history.state, '', url); } catch {}
+    location.reload();
   }
   function installSwitch() {
     const header = document.querySelector('header');
