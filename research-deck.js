@@ -1,3 +1,6 @@
+// Plain view (html[data-view=plain], see plain-view.js): no ship artwork, room motion or story investigations.
+var lullPlainView=document.documentElement.dataset.view==='plain';
+function lullRoute(){return location.hash.slice(1);}
 
 /*Copyright 2010-2023 Mike Bostock
 
@@ -3990,7 +3993,7 @@ function makeRoomMotion(){
     document.documentElement.dataset.ambient=animate&&inView&&!document.hidden?'playing':'paused';
     toggle.textContent=animate?'Pause motion':'Play motion';
     cancelAnimationFrame(request);request=0;last=0;
-    if(animate&&inView&&!document.hidden&&weather)request=requestAnimationFrame(tick);
+    if(animate&&inView&&!document.hidden&&weather&&!lullPlainView)request=requestAnimationFrame(tick);
   }
   function tick(now){
     request=0;
@@ -4002,7 +4005,7 @@ function makeRoomMotion(){
       elapsed+=(now-last)/1000;last=now;
       draw();
     }
-    if(moving()&&inView&&!document.hidden)request=requestAnimationFrame(tick);
+    if(moving()&&inView&&!document.hidden&&!lullPlainView)request=requestAnimationFrame(tick);
   }
   function setRoom(style){
     const current=++revision;key=style;plate=roomPlates[key];
@@ -4012,6 +4015,7 @@ function makeRoomMotion(){
     frame.style.setProperty('--pad-position',(100*layout.pad/H)+'%');
     frame.style.setProperty('--projector-light','0');
     registerProjector(optics,layout);
+    if(lullPlainView)return;
     const picture=new Image();
     picture.onload=async()=>{
       const assets={};
@@ -5109,11 +5113,12 @@ function showCasebook(section='cases',focusKey=''){
   function display(which){
     dialog.replaceChildren();
     const top=box('div','field-journal-head'),titles=box('div','');
-    titles.append(box('small','signal-date','Quen research vessel'),box('h2','','Field journal'));
+    titles.append(box('small','signal-date',lullPlainView?'LULL':'Quen research vessel'),box('h2','','Field journal'));
     titles.lastChild.id='field-journal-title';
     const close=fieldButton('Close ×','journal-close',()=>dialog.close(),'cabinet-exit');top.append(titles,close);
     const menu=box('div','field-journal-menu');
-    for(const [k,name] of [['cases','Investigations'],['benches','Benches'],['pins','Pinned evidence'],['progress','Progress']]){
+    if(lullPlainView&&(which==='cases'||which==='pins'))which='progress';
+    for(const [k,name] of [['cases','Investigations'],['benches','Benches'],['pins','Pinned evidence'],['progress','Progress']].filter(([k])=>!lullPlainView||k==='benches'||k==='progress')){
       const b=fieldButton(name,'journal-'+k,()=>{display(k);dialog.querySelector('[aria-pressed=true]').focus();});
       b.setAttribute('aria-pressed',String(which===k));menu.append(b);
     }
@@ -5182,7 +5187,7 @@ function installCasebook(){
   open.prepend(box('i','field-book-mark'));document.querySelector('header').append(open);
   const full=fieldButton('Journal','fullscreen-journal',openJournal,'field-room-journal');full.setAttribute('aria-label','Open field journal');document.querySelector('.room-controls').prepend(full);
   journalDialog=box('dialog','field-journal');journalDialog.setAttribute('aria-labelledby','field-journal-title');document.querySelector('.console').append(journalDialog);
-  const route=location.hash.slice(1);
+  const route=lullPlainView&&(Object.hasOwn(fieldCases,lullRoute())||lullRoute()==='amber-signal')?'':location.hash.slice(1);
   if(route==='heart-specimen'||route==='eye-specimen')openHeartStudy(route==='eye-specimen'?'Left eye':'Heart');
   else if(Object.values(benchRoutes).includes(route))openWorkbench(Object.keys(benchRoutes).find(id=>benchRoutes[id]===route));
   else if(Object.hasOwn(fieldCases,route))openFieldCase(route);
