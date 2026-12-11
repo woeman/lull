@@ -101,6 +101,19 @@ try {
     check(errors.length === 0, 'no script errors on the Progress page' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
+  { // The mass spectrometer sweeps a sample, reads its base peak, and the sample register accepts the right compound.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+    await page.goto(base + '/index.html#mass-spectrometer', { waitUntil: 'load' }); await page.waitForTimeout(1000);
+    check(await page.locator('[data-experiment="massspec"][aria-pressed="true"]').count() === 1, 'mass spectrometer opens from its address');
+    await page.evaluate(() => { const r = document.querySelector('input[aria-label="Sweep time"]'); r.value = 2; r.dispatchEvent(new Event('input')); });
+    await page.getByRole('button', { name: 'Scan the sample' }).click();
+    await page.waitForFunction(() => [...document.querySelectorAll('.physics-meter dd')].some(d => d.textContent === 'm/z 18'), null, { timeout: 20000 }).catch(() => {});
+    check(await page.evaluate(() => [...document.querySelectorAll('.physics-meter dd')].some(d => d.textContent === 'm/z 18')), 'water sample has its base peak at m/z 18');
+    await page.selectOption('.field-finding select', 'water'); await page.click('[data-field="mass-check"]');
+    check((await page.locator('.field-finding .signal-result').innerText()).includes('Logged'), 'sample register accepts water');
+    check(errors.length === 0, 'no script errors on the mass spectrometer' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
   { // Astronomy loads on first visit, draws with WebGL (or Canvas 2D on request) and reports to Progress.
     for (const query of ['', '?renderer=canvas']) {
       const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);

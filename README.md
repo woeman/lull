@@ -4,7 +4,7 @@
 
 The stations are grouped by science: **Life** (Anatomy, Biology), **Matter & Energy** (Chemistry, Physics) and **Earth & Space** (Geography, Geology, Astronomy).
 
-Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and eight physics benches. Five illustrated rooms share a single projection deck.
+Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and nine physics benches. Five illustrated rooms share a single projection deck.
 
 On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and the anatomy atlas (about 25 MB). The Earth atlas (about 30 MB, plus about 30 MB of regional boundaries as you zoom in) downloads the first time you open the globe, and realistic specimens are fetched in small groups of up to about 2 MB as you explore. Everything the deck has loaded is kept for offline use, so stations you have visited keep working without a connection. You can also add LULL to your home screen as an app. The separate Bookshelf is a much smaller entry point.
 
@@ -18,7 +18,9 @@ In [The Amber Signal](https://woeman.github.io/lull/#amber-signal), resolve an u
 
 The [Quen field journal](https://woeman.github.io/lull/#field-journal) opens all nine investigations. Start with [The Quiet Buoy](https://woeman.github.io/lull/#quiet-buoy) to test wave cancellation. Reconstruct four timed sightings in The Missing Moon, measure an equinox shadow and inspect candidate sites on Earth in The Noon Shadow, or follow the three left middle-ear bones in The Listening Cabinet. Pin the current instrument plate from any case and add a reflection. The journal stores one plate per case in the current browser.
 
-Start [The Torn Ensign](https://woeman.github.io/lull/#torn-ensign) to compare a scrap of cloth with the Terran flags and plot four candidate ports. In The Borrowed Note, identify a wire using pitch and density. In The White Fragment, compare mineral composition with ground sections of bone and enamel. In The Third Tremor, measure three seismograms and plot their distance bands on Earth. The journal’s Benches tab also opens the string bench, optics rail, induction bench and echo sounder. Each accepts a pin and a field note. The seismic and sounding records are simulated.
+Start [The Torn Ensign](https://woeman.github.io/lull/#torn-ensign) to compare a scrap of cloth with the Terran flags and plot four candidate ports. In The Borrowed Note, identify a wire using pitch and density. In The White Fragment, compare mineral composition with ground sections of bone and enamel. In The Third Tremor, measure three seismograms and plot their distance bands on Earth. The journal’s Benches tab also opens the string bench, optics rail, induction bench, echo sounder and mass spectrometer. Each accepts a pin and a field note. The seismic and sounding records are simulated.
+
+On the [mass spectrometer](https://woeman.github.io/lull/#mass-spectrometer), identify eleven unknown samples gathered on the vessel's travels. Tune the four stations (electron energy at the ion source, accelerating voltage, the magnet's sweep time and the detector slit), sweep the magnet and watch the spectrum draw as the ions land. Bad settings smear or cut off the peaks. Tap a peak to read its isotope ratios, overlay any of 29 reference spectra, and file your identification in the sample register. The instrument is a simulated 90° magnetic sector: m/z = r²B²e ÷ 2V, with Poisson counting noise. Reference patterns are simplified from 70 eV spectra in the NIST Chemistry WebBook.
 
 The journal’s **Progress** page keeps a private learner profile on this device: structures inspected, elements studied on a small periodic table, places looked up, lifetime flag quiz results, instruments used, investigations filed, active study time per station and the days studied. Its recently explored list returns you to anything you looked at. Add an optional name, download a backup of every LULL save to move it to another device, restore it there, or clear the tracking without touching investigations and pinned evidence. Nothing is sent anywhere.
 
@@ -51,6 +53,8 @@ Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history, 
 ## Development
 
 LULL is a static site with no build step. Files loaded with a `?v=` content hash in `index.html` (the first 12 characters of the file's SHA-256) are cached permanently by the service worker (`sw.js`), so update the hash whenever such a file changes. The Earth atlas files are listed in `lullDataGroups` in `index.html`. The learner profile lives in `profile.js`, which loads before `research-deck.js`; the deck reports activity to it through `learner()` and connects totals and navigation in `connectLearnerProfile()`. It stores its own record in `lull.profile` and reads investigation progress from the existing `lull.field.*` and `lull.quen.*` saves.
+
+The mass spectrometer bench lives in `mass-spec.js`, which loads before `research-deck.js` and is mounted as a Physics bench (`massSpectrometer(panel)`) using the deck's shared bench helpers.
 
 New stations are listed in `lazyStations` in `research-deck.js` and load their files (listed in `lullDataGroups`) the first time they open. Each registers itself on `globalThis.lullStations` and draws through `station-gl.js`, a small shared WebGL renderer with a Canvas 2D fallback.
 
