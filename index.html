@@ -10,6 +10,14 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="LULL">
 <link rel="stylesheet" href="research-deck.css?v=5c8a334c6aef">
+<link rel="stylesheet" href="plain-view.css?v=d798df9c765a">
+<script>
+// Plain view: no ship, artwork or story, only the stations. Chosen with ?view=plain
+// (or ?view=illustrated) or the header switch, and remembered in lull.view.
+(()=>{let v=new URLSearchParams(location.search).get('view');
+try{if(v==='plain'||v==='illustrated')localStorage.setItem('lull.view',v);else v=localStorage.getItem('lull.view');}catch{}
+if(v==='plain'){document.documentElement.dataset.view='plain';document.title='LULL · Learning stations';document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0f1318');}})();
+</script>
 </head>
 <body>
 <div class="ship">
@@ -153,7 +161,8 @@ function loadDataGroup(name){
 <script src="flags-and-profiles.js?v=9b7040c88ac2"></script>
 <script src="human-atlas.js?v=675fa6a9869c"></script>
 <script src="profile.js?v=a41ec0c9629d"></script>
-<script src="research-deck.js?v=fa95ead6b7c8"></script>
+<script src="plain-view.js?v=b413cc80e9bd"></script>
+<script src="research-deck.js?v=3ad25c9fbb3e"></script>
 <script>
 // Offline support: the service worker keeps a copy of every file the deck has loaded.
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){

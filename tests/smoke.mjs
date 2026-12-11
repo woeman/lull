@@ -58,6 +58,23 @@ try {
     check((await page.locator('#atlas-record').innerText()).includes('France'), 'flag quiz travels to the answer');
     await ctx.close();
   }
+  { // The plain view has no ship artwork, story or themed wording, and every station still opens.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+    await page.goto(base + '/index.html?view=plain#amber-signal', { waitUntil: 'load' });
+    check(await page.evaluate("document.documentElement.dataset.view") === 'plain', 'plain view chosen from the address');
+    check(await page.evaluate("getComputedStyle(document.querySelector('.room-motion')).display") === 'none' && !(await page.locator('.room-menu').isVisible()) && !(await page.locator('.shelf-port').isVisible()), 'plain view hides the room, room menu and bookshelf');
+    check(await page.locator('.signal-entry:visible').count() === 0, 'plain view does not open the investigations');
+    for (const tab of await page.$$eval('[role=tab][data-mode]', t => t.map(x => x.dataset.mode))) { await page.click('#tab-' + tab); await page.waitForTimeout(tab === 'geography' ? 4000 : 1500); }
+    const text = await page.evaluate("document.body.innerText + document.title");
+    check(!/quen|vessel|terran|hologram|shipboard/i.test(text), 'no themed wording in the plain view');
+    await page.click('.field-journal-port');
+    check(await page.locator('[data-field="journal-cases"]').count() === 0 && await page.locator('[data-field="journal-progress"]').count() === 1, 'plain journal keeps benches and progress only');
+    await page.keyboard.press('Escape');
+    await page.click('.view-switch'); await page.waitForLoadState('load');
+    check(await page.evaluate("!document.documentElement.dataset.view"), 'switch returns to the illustrated view');
+    check(errors.length === 0, 'no script errors in the plain view' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
   { // A failed download offers a retry.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
     let block = true; await page.route('**/elevation.js*', r => block ? r.abort() : r.continue());
