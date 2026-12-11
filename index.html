@@ -12,11 +12,11 @@
 <link rel="stylesheet" href="research-deck.css?v=5c8a334c6aef">
 <link rel="stylesheet" href="plain-view.css?v=d798df9c765a">
 <script>
-// Plain view: no ship, artwork or story, only the stations. Chosen with ?view=plain
-// (or ?view=illustrated) or the header switch, and remembered in lull.view.
+// Plain view (the default): no ship, artwork or story, only the stations. The illustrated
+// view is chosen with ?view=illustrated or the header switch, and remembered in lull.view.
 (()=>{let v=new URLSearchParams(location.search).get('view');
 try{if(v==='plain'||v==='illustrated')localStorage.setItem('lull.view',v);else v=localStorage.getItem('lull.view');}catch{}
-if(v==='plain'){document.documentElement.dataset.view='plain';document.title='LULL · Learning stations';document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0f1318');}})();
+if(v!=='illustrated'){document.documentElement.dataset.view='plain';document.title='LULL · Learning stations';document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0f1318');}})();
 </script>
 </head>
 <body>
@@ -161,7 +161,7 @@ function loadDataGroup(name){
 <script src="flags-and-profiles.js?v=9b7040c88ac2"></script>
 <script src="human-atlas.js?v=675fa6a9869c"></script>
 <script src="profile.js?v=a41ec0c9629d"></script>
-<script src="plain-view.js?v=b413cc80e9bd"></script>
+<script src="plain-view.js?v=9e47d0fac3cb"></script>
 <script src="mass-spec.js?v=3f5faaaf5158"></script>
 <script src="research-deck.js?v=39509c4d240f"></script>
 <script>
