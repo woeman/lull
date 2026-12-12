@@ -5,7 +5,7 @@
 // with the cached copy used when offline. Nothing needs listing here by hand:
 // the page sends the files it has already loaded, and every later same-origin
 // request is cached as it happens.
-const CACHE = 'lull-offline-v1';
+const CACHE = 'lull-offline-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 

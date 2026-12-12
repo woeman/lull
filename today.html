@@ -13,16 +13,20 @@
 <link rel="stylesheet" href="today.css">
 </head>
 <body>
-<div class="sky" aria-hidden="true"></div>
-<header class="top">
-  <a class="brand" href="index.html" aria-label="Back to LULL"><span class="brand-mark">LULL</span><span class="brand-sub">Today</span></a>
+<div class="journal-backdrop" aria-hidden="true"></div>
+<!-- The tabs sit beside the header, not inside it: the header's backdrop blur would otherwise
+     become the containing block for the phone's fixed bottom bar and pull it up over the brand. -->
+<div class="masthead">
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Back to LULL"><span class="brand-mark">LULL</span><span class="brand-sub">Today</span></a>
+  </header>
   <nav class="tabs" aria-label="Today sections">
     <a href="#today" data-view="today">Today</a>
     <a href="#quiz" data-view="quiz">Quizzes</a>
     <a href="#library" data-view="library">Who's who</a>
     <a href="#me" data-view="me">Me</a>
   </nav>
-</header>
+</div>
 
 <main id="main" tabindex="-1">
   <section class="view" id="view-today" aria-labelledby="today-title"></section>

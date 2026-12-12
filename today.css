@@ -18,7 +18,9 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+/* The decorative page backdrop has a class of its own, so nothing else picks up its fixed,
+   full-screen, click-through positioning. Colour families use tone-* class names instead. */
+.journal-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
   radial-gradient(1200px 500px at 50% -200px,var(--gold-bg),transparent 70%),
   repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--rule) 35%,transparent) 31px 32px);opacity:.9}
 a{color:inherit}
@@ -26,16 +28,20 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold-2);outline-offset:2px;border-radius:8px}
 [hidden]{display:none!important}
 
-/* Header and tabs */
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+/* Header and tabs. The masthead holds the header and, beside it, the tabs. On wide screens the
+   tabs share the header's row; on phones they become a bottom bar. The tabs are not inside the
+   blurred header, because a backdrop-filter makes a containing block for position:fixed children. */
+.masthead{position:sticky;top:0;z-index:5;display:grid}
+.top{grid-area:1/1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .brand{display:flex;align-items:baseline;gap:8px;text-decoration:none}
 .brand-mark{font:600 20px/1 var(--serif);letter-spacing:.22em;background:linear-gradient(100deg,var(--gold),var(--gold-2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-sub{font:italic 17px var(--serif);color:var(--ink-2)}
-.tabs{display:flex;gap:4px}
+.tabs{grid-area:1/1;justify-self:end;align-self:center;position:relative;z-index:1;display:flex;gap:4px;margin:10px max(16px,env(safe-area-inset-left)) 11px 0}
 .tabs a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--ink-2)}
 .tabs a[aria-current=page]{background:var(--ink);color:var(--paper)}
 @media(max-width:640px){
-  .tabs{position:fixed;left:0;right:0;bottom:0;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule)}
+  body{padding-bottom:calc(var(--tabbar-h,calc(72px + env(safe-area-inset-bottom))) + 20px)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;justify-self:normal;align-self:normal;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule)}
   .tabs a{flex:1;text-align:center;padding:10px 4px}
 }
 
@@ -77,7 +83,7 @@ div.thread-node{cursor:default}
 
 /* Colour families */
 .gold{--c:var(--gold);--cb:var(--gold-bg)}.teal{--c:var(--teal);--cb:var(--teal-bg)}.rose{--c:var(--rose);--cb:var(--rose-bg)}
-.lilac{--c:var(--lilac);--cb:var(--lilac-bg)}.sky{--c:var(--sky);--cb:var(--sky-bg)}
+.lilac{--c:var(--lilac);--cb:var(--lilac-bg)}.tone-sky{--c:var(--sky);--cb:var(--sky-bg)}
 
 /* Medals: initials in a gilded ring, until portraits arrive */
 .medal{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:600 15px var(--serif);letter-spacing:.02em;color:var(--c);
@@ -184,7 +190,7 @@ div.thread-node{cursor:default}
 .sky-wrap{margin:8px 0 4px;padding:10px;border-radius:var(--radius);background:radial-gradient(ellipse at 50% 40%,#1f2a44,#0d1220 75%);box-shadow:var(--shadow)}
 .sky-map{display:block;width:100%;height:auto}
 .sky-wrap figcaption{color:#b8c0d4;text-align:center;margin:6px 0 2px}
-.star{fill:#f6e7b8}.star.teal{fill:#a9ece1}.star.rose{fill:#ffc2b6}.star.lilac{fill:#d5c8ff}.star.sky{fill:#bfe0ff}
+.star{fill:#f6e7b8}.star.teal{fill:#a9ece1}.star.rose{fill:#ffc2b6}.star.lilac{fill:#d5c8ff}.star.tone-sky{fill:#bfe0ff}
 .star.known{filter:drop-shadow(0 0 3px #fff7d1)}
 .sky-line{stroke:#f6e7b866;stroke-width:.8}
 .sky-label{fill:#8e98b3;font:9.5px var(--sans);letter-spacing:.06em}
