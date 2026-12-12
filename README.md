@@ -50,6 +50,26 @@ The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. E
 
 Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history, economics, politics and philosophy credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
 
+## Learn
+
+`learn.html` teaches every station from the beginning. Each of the twelve subjects has three short lessons
+(36 in all). A lesson shows one idea per screen, then asks three to five easy questions; a missed question
+comes back at the end of the check until it is right, and each lesson ends with a pointer to try the idea
+in its station. The **Quiz** tab mixes every question for one subject or for all of them (5, 10, 20 or every
+question, no timer, an explanation after each answer), and missed questions are saved under **My mistakes**
+until they are answered correctly. Philosophy, Economics and Politics quizzes also draw on the thinkers data
+the stations already use ("Who wrote…?", "Which school…?").
+
+- **Where it is linked.** **Learn** sits in the header of both views, every station has a *Start lessons*
+  link under the station bar, Today's Quizzes page links to it, and the installed app has a Learn shortcut.
+- **Content.** Lessons and questions live in `learn-courses.js`, in a compact format described at the top of
+  that file. Lesson and question ids are saved against, so keep them stable once published.
+- **Progress.** Saved under `lull.learn` (lessons done and first-try scores, quiz bests and history, mistakes,
+  days). The Progress page in the Field journal shows a *Lessons and quizzes* section, counts Learn days in
+  *Days studied*, and its backup already includes `lull.learn`.
+
+On phones the station bar is one row that scrolls sideways, so a station starts near the top of the screen.
+
 ## Today
 
 `today.html` is the daily check-in page, linked as **Today** in the header of both views. It follows the

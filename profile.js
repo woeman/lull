@@ -78,7 +78,7 @@ globalThis.lullProfile=(()=>{
     const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):m+' min';
   }
   function streakDays(){
-    const set=new Set(p.days);let n=0;const d=new Date();
+    const set=new Set([...p.days,...learnSave().days]);let n=0;const d=new Date();
     if(!set.has(today()))d.setDate(d.getDate()-1);
     for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!set.has(k))break;n++;d.setDate(d.getDate()-1);}
     return n;
@@ -113,6 +113,12 @@ globalThis.lullProfile=(()=>{
     }
     return grid;
   }
+  // The Learn page keeps its own save (lull.learn); read it defensively.
+  function learnSave(){
+    let l=null;try{l=JSON.parse(localStorage.getItem('lull.learn'));}catch{}
+    const o=l&&typeof l==='object'?l:{};
+    return {lessons:o.lessons&&typeof o.lessons==='object'?o.lessons:{},quizzes:o.quizzes&&typeof o.quizzes==='object'?o.quizzes:{},history:Array.isArray(o.history)?o.history:[],days:Array.isArray(o.days)?o.days.filter(d=>typeof d==='string'):[],totals:o.totals&&typeof o.totals==='object'?o.totals:{}};
+  }
   function section(title){const s=box('section','profile-section');s.append(box('h3','',title));return s;}
   function go(kind,id){deck?.open?.[kind]?.(id);}
 
@@ -125,7 +131,7 @@ globalThis.lullProfile=(()=>{
     const nameLabel=box('label','signal-field','Name (optional, kept on this device)'),name=box('input','');
     name.type='text';name.maxLength=60;name.autocomplete='off';name.value=p.name;name.placeholder='Add a name';
     name.oninput=()=>{p.name=name.value.slice(0,60);later();};nameLabel.append(name);
-    const since=new Date(p.started),days=p.days.length,streak=streakDays();
+    const since=new Date(p.started),days=new Set([...p.days,...learnSave().days]).size,streak=streakDays();
     const facts=box('dl','profile-facts');
     for(const [k,v] of [['Days studied',String(days)],['Days in a row',streak?String(streak):'—'],['Active study time',duration(stations.reduce((a,s)=>a+p.time[s],0))],['Tracking since',since.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})]]){
       const d=box('div','');d.append(box('dt','',k),box('dd','',v));facts.append(d);
@@ -151,6 +157,21 @@ globalThis.lullProfile=(()=>{
       meter('Politics · thinkers, ideologies, ideas, systems and landmarks explored',p.politics.length,t.politics,'Time here: '+duration(p.time.politics))
     );
     body.append(st);
+
+    // Lessons and quizzes from the Learn page (learn.html), read from its own save.
+    const learn=learnSave(),lessonTotal=Object.values(learn.totals).reduce((a,n)=>a+n,0);
+    const les=section('Lessons and quizzes');
+    if(lessonTotal||learn.history.length){
+      const done=Object.values(learn.lessons).filter(r=>r?.done).length,answered=learn.history.reduce((a,r)=>a+(r.n||0),0),right=learn.history.reduce((a,r)=>a+(r.score||0),0);
+      les.append(meter('Lessons completed',done,lessonTotal,learn.history.length?learn.history.length+(learn.history.length===1?' quiz':' quizzes')+' taken · '+(answered?Math.round(right/answered*100):0)+'% of answers right':'No quizzes taken yet'));
+      for(const s of stations){
+        const total=learn.totals[s]||0;if(!total)continue;
+        const d=Object.entries(learn.lessons).filter(([id,r])=>id.startsWith(s+'-')&&r?.done).length,q=learn.quizzes[s];
+        if(d||q)les.append(meter(stationNames[s]+' lessons',d,total,q?'Best quiz: '+q.best+'%':'No quiz yet'));
+      }
+    }else les.append(box('p','field-empty','No lessons yet. Learn walks through each subject a step at a time, then checks what you learned.'));
+    const go2=box('a','field-link','Open Learn ↗');go2.href='learn.html';go2.style.display='inline-flex';go2.style.marginTop='8px';
+    les.append(go2);body.append(les);
 
     const inv=section('Investigations');
     inv.append(meter('Investigations filed',filedCount,cases.length,null));
@@ -193,7 +214,7 @@ globalThis.lullProfile=(()=>{
     const clear=button('Clear tracking',()=>{
       if(clear.dataset.armed){localStorage.removeItem(KEY);p=blank();save();body.replaceChildren();render(body,close);body.querySelector('[data-profile-status]').textContent='Tracking cleared. Investigations and pinned evidence were kept.';return;}
       clear.dataset.armed='1';clear.textContent='Press again to clear tracking';
-      status.textContent='This clears the counts on this page. Investigations and pinned evidence stay.';
+      status.textContent='This clears the station counts on this page. Investigations, pinned evidence and lessons stay.';
     });
     row.append(button('Download backup',download),button('Restore backup',()=>file.click()),clear,file);
     keep.append(row,status);body.append(keep);

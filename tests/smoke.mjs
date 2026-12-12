@@ -363,6 +363,60 @@ try {
     check(worst <= 4, 'WebGL and Canvas 2D relief match (largest channel difference ' + worst + ')');
     check(!gpu.errors.length && !canvas.errors.length, 'no script errors in either renderer');
   }
+  { // Learn: every lesson is well formed, a lesson teaches then checks, a missed answer comes back,
+    // a quiz scores and saves mistakes, and Progress on the deck shows the lessons.
+    const ctx = await browser.newContext({ serviceWorkers: 'block', plainDefault: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage(), errors = watch(page);
+    await page.goto(base + '/learn.html', { waitUntil: 'load' });
+    const shape = await page.evaluate(() => {
+      const bad = [], ids = new Set();
+      for (const c of lullCourses) for (const l of c.lessons) {
+        if (ids.has(l.id)) bad.push('duplicate ' + l.id); ids.add(l.id);
+        if (l.steps.length < 3 || l.check.length < 3) bad.push(l.id + ' too short');
+        for (const q of [...l.check, ...c.more]) if (q.length !== 4 || q[2].length !== 3 || q[2].includes(q[1])) bad.push(l.id + ': ' + q[0]);
+      }
+      return { subjects: lullCourses.length, bad, all: lullLearn.poolSize('all') };
+    });
+    check(shape.subjects === 12 && !shape.bad.length, 'twelve subjects of well-formed lessons' + (shape.bad.length ? ': ' + shape.bad.slice(0, 3).join('; ') : ''));
+    check(shape.all > 200, 'the all-subjects quiz has ' + shape.all + ' questions');
+    check(await page.locator('a.subject').count() === 12, 'Learn lists all twelve subjects');
+    await page.click('a.subject-anatomy'); await page.click('text=Start the first lesson');
+    const steps = await page.evaluate(() => lullCourses[0].lessons[0].steps.length);
+    for (let i = 0; i < steps; i++) await page.click('.p-foot .btn.primary');
+    check(/Question 1 of/.test(await page.textContent('.p-count')), 'the lesson ends with a quick check');
+    const answerOf = () => page.evaluate(() => { const t = document.querySelector('#player-title').textContent; return lullCourses[0].lessons[0].check.find(r => r[0] === t)?.[1]; });
+    let first = await answerOf();
+    await page.locator('.option').filter({ hasNotText: first }).first().click();
+    check(await page.locator('.feedback.bad').count() === 1, 'a wrong answer is explained');
+    await page.click('.p-foot .btn.primary');
+    for (let k = 0; k < 10 && !(await page.textContent('#player-title')).includes('Lesson done'); k++) {
+      const a = await answerOf(); await page.locator('.option', { hasText: a }).first().click(); await page.click('.p-foot .btn.primary');
+    }
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('lull.learn')).lessons['anatomy-1']);
+    check(saved?.done && saved.first === saved.of - 1, 'lesson saved as done, with the missed question asked again');
+    await page.goto(base + '/learn.html#subject/physics'); await page.click('text=Quick quiz · 10');
+    for (let k = 0; k < 10; k++) { await page.locator('.option').first().click(); await page.click('.p-foot .btn.primary'); }
+    check(/\d+ \/ 10/.test(await page.textContent('.score')), 'a quiz of ten ends with a score');
+    const store = await page.evaluate(() => JSON.parse(localStorage.getItem('lull.learn')));
+    check(store.quizzes.physics?.runs === 1 && store.history.length === 1, 'quiz result saved');
+    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    await page.click('.field-journal-port'); await page.click('text=Progress');
+    check(/Lessons completed/.test(await page.textContent('.field-journal')), 'deck Progress shows lessons');
+    check(errors.length === 0, 'no script errors in Learn' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
+  { // On a phone the stations sit in one sideways row, so the station starts near the top.
+    const ctx = await browser.newContext({ serviceWorkers: 'block', plainDefault: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage();
+    await page.goto(base + '/index.html#politics', { waitUntil: 'load' }); await page.waitForTimeout(1500);
+    const box = await page.locator('.console-head').boundingBox();
+    check(box.height < 120, 'phone station bar is one row (' + Math.round(box.height) + ' px tall)');
+    const tab = await page.locator('#tab-politics').boundingBox();
+    check(tab.x >= 0 && tab.x + tab.width <= 390, 'the chosen station is scrolled into view');
+    check(await page.getAttribute('.learn-strip', 'href') === 'learn.html#subject/politics', 'station links to its lessons');
+    check(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways page scroll on a phone');
+    await ctx.close();
+  }
   { // After one visit the deck and the atlas work offline.
     const ctx = await browser.newContext(), page = await ctx.newPage(), errors = watch(page);
     await page.goto(base + '/', { waitUntil: 'load' });

@@ -501,6 +501,10 @@
   function drawQuizzes() {
     const v = $('#view-quiz'); v.innerHTML = '';
     v.append(el('h2', 'view-title', 'Quizzes'), el('p', 'view-sub', 'Five questions each. Cards you miss come back sooner.'));
+    // Learn: step-by-step lessons for every station, then fuller quizzes.
+    const learn = el('a', 'learn-link'); learn.href = 'learn.html';
+    learn.innerHTML = '<span class="ll-k">New</span><strong>Learn step by step</strong><span>Short lessons for all twelve subjects, one idea at a time, then a quiz.</span>';
+    v.append(learn);
     const grid = el('div', 'quiz-grid');
     const dueCount = all().filter(i => due(i.id)).length;
     if (!dueCount) v.append(el('p', 'fine', 'All caught up: nothing is due for review.'));
