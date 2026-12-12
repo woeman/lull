@@ -12,13 +12,16 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  // norm keeps Latin letters only, so it must not be changed: card IDs (and so saved progress) are
+  // built from it. Search uses its own key, which keeps letters, marks and digits of every script.
+  const searchKey = s => String(s || '').normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const isoDay = (d = new Date()) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
   const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoDay(d); };
 
   // ---------- Library: plain cards joined to LULL's deeper data ----------
   const CATS = globalThis.lullTodayCats || [];
-  const COLOURS = { thinkers: 'teal', economists: 'gold', people: 'rose', ideas: 'rose', politics: 'rose', science: 'lilac', mixups: 'lilac', elements: 'lilac', body: 'lilac', languages: 'sky', today: 'gold', due: 'teal', shaky: 'rose' };
+  const COLOURS = { thinkers: 'teal', economists: 'gold', people: 'rose', ideas: 'rose', politics: 'rose', science: 'lilac', mixups: 'lilac', elements: 'lilac', body: 'lilac', languages: 'tone-sky', today: 'gold', due: 'teal', shaky: 'rose' };
   const X = globalThis.lullTodayExtras || {};
   const items = new Map();   // id -> item
   const byName = new Map();  // normalised name -> item
@@ -69,26 +72,51 @@
   const catLabel = id => ({ ...Object.fromEntries(CATS.map(c => [c.id, c.label])) })[id] || id;
 
   // ---------- Progress ----------
-  const blank = () => ({ v: 1, items: {}, days: [], streak: 0, last: '', quizzes: 0 });
+  // Each card's record: box, due and the right/wrong counts come from quiz answers only; conf is how
+  // sure you said you were after answering; self is the card's own "How sure am I?" rating.
+  const blank = () => ({ v: 2, items: {}, days: [], streak: 0, last: '', quizzes: 0 });
   let store;
   try { store = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { store = blank(); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
   const rec = id => store.items[id];
   const BOXES = [1, 1, 3, 7, 14, 30, 60];
-  const status = id => { const r = rec(id); if (!r) return 'new'; if (r.conf >= 70 && r.box >= 2) return 'known'; if (r.conf < 50) return 'shaky'; return 'learning'; };
-  const due = id => { const r = rec(id); return !!r && r.due <= isoDay(); };
+  // Older saves let a self-rating push a card into box 2 ("known") with no right answers. Quiz answers
+  // can raise the box by at most one per right answer, so a box above the right count was never earned:
+  // lower it, keep everything else, and keep the old rating as the card's self-rating.
+  function migrate(st) {
+    if (!st || typeof st !== 'object') return blank();
+    if (!st.items || typeof st.items !== 'object') st.items = {};
+    if ((st.v || 1) >= 2) return st;
+    for (const r of Object.values(st.items)) {
+      if (!r || typeof r !== 'object') continue;
+      const right = +r.right || 0, box = +r.box || 0;
+      if (!(+r.seen) && r.self == null && typeof r.conf === 'number') r.self = r.conf;
+      if (box > right) { r.box = right; const soon = addDays(isoDay(), BOXES[right] || 1); if (!r.due || r.due > soon) r.due = soon; }
+    }
+    st.v = 2;
+    return st;
+  }
+  try { store = migrate(store); save(); } catch {}
+  // How sure you feel: your newest rating, whether given on the card or after a quiz answer.
+  const feel = r => !r ? 0 : r.self != null && (!r.seen || (r.selfAt || 0) >= (r.lastAt || 0)) ? r.self : (r.conf ?? 50);
+  // Known needs real answers: box 2 or more (two right answers, the second one sure) and still sure.
+  const isKnown = r => !!r && (r.seen || 0) > 0 && r.box >= 2 && r.right >= 2 && r.conf >= 70;
+  const status = id => { const r = rec(id); if (!r) return 'new'; if (isKnown(r)) return 'known'; if (feel(r) < 50) return 'shaky'; if (!r.seen) return 'new'; return 'learning'; };
+  const due = id => { const r = rec(id); return !!r && !!r.due && r.due <= isoDay(); };
+  const fresh = () => ({ box: 0, conf: 50, seen: 0, right: 0, wrong: 0, due: isoDay() });
   function answer(id, correct, conf) {
-    const r = store.items[id] || (store.items[id] = { box: 0, conf: 50, seen: 0, right: 0, wrong: 0, due: isoDay() });
+    const r = store.items[id] || (store.items[id] = fresh());
     r.seen++; correct ? r.right++ : r.wrong++;
     r.box = correct ? (conf >= 60 ? Math.min(r.box + 1, 6) : Math.max(r.box, 1)) : 0;
-    r.conf = conf; r.last = isoDay(); r.due = addDays(isoDay(), BOXES[r.box]);
+    r.conf = conf; r.last = isoDay(); r.lastAt = Date.now(); r.due = addDays(isoDay(), BOXES[r.box]);
     save();
   }
+  // A self-rating is kept on its own and never moves the box or the known status. A low one asks
+  // for practice: the card comes up for review by tomorrow at the latest.
   function setConfidence(id, conf) {
-    const r = store.items[id] || (store.items[id] = { box: 0, conf, seen: 0, right: 0, wrong: 0, due: isoDay() });
-    r.conf = conf; r.last = isoDay();
-    if (conf >= 75) { r.box = Math.max(r.box, 2); r.due = addDays(isoDay(), BOXES[r.box]); }
-    else if (conf < 45) { r.box = 0; r.due = addDays(isoDay(), 1); }
+    const r = store.items[id] || (store.items[id] = { ...fresh(), due: addDays(isoDay(), 1) });
+    r.self = conf; r.selfAt = Date.now();
+    if (conf < 45) { const soon = addDays(isoDay(), 1); if (!r.due || r.due > soon) r.due = soon; }
     save();
   }
   function markDay() {
@@ -221,19 +249,37 @@
     const lead = item.cat === 'ideas' ? 'Which idea is this?' : item.cat === 'people' ? 'Who is this?' : 'Whose big idea is this?';
     return { item, q: lead + ' “' + item.idea + '”', a: item.name, opts: options(item.name, names) };
   }
+  // Today's 5: one of the day's current-affairs picks (they take turns), the word of the day in one
+  // language, one Anatomy card, one Elements card, then a card due for review, or else a second
+  // current-affairs pick. Any slot whose pool is empty falls back to the next card that fits.
   function todaysFive(day) {
     const picked = [];
-    const push = i => { if (i && !picked.includes(i) && picked.length < 5) picked.push(i); };
+    const push = i => { if (i && !picked.includes(i) && picked.length < 5) { picked.push(i); return true; } return false; };
+    const curated = all().filter(i => i.source === 'plain');
+    const oneOf = cat => { // due first, then a card not met yet, then any card in the subject
+      const list = curated.filter(i => i.cat === cat && !picked.includes(i));
+      const tiers = [list.filter(i => due(i.id)), list.filter(i => !rec(i.id)), list];
+      for (const t of tiers) if (t.length) return t[Math.floor(Math.random() * t.length)];
+      return null;
+    };
+    let news = [];
     if (day) {
-      push(find(day.economist.name)); push(find(day.thinkers[0]?.name)); push(find(day.politics.name));
+      news = [find(day.economist?.name), find(day.thinkers?.[0]?.name), find(day.politics?.name)].filter(Boolean);
+      const turn = (dayNum(day) + store.quizzes) % (news.length || 1);
+      news = [...news.slice(turn), ...news.slice(0, turn)];
+      push(news.shift());
       const lw = pickOf(X.langWords, day), L = LANGS[(dayNum(day) + store.quizzes) % (LANGS.length || 1)];
       if (lw && L) push(items.get('lw:' + L.id + ':' + norm(lw.en).replace(/ /g, '-')));
     }
-    const curated = all().filter(i => i.source === 'plain');
-    shuffle(curated.filter(i => due(i.id))).forEach(push);
+    push(oneOf('body'));
+    push(oneOf('elements'));
+    const dueNow = shuffle(curated.filter(i => due(i.id) && !picked.includes(i)));
+    if (!push(dueNow.shift())) push(news.shift());
+    news.forEach(push);
+    dueNow.forEach(push);
     const order = ['thinkers', 'economists', 'ideas', 'people', 'science', 'mixups', 'elements', 'body'];
-    const fresh = order.map(c => curated.filter(i => i.cat === c && !rec(i.id)));
-    for (let round = 0; picked.length < 5 && round < 40; round++) { const list = fresh[(store.quizzes + round) % fresh.length]; if (list.length) push(list[Math.floor(Math.random() * list.length)]); }
+    const unseen = order.map(c => curated.filter(i => i.cat === c && !rec(i.id)));
+    for (let round = 0; picked.length < 5 && round < 40; round++) { const list = unseen[(store.quizzes + round) % unseen.length]; if (list.length) push(list[Math.floor(Math.random() * list.length)]); }
     shuffle(curated).forEach(push);
     return picked.slice(0, 5);
   }
@@ -260,7 +306,7 @@
     const label = el('label', 'conf-label'); const id = 'conf-' + Math.random().toString(36).slice(2);
     label.htmlFor = id; label.textContent = 'How sure am I?';
     const val = el('span', 'conf-val');
-    const input = el('input'); input.type = 'range'; input.min = 0; input.max = 100; input.step = 5; input.id = id; input.value = r ? r.conf : 50;
+    const input = el('input'); input.type = 'range'; input.min = 0; input.max = 100; input.step = 5; input.id = id; input.value = r ? feel(r) : 50;
     const word = v => v >= 80 ? 'Solid' : v >= 60 ? 'Fairly sure' : v >= 40 ? 'Hazy' : 'Lost';
     const paint = () => { val.textContent = word(+input.value); input.style.setProperty('--p', input.value + '%'); };
     input.oninput = paint; input.onchange = () => { setConfidence(item.id, +input.value); onChange && onChange(); };
@@ -285,7 +331,7 @@
     if (item?.idea) art.append(el('p', 'idea', item.idea));
     if (entry.why) { const w = el('div', 'why-today'); w.append(el('p', 'why-label', 'Why today'), el('p', '', entry.why)); if (entry.verdict) w.append(el('p', 'verdict', entry.verdict + (entry.watch ? ' · Watching: ' + entry.watch : ''))); art.append(w); }
     const foot = el('div', 'feature-foot');
-    if (item) { const more = el('button', 'link-btn', 'Open card'); more.type = 'button'; more.onclick = () => openCard(item); foot.append(more, dots(item.id)); }
+    if (item) { const more = el('button', 'link-btn', 'Open card'); more.type = 'button'; more.dataset.card = item.id; more.onclick = () => openCard(item); foot.append(more, dots(item.id)); }
     art.append(foot);
     return art;
   }
@@ -308,7 +354,7 @@
       coachEl.__coach = globalThis.DailyCoach.mount(coachEl, {
         items: [
           { id: 'lull-today-5', name: 'Today\'s 5', goal: 'study', best: 'morning',
-            open: () => { location.hash = '#today'; if (lastDay) runQuiz(todaysFive(lastDay), 'Today\'s 5'); },
+            open: () => { location.hash = '#today'; if (lastDay) runQuiz(todaysFive(lastDay), 'Today\'s 5', { daily: true }); },
             done: () => store.quizDay === isoDay() },
           { id: 'lull-reflection', name: 'Today\'s reflection and mantra', goal: 'reading', best: 'evening',
             open: () => { location.hash = '#today'; setTimeout(() => $('.jcard.faith')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); },
@@ -337,7 +383,7 @@
       const b = el(st.item || st.station ? 'button' : 'div', 'thread-node'); if (b.tagName === 'BUTTON') b.type = 'button';
       b.append(el('span', 'thread-subject', st.subject), el('span', 'thread-title', st.title));
       if (st.text) b.append(el('span', 'thread-text', st.text));
-      if (st.item) b.onclick = () => openCard(st.item);
+      if (st.item) { b.dataset.card = st.item.id; b.onclick = () => openCard(st.item); }
       else if (st.station) b.onclick = () => { location.href = 'index.html#' + st.station; };
       li.append(b); ol.append(li);
     }
@@ -350,9 +396,9 @@
     // Languages: one word in every language, plus a number to say aloud.
     const lw = pickOf(X.langWords, day), num = dayNum(day) % 10;
     if (lw) {
-      const s = section('sky words', 'Word of the day, eight ways', '“' + lw.en + '”');
+      const s = section('tone-sky words', 'Word of the day, eight ways', '“' + lw.en + '”');
       const grid = el('div', 'lang-grid');
-      for (const L of LANGS) { const [w, r] = lw[L.id] || []; if (!w) continue; const c = el('button', 'lang'); c.type = 'button'; c.lang = L.id; c.append(el('span', 'lang-name', L.name), el('span', 'lang-word', w)); if (r) c.append(el('span', 'lang-rom', r)); const it = items.get('lw:' + L.id + ':' + norm(lw.en).replace(/ /g, '-')); if (it) { c.onclick = () => openCard(it); c.append(dots(it.id)); } grid.append(c); }
+      for (const L of LANGS) { const [w, r] = lw[L.id] || []; if (!w) continue; const c = el('button', 'lang'); c.type = 'button'; c.lang = L.id; c.append(el('span', 'lang-name', L.name), el('span', 'lang-word', w)); if (r) c.append(el('span', 'lang-rom', r)); const it = items.get('lw:' + L.id + ':' + norm(lw.en).replace(/ /g, '-')); if (it) { c.dataset.card = it.id; c.onclick = () => openCard(it); c.append(dots(it.id)); } grid.append(c); }
       s.append(grid);
       const nums = el('p', 'lang-num'); nums.innerHTML = '<b>Number of the day: ' + (num + 1) + '</b> · ' + LANGS.map(L => { const n = X.numbers?.[L.id]?.[num]; return n ? '<span lang="' + L.id + '">' + esc(n[0]) + '</span>' + (n[1] ? ' <i>' + esc(n[1]) + '</i>' : '') : ''; }).filter(Boolean).join(' · ');
       s.append(nums); j.append(s);
@@ -380,7 +426,7 @@
     const pause = pickOf(X.pauses, day, 6);
     if (pause) { const s = section('rose pause', 'A pause · ' + pause.kind, pause.title); s.append(el('p', 'attr', pause.who + ', ' + pause.when), el('p', '', pause.notice)); const l = el('p', 'hero-links'); l.append(ext('https://en.wikipedia.org/wiki/' + encodeURIComponent(pause.wiki).replace(/%2C/g, ','), pause.kind === 'Music' ? 'About this piece' : 'See the painting')); s.append(l); j.append(s); }
     const hist = section('lilac history', 'On this day'); hist.append(el('p', 'fine', 'Looking up this date…')); j.append(hist); onThisDay(hist);
-    const apps = section('sky apps', 'Your apps today');
+    const apps = section('tone-sky apps', 'Your apps today');
     const three = [0, 1, 2].map(k => pickOf(X.apps, day, k * 7 + 11)).filter((a, i, arr) => a && arr.indexOf(a) === i);
     const ul = el('ul', 'app-list');
     if (coachEl?.__coach) apps.append(el('p', 'fine', 'Your daily list up top picks the next app for you. Every app is here too:'));
@@ -439,10 +485,10 @@
     v.append(grid);
     if (day.story?.takeaway) { const tk = el('blockquote', 'takeaway'); tk.append(el('p', '', day.story.takeaway), el('cite', '', 'The economists, on today\'s story')); v.append(tk); }
 
-    const go = el('button', 'go', ''); go.type = 'button';
+    const go = el('button', 'go', ''); go.type = 'button'; go.id = 'start-today';
     const doneToday = store.days.includes(isoDay());
-    go.innerHTML = '<span class="go-main">' + (doneToday ? 'Another 5' : 'Start today\'s 5') + '</span><span class="go-sub">' + (store.streak > 1 && store.last >= addDays(isoDay(), -1) ? store.streak + ' days in a row' : 'The day\'s picks, a word and a review') + '</span>';
-    go.onclick = () => runQuiz(todaysFive(day), 'Today\'s 5');
+    go.innerHTML = '<span class="go-main">' + (doneToday ? 'Another 5' : 'Start today\'s 5') + '</span><span class="go-sub">' + (store.streak > 1 && store.last >= addDays(isoDay(), -1) ? store.streak + ' days in a row' : 'A news pick, a word, Anatomy, Elements and a review') + '</span>';
+    go.onclick = () => runQuiz(todaysFive(day), 'Today\'s 5', { daily: true });
     v.append(go);
 
     journal(day, v);
@@ -457,14 +503,15 @@
     v.append(el('h2', 'view-title', 'Quizzes'), el('p', 'view-sub', 'Five questions each. Cards you miss come back sooner.'));
     const grid = el('div', 'quiz-grid');
     const dueCount = all().filter(i => due(i.id)).length;
-    const modes = [['today', 'Today\'s 5', '☀️', 'The day\'s picks plus reviews'], ['due', 'Due for review', '🔁', dueCount + ' waiting'], ['shaky', 'My shaky ones', '🌫️', 'The ones you marked unsure'], ...CATS.map(c => [c.id, c.label, c.icon, c.blurb])];
+    if (!dueCount) v.append(el('p', 'fine', 'All caught up: nothing is due for review.'));
+    const modes = [['today', 'Today\'s 5', '☀️', 'The day\'s picks, Anatomy, Elements and a review'], ...(dueCount ? [['due', 'Due for review', '🔁', dueCount + ' waiting']] : []), ['shaky', 'My shaky ones', '🌫️', 'The ones you marked unsure'], ...CATS.map(c => [c.id, c.label, c.icon, c.blurb])];
     for (const [id, name, icon, blurb] of modes) {
-      const b = el('button', 'quiz-tile ' + (COLOURS[id] || '')); b.type = 'button';
+      const b = el('button', 'quiz-tile ' + (COLOURS[id] || '')); b.type = 'button'; b.id = 'quiz-' + id;
       b.innerHTML = '<span class="qi">' + icon + '</span><span class="qn">' + esc(name) + '</span><span class="qb">' + esc(blurb) + '</span>';
       b.onclick = () => {
         const list = id === 'today' ? todaysFive(currentDay) : themed(id);
         if (!list.length) { toast(id === 'due' ? 'Nothing due today. Nice.' : 'Nothing here yet. Mark a card “Not sure yet” to add it.'); return; }
-        runQuiz(list, name);
+        runQuiz(list, name, { daily: id === 'today' });
       };
       grid.append(b);
     }
@@ -472,6 +519,19 @@
   }
 
   let libCat = 'all', libQuery = '';
+  // Search text per card: name (the native word for a language card), label, reading, meaning and
+  // more, in both the Unicode key and the old accent-folding key, so お茶, ocha, tea and Godel all work.
+  const hay = new Map();
+  const hayOf = i => {
+    if (!hay.has(i.id)) { const t = [i.name, i.tag, i.era, i.en, i.idea, i.work, i.lullIdea, i.school].filter(Boolean).join(' '); hay.set(i.id, [' ' + searchKey(t) + ' ', ' ' + norm(t) + ' ', searchKey(i.name), norm(i.name)]); }
+    return hay.get(i.id);
+  };
+  const matches = (i, typed) => {
+    const k = searchKey(typed), n = norm(typed), [hk, hn] = hayOf(i);
+    if (!k) return false; // only punctuation or symbols: nothing to look for, so nothing matches
+    return hk.includes(k) || (!!n && hn.includes(n));
+  };
+  const nameMatches = (i, typed) => { const k = searchKey(typed), n = norm(typed), [, , nk, nn] = hayOf(i); return (!!k && nk.includes(k)) || (!!n && nn.includes(n)); };
   function drawLibrary() {
     const v = $('#view-library'); v.innerHTML = '';
     v.append(el('h2', 'view-title', 'Who\'s who'), el('p', 'view-sub', 'Heard a name? Type it. ' + items.size + ' people and ideas.'));
@@ -484,16 +544,20 @@
     const list = el('ul', 'lib-list');
     const paint = () => {
       list.innerHTML = '';
-      const q = norm(libQuery);
+      const typed = libQuery.trim();
       let rows = all().filter(i => (libCat === 'all' || i.cat === libCat));
-      if (q) rows = rows.filter(i => norm(i.name + ' ' + i.tag + ' ' + i.idea + ' ' + (i.work || '')).includes(q)).sort((a, b) => (norm(b.name).includes(q) - norm(a.name).includes(q)) || (a.source === 'plain' ? -1 : 1));
+      if (typed) rows = rows.filter(i => matches(i, typed)).sort((a, b) => (nameMatches(b, typed) - nameMatches(a, typed)) || (a.source === b.source ? 0 : a.source === 'plain' ? -1 : 1));
       else rows = rows.sort((a, b) => (a.source === b.source ? 0 : a.source === 'plain' ? -1 : 1));
       for (const i of rows.slice(0, 80)) {
-        const li = el('li'); const b = el('button', 'lib-row'); b.type = 'button';
+        const li = el('li'); const b = el('button', 'lib-row'); b.type = 'button'; b.dataset.card = i.id;
         const txt = el('span', 'lib-txt'); txt.append(el('span', 'lib-name', i.name), el('span', 'lib-tag', [i.tag, i.era].filter(Boolean).join(' · ')));
         b.append(medal(i), txt, dots(i.id)); b.onclick = () => openCard(i); li.append(b); list.append(li);
       }
-      if (!rows.length) list.append(el('li', 'empty', 'Nothing yet for that. Try a surname.'));
+      if (!rows.length) {
+        const li = el('li', 'empty', typed ? 'No matches for “' + typed + '”' + (libCat === 'all' ? '. Try a surname, a word or its meaning.' : ' in this topic.') : 'Nothing here yet.');
+        if (typed && libCat !== 'all') { const clear = el('button', 'link-btn', 'Search every topic'); clear.type = 'button'; clear.onclick = () => { libCat = 'all'; drawLibrary(); $('.search')?.focus(); }; li.append(' ', clear); }
+        list.append(li);
+      }
       else if (rows.length > 80) list.append(el('li', 'empty', (rows.length - 80) + ' more. Narrow it with a search.'));
     };
     s.oninput = () => { libQuery = s.value; paint(); };
@@ -506,7 +570,7 @@
     v.append(el('h2', 'view-title', name ? name + '\'s progress' : 'My progress'));
     const seen = Object.keys(store.items).filter(id => items.has(id));
     const known = seen.filter(id => status(id) === 'known').length;
-    const avg = seen.length ? Math.round(seen.reduce((a, id) => a + store.items[id].conf, 0) / seen.length) : 0;
+    const avg = seen.length ? Math.round(seen.reduce((a, id) => a + feel(store.items[id]), 0) / seen.length) : 0;
     const stats = el('div', 'stats');
     for (const [n, l] of [[store.streak && store.last >= addDays(isoDay(), -1) ? store.streak : 0, 'day streak'], [known, 'known'], [seen.length, 'seen'], [avg + '%', 'avg. sure']]) { const s = el('div', 'stat'); s.append(el('b', '', String(n)), el('span', '', l)); stats.append(s); }
     v.append(stats, constellation());
@@ -523,7 +587,7 @@
     if (shaky.length) {
       v.append(el('h3', 'sec', 'Not sure yet'));
       const ul = el('ul', 'lib-list');
-      for (const i of shaky) { const li = el('li'); const b = el('button', 'lib-row'); b.type = 'button'; const t = el('span', 'lib-txt'); t.append(el('span', 'lib-name', i.name), el('span', 'lib-tag', catLabel(i.cat) + ' · ' + store.items[i.id].conf + '% sure')); b.append(medal(i), t); b.onclick = () => openCard(i); li.append(b); ul.append(li); }
+      for (const i of shaky) { const li = el('li'); const b = el('button', 'lib-row'); b.type = 'button'; const t = el('span', 'lib-txt'); t.append(el('span', 'lib-name', i.name), el('span', 'lib-tag', catLabel(i.cat) + ' · ' + feel(store.items[i.id]) + '% sure')); b.append(medal(i), t); b.onclick = () => openCard(i); li.append(b); ul.append(li); }
       v.append(ul);
     }
     v.append(el('p', 'fine', 'Saved in this browser only. The Download backup button on LULL\'s Progress page includes it.'));
@@ -548,7 +612,7 @@
       const [x2, y2] = pos.get(rid); const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', x); l.setAttribute('y1', y); l.setAttribute('x2', x2); l.setAttribute('y2', y2); l.setAttribute('class', 'sky-line'); svg.append(l);
     }
     for (const [id, [x, y, it]] of pos) {
-      const c = document.createElementNS(NS, 'circle'); const conf = store.items[id].conf;
+      const c = document.createElementNS(NS, 'circle'); const conf = feel(store.items[id]);
       c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', (1.2 + conf / 40).toFixed(2));
       c.setAttribute('class', 'star ' + (COLOURS[it.cat] || 'gold') + ' ' + status(id)); c.style.opacity = (.35 + conf / 155).toFixed(2);
       const t = document.createElementNS(NS, 'title'); t.textContent = it.name + ' · ' + conf + '% sure'; c.append(t); svg.append(c);
@@ -559,9 +623,33 @@
     return wrap;
   }
 
+  // ---------- Dialogs ----------
+  // While the card sheet or the quiz is open, everything behind it is inert, so Tab and Shift+Tab
+  // stay inside the dialog. Closing it gives focus back to the button that opened it, or to the
+  // same button redrawn, or to the page if that button has gone.
+  const openers = new Map();
+  function holdFocus(dialog) {
+    if (!openers.has(dialog)) openers.set(dialog, document.activeElement);
+    for (const n of document.body.children) n.inert = n !== dialog && !n.matches('script, .toast') && !(n.matches('.sheet-backdrop') && dialog.matches('.sheet'));
+  }
+  function releaseFocus(dialog) {
+    const opener = openers.get(dialog); openers.delete(dialog);
+    const other = ['.runner', '.sheet'].map(sel => $(sel)).find(d => d !== dialog && openers.has(d));
+    if (other) { holdFocus(other); return; }
+    for (const n of document.body.children) n.inert = false;
+    const visible = n => n && n.isConnected && !n.closest('[hidden]') && n.getClientRects().length;
+    let target = opener;
+    if (!visible(target) && opener?.id) target = document.getElementById(opener.id);
+    if (!visible(target) && opener?.dataset?.card) target = [...document.querySelectorAll('[data-card]')].find(n => n.dataset.card === opener.dataset.card && visible(n));
+    if (!visible(target) && current() === 'today') target = $('#start-today');
+    if (!visible(target)) target = $('#main');
+    target?.focus({ preventScroll: target.id === 'main' ? false : true });
+  }
+
   // ---------- Card sheet ----------
   function openCard(item) {
     const sheet = $('.sheet'), back = $('.sheet-backdrop');
+    holdFocus(sheet);
     sheet.innerHTML = ''; sheet.className = 'sheet ' + (COLOURS[item.cat] || '');
     const close = el('button', 'close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Close'); close.onclick = closeCard;
     const head = el('div', 'sheet-head'); head.append(medal(item, 'big'));
@@ -578,17 +666,26 @@
     back.hidden = false; sheet.hidden = false; requestAnimationFrame(() => { sheet.classList.add('up'); back.classList.add('up'); });
     close.focus();
   }
-  function closeCard() { const sheet = $('.sheet'), back = $('.sheet-backdrop'); sheet.classList.remove('up'); back.classList.remove('up'); setTimeout(() => { sheet.hidden = true; back.hidden = true; }, 220); }
+  function closeCard() { const sheet = $('.sheet'), back = $('.sheet-backdrop'); if (sheet.hidden || !openers.has(sheet)) return; sheet.classList.remove('up'); back.classList.remove('up'); releaseFocus(sheet); setTimeout(() => { if (!sheet.classList.contains('up')) { sheet.hidden = true; back.hidden = true; } }, 220); }
   $('.sheet-backdrop').onclick = closeCard;
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('.runner').hidden) endQuiz(); else if (!$('.sheet').hidden) closeCard(); } });
 
   // ---------- Quiz runner ----------
+  // A run is the daily set only when it starts from Today's 5; themed rounds never finish the day.
   let run = null;
-  function runQuiz(list, title) {
-    run = { list: list.map(question), i: 0, score: 0, title };
-    const r = $('.runner'); r.hidden = false; requestAnimationFrame(() => r.classList.add('up')); askNext();
+  function runQuiz(list, title, opts = {}) {
+    const r = $('.runner');
+    if (!list.length) return;
+    run = { list: list.map(question), i: 0, score: 0, title, daily: !!opts.daily };
+    r.hidden = false; holdFocus(r); requestAnimationFrame(() => r.classList.add('up')); askNext();
   }
-  function endQuiz() { const r = $('.runner'); r.classList.remove('up'); setTimeout(() => { r.hidden = true; r.innerHTML = ''; }, 220); run = null; refreshViews(); }
+  function endQuiz(to) {
+    const r = $('.runner'); if (r.hidden || !openers.has(r)) return;
+    r.classList.remove('up'); run = null;
+    if (to && current() !== to) { location.hash = '#' + to; route(); }
+    refreshViews(); releaseFocus(r);
+    setTimeout(() => { if (!r.classList.contains('up')) { r.hidden = true; r.innerHTML = ''; } }, 220);
+  }
   function askNext() {
     const r = $('.runner'); r.innerHTML = '';
     const top = el('div', 'run-top'); const x = el('button', 'close', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Stop the quiz'); x.onclick = endQuiz;
@@ -604,6 +701,15 @@
   }
   function reveal(qq, chosen, opts) {
     const right = chosen === qq.a; if (right) run.score++;
+    // Save the attempt now, so closing after the result keeps it. Moving the slider afterwards
+    // re-saves the same single attempt with the new rating, starting from the record as it was.
+    const before = store.items[qq.item.id] ? { ...store.items[qq.item.id] } : null;
+    let saved = null;
+    const commit = conf => {
+      if (saved === conf) return;
+      if (before) store.items[qq.item.id] = { ...before }; else delete store.items[qq.item.id];
+      answer(qq.item.id, right, conf); saved = conf;
+    };
     for (const b of opts.children) { b.disabled = true; if (b.textContent === qq.a) b.classList.add('right'); else if (b.textContent === chosen) b.classList.add('wrong'); }
     const item = qq.item; const card = el('div', 'reveal');
     const head = el('div', 'feature-head'); head.append(medal(item)); const t = el('div'); t.append(el('h3', '', (right ? '✓ ' : '') + item.name)); const sub = [item.tag, item.era].filter(Boolean).join(' · '); if (sub) t.append(el('p', 'sub', sub)); head.append(t);
@@ -613,20 +719,25 @@
     const input = el('input'); input.type = 'range'; input.min = 0; input.max = 100; input.step = 5; input.value = right ? 75 : 30; input.id = 'run-conf'; label.htmlFor = 'run-conf';
     const word = v => v >= 80 ? 'Solid' : v >= 60 ? 'Fairly sure' : v >= 40 ? 'Hazy' : 'Lost';
     const paint = () => { val.textContent = word(+input.value); input.style.setProperty('--p', input.value + '%'); }; input.oninput = paint; paint();
+    input.onchange = () => commit(+input.value);
+    commit(+input.value);
     label.append(val); conf.append(label, input); card.append(conf);
     const next = el('button', 'go small', run.i === run.list.length - 1 ? 'Finish' : 'Next'); next.type = 'button';
-    next.onclick = () => { answer(item.id, right, +input.value); run.i++; askNext(); };
+    next.onclick = () => { commit(+input.value); run.i++; askNext(); };
     card.append(next); opts.after(card); next.focus({ preventScroll: true }); card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   function finish() {
-    store.quizzes++; store.quizDay = isoDay(); markDay(); save(); coachRefresh();
+    store.quizzes++;
+    if (run.daily) { store.quizDay = isoDay(); markDay(); }
+    save(); coachRefresh();
     const r = $('.runner'); const body = el('div', 'run-body done');
     const n = run.list.length;
     body.append(el('p', 'run-cat', run.title), el('h2', 'run-q', run.score + ' out of ' + n),
-      el('p', 'run-sub', run.score === n ? 'Clean sweep.' : run.score >= n - 1 ? 'Nearly all of them.' : 'The ones you missed come back tomorrow.'),
-      el('p', 'run-sub', store.streak > 1 ? store.streak + ' days in a row.' : 'Day one of the streak.'));
-    const back = el('button', 'go small', 'Back to Today'); back.type = 'button'; back.onclick = endQuiz;
-    const me = el('button', 'link-btn', 'See where I\'m up to'); me.type = 'button'; me.onclick = () => { endQuiz(); location.hash = '#me'; };
+      el('p', 'run-sub', run.score === n ? 'Clean sweep.' : run.score >= n - 1 ? 'Nearly all of them.' : 'The ones you missed come back tomorrow.'));
+    if (run.daily) body.append(el('p', 'run-sub', store.streak > 1 ? store.streak + ' days in a row.' : 'Day one of the streak.'));
+    else if (!store.days.includes(isoDay())) body.append(el('p', 'run-sub', 'Today\'s 5 is still waiting for you.'));
+    const back = el('button', 'go small', 'Back to Today'); back.type = 'button'; back.onclick = () => endQuiz('today');
+    const me = el('button', 'link-btn', 'See where I\'m up to'); me.type = 'button'; me.onclick = () => endQuiz('me');
     body.append(back, me); r.append(body); back.focus();
   }
 
@@ -643,6 +754,8 @@
     const ed = location.hash.match(/^#today\/([\w-]+)/); if (v === 'today' && ed && currentDay && currentDay.edition !== ed[1]) load(ed[1]);
   }
   addEventListener('hashchange', route);
+  const tabbar = $('.tabs');
+  if (tabbar && globalThis.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--tabbar-h', tabbar.offsetHeight + 'px')).observe(tabbar);
 
   async function load(editionId) {
     const cached = cachedDay(editionId);
