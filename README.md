@@ -50,6 +50,31 @@ The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. E
 
 Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history, economics, politics and philosophy credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
 
+## Today
+
+`today.html` is the daily check-in page, linked as **Today** in the header of both views. It follows the
+newest Cedent edition from Oddly Enough, so publishing a new edition changes Today with no edit here.
+
+- **Where the picks come from.** Today reads `data/cedent/index.json` and the Frameworks desk
+  (`data/news/desk.json`, or `data/news/desks/<edition>.json`) from woeman.github.io/oddly-enough, with
+  raw GitHub as a fallback and the last 14 days cached in the browser. The Prism lens's focus gives the
+  economist of the day, the Ethos lens's heaviest weight gives the thinker, and the story's own words give
+  the politics idea. Editions with no desk are matched by topic, then take turns.
+- **Editor's picks.** `today-picks.json` overrides any of those for an edition: `story`, `economist`,
+  `philosophers` (one or more), `politics`, `why` (one line per name) and `thread` (the thread of the
+  day, each step `{subject, title, text}`). No. 5 has one: North on the AI margin call, Foucault and
+  Hobbes on power, checks and balances, then semiconductors and the geology of silicon.
+- **The rest of the day.** `today-extras.js` holds the poems, idioms, quotes, mantras, words, the word
+  in each of Will's eight languages, the faith reflections, the art and music pauses, the evening
+  questions and the list of Will's apps. Each rotates by date. On this day comes from Wikimedia's feed.
+- **The library.** `today-cards.js` is the plain-English who's who (thinkers, economists, politicians,
+  political ideas, maths and science, elements, the body). Today joins it to LULL's own philosophy,
+  economics and politics data, so every name LULL knows can be quizzed.
+- **Goals and ticks.** `today/coach/` is the Daily Coach module (goals, the next-app nudge, ticks for
+  every app, food and activity). Today adds two of its own items: Today's 5 and the reflection.
+- **Storage.** Progress is kept under `lull.today` and `lull.today.days`, so LULL's Progress backup
+  carries it. The coach keeps `daily-coach-v1` and `daily-coach-snap`, which the backup does not include.
+
 ## Development
 
 LULL is a static site with no build step. Files loaded with a `?v=` content hash in `index.html` (the first 12 characters of the file's SHA-256) are cached permanently by the service worker (`sw.js`), so update the hash whenever such a file changes. The Earth atlas files are listed in `lullDataGroups` in `index.html`. The learner profile lives in `profile.js`, which loads before `research-deck.js`; the deck reports activity to it through `learner()` and connects totals and navigation in `connectLearnerProfile()`. It stores its own record in `lull.profile` and reads investigation progress from the existing `lull.field.*` and `lull.quen.*` saves.

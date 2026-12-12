@@ -9,6 +9,10 @@
 .view-switch svg{width:18px;height:18px}
 .view-switch:hover,.view-switch:focus-visible{color:#d2ffe5;border-color:#b3d4af}
 .view-switch:focus-visible{outline:3px solid #bcf7da;outline-offset:3px}
+.today-port{display:inline-flex;align-items:center;gap:.5em;min-height:42px;padding:0 12px;border:1px solid #c9a24c;border-radius:3px;background:#2a2112cc;color:#f3d58c;font:12px var(--panel-mono,ui-monospace),monospace;text-decoration:none}
+.today-port svg{width:18px;height:18px}
+.today-port:hover,.today-port:focus-visible{color:#fff1c8;border-color:#f3d58c}
+.today-port:focus-visible{outline:3px solid #f3d58c;outline-offset:3px}
 @media(max-width:740px){.view-switch{padding:0 9px;min-width:40px;justify-content:center}.view-switch span{display:none}}
 
 html[data-view=plain]{
@@ -39,6 +43,8 @@ html[data-view=plain] .header-actions{right:0}
 html[data-view=plain] .header-actions .field-journal-port{position:static;transform:none}
 html[data-view=plain] .field-journal-port,html[data-view=plain] .view-switch{min-height:38px;padding:0 12px;border:1px solid var(--pv-line);border-radius:8px;background:var(--pv-raised);box-shadow:none;color:var(--pv-text);font:500 14px var(--pv-sans)}
 html[data-view=plain] .field-journal-port:hover,html[data-view=plain] .view-switch:hover{background:var(--pv-hover);color:var(--pv-text);border-color:var(--pv-line)}
+html[data-view=plain] .today-port{min-height:38px;padding:0 12px;border:1px solid #c9a24c;border-radius:8px;background:#fbf3df;color:#6b4e12;font:600 14px var(--pv-sans)}
+html[data-view=plain] .today-port:hover{background:#f6e8c4;color:#4a360b}
 html[data-view=plain] .field-journal-port .field-book-mark{display:none}
 @media(max-width:740px){
   html[data-view=plain] .brand .caption{display:none}

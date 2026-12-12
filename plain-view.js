@@ -77,6 +77,13 @@
     button.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M2.5 7.5h15M7 7.5v9"/></svg><span>' + (plain ? 'Illustrated view' : 'Plain view') + '</span>';
     button.onclick = () => choose(plain ? 'illustrated' : 'plain');
     actions.append(button);
+    // Today, the daily check-in page, sits first in both views.
+    const today = document.createElement('a');
+    today.className = 'today-port';
+    today.href = 'today.html';
+    today.title = "Today's thread, three lenses, words and your daily list";
+    today.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg><span>Today</span>';
+    actions.prepend(today);
     if (plain) {
       const journal = header.querySelector('.field-journal-port');
       if (journal) actions.prepend(journal);
