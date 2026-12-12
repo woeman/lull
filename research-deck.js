@@ -5192,7 +5192,7 @@ function installCasebook(){
   else if(Object.values(benchRoutes).includes(route))openWorkbench(Object.keys(benchRoutes).find(id=>benchRoutes[id]===route));
   else if(Object.hasOwn(fieldCases,route))openFieldCase(route);
   else if(route==='amber-signal')openAmberSignal(true);
-  else{selectModule(route==='field-journal'?'physics':['physics','geography','anatomy',...Object.keys(lazyStations)].includes(route)?route:mode);if(route==='field-journal')showCasebook('cases');}
+  else{selectModule(route==='field-journal'?'physics':['physics','geography','anatomy','chemistry',...Object.keys(lazyStations)].includes(route)?route:mode);if(route==='field-journal')showCasebook('cases');}
 }
 function mountFieldCase(panel,file){
   const key=activeFieldCase;panel.classList.add('field-record');

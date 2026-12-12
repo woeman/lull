@@ -84,6 +84,13 @@
     today.title = "Today's thread, three lenses, words and your daily list";
     today.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg><span>Today</span>';
     actions.prepend(today);
+    // Learn: step-by-step lessons and quizzes for every station.
+    const learn = document.createElement('a');
+    learn.className = 'learn-port';
+    learn.href = 'learn.html';
+    learn.title = 'Step-by-step lessons and quizzes for every subject';
+    learn.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 5.5 10 2.5l7.5 3-7.5 3Z"/><path d="M5.5 7v4.5c1.2 1.3 2.7 2 4.5 2s3.3-.7 4.5-2V7M17.5 5.5v5"/></svg><span>Learn</span>';
+    actions.prepend(learn);
     if (plain) {
       const journal = header.querySelector('.field-journal-port');
       if (journal) actions.prepend(journal);
@@ -92,6 +99,32 @@
       if (shelf) actions.append(shelf);
     }
     header.append(actions);
+    installLearnStrip();
+  }
+
+  // Under the station bar: a link to this station's lessons, and on phones the
+  // chosen station is kept in view in the sideways-scrolling bar.
+  const subjectNames = { anatomy: 'Anatomy', biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics', geography: 'Geography', geology: 'Geology', astronomy: 'Astronomy', mathematics: 'Mathematics', philosophy: 'Philosophy', history: 'History', economics: 'Economics', politics: 'Politics' };
+  function installLearnStrip() {
+    const head = document.querySelector('.console-head'), tabs = head?.querySelector('.tabs');
+    if (!head || !tabs) return;
+    const strip = document.createElement('a');
+    strip.className = 'learn-strip';
+    head.after(strip);
+    const update = () => {
+      const tab = tabs.querySelector('[role=tab][aria-selected=true]');
+      const mode = tab?.dataset.mode;
+      if (!mode || !subjectNames[mode]) { strip.hidden = true; return; }
+      strip.hidden = false;
+      strip.href = 'learn.html#subject/' + mode;
+      strip.innerHTML = '<span><b>New to ' + subjectNames[mode] + '?</b> Learn it step by step, then check yourself.</span><span class="learn-go">Start lessons →</span>';
+      if (matchMedia('(max-width:640px)').matches) {
+        const t = tab.getBoundingClientRect(), b = tabs.getBoundingClientRect();
+        if (t.left < b.left || t.right > b.right) tabs.scrollBy({ left: t.left - b.left - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    };
+    new MutationObserver(update).observe(tabs, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+    update();
   }
 
   if (plain) {

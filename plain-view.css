@@ -114,3 +114,48 @@ html[data-view=plain] .field-journal input,html[data-view=plain] .field-journal 
   html[data-view=plain] .tabs button,html[data-view=plain] [data-theme] .tabs button,html[data-view=plain] .console-head .tabs button{font-size:clamp(9px,2.7vw,11px)!important;padding:5px 2px!important;border-radius:6px!important}
   html[data-view=plain] .console-head .tabs .bay-label{font-size:9px!important}
 }
+
+/* Phones: the twelve stations sit in one row that scrolls sideways, so the station
+   itself starts near the top of the screen instead of below four rows of buttons.
+   The layout applies in both views; colours still come from each view's own rules. */
+@media(max-width:640px){
+  html .console-head{grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end}
+  html .console-head .tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:0 12px!important;padding:0 0 2px!important;-webkit-overflow-scrolling:touch}
+  html .console-head .tabs::-webkit-scrollbar{display:none}
+  html .console-head .tab-bay{flex:none!important;margin-left:0!important;padding-left:0!important;border-left:0!important;box-shadow:none!important;scroll-snap-align:start}
+  html .console-head .bay-break{display:none!important}
+  html .console-head .bay-tabs{gap:6px}
+  html .console-head .tabs .bay-tabs button{flex:none!important;flex-direction:row!important;gap:6px!important;padding:0 12px!important;min-height:44px;white-space:nowrap;font-size:14px!important;letter-spacing:0!important}
+  html .console-head .tabs .bay-tabs button .module-icon{width:16px;height:16px}
+  html .console-head .tabs .bay-label{font-size:10px!important;letter-spacing:.08em!important}
+  html .console-head .display-toggle{width:44px;min-height:44px;padding:0;align-self:end}
+  html .console-head .display-toggle span{display:none}
+}
+
+/* "Learn this subject" under the station bar: opens the step-by-step lessons. */
+.learn-strip{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 14px;min-height:44px;box-sizing:border-box;border:1px solid #6b8f7c;border-radius:6px;background:#13211bcc;color:#d9f3e4;font:500 14px/1.3 var(--panel-mono,ui-monospace),monospace;text-decoration:none}
+.learn-strip b{font-weight:600}
+.learn-strip .learn-go{margin-left:auto;white-space:nowrap;color:#a9f0cc}
+.learn-strip:hover,.learn-strip:focus-visible{border-color:#a9f0cc}
+.learn-strip:focus-visible{outline:3px solid #a9f0cc;outline-offset:2px}
+.deck-expanded .learn-strip{display:none}
+html[data-view=plain] .learn-strip{border:1px solid var(--pv-line);border-radius:8px;background:var(--pv-panel);color:var(--pv-text);font:500 14px/1.35 var(--pv-sans)}
+html[data-view=plain] .learn-strip .learn-go{color:var(--pv-accent)}
+html[data-view=plain] .learn-strip:hover{background:var(--pv-hover)}
+.learn-port{display:inline-flex;align-items:center;gap:.5em;min-height:42px;padding:0 12px;border:1px solid #6b8f7c;border-radius:3px;background:#13211bcc;color:#d9f3e4;font:12px var(--panel-mono,ui-monospace),monospace;text-decoration:none}
+.learn-port svg{width:18px;height:18px}
+.learn-port:focus-visible{outline:3px solid #a9f0cc;outline-offset:3px}
+html[data-view=plain] .learn-port{min-height:38px;padding:0 12px;border:1px solid #3d6b8f;border-radius:8px;background:var(--pv-accent-bg);color:#fff;font:600 14px var(--pv-sans)}
+html[data-view=plain] .learn-port:hover{background:#244466}
+@media(max-width:740px){
+  .header-actions{gap:6px}
+  .learn-port,.today-port,html[data-view=plain] .learn-port,html[data-view=plain] .today-port{padding:0 10px}
+  .today-port svg,.learn-port svg{display:none}
+}
+@media(max-width:400px){
+  html[data-view=plain] header{gap:8px}
+  html[data-view=plain] .wordmark,html[data-view=plain] [data-theme] .wordmark{font-size:22px!important}
+  html[data-view=plain] .header-actions{gap:4px}
+  html[data-view=plain] .field-journal-port,html[data-view=plain] .learn-port,html[data-view=plain] .today-port{font-size:12.5px;padding:0 7px}
+  html[data-view=plain] .view-switch{padding:0 7px;min-width:34px}
+}

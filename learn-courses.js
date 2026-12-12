@@ -1,0 +1,536 @@
+// LULL Learn: short step-by-step lessons for each station, each followed by a few easy questions.
+// Written for LULL in plain English from standard references (school curricula, encyclopaedias and the
+// sources already credited in each station). No story or characters: just the material, one idea at a time.
+//
+// Format, kept compact so new lessons are quick to add:
+//   subject: {id, name, bay, intro, lessons:[lesson], more:[question]}
+//   lesson:  {id, title, steps:[[heading, text]], check:[question], see}
+//   question: [prompt, right answer, [wrong answers], why]   (why is shown after answering)
+// Every question also feeds the subject's full quiz; `more` holds quiz-only questions.
+// Lesson and question ids must stay stable once published, because progress is saved against them.
+globalThis.lullCourses = [
+{id:'anatomy',name:'Anatomy',bay:'Life',intro:'How your body is built and how its main parts work together.',
+lessons:[
+{id:'anatomy-1',title:'Your body\'s building plan',see:'In Anatomy, choose Skeletal under Layers and tap any bone to read about it.',steps:[
+['Built in levels','Your body is built in levels. The smallest living units are cells. Similar cells working together form a tissue, such as muscle tissue. Different tissues together make an organ, such as the heart.'],
+['Organ systems','Organs that share one job form an organ system. The heart and blood vessels are the circulatory system. The lungs and airways are the respiratory system. Each system depends on the others.'],
+['Bones are the frame','An adult skeleton has 206 bones. Bones hold you up, protect soft organs (the skull protects the brain, the ribs protect the heart and lungs) and make blood cells in their marrow.'],
+['Muscles only pull','Muscles can pull but never push. Tendons tie them to bones, so when a muscle shortens it pulls a bone and moves a joint. That is why muscles work in pairs: the biceps bends the elbow and the triceps straightens it.'],
+['Joints','A joint is where two bones meet. Hinge joints, like the elbow and knee, move one way like a door. Ball-and-socket joints, like the shoulder and hip, can swing in almost any direction.']],
+check:[
+['How many bones are in an adult skeleton?','206',['106','306','412'],'Babies are born with about 300 bony parts. Many fuse together as they grow, leaving 206.'],
+['How do muscles move bones?','By pulling on them',['By pushing on them','By pushing and pulling','By making the bone longer'],'Muscles only pull. A second muscle pulls the other way to move the joint back.'],
+['Which bones protect the heart and lungs?','The ribs',['The skull','The pelvis','The femur'],'The rib cage surrounds the chest like a protective basket.'],
+['Which is the right order, from smallest to largest?','Cell, tissue, organ, organ system',['Organ, cell, tissue, organ system','Tissue, cell, organ, organ system','Cell, organ, tissue, organ system'],'Cells make tissues, tissues make organs, and organs work together as systems.']]},
+{id:'anatomy-2',title:'Heart, blood and breath',see:'In Anatomy, choose Organs, then pick the heart. The realistic view can open a cutaway.',steps:[
+['A pump the size of a fist','The heart is a muscular pump about the size of your fist. It sits in the middle of the chest, tilted a little to the left, and beats about 60 to 100 times a minute at rest.'],
+['Four rooms','The heart has four chambers. The two upper ones, the atria, receive blood. The two lower ones, the ventricles, pump it out. Valves work like one-way doors so blood cannot flow backwards.'],
+['Two loops','The right side of the heart pumps blood to the lungs to pick up oxygen. The left side pumps that fresh blood to the rest of the body.'],
+['Arteries, veins and capillaries','Arteries carry blood away from the heart. Veins bring it back. In between are tiny capillaries, where oxygen and food pass out to the cells.'],
+['Breathing','When you breathe in, the diaphragm, a dome-shaped muscle under the lungs, flattens and air rushes in. The air reaches millions of tiny sacs called alveoli. There oxygen passes into the blood and carbon dioxide passes out to be breathed away.']],
+check:[
+['Which vessels carry blood away from the heart?','Arteries',['Veins','Capillaries','Nerves'],'A for arteries, A for away.'],
+['How many chambers does the human heart have?','Four',['Two','Three','Six'],'Two atria on top and two ventricles below.'],
+['The right side of the heart pumps blood to…','The lungs',['The brain','The legs','The liver'],'Blood goes to the lungs for oxygen, then returns to the left side, which sends it round the body.'],
+['Where does oxygen pass into the blood?','In the alveoli of the lungs',['In the stomach','In the heart valves','In the veins of the legs'],'The alveoli have very thin walls wrapped in capillaries, so gases can cross easily.'],
+['Which muscle helps you breathe in?','The diaphragm',['The biceps','The heart','The stomach'],'As the diaphragm flattens, the chest gets bigger and air flows in.']]},
+{id:'anatomy-3',title:'Food, filters and control',see:'In Anatomy, choose Organs and use the region list to find the digestive organs.',steps:[
+['A long tube','Food travels along the digestive tract: mouth, oesophagus (food pipe), stomach, small intestine and large intestine. Chewing and saliva start breaking it down.'],
+['Where food is used','The stomach churns food with acid. Most nutrients are absorbed in the small intestine, which is several metres long. The large intestine mainly takes back water.'],
+['The liver','The liver is the largest organ inside the body. It processes nutrients, stores energy, breaks down many harmful substances and makes bile, which helps digest fat. Bile is stored in the gallbladder.'],
+['The kidneys','You have two kidneys. They filter your blood, removing waste and extra water as urine, which collects in the bladder.'],
+['Brain and nerves','The brain and spinal cord form the central nervous system. Nerves carry signals between them and every part of the body, so you can feel, think and move.']],
+check:[
+['Where are most nutrients absorbed?','The small intestine',['The stomach','The large intestine','The oesophagus'],'Its lining has millions of tiny folds that give it a huge surface for absorbing food.'],
+['What do the kidneys do?','Filter waste from the blood',['Pump blood','Digest protein','Store bile'],'The waste and extra water leave the body as urine.'],
+['Which is the largest organ inside the body?','The liver',['The heart','A kidney','The stomach'],'The skin is larger overall, but it is on the outside.'],
+['The brain and spinal cord together are called…','The central nervous system',['The circulatory system','The skeleton','The digestive tract'],'Nerves branching out from them form the peripheral nervous system.']]}],
+more:[
+['What connects a muscle to a bone?','A tendon',['A ligament','A nerve','A vein'],'Ligaments connect bone to bone at a joint.'],
+['What is the longest bone in the body?','The femur (thigh bone)',['The humerus','The spine','The tibia'],'The femur runs from the hip to the knee.'],
+['Where are most blood cells made in adults?','In the bone marrow',['In the heart','In the lungs','In the stomach'],'Red marrow inside bones such as the hips and ribs makes blood cells.'],
+['What kind of joint is the knee?','A hinge joint',['A ball-and-socket joint','A fixed joint','It has no joint'],'Like a door hinge, it mainly bends and straightens.'],
+['Which blood cells carry oxygen?','Red blood cells',['White blood cells','Platelets','Nerve cells'],'They are packed with haemoglobin, which holds on to oxygen.'],
+['Where is bile stored?','The gallbladder',['The kidney','The bladder','The heart'],'The liver makes bile and the gallbladder stores it until a meal arrives.']]},
+
+{id:'biology',name:'Biology',bay:'Life',intro:'Cells, DNA and how living things depend on each other.',
+lessons:[
+{id:'biology-1',title:'Cells, the units of life',see:'In Biology, open Cells and turn the animal and plant cells. Tap a part to read about it.',steps:[
+['Everything alive is made of cells','All living things are made of cells. Some, like bacteria, are just one cell. Your body has around 30 trillion of them.'],
+['The membrane','Every cell is wrapped in a thin, flexible cell membrane. It controls what goes in and out, like a careful gatekeeper.'],
+['The nucleus','In animal and plant cells, the nucleus is the control centre. It holds the DNA, the instructions for building and running the cell.'],
+['Mitochondria','Mitochondria release energy from food in a process called respiration. Busy cells, like muscle cells, have lots of them.'],
+['What plant cells add','Plant cells have three extras: a stiff cell wall made of cellulose, green chloroplasts that capture sunlight to make food, and a large vacuole filled with sap that keeps the cell firm.']],
+check:[
+['Where is most of a cell\'s DNA kept?','In the nucleus',['In the membrane','In the vacuole','In the cell wall'],'The nucleus is the cell\'s control centre.'],
+['Which part releases energy from food?','Mitochondria',['Chloroplasts','The cell wall','The vacuole'],'They are often called the powerhouses of the cell.'],
+['Which part is found in plant cells but not animal cells?','A cell wall',['A membrane','A nucleus','Mitochondria'],'Plant cells also have chloroplasts and a large vacuole.'],
+['What do chloroplasts do?','Use sunlight to make food',['Store water','Control the cell','Fight germs'],'This is photosynthesis. Chlorophyll inside them makes plants green.']]},
+{id:'biology-2',title:'DNA and genes',see:'In Biology, open DNA and genes and step along the helix codon by codon.',steps:[
+['A twisted ladder','DNA is a very long molecule shaped like a twisted ladder. This shape is called the double helix.'],
+['Four letters','The rungs of the ladder are pairs of four bases, written A, T, C and G. A always pairs with T, and C always pairs with G.'],
+['Genes','A gene is a stretch of DNA that holds the recipe for a protein. Proteins do most of the work in your body: building, carrying, signalling and more.'],
+['Read in threes','The code is read three letters at a time. Each three-letter word, a codon, stands for one amino acid, a building block of proteins. The gene is first copied into messenger RNA, which uses U in place of T.'],
+['One letter can matter','In sickle-cell disease, one letter of the haemoglobin gene (HBB) is changed. That swaps one amino acid, and red blood cells can bend into a stiff sickle shape.']],
+check:[
+['In DNA, A always pairs with…','T',['C','G','U'],'And C always pairs with G.'],
+['How many letters make one codon?','Three',['One','Two','Four'],'Each three-letter codon stands for one amino acid.'],
+['What is a gene?','A stretch of DNA with the recipe for a protein',['A type of cell','A kind of sugar','A small organ'],'Humans have roughly 20,000 genes that code for proteins.'],
+['Sickle-cell disease comes from…','A change of one letter in the haemoglobin gene',['An infection','Eating too much sugar','A broken bone'],'One changed letter swaps one amino acid in the protein.']]},
+{id:'biology-3',title:'Food webs and energy',see:'In Biology, open the Food web and try removing the sea otters.',steps:[
+['Producers','Plants and algae make their own food from sunlight by photosynthesis. They are producers, the base of nearly every food chain.'],
+['Consumers and decomposers','Herbivores eat producers. Carnivores eat other animals. Omnivores eat both. Decomposers, such as fungi and bacteria, break down dead things and return their nutrients to soil and water.'],
+['Energy shrinks at each step','Only about a tenth of the energy at one level passes on to the next. The rest is used for living or lost as heat. That is why there are far fewer lions than gazelles.'],
+['Chains become webs','Most animals eat, and are eaten by, more than one species. Linked together, food chains form a food web.'],
+['One species can change everything','In kelp forests, sea otters eat sea urchins and urchins eat kelp. Remove the otters and the urchins multiply and strip the forest bare. This chain reaction is called a trophic cascade.']],
+check:[
+['What is a producer?','A living thing that makes its own food, like a plant',['An animal that eats plants','An animal that hunts','A fungus that breaks down dead things'],'Producers capture energy from sunlight.'],
+['Roughly how much energy passes up to the next level?','About 10%',['About 90%','All of it','About half'],'Most energy is used for living or lost as heat.'],
+['What happens to the kelp if sea otters disappear?','Urchins multiply and eat the kelp',['The kelp grows faster','Nothing changes','The kelp moves to deeper water'],'Otters keep urchin numbers down, which protects the kelp.'],
+['What do decomposers do?','Break down dead things and recycle nutrients',['Make food from sunlight','Hunt herbivores','Carry pollen'],'Without them, nutrients would stay locked in dead material.']]}],
+more:[
+['Which gas do plants give off in photosynthesis?','Oxygen',['Carbon dioxide','Nitrogen','Methane'],'Plants take in carbon dioxide and give off oxygen.'],
+['RNA uses which letter in place of T?','U',['A','G','C'],'U stands for uracil.'],
+['What shape is a DNA molecule?','A double helix',['A single straight line','A ring','A cube'],'Like a ladder twisted along its length.'],
+['Mushrooms belong to which group of living things?','Fungi',['Plants','Animals','Bacteria'],'Fungi cannot make food from sunlight; they absorb it.'],
+['What does a herbivore eat?','Plants',['Other animals','Both plants and animals','Dead material only'],'Cows, rabbits and sea urchins are herbivores.'],
+['About how many cells are in a human body?','About 30 trillion',['About 30 thousand','About 30 million','About 30 billion'],'Red blood cells make up most of them.']]},
+
+{id:'chemistry',name:'Chemistry',bay:'Matter & Energy',intro:'Atoms, the elements and how they join and react.',
+lessons:[
+{id:'chemistry-1',title:'Atoms',see:'In Chemistry, pick any element and tap its nucleus to see its isotopes.',steps:[
+['Everything is made of atoms','Everything around you is made of atoms, far too small to see even with an ordinary microscope.'],
+['What is inside','An atom has a tiny nucleus made of protons, which carry a positive charge, and neutrons, which carry none. Electrons, with a negative charge, move around the nucleus.'],
+['The atomic number','The number of protons is the atomic number, and it decides which element the atom is. Hydrogen has 1 proton, carbon has 6, oxygen has 8.'],
+['Shells','Electrons sit in layers called shells. The outer shell decides how an atom reacts and joins with others.'],
+['Isotopes','Atoms of the same element can have different numbers of neutrons. These are isotopes. Carbon-12 and carbon-14 are both carbon, but carbon-14 is slightly heavier and slowly decays.']],
+check:[
+['Which particle has a negative charge?','The electron',['The proton','The neutron','The nucleus'],'Protons are positive and neutrons have no charge.'],
+['What decides which element an atom is?','Its number of protons',['Its number of neutrons','Its size','Its temperature'],'That number is the atomic number.'],
+['Where are protons found?','In the nucleus',['In the outer shell','Floating between atoms','Only in metals'],'Protons and neutrons together make up the nucleus.'],
+['Carbon-12 and carbon-14 are…','Isotopes of carbon',['Two different elements','Two molecules','Two kinds of salt'],'Same number of protons, different number of neutrons.']]},
+{id:'chemistry-2',title:'The periodic table',see:'In Chemistry, open the element index and compare elements in the same column.',steps:[
+['118 elements','There are 118 known elements. The periodic table lines them up in order of atomic number.'],
+['Rows and columns','Rows are called periods. Columns are called groups. Elements in the same group behave alike because they have the same number of electrons in their outer shell.'],
+['Metals and non-metals','Most elements are metals, found on the left and in the middle. They are shiny and conduct electricity. Non-metals such as oxygen and sulfur are on the right.'],
+['Two famous groups','Group 1, the alkali metals (lithium, sodium, potassium), are soft and react strongly with water. Group 18, the noble gases (helium, neon, argon), hardly react at all because their outer shell is full.'],
+['Symbols','Each element has a one- or two-letter symbol. Some come from Latin: Na for sodium (natrium), Fe for iron (ferrum) and Au for gold (aurum).']],
+check:[
+['How many elements are known?','118',['92','100','150'],'The last four were named in 2016.'],
+['Columns of the periodic table are called…','Groups',['Periods','Shells','Families of isotopes'],'Rows are periods; columns are groups.'],
+['Why do noble gases hardly react?','Their outer shell is full',['They are metals','They are very heavy','They have no electrons'],'With a full outer shell, they have no need to gain, lose or share electrons.'],
+['What is the symbol for iron?','Fe',['Ir','In','I'],'From the Latin word ferrum.']]},
+{id:'chemistry-3',title:'Bonds and reactions',see:'In Chemistry, open the Bonding panel and turn a compound.',steps:[
+['Atoms join up','Atoms join to make molecules and compounds. Water, H₂O, is two hydrogen atoms joined to one oxygen atom.'],
+['Sharing or giving','In a covalent bond, atoms share electrons, as in water and carbon dioxide. In an ionic bond, one atom gives electrons to another, and the charged atoms (ions) attract. Table salt, sodium chloride, is held together this way.'],
+['Solid, liquid, gas','Heating gives particles more energy. They move faster and spread out, so a solid melts into a liquid and a liquid boils into a gas.'],
+['Reactions rearrange atoms','In a chemical reaction, atoms swap partners to make new substances. No atoms are made or destroyed, so the total mass stays the same.'],
+['Colours that identify elements','When an element is heated, it glows with its own pattern of colours, called a spectrum. Scientists read these lines to find out what things are made of, even distant stars.']],
+check:[
+['In a covalent bond, atoms…','Share electrons',['Give away protons','Melt together','Swap nuclei'],'Sharing electrons holds the atoms together.'],
+['What holds table salt together?','Ionic bonds',['Covalent bonds','Magnetism','Glue-like proteins'],'Sodium gives an electron to chlorine, and the two ions attract.'],
+['In a chemical reaction, the total mass…','Stays the same',['Always goes up','Always goes down','Disappears'],'Atoms are rearranged, not created or destroyed.'],
+['How do we know what stars are made of?','From the coloured lines in their light',['By visiting them','From their size','From their age'],'Each element leaves its own pattern of lines in starlight.']]}],
+more:[
+['What is the symbol for gold?','Au',['Ag','Go','Gd'],'From the Latin aurum. Ag is silver.'],
+['What is the atomic number of oxygen?','8',['6','16','1'],'Oxygen atoms have 8 protons.'],
+['Which of these is a noble gas?','Neon',['Sodium','Chlorine','Iron'],'Neon glows red-orange in signs.'],
+['What is H₂O?','Water',['Hydrogen peroxide','Salt','Oxygen gas'],'Two hydrogen atoms and one oxygen atom.'],
+['Which gas makes up most of Earth\'s air?','Nitrogen',['Oxygen','Carbon dioxide','Argon'],'Air is about 78% nitrogen and 21% oxygen.'],
+['Which is the lightest element?','Hydrogen',['Helium','Carbon','Lithium'],'It has just one proton and is the most common element in the universe.']]},
+
+{id:'physics',name:'Physics',bay:'Matter & Energy',intro:'Forces, waves and energy: the rules that move everything.',
+lessons:[
+{id:'physics-1',title:'Forces and motion',see:'In Physics, open the Orbital lab and launch a moon at different speeds.',steps:[
+['Pushes and pulls','A force is a push or a pull. Forces can start something moving, stop it, speed it up, slow it down or turn it.'],
+['Newton\'s first law','An object keeps doing what it is doing, staying still or moving in a straight line at a steady speed, unless a force acts on it.'],
+['Newton\'s second law','Force equals mass times acceleration (F = m × a). A heavier object needs a bigger force to speed up by the same amount.'],
+['Newton\'s third law','Every action has an equal and opposite reaction. A rocket pushes hot gas backwards, and the gas pushes the rocket forwards.'],
+['Gravity and orbits','Gravity pulls every mass towards every other mass. An orbit is a kind of endless fall: the Moon is always falling towards Earth, but it moves sideways so fast that it keeps missing.']],
+check:[
+['A force is…','A push or a pull',['A kind of energy','A speed','A weight in kilograms'],'Forces are measured in newtons.'],
+['F = m × a is Newton\'s…','Second law',['First law','Third law','Law of gravity'],'Force equals mass times acceleration.'],
+['Why does a rocket move forwards?','It pushes gas backwards and the gas pushes it forwards',['Air in front pulls it','Gravity pushes it up','Its fuel is lighter than air'],'This is Newton\'s third law, and it works in empty space too.'],
+['What keeps the Moon in orbit?','Earth\'s gravity together with the Moon\'s sideways speed',['Magnetism','Air pressure','Nothing at all'],'Without the sideways speed it would fall straight in; without gravity it would fly off.']]},
+{id:'physics-2',title:'Waves, sound and light',see:'In Physics, open the Wave tank and drag the two sources apart.',steps:[
+['Waves carry energy','A wave carries energy from place to place without carrying the material along with it. A ripple crosses a pond, but the water mostly bobs up and down.'],
+['Wavelength and frequency','Wavelength is the distance from one crest to the next. Frequency is how many waves pass each second, measured in hertz (Hz).'],
+['Sound','Sound is a vibration that travels through air, water or solids, at about 343 metres per second in air. It cannot cross empty space. A higher frequency sounds like a higher pitch.'],
+['Light','Light is an electromagnetic wave. It can cross empty space at about 300,000 km per second. Visible light is a small part of a spectrum that also includes radio waves, microwaves, infrared, ultraviolet, X-rays and gamma rays.'],
+['Interference','When two waves meet, crest on crest makes a bigger wave and crest on trough cancels out. Noise-cancelling headphones use this.']],
+check:[
+['Frequency is measured in…','Hertz',['Metres','Newtons','Joules'],'One hertz means one wave each second.'],
+['Can sound travel through empty space?','No, it needs something to travel through',['Yes, faster than in air','Yes, but more slowly','Only at night'],'Space is silent because there is nothing to vibrate.'],
+['A higher-frequency sound has…','A higher pitch',['A lower pitch','The same pitch but louder','No pitch'],'A whistle has a high frequency; a drum a low one.'],
+['About how fast does light travel?','300,000 km per second',['343 metres per second','300 km per hour','3,000 km per second'],'343 metres per second is the speed of sound in air.']]},
+{id:'physics-3',title:'Energy, heat and electricity',see:'In Physics, open the Gas piston and the Induction bench.',steps:[
+['Energy changes form','Energy is measured in joules. It changes form, from movement to heat, light, chemical or electrical energy, but it is never created or destroyed.'],
+['Heat flows','Heat always flows from something hotter to something colder, until both are the same temperature.'],
+['Gas pressure','Heat a gas in a closed container and its particles move faster and hit the walls harder, so the pressure rises. Squeeze the gas into a smaller space and the pressure rises too.'],
+['Electric current','An electric current is a flow of charge, usually electrons, around a circuit. Voltage is the push that drives it; resistance slows it down.'],
+['Magnets make electricity','Electricity and magnetism are linked. Moving a magnet near a coil of wire makes a current flow. This is induction, and power stations use it to generate electricity.']],
+check:[
+['Energy is measured in…','Joules',['Watts','Volts','Newtons'],'A watt is one joule every second.'],
+['Heat a sealed gas. What happens to its pressure?','It rises',['It falls','It stays the same','It becomes zero'],'Faster particles hit the walls harder and more often.'],
+['What pushes a current around a circuit?','Voltage',['Resistance','Plastic insulation','Friction'],'Voltage is the push; resistance holds the current back.'],
+['Moving a magnet near a coil of wire…','Makes an electric current',['Cools the wire','Turns the wire into a magnet forever','Does nothing'],'This is electromagnetic induction.']]}],
+more:[
+['What is the unit of force?','The newton',['The joule','The watt','The hertz'],'Named after Isaac Newton.'],
+['Which travels faster, light or sound?','Light',['Sound','They are the same','It depends on the weather'],'That is why you see lightning before you hear thunder.'],
+['Which of these has the longest wavelength?','Radio waves',['X-rays','Gamma rays','Ultraviolet'],'Radio waves can be metres or even kilometres long.'],
+['Who described the three laws of motion?','Isaac Newton',['Albert Einstein','Galileo Galilei','Marie Curie'],'He published them in 1687.'],
+['About how fast does sound travel in air?','343 metres per second',['3 metres per second','300,000 km per second','34 km per second'],'Roughly 1 km every 3 seconds.'],
+['What kind of wave is light?','Electromagnetic',['A sound wave','A water wave','An earthquake wave'],'Electromagnetic waves can cross empty space.']]},
+
+{id:'geography',name:'Geography',bay:'Earth & Space',intro:'Finding your way around the globe: places, oceans and countries.',
+lessons:[
+{id:'geography-1',title:'Reading the globe',see:'In Geography, drag the globe and pinch to zoom in on a place.',steps:[
+['Latitude','Lines of latitude run east to west. They measure how far north or south you are from the Equator, which is 0°, up to 90° at each pole.'],
+['Longitude','Lines of longitude run from pole to pole. They measure how far east or west you are from the Prime Meridian, 0°, which passes through Greenwich in London.'],
+['An address for anywhere','Two numbers, latitude and longitude, give the position of any place on Earth.'],
+['A spinning planet','Earth spins once a day from west to east, which is why the Sun rises in the east. It turns 360° in 24 hours, so about 15° each hour. That is why time zones are roughly 15° wide.'],
+['Why we have seasons','Earth\'s axis is tilted about 23.4°. When your half of the world leans towards the Sun, you have summer. The tilt, not the distance from the Sun, causes the seasons.']],
+check:[
+['What is the latitude of the Equator?','0°',['90°','180°','45°'],'Latitude counts up to 90° at the North and South Poles.'],
+['The Prime Meridian passes through…','Greenwich, London',['Paris','New York','Cairo'],'It was agreed internationally in 1884.'],
+['What causes the seasons?','The tilt of Earth\'s axis',['Earth\'s distance from the Sun','The Moon','Ocean currents'],'Earth is actually closest to the Sun in early January.'],
+['How many degrees does Earth turn each hour?','15°',['1°','24°','90°'],'360° divided by 24 hours.']]},
+{id:'geography-2',title:'Continents and oceans',see:'In Geography, turn the globe and find each continent.',steps:[
+['A blue planet','About 71% of Earth\'s surface is ocean.'],
+['Seven continents','The usual count is seven continents: Asia, Africa, North America, South America, Antarctica, Europe and Australia (often grouped as Oceania).'],
+['Biggest and smallest','Asia is the largest continent by area and by population. Australia is the smallest.'],
+['Five oceans','The Pacific is the largest and deepest ocean. Then come the Atlantic, the Indian, the Southern and the Arctic, which is the smallest.'],
+['Highest and deepest','Mount Everest is the highest mountain above sea level, at 8,849 m. The deepest point in the ocean, Challenger Deep in the Mariana Trench, is nearly 11,000 m down.']],
+check:[
+['About how much of Earth\'s surface is ocean?','About 71%',['About 30%','About half','About 90%'],'Nearly three-quarters.'],
+['Which is the largest ocean?','The Pacific',['The Atlantic','The Indian','The Arctic'],'It covers about a third of Earth\'s surface.'],
+['Which is the largest continent?','Asia',['Africa','North America','Antarctica'],'Asia also has the most people.'],
+['Which is the highest mountain above sea level?','Mount Everest',['K2','Kilimanjaro','Mont Blanc'],'It sits on the border of Nepal and China.']]},
+{id:'geography-3',title:'Countries, capitals and flags',see:'In Geography, try the flag quiz.',steps:[
+['About 195 countries','A common count is 195 countries: the 193 members of the United Nations plus two observer states, the Holy See (Vatican City) and Palestine.'],
+['Largest and smallest','Russia is the largest country by area. Vatican City is the smallest.'],
+['Most people','India and China each have more than 1.4 billion people. India passed China as the most populous country in 2023.'],
+['Capitals can surprise you','The capital is not always the biggest city. Australia\'s capital is Canberra, not Sydney. Canada\'s is Ottawa, not Toronto. Brazil\'s is Brasília.'],
+['Flags tell stories','Flags use colours and symbols: Canada\'s maple leaf, Japan\'s red disc for the Sun. Nepal has the only national flag that is not a rectangle.']],
+check:[
+['Which is the largest country by area?','Russia',['Canada','China','The United States'],'It spans eleven time zones.'],
+['What is the capital of Australia?','Canberra',['Sydney','Melbourne','Perth'],'Canberra was built as a compromise between Sydney and Melbourne.'],
+['Which country has had the most people since 2023?','India',['China','The United States','Indonesia'],'Both India and China have over 1.4 billion people.'],
+['Which national flag is not a rectangle?','Nepal\'s',['Japan\'s','France\'s','Canada\'s'],'Nepal\'s flag is two stacked pennants.']]}],
+more:[
+['What is the capital of Canada?','Ottawa',['Toronto','Montreal','Vancouver'],'Ottawa sits on the border of Ontario and Quebec.'],
+['Which ocean lies between Africa and Australia?','The Indian Ocean',['The Pacific Ocean','The Atlantic Ocean','The Arctic Ocean'],'It is the third-largest ocean.'],
+['What is the line at 0° longitude called?','The Prime Meridian',['The Equator','The Tropic of Cancer','The Date Line'],'The Equator is 0° latitude.'],
+['Which continent is the coldest?','Antarctica',['Europe','Asia','North America'],'It is also the windiest and driest.'],
+['What is the capital of Brazil?','Brasília',['Rio de Janeiro','São Paulo','Salvador'],'It became the capital in 1960.'],
+['Which is the largest hot desert?','The Sahara',['The Gobi','The Kalahari','The Atacama'],'Antarctica is a larger desert, but a cold one.']]},
+
+{id:'geology',name:'Geology',bay:'Earth & Space',intro:'The moving plates, volcanoes, rocks and Earth\'s deep past.',
+lessons:[
+{id:'geology-1',title:'Inside the Earth and its plates',see:'In Geology, turn the plates globe. Blue, yellow and red lines show the three kinds of boundary.',steps:[
+['Layers','Earth has layers: a thin rocky crust, a thick hot mantle, a liquid outer core and a solid inner core of iron and nickel.'],
+['Plates','The crust and the top of the mantle are broken into huge pieces called tectonic plates. They move a few centimetres a year, about as fast as your fingernails grow.'],
+['Moving apart','At divergent boundaries, plates move apart. Melted rock rises and cools into new crust, as along the Mid-Atlantic Ridge.'],
+['Pushing together','At convergent boundaries, plates push together. One may sink beneath the other (subduction), making deep trenches and volcanoes, or both crumple up into mountains like the Himalayas.'],
+['Sliding past','At transform boundaries, plates slide past each other, as along the San Andreas Fault in California. Stress builds up and is released as earthquakes.']],
+check:[
+['Which layer of Earth is liquid?','The outer core',['The crust','The inner core','The whole mantle'],'Its moving liquid iron creates Earth\'s magnetic field.'],
+['How fast do tectonic plates move?','A few centimetres a year',['A few metres a day','A few kilometres a year','They do not move'],'About as fast as fingernails grow.'],
+['What forms at a divergent boundary?','New crust',['Deep trenches','Tall fold mountains','Nothing at all'],'Rising magma fills the gap and cools.'],
+['The San Andreas Fault is which kind of boundary?','Transform',['Divergent','Convergent','It is not a boundary'],'The Pacific and North American plates slide past each other there.']]},
+{id:'geology-2',title:'Volcanoes and earthquakes',see:'In Geology, switch on volcanoes and earthquakes on the plates globe.',steps:[
+['Magma and lava','A volcano is an opening where melted rock reaches the surface. Underground it is called magma; once it erupts, it is called lava.'],
+['The Ring of Fire','Most active volcanoes and the biggest earthquakes lie around the edge of the Pacific Ocean, in a horseshoe called the Ring of Fire.'],
+['Hotspots','Some volcanoes sit over hotspots in the middle of a plate. Hawaii\'s islands formed as the Pacific plate slid over one.'],
+['Where an earthquake starts','An earthquake is a sudden slip along a fault. The point underground where it starts is the focus. The point on the surface right above it is the epicentre.'],
+['Measuring size','Earthquakes are measured by magnitude. Each step up of one whole number releases about 32 times more energy. The largest ever recorded was in Chile in 1960: magnitude 9.5.']],
+check:[
+['What is magma called once it reaches the surface?','Lava',['Ash','Basalt','Steam'],'Magma is underground; lava is above ground.'],
+['The Ring of Fire surrounds which ocean?','The Pacific',['The Atlantic','The Indian','The Arctic'],'Many plates meet and sink around its edges.'],
+['What is the point on the surface above an earthquake\'s start called?','The epicentre',['The focus','The fault','The crater'],'The focus is the starting point underground.'],
+['Where was the largest earthquake ever recorded?','Chile, 1960',['Japan, 2011','San Francisco, 1906','Lisbon, 1755'],'Magnitude 9.5, near Valdivia.']]},
+{id:'geology-3',title:'Rocks and deep time',see:'In Geology, open Rock layers and the Rock cycle.',steps:[
+['Igneous rock','Igneous rock forms when magma or lava cools and hardens. Granite and basalt are igneous.'],
+['Sedimentary rock','Sedimentary rock forms from layers of sand, mud or shells pressed together over time. Sandstone and limestone are examples, and most fossils are found in them.'],
+['Metamorphic rock','Metamorphic rock is rock changed by heat and pressure without melting. Limestone becomes marble; shale becomes slate.'],
+['The rock cycle','Over millions of years, rocks are worn down, buried, heated and pushed up again, changing from one type to another in the rock cycle.'],
+['Deep time','Earth is about 4.5 billion years old. In undisturbed layers the oldest rock lies at the bottom. The Grand Canyon\'s walls show nearly 2 billion years of Earth\'s history.']],
+check:[
+['Which rock forms from cooled magma or lava?','Igneous',['Sedimentary','Metamorphic','Fossil rock'],'Igneous comes from the Latin for fire.'],
+['Marble is made when what is changed by heat and pressure?','Limestone',['Granite','Sand','Coal'],'Marble is a metamorphic rock.'],
+['Where are most fossils found?','In sedimentary rock',['In igneous rock','In the outer core','In lava'],'Living things get buried in the layers of sediment.'],
+['About how old is Earth?','4.5 billion years',['6,000 years','45 million years','450 billion years'],'Dated from meteorites and the oldest minerals.']]}],
+more:[
+['Hawaii\'s volcanoes sit over a…','Hotspot',['Transform fault','Deep trench','Glacier'],'The chain of islands records the plate moving over it.'],
+['How did the Himalayas form?','India collided with Asia',['A giant volcano erupted','Ice pushed them up','The sea level dropped'],'The collision is still going on, so the mountains are still rising.'],
+['Granite is which type of rock?','Igneous',['Sedimentary','Metamorphic','It is not a rock'],'It cools slowly underground, so its crystals are large.'],
+['About when did the non-bird dinosaurs die out?','66 million years ago',['6,600 years ago','6.6 million years ago','660 million years ago'],'Probably after an asteroid hit what is now Mexico.'],
+['Which layer of Earth do we live on?','The crust',['The mantle','The outer core','The inner core'],'It is thinnest under the oceans.'],
+['In undisturbed layers of rock, where is the oldest layer?','At the bottom',['At the top','In the middle','It is random'],'Each new layer settles on top of the last.']]},
+
+{id:'astronomy',name:'Astronomy',bay:'Earth & Space',intro:'The Sun, the planets, the Moon and the stars.',
+lessons:[
+{id:'astronomy-1',title:'The Solar System',see:'In Astronomy, open the Solar system and run time forward.',steps:[
+['Our star','The Sun is a star: a huge ball of hot gas. It holds about 99.8% of all the mass in the Solar System.'],
+['Eight planets','In order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.'],
+['Rocky and giant','The inner four are small and rocky. The outer four are giants: Jupiter and Saturn are gas giants; Uranus and Neptune are ice giants.'],
+['Biggest and hottest','Jupiter is the largest planet. Venus is the hottest, even though Mercury is closer to the Sun, because its thick carbon dioxide air traps the heat.'],
+['Longer years farther out','Planets travel around the Sun in slightly stretched circles called ellipses. The farther out a planet is, the longer its year: Earth takes 365 days, Neptune about 165 Earth years.']],
+check:[
+['Which planet is closest to the Sun?','Mercury',['Venus','Earth','Mars'],'Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.'],
+['Which is the largest planet?','Jupiter',['Saturn','Neptune','Earth'],'More than 1,300 Earths would fit inside it.'],
+['Which is the hottest planet?','Venus',['Mercury','Mars','Jupiter'],'Its thick atmosphere traps heat like a greenhouse.'],
+['Which of these is an ice giant?','Neptune',['Jupiter','Mars','Venus'],'Uranus is the other ice giant.']]},
+{id:'astronomy-2',title:'The Moon',see:'In Astronomy, open Moon phases and step through the days.',steps:[
+['A mirror, not a lamp','The Moon makes no light of its own. It shines by reflecting sunlight. One half of it is always lit by the Sun.'],
+['Phases','As the Moon orbits Earth, we see different amounts of its lit half: new moon, waxing crescent, first quarter, waxing gibbous, full moon, then waning back again. The cycle takes about 29.5 days.'],
+['Always the same face','The Moon spins exactly once for each trip around Earth, so the same side always faces us.'],
+['Tides','The Moon\'s gravity pulls on Earth\'s oceans, raising the tides.'],
+['Eclipses','In a solar eclipse, the Moon passes between the Sun and Earth and blocks the Sun. In a lunar eclipse, Earth\'s shadow falls on the Moon.']],
+check:[
+['Why does the Moon shine?','It reflects sunlight',['It burns gas','It glows from inside','It reflects Earth\'s city lights'],'Half the Moon is always lit by the Sun.'],
+['How long is one full cycle of Moon phases?','About 29.5 days',['About 7 days','About 365 days','About 24 hours'],'This is where the idea of a month comes from.'],
+['What happens in a solar eclipse?','The Moon passes between the Sun and Earth',['Earth passes between the Sun and the Moon','The Sun switches off','Clouds cover the Sun'],'In a lunar eclipse, Earth\'s shadow covers the Moon.'],
+['What mainly causes the ocean tides?','The Moon\'s gravity',['The wind','Earth\'s magnetism','Rain'],'The Sun helps too, which is why tides vary.']]},
+{id:'astronomy-3',title:'Stars and the night sky',see:'In Astronomy, open the Night sky and find a constellation.',steps:[
+['Distant suns','Stars are suns, very far away. The nearest after our Sun is Proxima Centauri, about 4.2 light-years away.'],
+['A light-year is a distance','A light-year is how far light travels in one year: about 9.5 trillion kilometres. It measures distance, not time.'],
+['Colour shows temperature','A star\'s colour shows how hot it is. Red stars are the coolest; blue-white stars are the hottest. The Sun is in between.'],
+['Constellations','Astronomers divide the sky into 88 official constellations. The stars in a pattern usually are not close to each other in space; they just line up from where we stand.'],
+['Brightness','Brightness is measured in magnitudes, where a smaller number means brighter. On a dark night you can see stars down to about magnitude 6.']],
+check:[
+['What is a light-year?','A distance',['A length of time','A kind of star','The speed of light'],'About 9.5 trillion kilometres.'],
+['Which is the nearest star after the Sun?','Proxima Centauri',['Sirius','Polaris','Betelgeuse'],'About 4.2 light-years away.'],
+['The hottest stars look…','Blue-white',['Red','Orange','Brown'],'Red stars are the coolest.'],
+['How many official constellations are there?','88',['12','50','200'],'The twelve zodiac constellations are only a few of them.']]}],
+more:[
+['Which planet is famous for its bright rings?','Saturn',['Mars','Venus','Mercury'],'Jupiter, Uranus and Neptune have faint rings too.'],
+['Which planet is called the Red Planet?','Mars',['Jupiter','Venus','Mercury'],'Iron oxide (rust) in its dust makes it red.'],
+['What is the brightest star in the night sky?','Sirius',['Polaris','Proxima Centauri','Vega'],'It is in Canis Major, the Great Dog.'],
+['What is the Sun?','A star',['A planet','A moon','A comet'],'An ordinary, middle-aged star.'],
+['Which planet is third from the Sun?','Earth',['Venus','Mars','Mercury'],'Mercury, Venus, Earth.'],
+['What is the name of our galaxy?','The Milky Way',['Andromeda','The Solar System','Orion'],'Andromeda is our nearest large neighbour.']]},
+
+{id:'mathematics',name:'Mathematics',bay:'Reason',intro:'Graphs, shapes and an easy first look at calculus.',
+lessons:[
+{id:'mathematics-1',title:'Graphs and functions',see:'In Mathematics, open Surfaces and turn the saddle.',steps:[
+['A rule for numbers','A function is a rule that turns an input into an output. For example, "double it and add one" is written f(x) = 2x + 1. Put in 3 and you get 7.'],
+['Pictures of rules','A graph shows a function as a picture: the input x runs across and the output y runs up.'],
+['Straight lines','y = mx + c is a straight line. The number m is the slope, how steep it is. The number c is where the line crosses the y-axis.'],
+['Curves','y = x² makes a U-shaped curve called a parabola.'],
+['Surfaces','A function of two inputs makes a surface. z = x² − y² is a saddle: it curves up in one direction and down in the other.']],
+check:[
+['If f(x) = 2x + 1, what is f(3)?','7',['6','5','9'],'Double 3 to get 6, then add 1.'],
+['In y = mx + c, what does m tell you?','The slope',['Where it crosses the y-axis','The length of the line','The area under it'],'c is where it crosses the y-axis.'],
+['What shape is the graph of y = x²?','A parabola',['A straight line','A circle','A saddle'],'A U shape, symmetrical about the y-axis.'],
+['z = x² − y² is shaped like a…','Saddle',['Bowl','Flat sheet','Ball'],'Up in one direction, down in the other.']]},
+{id:'mathematics-2',title:'Shapes and solids',see:'In Mathematics, open the Platonic solids and check Euler\'s formula.',steps:[
+['Triangles','A polygon is a flat shape with straight sides. The angles inside any triangle add up to 180°.'],
+['Pythagoras','In a right-angled triangle, a² + b² = c², where c is the longest side, the hypotenuse. A triangle with sides 3 and 4 has a hypotenuse of 5, because 9 + 16 = 25.'],
+['Circles','A circle\'s circumference is 2πr and its area is πr², where r is the radius. π is about 3.14159.'],
+['Five perfect solids','A Platonic solid has faces that are all the same regular shape, with the same number meeting at every corner. There are exactly five: tetrahedron, cube, octahedron, dodecahedron and icosahedron.'],
+['Euler\'s formula','For these solids, corners (V) minus edges (E) plus faces (F) always equals 2. A cube has 8 corners, 12 edges and 6 faces: 8 − 12 + 6 = 2.']],
+check:[
+['The angles in a triangle add up to…','180°',['90°','360°','270°'],'A square\'s angles add up to 360°.'],
+['A right-angled triangle has sides 3 and 4. How long is the hypotenuse?','5',['7','6','12'],'3² + 4² = 9 + 16 = 25, and √25 = 5.'],
+['How many Platonic solids are there?','Five',['Three','Seven','Infinitely many'],'Euclid proved there can be no more.'],
+['For a cube, what is V − E + F?','2',['0','6','14'],'8 − 12 + 6 = 2.']]},
+{id:'mathematics-3',title:'Change: a first look at calculus',see:'In Mathematics, open Calculus and slide the tangent and the rectangles.',steps:[
+['The maths of change','Calculus is the mathematics of change. Isaac Newton and Gottfried Leibniz developed it, separately, in the late 1600s.'],
+['Slope at a point','On a curve, the steepness changes from place to place. The derivative gives the slope at one single point: the steepness of the tangent line that just touches the curve there.'],
+['An example','If y = x², the derivative is 2x. So at x = 3 the curve is climbing with a slope of 6. Speed is the derivative of distance: how fast distance is changing.'],
+['Area under a curve','The integral measures the area under a curve. You can estimate it with thin rectangles, a Riemann sum. The thinner the rectangles, the closer the estimate.'],
+['Two sides of one coin','The fundamental theorem of calculus says derivatives and integrals undo each other.']],
+check:[
+['What does a derivative tell you?','The slope at a point',['The area under a curve','The length of a curve','The highest point'],'It is the steepness of the tangent line.'],
+['What is the derivative of x²?','2x',['x','x³','2'],'So the slope of y = x² at x = 3 is 6.'],
+['What does an integral measure?','The area under a curve',['The slope at a point','The number of turns','The average of two numbers'],'Thin rectangles give a good estimate.'],
+['Who developed calculus?','Newton and Leibniz',['Euclid and Pythagoras','Einstein and Bohr','Euler and Gauss'],'Each worked it out independently in the late 1600s.']]}],
+more:[
+['Slice straight across a cone, parallel to its base. What shape do you get?','A circle',['A parabola','A hyperbola','A triangle'],'Tilting the slice gives an ellipse, then a parabola, then a hyperbola.'],
+['π is about…','3.14',['2.72','1.62','4.13'],'2.72 is e and 1.62 is the golden ratio.'],
+['How many faces does a cube have?','6',['8','12','4'],'It has 8 corners and 12 edges.'],
+['Which of these is a prime number?','7',['9','15','21'],'A prime can be divided only by 1 and itself.'],
+['What is the square root of 81?','9',['8','7','18'],'9 × 9 = 81.'],
+['What is the area of a circle with radius 1?','π',['2π','1','π²'],'Area = πr², and 1² = 1.']]},
+
+{id:'philosophy',name:'Philosophy',bay:'Reason',intro:'Big questions about knowledge, reality and how to live, and the people who asked them.',
+lessons:[
+{id:'philosophy-1',title:'What is philosophy?',see:'In Philosophy, open Big questions and read the main answers to one of them.',steps:[
+['Love of wisdom','Philosophy comes from Greek words meaning "love of wisdom". It asks deep questions that cannot be settled just by measuring: What is real? What can we know? How should we live?'],
+['Main branches','Metaphysics asks what exists. Epistemology asks what knowledge is. Ethics asks what is right and wrong. Logic studies good reasoning. Political philosophy asks how we should govern ourselves.'],
+['Arguments','Philosophers use arguments: reasons, called premises, that lead to a conclusion. A good argument has true premises and a conclusion that really follows from them.'],
+['Many birthplaces','Philosophy grew up in several places at about the same time. Greece, India and China all had great thinkers between about 600 and 300 BC.'],
+['Thought experiments','Philosophers often test ideas with imagined situations, called thought experiments, such as Plato\'s cave or the trolley problem.']],
+check:[
+['The word "philosophy" means…','Love of wisdom',['Study of the stars','Rule of the wise','Fear of the unknown'],'From the Greek philo (love) and sophia (wisdom).'],
+['Which branch studies right and wrong?','Ethics',['Logic','Metaphysics','Epistemology'],'Ethics asks how we should live and act.'],
+['Epistemology is the study of…','Knowledge',['Money','Government','Living things'],'What can we know, and how?'],
+['What is a thought experiment?','An imagined situation used to test an idea',['An experiment in a laboratory','A dream','A kind of puzzle with numbers'],'Plato\'s cave and the trolley problem are famous examples.']]},
+{id:'philosophy-2',title:'Great thinkers, East and West',see:'In Philosophy, open Philosophers through time and tap Socrates, Confucius or the Buddha.',steps:[
+['Socrates','Socrates, in Athens, wrote nothing down. He questioned people to show them what they did not know, and said the unexamined life is not worth living. His student Plato wrote down his conversations.'],
+['Plato and Aristotle','Plato taught that the world we see is like shadows on a cave wall, and that true reality lies in perfect Forms. His student Aristotle studied everything from logic to living things, and saw virtue as a habit: a middle path between two extremes.'],
+['Confucius','In China, Confucius taught that a good society rests on good character, respect and duties within families, and that rulers should lead by example.'],
+['The Buddha','In India, the Buddha taught that suffering comes from craving, and that the Noble Eightfold Path leads to freedom from it.'],
+['Descartes','In the 1600s, René Descartes tried to doubt everything he could. One thing he could not doubt was that he was thinking: "I think, therefore I am."']],
+check:[
+['Which philosopher wrote nothing down?','Socrates',['Plato','Aristotle','Descartes'],'We know him mainly through Plato\'s dialogues.'],
+['Who used the allegory of the cave?','Plato',['Confucius','Aristotle','Descartes'],'The prisoners mistake shadows for reality.'],
+['Who said "I think, therefore I am"?','René Descartes',['Socrates','Immanuel Kant','The Buddha'],'In Latin: cogito, ergo sum.'],
+['Who taught that suffering comes from craving?','The Buddha',['Confucius','Plato','Aristotle'],'The Four Noble Truths explain this.']]},
+{id:'philosophy-3',title:'Big questions',see:'In Philosophy, open Thought experiments and try the trolley problem.',steps:[
+['Free will','Are our choices free, or fixed by earlier causes? Determinists say every event has a cause. Compatibilists say you are free when you act on your own reasons and nobody forces you.'],
+['Mind and body','Descartes thought the mind and body are two different kinds of thing (dualism). Many philosophers today think the mind comes from the workings of the brain (physicalism).'],
+['Three ways to judge right and wrong','Utilitarians such as Bentham and Mill judge actions by their results: the most happiness for the most people. Kant judged by duty: act only on rules you could want everyone to follow. Virtue ethics, from Aristotle, asks what a good person would do.'],
+['The trolley problem','A runaway trolley will kill five people. You can pull a lever to send it onto a track where it will kill one. Should you? Your answer shows whether you weigh results or duties more.'],
+['What is knowledge?','For a long time, knowledge was described as a true belief that you have good reason for. In 1963 Edmund Gettier showed cases where someone has a justified true belief only by luck, so something more seems to be needed.']],
+check:[
+['Utilitarians judge actions by…','Their results for everyone\'s happiness',['Whether they follow a rule','What tradition says','The intentions of a ruler'],'The greatest happiness for the greatest number.'],
+['Kant\'s ethics is based on…','Duty and rules everyone could follow',['Pleasure','Luck','Obedience to rulers'],'He called this the categorical imperative.'],
+['Dualism says that…','Mind and body are different kinds of thing',['Everything is made of numbers','There are two gods','Only the mind exists'],'Descartes is the best-known dualist.'],
+['What does the trolley problem test?','Whether results or duties matter more',['How fast a trolley goes','Whether trains are safe','How memory works'],'Most people pull the lever, but feel differently about pushing someone.']]}],
+more:[
+['Who was Aristotle\'s teacher?','Plato',['Socrates','Pythagoras','Confucius'],'Plato\'s own teacher was Socrates.'],
+['Who wrote the Critique of Pure Reason?','Immanuel Kant',['David Hume','John Locke','Friedrich Nietzsche'],'Published in 1781.'],
+['Which branch of philosophy studies what exists?','Metaphysics',['Ethics','Logic','Aesthetics'],'For example: Is the mind separate from the body?'],
+['Who said "God is dead"?','Friedrich Nietzsche',['Karl Marx','Søren Kierkegaard','Jean-Paul Sartre'],'He meant that belief in God was fading from European culture.'],
+['Virtue ethics goes back mainly to…','Aristotle',['Bentham','Kant','Descartes'],'It asks what kind of person we should become.'],
+['John Stuart Mill is best known as a…','Utilitarian',['Rationalist','Stoic','Existentialist'],'He developed Bentham\'s ideas.']]},
+
+{id:'history',name:'History',bay:'Society',intro:'How to read time, the great empires and the turning points of the past.',
+lessons:[
+{id:'history-1',title:'Reading time',see:'In History, open the timeline and compare when empires rose and fell.',steps:[
+['BC and AD','Dates before year 1 are BC (or BCE). Dates after are AD (or CE). There is no year zero: 1 BC is followed directly by AD 1.'],
+['Centuries','A century is 100 years. The 1800s are the 19th century: the century number is one more than the hundreds.'],
+['Sources','Primary sources come from the time itself: letters, coins, photos, diaries. Secondary sources are written later by historians who study them.'],
+['Big eras','Historians often talk of prehistory (before writing), the ancient world, the medieval period (about 500 to 1500), the early modern period and the modern age.'],
+['The first writing','Writing first developed in Mesopotamia, in what is now Iraq, about 3200 BC. It is called cuneiform and was pressed into clay tablets.']],
+check:[
+['Most of the years 1900 to 1999 are in which century?','The 20th century',['The 19th century','The 21st century','The 1900th century'],'One more than the hundreds: 19 + 1 = 20.'],
+['A diary written in 1850 is a…','Primary source',['Secondary source','Myth','Textbook'],'It comes from the time itself.'],
+['Where did writing first develop?','Mesopotamia',['Ancient Greece','Britain','Japan'],'Cuneiform, about 3200 BC.'],
+['Which year comes straight after 1 BC?','AD 1',['Year 0','AD 2','2 BC'],'There is no year zero.']]},
+{id:'history-2',title:'Empires',see:'In History, jump to an empire such as Rome or the Mongols.',steps:[
+['What is an empire?','An empire is one power ruling over many lands and peoples.'],
+['Rome','The Roman Empire reached its greatest size in AD 117, around the whole Mediterranean. The western half fell in 476. The eastern half, the Byzantine Empire, lasted until 1453.'],
+['The Mongols','In the 1200s, Genghis Khan and his successors built the Mongol Empire, the largest empire of connected land in history.'],
+['The British Empire','By the 1920s the British Empire was the largest empire ever, covering about a quarter of the world\'s land.'],
+['How empires end','Empires end through war, revolt and overstretch. After the Second World War, many colonies won independence, including India in 1947 and most of Africa by the 1960s.']],
+check:[
+['Which was the largest empire of connected land?','The Mongol Empire',['The Roman Empire','The Inca Empire','The Ottoman Empire'],'It stretched from Korea to Eastern Europe.'],
+['Who founded the Mongol Empire?','Genghis Khan',['Kublai Khan','Julius Caesar','Alexander the Great'],'Kublai Khan was his grandson.'],
+['When did India gain independence?','1947',['1857','1914','1969'],'India and Pakistan became independent on 14 and 15 August 1947.'],
+['When did the Eastern Roman (Byzantine) Empire end?','1453',['476','1066','1789'],'Constantinople fell to the Ottomans.']]},
+{id:'history-3',title:'Turning points',see:'In History, play the borders in sequence from 2000 BC to today.',steps:[
+['Farming','Farming began around 10,000 BC in the Fertile Crescent of the Middle East. People settled down, and villages grew into the first cities.'],
+['Printing','Johannes Gutenberg built a printing press with movable type in Mainz, Germany, around 1450. Books became cheap and ideas spread fast.'],
+['Industry','The Industrial Revolution began in Britain in the late 1700s. Steam engines and factories changed how people lived and worked.'],
+['World wars','The First World War lasted from 1914 to 1918. The Second World War, from 1939 to 1945, was the deadliest war in history.'],
+['After 1945','The United Nations was founded in 1945. The Cold War between the United States and the Soviet Union followed. The Berlin Wall fell in 1989, and the Soviet Union broke up in 1991.']],
+check:[
+['Who built the printing press with movable type in Europe?','Johannes Gutenberg',['Leonardo da Vinci','Isaac Newton','Martin Luther'],'Around 1450, in Mainz.'],
+['Where did the Industrial Revolution begin?','Britain',['China','The United States','France'],'In the late 1700s.'],
+['When was the Second World War?','1939 to 1945',['1914 to 1918','1950 to 1953','1899 to 1902'],'1914 to 1918 was the First World War.'],
+['When did the Berlin Wall fall?','1989',['1961','1945','2001'],'It had divided the city since 1961.']]}],
+more:[
+['Who was the first Roman emperor?','Augustus',['Julius Caesar','Nero','Constantine'],'Julius Caesar was a dictator, never emperor.'],
+['Which civilisation built Machu Picchu?','The Inca',['The Aztecs','The Maya','The Romans'],'High in the Andes of Peru, in the 1400s.'],
+['The pyramids of Giza were built as…','Tombs for pharaohs',['Temples for the Sun','Grain stores','Lookout towers'],'They are about 4,500 years old.'],
+['In what year did Columbus first reach the Americas?','1492',['1066','1588','1776'],'He landed in the Bahamas.'],
+['When did the French Revolution begin?','1789',['1689','1848','1917'],'1917 was the Russian Revolution.'],
+['Who was the first person to walk on the Moon?','Neil Armstrong',['Yuri Gagarin','Buzz Aldrin','John Glenn'],'In July 1969. Gagarin was the first person in space.']]},
+
+{id:'economics',name:'Economics',bay:'Society',intro:'Choices, markets, money and the whole economy.',
+lessons:[
+{id:'economics-1',title:'Scarcity and choice',see:'In Economics, open the economists timeline and tap David Ricardo.',steps:[
+['Limited means, endless wants','Economics studies how people use limited resources. Our wants are endless, but time, money, land and labour are scarce, so we have to choose.'],
+['Opportunity cost','The real cost of a choice is the next best thing you give up. An hour spent studying costs the hour you could have spent working or resting.'],
+['Incentives','Incentives are rewards and penalties that change what people do: a sale price, a fine, a bonus.'],
+['Why trade helps','Trade can make both sides better off when each focuses on what it does relatively best. David Ricardo called this comparative advantage.'],
+['Small and large','Microeconomics studies people, firms and single markets. Macroeconomics studies the whole economy: growth, jobs and prices.']],
+check:[
+['What is opportunity cost?','The next best thing you give up',['The price on the label','The cost of borrowing','A tax'],'Every choice has one.'],
+['Who described comparative advantage?','David Ricardo',['Adam Smith','Karl Marx','John Maynard Keynes'],'In 1817.'],
+['Macroeconomics studies…','The whole economy',['One shop','One family','Only money'],'Growth, unemployment and inflation.'],
+['Scarcity means…','Resources are limited compared with wants',['Everything is free','Prices never change','There is too much money'],'So we have to make choices.']]},
+{id:'economics-2',title:'Supply and demand',see:'In Economics, open Supply and demand and shift the curves for coffee.',steps:[
+['Demand','Demand is how much buyers want at each price. When the price goes up, people usually buy less.'],
+['Supply','Supply is how much sellers will offer at each price. When the price goes up, sellers usually offer more.'],
+['Where they meet','The market price settles where supply meets demand. This is the equilibrium.'],
+['Shifts','A frost destroys coffee crops, so supply falls and the price rises. A new craze for coffee raises demand, and the price rises too.'],
+['The invisible hand','In The Wealth of Nations (1776), Adam Smith argued that people pursuing their own interest through trade can, like an "invisible hand", produce results that serve society.']],
+check:[
+['When the price rises, the amount people buy usually…','Falls',['Rises','Stays the same','Doubles'],'This is the law of demand.'],
+['A frost destroys coffee crops. What happens to the price of coffee?','It rises',['It falls','It stays the same','It becomes zero'],'Less supply at the same demand pushes the price up.'],
+['What is the equilibrium price?','The price where supply equals demand',['The highest possible price','The price set by law','The price last year'],'There is no shortage and no surplus.'],
+['Who wrote The Wealth of Nations?','Adam Smith',['Karl Marx','David Ricardo','Milton Friedman'],'Published in 1776.']]},
+{id:'economics-3',title:'Money and the whole economy',see:'In Economics, scrub the income globe from 1820 to today.',steps:[
+['What money does','Money does three jobs: it is a medium of exchange (you can swap it for things), a unit of account (it measures value) and a store of value (you can save it).'],
+['Inflation','Inflation is a general rise in prices, so money buys less over time. Many central banks aim for about 2% a year.'],
+['GDP','Gross domestic product (GDP) is the total value of the goods and services a country produces in a year. GDP per person is a rough measure of average income.'],
+['Interest rates','Central banks, such as the US Federal Reserve and the Bank of England, set interest rates. Higher rates cool spending and inflation; lower rates encourage borrowing and spending.'],
+['Two famous views','John Maynard Keynes argued that in a slump governments can spend to boost demand. Milton Friedman argued that the amount of money in the economy matters most for inflation.']],
+check:[
+['What is inflation?','A general rise in prices',['A fall in prices','A rise in wages only','Printing coins'],'Money buys less as prices rise.'],
+['What does GDP measure?','The total value of goods and services a country produces',['The amount of money in banks','The number of people with jobs','A country\'s debt'],'Usually measured over a year.'],
+['To cool inflation, a central bank usually…','Raises interest rates',['Lowers interest rates','Prints more money','Cuts taxes'],'Borrowing becomes dearer, so spending slows.'],
+['Who argued that governments should spend more in a slump?','John Maynard Keynes',['Adam Smith','Milton Friedman','Friedrich Hayek'],'In The General Theory (1936).']]}],
+more:[
+['Which of these is NOT one of money\'s three jobs?','Making goods',['Medium of exchange','Unit of account','Store of value'],'Money helps trade but does not make goods.'],
+['A market with only one seller is called a…','Monopoly',['Competition','Recession','Subsidy'],'Mono means one.'],
+['Two quarters in a row of a shrinking economy is often called a…','Recession',['Boom','Bubble','Budget'],'A common rule of thumb.'],
+['A tax on imported goods is called a…','Tariff',['Subsidy','Dividend','Wage'],'Tariffs make imports dearer.'],
+['Who argued for free markets in The Road to Serfdom?','Friedrich Hayek',['John Maynard Keynes','Karl Marx','David Ricardo'],'Published in 1944.'],
+['Which central bank serves the United States?','The Federal Reserve',['The Bank of England','The European Central Bank','The World Bank'],'Often called the Fed.']]},
+
+{id:'politics',name:'Politics',bay:'Society',intro:'Power, government, the big political ideas and how we vote.',
+lessons:[
+{id:'politics-1',title:'Power and government',see:'In Politics, open Systems of government.',steps:[
+['What politics is','Politics is how groups make decisions and decide who holds power.'],
+['States and legitimacy','A state is a government with authority over a territory. Power is legitimate when people accept it as rightful.'],
+['Kinds of government','In a democracy, the people rule, usually by voting. In a monarchy, a king or queen is head of state. In an authoritarian state, one person or party rules without free elections.'],
+['Direct or representative','In ancient Athens, citizens voted on laws themselves: direct democracy. Most democracies today are representative: people elect others to decide for them.'],
+['Separation of powers','The legislature makes laws, the executive carries them out and the judiciary (the courts) interprets them. Montesquieu argued that keeping these apart protects liberty, with checks and balances between them.']],
+check:[
+['Democracy means…','Rule by the people',['Rule by one person','Rule by the rich','Rule by priests'],'From the Greek demos (people) and kratos (rule).'],
+['Which branch of government makes laws?','The legislature',['The executive','The judiciary','The army'],'A parliament or congress.'],
+['Who argued for the separation of powers?','Montesquieu',['Thomas Hobbes','Karl Marx','Plato'],'In The Spirit of the Laws (1748).'],
+['Ancient Athens was a…','Direct democracy',['Representative democracy','Monarchy','Theocracy'],'Citizens voted on laws themselves, though women and enslaved people could not.']]},
+{id:'politics-2',title:'Big political ideas',see:'In Politics, open Ideologies and compare liberalism, conservatism and socialism.',steps:[
+['The social contract','Thomas Hobbes, in Leviathan (1651), said that without government life would be "solitary, poor, nasty, brutish and short", so people agree to a strong ruler. John Locke said government exists to protect life, liberty and property, and can be replaced if it fails.'],
+['Liberalism','Liberalism puts individual rights and freedom first, with limited government and the rule of law.'],
+['Conservatism','Conservatism values tradition and prefers gradual change. Edmund Burke is often called its founder.'],
+['Socialism','Socialism favours shared or public ownership and less inequality. Karl Marx and Friedrich Engels wrote The Communist Manifesto in 1848.'],
+['Left and right','The terms left and right come from where people sat in France\'s National Assembly during the revolution of 1789.']],
+check:[
+['Who wrote Leviathan?','Thomas Hobbes',['John Locke','Jean-Jacques Rousseau','Edmund Burke'],'Published in 1651.'],
+['Who said government exists to protect life, liberty and property?','John Locke',['Thomas Hobbes','Karl Marx','Niccolò Machiavelli'],'His ideas shaped the American Declaration of Independence.'],
+['Who wrote The Communist Manifesto?','Karl Marx and Friedrich Engels',['Adam Smith','Vladimir Lenin','Edmund Burke'],'Published in 1848.'],
+['Where do the terms left and right come from?','Seating in France\'s National Assembly in 1789',['The British Parliament\'s two doors','Which hand people voted with','Two Greek philosophers'],'Supporters of the king sat on the right.']]},
+{id:'politics-3',title:'Rights and voting',see:'In Politics, open Landmarks in history and watch them appear on the globe.',steps:[
+['Magna Carta','In 1215, Magna Carta set out that even the king of England was under the law.'],
+['Written constitutions','The United States Constitution, written in 1787, is the oldest written national constitution still in use.'],
+['Human rights','The United Nations adopted the Universal Declaration of Human Rights in 1948.'],
+['Votes for women','In 1893, New Zealand became the first self-governing country to give women the vote in national elections.'],
+['Ways of voting','In first-past-the-post, the candidate with the most votes wins. In proportional representation, parties win seats in line with their share of the vote. In ranked voting, used in Australia, voters number the candidates in order.']],
+check:[
+['When was Magna Carta sealed?','1215',['1066','1492','1688'],'At Runnymede, by King John.'],
+['Which was the first self-governing country to give women the vote nationally?','New Zealand',['The United States','France','Britain'],'In 1893.'],
+['When was the Universal Declaration of Human Rights adopted?','1948',['1918','1789','2000'],'Eleanor Roosevelt chaired the committee that drafted it.'],
+['In proportional representation…','Seats match each party\'s share of the vote',['The single biggest party gets every seat','Only the leader is elected','Voters never choose parties'],'Many European countries use it.']]}],
+more:[
+['Who wrote The Prince?','Niccolò Machiavelli',['Thomas More','Plato','Thomas Hobbes'],'Written in 1513.'],
+['Who wrote The Social Contract (1762)?','Jean-Jacques Rousseau',['John Locke','Voltaire','Montesquieu'],'It opens: "Man is born free, and everywhere he is in chains."'],
+['Rule by a small group of powerful people is called…','Oligarchy',['Democracy','Monarchy','Anarchy'],'From the Greek for rule by the few.'],
+['A system with no government at all is called…','Anarchy',['Autocracy','Federalism','Theocracy'],'Anarchists argue people can organise without a state.'],
+['Who wrote A Theory of Justice (1971)?','John Rawls',['Robert Nozick','Isaiah Berlin','Hannah Arendt'],'It asks what rules we would choose behind a "veil of ignorance".'],
+['Which body interprets the law?','The judiciary',['The legislature','The executive','The police'],'The courts.']]}
+];
+
+// Quiz-only questions built from the thinkers data that LULL already holds, so the full quizzes for
+// Philosophy, Economics and Politics reach far beyond the lessons. Each entry: subject, data, noun.
+globalThis.lullCourseThinkers = [
+  ['philosophy', () => globalThis.lullPhilosophyThinkers, 'philosopher'],
+  ['economics', () => globalThis.lullEconomicsThinkers, 'economist'],
+  ['politics', () => globalThis.lullPoliticsThinkers, 'thinker']
+];
