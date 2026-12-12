@@ -1,0 +1,46 @@
+{
+  "about": "Editor's picks for Today (today.html), keyed by Cedent edition id. Any field left out is chosen automatically from that edition's Frameworks desk: the economist from the lead story's Prism focus, the philosopher from its Ethos lens, the politics idea from the story's words. Names must match LULL's libraries (economics-thinkers.js, philosophy-data.js, politics-thinkers.js, politics-ideas.js) or today-cards.js. A \"thread\" list, if given, replaces the automatic thread of the day: each step is {subject, title, text, station}.",
+  "editions": {
+    "no-5": {
+      "story": "margin-call",
+      "economist": "Douglass North",
+      "philosophers": [
+        "Michel Foucault",
+        "Thomas Hobbes"
+      ],
+      "politics": "Checks and balances",
+      "why": {
+        "Douglass North": "Will's pick for the Nvidia hearing: the formal rules (filings, disclosure) let the circle of AI financing be seen, but the informal rule that suppliers don't quietly fund their customers was never written down.",
+        "Michel Foucault": "A classified hearing is power deciding who gets to know what. Foucault's question for the day: who is watching whom, and who decides what goes on the record?",
+        "Thomas Hobbes": "Hobbes asked why we hand power to a sovereign at all. A hearing is the state checking whether a private giant has grown a power of its own.",
+        "Checks and balances": "Congress calling an industry to account is one branch of power checking a force none of the branches built."
+      },
+      "thread": [
+        {
+          "subject": "Economics",
+          "title": "Douglass North",
+          "text": "The written rules let the AI financing circle be seen; the unwritten one, that suppliers don't fund their own customers, never existed.",
+          "station": "economics"
+        },
+        {
+          "subject": "Philosophy",
+          "title": "Foucault on power",
+          "text": "A closed-door hearing decides who gets to know what. Power, for Foucault, is who watches and who keeps the record.",
+          "station": "philosophy"
+        },
+        {
+          "subject": "Physics",
+          "title": "Semiconductors",
+          "text": "Nvidia's chips are silicon doped with traces of other elements so each tiny switch conducts only when told to.",
+          "station": "physics"
+        },
+        {
+          "subject": "Geology",
+          "title": "Silicon and rare earths",
+          "text": "Chips begin as quartz sand refined to extreme purity; the magnets and electronics around them lean on rare earths mined in only a few countries.",
+          "station": "geology"
+        }
+      ]
+    }
+  }
+}
