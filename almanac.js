@@ -49,7 +49,7 @@
     const cs = getComputedStyle(document.documentElement), v = n => hex(cs.getPropertyValue(n) || '#888');
     pal = { bg: v('--obs-navy'), card: v('--obs-glass'), ink: v('--obs-ivory'), muted: v('--obs-peri'), text2: v('--obs-text-2'), accent: v('--obs-gold'), accent2: v('--obs-gold-2'),
       teal: v('--obs-teal-2'), line: v('--obs-line-2'), line3: v('--obs-line-3'), good: v('--obs-good'), bad: v('--obs-bad'),
-      light: document.documentElement.dataset.lullTheme === 'museum', serif: cs.getPropertyValue('--obs-serif'), sans: cs.getPropertyValue('--obs-sans'), mono: cs.getPropertyValue('--obs-mono') };
+      light: cs.getPropertyValue('--obs-scheme').trim() === 'light', serif: cs.getPropertyValue('--obs-serif'), sans: cs.getPropertyValue('--obs-sans'), mono: cs.getPropertyValue('--obs-mono') };
   }
   readPalette();
 

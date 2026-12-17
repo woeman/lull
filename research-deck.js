@@ -1176,7 +1176,13 @@ const lazyStations={
   philosophy:{name:'Philosophy',rail:'Philosophy',title:'Thinkers, questions and thought experiments',total:154,loading:'Downloading philosophers and questions.'},
   history:{name:'History',rail:'Society',title:'Empires and borders',total:48,loading:'Downloading historical maps.'},
   economics:{name:'Economics',rail:'Society',title:'Wealth, trade, markets and economists',total:140,loading:'Downloading income data, trade routes and economists.'},
-  politics:{name:'Politics',rail:'Society',title:'Thinkers, ideas and systems',total:290,loading:'Downloading political thinkers, ideas and landmarks.'}
+  politics:{name:'Politics',rail:'Society',title:'Thinkers, ideas and systems',total:290,loading:'Downloading political thinkers, ideas and landmarks.'},
+  wonders:{name:'Wonders',rail:'Arts & Culture',title:'Wonders of the World',total:42,loading:'Downloading the wonders of the world.'},
+  art:{name:'Art',rail:'Arts & Culture',title:'Artists, styles, columns and colour',total:125,loading:'Downloading artists and building styles.'},
+  music:{name:'Music',rail:'Arts & Culture',title:'Scales, chords, keys and musicians',total:136,loading:'Preparing the keyboard and downloading musicians.'},
+  literature:{name:'Literature',rail:'Arts & Culture',title:'Poems, books, characters and writers',total:120,loading:'Downloading poems, books and writers.'},
+  mythology:{name:'Mythology',rail:'Arts & Culture',title:'Religions, gods and great myths',total:102,loading:'Downloading religions, gods and myths.'},
+  film:{name:'Film',rail:'Arts & Culture',title:'Frame rates, shots, screen shapes and milestones',total:58,loading:'Downloading film history.'}
 };
 let stationSession=null,stationRequest=0,stationPending=null;
 function renderLazyStation(){

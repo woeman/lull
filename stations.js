@@ -22,6 +22,14 @@
       ['economics', 'Economics', 'Income, trade routes and 118 economists'],
       ['politics', 'Politics', 'Thinkers, ideologies and landmark documents']
     ]],
+    ['Arts & Culture', [
+      ['wonders', 'Wonders of the World', 'The ancient, new and natural wonders, side by side'],
+      ['art', 'Art & Architecture', 'Artists, building styles, columns and colour'],
+      ['music', 'Music', 'A playable keyboard, keys, musicians and instruments'],
+      ['literature', 'Literature & Poetry', 'Poems writing themselves, pop-up books, characters and writers’ desks'],
+      ['mythology', 'Mythology & Religion', 'Where faiths began, gods and great myths'],
+      ['film', 'Film', 'How films work, and the films that changed them']
+    ]],
     ['Language & Literature', [
       ['poetry', 'Poetry & Devices', 'A poem a day and the device it uses', null, 'today.html'],
       ['idioms', 'Idioms & Quotes', 'Where everyday sayings come from', null, 'today.html'],

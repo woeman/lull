@@ -377,9 +377,9 @@ try {
       }
       return { subjects: lullCourses.length, bad, all: lullLearn.poolSize('all') };
     });
-    check(shape.subjects === 12 && !shape.bad.length, 'twelve subjects of well-formed lessons' + (shape.bad.length ? ': ' + shape.bad.slice(0, 3).join('; ') : ''));
+    check(shape.subjects >= 12 && !shape.bad.length, 'every subject has well-formed lessons' + (shape.bad.length ? ': ' + shape.bad.slice(0, 3).join('; ') : ''));
     check(shape.all > 200, 'the all-subjects quiz has ' + shape.all + ' questions');
-    check(await page.locator('a.subject').count() === 12, 'Learn lists all twelve subjects');
+    check(await page.locator('a.subject').count() === await page.evaluate('lullCourses.length'), 'Learn lists every subject');
     await page.click('a.subject-anatomy'); await page.click('text=Start the first lesson');
     const steps = await page.evaluate(() => lullCourses[0].lessons[0].steps.length);
     for (let i = 0; i < steps; i++) await page.click('.p-foot .btn.primary');
@@ -438,7 +438,7 @@ try {
     await page.locator('#quiz .alm-opts button').first().click();
     check(await page.locator('#quiz .alm-opts button.right').count() === 1, 'a practice answer is marked');
     await page.goto(base + '/stations.html', { waitUntil: 'load' });
-    check(await page.locator('.station-tile[href^="index.html#"]').count() === 12, 'Stations lists all twelve stations');
+    check(await page.locator('.station-tile[href^="index.html#"]').count() >= 12, 'Stations lists every station');
     check(await page.locator('.station-tile[href="index.html#physics"] .station-pips i.on').count() === 2, 'station dots show lessons done');
     await page.goto(base + '/profile.html', { waitUntil: 'load' });
     check(await page.textContent('.prof-weak') .then(t => /Physics · 73%/.test(t)), 'Profile lists Physics to revisit at 73%');
@@ -452,6 +452,13 @@ try {
     await page.goto(base + '/home.html', { waitUntil: 'load' });
     check(await page.evaluate(() => document.documentElement.dataset.lullTheme) === 'museum', 'Home keeps the theme after a reload');
     check(await page.locator('.obs-theme-menu').isHidden(), 'the theme menu starts closed');
+    const themes = await page.evaluate(() => lullObservatory.themes.map(t => t.id));
+    for (const id of themes) {
+      await page.evaluate(id => lullObservatory.setTheme(id), id);
+      await page.waitForFunction(() => [...document.querySelectorAll('img[data-art]')].every(i => i.complete), null, { timeout: 10000 }).catch(() => {});
+      const ok = await page.evaluate(() => [...document.querySelectorAll('img[data-art]:not([loading=lazy])')].every(i => i.naturalWidth > 0 && !i.hidden));
+      check(ok, 'theme ' + id + ' shows its globe and icons');
+    }
     check(errors.length === 0, 'no script errors on Home, Stations or Profile' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }

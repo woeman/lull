@@ -6,7 +6,7 @@
 (() => {
   'use strict';
   const COURSES = globalThis.lullCourses || [];
-  const BAYS = ['Life', 'Matter & Energy', 'Earth & Space', 'Reason', 'Society'];
+  const BAYS = ['Life', 'Matter & Energy', 'Earth & Space', 'Reason', 'Society', 'Arts & Culture'];
   const KEY = 'lull.learn';
   const $ = s => document.querySelector(s);
   const main = $('#main'), player = $('.player');
