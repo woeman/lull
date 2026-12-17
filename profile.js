@@ -9,11 +9,11 @@
 // supplies totals and navigation through connect().
 globalThis.lullProfile=(()=>{
   const KEY='lull.profile',RECENT=8,IDLE=120000,TICK=15000;
-  const stations=['anatomy','chemistry','geography','physics','astronomy','geology','biology','mathematics','history','economics','politics','philosophy','wonders','art','music'];
-  const stationNames={anatomy:'Anatomy',chemistry:'Chemistry',geography:'Geography',physics:'Physics',astronomy:'Astronomy',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',economics:'Economics',politics:'Politics',philosophy:'Philosophy',wonders:'Wonders of the World',art:'Art & Architecture',music:'Music'};
-  const kinds={anatomy:'Structure',element:'Element',place:'Place',lab:'Instrument',astronomy:'Sky object',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',economics:'Economics',politics:'Politics',philosophy:'Philosophy',wonders:'Wonder',art:'Art',music:'Music',filed:'Investigation filed'};
-  const blank=()=>({version:1,name:'',started:new Date().toISOString(),days:[],time:{anatomy:0,chemistry:0,geography:0,physics:0,astronomy:0,geology:0,biology:0,mathematics:0,history:0,economics:0,politics:0,philosophy:0,wonders:0,art:0,music:0},
-    anatomy:[],element:[],place:[],lab:[],astronomy:[],geology:[],biology:[],mathematics:[],history:[],economics:[],politics:[],philosophy:[],wonders:[],art:[],music:[],filed:[],flags:{answered:0,correct:0,streak:0,best:0,known:[]},recent:[]});
+  const stations=['anatomy','chemistry','geography','physics','astronomy','geology','biology','mathematics','history','economics','politics','philosophy','wonders','art','music','literature','mythology','film'];
+  const stationNames={anatomy:'Anatomy',chemistry:'Chemistry',geography:'Geography',physics:'Physics',astronomy:'Astronomy',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',economics:'Economics',politics:'Politics',philosophy:'Philosophy',wonders:'Wonders of the World',art:'Art & Architecture',music:'Music',literature:'Literature & Poetry',mythology:'Mythology & Religion',film:'Film'};
+  const kinds={anatomy:'Structure',element:'Element',place:'Place',lab:'Instrument',astronomy:'Sky object',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',economics:'Economics',politics:'Politics',philosophy:'Philosophy',wonders:'Wonder',art:'Art',music:'Music',literature:'Literature',mythology:'Myth',film:'Film',filed:'Investigation filed'};
+  const blank=()=>({version:1,name:'',started:new Date().toISOString(),days:[],time:{anatomy:0,chemistry:0,geography:0,physics:0,astronomy:0,geology:0,biology:0,mathematics:0,history:0,economics:0,politics:0,philosophy:0,wonders:0,art:0,music:0,literature:0,mythology:0,film:0},
+    anatomy:[],element:[],place:[],lab:[],astronomy:[],geology:[],biology:[],mathematics:[],history:[],economics:[],politics:[],philosophy:[],wonders:[],art:[],music:[],literature:[],mythology:[],film:[],filed:[],flags:{answered:0,correct:0,streak:0,best:0,known:[]},recent:[]});
   let deck=null,station='',lastInput=0,saveTimer=0,stored=true;
   const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
   const strings=list=>Array.isArray(list)?[...new Set(list.filter(v=>typeof v==='string'))]:[];
@@ -24,7 +24,7 @@ globalThis.lullProfile=(()=>{
     if(!old||typeof old!=='object')return p;
     if(typeof old.name==='string')p.name=old.name.slice(0,60);
     if(typeof old.started==='string'&&!isNaN(Date.parse(old.started)))p.started=old.started;
-    for(const k of ['days','anatomy','element','place','lab','astronomy','geology','biology','mathematics','history','economics','politics','philosophy','wonders','art','music','filed'])p[k]=strings(old[k]);
+    for(const k of ['days','anatomy','element','place','lab','astronomy','geology','biology','mathematics','history','economics','politics','philosophy','wonders','art','music','literature','mythology','film','filed'])p[k]=strings(old[k]);
     for(const s of stations)if(Number.isFinite(old.time?.[s])&&old.time[s]>0)p.time[s]=old.time[s];
     const f=old.flags||{};
     for(const k of ['answered','correct','streak','best'])if(Number.isInteger(f[k])&&f[k]>0)p.flags[k]=f[k];
@@ -157,7 +157,10 @@ globalThis.lullProfile=(()=>{
       meter('Politics · thinkers, ideologies, ideas, systems and landmarks explored',p.politics.length,t.politics,'Time here: '+duration(p.time.politics)),
       meter('Wonders of the World · wonders explored',p.wonders.length,t.wonders,'Time here: '+duration(p.time.wonders)),
       meter('Art & Architecture · artists, styles, building parts and colour harmonies explored',p.art.length,t.art,'Time here: '+duration(p.time.art)),
-      meter('Music · scales, chords, keys, musicians and instruments explored',p.music.length,t.music,'Time here: '+duration(p.time.music))
+      meter('Music · scales, chords, keys, musicians and instruments explored',p.music.length,t.music,'Time here: '+duration(p.time.music)),
+      meter('Literature & Poetry · poems, books, characters and writers’ desks explored',p.literature.length,t.literature,'Time here: '+duration(p.time.literature)),
+      meter('Mythology & Religion · religions, gods and myths explored',p.mythology.length,t.mythology,'Time here: '+duration(p.time.mythology)),
+      meter('Film · frame rates, shots and films explored',p.film.length,t.film,'Time here: '+duration(p.time.film))
     );
     body.append(st);
 
