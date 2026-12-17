@@ -717,6 +717,58 @@ more:[
 ['What is a metaphor?','Saying one thing is another',['A comparison using “like”','A pair of rhyming lines','A long story poem'],'“Hope is the thing with feathers.”'],
 ['Who wrote The Tyger?','William Blake',['William Wordsworth','John Keats','Lord Byron'],'“Tyger Tyger, burning bright.”'],
 ['How many syllables does an English haiku usually have?','17 (5, 7, 5)',['14','10','20'],'Based on Japanese sound units.']]}
+,
+{id:'mythology',name:'Mythology & Religion',bay:'Arts & Culture',intro:'Where the world’s religions began, what they teach, and the gods and myths of the ancient world.',
+lessons:[
+{id:'mythology-1',title:'The world’s great religions',see:'In Mythology & Religion, open Where religions began and choose each religion to see where it spread.',steps:[
+['Abrahamic religions','Judaism, Christianity and Islam all trace their story back to Abraham, and all teach that there is one God. Judaism is the oldest of the three.'],
+['Christianity and Islam','Christianity began with Jesus in Judea about AD 30 and is the largest religion, with about 2.3 billion followers. Islam began with the Prophet Muhammad in Mecca in AD 610 and has about 2 billion.'],
+['Religions from India','Hinduism has no single founder and roots about 3,500 years old. Buddhism (the Buddha), Jainism (Mahavira) and Sikhism (Guru Nanak) also began in India.'],
+['Karma and rebirth','Hindus, Buddhists, Jains and Sikhs share the idea that actions have consequences (karma) and, in most of these faiths, that the soul or self is reborn.'],
+['China and Japan','Confucianism teaches respect, learning and good government. Taoism teaches living in harmony with the Tao, “the Way”. Shinto, in Japan, honours kami, spirits in nature.'],
+['Places of worship','Jews meet in synagogues, Christians in churches, Muslims in mosques, Hindus in temples (mandirs), Sikhs in gurdwaras, and Shinto followers at shrines.']],
+check:[
+['Which is the largest religion in the world?','Christianity',['Islam','Hinduism','Buddhism'],'About 2.3 billion followers.'],
+['Where did Islam begin?','Mecca',['Jerusalem','Baghdad','Cairo'],'In AD 610, with the Prophet Muhammad.'],
+['Who founded Sikhism?','Guru Nanak',['Mahavira','The Buddha','Confucius'],'In Punjab, about AD 1500.'],
+['What is a Sikh place of worship called?','A gurdwara',['A synagogue','A mandir','A pagoda'],'Every gurdwara has a free kitchen, the langar.']]},
+{id:'mythology-2',title:'Gods of the ancient world',see:'In Mythology & Religion, open Gods and goddesses and compare the columns.',steps:[
+['Pantheons','A pantheon is all the gods of one people. Many ancient peoples believed in many gods, each in charge of part of the world, such as the sea or the harvest.'],
+['Greek gods','The twelve Olympians lived on Mount Olympus, led by Zeus, god of the sky. His brothers Poseidon and Hades ruled the sea and the underworld.'],
+['Roman gods','The Romans matched their gods to the Greek ones: Zeus became Jupiter, Hera Juno, Poseidon Neptune and Athena Minerva. Our planets are named after them.'],
+['Norse gods','The Norse gods lived in Asgard. Odin was the wise chief, Thor fought giants with his hammer, and Loki caused trouble. Wednesday, Thursday and Friday are named after them.'],
+['Egyptian gods','Many Egyptian gods had animal heads: Horus a falcon, Anubis a jackal, Thoth an ibis. Ra was the sun, and Osiris judged the dead.'],
+['Hindu gods','Brahma creates, Vishnu preserves and Shiva destroys so the world can be renewed. Ganesha, with an elephant’s head, removes obstacles.']],
+check:[
+['Who was the Greek king of the gods?','Zeus',['Apollo','Poseidon','Hermes'],'He threw thunderbolts from Mount Olympus.'],
+['Which day of the week is named after Thor?','Thursday',['Tuesday','Wednesday','Saturday'],'Thor’s day.'],
+['Which Egyptian god had the head of a jackal?','Anubis',['Horus','Thoth','Ra'],'He watched over mummification.'],
+['In Hinduism, which god is the preserver?','Vishnu',['Brahma','Shiva','Ganesha'],'He comes to earth in avatars such as Rama and Krishna.']]},
+{id:'mythology-3',title:'Great myths',see:'In Mythology & Religion, open Great myths and read the flood stories side by side.',steps:[
+['What is a myth?','A myth is a traditional story, often about gods or heroes, that explains how the world came to be, or why things are as they are.'],
+['Creation stories','Almost every culture tells how the world began. In Norse myth it is made from the body of a giant, Ymir; in Chinese myth Pangu pushes the sky and earth apart.'],
+['Flood stories','Many peoples told of a great flood: Utnapishtim in Mesopotamia, Noah in the Hebrew Bible, Manu in India and Deucalion in Greece.'],
+['Heroes','Heroes go on quests and face monsters. The Epic of Gilgamesh, from ancient Mesopotamia, is the oldest great story we have. Heracles performed twelve labours.'],
+['Explaining nature','Myths explained nature. The Greeks said winter came because Demeter grieved while her daughter Persephone was in the underworld.'],
+['Tricksters','Tricksters are clever, mischievous figures who break the rules, such as Loki, Anansi the spider from West Africa and Coyote in Native American stories.']],
+check:[
+['Which is the oldest great story we have?','The Epic of Gilgamesh',['The Odyssey','The Ramayana','Beowulf'],'From ancient Mesopotamia.'],
+['How did Theseus find his way out of the Labyrinth?','With a thread from Ariadne',['By following the stars','With a map from Daedalus','On a flying horse'],'He killed the Minotaur first.'],
+['In Greek myth, why is there winter?','Demeter grieves while Persephone is in the underworld',['Zeus is angry','The sun god rests','Poseidon floods the land'],'Persephone ate pomegranate seeds there.'],
+['Anansi the spider comes from the stories of…','West Africa',['Japan','Scandinavia','Mexico'],'The Akan people of Ghana.']]}],
+more:[
+['How many pillars of Islam are there?','Five',['Three','Seven','Ten'],'Faith, prayer, giving, fasting and pilgrimage.'],
+['What are the Four Noble Truths part of?','Buddhism',['Hinduism','Jainism','Taoism'],'Taught by the Buddha.'],
+['What does ahimsa mean?','Not harming living things',['Prayer five times a day','Rebirth','The way of nature'],'At the heart of Jainism.'],
+['What is the holy book of Sikhism?','The Guru Granth Sahib',['The Avesta','The Analects','The Vedas'],'Treated as the living Guru.'],
+['Which god is the Roman version of Poseidon?','Neptune',['Mars','Mercury','Vulcan'],'Ruler of the sea.'],
+['Which Norse god gave an eye for wisdom?','Odin',['Thor','Tyr','Loki'],'He drank from the well of wisdom.'],
+['What did Ma’at’s feather weigh against?','A dead person’s heart',['The pharaoh’s crown','The Nile flood','The sun'],'A light heart passed into the afterlife.'],
+['Who is Hanuman?','The monkey god who helps Rama',['The elephant-headed god','The goddess of wealth','The demon king of Lanka'],'He leapt the sea to Lanka.'],
+['What is Ragnarök?','The final battle of the Norse gods',['The Norse world tree','Thor’s hammer','The hall of dead warriors'],'A new world rises afterwards.'],
+['Which religion honours kami?','Shinto',['Taoism','Confucianism','Buddhism'],'Spirits found in nature.'],
+['Which religion began in ancient Iran with the prophet Zarathustra?','Zoroastrianism',['Bahá’í Faith','Manichaeism','Mithraism'],'Its sacred text is the Avesta.'],
+['Who made the world from Tiamat’s body in Babylonian myth?','Marduk',['Enki','Gilgamesh','Anu'],'Told in the Enuma Elish.']]}
 
 ];
 

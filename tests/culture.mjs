@@ -128,6 +128,30 @@ try {
       await ctx.close();
     }
   }
+  { // Mythology & Religion: religions on the globe and timeline, gods and myths boards.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'mythology', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'mythology opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('select[data-religion]', { label: 'Sikhism' }); await page.waitForTimeout(300);
+      check(/Guru Nanak/.test(await info(page)) && /Gurdwara/.test(await info(page)) && /Canada/.test(await info(page)), 'Sikhism shows its founder, gurdwara and spread' + query);
+      await page.click('[data-family="1"]'); await page.waitForTimeout(300);
+      check(await page.locator('select[data-religion] option').count() === 4, 'the From India filter lists four religions' + query);
+      await page.click('[data-mythology="timeline"]'); await page.waitForTimeout(900);
+      const box = await page.locator('canvas.station-view').boundingBox();
+      await page.mouse.click(box.x + box.width * .6, box.y + 44 + 4); await page.waitForTimeout(300);
+      check(/^Hinduism/.test(await page.locator('#dossier .astro-name').innerText()), 'the top row of the India timeline is Hinduism' + query);
+      await page.click('[data-mythology="gods"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Thor' }); await page.waitForTimeout(300);
+      check(/Mjölnir/.test(await info(page)) && /Norse/.test(await info(page)), 'Thor’s card names his hammer' + query);
+      await page.click('[data-mythology="myths"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Manu and the fish' }); await page.waitForTimeout(300);
+      check(/Matsya/.test(await info(page)) && /Great floods/i.test(await info(page)), 'Manu’s flood myth names Matsya' + query);
+      check(await page.evaluate('lullProfile.data.mythology.length') >= 4, 'mythology progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Mythology' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
 } finally {
   await browser.close(); server.close();
 }
