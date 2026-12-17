@@ -103,6 +103,31 @@ try {
       await ctx.close();
     }
   }
+  { // Literature & Poetry: living manuscript, pop-up books, character constellations, writers' desks.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'literature', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'literature opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      check(/Rhyme scheme/i.test(await info(page)) && /A B A B/.test(await info(page)) && /Rhyming couplet/.test(await info(page)), 'Sonnet 18 shows its rhyme scheme and notes' + query);
+      await page.click('[data-now]'); await page.waitForTimeout(300);
+      await page.selectOption('select[data-text]', { label: 'The old pond · Matsuo Bashō' }); await page.waitForTimeout(300);
+      check(/Haiku/i.test(await info(page)), 'the old pond is a haiku' + query);
+      await page.click('[data-literature="popup"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-book]', { label: 'The Tale of Genji · Murasaki Shikibu' }); await page.waitForTimeout(1500);
+      check(/first novel/.test(await info(page)), 'the Genji pop-up calls it the first novel' + query);
+      await page.click('[data-literature="constellation"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-cast]', { label: 'Macbeth · William Shakespeare' }); await page.waitForTimeout(300);
+      check(/Married to Lady Macbeth/.test(await info(page)), 'Macbeth is linked to Lady Macbeth' + query);
+      await page.click('[data-literature="desk"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-desk]', await page.locator('select[data-desk] option', { hasText: 'Emily Dickinson' }).getAttribute('value'));
+      await page.waitForTimeout(300);
+      await page.locator('#dossier .tunnel-links button', { hasText: 'Herbarium' }).click(); await page.waitForTimeout(300);
+      check(/400 plants/.test(await info(page)), 'Dickinson’s desk shows her herbarium' + query);
+      check(await page.evaluate('lullProfile.data.literature.length') >= 5, 'literature progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Literature' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
 } finally {
   await browser.close(); server.close();
 }

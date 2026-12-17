@@ -1179,7 +1179,8 @@ const lazyStations={
   politics:{name:'Politics',rail:'Society',title:'Thinkers, ideas and systems',total:290,loading:'Downloading political thinkers, ideas and landmarks.'},
   wonders:{name:'Wonders',rail:'Arts & Culture',title:'Wonders of the World',total:42,loading:'Downloading the wonders of the world.'},
   art:{name:'Art',rail:'Arts & Culture',title:'Artists, styles, columns and colour',total:125,loading:'Downloading artists and building styles.'},
-  music:{name:'Music',rail:'Arts & Culture',title:'Scales, chords, keys and musicians',total:136,loading:'Preparing the keyboard and downloading musicians.'}
+  music:{name:'Music',rail:'Arts & Culture',title:'Scales, chords, keys and musicians',total:136,loading:'Preparing the keyboard and downloading musicians.'},
+  literature:{name:'Literature',rail:'Arts & Culture',title:'Poems, books, characters and writers',total:120,loading:'Downloading poems, books and writers.'}
 };
 let stationSession=null,stationRequest=0,stationPending=null;
 function renderLazyStation(){

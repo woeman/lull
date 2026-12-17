@@ -665,6 +665,58 @@ more:[
 ['How many lines does a music staff have?','Five',['Four','Six','Seven'],'Notes sit on the lines and in the spaces.'],
 ['What is the relative minor of C major?','A minor',['C minor','E minor','G minor'],'It uses the same notes, starting on A.'],
 ['Which Indian musician taught George Harrison the sitar?','Ravi Shankar',['Zakir Hussain','A. R. Rahman','Tyagaraja'],'In the 1960s.']]}
+,
+{id:'literature',name:'Literature & Poetry',bay:'Arts & Culture',intro:'How poems and stories work, and the great books and writers behind them.',
+lessons:[
+{id:'literature-1',title:'How a poem works',see:'In Literature & Poetry, open the Living manuscript and watch Sonnet 18 write itself, then tap the margin notes.',steps:[
+['Lines and stanzas','A poem is written in lines rather than sentences running across the page. A group of lines is a stanza, a little like a paragraph.'],
+['Rhythm and metre','Metre is the beat of a line. Shakespeare’s sonnets use iambic pentameter: five pairs of syllables, each going da-DUM, as in “Shall I compare thee to a summer’s day?”'],
+['Rhyme scheme','We label rhymes with letters. In ABAB the first and third lines rhyme, and so do the second and fourth. A rhyming couplet is two lines in a row that rhyme.'],
+['The sonnet','A sonnet has fourteen lines. A Shakespearean sonnet rhymes ABAB CDCD EFEF GG, so its last two lines snap shut like a lid.'],
+['Imagery and simile','Imagery paints a picture in the reader’s mind. A simile compares using “like” or “as” (“lonely as a cloud”); a metaphor says one thing is another (“Hope is the thing with feathers”).'],
+['Haiku','A Japanese haiku is tiny: in Japanese it has 5, 7 and 5 sound units. It usually captures one moment in nature, often with a hint of the season.']],
+check:[
+['How many lines does a sonnet have?','Fourteen',['Ten','Twelve','Sixteen'],'Shakespeare wrote 154 of them.'],
+['In the rhyme scheme ABAB, which lines rhyme with the first line?','The third',['The second','The fourth','None'],'Lines with the same letter rhyme.'],
+['“Lonely as a cloud” is an example of…','A simile',['A metaphor','A rhyme','A stanza'],'It compares with “as”.'],
+['What is the beat of iambic pentameter?','Five da-DUM pairs per line',['Three beats per line','Every word stressed','No fixed beat'],'Penta means five.']]},
+{id:'literature-2',title:'Stories and the people in them',see:'In Literature & Poetry, open Character constellations and choose Hamlet, then tap a character.',steps:[
+['Plot','The plot is the chain of events in a story. Many follow a shape: a beginning that sets things up, rising trouble, a climax, and a resolution.'],
+['Characters','The protagonist is the main character. An antagonist works against them. Minor characters help, hinder or show us another side of the hero.'],
+['Relationships','Stories are driven by how characters are linked: family, love, rivalry, loyalty and betrayal. In Hamlet, Claudius has killed Hamlet’s father and married his mother.'],
+['Narrator','A first-person narrator says “I” and is a character (Pip in Great Expectations). A third-person narrator stands outside the story (Pride and Prejudice).'],
+['Tragedy and comedy','A tragedy ends in disaster for the hero, often because of their own flaw, as with Macbeth’s ambition. A comedy ends happily, often with a wedding.'],
+['Theme','The theme is the big idea a story explores, such as ambition, revenge, love or growing up. The same theme can appear in books thousands of years apart.']],
+check:[
+['What is the main character of a story called?','The protagonist',['The antagonist','The narrator','The author'],'The antagonist works against them.'],
+['A story told by a character who says “I” has…','A first-person narrator',['A third-person narrator','No narrator','Two narrators'],'Like Pip in Great Expectations.'],
+['What flaw drives Macbeth to disaster?','Ambition',['Laziness','Jealousy','Shyness'],'Spurred on by Lady Macbeth.'],
+['Which kind of play usually ends with a wedding?','A comedy',['A tragedy','A history','An epic'],'Tragedies end in disaster.']]},
+{id:'literature-3',title:'Great books and their writers',see:'In Literature & Poetry, open the Pop-up books, then visit the Writers’ desks.',steps:[
+['Epics','The oldest stories were epics, long poems about heroes, first passed on by speaking. Homer’s Odyssey follows Odysseus on his ten-year voyage home from Troy.'],
+['The first novel','The Tale of Genji, written around 1010 by Murasaki Shikibu, a lady at the Japanese court, is often called the world’s first novel.'],
+['Shakespeare','William Shakespeare wrote about 39 plays and 154 sonnets around 1590 to 1613, and added hundreds of words and phrases to English.'],
+['The novel grows','In the 1700s and 1800s the novel became the great popular form. Jane Austen wrote sharp comedies of manners; Charles Dickens published in monthly parts.'],
+['Writers at work','Most great books were written by hand with a quill or pen. Emily Dickinson wrote nearly 1,800 poems, but fewer than a dozen were printed in her life.'],
+['Modern writing','In the 1900s writers tried new ways to tell stories. Ernest Hemingway used short, plain sentences; others followed the flow of a character’s thoughts.']],
+check:[
+['Which work is often called the world’s first novel?','The Tale of Genji',['Don Quixote','The Odyssey','Pride and Prejudice'],'Written around 1010.'],
+['Who is the hero of the Odyssey?','Odysseus',['Achilles','Hector','Aeneas'],'He sails home from the Trojan War.'],
+['How many sonnets did Shakespeare write?','154',['14','39','400'],'And about 39 plays.'],
+['Who wrote Pride and Prejudice?','Jane Austen',['Charlotte Brontë','George Eliot','Mary Shelley'],'Published in 1813.']]}],
+more:[
+['Who wrote Don Quixote?','Miguel de Cervantes',['Lope de Vega','Dante Alighieri','Gabriel García Márquez'],'Published in two parts, 1605 and 1615.'],
+['Who wrote Frankenstein?','Mary Shelley',['Bram Stoker','Emily Brontë','Jane Austen'],'She began it aged 18.'],
+['Which book begins “Call me Ishmael”?','Moby-Dick',['Treasure Island','Robinson Crusoe','The Old Man and the Sea'],'Herman Melville, 1851.'],
+['Which book begins “It was the best of times, it was the worst of times”?','A Tale of Two Cities',['Great Expectations','Oliver Twist','Bleak House'],'Dickens, 1859.'],
+['Who wrote War and Peace?','Leo Tolstoy',['Fyodor Dostoevsky','Anton Chekhov','Ivan Turgenev'],'Set during Napoleon’s invasion of Russia.'],
+['What is an epic?','A long poem about heroic deeds',['A short funny poem','A play in five acts','A diary'],'Like the Odyssey or Gilgamesh.'],
+['Which Chinese poet wrote Quiet Night Thought?','Li Bai',['Du Fu','Confucius','Wang Wei'],'A Tang dynasty poet of the 700s.'],
+['Who wrote the haiku about an old pond and a frog?','Matsuo Bashō',['Murasaki Shikibu','Yosa Buson','Kobayashi Issa'],'In 1686.'],
+['In Romeo and Juliet, which families are feuding?','The Montagues and the Capulets',['The Bennets and the Darcys','The Lancasters and the Yorks','The Medici and the Borgias'],'Romeo is a Montague, Juliet a Capulet.'],
+['What is a metaphor?','Saying one thing is another',['A comparison using “like”','A pair of rhyming lines','A long story poem'],'“Hope is the thing with feathers.”'],
+['Who wrote The Tyger?','William Blake',['William Wordsworth','John Keats','Lord Byron'],'“Tyger Tyger, burning bright.”'],
+['How many syllables does an English haiku usually have?','17 (5, 7, 5)',['14','10','20'],'Based on Japanese sound units.']]}
 
 ];
 

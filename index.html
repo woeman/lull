@@ -68,10 +68,11 @@ if(v!=='illustrated'){document.documentElement.dataset.view='plain';document.tit
       <button role="tab" aria-describedby="bay-society" id="tab-politics" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="politics"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M4 18h16M5 18V10m4 8v-8m6 8v-8m4 8v-8"/><path d="M3 10h18L12 4Z" opacity=".7"/></svg>Politics</button>
     </div></div>
     <div class="bay-break" role="none"></div>
-    <div class="tab-bay" role="none" data-bay="culture" style="--bay-size:3"><span class="bay-label" id="bay-culture" aria-hidden="true">Arts &amp; Culture</span><div class="bay-tabs" role="none">
+    <div class="tab-bay" role="none" data-bay="culture" style="--bay-size:4"><span class="bay-label" id="bay-culture" aria-hidden="true">Arts &amp; Culture</span><div class="bay-tabs" role="none">
       <button role="tab" aria-describedby="bay-culture" id="tab-wonders" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="wonders"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M4 21l8-15 8 15"/><path d="m8 13.5 4 2 4-2M6.2 17.5 12 20l5.8-2.5" opacity=".7"/><circle cx="19" cy="5" r="2"/></svg>Wonders</button>
       <button role="tab" aria-describedby="bay-culture" id="tab-art" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="art"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>Art</button>
       <button role="tab" aria-describedby="bay-culture" id="tab-music" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="music"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Music</button>
+      <button role="tab" aria-describedby="bay-culture" id="tab-literature" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="literature"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 .5 2-2 5-2 8-.5v14c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5Z"/><path d="M12 5.5v14" opacity=".7"/></svg>Literature</button>
     </div></div>
   </div>
 <button class="display-toggle" type="button" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg><span>Fullscreen</span></button></div>
@@ -168,6 +169,11 @@ const lullDataGroups={
     'music-data.js?v=18e72fa6c3f5',
     'music.js?v=22a4ba679a88'
   ],
+  literature:[
+    'station-gl.js?v=85ccab4ac450',
+    'literature-data.js?v=54d01d765ace',
+    'literature.js?v=3f839b688794'
+  ],
   boundaries:[
     'boundaries-1.js?v=c5425356ad61',
     'boundaries-2.js?v=17b94a2eaaff',
@@ -190,10 +196,10 @@ function loadDataGroup(name){
 </script>
 <script src="flags-and-profiles.js?v=9b7040c88ac2"></script>
 <script src="human-atlas.js?v=675fa6a9869c"></script>
-<script src="profile.js?v=04fd55e2a219"></script>
-<script src="plain-view.js?v=8f6197111125"></script>
+<script src="profile.js?v=b82fecbce068"></script>
+<script src="plain-view.js?v=a5bfeea6be91"></script>
 <script src="mass-spec.js?v=3f5faaaf5158"></script>
-<script src="research-deck.js?v=30ac13177d9b"></script>
+<script src="research-deck.js?v=aee7886b106b"></script>
 <script>
 // Offline support: the service worker keeps a copy of every file the deck has loaded.
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
