@@ -104,7 +104,7 @@
 
   // Under the station bar: a link to this station's lessons, and on phones the
   // chosen station is kept in view in the sideways-scrolling bar.
-  const subjectNames = { anatomy: 'Anatomy', biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics', geography: 'Geography', geology: 'Geology', astronomy: 'Astronomy', mathematics: 'Mathematics', philosophy: 'Philosophy', history: 'History', economics: 'Economics', politics: 'Politics' };
+  const subjectNames = { anatomy: 'Anatomy', biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics', geography: 'Geography', geology: 'Geology', astronomy: 'Astronomy', mathematics: 'Mathematics', philosophy: 'Philosophy', history: 'History', economics: 'Economics', politics: 'Politics', wonders: 'Wonders of the World', art: 'Art & Architecture', music: 'Music', literature: 'Literature & Poetry', mythology: 'Mythology & Religion', film: 'Film' };
   function installLearnStrip() {
     const head = document.querySelector('.console-head'), tabs = head?.querySelector('.tabs');
     if (!head || !tabs) return;

@@ -377,9 +377,9 @@ try {
       }
       return { subjects: lullCourses.length, bad, all: lullLearn.poolSize('all') };
     });
-    check(shape.subjects === 12 && !shape.bad.length, 'twelve subjects of well-formed lessons' + (shape.bad.length ? ': ' + shape.bad.slice(0, 3).join('; ') : ''));
+    check(shape.subjects >= 12 && !shape.bad.length, 'every subject has well-formed lessons' + (shape.bad.length ? ': ' + shape.bad.slice(0, 3).join('; ') : ''));
     check(shape.all > 200, 'the all-subjects quiz has ' + shape.all + ' questions');
-    check(await page.locator('a.subject').count() === 12, 'Learn lists all twelve subjects');
+    check(await page.locator('a.subject').count() === await page.evaluate('lullCourses.length'), 'Learn lists every subject');
     await page.click('a.subject-anatomy'); await page.click('text=Start the first lesson');
     const steps = await page.evaluate(() => lullCourses[0].lessons[0].steps.length);
     for (let i = 0; i < steps; i++) await page.click('.p-foot .btn.primary');
@@ -431,7 +431,7 @@ try {
     await page.click('.obs-switch button[data-show=figure]');
     check(await page.getAttribute('.hero-art', 'href') === 'index.html#anatomy', 'the figure opens Anatomy');
     await page.goto(base + '/stations.html', { waitUntil: 'load' });
-    check(await page.locator('.station-tile[href^="index.html#"]').count() === 12, 'Stations lists all twelve stations');
+    check(await page.locator('.station-tile[href^="index.html#"]').count() >= 12, 'Stations lists every station');
     check(await page.locator('.station-tile[href="index.html#physics"] .station-pips i.on').count() === 2, 'station dots show lessons done');
     await page.goto(base + '/profile.html', { waitUntil: 'load' });
     check(await page.textContent('.prof-weak') .then(t => /Physics · 73%/.test(t)), 'Profile lists Physics to revisit at 73%');
