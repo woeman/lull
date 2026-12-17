@@ -673,3 +673,6 @@ html[data-quiet=plain] body>.ship>header>*:not(a):not(button){opacity:.45}
 .tunnel-steps button:disabled{opacity:.4}
 .astro-record input[type=search]{width:100%;min-height:40px;padding:6px 10px;font:14px var(--panel-mono),monospace;color:#e8f6ef;background:#0b1714;border:1px solid #937c5573;border-radius:4px}
 .station-zoom[hidden]{display:none}
+/* The Play button that opens quick-fire games in the original stations (play-tab.js). */
+.controls .play-tab{border-color:rgba(212,175,106,.7);}
+.controls .play-tab::before{content:"▶ ";color:#d4af6a;}

@@ -122,7 +122,7 @@ globalThis.lullActivity=function(key,games,{api,intro}){
       // Feedback.
       if(S.picked!==null){
         const right=S.picked===q.answer,fy=visTop+visH-feedH;
-        g.fillStyle='rgba(8,13,26,.9)';g.strokeStyle=right?GOOD:BAD;g.lineWidth=1.5;g.beginPath();g.roundRect?g.roundRect(pad,fy,W-2*pad,feedH-4,10):g.rect(pad,fy,W-2*pad,feedH-4);g.fill();g.stroke();
+        g.fillStyle='rgba(8,13,26,.98)';g.strokeStyle=right?GOOD:BAD;g.lineWidth=1.5;g.beginPath();g.roundRect?g.roundRect(pad,fy,W-2*pad,feedH-4,10):g.rect(pad,fy,W-2*pad,feedH-4);g.fill();g.stroke();
         g.textAlign='center';g.font='700 '+(narrow?16:19)+'px '+SERIF;g.fillStyle=right?GOOD:BAD;g.fillText(right?S.line:narrow||q.options[q.answer].length>40?'Not quite: the green one.':'Not quite. It’s '+q.options[q.answer]+'.',W/2,fy+14);
         g.font='500 '+(narrow?13:16)+'px '+SERIF;g.fillStyle=INK;wrap(g,q.why,W-2*pad-30).slice(0,Math.max(1,Math.floor((feedH-44)/20))).forEach((l,k)=>g.fillText(l,W/2,fy+40+k*20));
       }
