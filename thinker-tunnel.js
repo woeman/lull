@@ -38,7 +38,7 @@ globalThis.lullThinkerTunnel=function(D,{api,kit,renderer,noun='thinker',intro,c
     if(state.sel===null){infoBox.replaceChildren(box('p','physics-guide','Tap a dot, search for a name, or press Next to walk through them in order.'));return;}
     const n=nodes[state.sel];
     infoBox.replaceChildren(box('h3','astro-name',n.name));
-    infoBox.insertAdjacentHTML('beforeend',api.facts({'Lived':n.dates,'From':n.from,'School':D.schools[n.school],'Key work':n.work}));
+    infoBox.insertAdjacentHTML('beforeend',api.facts({'Lived':n.dates,'From':n.from,[D.schoolLabel||'School']:D.schools[n.school],[D.workLabel||'Key work']:n.work}));
     infoBox.append(box('p','physics-guide',n.idea));
     for(const [label,list] of [['Influenced by',into[n.i]],['Influenced',out[n.i]]]){
       if(!list.length)continue;const row=box('div','tunnel-links');row.append(box('span','',label));
