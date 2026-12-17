@@ -10,17 +10,17 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/observatory/globe.webp" as="image">
 <link rel="stylesheet" href="observatory.css">
 </head>
 <body class="obs-page">
+<script src="observatory-nav.js"></script>
 <main class="obs-main" id="main">
   <div class="home-grid">
     <section class="home-hero" aria-label="Globe and figure">
       <span class="obs-obs" aria-hidden="true">LULL OBSERVATORY</span>
       <a class="hero-art" data-show="globe" href="index.html#geography">
-        <img class="hero-globe" src="assets/observatory/globe.webp" alt="A glowing navy and gold globe inside an observatory ring">
-        <img class="hero-figure" src="assets/observatory/figure.webp" alt="An ivory and gold anatomical figure showing the muscles" loading="lazy">
+        <img class="hero-globe" data-art="globe.webp" alt="A globe with its meridian ring">
+        <img class="hero-figure" data-art="figure.webp" alt="An anatomical figure" loading="lazy">
       </a>
       <div class="obs-switch" role="group" aria-label="Show">
         <button type="button" data-show="globe" aria-pressed="true">Globe<span class="long"> · Humanities &amp; Earth</span></button>
@@ -38,7 +38,6 @@
     </section>
   </div>
 </main>
-<script src="observatory-nav.js"></script>
 <script src="philosophy-data.js"></script>
 <script src="economics-thinkers.js"></script>
 <script src="politics-ideas.js"></script>

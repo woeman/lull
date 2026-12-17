@@ -1,12 +1,25 @@
-// LULL shared navigation (Observatory look). One bar on every page: the LULL mark, Home, Stations,
-// Learn, Today and Profile, and today's date with the current study streak. On a phone the links
-// become a bottom tab bar. The streak counts days with any study recorded on this device, read from
+// LULL shared navigation and themes. One bar on every page: the LULL mark, Home, Stations,
+// Learn, Today and Profile, today's date with the current study streak, and the theme picker.
+// On a phone the links become a bottom tab bar.
+//
+// Themes: each entry in THEMES names a folder of art (globe.webp, figure.webp, icons/*.png, cut
+// from that theme's concept art) and has a block of colour and font variables in observatory.css
+// (html[data-lull-theme=<id>]). The choice is saved on this device under lull.look. The streak counts days with any study recorded on this device, read from
 // the stations' learner profile (lull.profile) and from Learn (lull.learn). Nothing is sent anywhere.
 (() => {
   'use strict';
   const root = document.documentElement;
 
-  const ICON = 'assets/observatory/icons/';
+  const THEMES = [
+    { id: 'observatory', name: 'Observatory', note: 'Night navy and burnished gold', art: 'assets/observatory/', color: '#0b1324', swatch: ['#0b1324', '#141f38', '#d4af6a'] },
+    { id: 'museum', name: 'Museum & Atlas', note: 'Parchment, sepia engravings and oxblood', art: 'assets/museum/', color: '#f6f1e7', swatch: ['#f6f1e7', '#241f1b', '#8c3b2b'] }
+  ];
+  const LOOK = 'lull.look';
+  const theme = (() => { let id = ''; try { id = localStorage.getItem(LOOK) || ''; } catch {} return THEMES.find(t => t.id === id) || THEMES[0]; })();
+  let active = theme;
+  root.dataset.lullTheme = active.id;
+  const art = path => active.art + path;
+  const ICON = 'icons/';
   const links = [
     ['home', 'Home', 'home.html', 'nav-home'],
     ['stations', 'Stations', 'stations.html', 'nav-stations'],
@@ -17,6 +30,56 @@
   const file = location.pathname.split('/').pop() || 'index.html';
   // The stations page keeps the illustrated ship view as an option; the bar belongs to the plain view.
   if (file === 'index.html' && root.dataset.view !== 'plain') return;
+  // Pages swap their pictures with data-art="globe.webp" (a path inside the theme's folder).
+  function applyArt(scope = document) {
+    scope.querySelectorAll('[data-art]').forEach(img => { const src = art(img.dataset.art); if (img.getAttribute('src') !== src) img.src = src; });
+    if (file === 'index.html') document.querySelectorAll('.tabs button[data-mode]').forEach(b => {
+      const id = b.dataset.mode; if (!id) return;
+      b.style.setProperty('--obs-icon', 'url(' + art('icons/' + (id === 'geography' ? 'nav-stations' : id) + '.png') + ')');
+    });
+    document.querySelectorAll('meta[name=theme-color]').forEach(m => m.setAttribute('content', active.color));
+  }
+  function setTheme(id) {
+    active = THEMES.find(t => t.id === id) || THEMES[0];
+    root.dataset.lullTheme = active.id;
+    try { localStorage.setItem(LOOK, active.id); } catch {}
+    applyArt();
+    document.querySelectorAll('.obs-theme-menu [data-theme-id]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeId === active.id)));
+    dispatchEvent(new CustomEvent('lull-theme', { detail: active }));
+  }
+  function themePicker() {
+    const wrap = document.createElement('div');
+    wrap.className = 'obs-theme';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'obs-theme-btn'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+    btn.title = 'Change the theme';
+    btn.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.1 0 1.6-.7 1.6-1.4 0-1.2-1.1-1.4-1.1-2.5 0-.8.6-1.4 1.5-1.4h1.7a3.8 3.8 0 0 0 3.8-3.8C17.5 5.6 14.2 2.5 10 2.5Z"/><circle cx="6.3" cy="9" r="1"/><circle cx="8.6" cy="5.8" r="1"/><circle cx="12.4" cy="6" r="1"/></svg><span>Theme</span>';
+    const menu = document.createElement('div');
+    menu.className = 'obs-theme-menu'; menu.setAttribute('role', 'menu'); menu.hidden = true;
+    for (const t of THEMES) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.dataset.themeId = t.id;
+      b.setAttribute('aria-checked', String(t.id === active.id));
+      b.innerHTML = '<span class="sw">' + t.swatch.map(c => '<i style="background:' + c + '"></i>').join('') + '</span><span><b></b><small></small></span>';
+      b.querySelector('b').textContent = t.name; b.querySelector('small').textContent = t.note;
+      b.onclick = () => { setTheme(t.id); close(); btn.focus(); };
+      menu.append(b);
+    }
+    const open = () => { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); menu.querySelector('[aria-checked=true]')?.focus(); };
+    const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    btn.onclick = () => (menu.hidden ? open() : close());
+    document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
+    wrap.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { close(); btn.focus(); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const items = [...menu.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+        if (i >= 0) { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
+      }
+    });
+    wrap.append(btn, menu);
+    return wrap;
+  }
+
   const current = { 'home.html': 'home', 'stations.html': 'stations', 'index.html': 'stations', 'learn.html': 'learn', 'today.html': 'today', 'profile.html': 'profile' }[file] || '';
 
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -42,13 +105,13 @@
     nav.setAttribute('aria-label', 'LULL');
     const brand = document.createElement('a');
     brand.className = 'obs-brand'; brand.href = 'home.html'; brand.setAttribute('aria-label', 'LULL home');
-    brand.innerHTML = '<img src="' + ICON + 'nav-profile.png" alt=""><b>LULL</b>';
+    brand.innerHTML = '<img data-art="' + ICON + 'nav-profile.png" alt=""><b>LULL</b>';
     const list = document.createElement('div');
     list.className = 'obs-links';
     for (const [id, label, href, icon] of links) {
       const a = document.createElement('a');
       a.href = href; a.dataset.nav = id;
-      a.innerHTML = '<img src="' + ICON + icon + '.png" alt="">' + label;
+      a.innerHTML = '<img data-art="' + ICON + icon + '.png" alt="">' + label;
       if (id === current) a.setAttribute('aria-current', 'page');
       list.append(a);
     }
@@ -58,14 +121,16 @@
     const date = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
     meta.innerHTML = '<span class="obs-date">' + date + (n ? ' ·' : '') + '</span>' +
       (n ? '<span class="obs-streak">' + n + '-day streak</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2.5c.5 3 3.5 4.5 3.5 8a3.5 3.5 0 0 1-7 0c0-1.6.8-2.6 1.6-3.4.2 1.3.9 2 1.6 2.2C9 7.3 9.3 4.6 10 2.5Z"/></svg>' : '');
+    meta.append(themePicker());
     nav.append(brand, list, meta);
     if (!document.querySelector('.obs-sky')) { const sky = document.createElement('div'); sky.className = 'obs-sky'; sky.setAttribute('aria-hidden', 'true'); document.body.prepend(sky); }
     document.body.prepend(nav);
     if (file === 'learn.html') document.body.classList.add('obs-learn');
     if (file === 'today.html') document.body.classList.add('obs-today');
-    const theme = document.querySelector('meta[name=theme-color]:not([media])') || document.querySelector('meta[name=theme-color]');
-    document.querySelectorAll('meta[name=theme-color]').forEach(m => m.setAttribute('content', '#0b1324'));
-    if (!theme) { const m = document.createElement('meta'); m.name = 'theme-color'; m.content = '#0b1324'; document.head.append(m); }
+    if (!document.querySelector('meta[name=theme-color]')) { const m = document.createElement('meta'); m.name = 'theme-color'; document.head.append(m); }
+    applyArt();
+    // The station bar and page pictures can arrive after the bar is built.
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => applyArt(), { once: true });
   }
 
   // Profile links to index.html#progress: open the stations' Field journal on its Progress page.
@@ -83,7 +148,7 @@
     }, 250);
   }
 
-  globalThis.lullObservatory = { streak, studyDays, iso };
+  globalThis.lullObservatory = { streak, studyDays, iso, themes: THEMES, theme: () => active, setTheme, art, applyArt };
   addEventListener('load', openProgress, { once: true });
   // Offline: the stations page registers the same worker itself. Home, Stations, Learn, Today and
   // Profile register it here and hand over the files they loaded, so they open without a connection.

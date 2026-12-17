@@ -438,6 +438,13 @@ try {
     check(!(await page.locator('#mistakes').isHidden()), 'Profile offers the missed questions');
     check(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways scroll on the new pages');
     check(missing.length === 0, 'no missing files' + (missing.length ? ': ' + missing.join(', ') : ''));
+    await page.click('.obs-theme-btn'); await page.click('[data-theme-id=museum]');
+    check(await page.evaluate(() => document.documentElement.dataset.lullTheme) === 'museum', 'the theme picker switches to Museum & Atlas');
+    check(await page.evaluate(() => localStorage.getItem('lull.look')) === 'museum', 'the chosen theme is saved');
+    check(/assets\/museum\/icons\//.test(await page.getAttribute('.obs-links a img', 'src')), 'the tab icons follow the theme');
+    await page.goto(base + '/home.html', { waitUntil: 'load' });
+    check(/assets\/museum\/globe\.webp$/.test(await page.getAttribute('.hero-globe', 'src')), 'Home shows the theme\'s globe after a reload');
+    check(await page.locator('.obs-theme-menu').isHidden(), 'the theme menu starts closed');
     check(errors.length === 0, 'no script errors on Home, Stations or Profile' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }

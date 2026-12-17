@@ -39,7 +39,7 @@
     for (const [id, label, blurb, icon, href] of list) {
       const a = el('a', 'obs-card station-tile' + (href ? ' daily' : ''));
       a.href = href || 'index.html#' + id;
-      const img = el('img'); img.src = 'assets/observatory/icons/' + (icon || id) + '.png'; img.alt = '';
+      const img = el('img'); img.dataset.art = 'icons/' + (icon || id) + '.png'; img.alt = '';
       const text = el('span', 'tile-text'); text.append(el('h3', null, label), el('span', 'obs-sub', blurb));
       a.append(img, text);
       if (href) a.append(el('span', 'tile-tag', 'Daily'));
@@ -53,4 +53,5 @@
     }
     out.append(head, grid);
   }
+  globalThis.lullObservatory?.applyArt(out);
 })();

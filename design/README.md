@@ -1,5 +1,23 @@
 # LULL design
 
+## Themes
+
+LULL has switchable themes. The **Theme** button in the top bar lists them, and the choice is saved on
+the device (`lull.look`). Each theme is three things:
+
+1. An entry in `THEMES` at the top of `observatory-nav.js`: id, name, one-line note, art folder, browser bar
+   colour and three swatch colours for the picker.
+2. A block of variables in `observatory.css`: `html[data-lull-theme=<id>]{--obs-…}` (colours, fonts, and
+   a few extras such as star and ring strength), plus any small rules the look needs.
+3. A folder `assets/<id>/` with `globe.webp`, `figure.webp` and `icons/*.png` (the 15 subjects and the three
+   tab icons, with the same file names as `assets/observatory/icons/`). Pages ask for art with
+   `data-art="globe.webp"`, so a new theme needs no page changes.
+
+| Theme | Art | Source |
+| --- | --- | --- |
+| Observatory at Night (default) | `assets/observatory/` | Direction B mock-ups, `tools/extract-observatory-art.py` |
+| Museum & Atlas | `assets/museum/` | Direction A mock-ups, `tools/extract-museum-art.py` (the globe is the Observatory globe redrawn as sepia ink) |
+
 LULL uses **Observatory at Night**, Direction B of the concept art in Will's Google Drive
 (`LULL > Concept art`, with the notes in the `LULL UI directions` doc). The mock-ups are kept in
 [`concept-art/`](concept-art/) at 60% size for reference. Directions A (Museum & Atlas) and C (Modern
@@ -24,7 +42,7 @@ Gold is kept for active states, hairlines and graticules, so it always marks wha
 - Body and controls: **Plus Jakarta Sans**
 - Figures and labels: **JetBrains Mono**
 
-All three are self-hosted from `assets/fonts/` (Latin subset, SIL Open Font License, licences alongside),
+Museum & Atlas uses Cormorant Garamond, Source Serif 4 and Inter. All of them are self-hosted from `assets/fonts/` (Latin subset, SIL Open Font License, licences alongside),
 so they work offline.
 
 ## Art taken from the mock-ups
