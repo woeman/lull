@@ -618,6 +618,53 @@ more:[
 ['What do you call a colour mixed with white?','A tint',['A shade','A tone','A hue'],'Mixed with black it is a shade.'],
 ['Who said less is more?','Ludwig Mies van der Rohe',['Frank Lloyd Wright','Le Corbusier','Christopher Wren'],'A motto of modernist architecture.'],
 ['Who rebuilt St Paul’s Cathedral after the Great Fire of London?','Christopher Wren',['Inigo Jones','Andrea Palladio','Nicholas Hawksmoor'],'Finished in 1710.']]}
+,
+{id:'music',name:'Music',bay:'Arts & Culture',intro:'How music is built from notes, scales and chords, and the people who made it.',
+lessons:[
+{id:'music-1',title:'Notes, scales and the keyboard',see:'In Music, open the Keyboard, tap the keys and play a C major scale.',steps:[
+['Pitch','A note’s pitch is how high or low it sounds. It depends on how fast something vibrates: the A above middle C vibrates 440 times a second.'],
+['Twelve notes','Western music uses twelve different notes, which then repeat higher and lower. On a piano these are seven white keys (A to G) and five black keys.'],
+['Semitones and tones','From one key to the very next, black or white, is a semitone. Two semitones make a whole tone. Sharps (♯) raise a note a semitone; flats (♭) lower it.'],
+['The octave','After twelve semitones you reach the same letter again, an octave higher. It vibrates exactly twice as fast, which is why the two notes sound so alike.'],
+['Scales','A scale is a ladder of notes. The major scale follows whole, whole, half, whole, whole, whole, half: on the white keys from C to C. The minor scale sounds darker.']],
+check:[
+['How many different notes does Western music use before they repeat?','Twelve',['Seven','Eight','Ten'],'Seven white keys and five black keys.'],
+['What is the distance from one piano key to the very next?','A semitone',['A whole tone','An octave','A fifth'],'Two semitones make a whole tone.'],
+['A note an octave higher vibrates…','Twice as fast',['Half as fast','Ten times as fast','At the same speed'],'That is why they sound so alike.'],
+['Which white keys play a C major scale?','All the white keys from C to C',['Only the black keys','Every other white key','C, E and G only'],'No sharps or flats at all.']]},
+{id:'music-2',title:'Chords and keys',see:'In Music, switch the Keyboard to Chords, then open the Circle of fifths.',steps:[
+['Chords','A chord is three or more notes played together. A major chord stacks the root, the note four semitones up (a major third) and the note seven up (a fifth).'],
+['Major and minor','Lower the middle note of a major chord by one semitone and it becomes a minor chord, which usually sounds sadder.'],
+['Keys','A piece in the key of G major uses the notes of the G major scale, and G feels like home. The key signature at the start of the music shows its sharps or flats.'],
+['The circle of fifths','Arrange the twelve keys so each is a fifth above the last and they form a circle. Each step clockwise adds one sharp; anticlockwise adds one flat.'],
+['Three chords','The chords on the 1st, 4th and 5th notes of a key (I, IV and V) are enough for thousands of songs, including most of the blues.']],
+check:[
+['Which notes make a C major chord?','C, E and G',['C, D and E','C, F and A','C, E♭ and G'],'Root, major third and fifth.'],
+['How do you turn a major chord into a minor chord?','Lower its middle note by a semitone',['Raise its top note','Add a fourth note','Play it an octave higher'],'C major C–E–G becomes C minor C–E♭–G.'],
+['How many sharps does G major have?','One',['None','Two','Three'],'F♯.'],
+['Moving clockwise round the circle of fifths adds…','One sharp each step',['One flat each step','Two sharps each step','Nothing'],'C has none, G one, D two, and so on.']]},
+{id:'music-3',title:'Musicians through time',see:'In Music, open Musicians through time and follow the lines from Haydn to Beethoven.',steps:[
+['Early music','In the 11th century Guido of Arezzo invented a way to write pitch on lines, the start of the staff. Hildegard of Bingen is one of the first composers we know by name.'],
+['Baroque and Classical','Bach and Handel led the Baroque, both born in 1685. In the Classical era, Haydn shaped the symphony and Mozart wrote over 600 works.'],
+['Romantic','Beethoven wrote his Ninth Symphony when completely deaf. Romantic composers such as Chopin, Wagner and Tchaikovsky made music more personal and dramatic.'],
+['Blues and jazz','Blues and jazz grew from African American communities in the southern United States. Louis Armstrong made the jazz solo an art; Miles Davis’s Kind of Blue is the best-selling jazz album.'],
+['Popular music','Rock and roll, soul, reggae and hip hop followed. Hip hop began in the Bronx in 1973, when DJ Kool Herc looped the drum breaks of funk records.']],
+check:[
+['Who wrote the Ninth Symphony while completely deaf?','Ludwig van Beethoven',['Mozart','Bach','Haydn'],'It ends with the Ode to Joy.'],
+['Which Baroque composer wrote The Four Seasons?','Antonio Vivaldi',['Bach','Handel','Monteverdi'],'Four violin concertos from 1725.'],
+['Where did hip hop begin?','The Bronx, New York',['Kingston, Jamaica','Los Angeles','London'],'At a block party in 1973.'],
+['Who is called the father of the symphony?','Joseph Haydn',['Mozart','Beethoven','Brahms'],'He wrote 104 symphonies.']]}],
+more:[
+['Which instrument does the orchestra tune to?','The oboe',['The violin','The piano','The trumpet'],'It plays an A.'],
+['Which family does the saxophone belong to?','Woodwind',['Brass','Strings','Percussion'],'It uses a reed, even though it is made of brass.'],
+['What does the word piano come from?','Pianoforte, meaning soft-loud',['A city in Italy','The inventor’s name','The Latin for hammer'],'It can play soft and loud, unlike the harpsichord.'],
+['Who wrote The Rite of Spring?','Igor Stravinsky',['Claude Debussy','Maurice Ravel','Sergei Rachmaninoff'],'Its 1913 premiere caused uproar.'],
+['Which ballet did Tchaikovsky write?','The Nutcracker',['The Firebird','Boléro','The Rite of Spring'],'He also wrote Swan Lake.'],
+['Bob Marley is famous for which style?','Reggae',['Calypso','Ska punk','Afrobeat'],'From Jamaica.'],
+['What is a leitmotif?','A theme linked to a character or idea',['A kind of dance','The last chord of a piece','A very fast scale'],'Wagner used them; so does John Williams in Star Wars.'],
+['How many lines does a music staff have?','Five',['Four','Six','Seven'],'Notes sit on the lines and in the spaces.'],
+['What is the relative minor of C major?','A minor',['C minor','E minor','G minor'],'It uses the same notes, starting on A.'],
+['Which Indian musician taught George Harrison the sitar?','Ravi Shankar',['Zakir Hussain','A. R. Rahman','Tyagaraja'],'In the 1960s.']]}
 
 ];
 

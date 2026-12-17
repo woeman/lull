@@ -24,7 +24,8 @@
     ]],
     ['Arts & Culture', [
       ['wonders', 'Wonders of the World', 'The ancient, new and natural wonders, side by side'],
-      ['art', 'Art & Architecture', 'Artists, building styles, columns and colour']
+      ['art', 'Art & Architecture', 'Artists, building styles, columns and colour'],
+      ['music', 'Music', 'A playable keyboard, keys, musicians and instruments']
     ]],
     ['Language & Literature', [
       ['poetry', 'Poetry & Devices', 'A poem a day and the device it uses', null, 'today.html'],

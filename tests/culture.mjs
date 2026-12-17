@@ -75,6 +75,34 @@ try {
       await ctx.close();
     }
   }
+  { // Music: keyboard scales and chords, circle of fifths, musicians, instruments.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'music', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'music opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('select[data-root]', { label: 'F♯' }); await page.waitForTimeout(300);
+      check(/F♯ G♯ A♯ B C♯ D♯ E♯ F♯/.test(await info(page)), 'F♯ major is spelled with E♯' + query);
+      await page.click('[data-play]'); await page.waitForTimeout(400);
+      await page.click('[data-opt="chord"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-root]', { label: 'E♭' }); await page.selectOption('select[data-chord]', { label: 'Dominant seventh' }); await page.waitForTimeout(300);
+      check(/E♭ G B♭ D♭/.test(await info(page)), 'E♭7 is E♭ G B♭ D♭' + query);
+      await page.click('[data-music="circle"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-key]', { label: 'A major' }); await page.waitForTimeout(300);
+      check(/3 sharps: F♯ C♯ G♯/.test(await info(page)) && /F♯ minor/.test(await info(page)), 'A major has three sharps and F♯ minor' + query);
+      const box = await page.locator('canvas.station-view').boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2 - Math.min(box.width, box.height) * .4); await page.waitForTimeout(300);
+      check(/^C major/.test(await page.locator('#dossier .astro-name').innerText()), 'tapping the top of the circle picks C major' + query);
+      await page.click('[data-music="instruments"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Oboe' }); await page.waitForTimeout(300);
+      check(/double reed/.test(await info(page)), 'the oboe card names its double reed' + query);
+      await page.click('[data-music="musicians"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-thinker]', { label: 'Ludwig van Beethoven' }); await page.waitForTimeout(300);
+      check(/deaf/.test(await info(page)) && /Joseph Haydn/.test(await info(page)), 'Beethoven shows his teacher Haydn' + query);
+      check(await page.evaluate('lullProfile.data.music.length') >= 5, 'music progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Music' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
 } finally {
   await browser.close(); server.close();
 }
