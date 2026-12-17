@@ -630,9 +630,9 @@ html[data-ambient=paused] .film-grain,html[data-ambient=paused] .film-lift,html[
 /* Second row of the station bar: Reason and Society. Bays keep the same tab width as the sciences row. */
 .console-head .tabs{flex-wrap:wrap;row-gap:5px}
 .bay-break{flex-basis:100%;height:0}
-.tab-bay[data-bay=reason],.tab-bay[data-bay=society]{flex:0 1 calc(var(--bay-size)*(100% - 24px)/7)}
+.tab-bay[data-bay=reason],.tab-bay[data-bay=society],.tab-bay[data-bay=culture]{flex:0 1 calc(var(--bay-size)*(100% - 24px)/7)}
 .bay-break+.tab-bay{margin-left:0;padding-left:0;border-left:0;box-shadow:none}
-@media(max-width:740px){.tab-bay[data-bay=reason],.tab-bay[data-bay=society]{flex:var(--bay-size) 1 1px}}
+@media(max-width:740px){.tab-bay[data-bay=reason],.tab-bay[data-bay=society],.tab-bay[data-bay=culture]{flex:var(--bay-size) 1 1px}}
 /* Zoom buttons for flat station diagrams. */
 .station-zoom{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:4px}
 .station-zoom button{min-width:30px;height:28px;padding:0 8px;border:1px solid #7fa79a66;border-radius:4px;background:#07110fd9;color:#dff5ec;font:600 13px/1 var(--panel-mono),monospace;cursor:pointer}
@@ -665,7 +665,7 @@ html[data-quiet=plain] body>.ship>header>*:not(a):not(button){opacity:.45}
 /* Time tunnel of thinkers (Economics, Politics). */
 .tunnel-legend{display:flex;flex-wrap:wrap;gap:4px}
 .tunnel-legend button{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 8px;font-size:11px;text-align:left}
-.tunnel-legend button[data-school]:not([data-school="-1"]):before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--key);box-shadow:0 0 6px var(--key)}
+.tunnel-legend button[data-group]:not([data-group="-1"]):before,.tunnel-legend button[data-school]:not([data-school="-1"]):before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--key);box-shadow:0 0 6px var(--key)}
 .tunnel-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .tunnel-links>span{flex-basis:100%;font:11px var(--panel-mono),monospace;letter-spacing:.12em;text-transform:uppercase;color:#9fb8ad}
 .tunnel-links button{min-height:30px;padding:3px 8px;font-size:12px}

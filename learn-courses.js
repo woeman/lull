@@ -524,7 +524,301 @@ more:[
 ['Rule by a small group of powerful people is called…','Oligarchy',['Democracy','Monarchy','Anarchy'],'From the Greek for rule by the few.'],
 ['A system with no government at all is called…','Anarchy',['Autocracy','Federalism','Theocracy'],'Anarchists argue people can organise without a state.'],
 ['Who wrote A Theory of Justice (1971)?','John Rawls',['Robert Nozick','Isaiah Berlin','Hannah Arendt'],'It asks what rules we would choose behind a "veil of ignorance".'],
-['Which body interprets the law?','The judiciary',['The legislature','The executive','The police'],'The courts.']]}
+['Which body interprets the law?','The judiciary',['The legislature','The executive','The police'],'The courts.']]},
+{id:'wonders',name:'Wonders of the World',bay:'Arts & Culture',intro:'The Seven Wonders of the ancient world, the new seven chosen in 2007, and the natural wonders.',
+lessons:[
+{id:'wonders-1',title:'The Seven Ancient Wonders',see:'In Wonders, choose Ancient Seven and turn the globe: they all sit around the eastern Mediterranean.',steps:[
+['A list for travellers','The Seven Wonders of the Ancient World were a kind of travel guide, written down by Greek writers around 200 to 100 BC. They only listed places in the world they knew, around the Mediterranean and the Middle East.'],
+['The seven','The Great Pyramid of Giza, the Hanging Gardens of Babylon, the Temple of Artemis at Ephesus, the Statue of Zeus at Olympia, the Mausoleum at Halicarnassus, the Colossus of Rhodes and the Lighthouse of Alexandria.'],
+['Only one survives','The Great Pyramid, built around 2560 BC for the pharaoh Khufu, is the oldest of the seven and the only one still standing. It was the tallest thing people had built for nearly 4,000 years.'],
+['Lost to fire and earthquakes','The Colossus of Rhodes, a 33 m bronze statue of the sun god, stood for only 54 years before an earthquake knocked it down in 226 BC. Earthquakes also ruined the Lighthouse of Alexandria and the Mausoleum.'],
+['Words they left behind','The Mausoleum, the tomb of King Mausolus, gave us the word mausoleum. The lighthouse stood on the island of Pharos, which gave French its word for lighthouse, phare.']],
+check:[
+['Which ancient wonder is still standing?','The Great Pyramid of Giza',['The Colossus of Rhodes','The Lighthouse of Alexandria','The Hanging Gardens of Babylon'],'It is also the oldest of the seven.'],
+['What was the Colossus of Rhodes?','A giant bronze statue of the sun god',['A lighthouse','A tomb for a king','A garden on terraces'],'It stood about 33 m tall.'],
+['Which wonder gave its name to every grand tomb?','The Mausoleum at Halicarnassus',['The Great Pyramid','The Temple of Artemis','The Statue of Zeus'],'It was built for King Mausolus.'],
+['Which ancient wonder may never have existed where the story puts it?','The Hanging Gardens of Babylon',['The Lighthouse of Alexandria','The Colossus of Rhodes','The Temple of Artemis'],'No Babylonian record mentions it and no trace has been found.']]},
+{id:'wonders-2',title:'The New Seven Wonders',see:'In Wonders, open How tall they are and choose New Seven to compare them with a person.',steps:[
+['A worldwide vote','In 2007 more than 100 million people voted to choose seven new wonders. The Great Pyramid was made an honorary extra.'],
+['Walls and cities','The Great Wall of China is many walls built over 2,000 years, most of what stands by the Ming. Petra, in Jordan, is a city carved into rose-red cliffs. Machu Picchu is an Inca city 2,430 m up in the Andes.'],
+['Rome and the Maya','The Colosseum in Rome, finished in AD 80, held about 50,000 people for gladiator fights. Chichén Itzá in Mexico has a Maya pyramid whose 365 steps match the days of the year.'],
+['A tomb and a statue','The Taj Mahal in India was built by Shah Jahan as a tomb for his wife Mumtaz Mahal. Christ the Redeemer, finished in 1931, stands 38 m tall above Rio de Janeiro.'],
+['On every continent but two','The new list spans Asia, Europe, the Americas and Africa (with the honorary pyramid), unlike the ancient list that stayed near the Mediterranean.']],
+check:[
+['How were the New Seven Wonders chosen?','By a worldwide public vote in 2007',['By UNESCO in 1972','By Greek writers','By the United Nations'],'More than 100 million votes were cast.'],
+['Who built Machu Picchu?','The Inca',['The Maya','The Aztecs','The Romans'],'Probably for the emperor Pachacuti, around 1450.'],
+['Why was the Taj Mahal built?','As a tomb for Shah Jahan\'s wife',['As a royal palace','As a fortress','As a temple to the sun'],'Mumtaz Mahal died in 1631.'],
+['How many steps does the pyramid at Chichén Itzá have in all?','365',['100','1,000','52'],'One for each day of the year.']]},
+{id:'wonders-3',title:'Natural and modern wonders',see:'In Wonders, open When they stood and compare how long each wonder has lasted.',steps:[
+['Made by nature','Natural wonders are shaped by rivers, ice, volcanoes and living things. A common list: the Grand Canyon, the Great Barrier Reef, the harbour of Rio de Janeiro, Mount Everest, the northern lights, Parícutin volcano and Victoria Falls.'],
+['Built by living things','The Great Barrier Reef, about 2,300 km long, is the largest structure made by living things: billions of tiny coral animals.'],
+['Highest and widest','Mount Everest is 8,849 m high. Victoria Falls is 1,708 m wide; its local name means the smoke that thunders.'],
+['Older than farming','Göbekli Tepe in Turkey, built around 9500 BC by hunter-gatherers, is the oldest known monument, about 7,000 years older than the Great Pyramid.'],
+['Modern giants','The Eiffel Tower (1889) was the tallest structure in the world for 41 years. The Burj Khalifa in Dubai, 828 m tall, is the tallest building today, more than five times the height of the Great Pyramid.']],
+check:[
+['What is the largest structure made by living things?','The Great Barrier Reef',['The Amazon rainforest','The Great Wall of China','Mount Everest'],'It is built by coral animals.'],
+['What does Mosi-oa-Tunya, the local name for Victoria Falls, mean?','The smoke that thunders',['The great water','The white river','The edge of the world'],'Its spray can be seen 50 km away.'],
+['Which is the oldest known monumental site?','Göbekli Tepe',['Stonehenge','The Great Pyramid','Angkor Wat'],'Built around 11,500 years ago.'],
+['What is the tallest building in the world today?','The Burj Khalifa',['The Eiffel Tower','The Empire State Building','The Great Pyramid'],'828 m, in Dubai.']]}],
+more:[
+['Where was the Statue of Zeus?','Olympia, Greece',['Athens','Rome','Alexandria'],'Home of the ancient Olympic Games.'],
+['Who made the Statue of Zeus at Olympia?','Phidias',['Michelangelo','Chares of Lindos','Praxiteles'],'Phidias also oversaw the Parthenon sculptures.'],
+['In which modern country are the ruins of Babylon?','Iraq',['Egypt','Iran','Syria'],'Near the town of Hillah.'],
+['Which city did the Colosseum stand in?','Rome',['Athens','Constantinople','Pompeii'],'It was finished in AD 80.'],
+['Who built Angkor Wat?','The Khmer Empire',['The Maya','The Mughals','The Ming dynasty'],'It is the largest religious monument in the world.'],
+['Which country gave the Statue of Liberty to the United States?','France',['Britain','Spain','The Netherlands'],'Gustave Eiffel designed its inner frame.'],
+['Petra was carved by which people?','The Nabataeans',['The Romans','The Persians','The Egyptians'],'They grew rich on the incense trade.'],
+['Which wonder was moved to higher ground in the 1960s to escape a new lake?','Abu Simbel',['The Great Sphinx','Petra','The Parthenon'],'It was cut into more than 1,000 blocks and rebuilt.'],
+['Who first climbed Mount Everest?','Tenzing Norgay and Edmund Hillary',['George Mallory','Reinhold Messner','Roald Amundsen'],'On 29 May 1953.'],
+['What makes the northern lights?','Particles from the Sun hitting the air',['Moonlight on ice','Volcanic gas','City lights reflected by clouds'],'Oxygen glows green and red.']]}
+,
+{id:'art',name:'Art & Architecture',bay:'Arts & Culture',intro:'Great artists and movements, how buildings stand up, and how painters use colour.',
+lessons:[
+{id:'art-1',title:'From the Renaissance to the Impressionists',see:'In Art & Architecture, open Artists through time and tap Giotto, Leonardo and Monet.',steps:[
+['A rebirth','The Renaissance (rebirth) began in Florence around 1400, when artists rediscovered ancient Greek and Roman art. Giotto had already given painted figures weight and feeling a century earlier.'],
+['Perspective','Brunelleschi worked out linear perspective: lines that meet at a vanishing point make a flat picture look deep. Masaccio was one of the first to use it in a painting, around 1427.'],
+['The High Renaissance','Leonardo da Vinci painted the Mona Lisa. Michelangelo carved David and painted the Sistine Chapel ceiling. Raphael painted The School of Athens.'],
+['Light and drama','In the 1600s, the Baroque, Caravaggio used strong light against deep shadow (chiaroscuro). Rembrandt and Vermeer painted in the Dutch Republic.'],
+['Impressionism','In 1870s Paris, Monet and his friends painted outdoors in quick strokes to catch changing light. A critic mocked Monet’s Impression, Sunrise, and the name stuck.']],
+check:[
+['Where did the Renaissance begin?','Florence',['Paris','London','Amsterdam'],'Around 1400.'],
+['Who painted the Sistine Chapel ceiling?','Michelangelo',['Leonardo da Vinci','Raphael','Caravaggio'],'Between 1508 and 1512.'],
+['What is chiaroscuro?','Strong contrast of light and dark',['Painting with dots','Painting outdoors','A kind of fresco'],'Caravaggio made it famous.'],
+['Which painting gave Impressionism its name?','Monet’s Impression, Sunrise',['Van Gogh’s Sunflowers','Manet’s Olympia','Renoir’s Luncheon of the Boating Party'],'Painted in 1872.']]},
+{id:'art-2',title:'Modern art',see:'In Art & Architecture, open Artists through time and follow the lines from Cézanne to Picasso.',steps:[
+['After Impressionism','Van Gogh used swirling strokes and bold colour to show feeling. Cézanne built nature from simple shapes. Seurat painted in tiny dots (pointillism).'],
+['Cubism','Around 1907 Picasso and Braque began Cubism: showing an object from several sides at once, broken into flat pieces.'],
+['Abstract art','Kandinsky painted some of the first pictures of nothing recognisable at all, just colour and shape. Mondrian used only straight lines and the primary colours.'],
+['Dreams and questions','Surrealists such as Dalí and Magritte painted dream images. Duchamp’s Fountain (1917), an ordinary urinal, asked what makes something art.'],
+['Pop and after','In the 1960s Andy Warhol made Pop Art from soup cans and film stars. Today artists such as Yayoi Kusama and Ai Weiwei work with rooms, installations and protest.']],
+check:[
+['Who painted The Starry Night?','Vincent van Gogh',['Claude Monet','Paul Cézanne','Edvard Munch'],'In 1889.'],
+['Which two artists started Cubism?','Picasso and Braque',['Monet and Renoir','Dalí and Magritte','Warhol and Lichtenstein'],'Around 1907 to 1908.'],
+['Melting clocks belong to which movement?','Surrealism',['Impressionism','Cubism','Pop Art'],'Dalí’s The Persistence of Memory, 1931.'],
+['Campbell’s Soup Cans is a famous work of…','Pop Art',['Realism','Baroque','Abstract Expressionism'],'By Andy Warhol, 1962.']]},
+{id:'art-3',title:'Buildings and colour',see:'In Art & Architecture, open Columns and arches, then the Colour wheel.',steps:[
+['Three Greek columns','Doric columns are plain and sturdy, Ionic columns have scroll-shaped capitals, and Corinthian columns have capitals of carved leaves.'],
+['The arch','An arch is made of wedge-shaped stones (voussoirs) locked by a keystone. The Romans used round arches; Gothic builders used pointed arches, which can be taller and thinner.'],
+['Flying buttresses','Gothic cathedrals use flying buttresses, half-arches outside the walls, to carry the push of the roof down to the ground. That frees the walls for huge stained-glass windows.'],
+['The colour wheel','Red, yellow and blue are the painter’s primary colours. Mix two and you get a secondary: orange, green or violet.'],
+['Colours that work together','Complementary colours sit opposite each other on the wheel, such as blue and orange, and make each other look brighter. Analogous colours sit side by side and feel calm.']],
+check:[
+['Which column has a capital carved with leaves?','Corinthian',['Doric','Ionic','Tuscan'],'Acanthus leaves.'],
+['What is the top central stone of an arch called?','The keystone',['The capital','The cornice','The pier'],'It locks the other stones in place.'],
+['What does a flying buttress do?','Carries the roof’s push outside the walls',['Holds up a bell','Brings water to the roof','Decorates the doorway'],'So the walls can be filled with glass.'],
+['What is the complementary colour of blue on the painter’s wheel?','Orange',['Green','Violet','Red'],'They sit opposite each other.']]}],
+more:[
+['Who painted Girl with a Pearl Earring?','Johannes Vermeer',['Rembrandt','Jan van Eyck','Frans Hals'],'Around 1665.'],
+['Who painted The Scream?','Edvard Munch',['Vincent van Gogh','Wassily Kandinsky','Francisco Goya'],'In 1893.'],
+['Who painted Guernica?','Pablo Picasso',['Salvador Dalí','Joan Miró','Diego Rivera'],'In 1937, after the bombing of the town.'],
+['Who made The Great Wave off Kanagawa?','Katsushika Hokusai',['Utagawa Hiroshige','Sesshū','Kitagawa Utamaro'],'A woodblock print from about 1831.'],
+['Which Mexican painter is known for self-portraits such as The Two Fridas?','Frida Kahlo',['Georgia O’Keeffe','Diego Rivera','Remedios Varo'],'Painted in 1939.'],
+['Who designed the Sagrada Família in Barcelona?','Antoni Gaudí',['Le Corbusier','Frank Gehry','Zaha Hadid'],'Begun in 1882 and still being built.'],
+['Which style has pointed arches and stained glass?','Gothic',['Romanesque','Baroque','Modernism'],'About 1140 to 1500.'],
+['What do you call a colour mixed with white?','A tint',['A shade','A tone','A hue'],'Mixed with black it is a shade.'],
+['Who said less is more?','Ludwig Mies van der Rohe',['Frank Lloyd Wright','Le Corbusier','Christopher Wren'],'A motto of modernist architecture.'],
+['Who rebuilt St Paul’s Cathedral after the Great Fire of London?','Christopher Wren',['Inigo Jones','Andrea Palladio','Nicholas Hawksmoor'],'Finished in 1710.']]}
+,
+{id:'music',name:'Music',bay:'Arts & Culture',intro:'How music is built from notes, scales and chords, and the people who made it.',
+lessons:[
+{id:'music-1',title:'Notes, scales and the keyboard',see:'In Music, open the Keyboard, tap the keys and play a C major scale.',steps:[
+['Pitch','A note’s pitch is how high or low it sounds. It depends on how fast something vibrates: the A above middle C vibrates 440 times a second.'],
+['Twelve notes','Western music uses twelve different notes, which then repeat higher and lower. On a piano these are seven white keys (A to G) and five black keys.'],
+['Semitones and tones','From one key to the very next, black or white, is a semitone. Two semitones make a whole tone. Sharps (♯) raise a note a semitone; flats (♭) lower it.'],
+['The octave','After twelve semitones you reach the same letter again, an octave higher. It vibrates exactly twice as fast, which is why the two notes sound so alike.'],
+['Scales','A scale is a ladder of notes. The major scale follows whole, whole, half, whole, whole, whole, half: on the white keys from C to C. The minor scale sounds darker.']],
+check:[
+['How many different notes does Western music use before they repeat?','Twelve',['Seven','Eight','Ten'],'Seven white keys and five black keys.'],
+['What is the distance from one piano key to the very next?','A semitone',['A whole tone','An octave','A fifth'],'Two semitones make a whole tone.'],
+['A note an octave higher vibrates…','Twice as fast',['Half as fast','Ten times as fast','At the same speed'],'That is why they sound so alike.'],
+['Which white keys play a C major scale?','All the white keys from C to C',['Only the black keys','Every other white key','C, E and G only'],'No sharps or flats at all.']]},
+{id:'music-2',title:'Chords and keys',see:'In Music, switch the Keyboard to Chords, then open the Circle of fifths.',steps:[
+['Chords','A chord is three or more notes played together. A major chord stacks the root, the note four semitones up (a major third) and the note seven up (a fifth).'],
+['Major and minor','Lower the middle note of a major chord by one semitone and it becomes a minor chord, which usually sounds sadder.'],
+['Keys','A piece in the key of G major uses the notes of the G major scale, and G feels like home. The key signature at the start of the music shows its sharps or flats.'],
+['The circle of fifths','Arrange the twelve keys so each is a fifth above the last and they form a circle. Each step clockwise adds one sharp; anticlockwise adds one flat.'],
+['Three chords','The chords on the 1st, 4th and 5th notes of a key (I, IV and V) are enough for thousands of songs, including most of the blues.']],
+check:[
+['Which notes make a C major chord?','C, E and G',['C, D and E','C, F and A','C, E♭ and G'],'Root, major third and fifth.'],
+['How do you turn a major chord into a minor chord?','Lower its middle note by a semitone',['Raise its top note','Add a fourth note','Play it an octave higher'],'C major C–E–G becomes C minor C–E♭–G.'],
+['How many sharps does G major have?','One',['None','Two','Three'],'F♯.'],
+['Moving clockwise round the circle of fifths adds…','One sharp each step',['One flat each step','Two sharps each step','Nothing'],'C has none, G one, D two, and so on.']]},
+{id:'music-3',title:'Musicians through time',see:'In Music, open Musicians through time and follow the lines from Haydn to Beethoven.',steps:[
+['Early music','In the 11th century Guido of Arezzo invented a way to write pitch on lines, the start of the staff. Hildegard of Bingen is one of the first composers we know by name.'],
+['Baroque and Classical','Bach and Handel led the Baroque, both born in 1685. In the Classical era, Haydn shaped the symphony and Mozart wrote over 600 works.'],
+['Romantic','Beethoven wrote his Ninth Symphony when completely deaf. Romantic composers such as Chopin, Wagner and Tchaikovsky made music more personal and dramatic.'],
+['Blues and jazz','Blues and jazz grew from African American communities in the southern United States. Louis Armstrong made the jazz solo an art; Miles Davis’s Kind of Blue is the best-selling jazz album.'],
+['Popular music','Rock and roll, soul, reggae and hip hop followed. Hip hop began in the Bronx in 1973, when DJ Kool Herc looped the drum breaks of funk records.']],
+check:[
+['Who wrote the Ninth Symphony while completely deaf?','Ludwig van Beethoven',['Mozart','Bach','Haydn'],'It ends with the Ode to Joy.'],
+['Which Baroque composer wrote The Four Seasons?','Antonio Vivaldi',['Bach','Handel','Monteverdi'],'Four violin concertos from 1725.'],
+['Where did hip hop begin?','The Bronx, New York',['Kingston, Jamaica','Los Angeles','London'],'At a block party in 1973.'],
+['Who is called the father of the symphony?','Joseph Haydn',['Mozart','Beethoven','Brahms'],'He wrote 104 symphonies.']]}],
+more:[
+['Which instrument does the orchestra tune to?','The oboe',['The violin','The piano','The trumpet'],'It plays an A.'],
+['Which family does the saxophone belong to?','Woodwind',['Brass','Strings','Percussion'],'It uses a reed, even though it is made of brass.'],
+['What does the word piano come from?','Pianoforte, meaning soft-loud',['A city in Italy','The inventor’s name','The Latin for hammer'],'It can play soft and loud, unlike the harpsichord.'],
+['Who wrote The Rite of Spring?','Igor Stravinsky',['Claude Debussy','Maurice Ravel','Sergei Rachmaninoff'],'Its 1913 premiere caused uproar.'],
+['Which ballet did Tchaikovsky write?','The Nutcracker',['The Firebird','Boléro','The Rite of Spring'],'He also wrote Swan Lake.'],
+['Bob Marley is famous for which style?','Reggae',['Calypso','Ska punk','Afrobeat'],'From Jamaica.'],
+['What is a leitmotif?','A theme linked to a character or idea',['A kind of dance','The last chord of a piece','A very fast scale'],'Wagner used them; so does John Williams in Star Wars.'],
+['How many lines does a music staff have?','Five',['Four','Six','Seven'],'Notes sit on the lines and in the spaces.'],
+['What is the relative minor of C major?','A minor',['C minor','E minor','G minor'],'It uses the same notes, starting on A.'],
+['Which Indian musician taught George Harrison the sitar?','Ravi Shankar',['Zakir Hussain','A. R. Rahman','Tyagaraja'],'In the 1960s.']]}
+,
+{id:'literature',name:'Literature & Poetry',bay:'Arts & Culture',intro:'How poems and stories work, and the great books and writers behind them.',
+lessons:[
+{id:'literature-1',title:'How a poem works',see:'In Literature & Poetry, open the Living manuscript and watch Sonnet 18 write itself, then tap the margin notes.',steps:[
+['Lines and stanzas','A poem is written in lines rather than sentences running across the page. A group of lines is a stanza, a little like a paragraph.'],
+['Rhythm and metre','Metre is the beat of a line. Shakespeare’s sonnets use iambic pentameter: five pairs of syllables, each going da-DUM, as in “Shall I compare thee to a summer’s day?”'],
+['Rhyme scheme','We label rhymes with letters. In ABAB the first and third lines rhyme, and so do the second and fourth. A rhyming couplet is two lines in a row that rhyme.'],
+['The sonnet','A sonnet has fourteen lines. A Shakespearean sonnet rhymes ABAB CDCD EFEF GG, so its last two lines snap shut like a lid.'],
+['Imagery and simile','Imagery paints a picture in the reader’s mind. A simile compares using “like” or “as” (“lonely as a cloud”); a metaphor says one thing is another (“Hope is the thing with feathers”).'],
+['Haiku','A Japanese haiku is tiny: in Japanese it has 5, 7 and 5 sound units. It usually captures one moment in nature, often with a hint of the season.']],
+check:[
+['How many lines does a sonnet have?','Fourteen',['Ten','Twelve','Sixteen'],'Shakespeare wrote 154 of them.'],
+['In the rhyme scheme ABAB, which lines rhyme with the first line?','The third',['The second','The fourth','None'],'Lines with the same letter rhyme.'],
+['“Lonely as a cloud” is an example of…','A simile',['A metaphor','A rhyme','A stanza'],'It compares with “as”.'],
+['What is the beat of iambic pentameter?','Five da-DUM pairs per line',['Three beats per line','Every word stressed','No fixed beat'],'Penta means five.']]},
+{id:'literature-2',title:'Stories and the people in them',see:'In Literature & Poetry, open Character constellations and choose Hamlet, then tap a character.',steps:[
+['Plot','The plot is the chain of events in a story. Many follow a shape: a beginning that sets things up, rising trouble, a climax, and a resolution.'],
+['Characters','The protagonist is the main character. An antagonist works against them. Minor characters help, hinder or show us another side of the hero.'],
+['Relationships','Stories are driven by how characters are linked: family, love, rivalry, loyalty and betrayal. In Hamlet, Claudius has killed Hamlet’s father and married his mother.'],
+['Narrator','A first-person narrator says “I” and is a character (Pip in Great Expectations). A third-person narrator stands outside the story (Pride and Prejudice).'],
+['Tragedy and comedy','A tragedy ends in disaster for the hero, often because of their own flaw, as with Macbeth’s ambition. A comedy ends happily, often with a wedding.'],
+['Theme','The theme is the big idea a story explores, such as ambition, revenge, love or growing up. The same theme can appear in books thousands of years apart.']],
+check:[
+['What is the main character of a story called?','The protagonist',['The antagonist','The narrator','The author'],'The antagonist works against them.'],
+['A story told by a character who says “I” has…','A first-person narrator',['A third-person narrator','No narrator','Two narrators'],'Like Pip in Great Expectations.'],
+['What flaw drives Macbeth to disaster?','Ambition',['Laziness','Jealousy','Shyness'],'Spurred on by Lady Macbeth.'],
+['Which kind of play usually ends with a wedding?','A comedy',['A tragedy','A history','An epic'],'Tragedies end in disaster.']]},
+{id:'literature-3',title:'Great books and their writers',see:'In Literature & Poetry, open the Pop-up books, then visit the Writers’ desks.',steps:[
+['Epics','The oldest stories were epics, long poems about heroes, first passed on by speaking. Homer’s Odyssey follows Odysseus on his ten-year voyage home from Troy.'],
+['The first novel','The Tale of Genji, written around 1010 by Murasaki Shikibu, a lady at the Japanese court, is often called the world’s first novel.'],
+['Shakespeare','William Shakespeare wrote about 39 plays and 154 sonnets around 1590 to 1613, and added hundreds of words and phrases to English.'],
+['The novel grows','In the 1700s and 1800s the novel became the great popular form. Jane Austen wrote sharp comedies of manners; Charles Dickens published in monthly parts.'],
+['Writers at work','Most great books were written by hand with a quill or pen. Emily Dickinson wrote nearly 1,800 poems, but fewer than a dozen were printed in her life.'],
+['Modern writing','In the 1900s writers tried new ways to tell stories. Ernest Hemingway used short, plain sentences; others followed the flow of a character’s thoughts.']],
+check:[
+['Which work is often called the world’s first novel?','The Tale of Genji',['Don Quixote','The Odyssey','Pride and Prejudice'],'Written around 1010.'],
+['Who is the hero of the Odyssey?','Odysseus',['Achilles','Hector','Aeneas'],'He sails home from the Trojan War.'],
+['How many sonnets did Shakespeare write?','154',['14','39','400'],'And about 39 plays.'],
+['Who wrote Pride and Prejudice?','Jane Austen',['Charlotte Brontë','George Eliot','Mary Shelley'],'Published in 1813.']]}],
+more:[
+['Who wrote Don Quixote?','Miguel de Cervantes',['Lope de Vega','Dante Alighieri','Gabriel García Márquez'],'Published in two parts, 1605 and 1615.'],
+['Who wrote Frankenstein?','Mary Shelley',['Bram Stoker','Emily Brontë','Jane Austen'],'She began it aged 18.'],
+['Which book begins “Call me Ishmael”?','Moby-Dick',['Treasure Island','Robinson Crusoe','The Old Man and the Sea'],'Herman Melville, 1851.'],
+['Which book begins “It was the best of times, it was the worst of times”?','A Tale of Two Cities',['Great Expectations','Oliver Twist','Bleak House'],'Dickens, 1859.'],
+['Who wrote War and Peace?','Leo Tolstoy',['Fyodor Dostoevsky','Anton Chekhov','Ivan Turgenev'],'Set during Napoleon’s invasion of Russia.'],
+['What is an epic?','A long poem about heroic deeds',['A short funny poem','A play in five acts','A diary'],'Like the Odyssey or Gilgamesh.'],
+['Which Chinese poet wrote Quiet Night Thought?','Li Bai',['Du Fu','Confucius','Wang Wei'],'A Tang dynasty poet of the 700s.'],
+['Who wrote the haiku about an old pond and a frog?','Matsuo Bashō',['Murasaki Shikibu','Yosa Buson','Kobayashi Issa'],'In 1686.'],
+['In Romeo and Juliet, which families are feuding?','The Montagues and the Capulets',['The Bennets and the Darcys','The Lancasters and the Yorks','The Medici and the Borgias'],'Romeo is a Montague, Juliet a Capulet.'],
+['What is a metaphor?','Saying one thing is another',['A comparison using “like”','A pair of rhyming lines','A long story poem'],'“Hope is the thing with feathers.”'],
+['Who wrote The Tyger?','William Blake',['William Wordsworth','John Keats','Lord Byron'],'“Tyger Tyger, burning bright.”'],
+['How many syllables does an English haiku usually have?','17 (5, 7, 5)',['14','10','20'],'Based on Japanese sound units.']]}
+,
+{id:'mythology',name:'Mythology & Religion',bay:'Arts & Culture',intro:'Where the world’s religions began, what they teach, and the gods and myths of the ancient world.',
+lessons:[
+{id:'mythology-1',title:'The world’s great religions',see:'In Mythology & Religion, open Where religions began and choose each religion to see where it spread.',steps:[
+['Abrahamic religions','Judaism, Christianity and Islam all trace their story back to Abraham, and all teach that there is one God. Judaism is the oldest of the three.'],
+['Christianity and Islam','Christianity began with Jesus in Judea about AD 30 and is the largest religion, with about 2.3 billion followers. Islam began with the Prophet Muhammad in Mecca in AD 610 and has about 2 billion.'],
+['Religions from India','Hinduism has no single founder and roots about 3,500 years old. Buddhism (the Buddha), Jainism (Mahavira) and Sikhism (Guru Nanak) also began in India.'],
+['Karma and rebirth','Hindus, Buddhists, Jains and Sikhs share the idea that actions have consequences (karma) and, in most of these faiths, that the soul or self is reborn.'],
+['China and Japan','Confucianism teaches respect, learning and good government. Taoism teaches living in harmony with the Tao, “the Way”. Shinto, in Japan, honours kami, spirits in nature.'],
+['Places of worship','Jews meet in synagogues, Christians in churches, Muslims in mosques, Hindus in temples (mandirs), Sikhs in gurdwaras, and Shinto followers at shrines.']],
+check:[
+['Which is the largest religion in the world?','Christianity',['Islam','Hinduism','Buddhism'],'About 2.3 billion followers.'],
+['Where did Islam begin?','Mecca',['Jerusalem','Baghdad','Cairo'],'In AD 610, with the Prophet Muhammad.'],
+['Who founded Sikhism?','Guru Nanak',['Mahavira','The Buddha','Confucius'],'In Punjab, about AD 1500.'],
+['What is a Sikh place of worship called?','A gurdwara',['A synagogue','A mandir','A pagoda'],'Every gurdwara has a free kitchen, the langar.']]},
+{id:'mythology-2',title:'Gods of the ancient world',see:'In Mythology & Religion, open Gods and goddesses and compare the columns.',steps:[
+['Pantheons','A pantheon is all the gods of one people. Many ancient peoples believed in many gods, each in charge of part of the world, such as the sea or the harvest.'],
+['Greek gods','The twelve Olympians lived on Mount Olympus, led by Zeus, god of the sky. His brothers Poseidon and Hades ruled the sea and the underworld.'],
+['Roman gods','The Romans matched their gods to the Greek ones: Zeus became Jupiter, Hera Juno, Poseidon Neptune and Athena Minerva. Our planets are named after them.'],
+['Norse gods','The Norse gods lived in Asgard. Odin was the wise chief, Thor fought giants with his hammer, and Loki caused trouble. Wednesday, Thursday and Friday are named after them.'],
+['Egyptian gods','Many Egyptian gods had animal heads: Horus a falcon, Anubis a jackal, Thoth an ibis. Ra was the sun, and Osiris judged the dead.'],
+['Hindu gods','Brahma creates, Vishnu preserves and Shiva destroys so the world can be renewed. Ganesha, with an elephant’s head, removes obstacles.']],
+check:[
+['Who was the Greek king of the gods?','Zeus',['Apollo','Poseidon','Hermes'],'He threw thunderbolts from Mount Olympus.'],
+['Which day of the week is named after Thor?','Thursday',['Tuesday','Wednesday','Saturday'],'Thor’s day.'],
+['Which Egyptian god had the head of a jackal?','Anubis',['Horus','Thoth','Ra'],'He watched over mummification.'],
+['In Hinduism, which god is the preserver?','Vishnu',['Brahma','Shiva','Ganesha'],'He comes to earth in avatars such as Rama and Krishna.']]},
+{id:'mythology-3',title:'Great myths',see:'In Mythology & Religion, open Great myths and read the flood stories side by side.',steps:[
+['What is a myth?','A myth is a traditional story, often about gods or heroes, that explains how the world came to be, or why things are as they are.'],
+['Creation stories','Almost every culture tells how the world began. In Norse myth it is made from the body of a giant, Ymir; in Chinese myth Pangu pushes the sky and earth apart.'],
+['Flood stories','Many peoples told of a great flood: Utnapishtim in Mesopotamia, Noah in the Hebrew Bible, Manu in India and Deucalion in Greece.'],
+['Heroes','Heroes go on quests and face monsters. The Epic of Gilgamesh, from ancient Mesopotamia, is the oldest great story we have. Heracles performed twelve labours.'],
+['Explaining nature','Myths explained nature. The Greeks said winter came because Demeter grieved while her daughter Persephone was in the underworld.'],
+['Tricksters','Tricksters are clever, mischievous figures who break the rules, such as Loki, Anansi the spider from West Africa and Coyote in Native American stories.']],
+check:[
+['Which is the oldest great story we have?','The Epic of Gilgamesh',['The Odyssey','The Ramayana','Beowulf'],'From ancient Mesopotamia.'],
+['How did Theseus find his way out of the Labyrinth?','With a thread from Ariadne',['By following the stars','With a map from Daedalus','On a flying horse'],'He killed the Minotaur first.'],
+['In Greek myth, why is there winter?','Demeter grieves while Persephone is in the underworld',['Zeus is angry','The sun god rests','Poseidon floods the land'],'Persephone ate pomegranate seeds there.'],
+['Anansi the spider comes from the stories of…','West Africa',['Japan','Scandinavia','Mexico'],'The Akan people of Ghana.']]}],
+more:[
+['How many pillars of Islam are there?','Five',['Three','Seven','Ten'],'Faith, prayer, giving, fasting and pilgrimage.'],
+['What are the Four Noble Truths part of?','Buddhism',['Hinduism','Jainism','Taoism'],'Taught by the Buddha.'],
+['What does ahimsa mean?','Not harming living things',['Prayer five times a day','Rebirth','The way of nature'],'At the heart of Jainism.'],
+['What is the holy book of Sikhism?','The Guru Granth Sahib',['The Avesta','The Analects','The Vedas'],'Treated as the living Guru.'],
+['Which god is the Roman version of Poseidon?','Neptune',['Mars','Mercury','Vulcan'],'Ruler of the sea.'],
+['Which Norse god gave an eye for wisdom?','Odin',['Thor','Tyr','Loki'],'He drank from the well of wisdom.'],
+['What did Ma’at’s feather weigh against?','A dead person’s heart',['The pharaoh’s crown','The Nile flood','The sun'],'A light heart passed into the afterlife.'],
+['Who is Hanuman?','The monkey god who helps Rama',['The elephant-headed god','The goddess of wealth','The demon king of Lanka'],'He leapt the sea to Lanka.'],
+['What is Ragnarök?','The final battle of the Norse gods',['The Norse world tree','Thor’s hammer','The hall of dead warriors'],'A new world rises afterwards.'],
+['Which religion honours kami?','Shinto',['Taoism','Confucianism','Buddhism'],'Spirits found in nature.'],
+['Which religion began in ancient Iran with the prophet Zarathustra?','Zoroastrianism',['Bahá’í Faith','Manichaeism','Mithraism'],'Its sacred text is the Avesta.'],
+['Who made the world from Tiamat’s body in Babylonian myth?','Marduk',['Enki','Gilgamesh','Anu'],'Told in the Enuma Elish.']]}
+,
+{id:'film',name:'Film',bay:'Arts & Culture',intro:'How moving pictures work, how directors use the camera, and the films that changed cinema.',
+lessons:[
+{id:'film-1',title:'How moving pictures work',see:'In Film, open Frame rate and try 2, 12 and 24 frames a second.',steps:[
+['Still pictures','A film is a long series of still photographs, called frames. Nothing in any single frame moves.'],
+['Seeing movement','Shown quickly one after another, the frames blend together in your brain and you see smooth movement. Below about 10 pictures a second it looks jerky.'],
+['24 frames a second','Since sound films arrived in the late 1920s, cinema has used 24 frames a second, so a two-hour film has about 172,800 frames.'],
+['The first moving pictures','In 1878 Eadweard Muybridge photographed a galloping horse with a row of cameras. In 1895 the Lumière brothers held the first paid film show in Paris.'],
+['Animation','Animators draw or model every frame. Many cartoons use 12 new drawings a second, each shown twice.']],
+check:[
+['What is a single picture in a film called?','A frame',['A shot','A scene','A reel'],'Films are made of thousands of frames.'],
+['How many frames a second does cinema usually use?','24',['10','60','100'],'The standard since sound films.'],
+['Who held the first paid film show, in Paris in 1895?','The Lumière brothers',['Thomas Edison','Georges Méliès','Charlie Chaplin'],'In a café on 28 December 1895.'],
+['What did Muybridge photograph in 1878?','A galloping horse',['A train','The Moon','A flying bird'],'He proved all four hooves leave the ground.']]},
+{id:'film-2',title:'The language of the camera',see:'In Film, open Shot types and compare the close-up with the low angle.',steps:[
+['Shots','A shot is one continuous piece of film between two cuts. Directors choose how big a person looks in each shot.'],
+['Shot sizes','An extreme wide shot sets the scene; a wide shot shows the whole body; a medium shot is waist up; a close-up fills the frame with a face.'],
+['Camera angles','A low angle looks up and makes someone look powerful. A high angle looks down and makes them look small. A tilted Dutch angle makes us uneasy.'],
+['Editing','Editing joins shots together. Cutting between two faces in a conversation is called shot–reverse-shot. Eisenstein showed that clever editing (montage) creates emotion.'],
+['Screen shapes','The aspect ratio is the picture’s width divided by its height. Old films were nearly square (1.33); widescreen “Scope” films are 2.39 times as wide as they are tall.']],
+check:[
+['Which shot fills the frame with a face?','A close-up',['A wide shot','A medium shot','An extreme wide shot'],'It shows feelings in detail.'],
+['How does a low angle make a character look?','Powerful',['Small and weak','Far away','Confused'],'The camera looks up at them.'],
+['What is a Dutch angle?','A tilted camera',['A shot from above','A very long shot','A shot with no cut'],'It makes the audience feel uneasy.'],
+['Which aspect ratio is widest?','2.39:1',['1.33:1','1.78:1','1.85:1'],'CinemaScope, from 1953.']]},
+{id:'film-3',title:'Films that changed cinema',see:'In Film, open Milestones and read one card from each era.',steps:[
+['Silent films','Until the late 1920s films had no recorded sound. Music was played live, and words appeared on title cards. Charlie Chaplin and Buster Keaton were the great clowns.'],
+['Sound','The Jazz Singer (1927) was the first feature film with spoken words, and within a few years almost every film had sound.'],
+['Colour and animation','Technicolor brought rich colour in the 1930s; The Wizard of Oz switches to colour when Dorothy reaches Oz. Snow White (1937) was the first cel-animated feature in English.'],
+['World cinema','After the Second World War, film-makers such as Akira Kurosawa in Japan, Satyajit Ray in India and the French New Wave found new ways to make films.'],
+['Blockbusters and computers','Jaws (1975) began the summer blockbuster. Jurassic Park (1993) made computer-generated images look real, and Toy Story (1995) was the first fully computer-animated film.']],
+check:[
+['Which was the first feature film with spoken words?','The Jazz Singer',['Citizen Kane','Metropolis','The General'],'Released in 1927.'],
+['Which film was the first fully computer-animated feature?','Toy Story',['Shrek','Tron','Jurassic Park'],'Made by Pixar in 1995.'],
+['Who directed Rashomon?','Akira Kurosawa',['Satyajit Ray','Hayao Miyazaki','Bong Joon-ho'],'It brought Japanese cinema to the world.'],
+['Which film began the summer blockbuster?','Jaws',['Star Wars','Psycho','Avatar'],'Steven Spielberg, 1975.']]}],
+more:[
+['Who made A Trip to the Moon (1902)?','Georges Méliès',['The Lumière brothers','D. W. Griffith','Fritz Lang'],'A magician who invented film tricks.'],
+['Which film is famous for its shower scene?','Psycho',['Vertigo','Jaws','Metropolis'],'Alfred Hitchcock, 1960.'],
+['Which was the first film not in English to win the Oscar for best picture?','Parasite',['Rashomon','Spirited Away','Amélie'],'Bong Joon-ho, 2019.'],
+['What frame rate did The Hobbit use?','48 frames a second',['24 frames a second','12 frames a second','120 frames a second'],'“High frame rate”.'],
+['Who directed Citizen Kane?','Orson Welles',['Alfred Hitchcock','John Ford','Billy Wilder'],'He was only 25.'],
+['What is the shape of today’s TV screens?','16:9',['4:3','2.39:1','1:1'],'About 1.78 times as wide as tall.'],
+['Which film introduced Mickey Mouse with synchronised sound?','Steamboat Willie',['Fantasia','Snow White','Pinocchio'],'1928.'],
+['Which German film shows a robot in a vast future city?','Metropolis',['Nosferatu','The Cabinet of Dr. Caligari','M'],'Fritz Lang, 1927.'],
+['What does a bird’s-eye view look like?','Straight down from above',['From ground level','Through a character’s eyes','Tilted to one side'],'Like a bird flying overhead.'],
+['Which film made 3D popular again in 2009?','Avatar',['Gravity','Inception','Up'],'James Cameron.'],
+['Who directed Pather Panchali?','Satyajit Ray',['Akira Kurosawa','Raj Kapoor','Mira Nair'],'India, 1955.'],
+['What is montage?','Editing short shots together to create meaning',['A very long shot','A painted background','A kind of camera'],'Eisenstein’s Battleship Potemkin.']]}
+
 ];
 
 // Quiz-only questions built from the thinkers data that LULL already holds, so the full quizzes for

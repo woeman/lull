@@ -1,6 +1,8 @@
 # LULL
 
-[Open the research deck](https://woeman.github.io/lull/) · [Open the Bookshelf](https://woeman.github.io/lull/bookshelf.html)
+[Open LULL](https://woeman.github.io/lull/) · [Stations](https://woeman.github.io/lull/stations.html) · [Learn](https://woeman.github.io/lull/learn.html) · [Profile](https://woeman.github.io/lull/profile.html) · [Open the Bookshelf](https://woeman.github.io/lull/bookshelf.html)
+
+LULL now wears the **Observatory at Night** look from the concept art: deep navy, midnight glass cards and burnished gold, with the globe, the anatomical figure and the subject icons cut from the mock-ups. **Home** is a daily check-in: the globe (or the figure) beside today's philosopher, economist, politics idea, word, quiz subject and quote, all picked by the date from LULL's own libraries. **Stations** groups every subject under Sciences, Mathematics, Humanities and Language & Literature. **Profile** is a knowledge map built from what this device has saved: study streak, mastery per group and station, and the topics to revisit. One bar links Home, Stations, Learn, Today and Profile; on a phone it is a tab bar at the bottom. See [design/README.md](design/README.md) for the palette, fonts and where the art came from. The original ship view is still available from the stations page's **Illustrated view** button.
 
 The stations are grouped by science: **Life** (Anatomy, Biology), **Matter & Energy** (Chemistry, Physics) and **Earth & Space** (Geography, Geology, Astronomy).
 

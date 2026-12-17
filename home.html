@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1324">
+<title>LULL · Home</title>
+<meta name="description" content="LULL, a calm daily liberal-arts check-in: a thinker, an idea, a word and a short quiz each day, and twelve hands-on learning stations.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="observatory.css">
+</head>
+<body class="obs-page">
+<script src="observatory-nav.js"></script>
+<main class="obs-main" id="main">
+  <div class="home-grid">
+    <section class="home-hero" aria-label="Globe and figure">
+      <span class="obs-obs" aria-hidden="true" data-theme-label>LULL · OBSERVATORY</span>
+      <a class="hero-art" data-show="globe" href="index.html#geography">
+        <img class="hero-globe" data-art="globe.webp" alt="A globe with its meridian ring">
+        <img class="hero-figure" data-art="figure.webp" alt="An anatomical figure" loading="lazy">
+      </a>
+      <div class="obs-switch" role="group" aria-label="Show">
+        <button type="button" data-show="globe" aria-pressed="true">Globe<span class="long"> · Humanities &amp; Earth</span></button>
+        <button type="button" data-show="figure" aria-pressed="false">Figure<span class="long"> · Body sciences</span></button>
+      </div>
+      <p class="hero-caption"></p>
+    </section>
+    <section class="home-cards" aria-labelledby="home-date">
+      <div>
+        <span class="obs-kicker">Daily check-in</span>
+        <h1 class="home-date" id="home-date"></h1>
+        <p class="home-date-sub">A thinker, an idea, a word and a short quiz. About ten minutes.</p>
+      </div>
+      <div id="cards"></div>
+    </section>
+  </div>
+</main>
+<script src="philosophy-data.js"></script>
+<script src="economics-thinkers.js"></script>
+<script src="politics-ideas.js"></script>
+<script src="today-extras.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
