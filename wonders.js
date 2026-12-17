@@ -23,7 +23,27 @@
     let canvas=null,hits=[],infoBox=null,listBox=null;
     const repaint=()=>api.repaint();
     const shown=()=>W.filter(w=>state.group<0||w.group===state.group);
-    const VIEWS=[['globe','Wonders on the globe'],['heights','How tall they are'],['timeline','When they stood']];
+    const VIEWS=[['globe','Wonders on the globe'],['heights','How tall they are'],['timeline','When they stood'],['play','Play']];
+    // ---- Activities ----
+    const A=globalThis.lullActivity,country=w=>w.place.split(',').at(-1).trim();
+    const tall=W.filter(w=>w.height),built=W.filter(w=>w.year!==null);
+    const twoShapes=(a,b)=>(g,x,y,w,h,shown)=>{
+      const base=y+h-22,top=y+28,maxH=Math.max(a.height,b.height),scale=shown?Math.min((base-top)/maxH,w*.28/Math.max(a.width||1,b.width||1)):0;
+      [[a,x+w*.3],[b,x+w*.7]].forEach(([wd,cx],k)=>{
+        const hh=shown?wd.height*scale:(base-top)*.7,bw=shown?Math.max(3,wd.width*scale):Math.min(w*.2,hh*.7);
+        g.beginPath();(SHAPES[wd.shape]||SHAPES.facade)(g,cx,base,bw,hh);g.fillStyle=shown?COLOURS[wd.group]+'c0':'rgba(242,239,228,.12)';g.fill();g.strokeStyle=shown?COLOURS[wd.group]:'rgba(242,239,228,.5)';g.lineWidth=1.5;g.stroke();
+        g.fillStyle='#f2efe4';g.font='600 13px ui-monospace, SFMono-Regular, Menlo, monospace';g.textAlign='center';g.textBaseline='top';g.fillText(wd.name,cx,base+6);
+        g.textBaseline='bottom';g.fillStyle='#ffe0a8';g.fillText(shown?Math.round(wd.height)+' m':'?',cx,base-hh-6);});
+      g.fillStyle='rgba(120,110,90,.6)';g.fillRect(x,base,w,2);
+    };
+    const play=A('wonders',[
+      {id:'taller',name:'Which is taller?',make(){let a,b;do{a=A.any(tall);b=A.any(tall);}while(a===b||Math.max(a.height,b.height)/Math.min(a.height,b.height)<1.25);
+        const q=A.choice('Which is taller?',(a.height>b.height?a:b).name,[a.name,b.name],a.name+': '+Math.round(a.height)+' m. '+b.name+': '+Math.round(b.height)+' m.',2);q.options=[a.name,b.name];q.answer=a.height>b.height?0:1;q.visual=twoShapes(a,b);return q;}},
+      {id:'where',name:'Where in the world?',make(){const w=A.any(W);return A.choice('Where would you go to see '+w.name+'?',country(w),W.map(country),w.name+' is in '+w.place+'. '+w.size+'.');}},
+      {id:'older',name:'Which came first?',make(){let a,b;do{a=A.any(built);b=A.any(built);}while(a===b||Math.abs(a.year-b.year)<300);
+        return {prompt:'Which was built first?',options:[a.name,b.name],answer:a.year<b.year?0:1,why:a.name+': '+a.built+'. '+b.name+': '+b.built+'.'};}},
+      {id:'standing',name:'Still standing?',make(){const w=A.any(built);const up=w.lost===null;return {prompt:'Can you still visit '+w.name+' today?',options:['Yes, it’s still there','No, it’s gone'],answer:up?0:1,why:w.today+'.'};}}
+    ],{api,intro:'Quick-fire rounds of ten about the wonders. Tap your answer on the board, see why, and try to beat your best score.'});
 
     function rail(){
       const c=api.controls;c.replaceChildren();
@@ -62,19 +82,19 @@
     function build(){
       rail();const v=state.view;
       api.dossier('Wonders of the World',VIEWS.find(x=>x[0]===v)[1],'<div class="physics-record astro-record"></div>');
-      panel(api.dossierEl.querySelector('.astro-record'));
-      const hint={globe:'Drag to turn · tap a pin',heights:'Tap a wonder · zoom with the buttons',timeline:'Tap a bar · zoom with the buttons'}[v];
+      if(v==='play')play.panel(api.dossierEl.querySelector('.astro-record'));else panel(api.dossierEl.querySelector('.astro-record'));
+      const hint={globe:'Drag to turn · tap a pin',heights:'Tap a wonder · zoom with the buttons',timeline:'Tap a bar · zoom with the buttons',play:'Tap an answer'}[v];
       api.label(hint);
       const FLAT=v!=='globe';if(v!==flatView.for)Object.assign(flatView,kit.flatView(),{for:v});
       canvas=api.projection('station-view wonders',hint,(g,w,h,t)=>{
         g.save();g.translate(-w/2,-h/2);
-        if(FLAT){kit.flatPaint(g,w,h,t,renderer,flatView,(WW,HH)=>v==='heights'?drawHeights(WW,HH):drawTimeline(WW,HH));g.restore();return;}
+        if(FLAT){kit.flatPaint(g,w,h,t,renderer,flatView,(WW,HH)=>v==='play'?play.draw(WW,HH):v==='heights'?drawHeights(WW,HH):drawTimeline(WW,HH));g.restore();return;}
         renderer.begin(w,h,Math.min(2,devicePixelRatio||1));const overlay=drawGlobe(w,h);renderer.end();
         g.drawImage(renderer.canvas,0,0,w,h);overlay(g);g.restore();
       });
       canvas.tabIndex=0;
       const tapAt=(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=hit.rect?(x>=hit.rect[0]&&x<=hit.rect[0]+hit.rect[2]&&y>=hit.rect[1]&&y<=hit.rect[1]+hit.rect[3]?-1:Infinity):Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd){bd=d;best=hit;}}if(best&&bd<12)best.pick();};
-      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:tapAt,turn:null});return;}
+      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:v==='play'?(x,y)=>play.tap(x,y):tapAt,turn:null});return;}
       kit.gestures(canvas,{repaint,
         turn:(dx,dy)=>{const k=60/(Math.min(canvas.clientWidth,canvas.clientHeight)*.42*state.zoom);state.lon-=dx*k;state.lat=clamp(state.lat+dy*k,-80,80);state.idle=performance.now();},
         zoom:f=>{state.zoom=clamp(state.zoom*f,.7,5);state.idle=performance.now();},tap:tapAt});

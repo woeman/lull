@@ -174,6 +174,29 @@ try {
       await ctx.close();
     }
   }
+  { // Activities: every game of every Arts & Culture station plays a full round of ten.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+    for (const key of ['wonders', 'art', 'music', 'literature', 'mythology', 'film']) {
+      await open(page, key, '?a=' + key);
+      await page.click(`[data-${key}="play"]`); await page.waitForTimeout(600);
+      const games = await page.locator('[data-game]').count();
+      let ok = games >= 4;
+      for (let g = 0; g < games; g++) {
+        await page.locator('[data-game]').nth(g).click();
+        for (let r = 0; r < 10; r++) {
+          const n = await page.locator('[data-choice]').count();
+          if (n < 2) { ok = false; break; }
+          await page.locator('[data-choice]').nth(r % n).click();
+          await page.locator('[data-next]').click();
+        }
+        ok = ok && /out of 10/.test(await info(page));
+      }
+      const best = await page.evaluate(k => Object.keys(JSON.parse(localStorage.getItem('lull.play') || '{}')).filter(x => x.startsWith(k + '.')).length, key);
+      check(ok && best === games, key + ': all ' + games + ' games play a full round and keep a best score');
+    }
+    check(errors.length === 0, 'no script errors in the activities' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
 } finally {
   await browser.close(); server.close();
 }
