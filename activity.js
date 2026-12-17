@@ -2,7 +2,7 @@
 // a streak and a personal best. Each station supplies its games; a game's make() returns one question:
 //   {prompt, options:[text, ...], answer:index, why, visual?(g, x, y, w, h, revealed), sound?()}
 // The question is drawn on the board with big tappable answers, and mirrored as buttons in the side panel.
-// Best scores are kept in localStorage under lull.play.
+// Best scores are kept in localStorage under lull.play. Missed questions go to spaced review (review.js) when it is loaded.
 globalThis.lullActivity=function(key,games,{api,intro}){
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const {box,action}=api,ROUND=10,KEY='lull.play';
@@ -27,7 +27,15 @@ globalThis.lullActivity=function(key,games,{api,intro}){
     if(S.picked!==null||S.done||!S.q)return;S.picked=i;
     if(i===S.q.answer){S.score++;S.streak++;S.top=Math.max(S.top,S.streak);S.line=S.streak>=3?'Streak of '+S.streak+'!':RIGHT[Math.floor(Math.random()*RIGHT.length)];}
     else{S.streak=0;S.line='Not quite.';}
+    remember(S.q,i===S.q.answer);
     render();repaint();
+  }
+  // Spaced review (review.js): a missed question comes back on Home tomorrow, then further apart.
+  // Questions that need their sound or picture to make sense are left out.
+  function remember(q,right){
+    const R=globalThis.lullReview;if(!R||q.sound||(q.visual&&/\b(this|these|shown|pictured|gold dot)\b/i.test(q.prompt)))return;
+    const two=q.options.length<=2;
+    R.answered({from:'Play',subject:R.subject(key),prompt:q.prompt,right:q.options[q.answer],wrong:q.options.filter((_,k)=>k!==q.answer),why:q.why,options:q.options,keepOrder:two},right);
   }
   function advance(){
     if(S.picked===null)return;

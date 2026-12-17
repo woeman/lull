@@ -72,6 +72,21 @@ the stations already use ("Who wrote…?", "Which school…?").
 
 On phones the station bar is one row that scrolls sideways, so a station starts near the top of the screen.
 
+## Spaced review
+
+Questions you miss come back on the almanac Home, further apart each time you get them right.
+
+- **What is saved.** Every answer in Play (all eighteen stations, through `activity.js`) and Learn (lesson checks
+  and quizzes, `learn.js`) is passed to `review.js`. A miss is saved with its answers and explanation and is due
+  the next day. Play questions that only make sense with their picture or sound are left out.
+- **The schedule.** Right when due: the gap grows 1 → 3 → 7 → 14 → 30 days, and after the 30-day gap the question
+  counts as learned and leaves the list. Wrong at any point: back to 1 day. A right answer in Play or Learn on or
+  after the due day counts too.
+- **Where it shows.** `review-home.js` adds a reminder under the date on the Today page and a *Spaced review*
+  panel at the top of Practice on the Place page (ten questions at a time). Styles are in `review.css`.
+- **Storage.** `lull.review` on this device only, so the Progress page backup and restore include it.
+  `tests/review.mjs` checks the whole loop.
+
 ## Today
 
 `today.html` is the daily check-in page, linked as **Today** in the header of both views. It follows the
