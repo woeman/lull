@@ -152,6 +152,28 @@ try {
       await ctx.close();
     }
   }
+  { // Film: frame rates, shot types, screen shapes and milestones.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'film', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'film opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.click('[data-fps="48"]'); await page.waitForTimeout(300);
+      check(/Hobbit/.test(await info(page)) && /345,600/.test(await info(page)), '48 fps names The Hobbit and counts the frames' + query);
+      await page.click('[data-play]'); await page.click('[data-step]'); await page.waitForTimeout(300);
+      await page.click('[data-film="shots"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-shot]', { label: 'Low angle' }); await page.waitForTimeout(300);
+      check(/Citizen Kane/.test(await info(page)) && /powerful/.test(await info(page)), 'the low angle shot explains its effect' + query);
+      await page.click('[data-film="ratios"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-ratio]', { index: 1 }); await page.waitForTimeout(300);
+      check(/1\.33/.test(await info(page)) && /Edison/.test(await info(page)), 'the 4:3 screen shape is explained' + query);
+      await page.click('[data-film="history"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'The Jazz Singer' }); await page.waitForTimeout(300);
+      check(/1927/.test(await info(page)) && /spoken words/.test(await info(page)), 'The Jazz Singer card dates sound films' + query);
+      check(await page.evaluate('lullProfile.data.film.length') >= 4, 'film progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Film' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
 } finally {
   await browser.close(); server.close();
 }
