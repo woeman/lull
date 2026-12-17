@@ -128,6 +128,75 @@ try {
       await ctx.close();
     }
   }
+  { // Mythology & Religion: religions on the globe and timeline, gods and myths boards.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'mythology', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'mythology opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('select[data-religion]', { label: 'Sikhism' }); await page.waitForTimeout(300);
+      check(/Guru Nanak/.test(await info(page)) && /Gurdwara/.test(await info(page)) && /Canada/.test(await info(page)), 'Sikhism shows its founder, gurdwara and spread' + query);
+      await page.click('[data-family="1"]'); await page.waitForTimeout(300);
+      check(await page.locator('select[data-religion] option').count() === 4, 'the From India filter lists four religions' + query);
+      await page.click('[data-mythology="timeline"]'); await page.waitForTimeout(900);
+      const box = await page.locator('canvas.station-view').boundingBox();
+      await page.mouse.click(box.x + box.width * .6, box.y + 44 + 4); await page.waitForTimeout(300);
+      check(/^Hinduism/.test(await page.locator('#dossier .astro-name').innerText()), 'the top row of the India timeline is Hinduism' + query);
+      await page.click('[data-mythology="gods"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Thor' }); await page.waitForTimeout(300);
+      check(/Mjölnir/.test(await info(page)) && /Norse/.test(await info(page)), 'Thor’s card names his hammer' + query);
+      await page.click('[data-mythology="myths"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Manu and the fish' }); await page.waitForTimeout(300);
+      check(/Matsya/.test(await info(page)) && /Great floods/i.test(await info(page)), 'Manu’s flood myth names Matsya' + query);
+      check(await page.evaluate('lullProfile.data.mythology.length') >= 4, 'mythology progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Mythology' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Film: frame rates, shot types, screen shapes and milestones.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'film', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'film opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.click('[data-fps="48"]'); await page.waitForTimeout(300);
+      check(/Hobbit/.test(await info(page)) && /345,600/.test(await info(page)), '48 fps names The Hobbit and counts the frames' + query);
+      await page.click('[data-play]'); await page.click('[data-step]'); await page.waitForTimeout(300);
+      await page.click('[data-film="shots"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-shot]', { label: 'Low angle' }); await page.waitForTimeout(300);
+      check(/Citizen Kane/.test(await info(page)) && /powerful/.test(await info(page)), 'the low angle shot explains its effect' + query);
+      await page.click('[data-film="ratios"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-ratio]', { index: 1 }); await page.waitForTimeout(300);
+      check(/1\.33/.test(await info(page)) && /Edison/.test(await info(page)), 'the 4:3 screen shape is explained' + query);
+      await page.click('[data-film="history"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'The Jazz Singer' }); await page.waitForTimeout(300);
+      check(/1927/.test(await info(page)) && /spoken words/.test(await info(page)), 'The Jazz Singer card dates sound films' + query);
+      check(await page.evaluate('lullProfile.data.film.length') >= 4, 'film progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Film' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Activities: every game of every Arts & Culture station plays a full round of ten.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+    for (const key of ['wonders', 'art', 'music', 'literature', 'mythology', 'film']) {
+      await open(page, key, '?a=' + key);
+      await page.click(`[data-${key}="play"]`); await page.waitForTimeout(600);
+      const games = await page.locator('[data-game]').count();
+      let ok = games >= 4;
+      for (let g = 0; g < games; g++) {
+        await page.locator('[data-game]').nth(g).click();
+        for (let r = 0; r < 10; r++) {
+          const n = await page.locator('[data-choice]').count();
+          if (n < 2) { ok = false; break; }
+          await page.locator('[data-choice]').nth(r % n).click();
+          await page.locator('[data-next]').click();
+        }
+        ok = ok && /out of 10/.test(await info(page));
+      }
+      const best = await page.evaluate(k => Object.keys(JSON.parse(localStorage.getItem('lull.play') || '{}')).filter(x => x.startsWith(k + '.')).length, key);
+      check(ok && best === games, key + ': all ' + games + ' games play a full round and keep a best score');
+    }
+    check(errors.length === 0, 'no script errors in the activities' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
 } finally {
   await browser.close(); server.close();
 }
