@@ -634,7 +634,7 @@
   // ---------- Practice: something you know ----------
   const deckList = () => {
     const out = Object.entries(A.decks).map(([id, d]) => ({ id, name: d.name, note: d.note, cards: d.cards, kind: id }));
-    for (const wk of A.walkthroughs) if (store.learned.includes(wk.id)) out.push({ id: 'walk:' + wk.id, name: wk.title.replace(/^How an? /, '').replace(/^./, c => c.toUpperCase()), note: 'From a walkthrough you finished.', cards: wk.cards, kind: 'plain', learned: true });
+    for (const wk of A.walkthroughs) if (store.learned.includes(wk.id)) out.push({ id: 'walk:' + wk.id, name: wk.deck || wk.title.replace(/^How an? /, '').replace(/^./, c => c.toUpperCase()), note: 'From a walkthrough you finished.', cards: wk.cards, kind: 'plain', learned: true });
     const learn = readJSON('lull.learn');
     const bySubject = {};
     for (const [id, r] of Object.entries(learn?.lessons || {})) if (r?.done) { const f = lessonById(id); if (f) (bySubject[f.c.id] ||= []).push(...(f.l.check || []).map(q => [q[0], q[1], q[2]])); }
@@ -687,9 +687,18 @@
   drawDecks(); startQuiz();
 
   // ---------- Practice: something new (a visual walkthrough) ----------
-  const walk = pick(A.walkthroughs, 0), wstate = { step: 0, t0: 0 };
-  $('#walk-title').textContent = walk.title;
+  // Each day starts on a different walkthrough, skipping any you have finished; "Another topic" steps through the rest.
+  // More walkthroughs, each with its own drawing, are added by almanac-walks.js.
+  const walkOrder = A.walkthroughs.map((_, k) => A.walkthroughs[(dayNum + k) % A.walkthroughs.length]);
+  let walk = walkOrder.find(w => !store.learned.includes(w.id)) || walkOrder[0], walkStage = null;
+  const wstate = { step: 0, t0: 0 };
+  $('#walk-other')?.addEventListener('click', () => {
+    const rest = walkOrder.filter(w => w !== walk), fresh = rest.filter(w => !store.learned.includes(w.id));
+    const from = walkOrder.indexOf(walk), next = (list) => list.find(w => walkOrder.indexOf(w) > from) || list[0];
+    walk = next(fresh.length ? fresh : rest) || walk; wstate.step = 0; $('#new .alm-learned')?.remove(); drawWalk();
+  });
   function drawWalk() {
+    $('#walk-title').textContent = walk.title; wstate.t0 = performance.now() / 1000; if (walkStage) walkStage.dirty = true;
     const [head, text] = walk.steps[wstate.step], last = wstate.step === walk.steps.length - 1;
     $('#walk-step').textContent = (wstate.step + 1) + '. ' + head; $('#walk-text').textContent = text;
     $('#walk-dots').innerHTML = ''; walk.steps.forEach((_, k) => $('#walk-dots').append(h('i', { class: k <= wstate.step ? 'on' : null })));
@@ -702,12 +711,13 @@
   $('#walk-next').addEventListener('click', () => {
     if (wstate.step < walk.steps.length - 1) { wstate.step++; drawWalk(); return; }
     if (!store.learned.includes(walk.id)) { store.learned.push(walk.id); save(); drawDecks('walk:' + walk.id); drawWalk();
-      const p = $('#new'); p.querySelector('.alm-learned')?.remove(); p.append(h('p', { class: 'alm-learned', html: 'Added. It now sits in <b>Something you know</b>, and the Physics station has the full instrument.' })); }
+      const p = $('#new'); p.querySelector('.alm-learned')?.remove(); p.append(h('p', { class: 'alm-learned', html: 'Added. It now sits in <b>Something you know</b>. Go deeper: <a href="' + walk.station + '">' + walk.stationName + ' →</a>' })); }
   });
   drawWalk();
   // Mass spectrometer: ions made at the left, accelerated, bent by the magnet, and only one mass reaches the detector.
   const MASSES = [[.62, [.5, .85, 1], 'light'], [1, [1, .82, .45], 'middle'], [1.4, [.95, .5, .45], 'heavy']];
-  stage($('#v-walk'), (g, w, h, t) => {
+  walkStage = stage($('#v-walk'), (g, w, h, t) => {
+    if (walk.draw) return walk.draw(g, w, h, t, { step: wstate.step, st: reduce ? 99 : performance.now() / 1000 - wstate.t0, pal, rgba, font, reduce });
     const step = wstate.step, y0 = h * .78, xs = w * .07, xa = w * .25, xm = w * .42, rmid = Math.min(h * .3, w * .2);
     const on = k => k === step, hi = (k, a = .9) => rgba(on(k) ? pal.accent2 : pal.muted, on(k) ? a : .45);
     g.lineWidth = 1.2; g.font = font(11, 'sans', 600); g.textAlign = 'center';

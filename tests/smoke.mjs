@@ -432,9 +432,11 @@ try {
     await page.click('.alm-tabs [data-go=place]'); await page.waitForTimeout(900);
     check(await page.getAttribute('.alm-tabs [data-go=place]', 'aria-selected') === 'true', 'the almanac tabs swipe to Place');
     check(await page.evaluate(() => { const p = document.querySelector('.alm-pages'); return Math.round(p.scrollLeft / p.clientWidth); }) === 3, 'Place is the fourth page');
-    for (let i = 0; i < 3; i++) await page.click('#walk-next');
-    await page.click('#walk-next');
-    check(await page.locator('#decks button', { hasText: 'mass spectrometer' }).count() === 1, 'a finished walkthrough joins the decks');
+    const decksBefore = await page.locator('#decks button').count();
+    for (let i = 0; i < 8 && !(await page.isDisabled('#walk-next')); i++) await page.click('#walk-next');
+    check(await page.locator('#decks button').count() === decksBefore + 1 && await page.locator('#decks button.new').count() === 1, 'a finished walkthrough joins the decks');
+    const firstWalk = await page.textContent('#walk-title'); await page.click('#walk-other');
+    check(await page.textContent('#walk-title') !== firstWalk && await page.textContent('#walk-step') !== '', 'Another topic shows a different walkthrough');
     await page.locator('#quiz .alm-opts button').first().click();
     check(await page.locator('#quiz .alm-opts button.right').count() === 1, 'a practice answer is marked');
     await page.goto(base + '/stations.html', { waitUntil: 'load' });
