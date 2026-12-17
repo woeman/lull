@@ -306,7 +306,8 @@ body:has(.player:not([hidden])) .obs-nav,body:has(.runner:not([hidden])) .obs-na
    Observatory at Night is the default (the variables at the top of this file).
    ================================================================================= */
 
-/* Museum & Atlas (Direction A): warm parchment, sepia ink, engraved hairlines, oxblood accent. */
+/* Museum & Atlas (Direction A): warm parchment, sepia ink, engraved hairlines, oxblood accent.
+   The html[data-lull-scheme=light] rules after it serve every light theme. */
 html[data-lull-theme=museum]{
   --obs-navy:#f6f1e7;--obs-navy-2:#efe7d8;--obs-glass:#fdfbf7;--obs-glass-2:#f6efe2;--obs-glass-3:#efe5d3;
   --obs-ivory:#241f1b;--obs-peri:#6b6054;--obs-text-2:#4a4038;--obs-gold:#8c3b2b;--obs-gold-2:#7a3022;--obs-gold-dim:#c9b79b;--obs-gold-hi:#5e2418;
@@ -317,29 +318,29 @@ html[data-lull-theme=museum]{
   --obs-serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--obs-sans:'Source Serif 4','Iowan Old Style',Georgia,serif;--obs-label:'Inter',system-ui,sans-serif;
   color-scheme:light
 }
-html[data-lull-theme=museum] .obs-sky:after{-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%);mask:radial-gradient(circle,#000 20%,transparent 65%)}
-html[data-lull-theme=museum] .obs-sky{background:radial-gradient(1000px 700px at 30% 35%,var(--obs-sky-1),transparent 70%),
+html[data-lull-scheme=light] .obs-sky:after{-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%);mask:radial-gradient(circle,#000 20%,transparent 65%)}
+html[data-lull-scheme=light] .obs-sky{background:radial-gradient(1000px 700px at 30% 35%,var(--obs-sky-1),transparent 70%),
   repeating-linear-gradient(0deg,transparent 0 3px,#8a6f4a05 3px 4px),var(--obs-navy)}
-html[data-lull-theme=museum] .obs-card{box-shadow:inset 0 0 0 4px var(--obs-card-a),inset 0 0 0 5px var(--obs-line-2),0 14px 30px -26px #5a4220}
-html[data-lull-theme=museum] .obs-brand b,html[data-lull-theme=museum] .obs-title{text-transform:uppercase}
-html[data-lull-theme=museum] .obs-card h2,html[data-lull-theme=museum] .obs-card h3{font-weight:500;font-size:clamp(22px,2.1vw,27px)}
-html[data-lull-theme=museum] .home-quote blockquote{font-weight:500;font-size:clamp(22px,2.2vw,27px)}
-html[data-lull-theme=museum] .obs-btn{font-style:italic}
-html[data-lull-theme=museum] .hero-art:hover img,html[data-lull-theme=museum] .hero-art:focus-visible img{filter:drop-shadow(0 6px 20px #5a422033)}
-html[data-lull-theme=museum] .hero-art .hero-globe{animation:none}
-html[data-lull-theme=museum] .hero-art .hero-figure{inset:4% 17%;width:66%;height:92%;filter:drop-shadow(0 10px 24px #5a422040)}
-html[data-lull-theme=museum] .obs-links a[aria-current=page]:after,html[data-lull-theme=museum] .obs-rule i,html[data-lull-theme=museum] .obs-bar i,html[data-lull-theme=museum] .station-pips i.on{box-shadow:none}
-html[data-lull-theme=museum] .obs-links a[aria-current=page] img{filter:none}
-html[data-lull-theme=museum] .obs-links a img{opacity:.75}
-html[data-lull-theme=museum] .prof-ring .val{stroke:var(--obs-gold)}
-html[data-lull-theme=museum] .obs-theme-menu{box-shadow:0 24px 50px -24px #5a422066}
-html[data-lull-theme=museum] .obs-nav{border-bottom-color:var(--obs-line-2)}
-html[data-lull-theme=museum] .home-hero .obs-obs{color:var(--obs-peri)}
-html[data-lull-theme=museum][data-view=plain] .tabs button[aria-selected=true]{box-shadow:none!important}
-html[data-lull-theme=museum][data-view=plain] .screen-label,html[data-lull-theme=museum][data-view=plain] .selection-chip{color:#f6f1e7!important}
-html[data-lull-theme=museum] body.obs-today{--teal:#2f7a71;--teal-bg:#dfeee9;--rose:#a8463c;--rose-bg:#f5ddd5;--lilac:#6b5a9a;--lilac-bg:#e6e0f2;--sky:#2e6690;--sky-bg:#dce8f1;--gold-bg:#f6e8c4;
+html[data-lull-scheme=light] .obs-card{box-shadow:inset 0 0 0 4px var(--obs-card-a),inset 0 0 0 5px var(--obs-line-2),0 14px 30px -26px #5a4220}
+html[data-lull-scheme=light] .obs-brand b,html[data-lull-scheme=light] .obs-title{text-transform:uppercase}
+html[data-lull-scheme=light] .obs-card h2,html[data-lull-scheme=light] .obs-card h3{font-weight:500;font-size:clamp(22px,2.1vw,27px)}
+html[data-lull-scheme=light] .home-quote blockquote{font-weight:500;font-size:clamp(22px,2.2vw,27px)}
+html[data-lull-scheme=light] .obs-btn{font-style:italic}
+html[data-lull-scheme=light] .hero-art:hover img,html[data-lull-scheme=light] .hero-art:focus-visible img{filter:drop-shadow(0 6px 20px #5a422033)}
+html[data-lull-scheme=light] .hero-art .hero-globe{animation:none}
+html[data-lull-scheme=light] .hero-art .hero-figure{inset:4% 17%;width:66%;height:92%;filter:drop-shadow(0 10px 24px #5a422040)}
+html[data-lull-scheme=light] .obs-links a[aria-current=page]:after,html[data-lull-scheme=light] .obs-rule i,html[data-lull-scheme=light] .obs-bar i,html[data-lull-scheme=light] .station-pips i.on{box-shadow:none}
+html[data-lull-scheme=light] .obs-links a[aria-current=page] img{filter:none}
+html[data-lull-scheme=light] .obs-links a img{opacity:.75}
+html[data-lull-scheme=light] .prof-ring .val{stroke:var(--obs-gold)}
+html[data-lull-scheme=light] .obs-theme-menu{box-shadow:0 24px 50px -24px #5a422066}
+html[data-lull-scheme=light] .obs-nav{border-bottom-color:var(--obs-line-2)}
+html[data-lull-scheme=light] .home-hero .obs-obs{color:var(--obs-peri)}
+html[data-lull-scheme=light][data-view=plain] .tabs button[aria-selected=true]{box-shadow:none!important}
+html[data-lull-scheme=light][data-view=plain] .screen-label,html[data-lull-scheme=light][data-view=plain] .selection-chip{color:#f6f1e7!important}
+html[data-lull-scheme=light] body.obs-today{--teal:#2f7a71;--teal-bg:#dfeee9;--rose:#a8463c;--rose-bg:#f5ddd5;--lilac:#6b5a9a;--lilac-bg:#e6e0f2;--sky:#2e6690;--sky-bg:#dce8f1;--gold-bg:#f6e8c4;
   --shadow:0 1px 0 #fff8 inset,0 10px 28px -18px #5a42204d,0 2px 6px -3px #5a422033}
-html[data-lull-theme=museum] body.obs-learn{--accent-bg:#f3e3da}
+html[data-lull-scheme=light] body.obs-learn{--accent-bg:#f3e3da}
 
 /* Hard-coded light text in the older pages, moved onto theme colours so light themes stay readable. */
 .obs-theme-menu[hidden]{display:none!important}
@@ -350,3 +351,90 @@ html[data-view=plain] .dossier p,html[data-view=plain] .dossier .facts dd,html[d
 html[data-view=plain] .learn-strip{color:var(--obs-ivory)!important}
 body.obs-learn .tabs a[aria-current=page]{color:var(--obs-gold-2)}
 html[data-view=plain] .structure-finder label,html[data-view=plain] .anatomy-optics summary{color:var(--pv-muted)!important}
+
+/* Themes with a painted backdrop (assets/<theme>/backdrop.webp) show it behind every page, dimmed. */
+html[data-lull-backdrop] .obs-sky{background:linear-gradient(var(--obs-backdrop-veil),var(--obs-backdrop-veil)),var(--obs-backdrop) center/cover no-repeat,var(--obs-navy)}
+html[data-lull-backdrop] .obs-sky:after{display:none}
+
+/* Museum After Hours (Gemini set D): a moonlit gallery, brass and walnut. Calm cards, no exhibit tags. */
+html[data-lull-theme=after-hours]{
+  --obs-navy:#110e12;--obs-navy-2:#17131a;--obs-glass:#1c1719;--obs-glass-2:#251e20;--obs-glass-3:#2e2527;
+  --obs-ivory:#f1e6d2;--obs-peri:#ab9c86;--obs-text-2:#d6c9b3;--obs-gold:#c9a45c;--obs-gold-2:#e2c17f;--obs-gold-dim:#7a6237;--obs-gold-hi:#fff0cf;
+  --obs-teal:#8aa38f;--obs-teal-2:#a9c0a9;--obs-line:#3a2f2a;--obs-line-2:#4a3c33;--obs-line-3:#6a5544;
+  --obs-sky-1:#2a2025;--obs-sky-2:#1a1418;--obs-card-a:#221b1d;--obs-card-b:#1a1517;--obs-card-hover-a:#2a2123;--obs-card-hover-b:#211a1c;
+  --obs-on-gold:#1a1209;--obs-accent-bg:#3b2e1c;--obs-screen-a:#2a2023;--obs-screen-b:#0e0b0d;--obs-teal-bg:#1f2a22;--obs-sky-bg:#1c2330;
+  --obs-stars:0;--obs-display-weight:500;--obs-display-spacing:.08em;--obs-backdrop-veil:#110e12c7;
+  --obs-serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--obs-label:'Inter',system-ui,sans-serif
+}
+html[data-lull-theme=after-hours] .obs-brand b,html[data-lull-theme=after-hours] .obs-title{text-transform:uppercase}
+html[data-lull-theme=after-hours] .obs-card{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:linear-gradient(180deg,#221b1de0,#1a1517e8)}
+html[data-lull-theme=after-hours] .obs-card h2,html[data-lull-theme=after-hours] .obs-card h3{font-weight:500;font-size:clamp(22px,2.1vw,27px)}
+html[data-lull-theme=after-hours] .home-quote blockquote{font-weight:500;font-size:clamp(22px,2.2vw,27px)}
+html[data-lull-theme=after-hours] .hero-art{border-radius:24px}
+html[data-lull-theme=after-hours] .hero-art:before,html[data-lull-theme=after-hours] .hero-art:after{display:none}
+html[data-lull-theme=after-hours] .hero-art .hero-globe{animation:none}
+html[data-lull-theme=after-hours] .hero-art .hero-figure{inset:0 18%;width:64%;height:100%;filter:drop-shadow(0 20px 40px #000c)}
+html[data-lull-theme=after-hours] .prof-ring .val{stroke:var(--obs-gold)}
+
+/* Deep Ocean (Gemini set E): sea-glass teal, bioluminescent cyan, drifting particles. */
+html[data-lull-theme=ocean]{
+  --obs-navy:#03212a;--obs-navy-2:#052a34;--obs-glass:#08323d;--obs-glass-2:#0c3c49;--obs-glass-3:#114857;
+  --obs-ivory:#e4f3f1;--obs-peri:#8db4b6;--obs-text-2:#bcd6d5;--obs-gold:#5fd8cf;--obs-gold-2:#93ece4;--obs-gold-dim:#2c7473;--obs-gold-hi:#d8fffb;
+  --obs-teal:#c8a465;--obs-teal-2:#d9b878;--obs-line:#134a55;--obs-line-2:#1c5966;--obs-line-3:#2f7480;
+  --obs-sky-1:#0c4652;--obs-sky-2:#06303a;--obs-card-a:#0c3a46;--obs-card-b:#08303b;--obs-card-hover-a:#104656;--obs-card-hover-b:#0b3a47;
+  --obs-on-gold:#03212a;--obs-accent-bg:#0f4a4e;--obs-screen-a:#0b4050;--obs-screen-b:#021a22;--obs-teal-bg:#1d3a32;--obs-sky-bg:#0b3450;
+  --obs-stars:.35;--obs-rings:.1;--obs-display-spacing:.03em
+}
+html[data-lull-theme=ocean] .obs-sky{background:
+  linear-gradient(100deg,transparent 30%,#5fd8cf0d 38%,transparent 46%),linear-gradient(80deg,transparent 52%,#5fd8cf0a 58%,transparent 64%),
+  radial-gradient(1200px 700px at 50% -10%,#0f5a66 0%,transparent 65%),linear-gradient(#04303a,#021820)}
+html[data-lull-theme=ocean] .obs-sky:before{filter:hue-rotate(140deg) saturate(.6)}
+html[data-lull-theme=ocean] .obs-card{background:linear-gradient(180deg,#0c3a46e0,#08303be8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+html[data-lull-theme=ocean] .hero-art .hero-globe{animation:obs-bob 11s ease-in-out infinite}
+@keyframes obs-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Blueprint (Gemini set F): cyanotype blue, a fine drafting grid, white line drawings. */
+html[data-lull-theme=blueprint]{
+  --obs-navy:#123c6e;--obs-navy-2:#103563;--obs-glass:#164579;--obs-glass-2:#1b4f88;--obs-glass-3:#215a96;
+  --obs-ivory:#f1f6fc;--obs-peri:#adc6e2;--obs-text-2:#d4e2f2;--obs-gold:#ffffff;--obs-gold-2:#ffffff;--obs-gold-dim:#6f95c2;--obs-gold-hi:#ffffff;
+  --obs-teal:#9fd0ff;--obs-teal-2:#bfe0ff;--obs-line:#3a6aa1;--obs-line-2:#5a86b8;--obs-line-3:#7ea1c9;--obs-good:#b9f0d0;--obs-bad:#ffc2b0;
+  --obs-sky-1:#1a4c85;--obs-sky-2:#123c6e;--obs-card-a:#174a80;--obs-card-b:#144272;--obs-card-hover-a:#1c5490;--obs-card-hover-b:#174a80;
+  --obs-on-gold:#123c6e;--obs-accent-bg:#235a96;--obs-screen-a:#1a4c85;--obs-screen-b:#0c2c54;--obs-teal-bg:#1f5287;--obs-sky-bg:#1a4c85;
+  --obs-stars:0;--obs-display-spacing:.04em;--obs-label:'JetBrains Mono',ui-monospace,monospace
+}
+html[data-lull-theme=blueprint] .obs-sky{background:
+  linear-gradient(#ffffff14 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/96px 96px,
+  linear-gradient(#ffffff09 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/24px 24px,
+  radial-gradient(1200px 800px at 40% 30%,#1d5596,transparent 70%),#123c6e}
+html[data-lull-theme=blueprint] .obs-sky:after{opacity:.22}
+html[data-lull-theme=blueprint] .obs-card{border-radius:2px;border-color:#a9c6e899;box-shadow:inset 0 0 0 3px #164579,inset 0 0 0 4px #a9c6e833}
+html[data-lull-theme=blueprint] .obs-btn,html[data-lull-theme=blueprint] .obs-switch,html[data-lull-theme=blueprint] .obs-switch button,html[data-lull-theme=blueprint] .obs-theme-btn{border-radius:2px}
+html[data-lull-theme=blueprint] .obs-btn{text-transform:uppercase;font:500 12px var(--obs-mono);letter-spacing:.08em}
+html[data-lull-theme=blueprint] .hero-art:before,html[data-lull-theme=blueprint] .hero-art:after{border-color:#ffffff40}
+html[data-lull-theme=blueprint] .hero-art .hero-globe{animation:none}
+html[data-lull-theme=blueprint] .hero-art .hero-figure{inset:2% 10%;width:80%;height:96%}
+html[data-lull-theme=blueprint] .obs-links a[aria-current=page]:after,html[data-lull-theme=blueprint] .obs-bar i,html[data-lull-theme=blueprint] .station-pips i.on{box-shadow:none}
+
+/* Old Atlas (Gemini set G): a hand-coloured engraved atlas on warm parchment. Uses the light rules above. */
+html[data-lull-theme=old-atlas]{
+  --obs-navy:#efe3c6;--obs-navy-2:#e7d8b6;--obs-glass:#f8efdb;--obs-glass-2:#f1e5ca;--obs-glass-3:#eadab8;
+  --obs-ivory:#2f2416;--obs-peri:#6c5a40;--obs-text-2:#4a3b27;--obs-gold:#8a5a24;--obs-gold-2:#73481a;--obs-gold-dim:#c8ad7c;--obs-gold-hi:#5a370f;
+  --obs-teal:#4f7a6e;--obs-teal-2:#4f7a6e;--obs-line:#dcc8a0;--obs-line-2:#cdb589;--obs-line-3:#b09468;--obs-good:#3f7a5a;--obs-bad:#a4462f;
+  --obs-sky-1:#f6ecd6;--obs-sky-2:#e5d3ad;--obs-card-a:#f9f1de;--obs-card-b:#f4e9d1;--obs-card-hover-a:#fcf6e8;--obs-card-hover-b:#f1e5ca;
+  --obs-on-gold:#fbf5e6;--obs-accent-bg:#ecd9b6;--obs-screen-a:#3a2f22;--obs-screen-b:#1f1912;--obs-teal-bg:#dde8e2;--obs-sky-bg:#e3eaec;
+  --obs-scheme:light;--obs-stars:0;--obs-rings:.32;--obs-display-weight:500;--obs-display-spacing:.06em;
+  --obs-serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--obs-sans:'Source Serif 4','Iowan Old Style',Georgia,serif;--obs-label:'Inter',system-ui,sans-serif;
+  color-scheme:light
+}
+html[data-lull-theme=old-atlas] .obs-sky{background:
+  repeating-conic-gradient(from 0deg at 18% 30%,#8a5a240f 0 .4deg,transparent .4deg 22.5deg),
+  repeating-conic-gradient(from 0deg at 86% 72%,#8a5a240c 0 .4deg,transparent .4deg 22.5deg),
+  radial-gradient(1100px 800px at 40% 35%,#f8f0dc,transparent 70%),radial-gradient(1600px 1200px at 50% 50%,transparent 55%,#c9a66b55),#efe3c6}
+html[data-lull-theme=old-atlas] .hero-art .hero-globe{filter:drop-shadow(0 14px 26px #5a3c1840)}
+body.obs-learn .continue{border-color:var(--obs-gold);background:linear-gradient(135deg,var(--obs-card-a),var(--obs-accent-bg));color:var(--obs-ivory)}
+body.obs-learn .continue-sub{color:var(--obs-text-2)}
+body.obs-learn .chip input:checked+label{color:var(--obs-gold-2)}
+body.obs-learn .p-text,body.obs-learn .feedback p,body.obs-learn .tryit p{color:var(--obs-text-2)}
+body.obs-learn .player{background:var(--obs-navy)}
+body.obs-learn .toast{background:var(--obs-glass-2);color:var(--obs-ivory)}
+body.obs-learn .btn.primary:hover{background:var(--obs-gold-2)}

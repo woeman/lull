@@ -445,6 +445,13 @@ try {
     await page.goto(base + '/home.html', { waitUntil: 'load' });
     check(/assets\/museum\/globe\.webp$/.test(await page.getAttribute('.hero-globe', 'src')), 'Home shows the theme\'s globe after a reload');
     check(await page.locator('.obs-theme-menu').isHidden(), 'the theme menu starts closed');
+    const themes = await page.evaluate(() => lullObservatory.themes.map(t => t.id));
+    for (const id of themes) {
+      await page.evaluate(id => lullObservatory.setTheme(id), id);
+      await page.waitForFunction(() => [...document.querySelectorAll('img[data-art]')].every(i => i.complete), null, { timeout: 10000 }).catch(() => {});
+      const ok = await page.evaluate(() => [...document.querySelectorAll('img[data-art]:not([loading=lazy])')].every(i => i.naturalWidth > 0 && !i.hidden));
+      check(ok, 'theme ' + id + ' shows its globe and icons');
+    }
     check(errors.length === 0, 'no script errors on Home, Stations or Profile' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }

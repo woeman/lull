@@ -12,12 +12,22 @@
 
   const THEMES = [
     { id: 'observatory', name: 'Observatory', note: 'Night navy and burnished gold', art: 'assets/observatory/', color: '#0b1324', swatch: ['#0b1324', '#141f38', '#d4af6a'] },
-    { id: 'museum', name: 'Museum & Atlas', note: 'Parchment, sepia engravings and oxblood', art: 'assets/museum/', color: '#f6f1e7', swatch: ['#f6f1e7', '#241f1b', '#8c3b2b'] }
+    { id: 'museum', name: 'Museum & Atlas', note: 'Parchment, sepia engravings and oxblood', art: 'assets/museum/', color: '#f6f1e7', light: true, swatch: ['#f6f1e7', '#241f1b', '#8c3b2b'] },
+    { id: 'after-hours', name: 'Museum After Hours', note: 'A moonlit gallery, brass and walnut', art: 'assets/after-hours/', color: '#110e12', backdrop: true, swatch: ['#110e12', '#4a3c33', '#c9a45c'] },
+    { id: 'ocean', name: 'Deep Ocean', note: 'Sea-glass teal and bioluminescent light', art: 'assets/ocean/', color: '#03212a', swatch: ['#03212a', '#0c3c49', '#5fd8cf'] },
+    { id: 'blueprint', name: 'Blueprint', note: 'Cyanotype blue and white line drawings', art: 'assets/blueprint/', color: '#123c6e', swatch: ['#123c6e', '#5a86b8', '#ffffff'] },
+    { id: 'old-atlas', name: 'Old Atlas', note: 'A hand-coloured engraved atlas', art: 'assets/old-atlas/', color: '#efe3c6', light: true, swatch: ['#efe3c6', '#2f2416', '#8a5a24'] }
   ];
   const LOOK = 'lull.look';
   const theme = (() => { let id = ''; try { id = localStorage.getItem(LOOK) || ''; } catch {} return THEMES.find(t => t.id === id) || THEMES[0]; })();
   let active = theme;
-  root.dataset.lullTheme = active.id;
+  function mark() {
+    root.dataset.lullTheme = active.id;
+    root.dataset.lullScheme = active.light ? 'light' : 'dark';
+    if (active.backdrop) { root.dataset.lullBackdrop = ''; root.style.setProperty('--obs-backdrop', 'url(' + active.art + 'backdrop.webp)'); }
+    else { delete root.dataset.lullBackdrop; root.style.removeProperty('--obs-backdrop'); }
+  }
+  mark();
   const art = path => active.art + path;
   const ICON = 'icons/';
   const links = [
@@ -31,17 +41,34 @@
   // The stations page keeps the illustrated ship view as an option; the bar belongs to the plain view.
   if (file === 'index.html' && root.dataset.view !== 'plain') return;
   // Pages swap their pictures with data-art="globe.webp" (a path inside the theme's folder).
+  // If a theme has no picture of its own (a new station's icon, say), the Observatory one is used,
+  // and if that is missing too the picture is hidden.
+  const fallback = path => THEMES[0].art + path;
   function applyArt(scope = document) {
-    scope.querySelectorAll('[data-art]').forEach(img => { const src = art(img.dataset.art); if (img.getAttribute('src') !== src) img.src = src; });
+    scope.querySelectorAll('[data-art]').forEach(img => {
+      const src = art(img.dataset.art);
+      if (img.getAttribute('src') === src) return;
+      img.hidden = false;
+      img.onerror = () => {
+        const fb = fallback(img.dataset.art);
+        if (img.getAttribute('src') !== fb) img.src = fb; else { img.onerror = null; img.hidden = true; }
+      };
+      img.src = src;
+    });
     if (file === 'index.html') document.querySelectorAll('.tabs button[data-mode]').forEach(b => {
       const id = b.dataset.mode; if (!id) return;
-      b.style.setProperty('--obs-icon', 'url(' + art('icons/' + (id === 'geography' ? 'nav-stations' : id) + '.png') + ')');
+      const path = 'icons/' + (id === 'geography' ? 'nav-stations' : id) + '.png', want = art(path);
+      const probe = new Image();
+      probe.onload = () => b.style.setProperty('--obs-icon', 'url(' + probe.src + ')');
+      probe.onerror = () => { if (probe.src.endsWith(fallback(path))) b.style.setProperty('--obs-icon', 'none'); else probe.src = fallback(path); };
+      probe.src = want;
     });
     document.querySelectorAll('meta[name=theme-color]').forEach(m => m.setAttribute('content', active.color));
+    document.querySelectorAll('[data-theme-label]').forEach(el => { el.textContent = 'LULL · ' + active.name.toUpperCase(); });
   }
   function setTheme(id) {
     active = THEMES.find(t => t.id === id) || THEMES[0];
-    root.dataset.lullTheme = active.id;
+    mark();
     try { localStorage.setItem(LOOK, active.id); } catch {}
     applyArt();
     document.querySelectorAll('.obs-theme-menu [data-theme-id]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeId === active.id)));
