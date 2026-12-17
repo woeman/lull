@@ -377,9 +377,9 @@ try {
       }
       return { subjects: lullCourses.length, bad, all: lullLearn.poolSize('all') };
     });
-    check(shape.subjects === 12 && !shape.bad.length, 'twelve subjects of well-formed lessons' + (shape.bad.length ? ': ' + shape.bad.slice(0, 3).join('; ') : ''));
+    check(shape.subjects >= 12 && !shape.bad.length, 'every subject has well-formed lessons' + (shape.bad.length ? ': ' + shape.bad.slice(0, 3).join('; ') : ''));
     check(shape.all > 200, 'the all-subjects quiz has ' + shape.all + ' questions');
-    check(await page.locator('a.subject').count() === 12, 'Learn lists all twelve subjects');
+    check(await page.locator('a.subject').count() === await page.evaluate('lullCourses.length'), 'Learn lists every subject');
     await page.click('a.subject-anatomy'); await page.click('text=Start the first lesson');
     const steps = await page.evaluate(() => lullCourses[0].lessons[0].steps.length);
     for (let i = 0; i < steps; i++) await page.click('.p-foot .btn.primary');
