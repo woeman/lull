@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="LULL">
 <link rel="stylesheet" href="research-deck.css?v=5c8a334c6aef">
 <link rel="stylesheet" href="plain-view.css?v=614212c5164c">
+<link rel="stylesheet" href="observatory.css">
 <script>
 // Plain view (the default): no ship, artwork or story, only the stations. The illustrated
 // view is chosen with ?view=illustrated or the header switch, and remembered in lull.view.
@@ -18,6 +19,7 @@
 try{if(v==='plain'||v==='illustrated')localStorage.setItem('lull.view',v);else v=localStorage.getItem('lull.view');}catch{}
 if(v!=='illustrated'){document.documentElement.dataset.view='plain';document.title='LULL · Learning stations';document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0f1318');}})();
 </script>
+<script src="observatory.js"></script>
 </head>
 <body>
 <div class="ship">

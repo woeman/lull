@@ -11,8 +11,10 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="today/coach/coach.css">
 <link rel="stylesheet" href="today.css">
+<link rel="stylesheet" href="observatory.css">
+<script src="observatory.js"></script>
 </head>
-<body>
+<body class="today">
 <div class="journal-backdrop" aria-hidden="true"></div>
 <!-- The tabs sit beside the header, not inside it: the header's backdrop blur would otherwise
      become the containing block for the phone's fixed bottom bar and pull it up over the brand. -->
@@ -27,6 +29,19 @@
     <a href="#me" data-view="me">Me</a>
   </nav>
 </div>
+
+<!-- The Observatory centrepiece (shown with the evening look only): LULL's own globe and anatomy
+     figure, captured from the stations, inside gold rings. Tapping opens the real 3D station. -->
+<section class="obs-centre" aria-label="Globe and anatomy figure">
+  <p class="obs-kicker">Evening check-in</p>
+  <div class="obs-orrery">
+    <svg viewBox="-110 -110 220 220" aria-hidden="true"><g fill="none" stroke="#d4af6a"><circle r="100" stroke-opacity=".55" stroke-width=".6"/><g class="spin"><circle r="106" stroke-opacity=".35" stroke-width=".5" stroke-dasharray="1 4"/><circle cx="106" r="2.2" fill="#d4af6a" stroke="none"/></g><ellipse rx="104" ry="30" transform="rotate(-16)" stroke-opacity=".5" stroke-width=".6"/><path d="M0-104A104 104 0 0 1 0 104" stroke-opacity=".35" stroke-width=".5" transform="rotate(20)"/><path d="M-4-100h8M-4 100h8M-100-4v8M100-4v8" stroke-opacity=".7" stroke-width=".8"/></g></svg>
+    <a href="index.html#geography"><img class="globe" src="art/observatory/globe.webp" alt="" width="720" height="720"><img class="figure" src="art/observatory/figure.webp" alt="" width="418" height="900"></a>
+  </div>
+  <p class="obs-coords">EARTH · 12,742 KM ACROSS</p>
+  <div class="obs-switch" role="group" aria-label="Centrepiece"><button type="button" data-show="globe" aria-pressed="true"><b>Globe</b> · Earth &amp; society</button><button type="button" data-show="figure" aria-pressed="false"><b>Figure</b> · Body sciences</button></div>
+  <a class="obs-open" href="index.html#geography">Open the globe →</a>
+</section>
 
 <main id="main" tabindex="-1">
   <section class="view" id="view-today" aria-labelledby="today-title"></section>
