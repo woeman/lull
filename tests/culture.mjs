@@ -75,6 +75,128 @@ try {
       await ctx.close();
     }
   }
+  { // Music: keyboard scales and chords, circle of fifths, musicians, instruments.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'music', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'music opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('select[data-root]', { label: 'F♯' }); await page.waitForTimeout(300);
+      check(/F♯ G♯ A♯ B C♯ D♯ E♯ F♯/.test(await info(page)), 'F♯ major is spelled with E♯' + query);
+      await page.click('[data-play]'); await page.waitForTimeout(400);
+      await page.click('[data-opt="chord"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-root]', { label: 'E♭' }); await page.selectOption('select[data-chord]', { label: 'Dominant seventh' }); await page.waitForTimeout(300);
+      check(/E♭ G B♭ D♭/.test(await info(page)), 'E♭7 is E♭ G B♭ D♭' + query);
+      await page.click('[data-music="circle"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-key]', { label: 'A major' }); await page.waitForTimeout(300);
+      check(/3 sharps: F♯ C♯ G♯/.test(await info(page)) && /F♯ minor/.test(await info(page)), 'A major has three sharps and F♯ minor' + query);
+      const box = await page.locator('canvas.station-view').boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2 - Math.min(box.width, box.height) * .4); await page.waitForTimeout(300);
+      check(/^C major/.test(await page.locator('#dossier .astro-name').innerText()), 'tapping the top of the circle picks C major' + query);
+      await page.click('[data-music="instruments"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Oboe' }); await page.waitForTimeout(300);
+      check(/double reed/.test(await info(page)), 'the oboe card names its double reed' + query);
+      await page.click('[data-music="musicians"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-thinker]', { label: 'Ludwig van Beethoven' }); await page.waitForTimeout(300);
+      check(/deaf/.test(await info(page)) && /Joseph Haydn/.test(await info(page)), 'Beethoven shows his teacher Haydn' + query);
+      check(await page.evaluate('lullProfile.data.music.length') >= 5, 'music progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Music' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Literature & Poetry: living manuscript, pop-up books, character constellations, writers' desks.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'literature', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'literature opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      check(/Rhyme scheme/i.test(await info(page)) && /A B A B/.test(await info(page)) && /Rhyming couplet/.test(await info(page)), 'Sonnet 18 shows its rhyme scheme and notes' + query);
+      await page.click('[data-now]'); await page.waitForTimeout(300);
+      await page.selectOption('select[data-text]', { label: 'The old pond · Matsuo Bashō' }); await page.waitForTimeout(300);
+      check(/Haiku/i.test(await info(page)), 'the old pond is a haiku' + query);
+      await page.click('[data-literature="popup"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-book]', { label: 'The Tale of Genji · Murasaki Shikibu' }); await page.waitForTimeout(1500);
+      check(/first novel/.test(await info(page)), 'the Genji pop-up calls it the first novel' + query);
+      await page.click('[data-literature="constellation"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-cast]', { label: 'Macbeth · William Shakespeare' }); await page.waitForTimeout(300);
+      check(/Married to Lady Macbeth/.test(await info(page)), 'Macbeth is linked to Lady Macbeth' + query);
+      await page.click('[data-literature="desk"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-desk]', await page.locator('select[data-desk] option', { hasText: 'Emily Dickinson' }).getAttribute('value'));
+      await page.waitForTimeout(300);
+      await page.locator('#dossier .tunnel-links button', { hasText: 'Herbarium' }).click(); await page.waitForTimeout(300);
+      check(/400 plants/.test(await info(page)), 'Dickinson’s desk shows her herbarium' + query);
+      check(await page.evaluate('lullProfile.data.literature.length') >= 5, 'literature progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Literature' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Mythology & Religion: religions on the globe and timeline, gods and myths boards.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'mythology', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'mythology opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('select[data-religion]', { label: 'Sikhism' }); await page.waitForTimeout(300);
+      check(/Guru Nanak/.test(await info(page)) && /Gurdwara/.test(await info(page)) && /Canada/.test(await info(page)), 'Sikhism shows its founder, gurdwara and spread' + query);
+      await page.click('[data-family="1"]'); await page.waitForTimeout(300);
+      check(await page.locator('select[data-religion] option').count() === 4, 'the From India filter lists four religions' + query);
+      await page.click('[data-mythology="timeline"]'); await page.waitForTimeout(900);
+      const box = await page.locator('canvas.station-view').boundingBox();
+      await page.mouse.click(box.x + box.width * .6, box.y + 44 + 4); await page.waitForTimeout(300);
+      check(/^Hinduism/.test(await page.locator('#dossier .astro-name').innerText()), 'the top row of the India timeline is Hinduism' + query);
+      await page.click('[data-mythology="gods"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Thor' }); await page.waitForTimeout(300);
+      check(/Mjölnir/.test(await info(page)) && /Norse/.test(await info(page)), 'Thor’s card names his hammer' + query);
+      await page.click('[data-mythology="myths"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Manu and the fish' }); await page.waitForTimeout(300);
+      check(/Matsya/.test(await info(page)) && /Great floods/i.test(await info(page)), 'Manu’s flood myth names Matsya' + query);
+      check(await page.evaluate('lullProfile.data.mythology.length') >= 4, 'mythology progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Mythology' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Film: frame rates, shot types, screen shapes and milestones.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'film', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'film opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.click('[data-fps="48"]'); await page.waitForTimeout(300);
+      check(/Hobbit/.test(await info(page)) && /345,600/.test(await info(page)), '48 fps names The Hobbit and counts the frames' + query);
+      await page.click('[data-play]'); await page.click('[data-step]'); await page.waitForTimeout(300);
+      await page.click('[data-film="shots"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-shot]', { label: 'Low angle' }); await page.waitForTimeout(300);
+      check(/Citizen Kane/.test(await info(page)) && /powerful/.test(await info(page)), 'the low angle shot explains its effect' + query);
+      await page.click('[data-film="ratios"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-ratio]', { index: 1 }); await page.waitForTimeout(300);
+      check(/1\.33/.test(await info(page)) && /Edison/.test(await info(page)), 'the 4:3 screen shape is explained' + query);
+      await page.click('[data-film="history"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'The Jazz Singer' }); await page.waitForTimeout(300);
+      check(/1927/.test(await info(page)) && /spoken words/.test(await info(page)), 'The Jazz Singer card dates sound films' + query);
+      check(await page.evaluate('lullProfile.data.film.length') >= 4, 'film progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Film' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+  { // Activities: every game of every Arts & Culture station plays a full round of ten.
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+    for (const key of ['wonders', 'art', 'music', 'literature', 'mythology', 'film']) {
+      await open(page, key, '?a=' + key);
+      await page.click(`[data-${key}="play"]`); await page.waitForTimeout(600);
+      const games = await page.locator('[data-game]').count();
+      let ok = games >= 4;
+      for (let g = 0; g < games; g++) {
+        await page.locator('[data-game]').nth(g).click();
+        for (let r = 0; r < 10; r++) {
+          const n = await page.locator('[data-choice]').count();
+          if (n < 2) { ok = false; break; }
+          await page.locator('[data-choice]').nth(r % n).click();
+          await page.locator('[data-next]').click();
+        }
+        ok = ok && /out of 10/.test(await info(page));
+      }
+      const best = await page.evaluate(k => Object.keys(JSON.parse(localStorage.getItem('lull.play') || '{}')).filter(x => x.startsWith(k + '.')).length, key);
+      check(ok && best === games, key + ': all ' + games + ' games play a full round and keep a best score');
+    }
+    check(errors.length === 0, 'no script errors in the activities' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.close();
+  }
 } finally {
   await browser.close(); server.close();
 }
