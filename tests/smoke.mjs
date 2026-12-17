@@ -8,7 +8,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '') || 'index.html';
   try { const body = await readFile(join(root, path)); res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' }); res.end(body); }
@@ -399,7 +399,7 @@ try {
     check(/\d+ \/ 10/.test(await page.textContent('.score')), 'a quiz of ten ends with a score');
     const store = await page.evaluate(() => JSON.parse(localStorage.getItem('lull.learn')));
     check(store.quizzes.physics?.runs === 1 && store.history.length === 1, 'quiz result saved');
-    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    await page.goto(base + '/index.html#anatomy', { waitUntil: 'load' });
     await page.click('.field-journal-port'); await page.click('text=Progress');
     check(/Lessons completed/.test(await page.textContent('.field-journal')), 'deck Progress shows lessons');
     check(errors.length === 0, 'no script errors in Learn' + (errors.length ? ': ' + errors.join('; ') : ''));
@@ -415,6 +415,30 @@ try {
     check(tab.x >= 0 && tab.x + tab.width <= 390, 'the chosen station is scrolled into view');
     check(await page.getAttribute('.learn-strip', 'href') === 'learn.html#subject/politics', 'station links to its lessons');
     check(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways page scroll on a phone');
+    await ctx.close();
+  }
+  { // Observatory look: the bare address opens Home in the plain view, and Home, Stations and Profile work.
+    const ctx = await browser.newContext({ serviceWorkers: 'block', plainDefault: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(() => { try { localStorage.setItem('lull.learn', JSON.stringify({ v: 1, lessons: { 'physics-1': { done: true }, 'physics-2': { done: true } }, quizzes: { physics: { best: 80, runs: 1 } }, history: [], missed: ['physics.q1'], days: [] })); } catch {} });
+    const page = await ctx.newPage(), errors = watch(page), missing = [];
+    page.on('response', r => { if (r.status() === 404) missing.push(new URL(r.url()).pathname); });
+    await page.goto(base + '/', { waitUntil: 'load' });
+    check(/home\.html$/.test(new URL(page.url()).pathname), 'the bare address opens Home');
+    check(await page.locator('.home-cards .obs-card').count() >= 6, 'Home shows the daily cards');
+    check(await page.locator('.obs-links a[aria-current=page]').textContent() === 'Home', 'the tab bar marks Home');
+    const bar = await page.locator('.obs-links').boundingBox();
+    check(bar && bar.y + bar.height >= 840, 'the tab bar sits at the bottom of a phone screen');
+    await page.click('.obs-switch button[data-show=figure]');
+    check(await page.getAttribute('.hero-art', 'href') === 'index.html#anatomy', 'the figure opens Anatomy');
+    await page.goto(base + '/stations.html', { waitUntil: 'load' });
+    check(await page.locator('.station-tile[href^="index.html#"]').count() === 12, 'Stations lists all twelve stations');
+    check(await page.locator('.station-tile[href="index.html#physics"] .station-pips i.on').count() === 2, 'station dots show lessons done');
+    await page.goto(base + '/profile.html', { waitUntil: 'load' });
+    check(await page.textContent('.prof-weak') .then(t => /Physics · 73%/.test(t)), 'Profile lists Physics to revisit at 73%');
+    check(!(await page.locator('#mistakes').isHidden()), 'Profile offers the missed questions');
+    check(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways scroll on the new pages');
+    check(missing.length === 0, 'no missing files' + (missing.length ? ': ' + missing.join(', ') : ''));
+    check(errors.length === 0, 'no script errors on Home, Stations or Profile' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
   { // After one visit the deck and the atlas work offline.
