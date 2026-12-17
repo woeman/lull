@@ -1176,7 +1176,8 @@ const lazyStations={
   philosophy:{name:'Philosophy',rail:'Philosophy',title:'Thinkers, questions and thought experiments',total:154,loading:'Downloading philosophers and questions.'},
   history:{name:'History',rail:'Society',title:'Empires and borders',total:48,loading:'Downloading historical maps.'},
   economics:{name:'Economics',rail:'Society',title:'Wealth, trade, markets and economists',total:140,loading:'Downloading income data, trade routes and economists.'},
-  politics:{name:'Politics',rail:'Society',title:'Thinkers, ideas and systems',total:290,loading:'Downloading political thinkers, ideas and landmarks.'}
+  politics:{name:'Politics',rail:'Society',title:'Thinkers, ideas and systems',total:290,loading:'Downloading political thinkers, ideas and landmarks.'},
+  wonders:{name:'Wonders',rail:'Arts & Culture',title:'Wonders of the World',total:42,loading:'Downloading the wonders of the world.'}
 };
 let stationSession=null,stationRequest=0,stationPending=null;
 function renderLazyStation(){

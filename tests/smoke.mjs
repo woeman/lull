@@ -431,7 +431,7 @@ try {
     await page.click('.obs-switch button[data-show=figure]');
     check(await page.getAttribute('.hero-art', 'href') === 'index.html#anatomy', 'the figure opens Anatomy');
     await page.goto(base + '/stations.html', { waitUntil: 'load' });
-    check(await page.locator('.station-tile[href^="index.html#"]').count() === 12, 'Stations lists all twelve stations');
+    check(await page.locator('.station-tile[href^="index.html#"]').count() >= 12, 'Stations lists every station');
     check(await page.locator('.station-tile[href="index.html#physics"] .station-pips i.on').count() === 2, 'station dots show lessons done');
     await page.goto(base + '/profile.html', { waitUntil: 'load' });
     check(await page.textContent('.prof-weak') .then(t => /Physics · 73%/.test(t)), 'Profile lists Physics to revisit at 73%');

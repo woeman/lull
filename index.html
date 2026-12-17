@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="LULL">
-<link rel="stylesheet" href="research-deck.css?v=5c8a334c6aef">
+<link rel="stylesheet" href="research-deck.css?v=639006b429b0">
 <link rel="stylesheet" href="plain-view.css?v=614212c5164c">
 <link rel="stylesheet" href="observatory.css">
 <script>
@@ -66,6 +66,10 @@ if(v!=='illustrated'){document.documentElement.dataset.view='plain';document.tit
       <button role="tab" aria-describedby="bay-society" id="tab-history" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="history"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9"/><path d="M9 19h6l-3-3Z" opacity=".7"/></svg>History</button>
       <button role="tab" aria-describedby="bay-society" id="tab-economics" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="economics"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V13h3v8m3 0V9h3v12m3 0V5h3v16"/><path d="m4 10 5-4 4 2 7-5" opacity=".7"/></svg>Economics</button>
       <button role="tab" aria-describedby="bay-society" id="tab-politics" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="politics"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M4 18h16M5 18V10m4 8v-8m6 8v-8m4 8v-8"/><path d="M3 10h18L12 4Z" opacity=".7"/></svg>Politics</button>
+    </div></div>
+    <div class="bay-break" role="none"></div>
+    <div class="tab-bay" role="none" data-bay="culture" style="--bay-size:1"><span class="bay-label" id="bay-culture" aria-hidden="true">Arts &amp; Culture</span><div class="bay-tabs" role="none">
+      <button role="tab" aria-describedby="bay-culture" id="tab-wonders" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="wonders"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M4 21l8-15 8 15"/><path d="m8 13.5 4 2 4-2M6.2 17.5 12 20l5.8-2.5" opacity=".7"/><circle cx="19" cy="5" r="2"/></svg>Wonders</button>
     </div></div>
   </div>
 <button class="display-toggle" type="button" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg><span>Fullscreen</span></button></div>
@@ -142,6 +146,12 @@ const lullDataGroups={
     'politics-ideas.js?v=0fa1b8e403ac',
     'politics.js?v=bb7fd88536d3'
   ],
+  wonders:[
+    'station-gl.js?v=85ccab4ac450',
+    'economics-data.js?v=d010fbe33438',
+    'wonders-data.js?v=0816fd2c8a66',
+    'wonders.js?v=6f9cab48371d'
+  ],
   boundaries:[
     'boundaries-1.js?v=c5425356ad61',
     'boundaries-2.js?v=17b94a2eaaff',
@@ -164,10 +174,10 @@ function loadDataGroup(name){
 </script>
 <script src="flags-and-profiles.js?v=9b7040c88ac2"></script>
 <script src="human-atlas.js?v=675fa6a9869c"></script>
-<script src="profile.js?v=7449078ee048"></script>
-<script src="plain-view.js?v=c3ad6101f00c"></script>
+<script src="profile.js?v=70f61c64486f"></script>
+<script src="plain-view.js?v=87f996869ea1"></script>
 <script src="mass-spec.js?v=3f5faaaf5158"></script>
-<script src="research-deck.js?v=c0d715cfaed3"></script>
+<script src="research-deck.js?v=7c40e13e8097"></script>
 <script>
 // Offline support: the service worker keeps a copy of every file the deck has loaded.
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){

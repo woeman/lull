@@ -1,0 +1,55 @@
+// Checks for the Arts & Culture stations. Run with `node tests/culture.mjs` (part of `npm test`).
+// Set CHROME_PATH to use an installed Chrome instead of Playwright's browser.
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '') || 'index.html';
+  try { const body = await readFile(join(root, path)); res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' }); res.end(body); }
+  catch { res.writeHead(404); res.end(); }
+}).listen(0);
+const base = 'http://localhost:' + server.address().port;
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const failures = [];
+const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
+const watch = page => { const errors = []; page.on('pageerror', e => errors.push(e.message)); return errors; };
+// Opens a station from the station bar and waits until it has mounted.
+async function open(page, key, query = '') {
+  await page.goto(base + '/index.html' + query + '#' + key, { waitUntil: 'load' });
+  await page.waitForFunction('stationSession', null, { timeout: 60000 });
+  await page.waitForTimeout(600);
+}
+const info = page => page.locator('#dossier .astro-info').innerText();
+
+try {
+  { // Wonders of the World: globe, list filter, height comparison and timeline.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'wonders', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'wonders opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('select[data-wonder]', { label: 'Colossus of Rhodes' }); await page.waitForTimeout(300);
+      check(/Chares of Lindos/.test(await info(page)) && /226 BC/.test(await info(page)), 'the Colossus shows its maker and its fall' + query);
+      await page.click('[data-group="2"]'); await page.waitForTimeout(300);
+      check(await page.locator('select[data-wonder] option').count() === 7, 'the Natural Seven filter lists seven wonders' + query);
+      await page.click('[data-group="-1"]');
+      await page.click('[data-wonders="heights"]'); await page.waitForTimeout(900);
+      const box = await page.locator('canvas.station-view').boundingBox();
+      await page.mouse.click(box.x + box.width - 26, box.y + box.height * .6); await page.waitForTimeout(300);
+      check((await page.locator('#dossier .astro-name').innerText()) === 'Burj Khalifa', 'tapping the tallest outline picks the Burj Khalifa' + query);
+      await page.click('[data-wonders="timeline"]'); await page.waitForTimeout(900);
+      await page.mouse.click(box.x + box.width * .5, box.y + 44 + 13); await page.waitForTimeout(300);
+      check((await page.locator('#dossier .astro-name').innerText()) === 'Göbekli Tepe', 'the timeline starts with Göbekli Tepe' + query);
+      check(await page.evaluate('lullProfile.data.wonders.length') >= 3, 'wonders progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Wonders' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
+} finally {
+  await browser.close(); server.close();
+}
+if (failures.length) { console.error(failures.length + ' check(s) failed'); process.exit(1); }

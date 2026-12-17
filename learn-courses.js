@@ -524,7 +524,54 @@ more:[
 ['Rule by a small group of powerful people is called…','Oligarchy',['Democracy','Monarchy','Anarchy'],'From the Greek for rule by the few.'],
 ['A system with no government at all is called…','Anarchy',['Autocracy','Federalism','Theocracy'],'Anarchists argue people can organise without a state.'],
 ['Who wrote A Theory of Justice (1971)?','John Rawls',['Robert Nozick','Isaiah Berlin','Hannah Arendt'],'It asks what rules we would choose behind a "veil of ignorance".'],
-['Which body interprets the law?','The judiciary',['The legislature','The executive','The police'],'The courts.']]}
+['Which body interprets the law?','The judiciary',['The legislature','The executive','The police'],'The courts.']]},
+{id:'wonders',name:'Wonders of the World',bay:'Arts & Culture',intro:'The Seven Wonders of the ancient world, the new seven chosen in 2007, and the natural wonders.',
+lessons:[
+{id:'wonders-1',title:'The Seven Ancient Wonders',see:'In Wonders, choose Ancient Seven and turn the globe: they all sit around the eastern Mediterranean.',steps:[
+['A list for travellers','The Seven Wonders of the Ancient World were a kind of travel guide, written down by Greek writers around 200 to 100 BC. They only listed places in the world they knew, around the Mediterranean and the Middle East.'],
+['The seven','The Great Pyramid of Giza, the Hanging Gardens of Babylon, the Temple of Artemis at Ephesus, the Statue of Zeus at Olympia, the Mausoleum at Halicarnassus, the Colossus of Rhodes and the Lighthouse of Alexandria.'],
+['Only one survives','The Great Pyramid, built around 2560 BC for the pharaoh Khufu, is the oldest of the seven and the only one still standing. It was the tallest thing people had built for nearly 4,000 years.'],
+['Lost to fire and earthquakes','The Colossus of Rhodes, a 33 m bronze statue of the sun god, stood for only 54 years before an earthquake knocked it down in 226 BC. Earthquakes also ruined the Lighthouse of Alexandria and the Mausoleum.'],
+['Words they left behind','The Mausoleum, the tomb of King Mausolus, gave us the word mausoleum. The lighthouse stood on the island of Pharos, which gave French its word for lighthouse, phare.']],
+check:[
+['Which ancient wonder is still standing?','The Great Pyramid of Giza',['The Colossus of Rhodes','The Lighthouse of Alexandria','The Hanging Gardens of Babylon'],'It is also the oldest of the seven.'],
+['What was the Colossus of Rhodes?','A giant bronze statue of the sun god',['A lighthouse','A tomb for a king','A garden on terraces'],'It stood about 33 m tall.'],
+['Which wonder gave its name to every grand tomb?','The Mausoleum at Halicarnassus',['The Great Pyramid','The Temple of Artemis','The Statue of Zeus'],'It was built for King Mausolus.'],
+['Which ancient wonder may never have existed where the story puts it?','The Hanging Gardens of Babylon',['The Lighthouse of Alexandria','The Colossus of Rhodes','The Temple of Artemis'],'No Babylonian record mentions it and no trace has been found.']]},
+{id:'wonders-2',title:'The New Seven Wonders',see:'In Wonders, open How tall they are and choose New Seven to compare them with a person.',steps:[
+['A worldwide vote','In 2007 more than 100 million people voted to choose seven new wonders. The Great Pyramid was made an honorary extra.'],
+['Walls and cities','The Great Wall of China is many walls built over 2,000 years, most of what stands by the Ming. Petra, in Jordan, is a city carved into rose-red cliffs. Machu Picchu is an Inca city 2,430 m up in the Andes.'],
+['Rome and the Maya','The Colosseum in Rome, finished in AD 80, held about 50,000 people for gladiator fights. Chichén Itzá in Mexico has a Maya pyramid whose 365 steps match the days of the year.'],
+['A tomb and a statue','The Taj Mahal in India was built by Shah Jahan as a tomb for his wife Mumtaz Mahal. Christ the Redeemer, finished in 1931, stands 38 m tall above Rio de Janeiro.'],
+['On every continent but two','The new list spans Asia, Europe, the Americas and Africa (with the honorary pyramid), unlike the ancient list that stayed near the Mediterranean.']],
+check:[
+['How were the New Seven Wonders chosen?','By a worldwide public vote in 2007',['By UNESCO in 1972','By Greek writers','By the United Nations'],'More than 100 million votes were cast.'],
+['Who built Machu Picchu?','The Inca',['The Maya','The Aztecs','The Romans'],'Probably for the emperor Pachacuti, around 1450.'],
+['Why was the Taj Mahal built?','As a tomb for Shah Jahan\'s wife',['As a royal palace','As a fortress','As a temple to the sun'],'Mumtaz Mahal died in 1631.'],
+['How many steps does the pyramid at Chichén Itzá have in all?','365',['100','1,000','52'],'One for each day of the year.']]},
+{id:'wonders-3',title:'Natural and modern wonders',see:'In Wonders, open When they stood and compare how long each wonder has lasted.',steps:[
+['Made by nature','Natural wonders are shaped by rivers, ice, volcanoes and living things. A common list: the Grand Canyon, the Great Barrier Reef, the harbour of Rio de Janeiro, Mount Everest, the northern lights, Parícutin volcano and Victoria Falls.'],
+['Built by living things','The Great Barrier Reef, about 2,300 km long, is the largest structure made by living things: billions of tiny coral animals.'],
+['Highest and widest','Mount Everest is 8,849 m high. Victoria Falls is 1,708 m wide; its local name means the smoke that thunders.'],
+['Older than farming','Göbekli Tepe in Turkey, built around 9500 BC by hunter-gatherers, is the oldest known monument, about 7,000 years older than the Great Pyramid.'],
+['Modern giants','The Eiffel Tower (1889) was the tallest structure in the world for 41 years. The Burj Khalifa in Dubai, 828 m tall, is the tallest building today, more than five times the height of the Great Pyramid.']],
+check:[
+['What is the largest structure made by living things?','The Great Barrier Reef',['The Amazon rainforest','The Great Wall of China','Mount Everest'],'It is built by coral animals.'],
+['What does Mosi-oa-Tunya, the local name for Victoria Falls, mean?','The smoke that thunders',['The great water','The white river','The edge of the world'],'Its spray can be seen 50 km away.'],
+['Which is the oldest known monumental site?','Göbekli Tepe',['Stonehenge','The Great Pyramid','Angkor Wat'],'Built around 11,500 years ago.'],
+['What is the tallest building in the world today?','The Burj Khalifa',['The Eiffel Tower','The Empire State Building','The Great Pyramid'],'828 m, in Dubai.']]}],
+more:[
+['Where was the Statue of Zeus?','Olympia, Greece',['Athens','Rome','Alexandria'],'Home of the ancient Olympic Games.'],
+['Who made the Statue of Zeus at Olympia?','Phidias',['Michelangelo','Chares of Lindos','Praxiteles'],'Phidias also oversaw the Parthenon sculptures.'],
+['In which modern country are the ruins of Babylon?','Iraq',['Egypt','Iran','Syria'],'Near the town of Hillah.'],
+['Which city did the Colosseum stand in?','Rome',['Athens','Constantinople','Pompeii'],'It was finished in AD 80.'],
+['Who built Angkor Wat?','The Khmer Empire',['The Maya','The Mughals','The Ming dynasty'],'It is the largest religious monument in the world.'],
+['Which country gave the Statue of Liberty to the United States?','France',['Britain','Spain','The Netherlands'],'Gustave Eiffel designed its inner frame.'],
+['Petra was carved by which people?','The Nabataeans',['The Romans','The Persians','The Egyptians'],'They grew rich on the incense trade.'],
+['Which wonder was moved to higher ground in the 1960s to escape a new lake?','Abu Simbel',['The Great Sphinx','Petra','The Parthenon'],'It was cut into more than 1,000 blocks and rebuilt.'],
+['Who first climbed Mount Everest?','Tenzing Norgay and Edmund Hillary',['George Mallory','Reinhold Messner','Roald Amundsen'],'On 29 May 1953.'],
+['What makes the northern lights?','Particles from the Sun hitting the air',['Moonlight on ice','Volcanic gas','City lights reflected by clouds'],'Oxygen glows green and red.']]}
+
 ];
 
 // Quiz-only questions built from the thinkers data that LULL already holds, so the full quizzes for
