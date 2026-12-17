@@ -438,3 +438,38 @@ body.obs-learn .p-text,body.obs-learn .feedback p,body.obs-learn .tryit p{color:
 body.obs-learn .player{background:var(--obs-navy)}
 body.obs-learn .toast{background:var(--obs-glass-2);color:var(--obs-ivory)}
 body.obs-learn .btn.primary:hover{background:var(--obs-gold-2)}
+
+/* =================================================================================
+   Phone polish. Station panels keep a few colours from the dark illustrated view
+   (pale gold headings, mint readouts), which nearly vanish on the light themes.
+   ================================================================================= */
+html[data-lull-scheme=light][data-view=plain] .dossier .astro-name,
+html[data-lull-scheme=light][data-view=plain] #atlas-record h3{color:var(--obs-ivory)!important}
+html[data-lull-scheme=light][data-view=plain] .dossier .physics-range>span,
+html[data-lull-scheme=light][data-view=plain] .dossier .physics-meter dt,
+html[data-lull-scheme=light][data-view=plain] .dossier .chem-field,
+html[data-lull-scheme=light][data-view=plain] .dossier .chem-identity span,
+html[data-lull-scheme=light][data-view=plain] .dossier details>summary{color:var(--obs-text-2)!important}
+html[data-lull-scheme=light][data-view=plain] .dossier .physics-range output,
+html[data-lull-scheme=light][data-view=plain] .dossier .physics-meter dd,
+html[data-lull-scheme=light][data-view=plain] .dossier .chem-identity strong,
+html[data-lull-scheme=light][data-view=plain] .dossier .nuclear-counts b{color:var(--obs-gold)!important}
+html[data-lull-scheme=light][data-view=plain] #atlas-record{background:var(--obs-glass-2)!important;color:var(--obs-ivory)!important;border-color:var(--obs-line-2)!important}
+html[data-lull-scheme=light][data-view=plain] #atlas-record *{color:inherit}
+
+@media(max-width:760px){
+  /* Tap targets: buttons and chips at least 40px tall (36px for the small filter chips). */
+  html[data-view=plain] .dossier .control,html[data-view=plain] .rail .control,html[data-view=plain] .choices button{min-height:40px}
+  html[data-view=plain] .tunnel-legend .control{min-height:36px;padding-top:6px;padding-bottom:6px;font-size:12.5px!important}
+  html[data-view=plain] .rail #controls .control{font-size:12.5px!important}
+  .station-zoom{gap:6px}
+  .station-zoom button{min-width:40px;height:40px;font-size:15px}
+  html[data-view=plain] .dossier details>summary{padding-top:10px;padding-bottom:10px}
+  html[data-view=plain] .obs-nav~.ship .view-switch{min-width:40px;min-height:40px}
+  .obs-brand{min-height:44px;display:inline-flex;align-items:center}
+  /* The fixed bottom tab bar covered the last controls and the footer of every station. */
+  .obs-nav~.ship{padding-bottom:calc(var(--obs-tab-h) + env(safe-area-inset-bottom) + 8px)!important}
+  /* Readability: the smallest labels go up a step. */
+  html[data-view=plain] .console-head .tabs .bay-label{font-size:11px!important;letter-spacing:.08em!important}
+  html[data-view=plain] .eyebrow{font-size:11px}
+}
