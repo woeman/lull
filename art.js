@@ -30,7 +30,29 @@
     const state={view:'artists',part:0,hue:0,harmony:'complementary'};
     let canvas=null,hits=[],infoBox=null;
     const repaint=()=>api.repaint();
-    const VIEWS=[['artists','Artists through time'],['styles','Building styles'],['parts','Columns and arches'],['colour','The colour wheel']];
+    const VIEWS=[['artists','Artists through time'],['styles','Building styles'],['parts','Columns and arches'],['colour','The colour wheel'],['play','Play']];
+    // ---- Activities ----
+    const Q=globalThis.lullActivity,people=A.thinkers,styleCards=STYLES.flatMap(([period,items])=>items.map(it=>[...it,period]));
+    const swatches=(cols,op,shown)=>(g,x,y,w,h)=>{
+      const n=cols.length,r=Math.max(4,Math.min(h*.32,w/(n*2.6))),gapX=w/(n),cy=y+h*.45;
+      cols.forEach((c,k)=>{const cx=x+gapX*(k+.5),hidden=k===n-1&&!shown;
+        g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fillStyle=hidden?'rgba(242,239,228,.08)':HUES[c][1];g.fill();g.strokeStyle='rgba(242,239,228,.5)';g.lineWidth=1.5;g.stroke();
+        g.fillStyle='#f2efe4';g.textAlign='center';g.textBaseline='middle';
+        if(hidden){g.font='700 '+Math.round(r*.8)+'px Georgia, serif';g.fillText('?',cx,cy);}
+        else{g.font='600 13px ui-monospace, SFMono-Regular, Menlo, monospace';g.fillText(HUES[c][0],cx,cy+r+16);}
+        if(k<n-1){g.font='700 '+Math.round(r*.6)+'px Georgia, serif';g.fillStyle='#ffe0a8';g.fillText(k===n-2?op:'+',cx+gapX/2,cy);}});
+    };
+    const play=Q('art',[
+      {id:'mix',name:'Colour mixing',make(){
+        if(Math.random()<.35){const i=Math.floor(Math.random()*12),o=(i+6)%12;return Q.choice('What is the complementary colour of '+HUES[i][0].toLowerCase()+', the one opposite it on the wheel?',HUES[o][0],HUES.map(h=>h[0]),HUES[i][0]+' and '+HUES[o][0].toLowerCase()+' sit opposite each other. Side by side they make each other glow.',4,{visual:(g,x,y,w,h,shown)=>swatches([i,o],'↔',shown)(g,x,y,w,h)});}
+        const i=Q.any([1,2,3,5,6,7,9,10,11]),d=HUES[i][2]===2?2:1,a=(i-d+12)%12,b=(i+d)%12;
+        return Q.choice('Mix '+HUES[a][0].toLowerCase()+' and '+HUES[b][0].toLowerCase()+'. What do you get?',HUES[i][0],HUES.map(h=>h[0]),HUES[i][0]+' is a '+(d===2?'secondary colour: two primaries mixed.':'tertiary colour: a primary mixed with the secondary next to it.'),4,{visual:(g,x,y,w,h,shown)=>swatches([a,b,i],'=',shown)(g,x,y,w,h)});}},
+      {id:'who',name:'Who made it?',make(){const t=Q.any(people),near=people.filter(p=>p!==t&&Math.abs(p[6]-t[6])<250).map(p=>p[0]);
+        return Q.choice('Who made '+t[3]+'?',t[0],near.length>=3?near:people.map(p=>p[0]),t[0]+' ('+t[1]+'): '+t[4]);}},
+      {id:'style',name:'Name that style',make(){const c=Q.any(styleCards),same=styleCards.filter(x=>Math.abs(STYLES.findIndex(g=>g[0]===x[3])-STYLES.findIndex(g=>g[0]===c[3]))<=1).map(x=>x[0]);
+        return Q.choice('Which building style is this? “'+Q.hide(c[2],c[0])+'”',c[0],same,'See it at: '+c[1]+'.');}},
+      {id:'movement',name:'Which movement?',make(){const t=Q.any(people.filter(p=>A.schools[p[5]]!=='Architects'));return Q.choice(t[0]+' ('+t[1]+') belongs to which movement or period?',A.schools[t[5]],A.schools.filter(x=>x!=='Architects'),'Key work: '+t[3]+'.');}}
+    ],{api,intro:'Quick-fire rounds of ten: mix colours, match artists to masterpieces and spot building styles. Tap your answer on the board and try to beat your best.'});
 
     function rail(){
       const c=api.controls;c.replaceChildren();
@@ -77,18 +99,18 @@
       rail();const v=state.view;
       api.dossier('Art & Architecture',VIEWS.find(x=>x[0]===v)[1],'<div class="physics-record astro-record"></div>');
       const panel=api.dossierEl.querySelector('.astro-record');
-      if(v==='artists')tunnel.panel(panel);else if(v==='styles')styles.panel(panel);else if(v==='parts')panelParts(panel);else panelColour(panel);
-      const hint={artists:'Tap a dot to read about an artist · drag to move along time',styles:'Building styles · tap a card · zoom with the buttons',parts:'Tap a drawing to name its parts',colour:'Tap a colour on the wheel'}[v];
+      if(v==='play')play.panel(panel);else if(v==='artists')tunnel.panel(panel);else if(v==='styles')styles.panel(panel);else if(v==='parts')panelParts(panel);else panelColour(panel);
+      const hint={play:'Tap an answer',artists:'Tap a dot to read about an artist · drag to move along time',styles:'Building styles · tap a card · zoom with the buttons',parts:'Tap a drawing to name its parts',colour:'Tap a colour on the wheel'}[v];
       api.label(hint);
       if(v!==flatView.for)Object.assign(flatView,kit.flatView(),{for:v});
       canvas=api.projection('station-view art',hint,(g,w,h,t)=>{
         g.save();g.translate(-w/2,-h/2);
         if(v==='artists'){renderer.begin(w,h,Math.min(2,devicePixelRatio||1));const overlay=tunnel.draw(w,h);renderer.end();tunnel.backdrop(g,w,h);g.drawImage(renderer.canvas,0,0,w,h);overlay?.(g);g.restore();return;}
-        kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>v==='styles'?styles.draw(W,H):v==='parts'?drawParts(W,H):drawWheel(W,H));g.restore();
+        kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>v==='play'?play.draw(W,H):v==='styles'?styles.draw(W,H):v==='parts'?drawParts(W,H):drawWheel(W,H));g.restore();
       });
       canvas.tabIndex=0;
       if(v==='artists'){tunnel.attach(canvas,repaint);return;}
-      const tap=v==='styles'?(x,y)=>styles.tap(x,y):(x,y)=>{for(const hit of hits)if(hit.test(x,y)){hit.pick(x,y);return;}};
+      const tap=v==='play'?(x,y)=>play.tap(x,y):v==='styles'?(x,y)=>styles.tap(x,y):(x,y)=>{for(const hit of hits)if(hit.test(x,y)){hit.pick(x,y);return;}};
       kit.flatGestures(canvas,flatView,{repaint,tap,turn:null});
     }
 

@@ -769,6 +769,55 @@ more:[
 ['Which religion honours kami?','Shinto',['Taoism','Confucianism','Buddhism'],'Spirits found in nature.'],
 ['Which religion began in ancient Iran with the prophet Zarathustra?','Zoroastrianism',['Bahá’í Faith','Manichaeism','Mithraism'],'Its sacred text is the Avesta.'],
 ['Who made the world from Tiamat’s body in Babylonian myth?','Marduk',['Enki','Gilgamesh','Anu'],'Told in the Enuma Elish.']]}
+,
+{id:'film',name:'Film',bay:'Arts & Culture',intro:'How moving pictures work, how directors use the camera, and the films that changed cinema.',
+lessons:[
+{id:'film-1',title:'How moving pictures work',see:'In Film, open Frame rate and try 2, 12 and 24 frames a second.',steps:[
+['Still pictures','A film is a long series of still photographs, called frames. Nothing in any single frame moves.'],
+['Seeing movement','Shown quickly one after another, the frames blend together in your brain and you see smooth movement. Below about 10 pictures a second it looks jerky.'],
+['24 frames a second','Since sound films arrived in the late 1920s, cinema has used 24 frames a second, so a two-hour film has about 172,800 frames.'],
+['The first moving pictures','In 1878 Eadweard Muybridge photographed a galloping horse with a row of cameras. In 1895 the Lumière brothers held the first paid film show in Paris.'],
+['Animation','Animators draw or model every frame. Many cartoons use 12 new drawings a second, each shown twice.']],
+check:[
+['What is a single picture in a film called?','A frame',['A shot','A scene','A reel'],'Films are made of thousands of frames.'],
+['How many frames a second does cinema usually use?','24',['10','60','100'],'The standard since sound films.'],
+['Who held the first paid film show, in Paris in 1895?','The Lumière brothers',['Thomas Edison','Georges Méliès','Charlie Chaplin'],'In a café on 28 December 1895.'],
+['What did Muybridge photograph in 1878?','A galloping horse',['A train','The Moon','A flying bird'],'He proved all four hooves leave the ground.']]},
+{id:'film-2',title:'The language of the camera',see:'In Film, open Shot types and compare the close-up with the low angle.',steps:[
+['Shots','A shot is one continuous piece of film between two cuts. Directors choose how big a person looks in each shot.'],
+['Shot sizes','An extreme wide shot sets the scene; a wide shot shows the whole body; a medium shot is waist up; a close-up fills the frame with a face.'],
+['Camera angles','A low angle looks up and makes someone look powerful. A high angle looks down and makes them look small. A tilted Dutch angle makes us uneasy.'],
+['Editing','Editing joins shots together. Cutting between two faces in a conversation is called shot–reverse-shot. Eisenstein showed that clever editing (montage) creates emotion.'],
+['Screen shapes','The aspect ratio is the picture’s width divided by its height. Old films were nearly square (1.33); widescreen “Scope” films are 2.39 times as wide as they are tall.']],
+check:[
+['Which shot fills the frame with a face?','A close-up',['A wide shot','A medium shot','An extreme wide shot'],'It shows feelings in detail.'],
+['How does a low angle make a character look?','Powerful',['Small and weak','Far away','Confused'],'The camera looks up at them.'],
+['What is a Dutch angle?','A tilted camera',['A shot from above','A very long shot','A shot with no cut'],'It makes the audience feel uneasy.'],
+['Which aspect ratio is widest?','2.39:1',['1.33:1','1.78:1','1.85:1'],'CinemaScope, from 1953.']]},
+{id:'film-3',title:'Films that changed cinema',see:'In Film, open Milestones and read one card from each era.',steps:[
+['Silent films','Until the late 1920s films had no recorded sound. Music was played live, and words appeared on title cards. Charlie Chaplin and Buster Keaton were the great clowns.'],
+['Sound','The Jazz Singer (1927) was the first feature film with spoken words, and within a few years almost every film had sound.'],
+['Colour and animation','Technicolor brought rich colour in the 1930s; The Wizard of Oz switches to colour when Dorothy reaches Oz. Snow White (1937) was the first cel-animated feature in English.'],
+['World cinema','After the Second World War, film-makers such as Akira Kurosawa in Japan, Satyajit Ray in India and the French New Wave found new ways to make films.'],
+['Blockbusters and computers','Jaws (1975) began the summer blockbuster. Jurassic Park (1993) made computer-generated images look real, and Toy Story (1995) was the first fully computer-animated film.']],
+check:[
+['Which was the first feature film with spoken words?','The Jazz Singer',['Citizen Kane','Metropolis','The General'],'Released in 1927.'],
+['Which film was the first fully computer-animated feature?','Toy Story',['Shrek','Tron','Jurassic Park'],'Made by Pixar in 1995.'],
+['Who directed Rashomon?','Akira Kurosawa',['Satyajit Ray','Hayao Miyazaki','Bong Joon-ho'],'It brought Japanese cinema to the world.'],
+['Which film began the summer blockbuster?','Jaws',['Star Wars','Psycho','Avatar'],'Steven Spielberg, 1975.']]}],
+more:[
+['Who made A Trip to the Moon (1902)?','Georges Méliès',['The Lumière brothers','D. W. Griffith','Fritz Lang'],'A magician who invented film tricks.'],
+['Which film is famous for its shower scene?','Psycho',['Vertigo','Jaws','Metropolis'],'Alfred Hitchcock, 1960.'],
+['Which was the first film not in English to win the Oscar for best picture?','Parasite',['Rashomon','Spirited Away','Amélie'],'Bong Joon-ho, 2019.'],
+['What frame rate did The Hobbit use?','48 frames a second',['24 frames a second','12 frames a second','120 frames a second'],'“High frame rate”.'],
+['Who directed Citizen Kane?','Orson Welles',['Alfred Hitchcock','John Ford','Billy Wilder'],'He was only 25.'],
+['What is the shape of today’s TV screens?','16:9',['4:3','2.39:1','1:1'],'About 1.78 times as wide as tall.'],
+['Which film introduced Mickey Mouse with synchronised sound?','Steamboat Willie',['Fantasia','Snow White','Pinocchio'],'1928.'],
+['Which German film shows a robot in a vast future city?','Metropolis',['Nosferatu','The Cabinet of Dr. Caligari','M'],'Fritz Lang, 1927.'],
+['What does a bird’s-eye view look like?','Straight down from above',['From ground level','Through a character’s eyes','Tilted to one side'],'Like a bird flying overhead.'],
+['Which film made 3D popular again in 2009?','Avatar',['Gravity','Inception','Up'],'James Cameron.'],
+['Who directed Pather Panchali?','Satyajit Ray',['Akira Kurosawa','Raj Kapoor','Mira Nair'],'India, 1955.'],
+['What is montage?','Editing short shots together to create meaning',['A very long shot','A painted background','A kind of camera'],'Eisenstein’s Battleship Potemkin.']]}
 
 ];
 

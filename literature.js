@@ -19,7 +19,18 @@
     // Animations run their own frame loop for a few seconds, then stop.
     const animate=seconds=>{until=Math.max(until,performance.now()+seconds*1000);if(raf)return;const tick=()=>{repaint();raf=performance.now()<until?requestAnimationFrame(tick):0;};raf=requestAnimationFrame(tick);};
     const restart=()=>{state.started=performance.now();animate(state.view==='manuscript'?manuscriptLength()+2:4);};
-    const VIEWS=[['manuscript','Living manuscript'],['popup','Pop-up books'],['constellation','Character constellations'],['desk','Writers’ desks']];
+    const VIEWS=[['manuscript','Living manuscript'],['popup','Pop-up books'],['constellation','Character constellations'],['desk','Writers’ desks'],['play','Play']];
+    // ---- Activities ----
+    const Q=globalThis.lullActivity,allLines=L.texts.flatMap(t=>t[4].filter(l=>l.trim().length>12));
+    const notes=L.texts.flatMap(t=>t[6].filter(n=>n[3]).map(n=>[t,...n])),labels=[...new Set(notes.map(n=>n[2]))];
+    const quiz=Q('literature',[
+      {id:'finish',name:'Finish the line',make(){const t=Q.any(L.texts.filter(t=>t[4].length>=2)),i=Math.floor(Math.random()*(t[4].length-1)),next=t[4][i+1];if(!next||next.trim().length<6)return null;
+        return Q.choice('“'+t[4][i]+'” … What comes next?',next,allLines.filter(l=>!t[4].includes(l)),'From '+t[0]+', by '+t[1]+' ('+t[2]+').');}},
+      {id:'book',name:'Name the book',make(){const b=Q.any(L.books);const clue=b[4]?'Which book begins: “'+b[4]+'”':'Which book is this? '+Q.hide(b[5],b[0]);
+        return Q.choice(clue,b[0],L.books.map(x=>x[0]),b[0]+' by '+b[1]+' ('+b[2]+'). '+b[6]);}},
+      {id:'device',name:'Spot the technique',make(){const n=Q.any(notes);return Q.choice('“'+n[4]+'” (from '+n[0][0]+'). Which technique is the writer using here?',n[2],labels,n[3]);}},
+      {id:'desk',name:'Whose desk?',make(){const d=Q.any(L.desks),o=Q.any(d[4]),surname=d[0].split(' ').at(-1);return Q.choice('Whose desk is this on? '+o[1]+': “'+Q.hide(o[2],d[0],surname)+'”',d[0],L.desks.map(x=>x[0]),d[0]+' ('+d[1]+'), '+d[2]+'.');}}
+    ],{api,intro:'Quick-fire rounds of ten: finish famous lines, name the book from its first words, spot the poet’s technique, and match the desk to the writer. Tap your answer on the board.'});
 
     function rail(){
       const c=api.controls;c.replaceChildren();
@@ -34,7 +45,8 @@
       rail();const v=state.view;
       api.dossier('Literature & Poetry',VIEWS.find(x=>x[0]===v)[1],'<div class="physics-record astro-record"></div>');
       const el=api.dossierEl.querySelector('.astro-record');
-      if(v==='manuscript'){
+      if(v==='play')quiz.panel(el);
+      else if(v==='manuscript'){
         el.append(box('p','physics-guide','Watch a poem or a famous opening write itself, line by line. As each line appears, notes in the margin point out the techniques the writer is using. Tap a note to read it here.'));
         select(el,'Poem or passage','text',L.texts.map((t,i)=>[i,t[0]+' · '+t[1]]),state.text,i=>{state.text=i;state.note=null;showText();restart();});
         const row=box('div','tunnel-legend');const again=action('Write it again',()=>{state.instant=false;restart();});again.dataset.again='';const now=action('Show it all now',()=>{state.instant=true;repaint();});now.dataset.now='';row.append(again,now);el.append(row);
@@ -52,15 +64,15 @@
         select(el,'Writer','desk',L.desks.map((d,i)=>[i,d[0]+' · '+d[2]]),state.desk,i=>{state.desk=i;state.thing=0;showThing();restart();});
         infoBox=box('div','astro-info');el.append(infoBox);credit(el);showThing();
       }
-      const hint={manuscript:'Tap a margin note',popup:'Tap the book to open it again',constellation:'Tap a star',desk:'Tap an object on the desk'}[v];
+      const hint={play:'Tap an answer',manuscript:'Tap a margin note',popup:'Tap the book to open it again',constellation:'Tap a star',desk:'Tap an object on the desk'}[v];
       api.label(hint);
       if(v!==flatView.for)Object.assign(flatView,kit.flatView(),{for:v});
       canvas=api.projection('station-view literature',hint,(g,w,h,t)=>{
         g.save();g.translate(-w/2,-h/2);
-        kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>({manuscript:drawManuscript,popup:drawPopup,constellation:drawConstellation,desk:drawDesk})[v](W,H));g.restore();
+        kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>({play:quiz.draw,manuscript:drawManuscript,popup:drawPopup,constellation:drawConstellation,desk:drawDesk})[v](W,H));g.restore();
       });
       canvas.tabIndex=0;
-      kit.flatGestures(canvas,flatView,{repaint,turn:null,tap:(x,y)=>{for(const hit of hits)if(hit.test(x,y)){hit.pick(x,y);return;}}});
+      kit.flatGestures(canvas,flatView,{repaint,turn:null,tap:v==='play'?(x,y)=>quiz.tap(x,y):(x,y)=>{for(const hit of hits)if(hit.test(x,y)){hit.pick(x,y);return;}}});
     }
 
     // ---- Living manuscript ----

@@ -56,7 +56,21 @@
     const state={view:'keys',root:0,mode:'scale',scale:'major',chord:'major',key:0,lit:new Map()};
     let canvas=null,hits=[],infoBox=null,audio=null,master=null;
     const repaint=()=>api.repaint();
-    const VIEWS=[['keys','Keyboard: scales and chords'],['circle','Circle of fifths'],['musicians','Musicians through time'],['instruments','Instruments']];
+    const VIEWS=[['keys','Keyboard: scales and chords'],['circle','Circle of fifths'],['musicians','Musicians through time'],['instruments','Instruments'],['play','Play']];
+    // ---- Activities ----
+    const Q=globalThis.lullActivity,PCN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],nm=m=>PCN[m%12]+(Math.floor(m/12)-1);
+    const sigText=n=>n===0?'No sharps or flats':Math.abs(n)+(n>0?' sharp':' flat')+(Math.abs(n)>1?'s':'');
+    const ear=(label)=>(g,x,y,w,h,shown)=>{g.textAlign='center';g.textBaseline='middle';g.font='700 '+Math.round(Math.min(64,h*.35))+'px Georgia, serif';g.fillStyle='#ffe0a8';g.fillText('♪ ♫',x+w/2,y+h*.38);
+      g.font='700 13px ui-monospace, SFMono-Regular, Menlo, monospace';g.fillStyle='rgba(242,239,228,.8)';g.fillText(shown?label:'▶ Tap here to hear it again',x+w/2,y+h*.68);};
+    const families=INST.filter(([f])=>f!=='Around the world');
+    const quiz=Q('music',[
+      {id:'higher',name:'Which is higher?',make(){const a=55+Math.floor(Math.random()*20),d=(1+Math.floor(Math.random()*7))*(Math.random()<.5?-1:1),b=a+d;
+        return {prompt:'Listen: which note is higher?',options:['The first note','The second note'],answer:b>a?1:0,why:'You heard '+nm(a)+' then '+nm(b)+': '+Math.abs(d)+' semitone'+(Math.abs(d)>1?'s':'')+' '+(b>a?'up':'down')+'.',sound(){play(a,0,.7);play(b,.8,.8);},visual:ear(nm(a)+' → '+nm(b))};}},
+      {id:'mood',name:'Major or minor?',make(){const r=55+Math.floor(Math.random()*10),minor=Math.random()<.5,notes=[r,r+(minor?3:4),r+7];
+        return {prompt:'Listen to the chord. Major or minor?',options:['Major (bright)','Minor (sad)'],answer:minor?1:0,why:'It was '+PCN[r%12]+(minor?' minor':' major')+'. The only difference is the middle note: '+(minor?'three':'four')+' semitones above the root.',sound(){notes.forEach((n,k)=>play(n,k*.35,1.1));notes.forEach(n=>play(n,1.3,1.6));},visual:ear(notes.map(nm).join(' · '))};}},
+      {id:'keys',name:'Key signatures',make(){const [k,minor,n]=Q.any(CIRCLE);return Q.choice('How many sharps or flats does '+k+' major have?',sigText(n),CIRCLE.map(c=>sigText(c[2])),k+' major: '+sigText(n).toLowerCase()+(n?' ('+(n>0?SHARPS:FLATS).slice(0,Math.abs(n)).join(' ')+')':'')+'. Its relative minor is '+minor+'.');}},
+      {id:'family',name:'Instrument families',make(){const [fam,items]=Q.any(families),it=Q.any(items);return Q.choice('Which family does the '+it[0].toLowerCase()+' belong to?',fam,families.map(f=>f[0]),it[0]+': '+it[1].toLowerCase()+'. '+it[2]);}}
+    ],{api,intro:'Quick-fire rounds of ten. Train your ears (turn the sound on), then test yourself on keys and instruments. Tap your answer on the board.'});
 
     // ---- Sound ----
     function ctx(){
@@ -154,18 +168,18 @@
       rail();const v=state.view;
       api.dossier('Music',VIEWS.find(x=>x[0]===v)[1],'<div class="physics-record astro-record"></div>');
       const panel=api.dossierEl.querySelector('.astro-record');
-      if(v==='keys')panelKeys(panel);else if(v==='circle')panelCircle(panel);else if(v==='musicians')tunnel.panel(panel);else instruments.panel(panel);
-      const hint={keys:'Tap a key to play it',circle:'Tap a key on the circle to hear it',musicians:'Tap a dot to read about a musician · drag to move along time',instruments:'Instruments · tap a card · zoom with the buttons'}[v];
+      if(v==='play')quiz.panel(panel);else if(v==='keys')panelKeys(panel);else if(v==='circle')panelCircle(panel);else if(v==='musicians')tunnel.panel(panel);else instruments.panel(panel);
+      const hint={play:'Tap an answer · turn your sound on',keys:'Tap a key to play it',circle:'Tap a key on the circle to hear it',musicians:'Tap a dot to read about a musician · drag to move along time',instruments:'Instruments · tap a card · zoom with the buttons'}[v];
       api.label(hint);
       if(v!==flatView.for)Object.assign(flatView,kit.flatView(),{for:v});
       canvas=api.projection('station-view music',hint,(g,w,h,t)=>{
         g.save();g.translate(-w/2,-h/2);
         if(v==='musicians'){renderer.begin(w,h,Math.min(2,devicePixelRatio||1));const overlay=tunnel.draw(w,h);renderer.end();tunnel.backdrop(g,w,h);g.drawImage(renderer.canvas,0,0,w,h);overlay?.(g);g.restore();return;}
-        kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>v==='instruments'?instruments.draw(W,H):v==='keys'?drawKeys(W,H):drawCircle(W,H));g.restore();
+        kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>v==='play'?quiz.draw(W,H):v==='instruments'?instruments.draw(W,H):v==='keys'?drawKeys(W,H):drawCircle(W,H));g.restore();
       });
       canvas.tabIndex=0;
       if(v==='musicians'){tunnel.attach(canvas,repaint);return;}
-      const tap=v==='instruments'?(x,y)=>instruments.tap(x,y):(x,y)=>{for(const hit of hits)if(hit.test(x,y)){hit.pick(x,y);return;}};
+      const tap=v==='play'?(x,y)=>quiz.tap(x,y):v==='instruments'?(x,y)=>instruments.tap(x,y):(x,y)=>{for(const hit of hits)if(hit.test(x,y)){hit.pick(x,y);return;}};
       kit.flatGestures(canvas,flatView,{repaint,tap,turn:null});
     }
 

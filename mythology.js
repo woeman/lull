@@ -32,7 +32,17 @@
     let canvas=null,hits=[],infoBox=null,listBox=null;
     const repaint=()=>api.repaint();
     const shown=()=>R.filter(r=>state.family<0||r.family===state.family);
-    const VIEWS=[['globe','Where religions began'],['timeline','When they began'],['gods','Gods and goddesses'],['myths','Great myths']];
+    const VIEWS=[['globe','Where religions began'],['timeline','When they began'],['gods','Gods and goddesses'],['myths','Great myths'],['play','Play']];
+    // ---- Activities ----
+    const Q=globalThis.lullActivity,pantheons=M.gods.slice(0,4),mythCards=M.myths.flatMap(([kind,items])=>items),cultures=[...new Set(mythCards.map(m=>m[1]))];
+    const quiz=Q('mythology',[
+      {id:'god',name:'Name the god',make(){const [pan,items]=Q.any(M.gods),it=Q.any(items);
+        return Q.choice('Rules over: '+Q.hide(it[1],it[0])+'. Look for: '+it[3]+'. Who is it?',it[0],items.map(x=>x[0]),it[0]+' ('+pan+'): '+it[2]);}},
+      {id:'myth',name:'Whose mythology?',make(){const [pan,items]=Q.any(pantheons),it=Q.any(items);return Q.choice('Which mythology does '+it[0]+' come from?',pan,pantheons.map(p=>p[0]),it[0]+' rules over '+it[1].charAt(0).toLowerCase()+it[1].slice(1)+'. '+it[2]);}},
+      {id:'faith',name:'Which religion?',make(){const r=Q.any(R),clue=Q.any([['Its place of worship: ',r.worship],['Its sacred texts: ',r.texts],['Founder or key figures: ',r.founder],['It began: ',r.when+', '+r.place]]);
+        if(!clue[1]||/^No /.test(clue[1]))return null;return Q.choice(clue[0]+Q.hide(clue[1],r.name)+'. Which religion is it?',r.name,R.map(x=>x.name),r.text);}},
+      {id:'story',name:'Where’s the story from?',make(){const m=Q.any(mythCards);return Q.choice('“'+Q.hide(m[2],m[0])+'” Which culture tells this story?',m[1],cultures,m[0]+'. Told in: '+m[3]+'.');}}
+    ],{api,intro:'Quick-fire rounds of ten: name the god from their symbols, match myths to the peoples who told them, and spot the religion from a clue. Tap your answer on the board.'});
 
     function rail(){
       const c=api.controls;c.replaceChildren();
@@ -71,19 +81,19 @@
       rail();const v=state.view;
       api.dossier('Mythology & Religion',VIEWS.find(x=>x[0]===v)[1],'<div class="physics-record astro-record"></div>');
       const el=api.dossierEl.querySelector('.astro-record');
-      if(v==='gods')gods.panel(el);else if(v==='myths')myths.panel(el);else panel(el);
-      const hint={globe:'Drag to turn · tap a pin',timeline:'Tap a bar · zoom with the buttons',gods:'Gods and goddesses · tap a card · zoom with the buttons',myths:'Great myths · tap a card · zoom with the buttons'}[v];
+      if(v==='play')quiz.panel(el);else if(v==='gods')gods.panel(el);else if(v==='myths')myths.panel(el);else panel(el);
+      const hint={play:'Tap an answer',globe:'Drag to turn · tap a pin',timeline:'Tap a bar · zoom with the buttons',gods:'Gods and goddesses · tap a card · zoom with the buttons',myths:'Great myths · tap a card · zoom with the buttons'}[v];
       api.label(hint);
       const FLAT=v!=='globe';if(v!==flatView.for)Object.assign(flatView,kit.flatView(),{for:v});
       canvas=api.projection('station-view mythology',hint,(g,w,h,t)=>{
         g.save();g.translate(-w/2,-h/2);
-        if(FLAT){kit.flatPaint(g,w,h,t,renderer,flatView,(WW,HH)=>v==='gods'?gods.draw(WW,HH):v==='myths'?myths.draw(WW,HH):drawTimeline(WW,HH));g.restore();return;}
+        if(FLAT){kit.flatPaint(g,w,h,t,renderer,flatView,(WW,HH)=>v==='play'?quiz.draw(WW,HH):v==='gods'?gods.draw(WW,HH):v==='myths'?myths.draw(WW,HH):drawTimeline(WW,HH));g.restore();return;}
         renderer.begin(w,h,Math.min(2,devicePixelRatio||1));const overlay=drawGlobe(w,h);renderer.end();
         g.drawImage(renderer.canvas,0,0,w,h);overlay(g);g.restore();
       });
       canvas.tabIndex=0;
       const tapAt=(x,y)=>{let best=null,bd=Infinity;for(const hit of hits){const d=hit.rect?(x>=hit.rect[0]&&x<=hit.rect[0]+hit.rect[2]&&y>=hit.rect[1]&&y<=hit.rect[1]+hit.rect[3]?-1:Infinity):Math.hypot(hit.x-x,hit.y-y)-hit.r;if(d<bd){bd=d;best=hit;}}if(best&&bd<12)best.pick();};
-      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:v==='gods'?(x,y)=>gods.tap(x,y):v==='myths'?(x,y)=>myths.tap(x,y):tapAt,turn:null});return;}
+      if(FLAT){kit.flatGestures(canvas,flatView,{repaint,tap:v==='play'?(x,y)=>quiz.tap(x,y):v==='gods'?(x,y)=>gods.tap(x,y):v==='myths'?(x,y)=>myths.tap(x,y):tapAt,turn:null});return;}
       kit.gestures(canvas,{repaint,
         turn:(dx,dy)=>{const k=60/(Math.min(canvas.clientWidth,canvas.clientHeight)*.42*state.zoom);state.lon-=dx*k;state.lat=clamp(state.lat+dy*k,-80,80);state.idle=performance.now();},
         zoom:f=>{state.zoom=clamp(state.zoom*f,.7,5);state.idle=performance.now();},tap:tapAt});
