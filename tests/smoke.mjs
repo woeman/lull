@@ -424,12 +424,19 @@ try {
     page.on('response', r => { if (r.status() === 404) missing.push(new URL(r.url()).pathname); });
     await page.goto(base + '/', { waitUntil: 'load' });
     check(/home\.html$/.test(new URL(page.url()).pathname), 'the bare address opens Home');
-    check(await page.locator('.home-cards .obs-card').count() >= 6, 'Home shows the daily cards');
+    check(await page.locator('.alm-daily .obs-card').count() >= 6, 'Home shows the day\'s notes');
+    check(await page.locator('#planets li').count() === 5, 'Home lists the five naked-eye planets');
     check(await page.locator('.obs-links a[aria-current=page]').textContent() === 'Home', 'the tab bar marks Home');
     const bar = await page.locator('.obs-links').boundingBox();
     check(bar && bar.y + bar.height >= 840, 'the tab bar sits at the bottom of a phone screen');
-    await page.click('.obs-switch button[data-show=figure]');
-    check(await page.getAttribute('.hero-art', 'href') === 'index.html#anatomy', 'the figure opens Anatomy');
+    await page.click('.alm-tabs [data-go=place]'); await page.waitForTimeout(900);
+    check(await page.getAttribute('.alm-tabs [data-go=place]', 'aria-selected') === 'true', 'the almanac tabs swipe to Place');
+    check(await page.evaluate(() => { const p = document.querySelector('.alm-pages'); return Math.round(p.scrollLeft / p.clientWidth); }) === 3, 'Place is the fourth page');
+    for (let i = 0; i < 3; i++) await page.click('#walk-next');
+    await page.click('#walk-next');
+    check(await page.locator('#decks button', { hasText: 'mass spectrometer' }).count() === 1, 'a finished walkthrough joins the decks');
+    await page.locator('#quiz .alm-opts button').first().click();
+    check(await page.locator('#quiz .alm-opts button.right').count() === 1, 'a practice answer is marked');
     await page.goto(base + '/stations.html', { waitUntil: 'load' });
     check(await page.locator('.station-tile[href^="index.html#"]').count() >= 12, 'Stations lists every station');
     check(await page.locator('.station-tile[href="index.html#physics"] .station-pips i.on').count() === 2, 'station dots show lessons done');
@@ -443,7 +450,7 @@ try {
     check(await page.evaluate(() => localStorage.getItem('lull.look')) === 'museum', 'the chosen theme is saved');
     check(/assets\/museum\/icons\//.test(await page.getAttribute('.obs-links a img', 'src')), 'the tab icons follow the theme');
     await page.goto(base + '/home.html', { waitUntil: 'load' });
-    check(/assets\/museum\/globe\.webp$/.test(await page.getAttribute('.hero-globe', 'src')), 'Home shows the theme\'s globe after a reload');
+    check(await page.evaluate(() => document.documentElement.dataset.lullTheme) === 'museum', 'Home keeps the theme after a reload');
     check(await page.locator('.obs-theme-menu').isHidden(), 'the theme menu starts closed');
     const themes = await page.evaluate(() => lullObservatory.themes.map(t => t.id));
     for (const id of themes) {

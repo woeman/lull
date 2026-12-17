@@ -4,44 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1324">
-<title>LULL · Home</title>
-<meta name="description" content="LULL, a calm daily liberal-arts check-in: a thinker, an idea, a word and a short quiz each day, and twelve hands-on learning stations.">
+<title>LULL · Today's almanac</title>
+<meta name="description" content="LULL's daily almanac: recall yesterday's study, tonight's sky, where we are in deep time, where you are on Earth, and a short practice.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="observatory.css">
+<link rel="stylesheet" href="almanac.css">
 </head>
-<body class="obs-page">
+<body class="obs-page alm-page">
 <script src="observatory-nav.js"></script>
-<main class="obs-main" id="main">
-  <div class="home-grid">
-    <section class="home-hero" aria-label="Globe and figure">
-      <span class="obs-obs" aria-hidden="true" data-theme-label>LULL · OBSERVATORY</span>
-      <a class="hero-art" data-show="globe" href="index.html#geography">
-        <img class="hero-globe" data-art="globe.webp" alt="A globe with its meridian ring">
-        <img class="hero-figure" data-art="figure.webp" alt="An anatomical figure" loading="lazy">
-      </a>
-      <div class="obs-switch" role="group" aria-label="Show">
-        <button type="button" data-show="globe" aria-pressed="true">Globe<span class="long"> · Humanities &amp; Earth</span></button>
-        <button type="button" data-show="figure" aria-pressed="false">Figure<span class="long"> · Body sciences</span></button>
+<main class="alm" id="main">
+  <header class="alm-head">
+    <div>
+      <span class="obs-kicker">Daily almanac · here, today, now</span>
+      <h1 id="alm-date"></h1>
+      <p>Four short pages: what you remember, tonight's sky, where we are in time, and where you are.</p>
+    </div>
+    <div class="alm-lunar" id="alm-lunar"></div>
+  </header>
+  <div class="alm-tabs" role="tablist" aria-label="Almanac pages">
+    <button type="button" role="tab" data-go="today" aria-selected="true"><i></i>Today</button>
+    <button type="button" role="tab" data-go="sky" aria-selected="false"><i></i>Sky</button>
+    <button type="button" role="tab" data-go="time" aria-selected="false"><i></i>Time</button>
+    <button type="button" role="tab" data-go="place" aria-selected="false"><i></i>Place</button>
+  </div>
+  <div class="alm-pages">
+
+    <section class="alm-sec" id="today" aria-labelledby="today-h">
+      <div class="alm-row">
+        <figure class="alm-vis"><canvas id="v-recall" aria-hidden="true"></canvas><figcaption id="c-recall"></figcaption></figure>
+        <div class="alm-words alm-recall">
+          <span class="alm-num">I · Morning recall</span>
+          <h2 id="today-h">What do you remember?</h2>
+          <p class="alm-lede" id="recall-lede"></p>
+          <label class="obs-kicker" for="recall-text" style="color:var(--obs-peri);margin-bottom:6px">Write it from memory, before you look</label>
+          <textarea id="recall-text" placeholder="Everything you can recall, in your own words…"></textarea>
+          <div class="alm-actions"><button type="button" class="obs-btn solid" id="recall-check">Check against the key points</button><span class="note" id="recall-note"></span></div>
+          <ul class="alm-key" id="recall-key" hidden></ul>
+          <p class="alm-score" id="recall-score" hidden></p>
+          <div class="alm-goal">
+            <span class="obs-kicker">Tonight: set tomorrow's recall</span>
+            <div class="alm-goal-row"><select id="goal-subject" aria-label="Subject"></select><input id="goal-text" placeholder="What will you study today?" aria-label="What you will study"><button type="button" class="obs-btn" id="goal-save">Save</button></div>
+            <p id="goal-note">Tomorrow morning this page asks you to recall it.</p>
+          </div>
+        </div>
       </div>
-      <p class="hero-caption"></p>
+      <div class="alm-daily-head">The day's notes</div>
+      <div class="alm-daily" id="daily"></div>
     </section>
-    <section class="home-cards" aria-labelledby="home-date">
-      <div>
-        <span class="obs-kicker">Daily check-in</span>
-        <h1 class="home-date" id="home-date"></h1>
-        <p class="home-date-sub">A thinker, an idea, a word and a short quiz. About ten minutes.</p>
+
+    <section class="alm-sec flip" id="sky" aria-labelledby="sky-h">
+      <div class="alm-row">
+        <figure class="alm-vis"><canvas id="v-sky" aria-label="Star map of tonight's sky"></canvas><figcaption id="c-sky"></figcaption></figure>
+        <div class="alm-words">
+          <span class="alm-num">II · Tonight's sky</span>
+          <h2 id="sky-h">Look up tonight</h2>
+          <p class="alm-lede" id="sky-lede"></p>
+          <div class="obs-card alm-moon"><canvas id="v-moon" aria-hidden="true"></canvas><div id="moon-text"></div></div>
+          <ul class="alm-planets" id="planets"></ul>
+          <p class="alm-explain" id="retro-note"></p>
+        </div>
       </div>
-      <div id="cards"></div>
+    </section>
+
+    <section class="alm-sec" id="time" aria-labelledby="time-h">
+      <div class="alm-row">
+        <figure class="alm-vis"><canvas id="v-time" aria-label="Spiral of Earth's history"></canvas><figcaption id="c-time"></figcaption></figure>
+        <div class="alm-words">
+          <span class="alm-num">III · Deep time</span>
+          <h2 id="time-h">Where we are in time</h2>
+          <p class="alm-lede" id="time-lede"></p>
+          <div class="alm-here" id="time-here"></div>
+          <div class="alm-two" id="time-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alm-sec flip" id="place" aria-labelledby="place-h">
+      <div class="alm-row">
+        <figure class="alm-vis"><canvas id="v-globe" aria-label="Globe showing where you are"></canvas><figcaption id="c-globe"></figcaption></figure>
+        <div class="alm-words">
+          <span class="alm-num">IV · Here</span>
+          <h2 id="place-h">Where you are</h2>
+          <p class="alm-coords" id="place-coords"></p>
+          <div class="alm-sun" id="place-sun"></div>
+          <ul class="alm-stats" id="place-stats"></ul>
+          <div class="alm-actions alm-locate"><button type="button" class="obs-btn" id="locate">Use my exact location</button><span class="note" id="locate-note"></span></div>
+      <div class="alm-daily-head alm-practice-head">Practice</div>
+      <div class="alm-practice">
+        <article class="obs-card alm-panel" id="known">
+          <span class="obs-kicker">Something you know</span>
+          <h3>Warm up on solid ground</h3>
+          <p>Pick anything you already know well. Every walkthrough you finish joins this list.</p>
+          <div class="alm-chips" id="decks" role="group" aria-label="Choose a topic"></div>
+          <div id="quiz"></div>
+        </article>
+        <article class="obs-card alm-panel alm-walk" id="new">
+          <span class="obs-kicker">Something new</span>
+          <h3 id="walk-title"></h3>
+          <canvas id="v-walk" aria-hidden="true"></canvas>
+          <h4 id="walk-step"></h4>
+          <p class="step-text" id="walk-text"></p>
+          <div class="alm-qfoot"><div class="alm-steps" id="walk-dots"></div><div class="alm-actions" style="margin:0"><button type="button" class="obs-btn" id="walk-prev">Back</button><button type="button" class="obs-btn solid" id="walk-next">Next</button></div></div>
+        </article>
+      </div>
+        </div>
+      </div>
     </section>
   </div>
+  <nav class="alm-rail" aria-label="Almanac sections">
+    <a href="#today" data-go="today"><span>Today</span><i></i></a>
+    <a href="#sky" data-go="sky"><span>Sky</span><i></i></a>
+    <a href="#time" data-go="time"><span>Time</span><i></i></a>
+    <a href="#place" data-go="place"><span>Place</span><i></i></a>
+  </nav>
 </main>
+<script src="station-gl.js"></script>
+<script src="astronomy-data.js"></script>
+<script src="geology-data.js"></script>
+<script src="learn-courses.js"></script>
 <script src="philosophy-data.js"></script>
 <script src="economics-thinkers.js"></script>
 <script src="politics-ideas.js"></script>
 <script src="today-extras.js"></script>
-<script src="home.js"></script>
+<script src="almanac-data.js"></script>
+<script src="almanac.js"></script>
 </body>
 </html>
