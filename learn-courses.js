@@ -571,6 +571,53 @@ more:[
 ['Which wonder was moved to higher ground in the 1960s to escape a new lake?','Abu Simbel',['The Great Sphinx','Petra','The Parthenon'],'It was cut into more than 1,000 blocks and rebuilt.'],
 ['Who first climbed Mount Everest?','Tenzing Norgay and Edmund Hillary',['George Mallory','Reinhold Messner','Roald Amundsen'],'On 29 May 1953.'],
 ['What makes the northern lights?','Particles from the Sun hitting the air',['Moonlight on ice','Volcanic gas','City lights reflected by clouds'],'Oxygen glows green and red.']]}
+,
+{id:'art',name:'Art & Architecture',bay:'Arts & Culture',intro:'Great artists and movements, how buildings stand up, and how painters use colour.',
+lessons:[
+{id:'art-1',title:'From the Renaissance to the Impressionists',see:'In Art & Architecture, open Artists through time and tap Giotto, Leonardo and Monet.',steps:[
+['A rebirth','The Renaissance (rebirth) began in Florence around 1400, when artists rediscovered ancient Greek and Roman art. Giotto had already given painted figures weight and feeling a century earlier.'],
+['Perspective','Brunelleschi worked out linear perspective: lines that meet at a vanishing point make a flat picture look deep. Masaccio was one of the first to use it in a painting, around 1427.'],
+['The High Renaissance','Leonardo da Vinci painted the Mona Lisa. Michelangelo carved David and painted the Sistine Chapel ceiling. Raphael painted The School of Athens.'],
+['Light and drama','In the 1600s, the Baroque, Caravaggio used strong light against deep shadow (chiaroscuro). Rembrandt and Vermeer painted in the Dutch Republic.'],
+['Impressionism','In 1870s Paris, Monet and his friends painted outdoors in quick strokes to catch changing light. A critic mocked Monet’s Impression, Sunrise, and the name stuck.']],
+check:[
+['Where did the Renaissance begin?','Florence',['Paris','London','Amsterdam'],'Around 1400.'],
+['Who painted the Sistine Chapel ceiling?','Michelangelo',['Leonardo da Vinci','Raphael','Caravaggio'],'Between 1508 and 1512.'],
+['What is chiaroscuro?','Strong contrast of light and dark',['Painting with dots','Painting outdoors','A kind of fresco'],'Caravaggio made it famous.'],
+['Which painting gave Impressionism its name?','Monet’s Impression, Sunrise',['Van Gogh’s Sunflowers','Manet’s Olympia','Renoir’s Luncheon of the Boating Party'],'Painted in 1872.']]},
+{id:'art-2',title:'Modern art',see:'In Art & Architecture, open Artists through time and follow the lines from Cézanne to Picasso.',steps:[
+['After Impressionism','Van Gogh used swirling strokes and bold colour to show feeling. Cézanne built nature from simple shapes. Seurat painted in tiny dots (pointillism).'],
+['Cubism','Around 1907 Picasso and Braque began Cubism: showing an object from several sides at once, broken into flat pieces.'],
+['Abstract art','Kandinsky painted some of the first pictures of nothing recognisable at all, just colour and shape. Mondrian used only straight lines and the primary colours.'],
+['Dreams and questions','Surrealists such as Dalí and Magritte painted dream images. Duchamp’s Fountain (1917), an ordinary urinal, asked what makes something art.'],
+['Pop and after','In the 1960s Andy Warhol made Pop Art from soup cans and film stars. Today artists such as Yayoi Kusama and Ai Weiwei work with rooms, installations and protest.']],
+check:[
+['Who painted The Starry Night?','Vincent van Gogh',['Claude Monet','Paul Cézanne','Edvard Munch'],'In 1889.'],
+['Which two artists started Cubism?','Picasso and Braque',['Monet and Renoir','Dalí and Magritte','Warhol and Lichtenstein'],'Around 1907 to 1908.'],
+['Melting clocks belong to which movement?','Surrealism',['Impressionism','Cubism','Pop Art'],'Dalí’s The Persistence of Memory, 1931.'],
+['Campbell’s Soup Cans is a famous work of…','Pop Art',['Realism','Baroque','Abstract Expressionism'],'By Andy Warhol, 1962.']]},
+{id:'art-3',title:'Buildings and colour',see:'In Art & Architecture, open Columns and arches, then the Colour wheel.',steps:[
+['Three Greek columns','Doric columns are plain and sturdy, Ionic columns have scroll-shaped capitals, and Corinthian columns have capitals of carved leaves.'],
+['The arch','An arch is made of wedge-shaped stones (voussoirs) locked by a keystone. The Romans used round arches; Gothic builders used pointed arches, which can be taller and thinner.'],
+['Flying buttresses','Gothic cathedrals use flying buttresses, half-arches outside the walls, to carry the push of the roof down to the ground. That frees the walls for huge stained-glass windows.'],
+['The colour wheel','Red, yellow and blue are the painter’s primary colours. Mix two and you get a secondary: orange, green or violet.'],
+['Colours that work together','Complementary colours sit opposite each other on the wheel, such as blue and orange, and make each other look brighter. Analogous colours sit side by side and feel calm.']],
+check:[
+['Which column has a capital carved with leaves?','Corinthian',['Doric','Ionic','Tuscan'],'Acanthus leaves.'],
+['What is the top central stone of an arch called?','The keystone',['The capital','The cornice','The pier'],'It locks the other stones in place.'],
+['What does a flying buttress do?','Carries the roof’s push outside the walls',['Holds up a bell','Brings water to the roof','Decorates the doorway'],'So the walls can be filled with glass.'],
+['What is the complementary colour of blue on the painter’s wheel?','Orange',['Green','Violet','Red'],'They sit opposite each other.']]}],
+more:[
+['Who painted Girl with a Pearl Earring?','Johannes Vermeer',['Rembrandt','Jan van Eyck','Frans Hals'],'Around 1665.'],
+['Who painted The Scream?','Edvard Munch',['Vincent van Gogh','Wassily Kandinsky','Francisco Goya'],'In 1893.'],
+['Who painted Guernica?','Pablo Picasso',['Salvador Dalí','Joan Miró','Diego Rivera'],'In 1937, after the bombing of the town.'],
+['Who made The Great Wave off Kanagawa?','Katsushika Hokusai',['Utagawa Hiroshige','Sesshū','Kitagawa Utamaro'],'A woodblock print from about 1831.'],
+['Which Mexican painter is known for self-portraits such as The Two Fridas?','Frida Kahlo',['Georgia O’Keeffe','Diego Rivera','Remedios Varo'],'Painted in 1939.'],
+['Who designed the Sagrada Família in Barcelona?','Antoni Gaudí',['Le Corbusier','Frank Gehry','Zaha Hadid'],'Begun in 1882 and still being built.'],
+['Which style has pointed arches and stained glass?','Gothic',['Romanesque','Baroque','Modernism'],'About 1140 to 1500.'],
+['What do you call a colour mixed with white?','A tint',['A shade','A tone','A hue'],'Mixed with black it is a shade.'],
+['Who said less is more?','Ludwig Mies van der Rohe',['Frank Lloyd Wright','Le Corbusier','Christopher Wren'],'A motto of modernist architecture.'],
+['Who rebuilt St Paul’s Cathedral after the Great Fire of London?','Christopher Wren',['Inigo Jones','Andrea Palladio','Nicholas Hawksmoor'],'Finished in 1710.']]}
 
 ];
 

@@ -49,6 +49,32 @@ try {
       await ctx.close();
     }
   }
+  { // Art & Architecture: artists timeline, building styles, columns and arches, colour wheel.
+    for (const query of ['', '?renderer=canvas']) {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
+      await open(page, 'art', query);
+      check(await page.evaluate('stationSession.webgl') === !query, 'art opens with ' + (query ? 'Canvas 2D' : 'WebGL'));
+      await page.selectOption('select[data-thinker]', { label: 'Claude Monet' }); await page.waitForTimeout(300);
+      check(/Impression, Sunrise/.test(await info(page)) && /Movement/i.test(await info(page)), 'Monet shows his key work and movement' + query);
+      await page.click('[data-art="styles"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-card]', { label: 'Gothic' }); await page.waitForTimeout(300);
+      check(/flying buttresses/.test(await info(page)), 'the Gothic card explains flying buttresses' + query);
+      await page.click('[data-art="parts"]'); await page.waitForTimeout(900);
+      await page.selectOption('select[data-part]', { label: 'Ionic column' }); await page.waitForTimeout(300);
+      check(/volutes/.test(await info(page)), 'the Ionic column names its volutes' + query);
+      await page.click('[data-art="colour"]'); await page.waitForTimeout(900);
+      await page.click('[data-harmony="triadic"]'); await page.waitForTimeout(300);
+      check(/Red, Yellow, Blue/.test(await info(page)), 'the triad from red is red, yellow and blue' + query);
+      const box = await page.locator('canvas.station-view').boundingBox();
+      // The wheel's centre sits at 38% across and half way down on a wide board; tap the bottom of the ring.
+      const r = Math.min(box.width * .27, box.height * .42) * .68;
+      await page.mouse.click(box.x + box.width * .38, box.y + box.height * .5 + r); await page.waitForTimeout(300);
+      check(/Triadic · Green/.test(await info(page)), 'tapping the bottom of the wheel picks green' + query);
+      check(await page.evaluate('lullProfile.data.art.length') >= 4, 'art progress recorded' + query);
+      check(errors.length === 0, 'no script errors in Art' + query + (errors.length ? ': ' + errors.join('; ') : ''));
+      await ctx.close();
+    }
+  }
 } finally {
   await browser.close(); server.close();
 }

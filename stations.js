@@ -23,7 +23,8 @@
       ['politics', 'Politics', 'Thinkers, ideologies and landmark documents']
     ]],
     ['Arts & Culture', [
-      ['wonders', 'Wonders of the World', 'The ancient, new and natural wonders, side by side']
+      ['wonders', 'Wonders of the World', 'The ancient, new and natural wonders, side by side'],
+      ['art', 'Art & Architecture', 'Artists, building styles, columns and colour']
     ]],
     ['Language & Literature', [
       ['poetry', 'Poetry & Devices', 'A poem a day and the device it uses', null, 'today.html'],

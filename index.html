@@ -68,8 +68,9 @@ if(v!=='illustrated'){document.documentElement.dataset.view='plain';document.tit
       <button role="tab" aria-describedby="bay-society" id="tab-politics" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="politics"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M4 18h16M5 18V10m4 8v-8m6 8v-8m4 8v-8"/><path d="M3 10h18L12 4Z" opacity=".7"/></svg>Politics</button>
     </div></div>
     <div class="bay-break" role="none"></div>
-    <div class="tab-bay" role="none" data-bay="culture" style="--bay-size:1"><span class="bay-label" id="bay-culture" aria-hidden="true">Arts &amp; Culture</span><div class="bay-tabs" role="none">
+    <div class="tab-bay" role="none" data-bay="culture" style="--bay-size:2"><span class="bay-label" id="bay-culture" aria-hidden="true">Arts &amp; Culture</span><div class="bay-tabs" role="none">
       <button role="tab" aria-describedby="bay-culture" id="tab-wonders" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="wonders"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M4 21l8-15 8 15"/><path d="m8 13.5 4 2 4-2M6.2 17.5 12 20l5.8-2.5" opacity=".7"/><circle cx="19" cy="5" r="2"/></svg>Wonders</button>
+      <button role="tab" aria-describedby="bay-culture" id="tab-art" aria-controls="lab" aria-selected="false" tabindex="-1" data-mode="art"><svg class="module-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>Art</button>
     </div></div>
   </div>
 <button class="display-toggle" type="button" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg><span>Fullscreen</span></button></div>
@@ -120,7 +121,7 @@ const lullDataGroups={
   ],
   philosophy:[
     'station-gl.js?v=85ccab4ac450',
-    'thinker-tunnel.js?v=6585663cb029',
+    'thinker-tunnel.js?v=01e57d341d60',
     'card-board.js?v=2dd067881f56',
     'philosophy-data.js?v=39b10a053f8b',
     'philosophy.js?v=4f811317a53b'
@@ -134,13 +135,13 @@ const lullDataGroups={
     'station-gl.js?v=85ccab4ac450',
     'economics-data.js?v=d010fbe33438',
     'economics-thinkers.js?v=67b44f2f43a0',
-    'thinker-tunnel.js?v=6585663cb029',
+    'thinker-tunnel.js?v=01e57d341d60',
     'economics.js?v=afd2edc5c1b3'
   ],
   politics:[
     'station-gl.js?v=85ccab4ac450',
     'economics-data.js?v=d010fbe33438',
-    'thinker-tunnel.js?v=6585663cb029',
+    'thinker-tunnel.js?v=01e57d341d60',
     'card-board.js?v=2dd067881f56',
     'politics-thinkers.js?v=d4116cdd084c',
     'politics-ideas.js?v=0fa1b8e403ac',
@@ -151,6 +152,13 @@ const lullDataGroups={
     'economics-data.js?v=d010fbe33438',
     'wonders-data.js?v=0816fd2c8a66',
     'wonders.js?v=6f9cab48371d'
+  ],
+  art:[
+    'station-gl.js?v=85ccab4ac450',
+    'thinker-tunnel.js?v=01e57d341d60',
+    'card-board.js?v=2dd067881f56',
+    'art-data.js?v=0d1e616ee46a',
+    'art.js?v=c3c7105bff99'
   ],
   boundaries:[
     'boundaries-1.js?v=c5425356ad61',
@@ -174,10 +182,10 @@ function loadDataGroup(name){
 </script>
 <script src="flags-and-profiles.js?v=9b7040c88ac2"></script>
 <script src="human-atlas.js?v=675fa6a9869c"></script>
-<script src="profile.js?v=70f61c64486f"></script>
-<script src="plain-view.js?v=87f996869ea1"></script>
+<script src="profile.js?v=45f1ab1bcc1a"></script>
+<script src="plain-view.js?v=db1421c13a03"></script>
 <script src="mass-spec.js?v=3f5faaaf5158"></script>
-<script src="research-deck.js?v=7c40e13e8097"></script>
+<script src="research-deck.js?v=b25e17ecfa94"></script>
 <script>
 // Offline support: the service worker keeps a copy of every file the deck has loaded.
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
