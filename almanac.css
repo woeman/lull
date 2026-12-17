@@ -81,6 +81,7 @@
 .alm-planets li i{width:12px;height:12px;border-radius:50%;margin-top:4px;box-shadow:0 0 8px currentColor}
 .alm-planets li b{display:block;font-weight:600;font-size:15px}
 .alm-planets li span{display:block;font-size:13px;color:var(--obs-peri);line-height:1.4}
+.alm-planets li span.alm-retro{display:inline-block;width:auto;color:var(--obs-bad);font-size:10px;line-height:1.5}
 .alm-planets li.down{opacity:.55}
 .alm-retro{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid var(--obs-bad);color:var(--obs-bad);font:600 10px/1.5 var(--obs-label);letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
 .alm-explain{margin:14px 0 0;font-size:14px;color:var(--obs-peri);line-height:1.5}
@@ -179,9 +180,10 @@
   .alm-moon{grid-template-columns:90px 1fr;gap:12px}
   .alm-moon canvas{width:90px;height:90px}
   .alm-opts{grid-template-columns:1fr}
+  .alm a.go{display:inline-block!important;padding:10px 0}
   /* The globe stays pinned at the top of the Place page while the practice scrolls under it. */
-  #place .alm-vis{position:sticky;top:-14px;z-index:3;width:calc(100% + 32px);margin:-14px -16px 0;height:36vh;aspect-ratio:auto;padding-top:6px;
-    background:linear-gradient(var(--obs-navy) 82%,color-mix(in srgb,var(--obs-navy) 0%,transparent))}
-  #place .alm-vis figcaption{bottom:2px}
+  #place .alm-vis{position:sticky;top:-14px;z-index:3;width:calc(100% + 32px);margin:-14px -16px 0;height:34vh;aspect-ratio:auto;padding:6px 0 26px;
+    background:var(--obs-navy);border-bottom:1px solid color-mix(in srgb,var(--obs-gold) 22%,transparent);box-shadow:0 10px 16px -12px #0008}
+  #place .alm-vis figcaption{bottom:6px}
 }
 @media(prefers-reduced-motion:reduce){.alm-rail a span,.alm-tabs button i{transition:none}}
