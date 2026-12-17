@@ -382,6 +382,8 @@
     }
     studied();
     const lesson = run.kind === 'lesson';
+    // Spaced review (review.js): a miss comes back on Home tomorrow, then 3 days, then a week and further apart.
+    if (!lesson || !run.seen.has(q.id)) globalThis.lullReview?.answered({ id: 'learn:' + q.id, from: 'Learn', subject: course(q.subject)?.name || '', prompt: q.q, right: q.a, wrong: q.w, why: q.why }, right);
     let lead;
     if (right) lead = h('strong', null, ['Right!', 'Yes, that\'s it.', 'Correct.', 'Well done.'][Math.floor(Math.random() * 4)]);
     else lead = h('strong', null, 'Not quite. The answer is: ' + q.a + '.');
