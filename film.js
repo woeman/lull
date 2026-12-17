@@ -96,7 +96,19 @@
     const state={view:'fps',rate:4,shot:3,ratio:6,playing:!still(),clock:0,last:0};
     let canvas=null,hits=[],infoBox=null,raf=0;
     const repaint=()=>api.repaint();
-    const VIEWS=[['fps','Frame rate'],['shots','Shot types'],['ratios','Screen shapes'],['history','Milestones']];
+    const VIEWS=[['fps','Frame rate'],['shots','Shot types'],['ratios','Screen shapes'],['history','Milestones'],['play','Play']];
+    // ---- Activities ----
+    const Q=globalThis.lullActivity,dated=F.milestones.flatMap(([era,items])=>items).filter(it=>/^\d{4}$/.test(it[3]));
+    const framed=(cam,ratio)=>(g,x,y,w,h)=>{const fh=Math.min(h-10,(w-10)/Math.max(ratio,16/9)),fw=fh*ratio,fx=x+(w-fw)/2,fy=y+(h-fh)/2;film(g,cam,fx,fy,fw,fh);g.strokeStyle=GOLD;g.lineWidth=2;g.strokeRect(fx,fy,fw,fh);};
+    const quiz=Q('film',[
+      {id:'shot',name:'Name that shot',make(){const i=Math.floor(Math.random()*F.shots.length),sh=F.shots[i];
+        return Q.choice('What kind of shot is this?',sh[0],F.shots.map(x=>x[0]),sh[2]+' '+sh[3],4,{visual:framed(CAMS[i],16/9)});}},
+      {id:'first',name:'Which came first?',make(){let a,b;do{a=Q.any(dated);b=Q.any(dated);}while(a===b||Math.abs(a[3]-b[3])<3);
+        return {prompt:'Which came first?',options:[a[0],b[0]],answer:Number(a[3])<Number(b[3])?0:1,why:a[0]+': '+a[3]+'. '+b[0]+': '+b[3]+'.'};}},
+      {id:'shape',name:'Which screen shape?',make(){const r=Q.any(F.ratios);return Q.choice('Which screen shape is this?',r[1],F.ratios.map(x=>x[1]),'Used for: '+r[2]+'. '+r[3],4,{visual:framed({pos:[0,1.4,-14],target:[0,1.9,0],fov:2*Math.atan(r[0]*Math.tan(14*RAD))/RAD},r[0])});}},
+      {id:'era',name:'Which decade?',make(){const m=Q.any(dated),dec=Math.floor(m[3]/10)*10,opts=[dec,dec-20,dec+20,dec+(Math.random()<.5?-10:10)].filter(d=>d<=2020);
+        const q=Q.choice('In which decade did this happen? '+m[0]+': '+Q.hide(m[2],m[0]).replace(/\b1[89]\d\d\b|\b20\d\d\b/g,'…'),dec+'s',[...new Set(opts)].map(d=>d+'s'),m[0]+': '+m[3]+', '+m[1]+'.');return q;}}
+    ],{api,intro:'Quick-fire rounds of ten: name the camera shot, guess the screen shape, and put film history in order. Tap your answer on the board.'});
     // The frame-rate view keeps its own clock so pausing freezes the film.
     const loop=()=>{raf=0;if(state.view!=='fps'||!state.playing||!canvas?.isConnected)return;const now=performance.now();state.clock+=Math.min(.1,(now-(state.last||now))/1000);state.last=now;repaint();raf=requestAnimationFrame(loop);};
     const play=()=>{state.last=performance.now();if(!raf)raf=requestAnimationFrame(loop);};
@@ -153,16 +165,16 @@
         el.append(box('p','physics-guide','The shape of the picture, its aspect ratio, is its width divided by its height. The same view is shown in the shapes used through film and television history. Tap a frame or choose one.'));
         select(el,'Screen shape','ratio',F.ratios.map((r,i)=>[i,r[1]]),state.ratio,i=>{state.ratio=i;showRatio();repaint();});
         infoBox=box('div','astro-info');el.append(infoBox);credit(el);showRatio();
-      }else history.panel(el);
-      const hint={fps:'Choose a frame rate · tap the strip to step',shots:'Tap a shot in the list or on the board',ratios:'Tap a frame shape',history:'Milestones · tap a card · zoom with the buttons'}[v];
+      }else if(v==='play')quiz.panel(el);else history.panel(el);
+      const hint={play:'Tap an answer',fps:'Choose a frame rate · tap the strip to step',shots:'Tap a shot in the list or on the board',ratios:'Tap a frame shape',history:'Milestones · tap a card · zoom with the buttons'}[v];
       api.label(hint);
       if(v!==flatView.for)Object.assign(flatView,kit.flatView(),{for:v});
       canvas=api.projection('station-view film',hint,(g,w,h,t)=>{
         g.save();g.translate(-w/2,-h/2);
-        kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>({fps:drawRate,shots:drawShots,ratios:drawRatios,history:history.draw})[v](W,H));g.restore();
+        kit.flatPaint(g,w,h,t,renderer,flatView,(W,H)=>({fps:drawRate,shots:drawShots,ratios:drawRatios,history:history.draw,play:quiz.draw})[v](W,H));g.restore();
       });
       canvas.tabIndex=0;
-      kit.flatGestures(canvas,flatView,{repaint,turn:null,tap:v==='history'?(x,y)=>history.tap(x,y):(x,y)=>{for(const hit of hits)if(hit.test(x,y)){hit.pick(x,y);return;}}});
+      kit.flatGestures(canvas,flatView,{repaint,turn:null,tap:v==='play'?(x,y)=>quiz.tap(x,y):v==='history'?(x,y)=>history.tap(x,y):(x,y)=>{for(const hit of hits)if(hit.test(x,y)){hit.pick(x,y);return;}}});
       if(v==='fps'&&state.playing)play();
     }
 
