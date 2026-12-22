@@ -1,5 +1,5 @@
-// Daily news for LULL Home. Reads public RSS, asks Gemini for one story and a
-// Frameworks reading, then saves data/daily/YYYY-MM-DD.json (Sydney date).
+// Daily news for LULL Home. Reads public RSS, opens the chosen article, asks
+// Gemini for one story and a Frameworks reading, then saves data/daily/YYYY-MM-DD.json (Sydney date).
 // Plain Node 20, no packages. The Gemini key is read from GEMINI_API_KEY and is
 // never printed, saved or committed.
 import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
