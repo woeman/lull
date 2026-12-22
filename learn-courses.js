@@ -694,7 +694,7 @@ check:[
 ['The hottest stars look…','Blue-white',['Red','Orange','Brown'],'Red stars are the coolest.'],
 ['How many official constellations are there?','88',['12','50','200'],'The twelve zodiac constellations are only a few of them.']]},
 {id:'astronomy-4',title:'The Sun',see:'In Astronomy, open Solar system and tap the Sun.',steps:[
-['The bright disc in the daytime sky','The Sun is too fierce to look at directly. It is a star of hydrogen and helium, held together by gravity. It is our solar system’s only star, and its gravity holds the planets in orbit.'],
+['The bright disc in the daytime sky','The Sun is too fierce to look at directly. It is a star of hydrogen and helium, held by gravity. It is our solar system’s only star, and its gravity holds the planets in orbit.'],
 ['A star with no solid surface','The Sun is about 150 million kilometres from Earth. The layer we see is the photosphere, which means light sphere. The Sun has no solid surface. The photosphere sends out most of the visible light.'],
 ['Energy from the core','The core is the Sun’s hottest part, about 15 million degrees Celsius. Fusion joins hydrogen into helium and releases energy. That energy leaves as the light and heat that reach Earth.'],
 ['Most of the solar system’s mass','The Sun formed about 4.6 billion years ago from a collapsing cloud of gas and dust. It holds 99.8 per cent of the solar system’s mass. Planets, moons and smaller bodies share the tiny remainder.'],
