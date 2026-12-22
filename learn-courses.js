@@ -1407,7 +1407,72 @@ check:[
 ['Which column has a capital carved with leaves?','Corinthian',['Doric','Ionic','Tuscan'],'Acanthus leaves.'],
 ['What is the top central stone of an arch called?','The keystone',['The capital','The cornice','The pier'],'It locks the other stones in place.'],
 ['What does a flying buttress do?','Carries the roof’s push outside the walls',['Holds up a bell','Brings water to the roof','Decorates the doorway'],'So the walls can be filled with glass.'],
-['What is the complementary colour of blue on the painter’s wheel?','Orange',['Green','Violet','Red'],'They sit opposite each other.']]}],
+['What is the complementary colour of blue on the painter’s wheel?','Orange',['Green','Violet','Red'],'They sit opposite each other.']]},
+{id:'art-4',title:'A wave that dwarfs a mountain',see:'In Art & Architecture, open Artists through time and tap Katsushika Hokusai.',steps:[
+['Three boats under a claw of water','In Hokusai’s print, three narrow boats ride a trough. A huge blue wave curls over them, its foam breaking into fingers that look like claws.'],
+['A mountain made small','Mount Fuji sits low in the hollow of the wave, snow on its peak. The highest mountain in Japan looks tiny beside the water, which is the joke and the shock of the picture.'],
+['One sheet from a long series','The print belongs to Thirty-six Views of Mount Fuji, made around 1830 to 1832. Hokusai was a master of ukiyo-e, woodblock pictures of the floating world of everyday life.'],
+['Carved wood, printed colour','A woodblock print is cut into blocks, one for each colour, then printed onto paper. Many impressions can be pulled from the same blocks, so the image could travel widely.'],
+['A small sheet you may already know','The original print is only about the size of a large book page. You may still meet the wave on a bag, a mug or a poster, far from the harbour at Kanagawa.']
+],
+check:[
+['What threatens the boats in Hokusai’s famous print?','A huge curling wave',['A volcanic eruption','A fleet of warships','A falling mountain'],'The foam breaks into claw-like fingers.'],
+['What sits small in the hollow of the wave?','Mount Fuji',['Edo Castle','A lighthouse','The moon'],'Japan’s highest mountain is dwarfed by the water.'],
+['What kind of picture is The Great Wave?','A Japanese woodblock print',['An oil painting on canvas','A marble sculpture','A stained-glass window'],'It comes from the series Thirty-six Views of Mount Fuji.'],
+['Why could a woodblock image spread widely?','Many impressions can be printed from the same blocks',['Each sheet had to be painted by hand from scratch','Only one copy was ever allowed','The blocks could not be reused'],'Carved blocks made repeated printing possible.']
+]},
+{id:'art-5',title:'Walls that speak in pattern',see:'In Art & Architecture, open Building styles and read the Islamic card.',steps:[
+['A courtyard where water holds the sky','At the Alhambra in Granada, courtyards hold still pools. Arches, carved plaster and tile repeat across the walls until the surfaces seem to have no empty patch.'],
+['Pattern, writing and plants','Islamic art often prefers geometry, plant-like arabesques and calligraphy to pictures of living beings. UNESCO describes the Alhambra’s decoration as geometry, writing and vegetable ornament.'],
+['A rule with exceptions','The dislike of figural images comes mainly from later religious tradition, not from a single line of the Qur’an. Persian and Mughal painters did make pictures of people, especially in books.'],
+['A palace city on a hill','The Alhambra was the palace city of the Nasrid rulers in the 13th and 14th centuries. Water channels and gardens were part of the design, not an extra added later.'],
+['Looking for the repeat','Once you notice a star or an interlocking tile, the same geometry turns up on mosque lamps, carpets and book covers. The pattern is meant to be followed, not finished.']
+],
+check:[
+['What often covers walls in Islamic buildings such as the Alhambra?','Geometry, plant ornament and calligraphy',['Only portraits of the rulers','Blank plaster with no decoration','Greek statues in every niche'],'UNESCO describes geometry, writing and vegetable ornament at the Alhambra.'],
+['Where does the caution about picturing living beings mainly come from?','Later religious tradition, not one Qur’an verse',['A law passed by the Nasrid court in Granada only','A rule invented by European museums','A ban on all writing'],'Figural painting still appeared, especially in Persian and Mughal books.'],
+['Who ruled from the Alhambra in its great palace years?','The Nasrid dynasty',['The Mughal emperors','The Ottoman sultans in Istanbul','Roman governors'],'The palace city stands above Granada.'],
+['What role does water play at the Alhambra?','Pools and channels are part of the design',['Water was kept out of every courtyard','The palace had no gardens','Fountains were added only in the 1900s'],'UNESCO notes the aesthetic use of water and vegetation.']
+]},
+{id:'art-6',title:'Two selves on one bench',see:'In Art & Architecture, open Artists through time and tap Frida Kahlo.',steps:[
+['Two women, one face','In The Two Fridas, painted in 1939, two versions of Kahlo sit side by side on a bench. A stormy sky hangs behind them, and their hands are joined.'],
+['Different clothes, open hearts','One wears a white European-style dress. The other wears a Tehuana dress. Both hearts are painted open, and a thin vein runs between the two figures.'],
+['A painter of her own face','Kahlo made many self-portraits about identity, the body and pain. A bus crash in 1925 left her with lifelong injuries. She began painting while she recovered in bed.'],
+['Not only a private diary','She lived and worked in Mexico, married the muralist Diego Rivera, and later taught painting. She rejected the label Surrealist, even though others often used it.'],
+['A double portrait you can test','Next time you see a self-portrait, ask what the painter chose to show twice, and what the clothes or setting add. Kahlo made that question impossible to miss.']
+],
+check:[
+['What does The Two Fridas show?','Two versions of Kahlo seated together',['Kahlo painting Diego Rivera','A crowded market in Mexico City','A single figure with no background'],'The painting dates from 1939.'],
+['How do the two figures differ most clearly?','They wear different dresses',['One is a child and one is old','One is painted in black and white','Only one has a face'],'One wears European-style dress; the other wears Tehuana dress.'],
+['What happened to Kahlo in 1925?','A bus crash left her seriously injured',['She moved permanently to Paris','She stopped painting','She designed the Alhambra'],'She began to paint while recovering.'],
+['How did Kahlo regard the label Surrealist?','She rejected it',['She founded the Surrealist group','She said it was her only subject','She never heard the word'],'Others still often placed her work under that name.']
+]},
+{id:'art-7',title:'Travellers under a cliff',see:'In Art & Architecture, open Artists through time and tap Fan Kuan.',steps:[
+['A mule train at the foot of a wall of rock','In Travellers among Mountains and Streams, a line of pack animals comes along a path. Above them a sheer mountain fills most of the tall silk scroll.'],
+['People kept deliberately small','The travellers, trees and a temple roof are clear, yet they sit low. The mountain dominates, so the journey feels tiny beside the land.'],
+['Ink, silk and raindrop strokes','Fan Kuan worked in the Northern Song period. He outlined the slopes with jagged strokes and filled them with short dabs that the National Palace Museum compares to raindrops.'],
+['Nature as the teacher','Museum notes say he left earlier models and went into the mountains to watch weather and seasons. The painting treats the landscape as the main subject, not a backdrop.'],
+['A name hidden in the leaves','To the right of the mule train, among the leaves, the painter’s signature is tucked away. Finding it is a reminder that the human mark in this picture is meant to stay small.']
+],
+check:[
+['What comes along the path in Fan Kuan’s painting?','A mule train',['A line of warships','A royal procession of elephants','A row of city gates'],'The animals sit at the foot of a towering cliff.'],
+['What dominates Travellers among Mountains and Streams?','A huge central mountain',['A crowded market','A portrait of the emperor','An empty sky with no land'],'The travellers are kept small on purpose.'],
+['On what did Fan Kuan paint this scroll?','Silk',['A wooden panel','A cave wall','Canvas stretched like a European oil'],'The work is ink and light colour on silk.'],
+['Where is Fan Kuan’s signature placed?','Among the leaves, near the mule train',['Across the top of the mountain','On the back of a later frame only','In the middle of the waterfall'],'The National Palace Museum notes it there.']
+]},
+{id:'art-8',title:'Cloth made from bottle caps',see:'In Art & Architecture, open Artists through time and tap El Anatsui.',steps:[
+['A metal sheet that hangs like cloth','El Anatsui’s large hangings glitter like fabric, yet they are built from flattened bottle caps joined with copper wire. The surface can slouch, fold and ripple.'],
+['Scrap with a long history','In 1998 he found a bag of discarded drink caps near Nsukka in Nigeria. He linked the caps to alcohol as a trade good in colonial Africa and the slave trade.'],
+['Many hands, one flexible work','Assistants cut, pound and stitch sections that are later joined. The method has been compared with West African strip weaving, where narrow bands are sewn into a wider cloth.'],
+['Hung differently each time','Museums often decide the final drape. The British Museum holds Man’s Cloth and Woman’s Cloth, early metal works of this kind. The same hanging can look new in another room.'],
+['Rubbish that still carries a story','Next time you drop a bottle top, notice the colour and the brand stamp. Anatsui’s hangings ask what discarded trade goods still say about who made, sold and drank what was inside.']
+],
+check:[
+['What are El Anatsui’s best-known hangings made from?','Flattened bottle caps joined with copper wire',['Carved marble blocks','Woven silk only','Sheets of clear glass'],'The metal can fold and ripple like cloth.'],
+['Where did Anatsui find the bag of caps that started this work?','Near Nsukka, Nigeria, in 1998',['On a beach in Ghana in 1944','In a Venice palace in 1990','Inside the British Museum'],'He has worked for many years in Nsukka.'],
+['Why can one hanging look different in each museum?','The final drape is often left to the installers',['The caps melt and are recast on site','Each museum repaints the metal','The work is a flat painting that cannot fold'],'Anatsui has left installation open to the host.'],
+['What craft is his joining method often compared with?','West African strip weaving',['Greek marble carving','Japanese woodblock printing','European oil painting'],'Narrow bands are joined into a wider cloth.']
+]}],
 more:[
 ['Who painted Girl with a Pearl Earring?','Johannes Vermeer',['Rembrandt','Jan van Eyck','Frans Hals'],'Around 1665.'],
 ['Who painted The Scream?','Edvard Munch',['Vincent van Gogh','Wassily Kandinsky','Francisco Goya'],'In 1893.'],

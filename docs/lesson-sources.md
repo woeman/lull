@@ -335,6 +335,36 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Encyclopaedia Britannica, “Sydney Opera House”: Utzon won in 1957; building from 1959; resigned 1966; completed 1973; tiled concrete shells; Bennelong Point named for Bennelong.
 - LULL Wonders station: Sydney Opera House. Used only for the `see` line.
 
+## art-4 A wave that dwarfs a mountain
+
+- Metropolitan Museum of Art and British Museum, Under the Wave off Kanagawa: three boats; claw-like wave; Fuji small in the hollow; about 1830 to 1832; from Thirty-six Views of Mount Fuji.
+- Encyclopaedia Britannica, “Hokusai”: ukiyo-e master; the Fuji series.
+- LULL Art station: Artists through time, Katsushika Hokusai. Used only for the `see` line.
+
+## art-5 Walls that speak in pattern
+
+- Encyclopaedia Britannica, “Islamic arts”: calligraphy, arabesque and geometry; figural caution from prophetic tradition, not the Qur’an; later miniature painting.
+- UNESCO, Alhambra, Generalife and Albayzín: Nasrid palace city; geometry, epigraphy and vegetable ornament; water and gardens.
+- LULL Art station: Building styles, Islamic, which names the Alhambra. Used only for the `see` line.
+
+## art-6 Two selves on one bench
+
+- Encyclopaedia Britannica, “Frida Kahlo”: self-portraits; bus accident in 1925; The Two Fridas as a double self-portrait; she denied being a Surrealist.
+- Museo de Arte Moderno, Mexico City, and Smarthistory: The Two Fridas, 1939; two seated figures; European-style dress and Tehuana dress; exposed hearts and a connecting vein.
+- LULL Art station: Artists through time, Frida Kahlo. Used only for the `see` line.
+
+## art-7 Travellers under a cliff
+
+- National Palace Museum, Taipei, “Travelers Among Mountains and Streams”: hanging scroll, ink and light colour on silk; mule train; central mountain; raindrop texture strokes; signature among the leaves.
+- Britannica Kids: Fan Kuan, Northern Song; the scroll in Taipei.
+- LULL Art station: Artists through time, Fan Kuan. Used only for the `see` line.
+
+## art-8 Cloth made from bottle caps
+
+- Britannica Kids, “El Anatsui”: bottle-cap hangings joined with copper wire; bag of caps near Nsukka in 1998; compared with kente strip weaving; installation left flexible.
+- British Museum, Man’s Cloth: recycled bottle-top metal, Nsukka; strip-weaving comparison. Metropolitan Museum, Dusasa II.
+- LULL Art station: Artists through time, El Anatsui. Used only for the `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel
