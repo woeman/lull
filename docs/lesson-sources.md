@@ -393,6 +393,37 @@ Sources checked for lessons added after the first three in each subject. Each le
 - NALIS, Trinidad and Tobago, “Steelband”: tamboo bamboo after restrictions; first made around 1939; national instrument; Panorama since 1963.
 - LULL Music station: Instruments, Steelpan. Used only for the `see` line.
 
+## literature-4 A king who cannot get home
+
+- Encyclopaedia Britannica, “Odyssey”: Homer; ten years of wandering; the poem’s action covers the final six weeks; xenia and nostos; Phaeacians; olive-tree bed. Penelope article: the bed test.
+- World History Encyclopedia, “Odyssey”: flashback; 42 days of a ten-year voyage; dog and nurse recognise him. https://www.worldhistory.org/Odyssey/
+- Pamela Johnston, “All Strangers and Beggars are from Zeus”: xenia as hospitality under Zeus; nostos as homecoming.
+- LULL Literature station: Pop-up books, The Odyssey. Used only for the `see` line.
+
+## literature-5 A prince seen from behind a screen
+
+- Encyclopaedia Britannica, “The Tale of Genji”: Murasaki Shikibu; start of the 11th century, likely about 1010; generally the world’s first novel; 54 chapters; Japanese prose; darkening Buddhist tone.
+- Britannica Kids, “The Tale of Genji”: same facts, checked a second time. https://kids.britannica.com/scholars/article/The-Tale-of-Genji/71039
+- LULL Literature station: Pop-up books, The Tale of Genji. Used only for the `see` line.
+
+## literature-6 Windmills that look like giants
+
+- Britannica Kids, “Don Quixote”: Cervantes; 1605 and 1615; Rocinante; Sancho Panza; windmills taken for giants. https://kids.britannica.com/scholars/article/Don-Quixote/30894
+- Library of Congress: first volume 1605, second volume 1615. Archived Britannica character page: Alonso Quixano; tilting at windmills; quixotic.
+- LULL Literature station: Pop-up books, Don Quixote. Used only for the `see` line.
+
+## literature-7 A village that meets a new power
+
+- Encyclopaedia Britannica, “Things Fall Apart”: Achebe; 17 June 1958; Okonkwo; accidental killing; seven years’ exile; missionaries and colonial government; written to correct outsider portrayals; ending with the district commissioner.
+- Britannica Kids, “Things Fall Apart”: same plot facts, checked a second time. https://kids.britannica.com/scholars/article/Things-Fall-Apart/486865
+- LULL Literature station: Pop-up books, Things Fall Apart. Used only for the `see` line.
+
+## literature-8 A town founded in a swamp
+
+- Encyclopaedia Britannica, “One Hundred Years of Solitude”: 1967; Macondo founded in a swamp; seven generations; ice; rain of nearly five years; magic realism; Boom; Nobel Prize 1982; massacre denied by official silence.
+- Britannica Kids, “Banana Massacre”: Ciénaga, 6 December 1928; death estimates from fewer than 50 to more than 1,000. https://kids.britannica.com/scholars/article/Banana-Massacre/637596
+- LULL Literature station: Pop-up books, One Hundred Years of Solitude. Used only for the `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel

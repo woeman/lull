@@ -1634,7 +1634,72 @@ check:[
 ['Which work is often called the world’s first novel?','The Tale of Genji',['Don Quixote','The Odyssey','Pride and Prejudice'],'Written around 1010.'],
 ['Who is the hero of the Odyssey?','Odysseus',['Achilles','Hector','Aeneas'],'He sails home from the Trojan War.'],
 ['How many sonnets did Shakespeare write?','154',['14','39','400'],'And about 39 plays.'],
-['Who wrote Pride and Prejudice?','Jane Austen',['Charlotte Brontë','George Eliot','Mary Shelley'],'Published in 1813.']]}],
+['Who wrote Pride and Prejudice?','Jane Austen',['Charlotte Brontë','George Eliot','Mary Shelley'],'Published in 1813.']]},
+{id:'literature-4',title:'A king who cannot get home',see:'In Literature & Poetry, open Pop-up books and choose The Odyssey.',steps:[
+['A hall full of unwanted guests','Suitors eat and drink in Odysseus’s house on Ithaca. His wife Penelope waits, while their son Telemachus leaves to ask for news of a father gone for years.'],
+['Home, after a long war','The Odyssey, traditionally given to Homer, follows Odysseus after the Trojan War. He wanders for ten years, though the poem’s own action covers only the closing weeks.'],
+['A story told out of order','The poem does not open at Troy. It starts near the end. Later, among the Phaeacians, Odysseus tells of the Cyclops, Circe, the dead, and the monsters Scylla and Charybdis.'],
+['Guests, hosts and the way home','Greek custom treated hospitality, xenia, as a duty under Zeus. The Cyclops eats his guests. The suitors abuse the host’s house. Getting home, nostos, is the poem’s other great test.'],
+['A bed that cannot be moved','Penelope tests the stranger by asking that their bed be moved. Odysseus knows he built it around a living olive tree, so it cannot shift. That private fact, not a boast, proves who he is.']
+],
+check:[
+['Who is trying to sail home in the Odyssey?','Odysseus, king of Ithaca',['Achilles','Hector','Agamemnon'],'The poem follows him after the Trojan War.'],
+['How does the Odyssey begin its telling?','Near the end, with earlier wanderings told later',['At the first day of the Trojan War','With the funeral of Odysseus','In a letter written by Penelope'],'Odysseus later recounts his wanderings to the Phaeacians.'],
+['What does xenia mean in the poem?','The duty of hospitality between host and guest',['A sacrifice owed only to Poseidon','The right to rule Ithaca','A ritual of burial at sea'],'The Cyclops and the suitors both break that duty.'],
+['How does Odysseus prove himself to Penelope?','He knows their bed was built around a living olive tree',['He shows a letter carried from Troy','He strings the great bow in the contest','His dog recognises him at the gate'],'The dog and a nurse recognise him. Penelope asks about the bed.']
+]},
+{id:'literature-5',title:'A prince seen from behind a screen',see:'In Literature & Poetry, open Pop-up books and choose The Tale of Genji.',steps:[
+['Corridors, sleeves and overheard talk','The Tale of Genji follows court life in Heian Japan: visits, letters, music, and feelings noticed from behind screens. Rank and seasonal dress can matter as much as open speech.'],
+['A book written in Japanese','Murasaki Shikibu, a lady at the imperial court, wrote it at the start of the 11th century. Chinese was the court’s scholarly language, and Japanese prose by women was often taken less seriously.'],
+['Often called the first novel','Genji is generally considered the world’s first novel. It runs to 54 chapters and weaves prose with hundreds of short court poems. That label is a widely shared judgement, not a date.'],
+['Love, then a darker weather','Much of the book follows Genji’s attachments and the women around him. As it goes on, the tone darkens, in keeping with a Buddhist sense that worldly beauty does not last.'],
+['Reading the unsaid','In Genji, a poem tucked into a letter can say what a speaker will not say aloud. Watching what is left unsaid is part of how the court, and the book, works.']
+],
+check:[
+['Who wrote The Tale of Genji?','Murasaki Shikibu',['Sei Shōnagon','Izumi Shikibu','Lady Sarashina'],'She was a lady in attendance at the Heian court.'],
+['In what language did Murasaki write Genji?','Japanese',['Chinese','Sanskrit','Korean'],'Chinese was the court’s scholarly language.'],
+['How many chapters does The Tale of Genji have?','54',['12','24','100'],'The story follows Genji and then his legacy.'],
+['Why is Genji often called the world’s first novel?','It is a long work of imaginative prose about private lives',['It was the first book printed in Japan','It is a collection of court laws','It was written by the emperor'],'The label is a common judgement, not a simple date.']
+]},
+{id:'literature-6',title:'Windmills that look like giants',see:'In Literature & Poetry, open Pop-up books and choose Don Quixote.',steps:[
+['An old horse and a homemade quest','Alonso Quixano, a minor gentleman of La Mancha, reads so many tales of knights that he renames himself Don Quixote. He rides out on an old horse, Rocinante.'],
+['A squire who sees the ordinary world','Sancho Panza, a practical neighbour, rides with him. Where Quixote sees giants, castles and enchantment, Sancho often sees inns, flocks and windmills.'],
+['The famous charge','In one episode Quixote attacks windmills, taking them for giants. The phrase tilting at windmills now means fighting enemies that are not really there.'],
+['Two parts, ten years apart','Miguel de Cervantes published the first part in 1605 and the second in 1615. The book began as a parody of chivalric romance and is often called an early modern novel.'],
+['A word from a mistaken knight','Quixotic now describes an idealistic chase that ignores practical odds. The joke in the novel is sharper: the knight can be ridiculous and still, at times, generous and brave.']
+],
+check:[
+['Who wrote Don Quixote?','Miguel de Cervantes',['Lope de Vega','Francisco de Quevedo','Garcilaso de la Vega'],'Part 1 appeared in 1605 and Part 2 in 1615.'],
+['Who is Don Quixote’s squire?','Sancho Panza',['Rocinante','Cardenio','The priest from his village'],'Sancho often sees the plain facts Quixote misses.'],
+['What does Don Quixote attack, thinking they are giants?','Windmills',['A flock of sheep','A group of monks','The walls of an inn'],'He later mistakes sheep for armies and an inn for a castle.'],
+['What does quixotic mean?','Idealistic in a way that ignores practical odds',['Skilled with a sword','Careful with money','Devoted to a squire'],'The word comes from the knight’s name.']
+]},
+{id:'literature-7',title:'A village that meets a new power',see:'In Literature & Poetry, open Pop-up books and choose Things Fall Apart.',steps:[
+['A wrestler with a famous temper','Things Fall Apart opens in Umuofia, an Igbo community. Okonkwo is a respected farmer and wrestling champion, proud, quick-tempered, and ashamed of his father’s easygoing life.'],
+['Rules, titles and family duties','Chinua Achebe shows a society with its own courts, festivals, kinship duties and religious obligations. The novel treats the village as a complex world, neither a paradise nor a blank.'],
+['Exile, then return','After he accidentally kills a clansman, Okonkwo is exiled for seven years. On his return, missionaries and a colonial government have entered the district, and some of his people have joined the new church.'],
+['A book written to answer other books','Achebe published the novel in 1958. He wrote it because earlier European books about Africa had treated African people as scenery, without complex speech or inner lives.'],
+['Whose story gets the last page','The novel ends with a colonial official planning a short paragraph about Okonkwo for a book on British rule. The clash of those two tellings is what the last pages leave with you.']
+],
+check:[
+['Who wrote Things Fall Apart?','Chinua Achebe',['Wole Soyinka','Ngũgĩ wa Thiong’o','Amos Tutuola'],'It was published in 1958.'],
+['Who is the central figure of the novel?','Okonkwo',['Mr Brown','Nwoye','The district commissioner'],'He is a leader in the Igbo village of Umuofia.'],
+['How long is Okonkwo’s exile?','Seven years',['Three years','One year','Twenty years'],'He goes to Mbanta, the village of his mother’s people.'],
+['Why did Achebe write the novel?','To answer European books that reduced African lives',['To retell a Greek epic in Nigeria','To write a guidebook for missionaries','To avoid describing village customs'],'He wanted African people shown as speakers with complex lives.']
+]},
+{id:'literature-8',title:'A town founded in a swamp',see:'In Literature & Poetry, open Pop-up books and choose One Hundred Years of Solitude.',steps:[
+['Ice shown as a wonder','One Hundred Years of Solitude follows the Buendías in Macondo, a town José Arcadio Buendía founds in a swamp. Travelling strangers bring marvels, and ice is shown to the town as a wonder.'],
+['Seven generations, one family','Gabriel García Márquez follows the Buendías across about a century. Children inherit names and tempers, so the family seems to repeat itself even as the town rises and wears out.'],
+['Magic treated as ordinary weather','In magical realism, impossible events are told in the same calm voice as daily life. In this novel a rain lasts nearly five years, and people treat it as part of the town’s history.'],
+['A private chronicle of a public century','Published in Spanish in 1967, the book became the best-known novel of the Latin American Boom. It helped bring García Márquez the Nobel Prize in Literature in 1982.'],
+['A plaza, then an argument over numbers','In December 1928, Colombian troops fired on banana strikers at Ciénaga. That people died is agreed. How many died is still disputed. The novel carries that silence into Macondo.']
+],
+check:[
+['Who wrote One Hundred Years of Solitude?','Gabriel García Márquez',['Jorge Luis Borges','Mario Vargas Llosa','Isabel Allende'],'It was published in Spanish in 1967.'],
+['What is the name of the town in the novel?','Macondo',['Umuofia','Ithaca','La Mancha'],'José Arcadio Buendía founds it in a swamp.'],
+['How many generations of the Buendía family does the novel follow?','Seven',['Two','Three','Twelve'],'Names and traits recur across the generations.'],
+['What is magical realism in this novel?','Impossible events told in the same voice as ordinary life',['A story set only in a dream','A poem written in strict rhyme','A history book with no invented scenes'],'A rain lasting nearly five years is one example.']
+]}],
 more:[
 ['Who wrote Don Quixote?','Miguel de Cervantes',['Lope de Vega','Dante Alighieri','Gabriel García Márquez'],'Published in two parts, 1605 and 1615.'],
 ['Who wrote Frankenstein?','Mary Shelley',['Bram Stoker','Emily Brontë','Jane Austen'],'She began it aged 18.'],
