@@ -658,9 +658,9 @@ Counts after this addition: 120 words, 120 facts, 60 places, 60 idioms, 60 quote
 - Station: `astronomy`.
 - NASA Jupiter facts: Jupiter has the shortest day, about 9.9 hours. https://science.nasa.gov/jupiter/jupiter-facts/
 
-### Olympus Mons on Mars is the largest volcano in the solar system. NASA gives its height as about 22 to 27 kilometres, depending on the measurement.
+### Olympus Mons on Mars is the largest volcano in the solar system. NASA gives its height as 21.9 kilometres, about 22 kilometres.
 - Station: `astronomy`.
-- NASA Mars facts: Olympus Mons “stands more than 25 miles (that’s more than 132,000 feet, or 40 kilometers) tall from base to summit.” https://science.nasa.gov/mars/facts/ NASA/JPL: 27 kilometres. https://www.jpl.nasa.gov/images/pia00300-olympus-mons/ NASA Science VIS page: 21.9 kilometres. https://science.nasa.gov/photojournal/pj-olympus-mons-26/ The entry records the disagreement.
+- NASA Science, Olympus Mons: the volcano is 21.9 kilometres tall. https://science.nasa.gov/photojournal/pj-olympus-mons-26/
 
 ### Saturn's main rings stretch a vast distance from the planet, yet they are typically only about 10 metres thick.
 - Station: `astronomy`.
@@ -838,13 +838,13 @@ Counts after this addition: 120 words, 120 facts, 60 places, 60 idioms, 60 quote
 - Station: `history`.
 - Britannica, Shakespeare: baptised 26 April 1564 and died 23 April 1616, both in Stratford-upon-Avon. https://www.britannica.com/biography/William-Shakespeare
 
-### On 1 January 1901 the six Australian colonies federated as the Commonwealth of Australia. The proclamation was made in Centennial Park, Sydney.
+### A Chinese copy of the Diamond Sutra, completed on 11 May 868, is the world's earliest dated printed book. It is held by the British Library.
 - Station: `history`.
-- Parliament of Australia: on 1 January 1901 the Commonwealth was proclaimed in Centennial Park, Sydney. https://www.aph.gov.au/About_Parliament/House_of_Representatives/About_the_House_News/News/Parliament_Explained_Federation
+- British Library, International Dunhuang Project: this copy of the Diamond Sutra is the world's earliest dated printed book, completed on 11 May 868. The same page notes that earlier examples of printing exist. https://idp.bl.uk/learn/buddhism-on-the-silk-roads/articles/buddhist-texts-the-diamond-sutra/
 
-### The Mona Lisa was stolen from the Louvre in 1911 and recovered in 1913.
+### The Gutenberg Bible was completed about 1455 at Mainz. It is the first complete book still surviving in the West that was printed from movable type.
 - Station: `history`.
-- Louvre: on 21 August 1911 the Mona Lisa disappeared from the Louvre, and it was recovered after more than two years, in 1913. https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana
+- Britannica, Gutenberg Bible: completed about 1455 at Mainz; the first complete book extant in the West and one of the earliest printed from movable type. The same entry notes that Jikji, printed in Korea in 1377, is the world's oldest extant book printed from movable metal type. https://kids.britannica.com/scholars/article/Gutenberg-Bible/38593
 
 ### Almost everything Plato wrote takes the form of a dialogue. The Apology is the exception: it presents the defence speech Socrates gave in 399 BCE.
 - Station: `philosophy`.
@@ -866,25 +866,25 @@ Counts after this addition: 120 words, 120 facts, 60 places, 60 idioms, 60 quote
 - Station: `philosophy`.
 - Britannica, water: Aristotle counted water as one of four elements; late-18th-century experiments showed water is a compound. https://www.britannica.com/science/water
 
-### Gross domestic product measures the value of final goods and services produced in a country. One common method adds spending by households, businesses and government.
+### Gross domestic product measures the value of final goods and services produced in a country. One common method adds spending by households, businesses and government, plus exports, minus imports.
 - Station: `economics`.
-- Britannica, gross domestic product: the value of final goods and services; one method adds household, business and government spending. https://www.britannica.com/money/gross-domestic-product
+- Australian Bureau of Statistics: GDP by the expenditure approach is final consumption expenditure by households and government, plus gross capital formation, plus exports, minus imports. Gross capital formation is spending on investment, including by businesses. https://www.abs.gov.au/statistics/detailed-methodology-information/concepts-sources-methods/australian-system-national-accounts-concepts-sources-and-methods/edition-8/chapter-2-overview-conceptual-framework/aggregates
 
 ### GDP differs from gross national product, which counts production by a country's residents wherever they are, rather than production inside the country's borders.
 - Station: `economics`.
 - Britannica, GDP and GNP: GNP counts production by residents wherever it occurs. Same GDP page, and https://www.britannica.com/money/gross-national-product
 
-### Inflation is a rise in the general level of prices. A fall in that price level is called deflation.
+### Coins were invented in Lydia, in western Turkey, around 660 BC.
 - Station: `economics`.
-- Reserve Bank of Australia: inflation is a rise in the general price level; deflation is a fall. https://www.rba.gov.au/education/resources/explainers/inflation-and-its-measurement.html
+- British Museum, Lydian: coins were invented in Lydia around 660 BC. https://www.britishmuseum.org/collection/term/x107891
 
 ### In Australia the Consumer Price Index is calculated by the Australian Bureau of Statistics. From late 2025 the ABS began publishing a complete monthly CPI.
 - Station: `economics`.
 - Australian Bureau of Statistics: the ABS calculates the CPI, and the first complete monthly CPI was released for October 2025 on 26 November 2025. https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2025
 
-### Central banks hold gold as a reserve asset. The World Gold Council describes gold as an official reserve asset alongside major currencies.
+### The Bank of England opened for business on 1 August 1694, with a staff of just 17 clerks and two gatekeepers.
 - Station: `economics`.
-- World Gold Council, Gold Market Primer: gold is an important official reserve asset; central banks and official institutions hold it alongside major currencies. https://www.gold.org/goldhub/research/market-primer/gold-market-primer-market-size-and-structure
+- Bank of England history: the Bank opened for business on 1 August 1694 in the Mercers' Hall, with 17 clerks and two gatekeepers. The same page dates the foundation to 27 July 1694. https://www.bankofengland.co.uk/about/history
 
 ### The Australian Constitution came into effect on 1 January 1901, when the Commonwealth of Australia was proclaimed.
 - Station: `politics`.
@@ -894,17 +894,17 @@ Counts after this addition: 120 words, 120 facts, 60 places, 60 idioms, 60 quote
 - Station: `politics`.
 - Parliament of Australia: the first Parliament opened on 9 May 1901 in Melbourne’s Exhibition Building. https://www.aph.gov.au/Visit_Parliament/Art/Stories/The_first_sitting_of_the_Commonwealth_Parliament_1901
 
-### Melbourne was the temporary seat of the federal Parliament until the provisional Parliament House opened in Canberra on 9 May 1927.
+### India's Constitution was adopted in 1949 and came into force on 26 January 1950, the day India marks as Republic Day.
 - Station: `politics`.
-- Parliament of Australia: Parliament sat in Melbourne until the provisional Parliament House opened in Canberra on 9 May 1927. https://www.aph.gov.au/About_Parliament/House_of_Representatives/Powers_practice_and_procedure/Practice7/HTML/Chapter4/The_Parliament_buildings
+- Press Information Bureau, Government of India: the Constitution was adopted in 1949 and came into force on 26 January 1950, celebrated as Republic Day. https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156184&id=156184
 
-### The Commonwealth of Australia Constitution Act was passed by the British Parliament on 5 July 1900 and signed by Queen Victoria on 9 July 1900.
+### The United States Constitution became binding when New Hampshire, the ninth state, ratified it on 21 June 1788. Government under it began on 4 March 1789.
 - Station: `politics`.
-- Parliament of Australia: the British Parliament passed the Constitution Act on 5 July 1900, and Queen Victoria signed it on 9 July 1900. Federation timeline, APH.
+- National Archives, Constitution questions and answers: the Constitution became binding when New Hampshire, the ninth state, ratified it on 21 June 1788; proceedings under it began on 4 March 1789. https://www.archives.gov/founding-docs/constitution-q-and-a
 
-### The first federal election was held on 29 and 30 March 1901.
+### In Switzerland, a popular initiative to amend the Constitution needs 100,000 signatures collected within 18 months.
 - Station: `politics`.
-- Parliament of Australia: the first federal election was held on 29 and 30 March 1901. https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/FlagPost/2019/March/First_federal_election
+- Presence Switzerland, Direct Democracy: a popular initiative needs 100,000 signatures collected within 18 months. https://www.aboutswitzerland.eda.admin.ch/en/direct-democracy
 
 ### The Great Barrier Reef was inscribed as a World Heritage site in 1981 and covers about 348,000 square kilometres.
 - Station: `wonders`.
@@ -930,61 +930,61 @@ Counts after this addition: 120 words, 120 facts, 60 places, 60 idioms, 60 quote
 - Station: `art`.
 - Louvre collections: Leonardo da Vinci, Portrait of Lisa Gherardini, 1503–1519, oil on poplar, on display at the Musée du Louvre. https://collections.louvre.fr/en/ark:/53355/cl010062370
 
-### Leonardo built the Mona Lisa's face with sfumato, thin oil glazes that soften outlines so light and shade change gradually.
+### Emily Kam Kngwarray, a senior Anmatyerr artist, painted Alhalkere, her paternal clan country north of Alice Springs. The National Gallery of Australia describes those paintings as a response to that land and its seasons.
 - Station: `art`.
-- Louvre: Leonardo’s sfumato technique uses glazes to create a smoky effect with subtle contours. https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana
+- National Gallery of Australia: Kngwarray was a senior Anmatyerr artist and custodian of Alhalkere, her paternal clan country; her paintings respond to that land, including its contours, seasons, flooding waters and plants. Alhalkere is north of Alice Springs. https://nga.gov.au/exhibitions/emily-kam-kngwarray-paintings-from-utopia/
 
-### The Louvre identifies the sitter as Lisa Gherardini, wife of Francesco del Giocondo.
+### Katsushika Hokusai's print Under the Wave off Kanagawa, from about 1831, shows a towering wave about to crash down on three boats, with Mount Fuji small in the hollow of the wave.
 - Station: `art`.
-- Louvre: “It shows Lisa Gherardini, wife of the Florentine silk merchant Francesco del Giocondo.” https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana
+- British Museum: colour woodblock print, about 1831; fishermen in three boats, a towering wave about to crash down on them, Mount Fuji low in the hollow of the wave. https://www.britishmuseum.org/collection/object/A_2008-3008-1
 
-### The Mona Lisa is painted on a poplar panel, not on canvas.
+### Artemisia Gentileschi's Self Portrait as Saint Catherine of Alexandria, painted about 1615 to 1617, was only discovered in 2017. She holds a martyr's palm and leans on a broken wheel studded with iron spikes.
 - Station: `art`.
-- Louvre: the Mona Lisa was not painted on canvas, but on a panel of poplar wood. https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana
+- National Gallery, London: painted about 1615–17; she holds a martyr's palm and leans on a broken wheel studded with iron spikes; the painting was discovered in 2017. https://www.nationalgallery.org.uk/paintings/artemisia-gentileschi-self-portrait-as-saint-catherine-of-alexandria
 
-### King François I bought the Mona Lisa from Leonardo in 1518, and the portrait has been shown at the Louvre since the French Revolution.
+### Edo artists in Benin City carved this sixteenth-century ivory pendant, thought to represent Queen Mother Idia. The Oba wore such a mask on the hip during important ceremonies.
 - Station: `art`.
-- Louvre: François I bought the painting from Leonardo in 1518, and the royal collections have been shown at the Louvre since the French Revolution. https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana
+- British Museum: sixteenth-century ivory pendant mask made by Edo artists in Benin City; thought to represent Queen Mother Idia; worn by the Oba on the hip during important ceremonies. https://www.britishmuseum.org/collection/object/E_Af1910-0513-1
 
 ### A standard modern piano has 88 keys, covering seven octaves plus a few extra notes.
 - Station: `music`.
 - Britannica, piano: a standard modern piano has 88 keys, seven octaves plus a few notes. https://kids.britannica.com/scholars/article/piano/59886
 
-### Bartolomeo Cristofori is generally credited with inventing the piano in Florence around 1709, though that priority has been disputed.
+### Beethoven's deafness became total about 1819. At the premiere of the Ninth Symphony he did not notice the applause until a soloist turned him to face the audience.
 - Station: `music`.
-- Britannica, piano: Cristofori is generally credited with the invention in Florence about 1709, though priority has been disputed. Same page.
+- Britannica, Ludwig van Beethoven: deafness became total about 1819; at the Ninth Symphony premiere he remained unaware of the applause until one of the soloists made him turn to face the audience. https://kids.britannica.com/scholars/article/Ludwig-van-Beethoven/109398
 
-### A piano makes sound when felt-covered hammers, moved by the keys, strike wire strings.
+### A sitar typically has 6 or 7 main strings above the frets and 11 to 13 sympathetic strings beneath them, and the frets can be moved.
 - Station: `music`.
-- Britannica, piano: felt-covered hammers strike wire strings. Same page.
+- Britannica, sitar: typically 6–7 main strings above the frets and 11–13 sympathetic strings beneath; the frets are movable. https://kids.britannica.com/scholars/article/sitar/68015
 
-### The damper pedal on the right lifts the dampers so the strings can keep vibrating after the keys are released.
+### Antonio Stradivari began placing his own label on violins in 1666, and he set the proportions of the modern violin.
 - Station: `music`.
-- Britannica, piano: the damper pedal on the right lifts the dampers. Same page.
+- Britannica, Antonio Stradivari: he began to place his own label on violins in 1666, and set the proportions of the modern violin. https://kids.britannica.com/scholars/article/Antonio-Stradivari/69872
 
-### Most pianos have three pedals. The left, or una corda, pedal shifts the action so the hammers strike fewer strings.
+### Hildegard of Bingen, a German abbess, collected 77 lyric poems, each with a musical setting of her own, in Symphonia armonie celestium revelationum.
 - Station: `music`.
-- Britannica, piano: most pianos have three pedals; the left pedal shifts the action so the hammers strike fewer strings. Same page.
+- Britannica, St Hildegard: German abbess and composer; she collected 77 lyric poems, each with a musical setting composed by her, in Symphonia armonie celestium revelationum. https://kids.britannica.com/scholars/article/St-Hildegard/40445
 
 ### Shakespeare wrote 154 sonnets. Sonnet 18 begins "Shall I compare thee to a summer's day?"
 - Station: `literature`.
 - Britannica, Shakespeare: 154 sonnets; Sonnet 18 begins “Shall I compare thee to a summer’s day?” https://www.britannica.com/biography/William-Shakespeare
 
-### There is some dispute about the count, but the general consensus is that Shakespeare wrote 37 plays.
+### The Tale of Genji, written by Murasaki Shikibu and likely completed about 1010, is generally considered the world's first novel.
 - Station: `literature`.
-- Britannica, Shakespeare: the usual count is 37 plays, with some dispute. Same page.
+- Britannica, The Tale of Genji: written by Murasaki Shikibu, likely completed about 1010, and generally considered the world's first novel. https://kids.britannica.com/scholars/article/The-Tale-of-Genji/71039
 
-### Shakespeare's First Folio, the first collected edition of his plays, was published in 1623.
+### Don Quixote, by Miguel de Cervantes, was published in two parts, in 1605 and 1615, and is considered a prototype of the modern novel.
 - Station: `literature`.
-- Britannica, First Folio: published in 1623. https://www.britannica.com/topic/First-Folio
+- Britannica, Don Quixote: published in two parts, 1605 and 1615, and considered a prototype of the modern novel. https://kids.britannica.com/scholars/article/Don-Quixote/30894
 
-### Shakespeare's birthday is traditionally celebrated on 23 April, the same date as his death.
+### Rabindranath Tagore was awarded the Nobel Prize in Literature in 1913.
 - Station: `literature`.
-- Britannica, Shakespeare: his birthday is traditionally kept on 23 April, the date of his death. Same Shakespeare page.
+- Nobel Prize, Literature 1913: awarded to Rabindranath Tagore. https://www.nobelprize.org/prizes/literature/1913/summary/
 
-### Homer's Iliad, in Alexander Pope's translation, opens with Achilles' wrath: "Achilles' wrath, to Greece the direful spring".
+### Chinua Achebe's Things Fall Apart, published in 1958, was one of the first modern novels to present African life from an African perspective.
 - Station: `literature`.
-- Project Gutenberg eBook 6130, the Iliad translated by Alexander Pope, first line: “Achilles’ wrath, to Greece the direful spring”. https://www.gutenberg.org/ebooks/6130
+- Britannica, Things Fall Apart: first novel by Chinua Achebe, published in 1958; one of the first modern novels to present African life from an African perspective. https://kids.britannica.com/scholars/article/Things-Fall-Apart/486865
 
 ### In Greek mythology Zeus is the chief god, a sky and weather god whose weapon is the thunderbolt. The Romans identified him with Jupiter.
 - Station: `mythology`.
@@ -1006,9 +1006,9 @@ Counts after this addition: 120 words, 120 facts, 60 places, 60 idioms, 60 quote
 - Station: `mythology`.
 - Britannica, Persephone: her abduction by Hades was used to explain the seasons. https://www.britannica.com/topic/Persephone-Greek-mythology
 
-### The illusion of a moving picture depends on persistence of vision and the phi phenomenon: the brain holds an image briefly, and reads a rapid series of stills as motion.
+### A moving picture is seen as motion through apparent motion: a rapid series of still pictures is perceived as movement.
 - Station: `film`.
-- Britannica, persistence of vision and the phi phenomenon: the brain reads a rapid series of stills as motion. https://www.britannica.com/science/persistence-of-vision and https://www.britannica.com/science/phi-phenomenon
+- Tan and Visch, Nature Humanities and Social Sciences Communications: the experience of movement from a series of still pictures is studied as apparent motion. The same article describes the persistence-of-vision account, that afterimages bridge the gaps between frames, as false and misleading. https://www.nature.com/articles/s41599-018-0111-y
 
 ### Auguste and Louis Lumière built the Cinématographe, a camera that could also project film. The word cinema comes from that name.
 - Station: `film`.
@@ -1018,9 +1018,10 @@ Counts after this addition: 120 words, 120 facts, 60 places, 60 idioms, 60 quote
 - Station: `film`.
 - Britannica, history of film: the celebrated public screening was on 28 December 1895 at the Grand Café, Paris. https://kids.britannica.com/scholars/article/History-of-film/110699
 
-### Britannica describes the Lumières' 1895 film of workers leaving their factory as the first motion picture, though earlier experimental films exist.
+### Workers Leaving the Lumière Factory was the first film on the programme at the Lumière brothers' public paying screening on 28 December 1895.
 - Station: `film`.
-- Britannica, Lumière brothers: Workers Leaving the Lumière Factory is considered the first motion picture. The entry notes that earlier experimental films exist, including Louis Le Prince’s 1888 work, which film histories also record.
+- Institut Lumière: the Cinématographe projected the first films on 28 December 1895 at the Grand Café, before the spectators of the first public paying screening. https://www.institut-lumiere.org/musee-lumiere-fr
+- Catalogue Lumière: the 28 December 1895 programme opened with La Sortie de l'usine Lumière à Lyon. https://catalogue-lumiere.com/faq-movies/
 
 ### The early Lumière camera photographed and projected at 16 frames a second.
 - Station: `film`.
@@ -1455,60 +1456,60 @@ Each quotation was copied from the Project Gutenberg plain text, with line wraps
 - Project Gutenberg eBook 1661. https://www.gutenberg.org/ebooks/1661
 - Why this line: Holmes tells Watson that looking is not the same as noticing.
 
-### “MARLEY was dead: to begin with.”
+### “Marley was dead: to begin with.”
 - Charles Dickens, A Christmas Carol (1843).
 - Project Gutenberg eBook 46. https://www.gutenberg.org/ebooks/46
-- Why this line: The opening insists on the death that the rest of the story will not leave alone.
+- Why this line: The opening insists on the death that the rest of the story will not leave alone. The Gutenberg text prints MARLEY in capitals; the library uses Marley.
 
 ### “All children, except one, grow up.”
 - J. M. Barrie, Peter Pan (1911).
 - Project Gutenberg eBook 16. https://www.gutenberg.org/ebooks/16
 - Why this line: The first sentence sets Peter apart from every other child.
 
-### “Emma Woodhouse, handsome, clever, and rich, with a comfortable home and …”
-- Jane Austen, Emma (1815).
-- Project Gutenberg eBook 158. https://www.gutenberg.org/ebooks/158
-- Why this line: The opening lists Emma's advantages, and the novel will test how little they protect her.
+### “I do not wish them to have power over men; but over themselves.”
+- Mary Wollstonecraft, A Vindication of the Rights of Woman (1792).
+- Project Gutenberg eBook 3420. https://www.gutenberg.org/ebooks/3420
+- Why this line: She asks for authority over one's own life, rather than rule over other people.
 
-### “Whether I shall turn out to be the hero of my own life, or whether that …”
-- Charles Dickens, David Copperfield (1850).
-- Project Gutenberg eBook 766. https://www.gutenberg.org/ebooks/766
-- Why this line: David begins by refusing to claim the hero's place in advance.
+### “Hope is the thing with feathers That perches in the soul, And sings the tune without the words, And never stops at all,”
+- Emily Dickinson, Poems.
+- Project Gutenberg eBook 12242. https://www.gutenberg.org/ebooks/12242
+- Why this line: Hope is pictured as a bird that keeps singing, even with no words. Line breaks are joined with spaces.
 
 ### “The horror! The horror!”
 - Joseph Conrad, Heart of Darkness (1899).
 - Project Gutenberg eBook 219. https://www.gutenberg.org/ebooks/219
 - Why this line: Kurtz's last words, reported by Marlow, close a journey into violence and self-deception.
 
-### “Listen to them--the children of the night. What music they make!”
+### “Listen to them—the children of the night. What music they make!”
 - Bram Stoker, Dracula (1897).
 - Project Gutenberg eBook 345. https://www.gutenberg.org/ebooks/345
-- Why this line: The Count speaks of the wolves outside the castle, and the ordinary night turns strange.
+- Why this line: The Count speaks of the wolves outside the castle, and the ordinary night turns strange. The Gutenberg text prints two hyphens; the library uses a dash.
 
 ### “The artist is the creator of beautiful things.”
 - Oscar Wilde, The Picture of Dorian Gray (1891).
 - Project Gutenberg eBook 174. https://www.gutenberg.org/ebooks/174
 - Why this line: The preface opens with a claim Wilde then spends the novel testing.
 
-### “1801—I have just returned from a visit to my landlord—the solitary neigh…”
-- Emily Brontë, Wuthering Heights (1847).
-- Project Gutenberg eBook 768. https://www.gutenberg.org/ebooks/768
-- Why this line: Lockwood dates the story and meets the isolation of the house at once.
+### “I prefer to be true to myself, even at the hazard of incurring the ridicule of others, rather than to be false, and incur my own abhorrence.”
+- Frederick Douglass, Narrative of the Life of Frederick Douglass (1845).
+- Project Gutenberg eBook 23. https://www.gutenberg.org/ebooks/23
+- Why this line: He chooses self-respect over the comfort of agreeing with other people.
 
 ### “Stately, plump Buck Mulligan came from the stairhead, bearing a bowl of …”
 - James Joyce, Ulysses (1922).
 - Project Gutenberg eBook 4300. https://www.gutenberg.org/ebooks/4300
 - Why this line: The novel begins on a Martello tower, with a shaving bowl treated like a ritual object.
 
-### “The Time Traveller (for so it will be convenient to speak of him) was ex…”
-- H. G. Wells, The Time Machine (1895).
-- Project Gutenberg eBook 35. https://www.gutenberg.org/ebooks/35
-- Why this line: The narrator withholds the traveller's name and starts in the middle of an argument.
+### “If we had a keen vision and feeling of all ordinary human life, it would be like hearing the grass grow and the squirrel’s heart beat”
+- George Eliot, Middlemarch (1871–72).
+- Project Gutenberg eBook 145. https://www.gutenberg.org/ebooks/145
+- Why this line: A clean excerpt from the sentence about hearing ordinary life too keenly. The full sentence continues past this clause.
 
-### “You will rejoice to hear that no disaster has accompanied the commenceme…”
-- Mary Shelley, Frankenstein (1818).
-- Project Gutenberg eBook 84. https://www.gutenberg.org/ebooks/84
-- Why this line: Walton's first letter promises a voyage north, and the promise does not hold.
+### “I celebrate myself, and sing myself, And what I assume you shall assume, For every atom belonging to me as good belongs to you.”
+- Walt Whitman, Song of Myself, in Leaves of Grass.
+- Project Gutenberg eBook 1322. https://www.gutenberg.org/ebooks/1322
+- Why this line: The poem claims one person's life as something every reader can share. Line breaks are joined with spaces.
 
 ### “I am Dracula; and I bid you welcome, Mr. Harker, to my house.”
 - Bram Stoker, Dracula (1897).
@@ -1535,65 +1536,65 @@ Each quotation was copied from the Project Gutenberg plain text, with line wraps
 - Project Gutenberg eBook 844. https://www.gutenberg.org/ebooks/844
 - Why this line: Algernon tosses off the line as wit, and the play keeps proving it.
 
-### “My father had a small estate in Nottinghamshire; I was the third of five…”
-- Jonathan Swift, Gulliver's Travels (1726).
-- Project Gutenberg eBook 829. https://www.gutenberg.org/ebooks/829
-- Why this line: Gulliver starts like a plain memoir, before the voyages turn impossible.
+### “The heart has its reasons, which reason does not know.”
+- Blaise Pascal, Pensées (1670).
+- Project Gutenberg eBook 18269. https://www.gutenberg.org/ebooks/18269
+- Why this line: Feeling can know something that argument alone cannot reach. The Gutenberg page for this ebook does not name the English translator.
 
-### “Buck did not read the newspapers, or he would have known that trouble wa…”
-- Jack London, The Call of the Wild (1903).
-- Project Gutenberg eBook 215. https://www.gutenberg.org/ebooks/215
-- Why this line: The first sentence warns that Buck's comfortable life is about to end.
+### “The Moving Finger writes; and, having writ, Moves on: nor all thy Piety nor Wit Shall lure it back to cancel half a Line, Nor all thy Tears wash out a Word of it.”
+- Omar Khayyam, Rubaiyat, translated by Edward FitzGerald (1859).
+- Project Gutenberg eBook 246. https://www.gutenberg.org/ebooks/246
+- Why this line: What has been written cannot be called back. Line breaks are joined with spaces.
 
-### “The studio was filled with the rich odour of roses, and when the light s…”
-- Oscar Wilde, The Picture of Dorian Gray (1891).
-- Project Gutenberg eBook 174. https://www.gutenberg.org/ebooks/174
-- Why this line: The first sentence fills the room with scent before the portrait is mentioned.
+### “All warfare is based on deception.”
+- Sun Tzu, The Art of War, translated by Lionel Giles (1910).
+- Project Gutenberg eBook 132. https://www.gutenberg.org/ebooks/132
+- Why this line: A short rule: a campaign turns on what the other side is led to believe.
 
-### “Alice was beginning to get very tired of sitting by her sister on the ba…”
-- Lewis Carroll, Alice's Adventures in Wonderland (1865).
-- Project Gutenberg eBook 11. https://www.gutenberg.org/ebooks/11
-- Why this line: Alice is bored with a book that has no pictures, just before the White Rabbit appears.
+### “I was born a slave; but I never knew it till six years of happy childhood had passed away.”
+- Harriet Jacobs, Incidents in the Life of a Slave Girl (1861).
+- Project Gutenberg eBook 11030. https://www.gutenberg.org/ebooks/11030
+- Why this line: The first sentence shows a child learning, late, what her life already was.
 
-### “On the 24th of February, 1815, the look-out at Notre-Dame de la Garde si…”
-- Alexandre Dumas, The Count of Monte Cristo (1844).
-- Project Gutenberg eBook 1184. https://www.gutenberg.org/ebooks/1184
-- Why this line: The dated opening makes the later betrayal feel like ordinary news.
+### “Where the mind is without fear and the head is held high; Where knowledge is free;”
+- Rabindranath Tagore, Gitanjali, translated by the author.
+- Project Gutenberg eBook 7164. https://www.gutenberg.org/ebooks/7164
+- Why this line: The poem asks for a country where thought is not afraid and knowledge is not shut away. Line breaks are joined with spaces.
 
-### “Squire Trelawney, Dr. Livesey, and the rest of these gentlemen having as…”
-- Robert Louis Stevenson, Treasure Island (1883).
-- Project Gutenberg eBook 120. https://www.gutenberg.org/ebooks/120
-- Why this line: Jim Hawkins agrees to tell the story, and holds back only the map.
+### “There is grandeur in this view of life, with its several powers, having been originally breathed by the Creator into a few forms or into one;”
+- Charles Darwin, On the Origin of Species, sixth edition.
+- Project Gutenberg eBook 2009. https://www.gutenberg.org/ebooks/2009
+- Why this line: A clean excerpt from the book's last sentence, ending at the semicolon.
 
-### “My father’s family name being Pirrip, and my Christian name Philip, my i…”
-- Charles Dickens, Great Expectations (1861).
-- Project Gutenberg eBook 1400. https://www.gutenberg.org/ebooks/1400
-- Why this line: Pip names himself in the first paragraph, from a child's attempt at Philip Pirrip.
+### “I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach”
+- Henry David Thoreau, Walden (1854).
+- Project Gutenberg eBook 205. https://www.gutenberg.org/ebooks/205
+- Why this line: A clean excerpt from the sentence about living deliberately. The sentence continues after “teach”.
 
-### “MRS. Rachel Lynde lived just where the Avonlea main road dipped down int…”
-- L. M. Montgomery, Anne of Green Gables (1908).
-- Project Gutenberg eBook 45. https://www.gutenberg.org/ebooks/45
-- Why this line: The village is introduced through the neighbour who notices everything.
+### “It ought to signify the proper use of fresh air, light, warmth, cleanliness, quiet, and the proper selection and administration of diet—all at the least expense of vital power to the patient.”
+- Florence Nightingale, Notes on Nursing (1859).
+- Project Gutenberg eBook 17366. https://www.gutenberg.org/ebooks/17366
+- Why this line: Nursing, for her, is the care of air, light, quiet and food. The Gutenberg text prints two hyphens before “all”; the library uses a dash.
 
-### ““Christmas won’t be Christmas without any presents,” grumbled Jo, lying …”
-- Louisa May Alcott, Little Women (1868).
-- Project Gutenberg eBook 514. https://www.gutenberg.org/ebooks/514
-- Why this line: Jo's complaint opens a story about a family with little money and a great deal of feeling.
+### “Is it not pleasant to learn with a constant perseverance and application?”
+- Confucius, Analects, translated by James Legge.
+- Project Gutenberg eBook 3330. https://www.gutenberg.org/ebooks/3330
+- Why this line: The Analects open by treating steady learning as a pleasure.
 
-### “Dorothy lived in the midst of the great Kansas prairies, with Uncle Henr…”
-- L. Frank Baum, The Wonderful Wizard of Oz (1900).
-- Project Gutenberg eBook 55. https://www.gutenberg.org/ebooks/55
-- Why this line: The plain farm is the place Dorothy will later long to return to.
+### “a woman must have money and a room of her own if she is to write fiction”
+- Virginia Woolf, A Room of One's Own (1929).
+- Project Gutenberg Australia. http://gutenberg.net.au/ebooks02/0200791h.html
+- Why this line: She ties the freedom to write to money and a room that belongs to the writer. The excerpt keeps the lower-case opening of the clause in the essay.
 
 ### “There is no place like home.”
 - L. Frank Baum, The Wonderful Wizard of Oz (1900).
 - Project Gutenberg eBook 55. https://www.gutenberg.org/ebooks/55
-- Why this line: Dorothy learns the line in Oz, and it becomes the book's way home.
+- Why this line: Dorothy says this to the Scarecrow. In the book it is not the charm that takes her home.
 
-### “In a village of La Mancha, the name of which I have no desire to call to…”
-- Miguel de Cervantes, Don Quixote, translated by John Ormsby.
-- Project Gutenberg eBook 996. https://www.gutenberg.org/ebooks/996
-- Why this line: The narrator pretends to forget the village, then inventories a poor gentleman's household.
+### “Look within; within is the fountain of all good. Such a fountain, where springing waters can never fail, so thou dig still deeper and deeper.”
+- Marcus Aurelius, Meditations.
+- Project Gutenberg eBook 2680. https://www.gutenberg.org/ebooks/2680
+- Why this line: The good he is looking for is found by looking inward. The Gutenberg page for this ebook does not name the English translator.
 
 ### “It was on a dreary night of November that I beheld the accomplishment of…”
 - Mary Shelley, Frankenstein (1818).
@@ -1605,52 +1606,52 @@ Each quotation was copied from the Project Gutenberg plain text, with line wraps
 - Project Gutenberg eBook 1260. https://www.gutenberg.org/ebooks/1260
 - Why this line: Jane ends the courtship in four words, speaking straight to the reader.
 
-### “It was the best of times, it was the worst of times, it was the age of w…”
+### “It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity,”
 - Charles Dickens, A Tale of Two Cities (1859).
 - Project Gutenberg eBook 98. https://www.gutenberg.org/ebooks/98
-- Why this line: The opening stacks opposites until the age of the French Revolution sounds like any age.
+- Why this line: A clean excerpt from the opening, which stacks opposites until the age of the French Revolution sounds like any age.
 
-### “It is very seldom that mere ordinary people like John and myself secure …”
-- Charlotte Perkins Gilman, The Yellow Wallpaper (1892).
-- Project Gutenberg eBook 1952. https://www.gutenberg.org/ebooks/1952
-- Why this line: The narrator begins politely, before the rented house closes in on her.
+### “O Thou bright jewel in my aim I strive To comprehend thee.”
+- Phillis Wheatley, On Virtue, in Poems on Various Subjects (1773).
+- Project Gutenberg eBook 409. https://www.gutenberg.org/ebooks/409
+- Why this line: The poem begins by reaching toward virtue. Line breaks are joined with spaces.
 
-### “You don’t know about me without you have read a book by the name of The …”
+### “You don’t know about me without you have read a book by the name of The Adventures of Tom Sawyer; but that ain’t no matter.”
 - Mark Twain, Adventures of Huckleberry Finn (1884).
 - Project Gutenberg eBook 76. https://www.gutenberg.org/ebooks/76
-- Why this line: Huck introduces himself in his own voice, not the narrator's.
+- Why this line: Huck is the narrator, and he introduces himself in his own voice.
 
 ### “Lo! the Spear-Danes' glory through splendid achievements”
 - Anonymous, Beowulf, translated by Lesslie Hall.
 - Project Gutenberg eBook 16328. https://www.gutenberg.org/ebooks/16328
 - Why this line: The poem opens by calling up the old fame of the Danish kings.
 
-### “In the year 1878 I took my degree of Doctor of Medicine of the Universit…”
-- Arthur Conan Doyle, A Study in Scarlet (1887).
-- Project Gutenberg eBook 244. https://www.gutenberg.org/ebooks/244
-- Why this line: Watson begins as a doctor returning from war, before he meets Holmes.
+### “I am no bird; and no net ensnares me; I am a free human being with an independent will, which I now exert to leave you.”
+- Charlotte Brontë, Jane Eyre (1847).
+- Project Gutenberg eBook 1260. https://www.gutenberg.org/ebooks/1260
+- Why this line: Jane refuses to be kept, and claims a will of her own.
 
-### “Mr. Utterson the lawyer was a man of a rugged countenance that was never…”
-- Robert Louis Stevenson, Strange Case of Dr Jekyll and Mr Hyde (1886).
-- Project Gutenberg eBook 43. https://www.gutenberg.org/ebooks/43
-- Why this line: The story starts with the quiet lawyer who will follow Hyde through London.
+### “Till this moment, I never knew myself.”
+- Jane Austen, Pride and Prejudice (1813).
+- Project Gutenberg eBook 1342. https://www.gutenberg.org/ebooks/1342
+- Why this line: Elizabeth sees, suddenly, how little she had understood her own judgement.
 
 ### “Achilles’ wrath, to Greece the direful spring”
 - Homer, the Iliad, translated by Alexander Pope.
 - Project Gutenberg eBook 6130. https://www.gutenberg.org/ebooks/6130
 - Why this line: Pope's first line names the anger that drives the poem.
 
-### “Alexey Fyodorovitch Karamazov was the third son of Fyodor Pavlovitch Kar…”
-- Fyodor Dostoevsky, The Brothers Karamazov (1880), Constance Garnett translation.
-- Project Gutenberg eBook 28054. https://www.gutenberg.org/ebooks/28054
-- Why this line: The narrator introduces Alyosha through his father's death, which the novel has not yet told.
+### “Nothing is so painful to the human mind as a great and sudden change.”
+- Mary Shelley, Frankenstein (1818).
+- Project Gutenberg eBook 84. https://www.gutenberg.org/ebooks/84
+- Why this line: Victor says a sudden change can undo a mind more than a slow loss.
 
-### “It was seven o’clock of a very warm evening in the Seeonee hills when Fa…”
-- Rudyard Kipling, The Jungle Book (1894).
-- Project Gutenberg eBook 236. https://www.gutenberg.org/ebooks/236
-- Why this line: The first Mowgli story begins with an ordinary evening in the wolves' cave.
+### “It may be answered that one should wish to be both, but, because it is difficult to unite them in one person, it is much safer to be feared than loved, when, of the two, either must be dispensed with.”
+- Niccolò Machiavelli, The Prince, translated by W. K. Marriott.
+- Project Gutenberg eBook 1232. https://www.gutenberg.org/ebooks/1232
+- Why this line: A clean excerpt from the answer to whether it is better to be loved or feared.
 
-### “Miss Brooke had that kind of beauty which seems to be thrown into relief…”
-- George Eliot, Middlemarch (1871).
-- Project Gutenberg eBook 145. https://www.gutenberg.org/ebooks/145
-- Why this line: The novel opens on Dorothea, whose plain dress is part of how she wants to be seen.
+### “The problem of the twentieth century is the problem of the color-line,—the relation of the darker to the lighter races of men in Asia and Africa, in America and the islands of the sea.”
+- W. E. B. Du Bois, The Souls of Black Folk (1903).
+- Project Gutenberg eBook 408. https://www.gutenberg.org/ebooks/408
+- Why this line: He names the colour line as the century's central problem. The quotation keeps the spelling and dash of the Gutenberg text.
