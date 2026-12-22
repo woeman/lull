@@ -1295,7 +1295,72 @@ check:[
 ['What is the largest structure made by living things?','The Great Barrier Reef',['The Amazon rainforest','The Great Wall of China','Mount Everest'],'It is built by coral animals.'],
 ['What does Mosi-oa-Tunya, the local name for Victoria Falls, mean?','The smoke that thunders',['The great water','The white river','The edge of the world'],'Its spray can be seen 50 km away.'],
 ['Which is the oldest known monumental site?','Göbekli Tepe',['Stonehenge','The Great Pyramid','Angkor Wat'],'Built around 11,500 years ago.'],
-['What is the tallest building in the world today?','The Burj Khalifa',['The Eiffel Tower','The Empire State Building','The Great Pyramid'],'828 m, in Dubai.']]}],
+['What is the tallest building in the world today?','The Burj Khalifa',['The Eiffel Tower','The Empire State Building','The Great Pyramid'],'828 m, in Dubai.']]},
+{id:'wonders-4',title:'A city cut from red rock',see:'In Wonders, open Wonders on the globe, choose New Seven and tap Petra.',steps:[
+['A slit of sky between cliffs','Visitors reach Petra through the Siq, a narrow gorge. The walls open and a carved stone front, the Khaznah, appears in rose-red sandstone.'],
+['A tomb, not a treasury','The Khaznah means the Treasury, from a later story that treasure was hidden there. It is a large tomb. Nearby, Al-Dayr, the Monastery, is another unfinished tomb cut into the cliff.'],
+['Traders who stored the rain','Nabataean traders made Petra their capital and grew rich on routes linking Arabia, Egypt and the Mediterranean. Dams, cisterns and channels caught scarce rain for a city of thousands.'],
+['Lost to the West, not to everyone','Changing trade routes and a damaging earthquake in 551 emptied much of the city. Local people still knew the place. The Swiss traveller Johann Ludwig Burckhardt reached it in 1812.'],
+['Water that can still arrive too fast','Flash floods can still race through the Siq after heavy rain. The gorge that hides the Treasury is also a channel, so the same narrow path that protects the city can suddenly fill with water.']
+],
+check:[
+['How do most visitors first enter Petra?','Through the Siq, a narrow gorge',['By boat across a harbour','Through a tunnel under the sea','Across an open desert with no cliffs'],'The gorge opens onto the carved front called the Khaznah.'],
+['What is the Khaznah?','A large tomb, later nicknamed the Treasury',['A Nabataean royal palace still in use','A Roman theatre built of imported marble','A Christian church finished in 1812'],'The treasury story came later.'],
+['Who made Petra their capital?','The Nabataeans',['The Romans, from the start','The Crusaders','The Swiss traveller Burckhardt'],'They grew rich on long-distance trade and stored rain in cisterns.'],
+['Who reached Petra in 1812 and brought it to wider European notice?','Johann Ludwig Burckhardt',['Thomas Stamford Raffles','Jørn Utzon','Qin Shi Huang'],'Local people had not forgotten the city.']
+]},
+{id:'wonders-5',title:'An army under a farmer’s field',see:'In Wonders, open Wonders on the globe, choose More wonders and tap Terracotta Army.',steps:[
+['A well that struck clay soldiers','In 1974 farmers digging a well near Xi’an hit fragments of life-size clay figures. Archaeologists then found pits of soldiers, horses and chariots.'],
+['Guards for a dead emperor','The figures belong to the tomb of Qin Shi Huang, the first emperor of a unified China. About 8,000 life-size soldiers and horses were made to accompany him after his death.'],
+['Faces that are not copies','The figures were assembled from fired parts, then given individual faces, hair and armour. They stand in ranks and face east, toward lands of the emperor’s old enemies.'],
+['A tomb that is still closed','The emperor’s burial mound itself has not been opened. UNESCO notes that thousands of statues may still lie underground around the complex.'],
+['What the unopened mound still hides','The historian Sima Qian wrote that mercury inside the tomb copied the empire’s rivers. Modern measurements found raised mercury around the mound. The chamber itself is still unopened.']
+],
+check:[
+['How was the Terracotta Army found?','Farmers digging a well hit clay figures in 1974',['Divers found them in a flooded tomb','A satellite spotted them from space','They had always stood in an open museum'],'The find was near Xi’an, beside the First Emperor’s tomb.'],
+['Whose tomb do the figures guard?','Qin Shi Huang, the first emperor of a unified China',['The Ming emperor Yongle','Kublai Khan','Sun Yat-sen'],'He unified China in 221 BC.'],
+['About how many life-size soldiers and horses were made?','About 8,000',['About 80','About 800','About 80,000'],'Many more may still be buried.'],
+['What is still true of the emperor’s burial mound?','It has not been opened',['It was emptied in 1974','It was moved to Beijing','It never existed'],'Excavation has focused on the pits around it.']
+]},
+{id:'wonders-6',title:'Houses of stone without mortar',see:'In Wonders, open Wonders on the globe, choose More wonders and tap Great Zimbabwe.',steps:[
+['A curving wall of fitted granite','At Great Zimbabwe, granite blocks sit one on another with no mortar. The outer wall of the Great Enclosure rises to about 11 metres.'],
+['A trading city of the Shona','From the 11th to the 15th centuries the city was the heart of a Shona trading world. Cattle, crops and gold sent toward the Indian Ocean coast supported thousands of people.'],
+['Three parts of one city','The Hill Complex is thought to have been the religious centre. The Great Enclosure is the largest single ancient structure in sub-Saharan Africa. The valley holds mounds of older earthen houses.'],
+['A wrong story that lasted too long','Some late-19th-century visitors claimed outsiders must have built the walls. Later digs, including work by Gertrude Caton-Thompson in 1929, showed the builders were African.'],
+['A bird that left the ruins','Soapstone birds found in the ruins became the Zimbabwe Bird, now a national emblem. The country’s name itself comes from a Shona phrase for stone houses.']
+],
+check:[
+['How were the main stone walls at Great Zimbabwe built?','With fitted granite blocks and no mortar',['With poured concrete','With mud bricks only','With timber frames and glass'],'The Great Enclosure wall reaches about 11 metres.'],
+['Who built Great Zimbabwe?','Ancestors of the Shona people',['Phoenician traders','Roman engineers','Portuguese settlers'],'Later archaeology confirmed an African origin.'],
+['What does the name zimbabwe mean in Shona?','Stone houses',['Gold river','Hill of kings','Market of cattle'],'The modern country takes its name from the site.'],
+['When was the city largely abandoned?','In the 15th century',['In the 5th century','In 1812','In 1974'],'It had flourished from the 11th century.']
+]},
+{id:'wonders-7',title:'Walking a stone mountain',see:'In Wonders, open Wonders on the globe, choose More wonders and tap Borobudur.',steps:[
+['Stairs that turn you clockwise','At Borobudur in central Java, pilgrims start on the eastern stair and walk clockwise, level after level, before they reach the top.'],
+['Nine levels around a hill','The Sailendra dynasty built it between about 778 and 850. Square terraces rise to round ones, nine sections in all, with a large stupa at the centre.'],
+['Carvings that climb with you','Lower reliefs show everyday desire. Middle galleries tell scenes from the Buddha’s life. Higher up, decoration thins, and 72 bell-shaped stupas hold Buddha figures behind pierced stone.'],
+['Buried, then cleared','From about the year 1000 the monument lay under ash and plants. Thomas Stamford Raffles brought it to wider notice in 1814. Later teams restored the stone terraces.'],
+['A walk that is still a ceremony','Once a year, at the full moon of Vesak, monks still walk in procession to Borobudur. The building is a path as much as a monument: you understand it by circling and climbing.']
+],
+check:[
+['How do pilgrims traditionally move around Borobudur?','Clockwise, climbing level by level',['Anticlockwise, starting at the top','Straight up a single central shaft','Only by boat around a moat'],'They begin at the eastern stairway.'],
+['Who built Borobudur?','The Sailendra dynasty',['The Mughal emperors','The Khmer kings','Dutch archaeologists'],'Construction ran from about 778 to 850.'],
+['What happened to Borobudur around the year 1000?','It was buried under ash and later overgrown',['It was moved to Yogyakarta','It was rebuilt as a mosque','It was pulled down for its stone'],'Raffles helped bring it to wider notice in 1814.'],
+['What stands on the upper round terraces?','72 bell-shaped stupas, many holding a Buddha figure',['72 wooden houses for monks','A single gold dome','Four Greek-style columns'],'The upper level is plainer than the carved galleries below.']
+]},
+{id:'wonders-8',title:'Sails on Bennelong Point',see:'In Wonders, open Wonders on the globe, choose More wonders and tap Sydney Opera House.',steps:[
+['White shells above the harbour','On Bennelong Point, east of the Harbour Bridge, a row of pale shells rises from a wide podium. From the water they look like sails, though they are tiled concrete.'],
+['A competition won in 1957','Danish architect Jørn Utzon won an international contest in 1957. Building began in 1959. The shells were far harder to engineer than the drawings suggested.'],
+['An architect who left early','Costs and disputes grew. Utzon resigned in 1966. Other architects and the engineers Ove Arup and Partners finished the building, which opened in 1973.'],
+['More than one hall','The largest room is the Concert Hall. Opera and dance use the theatre later named for Joan Sutherland. Smaller theatres and an outdoor forecourt host other performances.'],
+['A point named before the sails','Bennelong Point is named for Bennelong, an Aboriginal man who acted as a go-between in the early years of British settlement. The shells sit on a place that still remembers him.']
+],
+check:[
+['Where does the Sydney Opera House stand?','On Bennelong Point, on Sydney Harbour',['On the Blue Mountains','Beside Uluru','On the Great Barrier Reef'],'It is just east of the Sydney Harbour Bridge.'],
+['Who designed the Opera House?','Jørn Utzon',['Gustave Eiffel','Frank Lloyd Wright','Joan Sutherland'],'He won the competition in 1957.'],
+['When was the Opera House completed?','1973',['1957','1966','2007'],'Utzon had resigned in 1966, and others finished the work.'],
+['What are the famous roof shells made of?','Tiled precast concrete',['Stretched white canvas','Solid marble blocks','Sheets of plain glass only'],'From the harbour they look like sails.']
+]}],
 more:[
 ['Where was the Statue of Zeus?','Olympia, Greece',['Athens','Rome','Alexandria'],'Home of the ancient Olympic Games.'],
 ['Who made the Statue of Zeus at Olympia?','Phidias',['Michelangelo','Chares of Lindos','Praxiteles'],'Phidias also oversaw the Parthenon sculptures.'],

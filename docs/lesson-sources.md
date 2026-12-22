@@ -309,6 +309,32 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Britannica, “civil disobedience” and “Martin Luther King, Jr.”: public breach, usually non-violent, accepting punishment; King drew on Gandhi. Dispute about justification is widely stated.
 - The Politics station does not show the Salt March, so this lesson has no `see` line.
 
+## wonders-4 A city cut from red rock
+
+- Encyclopaedia Britannica, “Petra”: Siq; Khaznah as a tomb later called the Treasury; Nabataean capital and trade; water channels; earthquake of 551; Burckhardt in 1812; floods.
+- LULL Wonders station: Petra card. Used only for the `see` line.
+
+## wonders-5 An army under a farmer’s field
+
+- Encyclopaedia Britannica, “Qin Shi Huang” and Kids, “Terra-cotta army”: about 8,000 figures; found in 1974 when farmers dug a well; tomb near Xi’an.
+- UNESCO, Mausoleum of the First Qin Emperor: discovered 1974; figures all different. Sima Qian on mercury rivers; Scientific Reports, 2020, elevated mercury around the unopened mound.
+- LULL Wonders station: Terracotta Army. Used only for the `see` line.
+
+## wonders-6 Houses of stone without mortar
+
+- Encyclopaedia Britannica, “Great Zimbabwe”: Shona builders; 11th to 15th centuries; mortarless walls up to 11 m; gold trade to the Indian Ocean; zimbabwe means stone houses; Caton-Thompson, 1929; Zimbabwe Bird.
+- LULL Wonders station: Great Zimbabwe. Used only for the `see` line.
+
+## wonders-7 Walking a stone mountain
+
+- Encyclopaedia Britannica, “Borobudur”: Shailendra, about 778 to 850; clockwise climb; nine sections; 72 stupas; buried about 1000; Raffles, 1814; Waicak procession.
+- LULL Wonders station: Borobudur. Used only for the `see` line.
+
+## wonders-8 Sails on Bennelong Point
+
+- Encyclopaedia Britannica, “Sydney Opera House”: Utzon won in 1957; building from 1959; resigned 1966; completed 1973; tiled concrete shells; Bennelong Point named for Bennelong.
+- LULL Wonders station: Sydney Opera House. Used only for the `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel
