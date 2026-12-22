@@ -95,7 +95,7 @@ check:[
 ['What is the thin outer layer of the skin called?','The epidermis',['The dermis','The hypodermis','A sweat gland in the dermis'],'The epidermis is the outer layer; the dermis lies underneath it.'],
 ['What does melanin do?','It colours skin and helps protect it from ultraviolet light',['It wets the skin so sweat can cool you','It senses touch, warmth and pain','It helps the skin make vitamin D'],'Melanin is the pigment that gives skin and hair their colour.'],
 ['How does sweat help on a hot day?','Evaporating sweat cools the skin',['Sweat thickens the epidermis','Sweat adds melanin to the skin','Sweat blocks the making of vitamin D'],'When sweat evaporates, it carries heat away from the body.'],
-['Which vitamin does skin help make in sunlight?','Vitamin D',['Vitamin D made only in the dermis','Melanin, which acts as a vitamin','Calcium made directly by sunlight'],'Skin uses ultraviolet light to start making vitamin D, needed for calcium absorption.']
+['Which vitamin does skin help make in sunlight?','Vitamin D',['Vitamin A','Vitamin C','Vitamin K'],'Skin uses ultraviolet light to start making vitamin D, needed to absorb calcium.']
 ]},
 {id:'anatomy-8',title:'How the body fights infection',see:'In Anatomy, choose Organs and pick the Spleen. The thymus is in the same organ list.',steps:[
 ['Picture a small graze','Picture a small graze on a knee. Broken skin lets microbes enter. Intact skin, with sweat and other secretions, is the first defence, because it makes the surface harder for microbes to settle.'],
@@ -151,7 +151,7 @@ check:[
 check:[
 ['What is a producer?','A living thing that makes its own food, like a plant',['An animal that eats plants','An animal that hunts','A fungus that breaks down dead things'],'Producers capture energy from sunlight.'],
 ['Roughly how much energy passes up to the next level?','About 10%',['About 90%','All of it','About half'],'Most energy is used for living or lost as heat.'],
-['What happens to the kelp if sea otters disappear?','Urchins multiply and eat the kelp',['The kelp grows faster','Nothing changes','The kelp moves to deeper water'],'Otters keep urchin numbers down, which protects the kelp.'],
+['What happens to the kelp if sea otters disappear?','Urchins multiply and eat the kelp',['The kelp grows faster','Nothing in the food web changes','The urchins leave the kelp forest'],'Otters keep urchin numbers down, which protects the kelp.'],
 ['What do decomposers do?','Break down dead things and recycle nutrients',['Make food from sunlight','Hunt herbivores','Carry pollen'],'Without them, nutrients would stay locked in dead material.']]},
 {id:'biology-4',title:'Evolution',see:'In Biology, open DNA and genes and step along the helix. A change in that code is a mutation.',steps:[
 ['Bones in a museum drawer','Picture a tray of fossil bones. Fossils are remains or traces of past life, often locked in rock. They show that plants and animals of earlier times were not the same as those alive today.'],
@@ -257,10 +257,10 @@ check:[
 ['Reactions rearrange atoms','In a chemical reaction, atoms swap partners to make new substances. No atoms are made or destroyed, so the total mass stays the same.'],
 ['Colours that identify elements','When an element is heated, it glows with its own pattern of colours, called a spectrum. Scientists read these lines to find out what things are made of, even distant stars.']],
 check:[
-['In a covalent bond, atoms…','Share electrons',['Give away protons','Melt together','Swap nuclei'],'Sharing electrons holds the atoms together.'],
-['What holds table salt together?','Ionic bonds',['Covalent bonds','Magnetism','Glue-like proteins'],'Sodium gives an electron to chlorine, and the two ions attract.'],
+['In a covalent bond, atoms…','Share electrons',['Give away protons','Give electrons from one atom to the other','Share neutrons from the nucleus'],'Sharing electrons holds the atoms together.'],
+['What holds table salt together?','Ionic bonds',['Covalent bonds','Metallic bonds','Hydrogen bonds between water molecules'],'Sodium gives an electron to chlorine, and the two ions attract.'],
 ['In a chemical reaction, the total mass…','Stays the same',['Always goes up','Always goes down','Disappears'],'Atoms are rearranged, not created or destroyed.'],
-['How do we know what stars are made of?','From the coloured lines in their light',['By visiting them','From their size','From their age'],'Each element leaves its own pattern of lines in starlight.']]},
+['How do we know what stars are made of?','From the coloured lines in their light',['From the star’s brightness alone','From the star’s distance from Earth','From the star’s age alone'],'Each element leaves its own pattern of lines in starlight.']]},
 {id:'chemistry-4',title:'Solids, liquids and gases',see:'In Chemistry, open the Periodic table, pick Iron, open Matter, and move Temperature.',steps:[
 ['Ice, water and steam','Ice, liquid water and steam are states of matter. A state is the form a substance takes, such as solid, liquid or gas. The substance can stay the same while the state changes.'],
 ['How the particles sit','In a solid, particles sit close and vibrate in place, so the solid keeps its shape. In a liquid, particles stay close but slide past one another. Gas particles are far apart and move freely.'],
@@ -345,8 +345,8 @@ lessons:[
 check:[
 ['A force is…','A push or a pull',['A kind of energy','A speed','A weight in kilograms'],'Forces are measured in newtons.'],
 ['F = m × a is Newton\'s…','Second law',['First law','Third law','Law of gravity'],'Force equals mass times acceleration.'],
-['Why does a rocket move forwards?','It pushes gas backwards and the gas pushes it forwards',['Air in front pulls it','Gravity pushes it up','Its fuel is lighter than air'],'This is Newton\'s third law, and it works in empty space too.'],
-['What keeps the Moon in orbit?','Earth\'s gravity together with the Moon\'s sideways speed',['Magnetism','Air pressure','Nothing at all'],'Without the sideways speed it would fall straight in; without gravity it would fly off.']]},
+['Why does a rocket move forwards?','It pushes gas backwards and the gas pushes it forwards',['Air in front pulls the rocket','Gravity pushes the rocket upward','The rocket’s fuel is lighter than the surrounding air'],'This is Newton\'s third law, and it works in empty space too.'],
+['What keeps the Moon in orbit?','Earth\'s gravity together with the Moon\'s sideways speed',['Magnetism between the Moon and Earth','Air pressure in the space around the Moon','The Moon\'s own sideways speed, with no pull from Earth'],'Without the sideways speed it would fall straight in; without gravity it would fly off.']]},
 {id:'physics-2',title:'Waves, sound and light',see:'In Physics, open the Wave tank and drag the two sources apart.',steps:[
 ['Waves carry energy','A wave carries energy from place to place without carrying the material along with it. A ripple crosses a pond, but the water mostly bobs up and down.'],
 ['Wavelength and frequency','Wavelength is the distance from one crest to the next. Frequency is how many waves pass each second, measured in hertz (Hz).'],
@@ -355,7 +355,7 @@ check:[
 ['Interference','When two waves meet, crest on crest makes a bigger wave and crest on trough cancels out. Noise-cancelling headphones use this.']],
 check:[
 ['Frequency is measured in…','Hertz',['Metres','Newtons','Joules'],'One hertz means one wave each second.'],
-['Can sound travel through empty space?','No, it needs something to travel through',['Yes, faster than in air','Yes, but more slowly','Only at night'],'Space is silent because there is nothing to vibrate.'],
+['Can sound travel through empty space?','No, it needs something to travel through',['Yes, faster than in air','Yes, but more slowly than in air','Only when a light source is shining'],'Space is silent because there is nothing to vibrate.'],
 ['A higher-frequency sound has…','A higher pitch',['A lower pitch','The same pitch but louder','No pitch'],'A whistle has a high frequency; a drum a low one.'],
 ['About how fast does light travel?','300,000 km per second',['343 metres per second','300 km per hour','3,000 km per second'],'343 metres per second is the speed of sound in air.']]},
 {id:'physics-3',title:'Energy, heat and electricity',see:'In Physics, open the Gas piston and the Induction bench.',steps:[
@@ -366,7 +366,7 @@ check:[
 ['Magnets make electricity','Electricity and magnetism are linked. Moving a magnet near a coil of wire makes a current flow. This is induction, and power stations use it to generate electricity.']],
 check:[
 ['Energy is measured in…','Joules',['Watts','Volts','Newtons'],'A watt is one joule every second.'],
-['Heat a sealed gas. What happens to its pressure?','It rises',['It falls','It stays the same','It becomes zero'],'Faster particles hit the walls harder and more often.'],
+['Heat a sealed gas. What happens to its pressure?','It rises',['It falls','It stays the same','It rises only if the container also grows larger'],'Faster particles hit the walls harder and more often.'],
 ['What pushes a current around a circuit?','Voltage',['Resistance','Plastic insulation','Friction'],'Voltage is the push; resistance holds the current back.'],
 ['Moving a magnet near a coil of wire…','Makes an electric current',['Cools the wire','Turns the wire into a magnet forever','Does nothing'],'This is electromagnetic induction.']]},
 {id:'physics-4',title:'Gravity',see:'In Physics, open the Orbital lab and launch a moon. Gravity keeps the moon on its path.',steps:[
@@ -512,7 +512,7 @@ check:[
 ],
 check:[
 ['What is climate?','The usual pattern of temperature and rainfall in a place',['The weather on a single afternoon','The temperature at noon on one day','The rainfall in one passing storm'],'Climate describes a long-running pattern, not one day’s weather.'],
-['What largely decides where climate zones lie?','Distance from the Equator',['Distance from the nearest capital','The height of one river mouth','The shape of a country’s flag'],'Sunlight arrives more directly near the Equator and at a lower angle farther away.'],
+['What largely decides where climate zones lie?','Distance from the Equator',['Distance from the nearest ocean','The height of the nearest mountain range','The direction of the prevailing wind'],'Sunlight arrives more directly near the Equator and at a lower angle farther away.'],
 ['Which Australian cities are in the temperate zone?','Melbourne and Hobart',['Darwin and Cairns','Darwin and Hobart','Cairns and Melbourne'],'Temperate places have distinct seasons, with warm summers and cold winters.'],
 ['Where do most of the world’s deserts sit?','In the subtropical zone',['In the tropical zone beside the Equator','In the temperate zone of the far south','Only on the temperate east coast'],'Sinking dry air helps keep the subtropical zone dry.']
 ]},
@@ -561,7 +561,7 @@ lessons:[
 check:[
 ['Which layer of Earth is liquid?','The outer core',['The crust','The inner core','The whole mantle'],'Its moving liquid iron creates Earth\'s magnetic field.'],
 ['How fast do tectonic plates move?','A few centimetres a year',['A few metres a day','A few kilometres a year','They do not move'],'About as fast as fingernails grow.'],
-['What forms at a divergent boundary?','New crust',['Deep trenches','Tall fold mountains','Nothing at all'],'Rising magma fills the gap and cools.'],
+['What forms at a divergent boundary?','New crust',['Deep ocean trenches','Tall fold mountains','A transform fault where plates slide past'],'Rising magma fills the gap and cools.'],
 ['The San Andreas Fault is which kind of boundary?','Transform',['Divergent','Convergent','It is not a boundary'],'The Pacific and North American plates slide past each other there.']]},
 {id:'geology-2',title:'Volcanoes and earthquakes',see:'In Geology, switch on volcanoes and earthquakes on the plates globe.',steps:[
 ['Magma and lava','A volcano is an opening where melted rock reaches the surface. Underground it is called magma; once it erupts, it is called lava.'],
@@ -680,7 +680,7 @@ check:[
 check:[
 ['Why does the Moon shine?','It reflects sunlight',['It burns gas','It glows from inside','It reflects Earth\'s city lights'],'Half the Moon is always lit by the Sun.'],
 ['How long is one full cycle of Moon phases?','About 29.5 days',['About 7 days','About 365 days','About 24 hours'],'This is where the idea of a month comes from.'],
-['What happens in a solar eclipse?','The Moon passes between the Sun and Earth',['Earth passes between the Sun and the Moon','The Sun switches off','Clouds cover the Sun'],'In a lunar eclipse, Earth\'s shadow covers the Moon.'],
+['What happens in a solar eclipse?','The Moon passes between the Sun and Earth',['Earth passes between the Sun and the Moon','The Moon moves into Earth’s shadow','The Moon stops reflecting sunlight for a few hours'],'In a lunar eclipse, Earth\'s shadow covers the Moon.'],
 ['What mainly causes the ocean tides?','The Moon\'s gravity',['The wind','Earth\'s magnetism','Rain'],'The Sun helps too, which is why tides vary.']]},
 {id:'astronomy-3',title:'Stars and the night sky',see:'In Astronomy, open the Night sky and find a constellation.',steps:[
 ['Distant suns','Stars are suns, very far away. The nearest after our Sun is Proxima Centauri, about 4.2 light-years away.'],
@@ -835,10 +835,10 @@ check:[
 ['Judging an everyday chance','Probability helps judge a choice, from fruit in a bowl to a coin or a die. Count equally likely outcomes, then write the chance as a fraction or percent.']
 ],
 check:[
-['What does a probability tell you?','How likely an event is',['How many outcomes are impossible only','The percent that is always 100','Whether a coin has two faces'],'Probabilities are usually written as fractions, decimals or percents.'],
+['What does a probability tell you?','How likely an event is',['How many outcomes a trial can have','The fraction that is always written as 1','How often an event has already happened'],'Probabilities are usually written as fractions, decimals or percents.'],
 ['If 3 of 5 fruit are bananas, what is the chance of picking a banana?','3/5',['2/5','3/2','5/3'],'3 out of 5 is also 60%.'],
 ['What is the chance of heads on a fair coin?','1 out of 2, or 50%',['1 out of 6','3 out of 5, or 60%','2 out of 2, or 100%'],'A fair coin has two equally likely faces.'],
-['What does the simple probability rule assume?','That every outcome is equally likely',['That one face of a die is more likely','That every chance must be 60%','That a coin cannot show heads'],'A fair die has equally likely faces.']
+['What does the simple probability rule assume?','That every outcome is equally likely',['That one face of a die is more likely than the others','That the chance of an event must be written as 60%','That a fair coin is more likely to show heads than tails'],'A fair die has equally likely faces.']
 ]},
 {id:'mathematics-7',title:'Pythagoras',steps:[
 ['A triangle with a square corner','A triangle with a square corner is a right triangle. The side opposite the right angle is the hypotenuse. The sides that meet at that angle are the legs.'],
