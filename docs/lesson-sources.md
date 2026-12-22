@@ -225,6 +225,289 @@ Sources checked for lessons added after the first three in each subject. Each le
 - OpenStax, *Prealgebra 2e*, section 9.3: a right triangle has a right angle, often marked with a square; the side opposite is the hypotenuse and the other sides are legs; in any right triangle the sum of the squares of the legs equals the square of the hypotenuse; a square root finds the missing length; legs 3 and 4 give hypotenuse 5; applications include a ladder and a diagonal brace. https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem
 - The Mathematics station does not work a right-triangle length, so this lesson has no `see` line.
 
+## philosophy-4 When an argument cheats
+
+- Encyclopaedia Britannica, “Fallacy”: ad hominem, false dilemma and slippery slope as common mistakes in reasoning. Stanford Encyclopedia of Philosophy, “Fallacies”.
+- The Philosophy station does not list fallacies, so this lesson has no `see` line.
+
+## philosophy-5 The butterfly dream
+
+- Stanford Encyclopedia of Philosophy, “Zhuangzi”: the butterfly dream in the Zhuangzi. Britannica, “Zhuangzi”.
+- Stanford Encyclopedia of Philosophy, “Descartes’ Epistemology”: methodic doubt and the cogito. Britannica, “Pyrrho”: scepticism and suspending judgement.
+- LULL Philosophy station: Thought experiments, The butterfly dream. Used only for the `see` line.
+
+## philosophy-6 Is this still the same ship?
+
+- Stanford Encyclopedia of Philosophy, “Relative Identity” and Britannica, “Ship of Theseus”: Plutarch’s ship; Hobbes’s rebuilt-planks twist.
+- Britannica, “Anatta”: the Buddha’s teaching of no permanent self. Stanford Encyclopedia of Philosophy, “Ibn Sina”: the floating man.
+- LULL Philosophy station: Thought experiments, The ship of Theseus and The floating man. Used only for the `see` line.
+
+## philosophy-7 Can a machine understand?
+
+- Stanford Encyclopedia of Philosophy, “The Chinese Room Argument”: Searle, 1980. Britannica, “Chinese room argument”.
+- Alan Turing, “Computing Machinery and Intelligence”, *Mind*, 1950: the imitation game.
+- LULL Philosophy station: Thought experiments, The Chinese room. Used only for the `see` line.
+
+## philosophy-8 Choosing rules in the dark
+
+- Stanford Encyclopedia of Philosophy, “John Rawls”: original position and veil of ignorance; *A Theory of Justice*, 1971. Britannica, “John Rawls”.
+- Stanford Encyclopedia of Philosophy, “Peter Singer”: the drowning-child argument. Britannica, “Robert Nozick”: entitlement criticism of patterned justice.
+- LULL Philosophy station: Thought experiments, The veil of ignorance. Used only for the `see` line.
+
+## history-4 Roads of silk and monsoon seas
+
+- Encyclopaedia Britannica, “Silk Road”: caravan network linking China with the West; silk west, wool, gold and silver east; middlemen; Buddhism from India into China.
+- UNESCO Silk Roads Programme and Britannica, Indian Ocean: monsoon winds reversing with the season. LULL History station: Han dynasty note on Silk Road trade.
+- LULL History station: Timeline of empires, Han dynasty. Used only for the `see` line.
+
+## history-5 Gold, salt and a city of books
+
+- Encyclopaedia Britannica, Mali empire: Sundiata Keita around 1235; gold and Saharan trade; Mansa Musa’s pilgrimage in 1324; Timbuktu as a centre of Islamic learning.
+- LULL History station: Timeline of empires, Mali Empire, whose note gives the same founder, date, pilgrimage and Timbuktu. Used only for the `see` line.
+
+## history-6 The Black Death
+
+- Encyclopaedia Britannica, “Black Death”: Europe 1347 to 1351; about 25 million deaths in Europe; widely believed to be plague from *Yersinia pestis*.
+- The History station does not show the Black Death, so this lesson has no `see` line.
+
+## history-7 Plants, animals and a changed world
+
+- Encyclopaedia Britannica, “Columbian Exchange”: from 1492; American crops including maize, potatoes and tomatoes; horses, cattle and wheat to the Americas; smallpox and catastrophic Native American deaths. Population totals remain disputed.
+- LULL History station: Timeline of empires, Spanish Empire. Used only for the `see` line.
+
+## history-8 Flags raised after empire
+
+- Encyclopaedia Britannica, India, “The transfer of power”: independence of India and Pakistan in August 1947, with partition. Britannica, “Ghana”: independence on 6 March 1957.
+- Britannica and UN notes on 1960 as a year of many African independences. Disagreement remains about economic dependence after formal independence.
+- LULL History station: world map snapshots for 1945 and 1960. Used only for the `see` line.
+
+## politics-4 No one above the law
+
+- Encyclopaedia Britannica, “rule of law”: no one, including rulers, is above the law; laws open, clear and knowable; independent courts; disagreement about what the ideal requires. Magna Carta, 1215, is already in politics-3.
+- LULL Politics station: Key ideas, Rule of law. Used only for the `see` line.
+
+## politics-5 Numbering every box
+
+- Australian Electoral Commission, voting in the House of Representatives and counting: green ballot; number every candidate; last candidate excluded and preferences passed on until a majority. Senate: ranked voting with several members.
+- AEC and Parliamentary Education Office: compulsory voting at federal elections since 1924. International IDEA: Belgium and Brazil also have compulsory voting. Dispute about duty versus freedom is widely stated.
+- LULL Politics station: Systems of government, Preferential voting, Senate single transferable vote, and Compulsory voting. Used only for the `see` line.
+
+## politics-6 One nation, many governments
+
+- Parliamentary Education Office, “The Federation of Australia”: six colonies united on 1 January 1901; separate parliaments, stamps and railway gauges.
+- Britannica, federalism and “devolution”: divided sovereignty versus powers the centre can withdraw. LULL Politics station: Federation, Unitary state, Devolution. Used only for the `see` line.
+
+## politics-7 A table with 193 chairs
+
+- United Nations: Charter in force 24 October 1945; 193 member states; General Assembly, one vote each; admission on Security Council recommendation. UN Security Council voting: 15 members, five permanent, veto.
+- Encyclopaedia Britannica, “United Nations”: founded 24 October 1945; headquarters New York; League of Nations as predecessor. Dispute about the veto is widely stated.
+- LULL Politics station: Landmarks in history, UN Charter, 1945. Used only for the `see` line.
+
+## politics-8 Breaking a law in public
+
+- Encyclopaedia Britannica, “Salt March”: March–April 1930; about 240 miles from Sabarmati to Dandi; salt picked up on 6 April 1930; British salt monopoly and tax.
+- Britannica, “civil disobedience” and “Martin Luther King, Jr.”: public breach, usually non-violent, accepting punishment; King drew on Gandhi. Dispute about justification is widely stated.
+- The Politics station does not show the Salt March, so this lesson has no `see` line.
+
+## wonders-4 A city cut from red rock
+
+- Encyclopaedia Britannica, “Petra”: Siq; Khaznah as a tomb later called the Treasury; Nabataean capital and trade; water channels; earthquake of 551; Burckhardt in 1812; floods.
+- LULL Wonders station: Petra card. Used only for the `see` line.
+
+## wonders-5 An army under a farmer’s field
+
+- Encyclopaedia Britannica, “Qin Shi Huang” and Kids, “Terra-cotta army”: about 8,000 figures; found in 1974 when farmers dug a well; tomb near Xi’an.
+- UNESCO, Mausoleum of the First Qin Emperor: discovered 1974; figures all different. Sima Qian on mercury rivers; Scientific Reports, 2020, elevated mercury around the unopened mound.
+- LULL Wonders station: Terracotta Army. Used only for the `see` line.
+
+## wonders-6 Houses of stone without mortar
+
+- Encyclopaedia Britannica, “Great Zimbabwe”: Shona builders; 11th to 15th centuries; mortarless walls up to 11 m; gold trade to the Indian Ocean; zimbabwe means stone houses; Caton-Thompson, 1929; Zimbabwe Bird.
+- LULL Wonders station: Great Zimbabwe. Used only for the `see` line.
+
+## wonders-7 Walking a stone mountain
+
+- Encyclopaedia Britannica, “Borobudur”: Shailendra, about 778 to 850; clockwise climb; nine sections; 72 stupas; buried about 1000; Raffles, 1814; Waicak procession.
+- LULL Wonders station: Borobudur. Used only for the `see` line.
+
+## wonders-8 Sails on Bennelong Point
+
+- Encyclopaedia Britannica, “Sydney Opera House”: Utzon won in 1957; building from 1959; resigned 1966; completed 1973; tiled concrete shells; Bennelong Point named for Bennelong.
+- LULL Wonders station: Sydney Opera House. Used only for the `see` line.
+
+## art-4 A wave that dwarfs a mountain
+
+- Metropolitan Museum of Art and British Museum, Under the Wave off Kanagawa: three boats; claw-like wave; Fuji small in the hollow; about 1830 to 1832; from Thirty-six Views of Mount Fuji.
+- Encyclopaedia Britannica, “Hokusai”: ukiyo-e master; the Fuji series.
+- LULL Art station: Artists through time, Katsushika Hokusai. Used only for the `see` line.
+
+## art-5 Walls that speak in pattern
+
+- Encyclopaedia Britannica, “Islamic arts”: calligraphy, arabesque and geometry; figural caution from prophetic tradition, not the Qur’an; later miniature painting.
+- UNESCO, Alhambra, Generalife and Albayzín: Nasrid palace city; geometry, epigraphy and vegetable ornament; water and gardens.
+- LULL Art station: Building styles, Islamic, which names the Alhambra. Used only for the `see` line.
+
+## art-6 Two selves on one bench
+
+- Encyclopaedia Britannica, “Frida Kahlo”: self-portraits; bus accident in 1925; The Two Fridas as a double self-portrait; she denied being a Surrealist.
+- Museo de Arte Moderno, Mexico City, and Smarthistory: The Two Fridas, 1939; two seated figures; European-style dress and Tehuana dress; exposed hearts and a connecting vein.
+- LULL Art station: Artists through time, Frida Kahlo. Used only for the `see` line.
+
+## art-7 Travellers under a cliff
+
+- National Palace Museum, Taipei, “Travelers Among Mountains and Streams”: hanging scroll, ink and light colour on silk; mule train; central mountain; raindrop texture strokes; signature among the leaves.
+- Britannica Kids: Fan Kuan, Northern Song; the scroll in Taipei.
+- LULL Art station: Artists through time, Fan Kuan. Used only for the `see` line.
+
+## art-8 Cloth made from bottle caps
+
+- Britannica Kids, “El Anatsui”: bottle-cap hangings joined with copper wire; bag of caps near Nsukka in 1998; compared with kente strip weaving; installation left flexible.
+- British Museum, Man’s Cloth: recycled bottle-top metal, Nsukka; strip-weaving comparison. Metropolitan Museum, Dusasa II.
+- LULL Art station: Artists through time, El Anatsui. Used only for the `see` line.
+
+## music-4 Five notes, no clash
+
+- Encyclopaedia Britannica, “Pentatonic scale”: five tones; the common form has no semitones; found in many world traditions, including Javanese slendro and European folk.
+- LULL Music station: Keyboard, Major pentatonic, and the note that the black keys make one. Used only for the `see` line.
+
+## music-5 A raga is not just a scale
+
+- Encyclopaedia Britannica, “Raga”: melodic framework, mood, time and season associations, performances of half an hour or more. Britannica, “Sitar”: gourd body, sympathetic strings.
+- Britannica, “Ravi Shankar”: study with Allauddin Khan; lessons for George Harrison.
+- LULL Music station: Instruments, Sitar; Musicians through time, Ravi Shankar. Used only for the `see` line.
+
+## music-6 Twenty-one strings and a family of stories
+
+- Britannica Kids, “kora” and “griot”: 21 strings, 10 and 11 across the bridge; Gambia River valley; griots as hereditary historians who often play the kora.
+- LULL Music station: Instruments, Kora. Used only for the `see` line.
+
+## music-7 A drone that does not stop
+
+- AIATSIS, “Didjeridu”: not an Aboriginal word; yidaki in Yolngu; eucalyptus hollowed by fire or termites; traditionally played by men.
+- Britannica Kids, “didjeridu” and “circular breathing”; UNSW Music Acoustics on circular breathing.
+- LULL Music station: Instruments, Didgeridoo. Used only for the `see` line.
+
+## music-8 An oil drum that can play a tune
+
+- Encyclopaedia Britannica, “Steel drum”: Trinidad and Tobago; oil drums; hammered bosses set the pitch.
+- NALIS, Trinidad and Tobago, “Steelband”: tamboo bamboo after restrictions; first made around 1939; national instrument; Panorama since 1963.
+- LULL Music station: Instruments, Steelpan. Used only for the `see` line.
+
+## literature-4 A king who cannot get home
+
+- Encyclopaedia Britannica, “Odyssey”: Homer; ten years of wandering; the poem’s action covers the final six weeks; xenia and nostos; Phaeacians; olive-tree bed. Penelope article: the bed test.
+- World History Encyclopedia, “Odyssey”: flashback; 42 days of a ten-year voyage; dog and nurse recognise him. https://www.worldhistory.org/Odyssey/
+- Pamela Johnston, “All Strangers and Beggars are from Zeus”: xenia as hospitality under Zeus; nostos as homecoming.
+- LULL Literature station: Pop-up books, The Odyssey. Used only for the `see` line.
+
+## literature-5 A prince seen from behind a screen
+
+- Encyclopaedia Britannica, “The Tale of Genji”: Murasaki Shikibu; start of the 11th century, likely about 1010; generally the world’s first novel; 54 chapters; Japanese prose; darkening Buddhist tone.
+- Britannica Kids, “The Tale of Genji”: same facts, checked a second time. https://kids.britannica.com/scholars/article/The-Tale-of-Genji/71039
+- LULL Literature station: Pop-up books, The Tale of Genji. Used only for the `see` line.
+
+## literature-6 Windmills that look like giants
+
+- Britannica Kids, “Don Quixote”: Cervantes; 1605 and 1615; Rocinante; Sancho Panza; windmills taken for giants. https://kids.britannica.com/scholars/article/Don-Quixote/30894
+- Library of Congress: first volume 1605, second volume 1615. Archived Britannica character page: Alonso Quixano; tilting at windmills; quixotic.
+- LULL Literature station: Pop-up books, Don Quixote. Used only for the `see` line.
+
+## literature-7 A village that meets a new power
+
+- Encyclopaedia Britannica, “Things Fall Apart”: Achebe; 17 June 1958; Okonkwo; accidental killing; seven years’ exile; missionaries and colonial government; written to correct outsider portrayals; ending with the district commissioner.
+- Britannica Kids, “Things Fall Apart”: same plot facts, checked a second time. https://kids.britannica.com/scholars/article/Things-Fall-Apart/486865
+- LULL Literature station: Pop-up books, Things Fall Apart. Used only for the `see` line.
+
+## literature-8 A town founded in a swamp
+
+- Encyclopaedia Britannica, “One Hundred Years of Solitude”: 1967; Macondo founded in a swamp; seven generations; ice; rain of nearly five years; magic realism; Boom; Nobel Prize 1982; massacre denied by official silence.
+- Britannica Kids, “Banana Massacre”: Ciénaga, 6 December 1928; death estimates from fewer than 50 to more than 1,000. https://kids.britannica.com/scholars/article/Banana-Massacre/637596
+- LULL Literature station: Pop-up books, One Hundred Years of Solitude. Used only for the `see` line.
+
+## mythology-4 Country that still holds a story
+
+- AIATSIS, “Languages alive”: ancestral beings shaped landforms, plants, animals, people and laws. “The Marlaloo Songline”: songlines link people and places; only the right people speak for Country.
+- National Museum of Australia, Papunya background: the Dreaming is past and present; ancestral actions made hills, rivers and lakes. Britannica Kids, “The Dreaming”: beings remain spiritually alive; places of their acts became sacred.
+- LULL Mythology station: Great myths, The Dreaming. Used only for the `see` line.
+
+## mythology-5 A hook dropped into deep water
+
+- Britannica Kids, “myth”: Maui brought islands from the sea, captured the sun, lifted the sky and gave fire. Haleakalā: the demigod imprisoned the sun to lengthen the day.
+- Te Ara, “Māui”: North Island fished up; South Island as Te Waka-a-Māui. Te Ara 1966, “Snaring the Sun”: brothers snare the sun so it moves more slowly.
+- LULL Mythology station: Great myths, Māui. Used only for the `see` line.
+
+## mythology-6 A spider who wanted the stories
+
+- UNESCO, “Working towards an African renaissance”: Anansi, Nyame, python, leopard, fairy and hornets; name from the Akan word for spider.
+- Christopher Vecsey, “The Exception Who Proves the Rules”, Journal of Religion in Africa, 1981: Ananse, Nyame, python, leopard and hornets; stories called anansesem. Jamaica Information Service: Anancy stories came from Akan culture with enslaved people.
+- LULL Mythology station: Great myths, Anansi the spider. Used only for the `see` line.
+
+## mythology-7 A cave door and a sudden laugh
+
+- Britannica Kids, “Amaterasu” and “Japanese mythology”: cave, darkness, mirror, dance and laughter; Kojiki compiled in 712; Ise and the holy mirror.
+- Kokugakuin University, Masahiro Taniguchi: Susanoo’s violence; mirror; Amaterasu drawn out; eclipse and winter-solstice readings. Ise Jingū: Naiku dedicated to Amaterasu; Holy Mirror.
+- LULL Mythology station: Gods and goddesses, Amaterasu. Used only for the `see` line.
+
+## mythology-8 Seven gates, and something left behind
+
+- World History Encyclopedia, “The Descent of Inanna”: seven gates; regalia removed; Ereshkigal; Dumuzi taken. Britannica Kids, “hell”: seven gates; Inanna later called Ishtar.
+- Oxford ETCSL, “Inana’s descent”: seven gates; Dumuzid given as substitute; sister’s half-year share.
+- LULL Mythology station: Great myths, Inanna’s descent. Used only for the `see` line.
+
+## film-4 Boots coming down the steps
+
+- Britannica Kids, “Battleship Potemkin”: 1925; Eisenstein; 1905 mutiny; Odessa Steps; baby carriage copied in later films, including The Untouchables (1987). BFI: 1925; Odessa Steps massacre as the set-piece.
+- Index on Censorship, “The revolution will be dramatised” (2017), and Robert Weinberg via Stanton, “A monstrous staircase”: the mutiny happened; the steps massacre as filmed is treated as Eisenstein’s invention; deaths in Odessa are not pinned to that staircase.
+- LULL Film station: Milestones, Battleship Potemkin. Used only for the `see` line.
+
+## film-5 A bicycle that meant a job
+
+- BFI, “Bicycle Thieves”: 1948; De Sica; Rome; neo-realism; non-professional actors; stolen bicycle needed for work. TCM: poster job; bicycle stolen on the first day; Antonio and Bruno; Maggiorani a factory worker; Staiola found watching the shoot.
+- BFI, “Pather Panchali”, and the Guardian, Derek Malcolm (2002): Ray was moved by Bicycle Thieves and later made Pather Panchali.
+- LULL Film station: Milestones, Bicycle Thieves. Used only for the `see` line.
+
+## film-6 Four people, one crime
+
+- BFI, “Rashomon”: 1950; Kurosawa; four differing accounts; 1951 Golden Lion at Venice. Britannica Kids, “Kurosawa Akira”: 1950; grand prize at Venice 1951; two Akutagawa stories; Kurosawa said the tellers shape the facts to selfish needs. Century of the setting omitted: sources disagree.
+- Criterion, Stephen Prince, “The Rashomon Effect”: lawyers speak of a Rashomon effect when witnesses contradict one another.
+- LULL Film station: Milestones, Rashomon. Used only for the `see` line.
+
+## film-7 Children running toward a train
+
+- BFI, “Pather Panchali”: 1955; Ray’s debut; 1929 novel; Apu and his sister run through a paddy field to see a train; Bicycle Thieves and Renoir. Cannes: Durga; Prix du document humain 1956. BFI Player and the Guardian: Ravi Shankar’s music.
+- BFI, Shubhra Gupta, and the Guardian, Derek Malcolm (2002): hailed abroad; some in India said Ray showed poverty for foreign eyes. Author’s surname omitted: reliable sources spell it differently.
+- LULL Film station: Milestones, Pather Panchali. Used only for the `see` line.
+
+## film-8 Two houses, and a job that opens a door
+
+- Britannica Kids, “Parasite”: 2019; Bong Joon-ho; Kim family in a Seoul semi-basement; pizza boxes; Ki-woo tutors the Parks’ daughter; first Korean Palme d’Or; first foreign-language best picture. Cannes: Palme d’Or 2019; first South Korean winner.
+- Academy newsletter: 9 February 2020, Parasite first non-English-language film to win best picture. Britannica: title names an organism that benefits at a host’s expense; critics said the label could apply widely.
+- LULL Film station: Milestones, Parasite. Used only for the `see` line.
+
+## economics-5 The same basket, a higher bill
+
+- RBA, “Inflation and its Measurement”: inflation is a rise in household prices; CPI basket; cyclone banana spike; capital-city coverage noted with the ABS. ABS CPI FAQ: basket; weighted average of the eight capitals; regional costs may differ.
+- RBA, “Australia’s Inflation Target”, and the Statement on the Conduct of Monetary Policy (10 July 2025): yearly CPI inflation between 2 and 3 per cent. RBA target page: a wage rise below inflation cuts what you can buy.
+- The Economics station does not show the CPI or the inflation target, so this lesson has no `see` line.
+
+## economics-6 A rate set overnight between banks
+
+- RBA, “Cash rate target overview”: overnight bank loans; target influences mortgage and deposit rates; Monetary Policy Board; eight meetings a year; announced that afternoon.
+- RBA, “The Transmission of Monetary Policy”: cash rate strongly influences lending rates; variable mortgage repayments; some estimates of one to two years for the fullest effect.
+- The Economics station does not show the cash rate, so this lesson has no `see` line.
+
+## economics-7 Looking for work, and counted as looking
+
+- ABS Labour Force concepts guide: unemployed means aged 15 and over, not employed in the reference week, actively looked for work in the past four weeks, and available to start. Employed includes one hour or more of paid work.
+- ABS, “Underutilised labour” and the same concepts guide: underemployed workers want and are available for more hours. People who stop looking are outside the unemployed count.
+- The Economics station does not show unemployment, so this lesson has no `see` line.
+
+## economics-8 Ore leaving the coast, cars coming in
+
+- DFAT goods and services fact sheet, 2025: iron ore largest export; coal, gas, gold and education-related travel also large; refined petroleum and passenger cars among large imports; China largest export market and import source; Japan and the United States also high.
+- ABS international trade, 2025–26: China top partner for merchandise and services exports. RBA transmission explainer: a lower exchange rate makes foreign goods dearer in Australia.
+- The Economics station’s trade routes do not show Australia’s current trade, so this lesson has no `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel

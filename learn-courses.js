@@ -95,7 +95,7 @@ check:[
 ['What is the thin outer layer of the skin called?','The epidermis',['The dermis','The hypodermis','A sweat gland in the dermis'],'The epidermis is the outer layer; the dermis lies underneath it.'],
 ['What does melanin do?','It colours skin and helps protect it from ultraviolet light',['It wets the skin so sweat can cool you','It senses touch, warmth and pain','It helps the skin make vitamin D'],'Melanin is the pigment that gives skin and hair their colour.'],
 ['How does sweat help on a hot day?','Evaporating sweat cools the skin',['Sweat thickens the epidermis','Sweat adds melanin to the skin','Sweat blocks the making of vitamin D'],'When sweat evaporates, it carries heat away from the body.'],
-['Which vitamin does skin help make in sunlight?','Vitamin D',['Vitamin D made only in the dermis','Melanin, which acts as a vitamin','Calcium made directly by sunlight'],'Skin uses ultraviolet light to start making vitamin D, needed for calcium absorption.']
+['Which vitamin does skin help make in sunlight?','Vitamin D',['Vitamin A','Vitamin C','Vitamin K'],'Skin uses ultraviolet light to start making vitamin D, needed to absorb calcium.']
 ]},
 {id:'anatomy-8',title:'How the body fights infection',see:'In Anatomy, choose Organs and pick the Spleen. The thymus is in the same organ list.',steps:[
 ['Picture a small graze','Picture a small graze on a knee. Broken skin lets microbes enter. Intact skin, with sweat and other secretions, is the first defence, because it makes the surface harder for microbes to settle.'],
@@ -151,7 +151,7 @@ check:[
 check:[
 ['What is a producer?','A living thing that makes its own food, like a plant',['An animal that eats plants','An animal that hunts','A fungus that breaks down dead things'],'Producers capture energy from sunlight.'],
 ['Roughly how much energy passes up to the next level?','About 10%',['About 90%','All of it','About half'],'Most energy is used for living or lost as heat.'],
-['What happens to the kelp if sea otters disappear?','Urchins multiply and eat the kelp',['The kelp grows faster','Nothing changes','The kelp moves to deeper water'],'Otters keep urchin numbers down, which protects the kelp.'],
+['What happens to the kelp if sea otters disappear?','Urchins multiply and eat the kelp',['The kelp grows faster','Nothing in the food web changes','The urchins leave the kelp forest'],'Otters keep urchin numbers down, which protects the kelp.'],
 ['What do decomposers do?','Break down dead things and recycle nutrients',['Make food from sunlight','Hunt herbivores','Carry pollen'],'Without them, nutrients would stay locked in dead material.']]},
 {id:'biology-4',title:'Evolution',see:'In Biology, open DNA and genes and step along the helix. A change in that code is a mutation.',steps:[
 ['Bones in a museum drawer','Picture a tray of fossil bones. Fossils are remains or traces of past life, often locked in rock. They show that plants and animals of earlier times were not the same as those alive today.'],
@@ -257,10 +257,10 @@ check:[
 ['Reactions rearrange atoms','In a chemical reaction, atoms swap partners to make new substances. No atoms are made or destroyed, so the total mass stays the same.'],
 ['Colours that identify elements','When an element is heated, it glows with its own pattern of colours, called a spectrum. Scientists read these lines to find out what things are made of, even distant stars.']],
 check:[
-['In a covalent bond, atoms…','Share electrons',['Give away protons','Melt together','Swap nuclei'],'Sharing electrons holds the atoms together.'],
-['What holds table salt together?','Ionic bonds',['Covalent bonds','Magnetism','Glue-like proteins'],'Sodium gives an electron to chlorine, and the two ions attract.'],
+['In a covalent bond, atoms…','Share electrons',['Give away protons','Give electrons from one atom to the other','Share neutrons from the nucleus'],'Sharing electrons holds the atoms together.'],
+['What holds table salt together?','Ionic bonds',['Covalent bonds','Metallic bonds','Hydrogen bonds between water molecules'],'Sodium gives an electron to chlorine, and the two ions attract.'],
 ['In a chemical reaction, the total mass…','Stays the same',['Always goes up','Always goes down','Disappears'],'Atoms are rearranged, not created or destroyed.'],
-['How do we know what stars are made of?','From the coloured lines in their light',['By visiting them','From their size','From their age'],'Each element leaves its own pattern of lines in starlight.']]},
+['How do we know what stars are made of?','From the coloured lines in their light',['From the star’s brightness alone','From the star’s distance from Earth','From the star’s age alone'],'Each element leaves its own pattern of lines in starlight.']]},
 {id:'chemistry-4',title:'Solids, liquids and gases',see:'In Chemistry, open the Periodic table, pick Iron, open Matter, and move Temperature.',steps:[
 ['Ice, water and steam','Ice, liquid water and steam are states of matter. A state is the form a substance takes, such as solid, liquid or gas. The substance can stay the same while the state changes.'],
 ['How the particles sit','In a solid, particles sit close and vibrate in place, so the solid keeps its shape. In a liquid, particles stay close but slide past one another. Gas particles are far apart and move freely.'],
@@ -345,8 +345,8 @@ lessons:[
 check:[
 ['A force is…','A push or a pull',['A kind of energy','A speed','A weight in kilograms'],'Forces are measured in newtons.'],
 ['F = m × a is Newton\'s…','Second law',['First law','Third law','Law of gravity'],'Force equals mass times acceleration.'],
-['Why does a rocket move forwards?','It pushes gas backwards and the gas pushes it forwards',['Air in front pulls it','Gravity pushes it up','Its fuel is lighter than air'],'This is Newton\'s third law, and it works in empty space too.'],
-['What keeps the Moon in orbit?','Earth\'s gravity together with the Moon\'s sideways speed',['Magnetism','Air pressure','Nothing at all'],'Without the sideways speed it would fall straight in; without gravity it would fly off.']]},
+['Why does a rocket move forwards?','It pushes gas backwards and the gas pushes it forwards',['Air in front pulls the rocket','Gravity pushes the rocket upward','The rocket’s fuel is lighter than the surrounding air'],'This is Newton\'s third law, and it works in empty space too.'],
+['What keeps the Moon in orbit?','Earth\'s gravity together with the Moon\'s sideways speed',['Magnetism between the Moon and Earth','Air pressure in the space around the Moon','The Moon\'s own sideways speed, with no pull from Earth'],'Without the sideways speed it would fall straight in; without gravity it would fly off.']]},
 {id:'physics-2',title:'Waves, sound and light',see:'In Physics, open the Wave tank and drag the two sources apart.',steps:[
 ['Waves carry energy','A wave carries energy from place to place without carrying the material along with it. A ripple crosses a pond, but the water mostly bobs up and down.'],
 ['Wavelength and frequency','Wavelength is the distance from one crest to the next. Frequency is how many waves pass each second, measured in hertz (Hz).'],
@@ -355,7 +355,7 @@ check:[
 ['Interference','When two waves meet, crest on crest makes a bigger wave and crest on trough cancels out. Noise-cancelling headphones use this.']],
 check:[
 ['Frequency is measured in…','Hertz',['Metres','Newtons','Joules'],'One hertz means one wave each second.'],
-['Can sound travel through empty space?','No, it needs something to travel through',['Yes, faster than in air','Yes, but more slowly','Only at night'],'Space is silent because there is nothing to vibrate.'],
+['Can sound travel through empty space?','No, it needs something to travel through',['Yes, faster than in air','Yes, but more slowly than in air','Only when a light source is shining'],'Space is silent because there is nothing to vibrate.'],
 ['A higher-frequency sound has…','A higher pitch',['A lower pitch','The same pitch but louder','No pitch'],'A whistle has a high frequency; a drum a low one.'],
 ['About how fast does light travel?','300,000 km per second',['343 metres per second','300 km per hour','3,000 km per second'],'343 metres per second is the speed of sound in air.']]},
 {id:'physics-3',title:'Energy, heat and electricity',see:'In Physics, open the Gas piston and the Induction bench.',steps:[
@@ -366,7 +366,7 @@ check:[
 ['Magnets make electricity','Electricity and magnetism are linked. Moving a magnet near a coil of wire makes a current flow. This is induction, and power stations use it to generate electricity.']],
 check:[
 ['Energy is measured in…','Joules',['Watts','Volts','Newtons'],'A watt is one joule every second.'],
-['Heat a sealed gas. What happens to its pressure?','It rises',['It falls','It stays the same','It becomes zero'],'Faster particles hit the walls harder and more often.'],
+['Heat a sealed gas. What happens to its pressure?','It rises',['It falls','It stays the same','It rises only if the container also grows larger'],'Faster particles hit the walls harder and more often.'],
 ['What pushes a current around a circuit?','Voltage',['Resistance','Plastic insulation','Friction'],'Voltage is the push; resistance holds the current back.'],
 ['Moving a magnet near a coil of wire…','Makes an electric current',['Cools the wire','Turns the wire into a magnet forever','Does nothing'],'This is electromagnetic induction.']]},
 {id:'physics-4',title:'Gravity',see:'In Physics, open the Orbital lab and launch a moon. Gravity keeps the moon on its path.',steps:[
@@ -512,7 +512,7 @@ check:[
 ],
 check:[
 ['What is climate?','The usual pattern of temperature and rainfall in a place',['The weather on a single afternoon','The temperature at noon on one day','The rainfall in one passing storm'],'Climate describes a long-running pattern, not one day’s weather.'],
-['What largely decides where climate zones lie?','Distance from the Equator',['Distance from the nearest capital','The height of one river mouth','The shape of a country’s flag'],'Sunlight arrives more directly near the Equator and at a lower angle farther away.'],
+['What largely decides where climate zones lie?','Distance from the Equator',['Distance from the nearest ocean','The height of the nearest mountain range','The direction of the prevailing wind'],'Sunlight arrives more directly near the Equator and at a lower angle farther away.'],
 ['Which Australian cities are in the temperate zone?','Melbourne and Hobart',['Darwin and Cairns','Darwin and Hobart','Cairns and Melbourne'],'Temperate places have distinct seasons, with warm summers and cold winters.'],
 ['Where do most of the world’s deserts sit?','In the subtropical zone',['In the tropical zone beside the Equator','In the temperate zone of the far south','Only on the temperate east coast'],'Sinking dry air helps keep the subtropical zone dry.']
 ]},
@@ -561,7 +561,7 @@ lessons:[
 check:[
 ['Which layer of Earth is liquid?','The outer core',['The crust','The inner core','The whole mantle'],'Its moving liquid iron creates Earth\'s magnetic field.'],
 ['How fast do tectonic plates move?','A few centimetres a year',['A few metres a day','A few kilometres a year','They do not move'],'About as fast as fingernails grow.'],
-['What forms at a divergent boundary?','New crust',['Deep trenches','Tall fold mountains','Nothing at all'],'Rising magma fills the gap and cools.'],
+['What forms at a divergent boundary?','New crust',['Deep ocean trenches','Tall fold mountains','A transform fault where plates slide past'],'Rising magma fills the gap and cools.'],
 ['The San Andreas Fault is which kind of boundary?','Transform',['Divergent','Convergent','It is not a boundary'],'The Pacific and North American plates slide past each other there.']]},
 {id:'geology-2',title:'Volcanoes and earthquakes',see:'In Geology, switch on volcanoes and earthquakes on the plates globe.',steps:[
 ['Magma and lava','A volcano is an opening where melted rock reaches the surface. Underground it is called magma; once it erupts, it is called lava.'],
@@ -680,7 +680,7 @@ check:[
 check:[
 ['Why does the Moon shine?','It reflects sunlight',['It burns gas','It glows from inside','It reflects Earth\'s city lights'],'Half the Moon is always lit by the Sun.'],
 ['How long is one full cycle of Moon phases?','About 29.5 days',['About 7 days','About 365 days','About 24 hours'],'This is where the idea of a month comes from.'],
-['What happens in a solar eclipse?','The Moon passes between the Sun and Earth',['Earth passes between the Sun and the Moon','The Sun switches off','Clouds cover the Sun'],'In a lunar eclipse, Earth\'s shadow covers the Moon.'],
+['What happens in a solar eclipse?','The Moon passes between the Sun and Earth',['Earth passes between the Sun and the Moon','The Moon moves into Earth’s shadow','The Moon stops reflecting sunlight for a few hours'],'In a lunar eclipse, Earth\'s shadow covers the Moon.'],
 ['What mainly causes the ocean tides?','The Moon\'s gravity',['The wind','Earth\'s magnetism','Rain'],'The Sun helps too, which is why tides vary.']]},
 {id:'astronomy-3',title:'Stars and the night sky',see:'In Astronomy, open the Night sky and find a constellation.',steps:[
 ['Distant suns','Stars are suns, very far away. The nearest after our Sun is Proxima Centauri, about 4.2 light-years away.'],
@@ -835,10 +835,10 @@ check:[
 ['Judging an everyday chance','Probability helps judge a choice, from fruit in a bowl to a coin or a die. Count equally likely outcomes, then write the chance as a fraction or percent.']
 ],
 check:[
-['What does a probability tell you?','How likely an event is',['How many outcomes are impossible only','The percent that is always 100','Whether a coin has two faces'],'Probabilities are usually written as fractions, decimals or percents.'],
+['What does a probability tell you?','How likely an event is',['How many outcomes a trial can have','The fraction that is always written as 1','How often an event has already happened'],'Probabilities are usually written as fractions, decimals or percents.'],
 ['If 3 of 5 fruit are bananas, what is the chance of picking a banana?','3/5',['2/5','3/2','5/3'],'3 out of 5 is also 60%.'],
 ['What is the chance of heads on a fair coin?','1 out of 2, or 50%',['1 out of 6','3 out of 5, or 60%','2 out of 2, or 100%'],'A fair coin has two equally likely faces.'],
-['What does the simple probability rule assume?','That every outcome is equally likely',['That one face of a die is more likely','That every chance must be 60%','That a coin cannot show heads'],'A fair die has equally likely faces.']
+['What does the simple probability rule assume?','That every outcome is equally likely',['That one face of a die is more likely than the others','That the chance of an event must be written as 60%','That a fair coin is more likely to show heads than tails'],'A fair die has equally likely faces.']
 ]},
 {id:'mathematics-7',title:'Pythagoras',steps:[
 ['A triangle with a square corner','A triangle with a square corner is a right triangle. The side opposite the right angle is the hypotenuse. The sides that meet at that angle are the legs.'],
@@ -908,7 +908,72 @@ check:[
 ['Utilitarians judge actions by…','Their results for everyone\'s happiness',['Whether they follow a rule','What tradition says','The intentions of a ruler'],'The greatest happiness for the greatest number.'],
 ['Kant\'s ethics is based on…','Duty and rules everyone could follow',['Pleasure','Luck','Obedience to rulers'],'He called this the categorical imperative.'],
 ['Dualism says that…','Mind and body are different kinds of thing',['Everything is made of numbers','There are two gods','Only the mind exists'],'Descartes is the best-known dualist.'],
-['What does the trolley problem test?','Whether results or duties matter more',['How fast a trolley goes','Whether trains are safe','How memory works'],'Most people pull the lever, but feel differently about pushing someone.']]}],
+['What does the trolley problem test?','Whether results or duties matter more',['How fast a trolley goes','Whether trains are safe','How memory works'],'Most people pull the lever, but feel differently about pushing someone.']]},
+{id:'philosophy-4',title:'When an argument cheats',steps:[
+['A reply that never meets the claim','Someone offers a reason, and the reply attacks the speaker’s character instead. The claim itself is left standing. A fair reply meets the reason that was offered, not only the person who offered it.'],
+['Attacking the person','An ad hominem reply rejects a claim because of who made it. Funding, accent or temper can matter in some cases, yet they do not by themselves show that a measurement or argument is wrong.'],
+['Only two doors','A false dilemma says there are only two choices when more exist. “Either we ban the plan or we do nothing” hides middle paths, such as trying it in one place first.'],
+['One step, then disaster','A slippery slope claims that one small step must lead to disaster, without showing why later steps would follow. The cheat is treating the slide as certain with no evidence.'],
+['The claim left unanswered','These cheats turn up in adverts, comment threads and political speeches. Naming the move helps you ask whether the claim was actually answered, or only the speaker, the options, or a feared ending.']
+],
+check:[
+['What is an ad hominem reply?','A reply that attacks the person instead of the claim',['A reply that offers a second reason for the claim','A reply that lists every possible choice','A reply that shows why one step leads to the next'],'The claim can still be true even if the speaker is disliked.'],
+['What is a false dilemma?','Treating a choice as if only two options exist',['Attacking the speaker’s character','Claiming one step must lead to disaster','Offering a reason that really supports the claim'],'Middle paths are left out, so the choice looks forced.'],
+['What makes a slippery-slope claim a cheat?','It treats later disaster as certain without showing the steps',['It names a real risk and gives evidence for each step','It answers the claim instead of the speaker','It lists more than two possible choices'],'A slope can be real, but the slide has to be shown, not only feared.'],
+['Why does naming a fallacy help in daily argument?','You can ask whether the claim was actually answered',['You can ignore every claim made by a disliked speaker','You can treat every warning of a later risk as false','You can accept a choice that offers only two options'],'The point is to see whether the reason was met, not only whether the reply sounded sharp.']
+]},
+{id:'philosophy-5',title:'The butterfly dream',see:'In Philosophy, open Thought experiments and try The butterfly dream.',steps:[
+['Waking, and not quite sure','Zhuangzi dreamt he was a butterfly, then woke and wondered whether he was a butterfly now dreaming he was Zhuangzi. The puzzle asks how you know this waking moment is not another dream.'],
+['A dream that feels ordinary','Inside a dream, the room can look solid and the people can speak. Waking later shows the difference. Until then, the dreamer has no inner sign that settles the matter.'],
+['Doubt as a tool','René Descartes used a stronger doubt: a powerful deceiver could fake every sight and sound. He still found one thing he could not doubt, that he was thinking. Scepticism asks how far doubt should go.'],
+['Other answers to the same worry','Some sceptics, such as Pyrrho, said that when claims clash, suspending judgement can bring calm. Others say daily life still needs trust in the senses, even if certainty is rare.'],
+['Checking a vivid impression','The butterfly dream turns up whenever a memory, a photo or a news clip feels certain. Asking what would show you were wrong is a practical habit, even if you still have to act today.']
+],
+check:[
+['What did Zhuangzi wonder after dreaming he was a butterfly?','Whether he was a butterfly now dreaming he was Zhuangzi',['Whether butterflies can remember being people','Whether Descartes had already solved the puzzle','Whether waking life is always a dream'],'The story loosens the certainty that waking life is the only real state.'],
+['Why is a dream hard to rule out from the inside?','A dream can feel solid until waking shows the difference',['Dreams never include rooms, people or speech','Waking always feels less real than dreaming','Descartes proved that dreams cannot happen'],'The dreamer has no inner sign that settles the matter before waking.'],
+['What could Descartes not doubt?','That he was thinking',['That every sight was exactly as it seemed','That a deceiver was impossible','That Zhuangzi’s dream was real'],'Even if a deceiver faked the world, the thinking itself remained.'],
+['What is a practical use of this puzzle?','Asking what would show that a vivid impression is wrong',['Treating every news clip as a dream and ignoring it','Suspending every judgement and never acting','Trusting any memory that feels completely certain'],'The habit is to look for a check, not to stop living in the world.']
+]},
+{id:'philosophy-6',title:'Is this still the same ship?',see:'In Philosophy, open Thought experiments and try The ship of Theseus, then The floating man.',steps:[
+['Planks replaced one by one','A wooden ship has every plank replaced over years. The shape and the name stay. The puzzle asks whether it is still the same ship, or a new one wearing an old name.'],
+['A second ship from the old planks','Thomas Hobbes added a twist. If the old planks are rebuilt into a second ship, which one is the original? Sameness might follow the form, the material, or the unbroken history.'],
+['The self under the same question','The Buddha taught that there is no permanent self: a person is a changing stream of body, feeling and thought. The ship puzzle asks what, if anything, stays the same in you.'],
+['Knowing yourself without the senses','Ibn Sina imagined a person created in mid-air, with no sight, touch or sound. He argued that the person would still know they exist, so the self is known without the senses.'],
+['A name that outlasts the parts','People replace habits, jobs and even memories, yet keep a name. The ship puzzle is why a repaired bicycle, a rebuilt house, or a changed friend can still feel like the same thing, or not.']
+],
+check:[
+['What is the ship of Theseus puzzle?','Whether a ship stays the same after every plank is replaced',['Whether a ship can sail without any planks','Whether Hobbes built the first Greek ship','Whether a name can exist without an object'],'The form and the name continue while the material changes.'],
+['What twist did Hobbes add?','The old planks are rebuilt into a second ship',['Every plank is painted but never replaced','The ship is copied in metal, not wood','The ship is renamed and left unrepaired'],'Now two ships compete for the title of the original.'],
+['What did the Buddha teach about the self?','There is no permanent self; a person is a changing stream',['The self is the ship’s unbroken wooden planks','The self is known only by floating without senses','The self stays exactly the same while the body changes'],'Body, feeling and thought keep changing, with no unchanging owner behind them.'],
+['What did Ibn Sina’s floating man argue?','The self can know that it exists without the senses',['A ship stays the same only if no plank is replaced','A person cannot exist without sight and touch','The Buddha’s no-self is the same as a repaired ship'],'Even without sensation, he thought you would still know that you exist.']
+]},
+{id:'philosophy-7',title:'Can a machine understand?',see:'In Philosophy, open Thought experiments and try The Chinese room.',steps:[
+['Answers that look fluent','A program can return a well-formed reply in a language it was never taught to speak. The puzzle is whether matching the right output is the same as understanding the words.'],
+['A rule book in a locked room','John Searle imagined a person who follows a rule book to answer Chinese questions without understanding Chinese. The replies look perfect. Searle argued that running rules is not the same as grasping meaning.'],
+['The imitation game','In 1950 Alan Turing asked whether a machine’s typed conversation could pass as a person’s. If judges cannot tell them apart, he suggested, we should say the machine thinks.'],
+['What remains disputed','Some philosophers say understanding is the right pattern of inputs and outputs, whatever it is made of. Others say felt meaning is missing from rules alone. The argument is still open.'],
+['Chat windows and confident replies','A fluent answer on a screen can hide a process that never grasped the question. Asking whether the system understands, or only matches patterns, is now an everyday check.']
+],
+check:[
+['What does Searle’s Chinese room claim?','Following rules to answer in Chinese is not the same as understanding Chinese',['A person in a room cannot follow a written rule book','Any fluent reply proves that the speaker understands','Turing showed that machines already understand Chinese'],'The replies can look right while the person inside understands nothing of the language.'],
+['What did Turing’s imitation game ask?','Whether a machine’s typed conversation could pass as a person’s',['Whether a person could translate Chinese without a rule book','Whether understanding requires a biological brain','Whether Searle’s room was built in 1950'],'If judges cannot tell the replies apart, Turing suggested we should say the machine thinks.'],
+['What is still disputed about machine understanding?','Whether the right outputs are enough, or felt meaning is also needed',['Whether Searle wrote his argument before Turing’s paper','Whether Chinese is harder to type than English','Whether a rule book can contain any symbols at all'],'Functionalists stress the pattern of inputs and outputs; critics say meaning is more than that pattern.'],
+['Why does the Chinese room matter now?','A fluent reply can come from a process that never grasped the question',['Every chat program has already been shown to understand','Turing proved that no machine can hold a typed conversation','Searle showed that rule books cannot produce correct answers'],'The everyday check is whether the system understands, or only matches patterns.']
+]},
+{id:'philosophy-8',title:'Choosing rules in the dark',see:'In Philosophy, open Thought experiments and try The veil of ignorance.',steps:[
+['Designing a society from scratch','You must choose the rules of a society before you know whether you will be rich or poor, healthy or ill. John Rawls called that starting point the veil of ignorance.'],
+['What Rawls thought you would choose','Behind the veil, he argued, people would protect basic liberties for everyone. They would also allow inequalities only if those inequalities helped the worst-off, not only the already comfortable.'],
+['A different test of fairness','Some critics say justice is about what people are entitled to keep, not about a pattern chosen in the dark. Others say care for particular people matters more than abstract rules. The dispute is live.'],
+['A child at the water’s edge','Peter Singer asked why you would ruin your shoes to save a nearby child, yet feel less pull toward a child dying far away. Distance, he argued, does not by itself change that duty.'],
+['A rule you might have to live under','The veil is a habit you can try on a queue, a tax or a school rule. Ask whether you would still accept it without knowing which place in the line you would occupy.']
+],
+check:[
+['What is Rawls’s veil of ignorance?','Choosing social rules without knowing your own place in society',['Choosing rules only after you know you will be rich','A ban on asking any question about justice','Singer’s test of helping a child who is far away'],'The veil hides wealth, health and talent so the choice is not tilted toward yourself.'],
+['What did Rawls think people behind the veil would protect?','Basic liberties for everyone, and help for the worst-off',['The greatest wealth for those who already have most','Liberty only for people who pass a talent test','The right of rulers to ignore anyone’s basic liberty'],'Inequalities would be allowed only if they improved the position of the worst-off.'],
+['What is one criticism of Rawls’s picture of justice?','Justice may be about entitlements, not a pattern chosen in the dark',['Rawls never wrote about liberty or the worst-off','The veil of ignorance was invented by Peter Singer','Behind the veil, people already know their wealth'],'Critics such as Robert Nozick stress what people may keep, not a chosen social pattern.'],
+['What did Singer’s drowning-child case ask?','Whether distance alone changes the duty to help someone in danger',['Whether Rawls’s veil should hide a child’s shoes','Whether a nearby rescue is always less urgent','Whether justice is only about keeping entitlements'],'He argued that being far away does not by itself remove the reason to help.']
+]}],
 more:[
 ['Who was Aristotle\'s teacher?','Plato',['Socrates','Pythagoras','Confucius'],'Plato\'s own teacher was Socrates.'],
 ['Who wrote the Critique of Pure Reason?','Immanuel Kant',['David Hume','John Locke','Friedrich Nietzsche'],'Published in 1781.'],
@@ -951,7 +1016,72 @@ check:[
 ['Who built the printing press with movable type in Europe?','Johannes Gutenberg',['Leonardo da Vinci','Isaac Newton','Martin Luther'],'Around 1450, in Mainz.'],
 ['Where did the Industrial Revolution begin?','Britain',['China','The United States','France'],'In the late 1700s.'],
 ['When was the Second World War?','1939 to 1945',['1914 to 1918','1950 to 1953','1899 to 1902'],'1914 to 1918 was the First World War.'],
-['When did the Berlin Wall fall?','1989',['1961','1945','2001'],'It had divided the city since 1961.']]}],
+['When did the Berlin Wall fall?','1989',['1961','1945','2001'],'It had divided the city since 1961.']]},
+{id:'history-4',title:'Roads of silk and monsoon seas',see:'In History, open Timeline of empires and tap the Han dynasty.',steps:[
+['A bolt of silk far from its looms','Chinese silk turned up in markets far from the workshops that wove it. The Silk Road was a chain of caravan tracks linking China, Central Asia, Persia and the Mediterranean.'],
+['Middlemen, not one long journey','Few travellers crossed the whole route. Goods changed hands at oases and cities, so silk might pass through many merchants. Wool, gold and silver often travelled the other way.'],
+['Winds that reverse with the season','Indian Ocean sailors used monsoon winds that reverse with the season. A ship could leave East Africa or Arabia, trade in India, and return when the wind turned.'],
+['Ideas travelled with the cargo','Buddhism spread from India into China along these links, and later merchants carried other faiths as well. Paper, spices and stories moved with the goods. Disease could travel the same paths.'],
+['A spice on a modern shelf','Cinnamon, pepper and silk still arrive after long journeys, now by container ship. The old routes explain why a kitchen cupboard can hold flavours that once crossed deserts and monsoon seas.']
+],
+check:[
+['What was the Silk Road?','A chain of caravan routes linking China with lands to the west',['A single paved highway built by the Roman Empire','A sea route that used only the Atlantic Ocean','One continuous road that merchants travelled from end to end'],'It was a network of tracks, not one continuous road.'],
+['How did most Silk Road goods travel?','They changed hands among middlemen at towns and oases',['One merchant carried each load from China to Rome','They moved only by river boat inside China','Camel trains crossed the whole route without stopping to trade'],'Few people crossed the whole route themselves.'],
+['What helped Indian Ocean sailors make return voyages?','Monsoon winds that reverse with the season',['Ice that closed the sea for half the year','A canal cut between Africa and India','Steady winds that blew the same way all year'],'Ships could sail out on one wind and home on the opposite wind.'],
+['What besides goods moved along these routes?','Ideas, faiths and sometimes disease',['Only silk, with no other cargo at all','Only gold heading east from Rome','Only maps drawn by European printers'],'Buddhism, for example, spread from India into China along these links.']
+]},
+{id:'history-5',title:'Gold, salt and a city of books',see:'In History, open Timeline of empires and tap the Mali Empire.',steps:[
+['A caravan crossing the Sahara','Camels carry salt south and gold north across a desert that looks empty from the air. For centuries that exchange tied West African kingdoms to markets in North Africa and beyond.'],
+['Mali and its founder','The Mali Empire was founded by Sundiata Keita around 1235. It grew rich on gold and on control of Saharan trade. Its power rested on gold and on those trade routes.'],
+['A pilgrimage that spread gold','In 1324 Mansa Musa, ruler of Mali, travelled to Mecca. Writers of the time described the gold he gave away. The journey made Mali famous far beyond West Africa.'],
+['Timbuktu and written learning','Timbuktu became a centre of Islamic learning, with mosques, teachers and manuscript books. Trade wealth paid for scholarship as well as for palaces and armies.'],
+['A city whose books still travel','Salt and gold built cities whose names still appear on maps and in family histories. Timbuktu’s manuscripts are a reminder that medieval wealth and learning were not only a European story.']
+],
+check:[
+['What two goods were central to Saharan trade?','Salt and gold',['Silk and porcelain','Timber and furs','Coffee and tea'],'Salt often travelled south and gold north across the desert.'],
+['Who founded the Mali Empire?','Sundiata Keita',['Mansa Musa','Askia Muhammad','Ibn Battuta'],'He founded it around 1235.'],
+['Why is Mansa Musa’s journey of 1324 remembered?','His pilgrimage to Mecca spread Mali’s fame and gold',['He opened the first European university','He conquered the Inca Empire','He mapped the Indian Ocean monsoons'],'Writers described the gold he gave away on that journey.'],
+['What was Timbuktu known for in Mali’s golden age?','Islamic learning, mosques and manuscript books',['A port for Indian Ocean spice ships','The capital of the Songhai salt mines only','A fortress built by Portuguese traders'],'Trade wealth paid for teachers and books as well as for palaces.']
+]},
+{id:'history-6',title:'The Black Death',steps:[
+['A ship arriving with sickness aboard','In 1347 plague reached Mediterranean ports, and within a few years it tore through Europe. People later called this outbreak the Black Death. Towns closed gates, and ordinary work stopped.'],
+['What historians agree the cause was','The Black Death is widely believed to have been plague caused by the bacterium Yersinia pestis. Fleas and rats helped spread it, though historians still discuss the exact paths of infection.'],
+['How far it reached','Britannica estimates that about 25 million people died in Europe in those years. The same pandemic also struck parts of the Middle East and North Africa. Death tolls outside Europe are less securely counted.'],
+['Wages, land and fear','With fewer workers, some labourers could demand higher pay, and some landowners struggled to find hands. Fear also fed attacks on minorities. Those social effects are clearer in some places than in others.'],
+['A street emptied of ordinary noise','The Black Death shows how a disease can remake prices, faith and power, not only health. Later outbreaks returned for centuries, which is why plague still appears in local records and old graveyards.']
+],
+check:[
+['When did the Black Death ravage Europe?','Between 1347 and 1351',['Between 1066 and 1087','Between 1492 and 1500','Between 1914 and 1918'],'It reached Mediterranean ports in 1347 and spread quickly.'],
+['What is the Black Death widely believed to have been?','Plague caused by the bacterium Yersinia pestis',['A famine caused only by failed harvests','A war between Mediterranean city-states','Influenza brought only from the Americas'],'Modern genetic work supports plague as the cause.'],
+['About how many people does Britannica estimate died in Europe?','About 25 million',['About 25 thousand','About 2.5 million','About 250 million'],'That figure is for Europe in 1347 to 1351; other regions are less securely counted.'],
+['What was one social effect where workers became scarce?','Some labourers could demand higher pay',['Wages fell because workers were easier to replace','Landowners suddenly had more workers than before','Trade stopped and never recovered'],'Fewer workers could strengthen the bargaining power of those who survived.']
+]},
+{id:'history-7',title:'Plants, animals and a changed world',see:'In History, open Timeline of empires and tap the Spanish Empire.',steps:[
+['A tomato that was once unknown in Italy','Tomatoes, potatoes and maize now sit in kitchens far from the Americas. After 1492, plants, animals and diseases crossed the Atlantic in both directions. Historians call that movement the Columbian Exchange.'],
+['What left the Americas','Maize, potatoes, cassava, tomatoes and chilli peppers spread to Europe, Africa and Asia. In time those crops fed growing populations. Turkey also crossed from the Americas to other continents.'],
+['What arrived in the Americas','Horses, cattle, pigs, wheat and sugar cane arrived with Europeans. Horses changed hunting, travel and war on the American plains. New farm animals remade landscapes that had never held them.'],
+['Disease, conquest and disputed numbers','Smallpox and other Old World diseases caused catastrophic deaths among Native Americans, who had no earlier immunity. Historians agree the collapse was huge. They still dispute the exact population figures.'],
+['A meal that is already a world map','A plate with potato, chilli or maize is evidence of that exchange. So is a paddock of cattle in the Americas. Food and landscapes still carry that crossing.']
+],
+check:[
+['What was the Columbian Exchange?','The transfer of plants, animals and diseases between the Americas and other continents after 1492',['A trade in silk between China and Rome','A Saharan exchange of salt and gold','A monsoon trade only within the Indian Ocean'],'It began with Columbus’s voyages and continued for centuries.'],
+['Which crops moved from the Americas to other continents?','Maize, potatoes and tomatoes',['Wheat, rice and barley only','Olives, grapes and dates only','Tea, coffee and sugar cane only'],'Those American crops later became staples in many other lands.'],
+['Which animal from Europe changed life on the American plains?','The horse',['The camel','The elephant','The water buffalo'],'Horses changed hunting, travel and warfare.'],
+['What do historians agree about Old World diseases in the Americas?','They caused catastrophic deaths among Native Americans',['They had no effect because immunity already existed','They arrived only after the year 1800','They killed only European settlers, not Native peoples'],'The scale of the collapse is agreed; the exact population figures are still disputed.']
+]},
+{id:'history-8',title:'Flags raised after empire',see:'In History, set the world map to 1945, then step forward to 1960.',steps:[
+['A midnight handover of power','In August 1947 British rule ended in South Asia. India and Pakistan became independent, and the partition that split Punjab and Bengal drove millions from their homes. Freedom and mass flight arrived together.'],
+['Ghana and a first in sub-Saharan Africa','On 6 March 1957 the Gold Coast became independent Ghana, led by Kwame Nkrumah. It was the first colony in sub-Saharan Africa to win independence from European rule, and other African colonies watched closely.'],
+['A year of many new states','In 1960 a wave of African colonies became independent, including Nigeria, Senegal and many French territories. Historians often call 1960 the Year of Africa. The new flags did not all bring the same politics afterwards.'],
+['What independence did and did not settle','Independence ended formal colonial rule. Borders drawn in Europe, unpaid debts and Cold War pressure still shaped the new states. People disagree about how far economic dependence outlasted the flag change.'],
+['A map that keeps changing colour','On a classroom globe, many African and Asian countries show independence dates after 1945. Those dates explain national holidays, museum labels and family stories of a first passport issued under a new flag.']
+],
+check:[
+['When did India and Pakistan become independent?','August 1947',['August 1914','March 1957','January 1960'],'British rule ended at the partition of British India.'],
+['When did Ghana become independent?','6 March 1957',['15 August 1947','1 October 1960','26 January 1950'],'The Gold Coast became the independent state of Ghana.'],
+['What is meant by the Year of Africa?','1960, when many African colonies became independent',['1945, when the United Nations was founded','1957, when only Ghana became independent','1994, when South Africa held its first universal election'],'A wave of colonies, especially French territories, won independence that year.'],
+['What did formal independence not automatically settle?','Economic dependence, inherited borders and outside pressure',['The date of the independence ceremony itself','The raising of a new national flag','The end of formal colonial rule'],'People still disagree about how far those pressures outlasted the change of flag.']
+]}],
 more:[
 ['Who was the first Roman emperor?','Augustus',['Julius Caesar','Nero','Constantine'],'Julius Caesar was a dictator, never emperor.'],
 ['Which civilisation built Machu Picchu?','The Inca',['The Aztecs','The Maya','The Romans'],'High in the Andes of Peru, in the 1400s.'],
@@ -1015,6 +1145,58 @@ check:[
 ['If demand is inelastic, what happens to total revenue when the price rises?','Total revenue rises',['Total revenue falls','Total revenue stays the same','Total revenue becomes zero'],'Total revenue is price times quantity. With inelastic demand, quantity falls by a smaller percentage than price rises, so revenue rises.'],
 ['When demand is inelastic and supply is more elastic, who bears most of a tax on the good?','Buyers, through a higher price',['Sellers, through a lower price received','Buyers and sellers equally, whatever the elasticities','Neither side, because the tax changes only the quantity'],'Tax incidence falls more heavily on the less elastic side. Buyers with inelastic demand cannot easily cut back, so they pay most of the tax in a higher price.']
 ]},
+{id:'economics-5',title:'The same basket, a higher bill',steps:[
+['A trolley that costs more than last year','You buy the same milk, bread and fuel, and the bill is higher. Inflation is a rise in the general level of prices, not a jump in one special item.'],
+['A basket, not a single receipt','Australia’s main measure is the Consumer Price Index, or CPI. The Bureau of Statistics prices a basket of goods and services that households buy, then tracks how the cost of that basket changes.'],
+['Why one price can jump alone','A cyclone can wreck a banana crop and send banana prices soaring for a while. That spike is real, but it is not prices rising across the whole basket.'],
+['A target, and a limit of the measure','The Reserve Bank aims for yearly CPI inflation between 2 and 3 per cent. The CPI prices goods in the capital cities, so costs outside those cities may not show up.'],
+['Your pay rise may not be a real gain','If wages rise by less than prices, you can buy less even when the payslip number is bigger. Compare a pay rise with the latest CPI before you call it a gain.']
+],
+check:[
+['What is inflation?','A rise in the general level of prices',['A rise in one shop’s prices only','A fall in wages','A rise in unemployment'],'It means money buys less than before.'],
+['What does Australia’s CPI track?','The cost of a basket of goods and services households buy',['Only the price of fuel','Only rents in one suburb','The Reserve Bank cash rate'],'The Bureau of Statistics publishes the CPI.'],
+['What is Australia’s inflation target?','Yearly CPI inflation between 2 and 3 per cent',['Zero inflation every month','Inflation of 10 per cent','A fixed price for bread'],'The Reserve Bank and the Government agreed that range.'],
+['Why might the CPI miss one household’s costs?','It prices goods in the capital cities',['It ignores food and fuel','It is set by each supermarket','It measures wages, not prices'],'Costs outside those cities may not show up.']
+]},
+{id:'economics-6',title:'A rate set overnight between banks',steps:[
+['The news says the cash rate has moved','On the afternoon of a Reserve Bank decision, the cash rate is the number in the headline. It is not the rate printed on your mortgage letter, but it pulls on that rate.'],
+['Overnight loans between banks','The cash rate is the interest rate on overnight loans between banks. The Reserve Bank sets a target for it, and keeps the market rate close to that target.'],
+['Who decides, and how often','The Monetary Policy Board decides the target. It meets eight times a year, after fresh figures on prices and the economy, and announces the decision that afternoon.'],
+['Why a dearer loan cools spending','When the cash rate rises, banks usually lift lending rates. A variable mortgage then costs more each month, so the household has less left to spend. Lower rates work the other way.'],
+['The effect arrives late','Some estimates say a cash-rate change takes one to two years to have its fullest effect. A decision this month may show up in prices and jobs long after the headline has faded.']
+],
+check:[
+['What is the cash rate?','The interest rate on overnight loans between banks',['The interest rate on every home loan','The inflation rate','The tax rate on wages'],'It strongly influences other interest rates.'],
+['Who sets the cash rate target?','The Reserve Bank’s Monetary Policy Board',['Each commercial bank alone','The Bureau of Statistics','The local council'],'The Board announces the decision after it meets.'],
+['What usually happens to a variable mortgage when the cash rate rises?','The repayments usually rise',['The repayments usually fall','The loan is cancelled','The house price is fixed by law'],'Banks usually pass higher funding costs into lending rates.'],
+['Why can a cash-rate change take time to show up?','Households and businesses adjust their spending slowly',['The cash rate is announced a year late','Banks ignore the cash rate completely','Inflation is measured only once a decade'],'Some estimates put the fullest effect at one to two years.']
+]},
+{id:'economics-7',title:'Looking for work, and counted as looking',steps:[
+['A person refreshing a job ad','Someone who wants paid work, and cannot find it, is the picture most people have of unemployment. The official count is stricter, and narrower, than that feeling.'],
+['Three tests for the official count','The Bureau of Statistics counts a person as unemployed if they did no paid work in the survey week, had actively looked for work in the past four weeks, and were available to start.'],
+['One hour can count as a job','Anyone who worked at least one hour for pay in that week is counted as employed. The rule matches international practice, and it can hide how little work some people actually have.'],
+['Wanting more hours is a different count','Underemployment covers employed people who want more hours and are available to work them. A person with a short shift can be employed and still short of the work they need.'],
+['Giving up looking changes the label','If someone stops looking, they leave the unemployed count even if they still want a job. When you hear an unemployment rate, ask who was left out of that number.']
+],
+check:[
+['Who does the ABS count as unemployed?','People without work who looked for work and could start',['Anyone who wants a higher wage','Anyone working fewer hours than they wish','Anyone who has retired'],'They must also have been available to start.'],
+['How much paid work makes someone employed in the survey?','At least one hour in the survey week',['At least a full-time week','At least one month','Only a permanent job'],'The one-hour rule follows international practice.'],
+['What is underemployment?','Having a job but wanting and being able to work more hours',['Being unemployed for more than a year','Working only for cash','Refusing every job offer'],'These people are employed, not unemployed.'],
+['What happens if someone stops looking for work?','They are no longer counted as unemployed',['They are counted as employed','The unemployment rate must rise','Their wage is recorded as zero'],'Wanting a job is not enough for the official count.']
+]},
+{id:'economics-8',title:'Ore leaving the coast, cars coming in',steps:[
+['A ship loaded with red rock','Iron ore leaves Australian ports as a bulk cargo. In recent official figures it has been the country’s largest export. The rock becomes steel somewhere else, often far from the mine.'],
+['What else Australia sells','Coal, natural gas and gold are also large exports. So is education: overseas students paying to study here count as a service export, even though nothing is loaded onto a ship.'],
+['What comes the other way','Australia buys refined fuel, cars and many manufactured goods. In recent years China has been the largest partner for both exports and imports. Japan and the United States also rank high.'],
+['A dollar that changes the price','If the Australian dollar falls, imported fuel and cars usually cost more in local shops. A higher dollar does the opposite. The exchange rate is one reason a world price becomes a local price.'],
+['Trade is not only a port story','A student in a classroom and a driver at a bowser are both part of trade. Next time you see “made in” on a label, you are looking at the import side.']
+],
+check:[
+['Which good has recently been Australia’s largest export?','Iron ore',['Passenger cars','Refined petroleum','Coffee beans'],'It is shipped in bulk from Australian ports.'],
+['Why does overseas study count as an export?','It is a service sold to people from other countries',['It counts as imported goods','It is a government grant','Only goods can be exported'],'Education-related travel is a major Australian export.'],
+['Which country has recently been Australia’s largest trading partner?','China',['Brazil','Canada','Egypt'],'It has ranked first for both exports and imports.'],
+['What often happens to import prices if the Australian dollar falls?','Imported goods usually cost more in Australia',['Imported goods usually cost less in Australia','The cash rate is cut automatically','Exports immediately stop'],'A weaker dollar buys less foreign currency.']
+]}
 ],
 more:[
 ['Which of these is NOT one of money\'s three jobs?','Making goods',['Medium of exchange','Unit of account','Store of value'],'Money helps trade but does not make goods.'],
@@ -1058,7 +1240,72 @@ check:[
 ['When was Magna Carta sealed?','1215',['1066','1492','1688'],'At Runnymede, by King John.'],
 ['Which was the first self-governing country to give women the vote nationally?','New Zealand',['The United States','France','Britain'],'In 1893.'],
 ['When was the Universal Declaration of Human Rights adopted?','1948',['1918','1789','2000'],'Eleanor Roosevelt chaired the committee that drafted it.'],
-['In proportional representation…','Seats match each party\'s share of the vote',['The single biggest party gets every seat','Only the leader is elected','Voters never choose parties'],'Many European countries use it.']]}],
+['In proportional representation…','Seats match each party\'s share of the vote',['The single biggest party gets every seat','Only the leader is elected','Voters never choose parties'],'Many European countries use it.']]},
+{id:'politics-4',title:'No one above the law',see:'In Politics, open Key ideas and read Rule of law.',steps:[
+['A king who still had to obey','In 1215 Magna Carta set out that even the king of England was under the law. The rule of law is the wider idea that rulers, officials and citizens all answer to known, general laws.'],
+['Laws people can actually know','Laws should be open, clear and knowable, so people can check a rule before they act. A secret order, or a punishment invented after the event, fails that test.'],
+['Judges who are not the rulers','A common safeguard is that those who judge a use of power should not be the same people who used it. Courts that can act without political pressure help keep officials inside the law.'],
+['Where people still disagree','Most states claim to honour the rule of law, yet they disagree about what it requires. Some stress fair procedures. Others stress the content of laws, including rights. No single blueprint fits every country.'],
+['When a fine applies to everyone','The idea shows up when a parking fine applies to a minister as well as a visitor, or when a court can cancel an unlawful order. Without that check, power can become a personal favour.']
+],
+check:[
+['What does the rule of law require of rulers?','That they, like citizens, must obey known laws',['That they may ignore any law they dislike','That only unelected judges may make laws','That laws may stay secret if officials agree'],'No one, including highly placed officials, is above the law.'],
+['Why must laws be open and knowable?','So people can consult a rule before they act',['So officials can change the rule after the event','So only lawyers are allowed to read the law','So a ruler can invent a punishment in secret'],'Clear, public laws let people be guided by them.'],
+['Why are independent courts often linked to the rule of law?','Those who judge power should not be those who used it',['Courts exist only to carry out a ruler’s wishes','Judges should share the executive’s political party','Courts should never review an official’s decision'],'Independence helps keep officials inside the law.'],
+['What is still disputed about the rule of law?','What it requires beyond a shared core idea',['Whether Magna Carta was sealed in 1215','Whether any country has ever written a law','Whether citizens should know what a law says'],'Some stress fair procedures; others stress the content of laws, including rights.']
+]},
+{id:'politics-5',title:'Numbering every box',see:'In Politics, open Systems of government and read Preferential voting.',steps:[
+['A green ballot with empty boxes','In an Australian House of Representatives election, the ballot is green. You number every candidate, starting with your first choice, until every box is filled.'],
+['What happens if nobody has half','If no candidate has more than half the votes after first preferences, the last candidate is knocked out. Those votes pass to the next preference still in the race, until someone has a majority.'],
+['A different job for the Senate','The Senate uses ranked voting too, but in seats with several members. That system, the single transferable vote, is designed to give a more proportional result than a single-member contest.'],
+['Voting as a legal duty','Australia has had compulsory voting since 1924. Belgium and Brazil also treat voting as a legal duty. Supporters say it raises turnout. Critics say a free vote should include the freedom not to vote.'],
+['A preference that still counts','If your first choice cannot win, a later preference can still help decide the seat. That is why a how-to-vote card, or a carefully ranked ballot, can matter even when your favourite comes third.']
+],
+check:[
+['How do you cast a formal House of Representatives vote?','Number every candidate in order of preference',['Tick only your favourite candidate','Number only your first two choices','Write the party name and leave the boxes blank'],'A formal vote needs 1, 2, 3 and so on against every candidate.'],
+['What happens if no House candidate has a majority of first preferences?','The last candidate is knocked out and those votes pass on',['The candidate with the most first preferences wins at once','The seat is left empty until a new election','Every preference after the first is ignored'],'Preferences keep moving until one candidate has a majority.'],
+['How does Senate voting differ from the House?','Senate seats have several members and use the single transferable vote',['The Senate uses first-past-the-post with no ranking','Senate voters never rank candidates','The Senate elects only one member for the whole country'],'Multi-member Senate contests are designed to be more proportional.'],
+['What is disputed about compulsory voting?','Whether voting should be a legal duty or a free choice',['Whether Australia has used compulsory voting since 1924','Whether House ballots are numbered','Whether Belgium also treats voting as a duty'],'Supporters stress turnout; critics say freedom includes not voting.']
+]},
+{id:'politics-6',title:'One nation, many governments',see:'In Politics, open Systems of government and read Federation.',steps:[
+['Six colonies that kept their own trains','The Australian colonies had separate parliaments, stamps and even different railway gauges. On 1 January 1901 they united as the Commonwealth, a process called Federation.'],
+['Powers split on purpose','In a federation, sovereignty is divided between a national government and state governments. Australia, the United States, Germany and India are federations. Each level has jobs the other cannot simply take over.'],
+['A unitary state keeps the centre in charge','In a unitary state, such as Japan, France or New Zealand, the central government holds sovereign power. It may still run local councils, but those councils do not share sovereignty with the centre.'],
+['Devolution is a loan, not a split','Devolution lends powers to regions, as with Scotland and Wales. The centre can take those powers back. That is different from a federation, where the split is built into the constitution.'],
+['Who to ask when a rule feels wrong','In Australia a passport is a federal matter, while many school and hospital rules are state matters. Knowing which government holds a power explains who to write to when a rule feels wrong.']
+],
+check:[
+['When did Australia become a federation?','1 January 1901',['26 January 1788','1 January 1945','9 May 1901'],'Six British colonies united to form the Commonwealth of Australia.'],
+['What is a federation?','A state where sovereignty is divided between national and state governments',['A state where the centre holds all sovereign power','A group of states with no shared national government','A region that borrows powers the centre can always reclaim'],'Australia, the United States, Germany and India are federations.'],
+['What is a unitary state?','A state where the central government holds sovereign power',['A state split into sovereign national and state governments','A council of fully independent countries','A monarchy with no written or unwritten rules'],'Japan, France and New Zealand are unitary states.'],
+['How does devolution differ from federation?','The centre lends powers to regions and can take them back',['The regions hold sovereignty that the centre cannot touch','Devolution abolishes the central government','Federation is only a loan of powers for one election'],'Scotland and Wales are examples of devolved power.']
+]},
+{id:'politics-7',title:'A table with 193 chairs',see:'In Politics, open Landmarks in history and find the UN Charter.',steps:[
+['A charter signed after a world war','The United Nations began on 24 October 1945, after the League of Nations failed to stop another world war. Its headquarters stand in New York.'],
+['A hall where every member can speak','The General Assembly meets yearly. Each of the 193 member states has one vote. It can debate Charter issues, pass recommendations, and admit new members on the Security Council’s advice.'],
+['Five permanent seats and a veto','The Security Council has 15 members. Five are permanent: China, France, Russia, the United Kingdom and the United States. A negative vote by any one of those five can block a non-procedural decision.'],
+['What is agreed, and what is argued','The veto can stop Council action even when most members want it. Supporters say it keeps great powers in the UN. Critics say one state can freeze a decision others support.'],
+['A blue helmet or a failed vote','UN peacekeepers, refugee agencies and health programmes still operate when the Council is stuck. Watching whether a crisis reaches a veto helps explain why some wars draw a UN vote and others do not.']
+],
+check:[
+['When was the United Nations established?','24 October 1945',['28 June 1919','10 December 1948','1 January 1901'],'The Charter came into force on that date.'],
+['How many member states does the UN have?','193',['51','15','100'],'Each member has a seat in the General Assembly.'],
+['Who holds a veto in the Security Council?','The five permanent members',['Every member of the General Assembly','Only the Secretary-General','Any ten elected Council members acting together'],'China, France, Russia, the United Kingdom and the United States are the permanent members.'],
+['What is disputed about the veto?','Whether one permanent member should be able to block Council action',['Whether the UN was founded in 1945','Whether the General Assembly meets in New York','Whether the Council has 15 members'],'Supporters say the veto keeps great powers in; critics say it can freeze action others support.']
+]},
+{id:'politics-8',title:'Breaking a law in public',steps:[
+['Salt picked up from the shore','On 6 April 1930 Gandhi picked up salt at Dandi and broke the British salt laws. That public breach was civil disobedience: refusing a law the protesters called unjust.'],
+['Why salt, and why a march','British rules stopped Indians from making or selling salt and forced them to buy taxed salt. Gandhi walked about 240 miles from Sabarmati to Dandi so the protest would be seen, not hidden.'],
+['A method that travelled','Martin Luther King Jr. drew on Gandhi’s non-violent methods in the US civil rights movement. Civil disobedience stays public and accepts legal punishment, unlike a riot.'],
+['Where people still disagree','It is agreed that these campaigns broke laws on purpose. People still disagree about when, if ever, breaking a law is justified, and about how far protest may disrupt others without becoming violence.'],
+['Protest that stays public','Later protests, from lunch-counter sit-ins to climate blockades, reuse the same pattern. Watching whether a protest stays non-violent, public and willing to face the law helps tell civil disobedience from other unrest.']
+],
+check:[
+['What did Gandhi do at Dandi on 6 April 1930?','He picked up salt and broke the British salt laws',['He signed a treaty ending British rule','He opened a new salt factory for the government','He refused to walk and stayed at Sabarmati'],'Collecting salt was a public act of civil disobedience.'],
+['What is civil disobedience?','A public, usually non-violent breach of a law the protesters call unjust',['A secret riot that hides the protesters’ names','A court case that never challenges a law','A legal petition that never involves protest'],'The Salt March is a famous example.'],
+['Why did Gandhi choose salt as the issue?','Salt laws hit almost everyone, including the poor',['Salt was already free for every Indian household','Only factory owners paid the salt tax','Salt could not be collected from the sea'],'Indians were barred from making salt and had to buy taxed salt.'],
+['What remains disputed about civil disobedience?','When, if ever, breaking a law on purpose is justified',['Whether Gandhi marched to Dandi in 1930','Whether the salt laws existed','Whether King drew on Gandhi’s methods'],'People also disagree about disruption that stays non-violent.']
+]}],
 more:[
 ['Who wrote The Prince?','Niccolò Machiavelli',['Thomas More','Plato','Thomas Hobbes'],'Written in 1513.'],
 ['Who wrote The Social Contract (1762)?','Jean-Jacques Rousseau',['John Locke','Voltaire','Montesquieu'],'It opens: "Man is born free, and everywhere he is in chains."'],
@@ -1100,7 +1347,72 @@ check:[
 ['What is the largest structure made by living things?','The Great Barrier Reef',['The Amazon rainforest','The Great Wall of China','Mount Everest'],'It is built by coral animals.'],
 ['What does Mosi-oa-Tunya, the local name for Victoria Falls, mean?','The smoke that thunders',['The great water','The white river','The edge of the world'],'Its spray can be seen 50 km away.'],
 ['Which is the oldest known monumental site?','Göbekli Tepe',['Stonehenge','The Great Pyramid','Angkor Wat'],'Built around 11,500 years ago.'],
-['What is the tallest building in the world today?','The Burj Khalifa',['The Eiffel Tower','The Empire State Building','The Great Pyramid'],'828 m, in Dubai.']]}],
+['What is the tallest building in the world today?','The Burj Khalifa',['The Eiffel Tower','The Empire State Building','The Great Pyramid'],'828 m, in Dubai.']]},
+{id:'wonders-4',title:'A city cut from red rock',see:'In Wonders, open Wonders on the globe, choose New Seven and tap Petra.',steps:[
+['A slit of sky between cliffs','Visitors reach Petra through the Siq, a narrow gorge. The walls open and a carved stone front, the Khaznah, appears in rose-red sandstone.'],
+['A tomb, not a treasury','The Khaznah means the Treasury, from a later story that treasure was hidden there. It is a large tomb. Nearby, Al-Dayr, the Monastery, is another unfinished tomb cut into the cliff.'],
+['Traders who stored the rain','Nabataean traders made Petra their capital and grew rich on routes linking Arabia, Egypt and the Mediterranean. Dams, cisterns and channels caught scarce rain for a city of thousands.'],
+['Lost to the West, not to everyone','Changing trade routes and a damaging earthquake in 551 emptied much of the city. Local people still knew the place. The Swiss traveller Johann Ludwig Burckhardt reached it in 1812.'],
+['Water that can still arrive too fast','Flash floods can still race through the Siq after heavy rain. The gorge that hides the Treasury is also a channel, so the same narrow path that protects the city can suddenly fill with water.']
+],
+check:[
+['How do most visitors first enter Petra?','Through the Siq, a narrow gorge',['By boat across a harbour','Through a tunnel under the sea','Across an open desert with no cliffs'],'The gorge opens onto the carved front called the Khaznah.'],
+['What is the Khaznah?','A large tomb, later nicknamed the Treasury',['A Nabataean royal palace still in use','A Roman theatre built of imported marble','A Christian church finished in 1812'],'The treasury story came later.'],
+['Who made Petra their capital?','The Nabataeans',['The Romans, from the start','The Crusaders','The Swiss traveller Burckhardt'],'They grew rich on long-distance trade and stored rain in cisterns.'],
+['Who reached Petra in 1812 and brought it to wider European notice?','Johann Ludwig Burckhardt',['Lady Hester Stanhope','Richard Francis Burton','T. E. Lawrence'],'Local people had not forgotten the city.']
+]},
+{id:'wonders-5',title:'An army under a farmer’s field',see:'In Wonders, open Wonders on the globe, choose More wonders and tap Terracotta Army.',steps:[
+['A well that struck clay soldiers','In 1974 farmers digging a well near Xi’an hit fragments of life-size clay figures. Archaeologists then found pits of soldiers, horses and chariots.'],
+['Guards for a dead emperor','The figures belong to the tomb of Qin Shi Huang, the first emperor of a unified China. About 8,000 life-size soldiers and horses were made to accompany him after his death.'],
+['Faces that are not copies','The figures were assembled from fired parts, then given individual faces, hair and armour. They stand in ranks and face east, toward lands of the emperor’s old enemies.'],
+['A tomb that is still closed','The emperor’s burial mound itself has not been opened. UNESCO notes that thousands of statues may still lie underground around the complex.'],
+['What the unopened mound still hides','The historian Sima Qian wrote that mercury inside the tomb copied the empire’s rivers. Modern measurements found raised mercury around the mound. The chamber itself is still unopened.']
+],
+check:[
+['How was the Terracotta Army found?','Farmers digging a well hit clay figures in 1974',['Divers found them in a flooded tomb','A satellite spotted them from space','They had always stood in an open museum'],'The find was near Xi’an, beside the First Emperor’s tomb.'],
+['Whose tomb do the figures guard?','Qin Shi Huang, the first emperor of a unified China',['The Ming emperor Yongle','Kublai Khan','Sun Yat-sen'],'He unified China in 221 BC.'],
+['About how many life-size soldiers and horses were made?','About 8,000',['About 80','About 800','About 80,000'],'Many more may still be buried.'],
+['What is still true of the emperor’s burial mound?','It has not been opened',['It was emptied in 1974','It was moved to Beijing','It never existed'],'Excavation has focused on the pits around it.']
+]},
+{id:'wonders-6',title:'Houses of stone without mortar',see:'In Wonders, open Wonders on the globe, choose More wonders and tap Great Zimbabwe.',steps:[
+['A curving wall of fitted granite','At Great Zimbabwe, granite blocks sit one on another with no mortar. The outer wall of the Great Enclosure rises to about 11 metres.'],
+['A trading city of the Shona','From the 11th to the 15th centuries the city was the heart of a Shona trading world. Cattle, crops and gold sent toward the Indian Ocean coast supported thousands of people.'],
+['Three parts of one city','The Hill Complex is thought to have been the religious centre. The Great Enclosure is the largest single ancient structure in sub-Saharan Africa. The valley holds mounds of older earthen houses.'],
+['A wrong story that lasted too long','Some late-19th-century visitors claimed outsiders must have built the walls. Later digs, including work by Gertrude Caton-Thompson in 1929, showed the builders were African.'],
+['A bird that left the ruins','Soapstone birds found in the ruins became the Zimbabwe Bird, now a national emblem. The country’s name itself comes from a Shona phrase for stone houses.']
+],
+check:[
+['How were the main stone walls at Great Zimbabwe built?','With fitted granite blocks and no mortar',['With poured concrete','With mud bricks only','With timber frames and glass'],'The Great Enclosure wall reaches about 11 metres.'],
+['Who built Great Zimbabwe?','Ancestors of the Shona people',['Phoenician traders','Roman engineers','Portuguese settlers'],'Later archaeology confirmed an African origin.'],
+['What does the name zimbabwe mean in Shona?','Stone houses',['Gold river','Hill of kings','Market of cattle'],'The modern country takes its name from the site.'],
+['When was the city largely abandoned?','In the 15th century',['In the 5th century','In 1812','In 1974'],'It had flourished from the 11th century.']
+]},
+{id:'wonders-7',title:'Walking a stone mountain',see:'In Wonders, open Wonders on the globe, choose More wonders and tap Borobudur.',steps:[
+['Stairs that turn you clockwise','At Borobudur in central Java, pilgrims start on the eastern stair and walk clockwise, level after level, before they reach the top.'],
+['Nine levels around a hill','The Sailendra dynasty built it between about 778 and 850. Square terraces rise to round ones, nine sections in all, with a large stupa at the centre.'],
+['Carvings that climb with you','Lower reliefs show everyday desire. Middle galleries tell scenes from the Buddha’s life. Higher up, decoration thins, and 72 bell-shaped stupas hold Buddha figures behind pierced stone.'],
+['Buried, then cleared','From about the year 1000 the monument lay under ash and plants. Thomas Stamford Raffles brought it to wider notice in 1814. Later teams restored the stone terraces.'],
+['A walk that is still a ceremony','Once a year, at the full moon of Vesak, monks still walk in procession to Borobudur. The building is a path as much as a monument: you understand it by circling and climbing.']
+],
+check:[
+['How do pilgrims traditionally move around Borobudur?','Clockwise, climbing level by level',['Anticlockwise, starting at the top','Straight up a single central shaft','Only by boat around a moat'],'They begin at the eastern stairway.'],
+['Who built Borobudur?','The Sailendra dynasty',['The Mughal emperors','The Khmer kings','Dutch archaeologists'],'Construction ran from about 778 to 850.'],
+['What happened to Borobudur around the year 1000?','It was buried under ash and later overgrown',['It was moved to Yogyakarta','It was rebuilt as a mosque','It was pulled down for its stone'],'Raffles helped bring it to wider notice in 1814.'],
+['What stands on the upper round terraces?','72 bell-shaped stupas, many holding a Buddha figure',['72 wooden houses for monks','A single gold dome','Four Greek-style columns'],'The upper level is plainer than the carved galleries below.']
+]},
+{id:'wonders-8',title:'Sails on Bennelong Point',see:'In Wonders, open Wonders on the globe, choose More wonders and tap Sydney Opera House.',steps:[
+['White shells above the harbour','On Bennelong Point, east of the Harbour Bridge, a row of pale shells rises from a wide podium. From the water they look like sails, though they are tiled concrete.'],
+['A competition won in 1957','Danish architect Jørn Utzon won an international contest in 1957. Building began in 1959. The shells were far harder to engineer than the drawings suggested.'],
+['An architect who left early','Costs and disputes grew. Utzon resigned in 1966. Other architects and the engineers Ove Arup and Partners finished the building, which opened in 1973.'],
+['More than one hall','The largest room is the Concert Hall. Opera and dance use the theatre later named for Joan Sutherland. Smaller theatres and an outdoor forecourt host other performances.'],
+['A point named before the sails','Bennelong Point is named for Bennelong, an Aboriginal man who acted as a go-between in the early years of British settlement. The shells sit on a place that still remembers him.']
+],
+check:[
+['Where does the Sydney Opera House stand?','On Bennelong Point, on Sydney Harbour',['On the western shore of Sydney Harbour','On the northern headland opposite the city','Beside Circular Quay, west of the Harbour Bridge'],'It is just east of the Sydney Harbour Bridge.'],
+['Who designed the Opera House?','Jørn Utzon',['Gustave Eiffel','Frank Lloyd Wright','Joan Sutherland'],'He won the competition in 1957.'],
+['When was the Opera House completed?','1973',['1957','1966','2007'],'Utzon had resigned in 1966, and others finished the work.'],
+['What are the famous roof shells made of?','Tiled precast concrete',['Stretched white canvas','Solid marble blocks','Sheets of plain glass only'],'From the harbour they look like sails.']
+]}],
 more:[
 ['Where was the Statue of Zeus?','Olympia, Greece',['Athens','Rome','Alexandria'],'Home of the ancient Olympic Games.'],
 ['Who made the Statue of Zeus at Olympia?','Phidias',['Michelangelo','Chares of Lindos','Praxiteles'],'Phidias also oversaw the Parthenon sculptures.'],
@@ -1147,7 +1459,72 @@ check:[
 ['Which column has a capital carved with leaves?','Corinthian',['Doric','Ionic','Tuscan'],'Acanthus leaves.'],
 ['What is the top central stone of an arch called?','The keystone',['The capital','The cornice','The pier'],'It locks the other stones in place.'],
 ['What does a flying buttress do?','Carries the roof’s push outside the walls',['Holds up a bell','Brings water to the roof','Decorates the doorway'],'So the walls can be filled with glass.'],
-['What is the complementary colour of blue on the painter’s wheel?','Orange',['Green','Violet','Red'],'They sit opposite each other.']]}],
+['What is the complementary colour of blue on the painter’s wheel?','Orange',['Green','Violet','Red'],'They sit opposite each other.']]},
+{id:'art-4',title:'A wave that dwarfs a mountain',see:'In Art & Architecture, open Artists through time and tap Katsushika Hokusai.',steps:[
+['Three boats under a claw of water','In Hokusai’s print, three narrow boats ride a trough. A huge blue wave curls over them, its foam breaking into fingers that look like claws.'],
+['A mountain made small','Mount Fuji sits low in the hollow of the wave, snow on its peak. The highest mountain in Japan looks tiny beside the water, which is the joke and the shock of the picture.'],
+['One sheet from a long series','The print belongs to Thirty-six Views of Mount Fuji, made around 1830 to 1832. Hokusai was a master of ukiyo-e, woodblock pictures of the floating world of everyday life.'],
+['Carved wood, printed colour','A woodblock print is cut into blocks, one for each colour, then printed onto paper. Many impressions can be pulled from the same blocks, so the image could travel widely.'],
+['A small sheet you may already know','The original print is only about the size of a large book page. You may still meet the wave on a bag, a mug or a poster, far from the harbour at Kanagawa.']
+],
+check:[
+['What threatens the boats in Hokusai’s famous print?','A huge curling wave',['A volcanic eruption','A fleet of warships','A falling mountain'],'The foam breaks into claw-like fingers.'],
+['What sits small in the hollow of the wave?','Mount Fuji',['Edo Castle','A lighthouse','The moon'],'Japan’s highest mountain is dwarfed by the water.'],
+['What kind of picture is The Great Wave?','A Japanese woodblock print',['An oil painting on canvas','A marble sculpture','A stained-glass window'],'It comes from the series Thirty-six Views of Mount Fuji.'],
+['Why could a woodblock image spread widely?','Many impressions can be printed from the same blocks',['Each sheet had to be painted by hand from scratch','Only one copy was ever allowed','The blocks could not be reused'],'Carved blocks made repeated printing possible.']
+]},
+{id:'art-5',title:'Walls that speak in pattern',see:'In Art & Architecture, open Building styles and read the Islamic card.',steps:[
+['A courtyard where water holds the sky','At the Alhambra in Granada, courtyards hold still pools. Arches, carved plaster and tile repeat across the walls until the surfaces seem to have no empty patch.'],
+['Pattern, writing and plants','Islamic art often prefers geometry, plant-like arabesques and calligraphy to pictures of living beings. UNESCO describes the Alhambra’s decoration as geometry, writing and vegetable ornament.'],
+['A rule with exceptions','The dislike of figural images comes mainly from later religious tradition, not from a single line of the Qur’an. Persian and Mughal painters did make pictures of people, especially in books.'],
+['A palace city on a hill','The Alhambra was the palace city of the Nasrid rulers in the 13th and 14th centuries. Water channels and gardens were part of the design, not an extra added later.'],
+['Looking for the repeat','Once you notice a star or an interlocking tile, the same geometry turns up on mosque lamps, carpets and book covers. The pattern is meant to be followed, not finished.']
+],
+check:[
+['What often covers walls in Islamic buildings such as the Alhambra?','Geometry, plant ornament and calligraphy',['Only portraits of the rulers','Blank plaster with no decoration','Greek statues in every niche'],'UNESCO describes geometry, writing and vegetable ornament at the Alhambra.'],
+['Where does the caution about picturing living beings mainly come from?','Later religious tradition, not one Qur’an verse',['A law passed by the Nasrid court in Granada only','A rule invented by European museums','A ban on all writing'],'Figural painting still appeared, especially in Persian and Mughal books.'],
+['Who ruled from the Alhambra in its great palace years?','The Nasrid dynasty',['The Mughal emperors','The Ottoman sultans in Istanbul','Roman governors'],'The palace city stands above Granada.'],
+['What role does water play at the Alhambra?','Pools and channels are part of the design',['Water was kept out of every courtyard','The palace had no gardens','Fountains were added only in the 1900s'],'UNESCO notes the aesthetic use of water and vegetation.']
+]},
+{id:'art-6',title:'Two selves on one bench',see:'In Art & Architecture, open Artists through time and tap Frida Kahlo.',steps:[
+['Two women, one face','In The Two Fridas, painted in 1939, two versions of Kahlo sit side by side on a bench. A stormy sky hangs behind them, and their hands are joined.'],
+['Different clothes, open hearts','One wears a white European-style dress. The other wears a Tehuana dress. Both hearts are painted open, and a thin vein runs between the two figures.'],
+['A painter of her own face','Kahlo made many self-portraits about identity, the body and pain. A bus crash in 1925 left her with lifelong injuries. She began painting while she recovered in bed.'],
+['Not only a private diary','She lived and worked in Mexico, married the muralist Diego Rivera, and later taught painting. She rejected the label Surrealist, even though others often used it.'],
+['A double portrait you can test','Next time you see a self-portrait, ask what the painter chose to show twice, and what the clothes or setting add. Kahlo made that question impossible to miss.']
+],
+check:[
+['What does The Two Fridas show?','Two versions of Kahlo seated together',['Kahlo painting Diego Rivera','A crowded market in Mexico City','A single figure with no background'],'The painting dates from 1939.'],
+['How do the two figures differ most clearly?','They wear different dresses',['One is a child and one is old','One is painted in black and white','Only one has a face'],'One wears European-style dress; the other wears Tehuana dress.'],
+['What happened to Kahlo in 1925?','A bus crash left her seriously injured',['She moved permanently to Paris','She stopped painting','She married Diego Rivera for the first time'],'She began to paint while recovering.'],
+['How did Kahlo regard the label Surrealist?','She rejected it',['She founded the Surrealist group','She said it was her only subject','She never heard the word'],'Others still often placed her work under that name.']
+]},
+{id:'art-7',title:'Travellers under a cliff',see:'In Art & Architecture, open Artists through time and tap Fan Kuan.',steps:[
+['A mule train at the foot of a wall of rock','In Travellers among Mountains and Streams, a line of pack animals comes along a path. Above them a sheer mountain fills most of the tall silk scroll.'],
+['People kept deliberately small','The travellers, trees and a temple roof are clear, yet they sit low. The mountain dominates, so the journey feels tiny beside the land.'],
+['Ink, silk and raindrop strokes','Fan Kuan worked in the Northern Song period. He outlined the slopes with jagged strokes and filled them with short dabs that the National Palace Museum compares to raindrops.'],
+['Nature as the teacher','Museum notes say he left earlier models and went into the mountains to watch weather and seasons. The painting treats the landscape as the main subject, not a backdrop.'],
+['A name hidden in the leaves','To the right of the mule train, among the leaves, the painter’s signature is tucked away. Finding it is a reminder that the human mark in this picture is meant to stay small.']
+],
+check:[
+['What comes along the path in Fan Kuan’s painting?','A mule train',['A line of warships','A royal procession of elephants','A row of city gates'],'The animals sit at the foot of a towering cliff.'],
+['What dominates Travellers among Mountains and Streams?','A huge central mountain',['A crowded market','A portrait of the emperor','An empty sky with no land'],'The travellers are kept small on purpose.'],
+['On what did Fan Kuan paint this scroll?','Silk',['A wooden panel','A cave wall','Canvas stretched like a European oil'],'The work is ink and light colour on silk.'],
+['Where is Fan Kuan’s signature placed?','Among the leaves, near the mule train',['Across the top of the mountain','On the back of a later frame only','In the middle of the waterfall'],'The National Palace Museum notes it there.']
+]},
+{id:'art-8',title:'Cloth made from bottle caps',see:'In Art & Architecture, open Artists through time and tap El Anatsui.',steps:[
+['A metal sheet that hangs like cloth','El Anatsui’s large hangings glitter like fabric, yet they are built from flattened bottle caps joined with copper wire. The surface can slouch, fold and ripple.'],
+['Scrap with a long history','In 1998 he found a bag of discarded drink caps near Nsukka in Nigeria. He linked the caps to alcohol as a trade good in colonial Africa and the slave trade.'],
+['Many hands, one flexible work','Assistants cut, pound and stitch sections that are later joined. The method has been compared with West African strip weaving, where narrow bands are sewn into a wider cloth.'],
+['Hung differently each time','Museums often decide the final drape. The British Museum holds Man’s Cloth and Woman’s Cloth, early metal works of this kind. The same hanging can look new in another room.'],
+['Rubbish that still carries a story','Next time you drop a bottle top, notice the colour and the brand stamp. Anatsui’s hangings ask what discarded trade goods still say about who made, sold and drank what was inside.']
+],
+check:[
+['What are El Anatsui’s best-known hangings made from?','Flattened bottle caps joined with copper wire',['Carved marble blocks','Woven silk only','Sheets of clear glass'],'The metal can fold and ripple like cloth.'],
+['Where did Anatsui find the bag of caps that started this work?','Near Nsukka, Nigeria, in 1998',['On a beach in Ghana in 1944','In a Venice palace in 1990','Inside the British Museum'],'He has worked for many years in Nsukka.'],
+['Why can one hanging look different in each museum?','The final drape is often left to the installers',['The caps melt and are recast on site','Each museum repaints the metal','The work is a flat painting that cannot fold'],'Anatsui has left installation open to the host.'],
+['What craft is his joining method often compared with?','West African strip weaving',['Greek marble carving','Japanese woodblock printing','European oil painting'],'Narrow bands are joined into a wider cloth.']
+]}],
 more:[
 ['Who painted Girl with a Pearl Earring?','Johannes Vermeer',['Rembrandt','Jan van Eyck','Frans Hals'],'Around 1665.'],
 ['Who painted The Scream?','Edvard Munch',['Vincent van Gogh','Wassily Kandinsky','Francisco Goya'],'In 1893.'],
@@ -1194,7 +1571,72 @@ check:[
 ['Who wrote the Ninth Symphony while completely deaf?','Ludwig van Beethoven',['Mozart','Bach','Haydn'],'It ends with the Ode to Joy.'],
 ['Which Baroque composer wrote The Four Seasons?','Antonio Vivaldi',['Bach','Handel','Monteverdi'],'Four violin concertos from 1725.'],
 ['Where did hip hop begin?','The Bronx, New York',['Kingston, Jamaica','Los Angeles','London'],'At a block party in 1973.'],
-['Who is called the father of the symphony?','Joseph Haydn',['Mozart','Beethoven','Brahms'],'He wrote 104 symphonies.']]}],
+['Who is called the father of the symphony?','Joseph Haydn',['Mozart','Beethoven','Brahms'],'He wrote 104 symphonies.']]},
+{id:'music-4',title:'Five notes, no clash',see:'In Music, open Keyboard: scales and chords, choose Major pentatonic, and play it.',steps:[
+['Only the black keys','Play every black key from one end of a short stretch of piano and skip the white keys. You get a five-note ladder. Nothing in that set sits a harsh semitone from its neighbour.'],
+['A scale with five steps','A pentatonic scale has five different notes before the pattern repeats. The common form has no semitones. Britannica notes that five-note scales appear, in different shapes, in most of the world’s music.'],
+['Not one single folk tune','Versions turn up in East and Southeast Asian music, including the Javanese slendro scale, in many African and Native American traditions, and in European folk songs. The notes are not always the same five.'],
+['Why guitarists like it','Because neighbouring notes are a step or more apart, a player can wander through the scale and rarely hit a sour clash. Rock and blues often lean on a minor pentatonic for that reason.'],
+['A tune hiding in the black keys','Next time you pass a piano, try only the black keys. Many people can invent a short phrase at once, because the gaps leave fewer ways to go badly wrong.']
+],
+check:[
+['How many different notes does a pentatonic scale use before it repeats?','Five',['Seven','Twelve','Three'],'Penta means five.'],
+['What is special about the common pentatonic form?','It has no semitone steps',['It uses only white keys','It has no repeating octave','It can be played only on drums'],'The gaps are whole steps or wider.'],
+['Where do pentatonic scales appear?','In many musical traditions around the world',['Only in European classical music','Only on the piano','Only in one Javanese village'],'They take different shapes in different places.'],
+['Why can a beginner often invent a phrase on the black keys?','The notes sit far enough apart that clashes are rarer',['Black keys play only one pitch','The piano ignores black keys','Every black key is the same note'],'A major pentatonic uses those five notes.']
+]},
+{id:'music-5',title:'A raga is not just a scale',see:'In Music, open Instruments and tap Sitar, then Musicians through time and tap Ravi Shankar.',steps:[
+['A long neck and a round gourd','A sitar has a long wooden neck, a round body often made from a gourd, and metal strings. Some strings are plucked for the melody. Others, under the frets, ring in sympathy.'],
+['More than a list of notes','A raga is a melodic framework. It uses a set of notes, preferred paths between them, and typical motifs. The player aims to build a mood, not just to run up and down a scale.'],
+['Time, season and a long performance','In North India, ragas have traditional links with times of day or seasons. Many concert players now treat those links lightly. A raga performance often lasts half an hour or more.'],
+['A player who carried it abroad','Ravi Shankar studied sitar with Allauddin Khan and became the best-known player of North Indian classical music outside India. George Harrison later took lessons from him.'],
+['Listening for the return','In a raga, notice a short motif that keeps coming back in new shapes. The pleasure is less a finished tune than hearing one idea turn, pause and return.']
+],
+check:[
+['What is a raga?','A melodic framework for improvisation and composition',['A type of Indian drum','A written symphony in four movements','A dance step'],'It uses a set of notes, paths and motifs to create a mood.'],
+['What rings under the frets of a sitar?','Sympathetic strings',['Piano hammers','A second set of drumheads','Only the player’s voice'],'They vibrate along with the plucked melody strings.'],
+['How long does a raga performance typically last?','Half an hour or more',['About five minutes','About ten minutes','Less than a short folk song'],'It may be improvised, or mix improvisation with a memorised piece.'],
+['Who taught George Harrison the sitar?','Ravi Shankar',['Allauddin Khan','Yehudi Menuhin','Anoushka Shankar'],'Shankar helped bring Hindustani classical music to wider Western audiences.']
+]},
+{id:'music-6',title:'Twenty-one strings and a family of stories',see:'In Music, open Instruments and tap Kora.',steps:[
+['A gourd standing on the ground','The kora is a West African harp-lute. A long wooden neck runs through a calabash covered with skin. The player sits, rests the instrument upright, and plucks with thumbs and forefingers.'],
+['Strings on two sides of a bridge','Twenty-one strings pass over a notched bridge, usually 10 on one side and 11 on the other. Leather rings on the neck are slid to tune them.'],
+['Players who keep the record','Griots, also called jeli or jali, are hereditary musician-historians in parts of West Africa. Many play the kora while they recite genealogies, histories and praise.'],
+['Where the playing is strong','The Gambia River valley is one centre of kora playing. The instrument is tied to Mande musical life, and its exact origin is still discussed.'],
+['A name that is not the local one','Outsiders say griot. Many players use jeli or jali. Listening for the local name is a small way to hear the tradition from inside, not only from a tourist label.']
+],
+check:[
+['What kind of instrument is the kora?','A West African harp-lute',['A pair of hand drums','A bamboo flute','A steel oil drum'],'Its body is a gourd with a long neck.'],
+['How many strings does a kora usually have?','21',['6','12','88'],'They pass over a notched bridge.'],
+['What is a griot’s traditional role?','To keep genealogies, histories and praise songs',['To tune pianos in concert halls','To conduct European orchestras','To carve wooden masks only'],'Many griots play the kora.'],
+['What do many kora players call themselves?','Jeli or jali',['Griot, and never another name','Ngoni player only','Ashanti court drummer'],'Griot is the name more often used by outsiders.']
+]},
+{id:'music-7',title:'A drone that does not stop',see:'In Music, open Instruments and tap Didgeridoo.',steps:[
+['A wooden tube resting on the ground','The instrument widely called a didgeridoo is a straight tube, often eucalyptus. The far end sits on the ground. The player buzzes the lips, much as a brass player does.'],
+['Made hollow by insects or fire','In northern Australia, makers use logs hollowed by termites or fire, then add a wax or resin mouthpiece. Earlier instruments in some regions were bamboo.'],
+['Breathing in while the sound goes on','Circular breathing lets the player store air in the cheeks, blow that air out, and snatch a breath through the nose. The drone can continue without a gap.'],
+['Many names, and rules about playing','Didgeridoo is not an Aboriginal word. Yolngu speakers in north-east Arnhem Land call their instrument a yidaki. AIATSIS notes that, in tradition, the instrument is played by men.'],
+['Listen for the rhythm inside one note','The pitch may stay almost the same, yet the tone pulses as the player breathes, hums and changes the mouth. The music lives in that moving colour, not in a run of different notes.']
+],
+check:[
+['How is the sound of a didgeridoo first made?','By buzzing the lips into the tube',['By plucking 21 strings','By hitting a stretched skin with sticks','By blowing across a flute hole only'],'The method is close to a brass instrument.'],
+['What lets a player keep the drone going?','Circular breathing',['Changing to a new tube every second','Using a piano pedal','Stopping to retune'],'Air stored in the cheeks covers the moment of breathing in.'],
+['What do Yolngu speakers call their instrument?','A yidaki',['A didgeridoo, which is the Yolngu word','A coolamon','A clapstick'],'Didgeridoo is not an Aboriginal word.'],
+['Who traditionally plays the didgeridoo, according to AIATSIS?','Men',['Only women','Only children','Anyone, with no cultural rules'],'Women may help harvest and make instruments.']
+]},
+{id:'music-8',title:'An oil drum that can play a tune',see:'In Music, open Instruments and tap Steelpan.',steps:[
+['A dented metal face','A steelpan is made from the end of a metal drum. The face is sunk and hammered into separate dents. Each dent sounds a different pitch when struck with a rubber-tipped stick.'],
+['From banned drums to bamboo','In Trinidad, officials restricted drums and other instruments at Carnival. Players turned to tamboo bamboo, lengths of bamboo stamped on the ground, before metal took over.'],
+['A shared invention','Pans grew in Trinidad and Tobago from leftover oil drums. Several players shaped the instrument. Trinidad’s national library says it was first made around 1939.'],
+['A band, not one pot','A steelband uses pans of different sizes, from high tenor pans that carry the tune to deep bass pans. An engine room of irons and shakers keeps the time.'],
+['Carnival still sets the test','Each year before Carnival, bands compete at Panorama. The instrument that began as street experiment is now the national instrument of Trinidad and Tobago.']
+],
+check:[
+['What is a steelpan made from?','The hammered end of a metal drum',['A hollow gourd with 21 strings','A eucalyptus tube','A wooden box with piano keys'],'Each dent is tuned to a pitch.'],
+['What did Carnival players use after drums were restricted?','Tamboo bamboo',['Church bells only','Imported brass bands','Wooden violins'],'Bamboo lengths were stamped on the ground.'],
+['Where was the steelpan invented?','Trinidad and Tobago',['Trinidad alone, with no link to Tobago','Japan','Scotland'],'It developed from oil drums in the 20th century.'],
+['What is Panorama?','A steelband competition held before Carnival',['A type of kora tuning','A raga for morning','A pentatonic scale'],'It has been held since 1963.']
+]}],
 more:[
 ['Which instrument does the orchestra tune to?','The oboe',['The violin','The piano','The trumpet'],'It plays an A.'],
 ['Which family does the saxophone belong to?','Woodwind',['Brass','Strings','Percussion'],'It uses a reed, even though it is made of brass.'],
@@ -1244,7 +1686,72 @@ check:[
 ['Which work is often called the world’s first novel?','The Tale of Genji',['Don Quixote','The Odyssey','Pride and Prejudice'],'Written around 1010.'],
 ['Who is the hero of the Odyssey?','Odysseus',['Achilles','Hector','Aeneas'],'He sails home from the Trojan War.'],
 ['How many sonnets did Shakespeare write?','154',['14','39','400'],'And about 39 plays.'],
-['Who wrote Pride and Prejudice?','Jane Austen',['Charlotte Brontë','George Eliot','Mary Shelley'],'Published in 1813.']]}],
+['Who wrote Pride and Prejudice?','Jane Austen',['Charlotte Brontë','George Eliot','Mary Shelley'],'Published in 1813.']]},
+{id:'literature-4',title:'A king who cannot get home',see:'In Literature & Poetry, open Pop-up books and choose The Odyssey.',steps:[
+['A hall full of unwanted guests','Suitors eat and drink in Odysseus’s house on Ithaca. His wife Penelope waits, while their son Telemachus leaves to ask for news of a father gone for years.'],
+['Home, after a long war','The Odyssey, traditionally given to Homer, follows Odysseus after the Trojan War. He wanders for ten years, though the poem’s own action covers only the closing weeks.'],
+['A story told out of order','The poem does not open at Troy. It starts near the end. Later, among the Phaeacians, Odysseus tells of the Cyclops, Circe, the dead, and the monsters Scylla and Charybdis.'],
+['Guests, hosts and the way home','Greek custom treated hospitality, xenia, as a duty under Zeus. The Cyclops eats his guests. The suitors abuse the host’s house. Getting home, nostos, is the poem’s other great test.'],
+['A bed that cannot be moved','Penelope tests the stranger by asking that their bed be moved. Odysseus knows he built it around a living olive tree, so it cannot shift. That private fact, not a boast, proves who he is.']
+],
+check:[
+['Who is trying to sail home in the Odyssey?','Odysseus, king of Ithaca',['Achilles','Hector','Agamemnon'],'The poem follows him after the Trojan War.'],
+['How does the Odyssey begin its telling?','Near the end, with earlier wanderings told later',['At the first day of the Trojan War','With the funeral of Odysseus','In a letter written by Penelope'],'Odysseus later recounts his wanderings to the Phaeacians.'],
+['What does xenia mean in the poem?','The duty of hospitality between host and guest',['A sacrifice owed only to Poseidon','The right to rule Ithaca','A ritual of burial at sea'],'The Cyclops and the suitors both break that duty.'],
+['How does Odysseus prove himself to Penelope?','He knows their bed was built around a living olive tree',['He shows a letter carried from Troy','He strings the great bow in the contest','His dog recognises him at the gate'],'The dog and a nurse recognise him. Penelope asks about the bed.']
+]},
+{id:'literature-5',title:'A prince seen from behind a screen',see:'In Literature & Poetry, open Pop-up books and choose The Tale of Genji.',steps:[
+['Corridors, sleeves and overheard talk','The Tale of Genji follows court life in Heian Japan: visits, letters, music, and feelings noticed from behind screens. Rank and seasonal dress can matter as much as open speech.'],
+['A book written in Japanese','Murasaki Shikibu, a lady at the imperial court, wrote it at the start of the 11th century. Chinese was the court’s scholarly language, and Japanese prose by women was often taken less seriously.'],
+['Often called the first novel','Genji is generally considered the world’s first novel. It runs to 54 chapters and weaves prose with hundreds of short court poems. That label is a widely shared judgement, not a date.'],
+['Love, then a darker weather','Much of the book follows Genji’s attachments and the women around him. As it goes on, the tone darkens, in keeping with a Buddhist sense that worldly beauty does not last.'],
+['Reading the unsaid','In Genji, a poem tucked into a letter can say what a speaker will not say aloud. Watching what is left unsaid is part of how the court, and the book, works.']
+],
+check:[
+['Who wrote The Tale of Genji?','Murasaki Shikibu',['Sei Shōnagon','Izumi Shikibu','Lady Sarashina'],'She was a lady in attendance at the Heian court.'],
+['In what language did Murasaki write Genji?','Japanese',['Chinese','Sanskrit','Korean'],'Chinese was the court’s scholarly language.'],
+['How many chapters does The Tale of Genji have?','54',['12','24','100'],'The story follows Genji and then his legacy.'],
+['Why is Genji often called the world’s first novel?','It is a long work of imaginative prose about private lives',['It was the first book printed in Japan','It is a collection of court laws','It was written by the emperor'],'The label is a common judgement, not a simple date.']
+]},
+{id:'literature-6',title:'Windmills that look like giants',see:'In Literature & Poetry, open Pop-up books and choose Don Quixote.',steps:[
+['An old horse and a homemade quest','Alonso Quixano, a minor gentleman of La Mancha, reads so many tales of knights that he renames himself Don Quixote. He rides out on an old horse, Rocinante.'],
+['A squire who sees the ordinary world','Sancho Panza, a practical neighbour, rides with him. Where Quixote sees giants, castles and enchantment, Sancho often sees inns, flocks and windmills.'],
+['The famous charge','In one episode Quixote attacks windmills, taking them for giants. The phrase tilting at windmills now means fighting enemies that are not really there.'],
+['Two parts, ten years apart','Miguel de Cervantes published the first part in 1605 and the second in 1615. The book began as a parody of chivalric romance and is often called an early modern novel.'],
+['A word from a mistaken knight','Quixotic now describes an idealistic chase that ignores practical odds. The joke in the novel is sharper: the knight can be ridiculous and still, at times, generous and brave.']
+],
+check:[
+['Who wrote Don Quixote?','Miguel de Cervantes',['Lope de Vega','Francisco de Quevedo','Garcilaso de la Vega'],'Part 1 appeared in 1605 and Part 2 in 1615.'],
+['Who is Don Quixote’s squire?','Sancho Panza',['Rocinante','Cardenio','The priest from his village'],'Sancho often sees the plain facts Quixote misses.'],
+['What does Don Quixote attack, thinking they are giants?','Windmills',['A flock of sheep','A group of monks','The walls of an inn'],'He later mistakes sheep for armies and an inn for a castle.'],
+['What does quixotic mean?','Idealistic in a way that ignores practical odds',['Skilled with a sword','Careful with money','Devoted to a squire'],'The word comes from the knight’s name.']
+]},
+{id:'literature-7',title:'A village that meets a new power',see:'In Literature & Poetry, open Pop-up books and choose Things Fall Apart.',steps:[
+['A wrestler with a famous temper','Things Fall Apart opens in Umuofia, an Igbo community. Okonkwo is a respected farmer and wrestling champion, proud, quick-tempered, and ashamed of his father’s easygoing life.'],
+['Rules, titles and family duties','Chinua Achebe shows a society with its own courts, festivals, kinship duties and religious obligations. The novel treats the village as a complex world, neither a paradise nor a blank.'],
+['Exile, then return','After he accidentally kills a clansman, Okonkwo is exiled for seven years. On his return, missionaries and a colonial government have entered the district, and some of his people have joined the new church.'],
+['A book written to answer other books','Achebe published the novel in 1958. He wrote it because earlier European books about Africa had treated African people as scenery, without complex speech or inner lives.'],
+['Whose story gets the last page','The novel ends with a colonial official planning a short paragraph about Okonkwo for a book on British rule. The clash of those two tellings is what the last pages leave with you.']
+],
+check:[
+['Who wrote Things Fall Apart?','Chinua Achebe',['Wole Soyinka','Ngũgĩ wa Thiong’o','Amos Tutuola'],'It was published in 1958.'],
+['Who is the central figure of the novel?','Okonkwo',['Mr Brown','Nwoye','The district commissioner'],'He is a leader in the Igbo village of Umuofia.'],
+['How long is Okonkwo’s exile?','Seven years',['Three years','One year','Twenty years'],'He goes to Mbanta, the village of his mother’s people.'],
+['Why did Achebe write the novel?','To answer European books that reduced African lives',['To retell a Greek epic in Nigeria','To write a guidebook for missionaries','To avoid describing village customs'],'He wanted African people shown as speakers with complex lives.']
+]},
+{id:'literature-8',title:'A town founded in a swamp',see:'In Literature & Poetry, open Pop-up books and choose One Hundred Years of Solitude.',steps:[
+['Ice shown as a wonder','One Hundred Years of Solitude follows the Buendías in Macondo, a town José Arcadio Buendía founds in a swamp. Travelling strangers bring marvels, and ice is shown to the town as a wonder.'],
+['Seven generations, one family','Gabriel García Márquez follows the Buendías across about a century. Children inherit names and tempers, so the family seems to repeat itself even as the town rises and wears out.'],
+['Magic treated as ordinary weather','In magical realism, impossible events are told in the same calm voice as daily life. In this novel a rain lasts nearly five years, and people treat it as part of the town’s history.'],
+['A private chronicle of a public century','Published in Spanish in 1967, the book became the best-known novel of the Latin American Boom. It helped bring García Márquez the Nobel Prize in Literature in 1982.'],
+['A plaza, then an argument over numbers','In December 1928, Colombian troops fired on banana strikers at Ciénaga. That people died is agreed. How many died is still disputed. The novel carries that silence into Macondo.']
+],
+check:[
+['Who wrote One Hundred Years of Solitude?','Gabriel García Márquez',['Jorge Luis Borges','Mario Vargas Llosa','Isabel Allende'],'It was published in Spanish in 1967.'],
+['What is the name of the town in the novel?','Macondo',['Umuofia','Ithaca','La Mancha'],'José Arcadio Buendía founds it in a swamp.'],
+['How many generations of the Buendía family does the novel follow?','Seven',['Two','Three','Twelve'],'Names and traits recur across the generations.'],
+['What is magical realism in this novel?','Impossible events told in the same voice as ordinary life',['A story set only in a dream','A poem written in strict rhyme','A history book with no invented scenes'],'A rain lasting nearly five years is one example.']
+]}],
 more:[
 ['Who wrote Don Quixote?','Miguel de Cervantes',['Lope de Vega','Dante Alighieri','Gabriel García Márquez'],'Published in two parts, 1605 and 1615.'],
 ['Who wrote Frankenstein?','Mary Shelley',['Bram Stoker','Emily Brontë','Jane Austen'],'She began it aged 18.'],
@@ -1296,7 +1803,72 @@ check:[
 ['Which is the oldest great story we have?','The Epic of Gilgamesh',['The Odyssey','The Ramayana','Beowulf'],'From ancient Mesopotamia.'],
 ['How did Theseus find his way out of the Labyrinth?','With a thread from Ariadne',['By following the stars','With a map from Daedalus','On a flying horse'],'He killed the Minotaur first.'],
 ['In Greek myth, why is there winter?','Demeter grieves while Persephone is in the underworld',['Zeus is angry','The sun god rests','Poseidon floods the land'],'Persephone ate pomegranate seeds there.'],
-['Anansi the spider comes from the stories of…','West Africa',['Japan','Scandinavia','Mexico'],'The Akan people of Ghana.']]}],
+['Anansi the spider comes from the stories of…','West Africa',['Japan','Scandinavia','Mexico'],'The Akan people of Ghana.']]},
+{id:'mythology-4',title:'Country that still holds a story',see:'In Mythology & Religion, open Great myths and tap The Dreaming.',steps:[
+['A hill that is more than scenery','In many Aboriginal traditions, a hill, waterhole or river is not empty landscape. Ancestral beings shaped those places, and their presence is still understood to be there.'],
+['Not one story for the whole continent','The Dreaming is an English name for this. Each language has its own word. There is no single Dreaming story, because Aboriginal peoples belong to many nations, each with its own law.'],
+['Journeys that left a map','During the Dreaming, ancestral beings travelled, and their actions made landforms, plants, animals and people. They also set down laws for living. The journeys can still be traced as songlines.'],
+['Songs that carry a route','Songlines link places across Country. Singing them can hold directions, water and obligations. Only the right people may speak for a particular Country or tell a restricted story.'],
+['A place that asks for care','Next time a lookout or a waterhole is treated as just a view, remember that for Traditional Owners it may be a living place. Asking who speaks for that Country is part of respect.']
+],
+check:[
+['What did ancestral beings do in the Dreaming?','They shaped the land and set down laws for living',['They wrote the first Australian laws in English','They arrived with the first European ships','They lived only in the sky, never on the land'],'Their presence is still understood to be in Country.'],
+['Why is there no single Dreaming story?','Aboriginal peoples belong to many nations, each with its own law',['Every community tells the same written book','The stories were all collected in one song','Only one language group kept the tradition'],'The Dreaming is an English name for many traditions.'],
+['What is a songline?','A route across Country held in song and story',['A modern highway between capital cities','A written map kept only in museums','A song with no link to any place'],'Songlines can carry directions, water and obligations.'],
+['Who may speak for a particular Country?','The people with the right to speak for that Country',['Anyone who has visited the place once','Any museum that displays a painting of it','The first person to write the story down'],'Some knowledge is restricted, not public.']
+]},
+{id:'mythology-5',title:'A hook dropped into deep water',see:'In Mythology & Religion, open Great myths and tap Māui.',steps:[
+['Brothers in a canoe, and a line gone tight','In many Polynesian tellings, Māui goes fishing with reluctant brothers. The line jerks, the canoe lurches, and what rises is not an ordinary catch but land.'],
+['A trickster who finishes the world','Māui is a culture hero across Polynesia. Stories say he brought islands up from the sea, captured the sun, lifted the sky and gave people fire. Tellings differ from island to island.'],
+['A fish that is still called land','In Māori tradition, Māui fished up the North Island. The South Island is often called Te Waka-a-Māui, Māui’s canoe. Other Māori communities keep different details of that voyage.'],
+['A sun that moved too fast','Another well-known story says the days were too short. Māui and his brothers snared the sun and slowed it, so people had longer days for work. Hawaiian tradition places a sun-snaring at Haleakalā.'],
+['Names that still sit on the map','If you see Te Waka-a-Māui used for the South Island, that name is the canoe from the fishing story. The land is being remembered as something hauled up, not only as geography.']
+],
+check:[
+['Who is Māui in Polynesian tradition?','A trickster culture hero known across the Pacific',['A king of ancient Japan','A Greek god of the sea','A sky god of the Akan'],'Stories about him differ from island to island.'],
+['What does Māui fish up in Māori tradition?','The North Island of New Zealand',['The Hawaiian island of Maui only','Australia','A golden fleece'],'Te Ara records the South Island as Māui’s canoe.'],
+['Why does Māui snare the sun?','So the days would last longer',['So night would never end','So the sea would freeze','So fire would disappear'],'In the story the sun had been moving too fast.'],
+['What does Te Waka-a-Māui mean?','Māui’s canoe',['Māui’s fishing hook','The house of the sun','The lifted sky'],'Te Ara uses it for the South Island.']
+]},
+{id:'mythology-6',title:'A spider who wanted the stories',see:'In Mythology & Religion, open Great myths and tap Anansi the spider.',steps:[
+['A small spider at the sky god’s door','Anansi, also called Ananse, is a spider trickster of the Akan peoples. In a famous tale he asks Nyame, the sky god, for the stories the god is keeping.'],
+['Tasks that look impossible','Nyame will not simply hand the stories over. Anansi is set hard captures. Versions differ, but a python, a leopard and hornets appear again and again. He wins by tricks, not strength.'],
+['Stories that change their name','When Anansi succeeds, the tales are no longer only the sky god’s. Akan speakers call such stories anansesem, spider stories. Anansi’s own name comes from the Akan word for spider.'],
+['A passenger on a forced voyage','Enslaved Akan people carried Anansi stories across the Atlantic. In Jamaica the spider is often called Anancy, and the tales were told at night in households after slavery as well.'],
+['Cunning kept as a kind of memory','Anancy stories still turn up in Jamaican storytelling. They kept a West African habit of teaching by a trickster’s mistakes, long after the voyage that carried them.']
+],
+check:[
+['Who is Anansi?','A spider trickster of Akan tradition',['A sun goddess of Japan','A Sumerian queen of heaven','A Māori canoe ancestor'],'His name is linked to the Akan word for spider.'],
+['Who holds the stories Anansi wants?','Nyame, the sky god',['Amaterasu','Inanna','Māui'],'Anansi wins them by completing hard tasks.'],
+['What are anansesem?','Spider stories in Akan tradition',['Sacred songs of the Dreaming','Japanese cave rituals','Sumerian clay tablets'],'After Anansi’s bargain, the tales take his name.'],
+['How did Anansi stories reach Jamaica?','Enslaved Akan people carried them across the Atlantic',['Japanese traders brought them in the 1600s','They were invented in London theatres','Māori voyagers left them there'],'In Jamaica the spider is often called Anancy.']
+]},
+{id:'mythology-7',title:'A cave door and a sudden laugh',see:'In Mythology & Religion, open Gods and goddesses and tap Amaterasu.',steps:[
+['Heaven gone dark','Amaterasu, the sun goddess, shuts herself in a rock cave. The Kojiki, compiled in 712, tells how the world then falls dark after the violence of her brother Susanoo.'],
+['Gods who try noise and light','The other gods gather outside. They hang a mirror and jewels, set birds crowing, and watch Ame no Uzume dance. The crowd laughs, and the racket reaches the goddess inside.'],
+['A face in the mirror','Curious, Amaterasu opens the door a little and sees a brilliant figure in the mirror. She is drawn out, a strong god pulls her clear, and a sacred rope stops her hiding again.'],
+['Light returns, and a shrine remains','With her return, the darkness lifts. Her chief shrine is Ise Jingū, where a holy mirror is kept as her symbol. The imperial family traces its descent to her.'],
+['Why a mirror can stand for the sun','The mirror in the cave story is not only a trick. At Ise it still stands for Amaterasu herself. Scholars also read the hiding as a story about eclipse or the shortest days of winter.']
+],
+check:[
+['Why does Amaterasu hide in a cave?','Because of her brother Susanoo’s violence',['Because Māui has snared the sun','Because Inanna has taken her jewels','Because the sky god has stolen her stories'],'The Kojiki places the story after Susanoo’s offences.'],
+['What helps lure Amaterasu out?','A mirror, and the laughter of the other kami',['A fishing hook and a canoe','A python, a leopard and hornets','Seven locked gates'],'She is curious about the noise and the bright figure.'],
+['Where is Amaterasu’s chief shrine?','Ise Jingū',['The Grand Shrine of Izumo only','A cave on Mount Fuji','A temple in Kyoto’s palace'],'A holy mirror there is her symbol.'],
+['When was the Kojiki compiled?','712',['512','1010','1605'],'It is one of Japan’s earliest written collections of these myths.']
+]},
+{id:'mythology-8',title:'Seven gates, and something left behind',see:'In Mythology & Religion, open Great myths and tap Inanna’s descent.',steps:[
+['A queen dressed for a dangerous visit','Inanna, queen of heaven, goes down to the underworld. She wears her crown, beads and other signs of power, and she means to enter her sister Ereshkigal’s realm.'],
+['One gate, one thing removed','At each of seven gates a piece of her finery is taken. By the last gate none of her splendour remains. The poem treats this stripping as the law of that place.'],
+['Held below, then brought back','Ereshkigal keeps Inanna among the dead. Helpers later revive her. In the Sumerian telling she cannot simply walk out: someone must remain in her place.'],
+['A substitute who did not choose the journey','Inanna’s husband Dumuzi is taken. His sister shares the term, so each spends part of the year below. The story survives on clay tablets from ancient Sumer.'],
+['A story older than many later hells','The same goddess was later called Ishtar. Readers still meet the descent because it is among the oldest written journeys to the land of the dead, and it refuses a free return.']
+],
+check:[
+['Who is Inanna in this story?','The Sumerian queen of heaven',['The Japanese sun goddess','An Akan spider trickster','The Māori fisher of islands'],'She is later identified with Ishtar.'],
+['What happens at each of the seven gates?','A piece of Inanna’s regalia is removed',['She is given a new crown','The gates stay shut for ever','Her sister returns her jewels'],'By the last gate she is powerless.'],
+['Who rules the underworld Inanna enters?','Ereshkigal',['Nyame','Susanoo','Ame no Uzume'],'Ereshkigal is Inanna’s sister.'],
+['What must happen before Inanna can leave?','Someone must remain in the underworld in her place',['She must fish an island from the sea','She must give the stories back to Nyame','She must hide in a cave until dawn'],'Dumuzi is taken, and his sister shares the term.']
+]}],
 more:[
 ['How many pillars of Islam are there?','Five',['Three','Seven','Ten'],'Faith, prayer, giving, fasting and pilgrimage.'],
 ['What are the Four Noble Truths part of?','Buddhism',['Hinduism','Jainism','Taoism'],'Taught by the Buddha.'],
@@ -1345,7 +1917,72 @@ check:[
 ['Which was the first feature film with spoken words?','The Jazz Singer',['Citizen Kane','Metropolis','The General'],'Released in 1927.'],
 ['Which film was the first fully computer-animated feature?','Toy Story',['Shrek','Tron','Jurassic Park'],'Made by Pixar in 1995.'],
 ['Who directed Rashomon?','Akira Kurosawa',['Satyajit Ray','Hayao Miyazaki','Bong Joon-ho'],'It brought Japanese cinema to the world.'],
-['Which film began the summer blockbuster?','Jaws',['Star Wars','Psycho','Avatar'],'Steven Spielberg, 1975.']]}],
+['Which film began the summer blockbuster?','Jaws',['Star Wars','Psycho','Avatar'],'Steven Spielberg, 1975.']]},
+{id:'film-4',title:'Boots coming down the steps',see:'In Film, open Milestones and tap Battleship Potemkin.',steps:[
+['A crowd trapped on a long staircase','Soldiers march down the Odessa Steps while people flee. A baby carriage breaks loose and rolls through the panic. Eisenstein builds the scene from many short shots, so the fear arrives in pieces.'],
+['A mutiny, retold for the revolution','Sergei Eisenstein made this silent film in 1925. It retells a mutiny on the battleship Potemkin in 1905, when sailors rose against their officers and the ship reached Odessa.'],
+['Meaning made by the cut','Montage means joining shots so their clash creates an idea. Boots, faces and the rolling carriage hit harder together than any one image would alone. The viewer has to finish the blow.'],
+['What happened, and what was staged','The mutiny happened, and troops did use force in Odessa. Historians widely treat the massacre on the steps, as the film stages it, as Eisenstein’s invention. How many died is still argued.'],
+['A carriage that kept rolling','The runaway carriage has been copied in later films, including a staircase scene in The Untouchables. Once you know the shot, you start noticing it whenever a chase needs panic and no speech.']
+],
+check:[
+['Who directed Battleship Potemkin?','Sergei Eisenstein',['Akira Kurosawa','Vittorio De Sica','Satyajit Ray'],'The silent film was released in 1925.'],
+['What is the film’s most famous sequence?','The massacre on the Odessa Steps',['A chase through a Bengali paddy field','A stolen bicycle in Rome','A crime told four different ways'],'A baby carriage rolls down the steps in that scene.'],
+['What is montage in this film?','Joining shots so their clash creates meaning',['Filming one event in a single unbroken take','Adding spoken dialogue to a silent film','Using only professional actors'],'Eisenstein built the steps scene from many short shots.'],
+['What is still argued about the Odessa Steps scene?','Whether a massacre happened there as the film shows it',['Whether the film was made in 1925','Whether Eisenstein directed it','Whether the film is silent'],'The 1905 mutiny happened. The steps scene is widely treated as staged.']
+]},
+{id:'film-5',title:'A bicycle that meant a job',see:'In Film, open Milestones and tap Bicycle Thieves.',steps:[
+['A poster, then an empty space','Antonio has a new job putting up posters in Rome, and he needs a bicycle. On his first day it is stolen. He and his son Bruno search the city streets to find it.'],
+['Filmed where people actually live','Vittorio De Sica made the film in 1948, after the war. He took the camera onto real streets and kept a plain story: a father hunting the tool his work depends on.'],
+['Faces that were not film stars','The leads were not trained actors. Lamberto Maggiorani, who plays Antonio, was a factory worker. Enzo Staiola, who plays Bruno, was found watching the shoot.'],
+['A city that does not stop for them','They search markets and back streets while Rome carries on around them. Losing the bicycle is more than lost property. Without it, the job, and the family’s footing, slip away.'],
+['A film that travelled further than Rome','Seeing Bicycle Thieves helped convince Satyajit Ray that ordinary lives could fill a film. He went on to make Pather Panchali. A stolen bicycle in Rome left a mark far from Italy.']
+],
+check:[
+['Who directed Bicycle Thieves?','Vittorio De Sica',['Roberto Rossellini','Federico Fellini','Luchino Visconti'],'The film was released in 1948.'],
+['Why does Antonio need the bicycle?','For a job putting up posters',['To race in the countryside','To deliver letters for the army','To sell at a market stall'],'Without it he cannot keep the work.'],
+['What was unusual about the lead actors?','They were not trained film stars',['They were Hollywood stars','They never appeared on screen','They spoke only in English'],'Maggiorani was a factory worker.'],
+['Which later director was influenced by Bicycle Thieves?','Satyajit Ray',['Bong Joon-ho','Akira Kurosawa','Sergei Eisenstein'],'Ray used its example when he made Pather Panchali.']
+]},
+{id:'film-6',title:'Four people, one crime',see:'In Film, open Milestones and tap Rashomon.',steps:[
+['Rain under a ruined gate','Three people shelter from heavy rain under a ruined gate. They talk about a crime in the forest: a samurai is dead, and his wife has been attacked. Nobody yet agrees what happened.'],
+['The same hours, told again','Akira Kurosawa’s 1950 film shows the crime more than once. A bandit, the wife, the dead man speaking through a medium, and a woodcutter each give an account. The versions clash.'],
+['A story that will not settle','The film draws on two stories by Ryūnosuke Akutagawa. It never hands you one official version. Kurosawa said each teller shapes the facts to suit selfish needs.'],
+['A prize that opened a door','In 1951 Rashomon won the Golden Lion at Venice, the festival’s top prize. Japanese films then began to receive serious attention from audiences who had rarely treated them as major cinema.'],
+['A word people still use in court','The film’s name entered ordinary speech. Lawyers speak of a Rashomon effect when witnesses give accounts that cannot all be true. The next clashing news story may remind you of that gate.']
+],
+check:[
+['Who directed Rashomon?','Akira Kurosawa',['Yasujirō Ozu','Kenji Mizoguchi','Hiroshi Teshigahara'],'The film was released in 1950.'],
+['How does Rashomon tell the crime?','Through several accounts that do not agree',['Through one police report only','As a silent film with no story','From the bandit’s view alone'],'The bandit, the wife, the dead man and a woodcutter all speak.'],
+['What did Rashomon win in 1951?','The Golden Lion at the Venice Film Festival',['The Palme d’Or at Cannes','The Oscar for best picture','A prize at the Berlin Film Festival'],'The success helped Japanese cinema reach a wider audience.'],
+['What does a Rashomon effect mean?','Witnesses give accounts that cannot all be true',['Every witness tells the same story','The film has only one narrator','A crime that no one saw'],'The phrase comes from the film’s conflicting versions.']
+]},
+{id:'film-7',title:'Children running toward a train',see:'In Film, open Milestones and tap Pather Panchali.',steps:[
+['A brother and sister in a paddy field','Apu and his sister Durga run through a paddy field to watch a train pass. The moment is brief. People still remember it as one of the film’s bright scenes.'],
+['A first film, made on a small budget','Satyajit Ray made his first film in 1955, in Bengali. It adapts a 1929 novel about a poor family in rural Bengal. Much of the filming happened outdoors, away from a studio.'],
+['Ordinary days, closely watched','The film stays with daily life: meals, quarrels, small joys and losses. Ray had been moved by Bicycle Thieves, and Jean Renoir encouraged him to go on. The camera stays close to the village.'],
+['A prize abroad, and a cooler note at home','In 1956 the film won a prize at Cannes and was hailed abroad. Some people in India said it showed poverty mainly for Western eyes. Both reactions are part of its history.'],
+['A whistle from beyond the village','Ravi Shankar wrote the music. The train the children run toward is a sound from beyond their village. Watch how long they wait, and how ordinary the fields remain while it approaches.']
+],
+check:[
+['Who directed Pather Panchali?','Satyajit Ray',['Ritwik Ghatak','Mrinal Sen','Guru Dutt'],'It was his first feature film, released in 1955.'],
+['Who is the boy at the centre of the film?','Apu',['Bruno','Ki-woo','Antonio'],'He grows up in a poor family in rural Bengal.'],
+['What do Apu and Durga run to see?','A passing train',['A stolen bicycle','A battleship','A ruined city gate'],'They run through a paddy field.'],
+['Who wrote the music for Pather Panchali?','Ravi Shankar',['Satyajit Ray','Jean Renoir','Vittorio De Sica'],'The score is part of what carried the film beyond India.']
+]},
+{id:'film-8',title:'Two houses, and a job that opens a door',see:'In Film, open Milestones and tap Parasite.',steps:[
+['A family living half below the street','The Kim family live in a cramped semi-basement in Seoul. They struggle to pay their bills, and they fold pizza boxes for a delivery company. The street is right outside the window.'],
+['A tutor who is not what he claims','Their son Ki-woo is offered work tutoring a rich family’s daughter. He is not a university student, but he takes the job. One by one, the Kims find ways into the Park house.'],
+['A comedy that keeps turning darker','Bong Joon-ho made the film in 2019. It moves between comedy and menace. The cramped flat and the bright, spacious house show the gap between the families without a speech.'],
+['Prizes that changed the usual map','Parasite won the Palme d’Or at Cannes, the first South Korean film to do so. At the 2020 Oscars it won best picture, the first film not in English to take that award.'],
+['A title that fits more than one person','The title names a creature that lives off a host. Critics have said the label can fit more than one person. Afterward, a basement window at street level can feel like a clue.']
+],
+check:[
+['Who directed Parasite?','Bong Joon-ho',['Park Chan-wook','Lee Chang-dong','Hirokazu Kore-eda'],'The film was released in 2019.'],
+['Where do the Kim family live?','In a semi-basement flat in Seoul',['In the Park family’s mansion','On a farm in Bengal','In a palace in Kyoto'],'They take work that leads them into the richer house.'],
+['What prize did Parasite win at Cannes?','The Palme d’Or',['The Golden Lion','The Prix du document humain','A prize for best actor only'],'It was the first South Korean film to win that award.'],
+['What Oscar record did Parasite set in 2020?','It was the first film not in English to win best picture',['It was the first silent film to win best picture','It was the first animated film to win best picture','It was the first colour film to win best picture'],'Bong Joon-ho also won best director.']
+]}],
 more:[
 ['Who made A Trip to the Moon (1902)?','Georges Méliès',['The Lumière brothers','D. W. Griffith','Fritz Lang'],'A magician who invented film tricks.'],
 ['Which film is famous for its shower scene?','Psycho',['Vertigo','Jaws','Metropolis'],'Alfred Hitchcock, 1960.'],
