@@ -1188,7 +1188,72 @@ check:[
 ['When was Magna Carta sealed?','1215',['1066','1492','1688'],'At Runnymede, by King John.'],
 ['Which was the first self-governing country to give women the vote nationally?','New Zealand',['The United States','France','Britain'],'In 1893.'],
 ['When was the Universal Declaration of Human Rights adopted?','1948',['1918','1789','2000'],'Eleanor Roosevelt chaired the committee that drafted it.'],
-['In proportional representation…','Seats match each party\'s share of the vote',['The single biggest party gets every seat','Only the leader is elected','Voters never choose parties'],'Many European countries use it.']]}],
+['In proportional representation…','Seats match each party\'s share of the vote',['The single biggest party gets every seat','Only the leader is elected','Voters never choose parties'],'Many European countries use it.']]},
+{id:'politics-4',title:'No one above the law',see:'In Politics, open Key ideas and read Rule of law.',steps:[
+['A king who still had to obey','In 1215 Magna Carta set out that even the king of England was under the law. The rule of law is the wider idea that rulers, officials and citizens all answer to known, general laws.'],
+['Laws people can actually know','Laws should be open, clear and knowable, so people can check a rule before they act. A secret order, or a punishment invented after the event, fails that test.'],
+['Judges who are not the rulers','A common safeguard is that those who judge a use of power should not be the same people who used it. Courts that can act without political pressure help keep officials inside the law.'],
+['Where people still disagree','Most states claim to honour the rule of law, yet they disagree about what it requires. Some stress fair procedures. Others stress the content of laws, including rights. No single blueprint fits every country.'],
+['A ticket, a tax and a minister','The idea shows up when a parking fine applies to a minister as well as a visitor, or when a court can cancel an unlawful order. Without that check, power can become a personal favour.']
+],
+check:[
+['What does the rule of law require of rulers?','That they, like citizens, must obey known laws',['That they may ignore any law they dislike','That only unelected judges may make laws','That laws may stay secret if officials agree'],'No one, including highly placed officials, is above the law.'],
+['Why must laws be open and knowable?','So people can consult a rule before they act',['So officials can change the rule after the event','So only lawyers are allowed to read the law','So a ruler can invent a punishment in secret'],'Clear, public laws let people be guided by them.'],
+['Why are independent courts often linked to the rule of law?','Those who judge power should not be those who used it',['Courts exist only to carry out a ruler’s wishes','Judges should share the executive’s political party','Courts should never review an official’s decision'],'Independence helps keep officials inside the law.'],
+['What is still disputed about the rule of law?','What it requires beyond a shared core idea',['Whether Magna Carta was sealed in 1215','Whether any country has ever written a law','Whether citizens should know what a law says'],'Some stress fair procedures; others stress the content of laws, including rights.']
+]},
+{id:'politics-5',title:'Numbering every box',see:'In Politics, open Systems of government and read Preferential voting.',steps:[
+['A green ballot with empty boxes','In an Australian House of Representatives election, the ballot is green. You number every candidate, starting with your first choice, until every box is filled.'],
+['What happens if nobody has half','If no candidate has more than half the votes after first preferences, the last candidate is knocked out. Those votes pass to the next preference still in the race, until someone has a majority.'],
+['A different job for the Senate','The Senate uses ranked voting too, but in seats with several members. That system, the single transferable vote, is designed to give a more proportional result than a single-member contest.'],
+['Voting as a legal duty','Australia has had compulsory voting since 1924. Belgium and Brazil also treat voting as a legal duty. Supporters say it raises turnout. Critics say a free vote should include the freedom not to vote.'],
+['A preference that still counts','If your first choice cannot win, a later preference can still help decide the seat. That is why a how-to-vote card, or a carefully ranked ballot, can matter even when your favourite comes third.']
+],
+check:[
+['How do you cast a formal House of Representatives vote?','Number every candidate in order of preference',['Tick only your favourite candidate','Number only your first two choices','Write the party name and leave the boxes blank'],'A formal vote needs 1, 2, 3 and so on against every candidate.'],
+['What happens if no House candidate has a majority of first preferences?','The last candidate is knocked out and those votes pass on',['The candidate with the most first preferences wins at once','The seat is left empty until a new election','Every preference after the first is ignored'],'Preferences keep moving until one candidate has a majority.'],
+['How does Senate voting differ from the House?','Senate seats have several members and use the single transferable vote',['The Senate uses first-past-the-post with no ranking','Senate voters never rank candidates','The Senate elects only one member for the whole country'],'Multi-member Senate contests are designed to be more proportional.'],
+['What is disputed about compulsory voting?','Whether voting should be a legal duty or a free choice',['Whether Australia has used compulsory voting since 1924','Whether House ballots are numbered','Whether Belgium also treats voting as a duty'],'Supporters stress turnout; critics say freedom includes not voting.']
+]},
+{id:'politics-6',title:'One nation, many governments',see:'In Politics, open Systems of government and read Federation.',steps:[
+['Six colonies that kept their own trains','The Australian colonies had separate parliaments, stamps and even different railway gauges. On 1 January 1901 they united as the Commonwealth, a process called Federation.'],
+['Powers split on purpose','In a federation, sovereignty is divided between a national government and state governments. Australia, the United States, Germany and India are federations. Each level has jobs the other cannot simply take over.'],
+['A unitary state keeps the centre in charge','In a unitary state, such as Japan, France or New Zealand, the central government holds sovereign power. It may still run local councils, but those councils do not share sovereignty with the centre.'],
+['Devolution is a loan, not a split','Devolution lends powers to regions, as with Scotland and Wales. The centre can take those powers back. That is different from a federation, where the split is built into the constitution.'],
+['A school, a hospital and a passport','In Australia a passport is a federal matter, while many school and hospital rules are state matters. Knowing which government holds a power explains who to write to when a rule feels wrong.']
+],
+check:[
+['When did Australia become a federation?','1 January 1901',['26 January 1788','1 January 1945','9 May 1901'],'Six British colonies united to form the Commonwealth of Australia.'],
+['What is a federation?','A state where sovereignty is divided between national and state governments',['A state where the centre holds all sovereign power','A group of states with no shared national government','A region that borrows powers the centre can always reclaim'],'Australia, the United States, Germany and India are federations.'],
+['What is a unitary state?','A state where the central government holds sovereign power',['A state split into sovereign national and state governments','A council of fully independent countries','A monarchy with no written or unwritten rules'],'Japan, France and New Zealand are unitary states.'],
+['How does devolution differ from federation?','The centre lends powers to regions and can take them back',['The regions hold sovereignty that the centre cannot touch','Devolution abolishes the central government','Federation is only a loan of powers for one election'],'Scotland and Wales are examples of devolved power.']
+]},
+{id:'politics-7',title:'A table with 193 chairs',see:'In Politics, open Landmarks in history and find the UN Charter.',steps:[
+['A charter signed after a world war','The United Nations began on 24 October 1945, after the League of Nations failed to stop another world war. Its headquarters stand in New York.'],
+['A hall where every member can speak','The General Assembly meets yearly. Each of the 193 member states has one vote. It can debate Charter issues, pass recommendations, and admit new members on the Security Council’s advice.'],
+['Five permanent seats and a veto','The Security Council has 15 members. Five are permanent: China, France, Russia, the United Kingdom and the United States. A negative vote by any one of those five can block a non-procedural decision.'],
+['What is agreed, and what is argued','The veto can stop Council action even when most members want it. Supporters say it keeps great powers in the UN. Critics say one state can freeze a decision others support.'],
+['A blue helmet or a failed vote','UN peacekeepers, refugee agencies and health programmes still operate when the Council is stuck. Watching whether a crisis reaches a veto helps explain why some wars draw a UN vote and others do not.']
+],
+check:[
+['When was the United Nations established?','24 October 1945',['28 June 1919','10 December 1948','1 January 1901'],'The Charter came into force on that date.'],
+['How many member states does the UN have?','193',['51','15','100'],'Each member has a seat in the General Assembly.'],
+['Who holds a veto in the Security Council?','The five permanent members',['Every member of the General Assembly','Only the Secretary-General','Any ten elected Council members acting together'],'China, France, Russia, the United Kingdom and the United States are the permanent members.'],
+['What is disputed about the veto?','Whether one permanent member should be able to block Council action',['Whether the UN was founded in 1945','Whether the General Assembly meets in New York','Whether the Council has 15 members'],'Supporters say the veto keeps great powers in; critics say it can freeze action others support.']
+]},
+{id:'politics-8',title:'Breaking a law in public',steps:[
+['Salt picked up from the shore','On 6 April 1930 Gandhi picked up salt at Dandi and broke the British salt laws. That public breach was civil disobedience: refusing a law the protesters called unjust.'],
+['Why salt, and why a march','British rules stopped Indians from making or selling salt and forced them to buy taxed salt. Gandhi walked about 240 miles from Sabarmati to Dandi so the protest would be seen, not hidden.'],
+['A method that travelled','Martin Luther King Jr. drew on Gandhi’s non-violent methods in the US civil rights movement. Civil disobedience stays public and accepts legal punishment, unlike a riot.'],
+['Where people still disagree','It is agreed that these campaigns broke laws on purpose. People still disagree about when, if ever, breaking a law is justified, and about how far protest may disrupt others without becoming violence.'],
+['A sit-in, a fine and a changed rule','Later protests, from lunch-counter sit-ins to climate blockades, reuse the same pattern. Watching whether a protest stays non-violent, public and willing to face the law helps tell civil disobedience from other unrest.']
+],
+check:[
+['What did Gandhi do at Dandi on 6 April 1930?','He picked up salt and broke the British salt laws',['He signed a treaty ending British rule','He opened a new salt factory for the government','He refused to walk and stayed at Sabarmati'],'Collecting salt was a public act of civil disobedience.'],
+['What is civil disobedience?','A public, usually non-violent breach of a law the protesters call unjust',['A secret riot that hides the protesters’ names','A court case that never challenges a law','A legal petition that never involves protest'],'The Salt March is a famous example.'],
+['Why did Gandhi choose salt as the issue?','Salt laws hit almost everyone, including the poor',['Salt was already free for every Indian household','Only factory owners paid the salt tax','Salt could not be collected from the sea'],'Indians were barred from making salt and had to buy taxed salt.'],
+['What remains disputed about civil disobedience?','When, if ever, breaking a law on purpose is justified',['Whether Gandhi marched to Dandi in 1930','Whether the salt laws existed','Whether King drew on Gandhi’s methods'],'People also disagree about disruption that stays non-violent.']
+]}],
 more:[
 ['Who wrote The Prince?','Niccolò Machiavelli',['Thomas More','Plato','Thomas Hobbes'],'Written in 1513.'],
 ['Who wrote The Social Contract (1762)?','Jean-Jacques Rousseau',['John Locke','Voltaire','Montesquieu'],'It opens: "Man is born free, and everywhere he is in chains."'],

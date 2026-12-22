@@ -281,6 +281,34 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Britannica and UN notes on 1960 as a year of many African independences. Disagreement remains about economic dependence after formal independence.
 - LULL History station: world map snapshots for 1945 and 1960. Used only for the `see` line.
 
+## politics-4 No one above the law
+
+- Encyclopaedia Britannica, “rule of law”: no one, including rulers, is above the law; laws open, clear and knowable; independent courts; disagreement about what the ideal requires. Magna Carta, 1215, is already in politics-3.
+- LULL Politics station: Key ideas, Rule of law. Used only for the `see` line.
+
+## politics-5 Numbering every box
+
+- Australian Electoral Commission, voting in the House of Representatives and counting: green ballot; number every candidate; last candidate excluded and preferences passed on until a majority. Senate: ranked voting with several members.
+- AEC and Parliamentary Education Office: compulsory voting at federal elections since 1924. International IDEA: Belgium and Brazil also have compulsory voting. Dispute about duty versus freedom is widely stated.
+- LULL Politics station: Systems of government, Preferential voting, Senate single transferable vote, and Compulsory voting. Used only for the `see` line.
+
+## politics-6 One nation, many governments
+
+- Parliamentary Education Office, “The Federation of Australia”: six colonies united on 1 January 1901; separate parliaments, stamps and railway gauges.
+- Britannica, federalism and “devolution”: divided sovereignty versus powers the centre can withdraw. LULL Politics station: Federation, Unitary state, Devolution. Used only for the `see` line.
+
+## politics-7 A table with 193 chairs
+
+- United Nations: Charter in force 24 October 1945; 193 member states; General Assembly, one vote each; admission on Security Council recommendation. UN Security Council voting: 15 members, five permanent, veto.
+- Encyclopaedia Britannica, “United Nations”: founded 24 October 1945; headquarters New York; League of Nations as predecessor. Dispute about the veto is widely stated.
+- LULL Politics station: Landmarks in history, UN Charter, 1945. Used only for the `see` line.
+
+## politics-8 Breaking a law in public
+
+- Encyclopaedia Britannica, “Salt March”: March–April 1930; about 240 miles from Sabarmati to Dandi; salt picked up on 6 April 1930; British salt monopoly and tax.
+- Britannica, “civil disobedience” and “Martin Luther King, Jr.”: public breach, usually non-violent, accepting punishment; King drew on Gandhi. Dispute about justification is widely stated.
+- The Politics station does not show the Salt March, so this lesson has no `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel
