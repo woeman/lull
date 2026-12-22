@@ -454,6 +454,36 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Oxford ETCSL, “Inana’s descent”: seven gates; Dumuzid given as substitute; sister’s half-year share.
 - LULL Mythology station: Great myths, Inanna’s descent. Used only for the `see` line.
 
+## film-4 Boots coming down the steps
+
+- Britannica Kids, “Battleship Potemkin”: 1925; Eisenstein; 1905 mutiny; Odessa Steps; baby carriage copied in later films, including The Untouchables (1987). BFI: 1925; Odessa Steps massacre as the set-piece.
+- Index on Censorship, “The revolution will be dramatised” (2017), and Robert Weinberg via Stanton, “A monstrous staircase”: the mutiny happened; the steps massacre as filmed is treated as Eisenstein’s invention; deaths in Odessa are not pinned to that staircase.
+- LULL Film station: Milestones, Battleship Potemkin. Used only for the `see` line.
+
+## film-5 A bicycle that meant a job
+
+- BFI, “Bicycle Thieves”: 1948; De Sica; Rome; neo-realism; non-professional actors; stolen bicycle needed for work. TCM: poster job; bicycle stolen on the first day; Antonio and Bruno; Maggiorani a factory worker; Staiola found watching the shoot.
+- BFI, “Pather Panchali”, and the Guardian, Derek Malcolm (2002): Ray was moved by Bicycle Thieves and later made Pather Panchali.
+- LULL Film station: Milestones, Bicycle Thieves. Used only for the `see` line.
+
+## film-6 Four people, one crime
+
+- BFI, “Rashomon”: 1950; Kurosawa; four differing accounts; 1951 Golden Lion at Venice. Britannica Kids, “Kurosawa Akira”: 1950; grand prize at Venice 1951; two Akutagawa stories; Kurosawa said the tellers shape the facts to selfish needs. Century of the setting omitted: sources disagree.
+- Criterion, Stephen Prince, “The Rashomon Effect”: lawyers speak of a Rashomon effect when witnesses contradict one another.
+- LULL Film station: Milestones, Rashomon. Used only for the `see` line.
+
+## film-7 Children running toward a train
+
+- BFI, “Pather Panchali”: 1955; Ray’s debut; 1929 novel; Apu and his sister run through a paddy field to see a train; Bicycle Thieves and Renoir. Cannes: Durga; Prix du document humain 1956. BFI Player and the Guardian: Ravi Shankar’s music.
+- BFI, Shubhra Gupta, and the Guardian, Derek Malcolm (2002): hailed abroad; some in India said Ray showed poverty for foreign eyes. Author’s surname omitted: reliable sources spell it differently.
+- LULL Film station: Milestones, Pather Panchali. Used only for the `see` line.
+
+## film-8 Two houses, and a job that opens a door
+
+- Britannica Kids, “Parasite”: 2019; Bong Joon-ho; Kim family in a Seoul semi-basement; pizza boxes; Ki-woo tutors the Parks’ daughter; first Korean Palme d’Or; first foreign-language best picture. Cannes: Palme d’Or 2019; first South Korean winner.
+- Academy newsletter: 9 February 2020, Parasite first non-English-language film to win best picture. Britannica: title names an organism that benefits at a host’s expense; critics said the label could apply widely.
+- LULL Film station: Milestones, Parasite. Used only for the `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel

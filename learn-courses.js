@@ -1865,7 +1865,72 @@ check:[
 ['Which was the first feature film with spoken words?','The Jazz Singer',['Citizen Kane','Metropolis','The General'],'Released in 1927.'],
 ['Which film was the first fully computer-animated feature?','Toy Story',['Shrek','Tron','Jurassic Park'],'Made by Pixar in 1995.'],
 ['Who directed Rashomon?','Akira Kurosawa',['Satyajit Ray','Hayao Miyazaki','Bong Joon-ho'],'It brought Japanese cinema to the world.'],
-['Which film began the summer blockbuster?','Jaws',['Star Wars','Psycho','Avatar'],'Steven Spielberg, 1975.']]}],
+['Which film began the summer blockbuster?','Jaws',['Star Wars','Psycho','Avatar'],'Steven Spielberg, 1975.']]},
+{id:'film-4',title:'Boots coming down the steps',see:'In Film, open Milestones and tap Battleship Potemkin.',steps:[
+['A crowd trapped on a long staircase','Soldiers march down the Odessa Steps while people flee. A baby carriage breaks loose and rolls through the panic. Eisenstein builds the scene from many short shots, so the fear arrives in pieces.'],
+['A mutiny, retold for the revolution','Sergei Eisenstein made this silent film in 1925. It retells a mutiny on the battleship Potemkin in 1905, when sailors rose against their officers and the ship reached Odessa.'],
+['Meaning made by the cut','Montage means joining shots so their clash creates an idea. Boots, faces and the rolling carriage hit harder together than any one image would alone. The viewer has to finish the blow.'],
+['What happened, and what was staged','The mutiny happened, and troops did use force in Odessa. Historians widely treat the massacre on the steps, as the film stages it, as Eisenstein’s invention. How many died is still argued.'],
+['A carriage that kept rolling','The runaway carriage has been copied in later films, including a staircase scene in The Untouchables. Once you know the shot, you start noticing it whenever a chase needs panic and no speech.']
+],
+check:[
+['Who directed Battleship Potemkin?','Sergei Eisenstein',['Akira Kurosawa','Vittorio De Sica','Satyajit Ray'],'The silent film was released in 1925.'],
+['What is the film’s most famous sequence?','The massacre on the Odessa Steps',['A chase through a Bengali paddy field','A stolen bicycle in Rome','A crime told four different ways'],'A baby carriage rolls down the steps in that scene.'],
+['What is montage in this film?','Joining shots so their clash creates meaning',['Filming one event in a single unbroken take','Adding spoken dialogue to a silent film','Using only professional actors'],'Eisenstein built the steps scene from many short shots.'],
+['What is still argued about the Odessa Steps scene?','Whether a massacre happened there as the film shows it',['Whether the film was made in 1925','Whether Eisenstein directed it','Whether the film is silent'],'The 1905 mutiny happened. The steps scene is widely treated as staged.']
+]},
+{id:'film-5',title:'A bicycle that meant a job',see:'In Film, open Milestones and tap Bicycle Thieves.',steps:[
+['A poster, then an empty space','Antonio has a new job putting up posters in Rome, and he needs a bicycle. On his first day it is stolen. He and his son Bruno search the city streets to find it.'],
+['Filmed where people actually live','Vittorio De Sica made the film in 1948, after the war. He took the camera onto real streets and kept a plain story: a father hunting the tool his work depends on.'],
+['Faces that were not film stars','The leads were not trained actors. Lamberto Maggiorani, who plays Antonio, was a factory worker. Enzo Staiola, who plays Bruno, was found watching the shoot.'],
+['A city that does not stop for them','They search markets and back streets while Rome carries on around them. Losing the bicycle is more than lost property. Without it, the job, and the family’s footing, slip away.'],
+['A film that travelled further than Rome','Seeing Bicycle Thieves helped convince Satyajit Ray that ordinary lives could fill a film. He went on to make Pather Panchali. A stolen bicycle in Rome left a mark far from Italy.']
+],
+check:[
+['Who directed Bicycle Thieves?','Vittorio De Sica',['Roberto Rossellini','Federico Fellini','Luchino Visconti'],'The film was released in 1948.'],
+['Why does Antonio need the bicycle?','For a job putting up posters',['To race in the countryside','To deliver letters for the army','To sell at a market stall'],'Without it he cannot keep the work.'],
+['What was unusual about the lead actors?','They were not trained film stars',['They were Hollywood stars','They never appeared on screen','They spoke only in English'],'Maggiorani was a factory worker.'],
+['Which later director was influenced by Bicycle Thieves?','Satyajit Ray',['Bong Joon-ho','Akira Kurosawa','Sergei Eisenstein'],'Ray used its example when he made Pather Panchali.']
+]},
+{id:'film-6',title:'Four people, one crime',see:'In Film, open Milestones and tap Rashomon.',steps:[
+['Rain under a ruined gate','Three people shelter from heavy rain under a ruined gate. They talk about a crime in the forest: a samurai is dead, and his wife has been attacked. Nobody yet agrees what happened.'],
+['The same hours, told again','Akira Kurosawa’s 1950 film shows the crime more than once. A bandit, the wife, the dead man speaking through a medium, and a woodcutter each give an account. The versions clash.'],
+['A story that will not settle','The film draws on two stories by Ryūnosuke Akutagawa. It never hands you one official version. Kurosawa said each teller shapes the facts to suit selfish needs.'],
+['A prize that opened a door','In 1951 Rashomon won the Golden Lion at Venice, the festival’s top prize. Japanese films then began to receive serious attention from audiences who had rarely treated them as major cinema.'],
+['A word people still use in court','The film’s name entered ordinary speech. Lawyers speak of a Rashomon effect when witnesses give accounts that cannot all be true. The next clashing news story may remind you of that gate.']
+],
+check:[
+['Who directed Rashomon?','Akira Kurosawa',['Yasujirō Ozu','Kenji Mizoguchi','Hiroshi Teshigahara'],'The film was released in 1950.'],
+['How does Rashomon tell the crime?','Through several accounts that do not agree',['Through one police report only','As a silent film with no story','From the bandit’s view alone'],'The bandit, the wife, the dead man and a woodcutter all speak.'],
+['What did Rashomon win in 1951?','The Golden Lion at the Venice Film Festival',['The Palme d’Or at Cannes','The Oscar for best picture','The Booker Prize'],'The success helped Japanese cinema reach a wider audience.'],
+['What does a Rashomon effect mean?','Witnesses give accounts that cannot all be true',['A film with no rain','A story told in one unbroken shot','A crime with only one witness'],'The phrase comes from the film’s conflicting versions.']
+]},
+{id:'film-7',title:'Children running toward a train',see:'In Film, open Milestones and tap Pather Panchali.',steps:[
+['A brother and sister in a paddy field','Apu and his sister Durga run through a paddy field to watch a train pass. The moment is brief. People still remember it as one of the film’s bright scenes.'],
+['A first film, made on a small budget','Satyajit Ray made his first film in 1955, in Bengali. It adapts a 1929 novel about a poor family in rural Bengal. Much of the filming happened outdoors, away from a studio.'],
+['Ordinary days, closely watched','The film stays with daily life: meals, quarrels, small joys and losses. Ray had been moved by Bicycle Thieves, and Jean Renoir encouraged him to go on. The camera stays close to the village.'],
+['A prize abroad, and a cooler note at home','In 1956 the film won a prize at Cannes and was hailed abroad. Some people in India said it showed poverty mainly for Western eyes. Both reactions are part of its history.'],
+['Music from a sitar player','Ravi Shankar wrote the music. The train the children run to see is a sound from beyond their village. Listen for that distant whistle, and for how quiet the fields feel afterward.']
+],
+check:[
+['Who directed Pather Panchali?','Satyajit Ray',['Ritwik Ghatak','Mrinal Sen','Guru Dutt'],'It was his first feature film, released in 1955.'],
+['Who is the boy at the centre of the film?','Apu',['Bruno','Ki-woo','Antonio'],'He grows up in a poor family in rural Bengal.'],
+['What do Apu and Durga run to see?','A passing train',['A stolen bicycle','A battleship','A ruined city gate'],'They run through a paddy field.'],
+['Who wrote the music for Pather Panchali?','Ravi Shankar',['Satyajit Ray','Jean Renoir','Vittorio De Sica'],'The score is part of what carried the film beyond India.']
+]},
+{id:'film-8',title:'Two houses, and a job that opens a door',see:'In Film, open Milestones and tap Parasite.',steps:[
+['A family living half below the street','The Kim family live in a cramped semi-basement in Seoul. They struggle to pay their bills, and they fold pizza boxes for a delivery company. The street is right outside the window.'],
+['A tutor who is not what he claims','Their son Ki-woo is offered work tutoring a rich family’s daughter. He is not a university student, but he takes the job. One by one, the Kims find ways into the Park house.'],
+['A comedy that keeps turning darker','Bong Joon-ho made the film in 2019. It moves between comedy and menace. The cramped flat and the bright, spacious house show the gap between the families without a speech.'],
+['Prizes that changed the usual map','Parasite won the Palme d’Or at Cannes, the first South Korean film to do so. At the 2020 Oscars it won best picture, the first film not in English to take that award.'],
+['A title that fits more than one person','The title names a creature that lives off a host. Critics have said the label can fit more than one person. Afterward, a basement window at street level can feel like a clue.']
+],
+check:[
+['Who directed Parasite?','Bong Joon-ho',['Park Chan-wook','Lee Chang-dong','Hirokazu Kore-eda'],'The film was released in 2019.'],
+['Where do the Kim family live?','In a semi-basement flat in Seoul',['In the Park family’s mansion','On a farm in Bengal','In a palace in Kyoto'],'They take work that leads them into the richer house.'],
+['What prize did Parasite win at Cannes?','The Palme d’Or',['The Golden Lion','The Prix du document humain','A prize for best actor only'],'It was the first South Korean film to win that award.'],
+['What Oscar record did Parasite set in 2020?','It was the first film not in English to win best picture',['It was the first silent film to win best picture','It was the first animated film to win best picture','It was the first colour film to win best picture'],'Bong Joon-ho also won best director.']
+]}],
 more:[
 ['Who made A Trip to the Moon (1902)?','Georges Méliès',['The Lumière brothers','D. W. Griffith','Fritz Lang'],'A magician who invented film tricks.'],
 ['Which film is famous for its shower scene?','Psycho',['Vertigo','Jaws','Metropolis'],'Alfred Hitchcock, 1960.'],
