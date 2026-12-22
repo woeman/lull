@@ -31,9 +31,9 @@
       ['film', 'Film', 'How films work, and the films that changed them']
     ]],
     ['Language & Literature', [
-      ['poetry', 'Poetry & Devices', 'A poem a day and the device it uses', null, 'today.html'],
-      ['idioms', 'Idioms & Quotes', 'Where everyday sayings come from', null, 'today.html'],
-      ['languages', 'Daily Languages', 'A few words a day in eight languages', null, 'today.html']
+      ['poetry', 'Poetry & Devices', 'A poem a day and the device it uses', null, 'home.html#words'],
+      ['idioms', 'Idioms & Quotes', 'Where everyday sayings come from', null, 'home.html#words'],
+      ['languages', 'Daily Languages', 'A few words a day in eight languages', null, 'home.html#languages']
     ]]
   ];
   let learn = {};

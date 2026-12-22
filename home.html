@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1324">
 <title>LULL · Today's almanac</title>
-<meta name="description" content="LULL's daily almanac: recall yesterday's study, tonight's sky, where we are in deep time, where you are on Earth, and a short practice.">
+<meta name="description" content="LULL's daily almanac: today's reading and notes, tonight's sky, where we are in deep time, and where you are on Earth.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="observatory.css">
 <link rel="stylesheet" href="almanac.css">
-<link rel="stylesheet" href="review.css">
 </head>
 <body class="obs-page alm-page">
 <script src="observatory-nav.js"></script>
@@ -21,7 +20,7 @@
     <div>
       <span class="obs-kicker">Daily almanac · here, today, now</span>
       <h1 id="alm-date"></h1>
-      <p>Four short pages: what you remember, tonight's sky, where we are in time, and where you are.</p>
+      <p>Four short pages: today's reading and notes, tonight's sky, where we are in time, and where you are.</p>
     </div>
     <div class="alm-lunar" id="alm-lunar"></div>
   </header>
@@ -33,27 +32,11 @@
   </div>
   <div class="alm-pages">
 
-    <section class="alm-sec" id="today" aria-labelledby="today-h">
-      <div class="alm-row">
-        <figure class="alm-vis"><canvas id="v-recall" aria-hidden="true"></canvas><figcaption id="c-recall"></figcaption></figure>
-        <div class="alm-words alm-recall">
-          <span class="alm-num">I · Morning recall</span>
-          <h2 id="today-h">What do you remember?</h2>
-          <p class="alm-lede" id="recall-lede"></p>
-          <label class="obs-kicker" for="recall-text" style="color:var(--obs-peri);margin-bottom:6px">Write it from memory, before you look</label>
-          <textarea id="recall-text" placeholder="Everything you can recall, in your own words…"></textarea>
-          <div class="alm-actions"><button type="button" class="obs-btn solid" id="recall-check">Check against the key points</button><span class="note" id="recall-note"></span></div>
-          <ul class="alm-key" id="recall-key" hidden></ul>
-          <p class="alm-score" id="recall-score" hidden></p>
-          <div class="alm-goal">
-            <span class="obs-kicker">Tonight: set tomorrow's recall</span>
-            <div class="alm-goal-row"><select id="goal-subject" aria-label="Subject"></select><input id="goal-text" placeholder="What will you study today?" aria-label="What you will study"><button type="button" class="obs-btn" id="goal-save">Save</button></div>
-            <p id="goal-note">Tomorrow morning this page asks you to recall it.</p>
-          </div>
-        </div>
+    <section class="alm-sec alm-sec-today" id="today" aria-labelledby="today-h">
+      <div class="alm-today-wrap">
+        <article class="obs-card alm-hero" id="today-hero"></article>
+        <div class="alm-folds" id="today-sections"></div>
       </div>
-      <div class="alm-daily-head">The day's notes</div>
-      <div class="alm-daily" id="daily"></div>
     </section>
 
     <section class="alm-sec flip" id="sky" aria-labelledby="sky-h">
@@ -128,12 +111,13 @@
 <script src="learn-courses.js"></script>
 <script src="philosophy-data.js"></script>
 <script src="economics-thinkers.js"></script>
+<script src="politics-thinkers.js"></script>
 <script src="politics-ideas.js"></script>
+<script src="today-cards.js"></script>
 <script src="today-extras.js"></script>
+<script src="today-lib.js"></script>
 <script src="almanac-data.js"></script>
 <script src="almanac-walks.js"></script>
 <script src="almanac.js"></script>
-<script src="review.js"></script>
-<script src="review-home.js"></script>
 </body>
 </html>

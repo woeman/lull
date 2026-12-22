@@ -284,11 +284,10 @@ function mount(root, opts = {}) {
     return s;
   }
   function reason(a) {
-    const g = goalOf(a.goal), ds = daysSince(a), p = period(), bits = [];
+    const g = goalOf(a.goal), p = period(), bits = [];
     bits.push(g.weight >= 3 ? `${g.name} matters most to you` : g.name);
     if (a.best === p) bits.push(`good for the ${p}`);
     if (!a.builtin && a.days && a.days.length < 7) bits.push("its turn today");
-    else if (!a.builtin && ds >= 2 && ds < 14) bits.push(`${ds} days since last time`);
     return bits.join(" · ");
   }
   const pickNext = () => todays().filter(a => !isDone(a) && !isSkipped(a)).sort((x, y) => score(y) - score(x))[0] || null;

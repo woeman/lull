@@ -2,7 +2,7 @@
 
 [Open LULL](https://woeman.github.io/lull/) · [Stations](https://woeman.github.io/lull/stations.html) · [Learn](https://woeman.github.io/lull/learn.html) · [Profile](https://woeman.github.io/lull/profile.html) · [Open the Bookshelf](https://woeman.github.io/lull/bookshelf.html)
 
-LULL now wears the **Observatory at Night** look from the concept art: deep navy, midnight glass cards and burnished gold, with the globe, the anatomical figure and the subject icons cut from the mock-ups. **Home** is a daily check-in: the globe (or the figure) beside today's philosopher, economist, politics idea, word, quiz subject and quote, all picked by the date from LULL's own libraries. **Stations** groups every subject under Sciences, Mathematics, Humanities and Language & Literature. **Profile** is a knowledge map built from what this device has saved: study streak, mastery per group and station, and the topics to revisit. One bar links Home, Stations, Learn, Today and Profile; on a phone it is a tab bar at the bottom. See [design/README.md](design/README.md) for the palette, fonts and where the art came from. The original ship view is still available from the stations page's **Illustrated view** button.
+LULL wears six switchable themes (Observatory at Night by default, plus Museum & Atlas, Museum After Hours, Deep Ocean, Blueprint and Old Atlas). **Home** is the single daily page: one interesting thing to read (today's story from Cedent, or a built-in reading offline), followed behind clear headings by one word, idiom, quote or poem, philosopher, economist and politics idea, the word in eight languages, On this day, the mantra and the reflection, plus Sky, Time and Place. **Stations** groups every subject under Sciences, Mathematics, Humanities, Arts & Culture and Language & Literature. **Learn** holds step-by-step lessons, subject and quick 5-question quizzes, Who's who and optional Due for review practice. **Profile** brings together the knowledge map, the Who's who night sky (Me) and Daily goals & habits. One bar links Home, Stations, Learn and Profile; on a phone it is a tab bar at the bottom. Old links to `today.html` redirect to `home.html`. See [design/README.md](design/README.md) for the palette, fonts and where the art came from. The original ship view is still available from the stations page's **Illustrated view** button.
 
 The stations are grouped by science: **Life** (Anatomy, Biology), **Matter & Energy** (Chemistry, Physics) and **Earth & Space** (Geography, Geology, Astronomy).
 
@@ -74,7 +74,7 @@ On phones the station bar is one row that scrolls sideways, so a station starts 
 
 ## Spaced review
 
-Questions you miss come back on the almanac Home, further apart each time you get them right.
+Questions you miss wait in Learn as optional practice, spaced further apart each time you get them right.
 
 - **What is saved.** Every answer in Play (all eighteen stations, through `activity.js`) and Learn (lesson checks
   and quizzes, `learn.js`) is passed to `review.js`. A miss is saved with its answers and explanation and is due
@@ -82,35 +82,29 @@ Questions you miss come back on the almanac Home, further apart each time you ge
 - **The schedule.** Right when due: the gap grows 1 → 3 → 7 → 14 → 30 days, and after the 30-day gap the question
   counts as learned and leaves the list. Wrong at any point: back to 1 day. A right answer in Play or Learn on or
   after the due day counts too.
-- **Where it shows.** `review-home.js` adds a reminder under the date on the Today page and a *Spaced review*
-  panel at the top of Practice on the Place page (ten questions at a time). Styles are in `review.css`.
+- **Where it shows.** `learn.js` shows an optional *Due for review* link on Lessons when questions are waiting,
+  and a *Due for review* panel at the top of Quiz (ten questions at a time). Styles are in `review.css`.
 - **Storage.** `lull.review` on this device only, so the Progress page backup and restore include it.
   `tests/review.mjs` checks the whole loop.
 
-## Today
+## Daily reading, Who's who and Daily goals
 
-`today.html` is the daily check-in page, linked as **Today** in the header of both views. It follows the
-newest Cedent edition from Oddly Enough, so publishing a new edition changes Today with no edit here.
+`today.html` redirects to `home.html` (and maps `#quiz`, `#library` and `#me` to Learn and Profile) so old links
+keep working.
 
-- **Where the picks come from.** Today reads `data/cedent/index.json` and the Frameworks desk
+- **Daily story and notes on Home.** `today-lib.js` reads `data/cedent/index.json` and the Frameworks desk
   (`data/news/desk.json`, or `data/news/desks/<edition>.json`) from woeman.github.io/oddly-enough, with
-  raw GitHub as a fallback and the last 14 days cached in the browser. The Prism lens's focus gives the
-  economist of the day, the Ethos lens's heaviest weight gives the thinker, and the story's own words give
-  the politics idea. Editions with no desk are matched by topic, then take turns.
-- **Editor's picks.** `today-picks.json` overrides any of those for an edition: `story`, `economist`,
-  `philosophers` (one or more), `politics`, `why` (one line per name) and `thread` (the thread of the
-  day, each step `{subject, title, text}`). No. 5 has one: North on the AI margin call, Foucault and
-  Hobbes on power, checks and balances, then semiconductors and the geology of silicon.
-- **The rest of the day.** `today-extras.js` holds the poems, idioms, quotes, mantras, words, the word
-  in each of Will's eight languages, the faith reflections, the art and music pauses, the evening
-  questions and the list of Will's apps. Each rotates by date. On this day comes from Wikimedia's feed.
-- **The library.** `today-cards.js` is the plain-English who's who (thinkers, economists, politicians,
-  political ideas, maths and science, elements, the body). Today joins it to LULL's own philosophy,
-  economics and politics data, so every name LULL knows can be quizzed.
-- **Goals and ticks.** `today/coach/` is the Daily Coach module (goals, the next-app nudge, ticks for
-  every app, food and activity). Today adds two of its own items: Today's 5 and the reflection.
-- **Storage.** Progress is kept under `lull.today` and `lull.today.days`, so LULL's Progress backup
-  carries it. The coach keeps `daily-coach-v1` and `daily-coach-snap`, which the backup does not include.
+  raw GitHub as a fallback and the last 14 days cached in the browser. `today-picks.json` overrides any edition's
+  picks. `almanac.js` renders today's story (or a built-in reading offline) first, then puts the word, idiom,
+  quote or poem, philosopher, economist, politics idea, word in eight languages, On this day, mantra and reflection
+  behind clear headings alongside Sky, Time and Place.
+- **Quizzes and Who's who in Learn.** `today-cards.js` and `today-extras.js` join LULL's own philosophy,
+  economics and politics libraries inside `learn.html` (`#quiz` for Today's 5 and quick 5-question quizzes,
+  `#library` for Who's who).
+- **Me and Daily goals in Profile.** `profile.html` includes the Who's who night sky and category bars (Me) plus
+  `today/coach/` (Daily goals, checklist, food and move log).
+- **Storage.** Progress stays under `lull.today` and `lull.today.days` (included in LULL's Progress backup). The
+  coach keeps `daily-coach-v1` and `daily-coach-snap`, which the backup does not include.
 
 ## Development
 
