@@ -225,6 +225,35 @@ Sources checked for lessons added after the first three in each subject. Each le
 - OpenStax, *Prealgebra 2e*, section 9.3: a right triangle has a right angle, often marked with a square; the side opposite is the hypotenuse and the other sides are legs; in any right triangle the sum of the squares of the legs equals the square of the hypotenuse; a square root finds the missing length; legs 3 and 4 give hypotenuse 5; applications include a ladder and a diagonal brace. https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem
 - The Mathematics station does not work a right-triangle length, so this lesson has no `see` line.
 
+## philosophy-4 When an argument cheats
+
+- Encyclopaedia Britannica, “Fallacy”: ad hominem, false dilemma and slippery slope as common mistakes in reasoning. Stanford Encyclopedia of Philosophy, “Fallacies”.
+- The Philosophy station does not list fallacies, so this lesson has no `see` line.
+
+## philosophy-5 The butterfly dream
+
+- Stanford Encyclopedia of Philosophy, “Zhuangzi”: the butterfly dream in the Zhuangzi. Britannica, “Zhuangzi”.
+- Stanford Encyclopedia of Philosophy, “Descartes’ Epistemology”: methodic doubt and the cogito. Britannica, “Pyrrho”: scepticism and suspending judgement.
+- LULL Philosophy station: Thought experiments, The butterfly dream. Used only for the `see` line.
+
+## philosophy-6 Is this still the same ship?
+
+- Stanford Encyclopedia of Philosophy, “Relative Identity” and Britannica, “Ship of Theseus”: Plutarch’s ship; Hobbes’s rebuilt-planks twist.
+- Britannica, “Anatta”: the Buddha’s teaching of no permanent self. Stanford Encyclopedia of Philosophy, “Ibn Sina”: the floating man.
+- LULL Philosophy station: Thought experiments, The ship of Theseus and The floating man. Used only for the `see` line.
+
+## philosophy-7 Can a machine understand?
+
+- Stanford Encyclopedia of Philosophy, “The Chinese Room Argument”: Searle, 1980. Britannica, “Chinese room argument”.
+- Alan Turing, “Computing Machinery and Intelligence”, *Mind*, 1950: the imitation game.
+- LULL Philosophy station: Thought experiments, The Chinese room. Used only for the `see` line.
+
+## philosophy-8 Choosing rules in the dark
+
+- Stanford Encyclopedia of Philosophy, “John Rawls”: original position and veil of ignorance; *A Theory of Justice*, 1971. Britannica, “John Rawls”.
+- Stanford Encyclopedia of Philosophy, “Peter Singer”: the drowning-child argument. Britannica, “Robert Nozick”: entitlement criticism of patterned justice.
+- LULL Philosophy station: Thought experiments, The veil of ignorance. Used only for the `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel

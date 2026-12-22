@@ -908,7 +908,72 @@ check:[
 ['Utilitarians judge actions by…','Their results for everyone\'s happiness',['Whether they follow a rule','What tradition says','The intentions of a ruler'],'The greatest happiness for the greatest number.'],
 ['Kant\'s ethics is based on…','Duty and rules everyone could follow',['Pleasure','Luck','Obedience to rulers'],'He called this the categorical imperative.'],
 ['Dualism says that…','Mind and body are different kinds of thing',['Everything is made of numbers','There are two gods','Only the mind exists'],'Descartes is the best-known dualist.'],
-['What does the trolley problem test?','Whether results or duties matter more',['How fast a trolley goes','Whether trains are safe','How memory works'],'Most people pull the lever, but feel differently about pushing someone.']]}],
+['What does the trolley problem test?','Whether results or duties matter more',['How fast a trolley goes','Whether trains are safe','How memory works'],'Most people pull the lever, but feel differently about pushing someone.']]},
+{id:'philosophy-4',title:'When an argument cheats',steps:[
+['A reply that never meets the claim','Someone offers a reason, and the reply attacks the speaker’s character instead. The claim itself is left standing. A fair reply meets the reason that was offered, not only the person who offered it.'],
+['Attacking the person','An ad hominem reply rejects a claim because of who made it. Funding, accent or temper can matter in some cases, yet they do not by themselves show that a measurement or argument is wrong.'],
+['Only two doors','A false dilemma says there are only two choices when more exist. “Either we ban the plan or we do nothing” hides middle paths, such as trying it in one place first.'],
+['One step, then disaster','A slippery slope claims that one small step must lead to disaster, without showing why later steps would follow. The cheat is treating the slide as certain with no evidence.'],
+['Headlines, adverts and comments','These cheats turn up in adverts, comment threads and political speeches. Naming the move helps you ask whether the claim was actually answered, or only the speaker, the options, or a feared ending.']
+],
+check:[
+['What is an ad hominem reply?','A reply that attacks the person instead of the claim',['A reply that offers a second reason for the claim','A reply that lists every possible choice','A reply that shows why one step leads to the next'],'The claim can still be true even if the speaker is disliked.'],
+['What is a false dilemma?','Treating a choice as if only two options exist',['Attacking the speaker’s character','Claiming one step must lead to disaster','Offering a reason that really supports the claim'],'Middle paths are left out, so the choice looks forced.'],
+['What makes a slippery-slope claim a cheat?','It treats later disaster as certain without showing the steps',['It names a real risk and gives evidence for each step','It answers the claim instead of the speaker','It lists more than two possible choices'],'A slope can be real, but the slide has to be shown, not only feared.'],
+['Why does naming a fallacy help in daily argument?','You can ask whether the claim was actually answered',['You can ignore every claim made by a disliked speaker','You can treat every warning of a later risk as false','You can accept a choice that offers only two options'],'The point is to see whether the reason was met, not only whether the reply sounded sharp.']
+]},
+{id:'philosophy-5',title:'The butterfly dream',see:'In Philosophy, open Thought experiments and try The butterfly dream.',steps:[
+['Waking, and not quite sure','Zhuangzi dreamt he was a butterfly, then woke and wondered whether he was a butterfly now dreaming he was Zhuangzi. The puzzle asks how you know this waking moment is not another dream.'],
+['A dream that feels ordinary','Inside a dream, the room can look solid and the people can speak. Waking later shows the difference. Until then, the dreamer has no inner sign that settles the matter.'],
+['Doubt as a tool','René Descartes used a stronger doubt: a powerful deceiver could fake every sight and sound. He still found one thing he could not doubt, that he was thinking. Scepticism asks how far doubt should go.'],
+['Other answers to the same worry','Some sceptics, such as Pyrrho, said that when claims clash, suspending judgement can bring calm. Others say daily life still needs trust in the senses, even if certainty is rare.'],
+['Checking a vivid impression','The butterfly dream turns up whenever a memory, a photo or a news clip feels certain. Asking what would show you were wrong is a practical habit, even if you still have to act today.']
+],
+check:[
+['What did Zhuangzi wonder after dreaming he was a butterfly?','Whether he was a butterfly now dreaming he was Zhuangzi',['Whether butterflies can remember being people','Whether Descartes had already solved the puzzle','Whether waking life is always a dream'],'The story loosens the certainty that waking life is the only real state.'],
+['Why is a dream hard to rule out from the inside?','A dream can feel solid until waking shows the difference',['Dreams never include rooms, people or speech','Waking always feels less real than dreaming','Descartes proved that dreams cannot happen'],'The dreamer has no inner sign that settles the matter before waking.'],
+['What could Descartes not doubt?','That he was thinking',['That every sight was exactly as it seemed','That a deceiver was impossible','That Zhuangzi’s dream was real'],'Even if a deceiver faked the world, the thinking itself remained.'],
+['What is a practical use of this puzzle?','Asking what would show that a vivid impression is wrong',['Treating every news clip as a dream and ignoring it','Suspending every judgement and never acting','Trusting any memory that feels completely certain'],'The habit is to look for a check, not to stop living in the world.']
+]},
+{id:'philosophy-6',title:'Is this still the same ship?',see:'In Philosophy, open Thought experiments and try The ship of Theseus, then The floating man.',steps:[
+['Planks replaced one by one','A wooden ship has every plank replaced over years. The shape and the name stay. The puzzle asks whether it is still the same ship, or a new one wearing an old name.'],
+['A second ship from the old planks','Thomas Hobbes added a twist. If the old planks are rebuilt into a second ship, which one is the original? Sameness might follow the form, the material, or the unbroken history.'],
+['The self under the same question','The Buddha taught that there is no permanent self: a person is a changing stream of body, feeling and thought. The ship puzzle asks what, if anything, stays the same in you.'],
+['Knowing yourself without the senses','Ibn Sina imagined a person created in mid-air, with no sight, touch or sound. He argued that the person would still know they exist, so the self is known without the senses.'],
+['Names, repairs and growing up','People replace habits, jobs and even memories, yet keep a name. The ship puzzle is why a repaired bicycle, a rebuilt house, or a changed friend can still feel like the same thing, or not.']
+],
+check:[
+['What is the ship of Theseus puzzle?','Whether a ship stays the same after every plank is replaced',['Whether a ship can sail without any planks','Whether Hobbes built the first Greek ship','Whether a name can exist without an object'],'The form and the name continue while the material changes.'],
+['What twist did Hobbes add?','The old planks are rebuilt into a second ship',['Every plank is painted but never replaced','The ship is copied in metal, not wood','The ship is renamed and left unrepaired'],'Now two ships compete for the title of the original.'],
+['What did the Buddha teach about the self?','There is no permanent self; a person is a changing stream',['The self is the ship’s unbroken wooden planks','The self is known only by floating without senses','The self stays exactly the same while the body changes'],'Body, feeling and thought keep changing, with no unchanging owner behind them.'],
+['What did Ibn Sina’s floating man argue?','The self can know that it exists without the senses',['A ship stays the same only if no plank is replaced','A person cannot exist without sight and touch','The Buddha’s no-self is the same as a repaired ship'],'Even without sensation, he thought you would still know that you exist.']
+]},
+{id:'philosophy-7',title:'Can a machine understand?',see:'In Philosophy, open Thought experiments and try The Chinese room.',steps:[
+['Answers that look fluent','A program can return a well-formed reply in a language it was never taught to speak. The puzzle is whether matching the right output is the same as understanding the words.'],
+['A rule book in a locked room','John Searle imagined a person who follows a rule book to answer Chinese questions without understanding Chinese. The replies look perfect. Searle argued that running rules is not the same as grasping meaning.'],
+['The imitation game','In 1950 Alan Turing asked whether a machine’s typed conversation could pass as a person’s. If judges cannot tell them apart, he suggested, we should say the machine thinks.'],
+['What remains disputed','Some philosophers say understanding is the right pattern of inputs and outputs, whatever it is made of. Others say felt meaning is missing from rules alone. The argument is still open.'],
+['Chat windows and confident replies','A fluent answer on a screen can hide a process that never grasped the question. Asking whether the system understands, or only matches patterns, is now an everyday check.']
+],
+check:[
+['What does Searle’s Chinese room claim?','Following rules to answer in Chinese is not the same as understanding Chinese',['A person in a room cannot follow a written rule book','Any fluent reply proves that the speaker understands','Turing showed that machines already understand Chinese'],'The replies can look right while the person inside understands nothing of the language.'],
+['What did Turing’s imitation game ask?','Whether a machine’s typed conversation could pass as a person’s',['Whether a person could translate Chinese without a rule book','Whether understanding requires a biological brain','Whether Searle’s room was built in 1950'],'If judges cannot tell the replies apart, Turing suggested we should say the machine thinks.'],
+['What is still disputed about machine understanding?','Whether the right outputs are enough, or felt meaning is also needed',['Whether Searle wrote his argument before Turing’s paper','Whether Chinese is harder to type than English','Whether a rule book can contain any symbols at all'],'Functionalists stress the pattern of inputs and outputs; critics say meaning is more than that pattern.'],
+['Why does the Chinese room matter now?','A fluent reply can come from a process that never grasped the question',['Every chat program has already been shown to understand','Turing proved that no machine can hold a typed conversation','Searle showed that rule books cannot produce correct answers'],'The everyday check is whether the system understands, or only matches patterns.']
+]},
+{id:'philosophy-8',title:'Choosing rules in the dark',see:'In Philosophy, open Thought experiments and try The veil of ignorance.',steps:[
+['Designing a society from scratch','You must choose the rules of a society before you know whether you will be rich or poor, healthy or ill. John Rawls called that starting point the veil of ignorance.'],
+['What Rawls thought you would choose','Behind the veil, he argued, people would protect basic liberties for everyone. They would also allow inequalities only if those inequalities helped the worst-off, not only the already comfortable.'],
+['A different test of fairness','Some critics say justice is about what people are entitled to keep, not about a pattern chosen in the dark. Others say care for particular people matters more than abstract rules. The dispute is live.'],
+['A child at the water’s edge','Peter Singer asked why you would ruin your shoes to save a nearby child, yet feel less pull toward a child dying far away. Distance, he argued, does not by itself change that duty.'],
+['Queues, taxes and who is left out','The veil is a habit you can try on a queue, a tax or a school rule. Ask whether you would still accept it without knowing which place in the line you would occupy.']
+],
+check:[
+['What is Rawls’s veil of ignorance?','Choosing social rules without knowing your own place in society',['Choosing rules only after you know you will be rich','A ban on asking any question about justice','Singer’s test of helping a child who is far away'],'The veil hides wealth, health and talent so the choice is not tilted toward yourself.'],
+['What did Rawls think people behind the veil would protect?','Basic liberties for everyone, and help for the worst-off',['The greatest wealth for those who already have most','Liberty only for people who pass a talent test','The right of rulers to ignore anyone’s basic liberty'],'Inequalities would be allowed only if they improved the position of the worst-off.'],
+['What is one criticism of Rawls’s picture of justice?','Justice may be about entitlements, not a pattern chosen in the dark',['Rawls never wrote about liberty or the worst-off','The veil of ignorance was invented by Peter Singer','Behind the veil, people already know their wealth'],'Critics such as Robert Nozick stress what people may keep, not a chosen social pattern.'],
+['What did Singer’s drowning-child case ask?','Whether distance alone changes the duty to help someone in danger',['Whether Rawls’s veil should hide a child’s shoes','Whether a nearby rescue is always less urgent','Whether justice is only about keeping entitlements'],'He argued that being far away does not by itself remove the reason to help.']
+]}],
 more:[
 ['Who was Aristotle\'s teacher?','Plato',['Socrates','Pythagoras','Confucius'],'Plato\'s own teacher was Socrates.'],
 ['Who wrote the Critique of Pure Reason?','Immanuel Kant',['David Hume','John Locke','Friedrich Nietzsche'],'Published in 1781.'],
