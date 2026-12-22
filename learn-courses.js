@@ -800,7 +800,72 @@ check:[
 ['What does a derivative tell you?','The slope at a point',['The area under a curve','The length of a curve','The highest point'],'It is the steepness of the tangent line.'],
 ['What is the derivative of x²?','2x',['x','x³','2'],'So the slope of y = x² at x = 3 is 6.'],
 ['What does an integral measure?','The area under a curve',['The slope at a point','The number of turns','The average of two numbers'],'Thin rectangles give a good estimate.'],
-['Who developed calculus?','Newton and Leibniz',['Euclid and Pythagoras','Einstein and Bohr','Euler and Gauss'],'Each worked it out independently in the late 1600s.']]}],
+['Who developed calculus?','Newton and Leibniz',['Euclid and Pythagoras','Einstein and Bohr','Euler and Gauss'],'Each worked it out independently in the late 1600s.']]},
+{id:'mathematics-4',title:'Prime numbers',see:'In Mathematics, open the Platonic solids and choose Cube. The station does not list prime numbers.',steps:[
+['Sharing counters into equal rows','Picture a handful of counters on a table. Sometimes you can arrange them into a neat rectangle with more than a single row. Sometimes you cannot. A factor is a whole number that divides another whole number exactly, with nothing left over.'],
+['Only itself and one','A prime number is a counting number greater than 1 whose only factors are 1 and itself. No other whole number divides a prime exactly. Counters of a prime number cannot be arranged into a rectangle with more than a single row.'],
+['More than two factors','A composite number is a counting number with more than two factors. The number 8 is composite, because several whole numbers divide it exactly. A prime cannot be split that way, because it has no extra factors.'],
+['Breaking a number into primes','Every composite number can be written as a product of prime numbers. That product is called the prime factorisation. For example, 12 can be broken down until only primes remain. Primes are the building blocks of counting numbers.'],
+['Why primes matter','The number 1 is neither prime nor composite, because its only factor is itself. To test a larger number, check whether any smaller prime divides it. If none does, the number is prime. There are primes far larger than the first few counting numbers.']
+],
+check:[
+['What is a prime number?','A counting number greater than 1 whose only factors are 1 and itself',['Any even number','Any number that ends in 1','A number with more than two factors'],'A prime has no other whole-number factors.'],
+['Which of these is composite?','8',['2','3','7'],'8 has more than two factors.'],
+['Is 1 a prime number?','No. 1 is neither prime nor composite',['Yes, because it is odd','Yes, because it divides every number','No, because it is even'],'1 has only one factor, itself.'],
+['What is a prime factorisation?','A composite number written as a product of primes',['A fraction written as a percent','The largest factor of a prime','A triangle with a right angle'],'Every composite number has a prime factorisation.']
+]},
+{id:'mathematics-5',title:'Fractions and percentages',see:'In Mathematics, open Conic sections and choose Circle. The circle is a whole shape that can be pictured in equal parts.',steps:[
+['A pizza cut into equal slices','Picture a round pizza cut into equal slices. A fraction describes equal parts of a whole. The bottom number, the denominator, tells how many equal parts the whole is split into. The top number, the numerator, tells how many parts you have.'],
+['Parts of a whole','The denominator of a fraction cannot be zero, because division by zero is undefined. If the numerator is smaller than the denominator, the fraction is a proper fraction and its value is less than a whole.'],
+['Percent means out of 100','A percent is a ratio whose denominator is 100. The percent 25% is an example of that kind of ratio. A percent can also be written as a fraction or as a decimal. The sign % is read as the word percent.'],
+['The same amount, different clothes','The same amount can be written as a fraction, a decimal or a percent. Half of a whole is 50%. To turn a percent into a decimal, rewrite it in hundredths. To turn a decimal into a percent, say how many hundredths it holds.'],
+['Why fractions and percentages matter','Percents appear in tips, sales tax and discounts. Knowing that half is 50% helps you check a claim quickly. Fractions and percentages both describe a share of a whole, so you can switch between them.']
+],
+check:[
+['In a fraction, what does the denominator tell you?','How many equal parts the whole is split into',['How many parts you have','The sum of the parts','The percent only'],'The numerator is how many of those parts are included.'],
+['What is a proper fraction?','A fraction whose numerator is smaller than its denominator',['A fraction equal to 100','A fraction with denominator zero','A percent greater than a whole'],'A proper fraction is less than one whole.'],
+['What is a percent?','A ratio whose denominator is 100',['A ratio whose denominator is 10','A prime number','A right angle'],'Percent means per hundred.'],
+['Which percent equals one half?','50%',['25%','10%','100%'],'Half of a whole is 50 percent.']
+]},
+{id:'mathematics-6',title:'Probability',see:'In Mathematics, open the Platonic solids and choose Cube. The station note says dice are cubes. It does not roll dice or show a probability.',steps:[
+['Picking fruit without looking','Picture a bag of bananas and apples. You pick one piece of fruit without looking. Probability tells how likely an event is. Probabilities are usually written as fractions or decimals, from impossible up to certain.'],
+['Favourable outcomes over all outcomes','The probability of an event is the number of favourable outcomes divided by the total number of outcomes. Suppose there are 5 fruit and 3 of them are bananas. Divide the banana count by the total to find the chance of picking a banana.'],
+['Equally likely outcomes','This simple rule assumes every outcome is equally likely to occur. If one outcome is more likely than another, this first rule is not the right tool. Later mathematics classes teach other ways to calculate a probability.'],
+['A fraction or a decimal','The same chance can be written as a decimal as well as a fraction. Writing it both ways does not change how likely the event is. Later mathematics classes use other methods when the outcomes are not equally likely.'],
+['Why probability matters','Probability tells how likely a choice is, such as picking one piece of fruit from a bowl. Counting favourable outcomes, when the outcomes are equally likely, is the first step before harder probability later on.']
+],
+check:[
+['What does a probability tell you?','How likely an event is',['How heavy an object is','How long a line is','How old a number is'],'Probabilities are usually written as fractions or decimals.'],
+['If 3 of 5 fruit are bananas, what is the chance of picking a banana?','3/5',['2/5','3/2','1/5'],'Divide the favourable outcomes by the total number of outcomes.'],
+['What does the simple probability rule assume?','That every outcome is equally likely',['That some outcomes are impossible','That the total is always 100','That fractions cannot be used'],'A fair die has equally likely faces.'],
+['How are probabilities usually written?','As fractions or decimals',['Only as prime numbers','Only as right angles','Only as whole numbers'],'The same chance can be written either way.']
+]},
+{id:'mathematics-7',title:'Pythagoras',see:'In Mathematics, open the Platonic solids and choose Cube. Each face is a square, so its edges meet at right angles.',steps:[
+['A triangle with a square corner','Picture a triangle with a square corner, like the corner of a sheet of paper. A right triangle has a right angle. The side opposite that angle is the hypotenuse. The other sides, which meet at the right angle, are the legs.'],
+['The rule for the three sides','The Pythagorean theorem says that in any right triangle, the square of the hypotenuse equals the sum of the squares of the two legs. If the legs are a and b and the hypotenuse is c, then a squared plus b squared equals c squared.'],
+['Starting from the legs','Suppose a right triangle has legs of length 3 and 4. Square each leg. The next step is to add those squares and find the square root of the sum. That square root is the length of the hypotenuse.'],
+['Finding the missing length','In the same triangle, the squares of the legs add to 25. The square root of that sum is the hypotenuse, which is 5. A square root asks which positive number, multiplied by itself, gives the square.'],
+['Why the theorem matters','A ladder against a wall, or a diagonal brace on a corner, makes a right triangle. The theorem finds a missing length when the right angle is there and the other sides are known.']
+],
+check:[
+['What is a right triangle?','A triangle with a right angle',['A triangle with three equal sides','A triangle with no equal sides','Any triangle at all'],'The side opposite the right angle is the hypotenuse.'],
+['What does the Pythagorean theorem say?','The square of the hypotenuse equals the sum of the squares of the legs',['All three sides are equal','The angles add to a right angle','The longest side is always 5'],'It applies to any right triangle.'],
+['A right triangle has legs 3 and 4. What is the hypotenuse?','5',['7','12','25'],'The squares add to 25, and the square root of 25 is 5.'],
+['When can you use the Pythagorean theorem?','Only when the triangle has a right angle',['For every triangle','Only when all sides are equal','Only for circles'],'The theorem is a property of right triangles.']
+]},
+{id:'mathematics-8',title:'Infinity',see:'In Mathematics, open Surfaces and choose Ripple. The note says that as r shrinks, the height gets closer and closer to 1.',steps:[
+['Counting that never has to stop','Picture a path of stepping stones that goes on without a last stone. Infinity means without bound. It is not a counting number you can reach. Saying a quantity approaches infinity means it grows larger than any bound you name.'],
+['Getting closer without arriving','A limit is a value that a sequence or a function moves toward. You can keep halving a piece and the sizes get closer and closer to zero. The terms never need a final piece for the limit to be zero.'],
+['A gap that a limit fills','On the Ripple surface, the height formula is undefined at the centre, because it asks for a division that cannot be done. As you move closer to the centre, the height gets closer and closer to 1. The limit fills the gap.'],
+['A limit need not be infinite','A function can approach a finite limit, such as zero, without the output becoming infinite. It can also grow without bound. Those are different ideas: one settles toward a value, and the other has no bound at all.'],
+['Why infinity matters','Limits let you talk carefully about a value that a process moves toward, even when a formula cannot be evaluated at one point. Approaching infinity means growing without bound.']
+],
+check:[
+['What does infinity mean here?','Without bound',['The largest counting number','A fraction equal to 1','A right angle'],'Infinity is not a counting number you can reach.'],
+['What is a limit?','A value that a sequence or function moves toward',['The last term of every list','The slope of a cube','A prime factor'],'The terms can get closer and closer to the limit.'],
+['On the Ripple surface, what does the height approach near the centre?','1',['0','Infinity','A right angle'],'The formula is undefined at the centre, but the limit is 1.'],
+['Can a function approach a finite limit?','Yes. A limit can be a finite value such as zero',['No. Every limit is infinite','Only if the function is a cube','Only if the input is a prime'],'Approaching a finite value is different from growing without bound.']
+]}],
 more:[
 ['Slice straight across a cone, parallel to its base. What shape do you get?','A circle',['A parabola','A hyperbola','A triangle'],'Tilting the slice gives an ellipse, then a parabola, then a hyperbola.'],
 ['π is about…','3.14',['2.72','1.62','4.13'],'2.72 is e and 1.62 is the golden ratio.'],

@@ -202,3 +202,31 @@ Sources checked for lessons added after the first three in each subject. Each le
 - NASA Science, “Black Hole Basics”: black holes are matter packed into a tiny space; nothing, not even light, escapes the event horizon; they are found by accretion disks, orbiting stars, gravitational waves and lensing; they are not vacuum cleaners; stellar and supermassive kinds; Sagittarius A star at the centre of the Milky Way. https://science.nasa.gov/universe/black-holes/
 - NASA Science, “What Is the Center of Our Galaxy Like?”: Sagittarius A star is the Milky Way’s central supermassive black hole. https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-the-center-of-our-galaxy-like/
 - LULL Astronomy station: Night sky. Used only for the `see` line. The station does not show a black hole.
+
+## mathematics-4 Prime numbers
+
+- OpenStax, *Prealgebra 2e*, section 2.4: a factor divides exactly; a prime is a counting number greater than 1 whose only factors are 1 and itself; a composite has more than two factors; 1 is neither prime nor composite; 8 has more than two factors; test smaller primes. https://openstax.org/books/prealgebra-2e/pages/2-4-find-multiples-and-factors
+- OpenStax, *Prealgebra 2e*, section 2.5: every composite number can be written as a product of primes, called the prime factorisation; 12 = 2 · 2 · 3. https://openstax.org/books/prealgebra-2e/pages/2-5-prime-factorization-and-the-least-common-multiple
+- LULL Mathematics station: Platonic solids, Cube. Used only for the `see` line. The station does not list prime numbers.
+
+## mathematics-5 Fractions and percentages
+
+- OpenStax, *Prealgebra 2e*, section 4.1: a fraction is equal parts of a whole; numerator and denominator; the denominator cannot be zero; a proper fraction is less than one. https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions
+- OpenStax, *Prealgebra 2e*, section 6.1: percent means per hundred; a percent is a ratio whose denominator is 100; 25% = 25/100; convert among percents, fractions and decimals; 100% means one whole. https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent
+- OpenStax, *Prealgebra 2e*, sections 6.2 and 6.3: half of an amount is 50%; percents are used for tips, sales tax and discounts. https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent and https://openstax.org/books/prealgebra-2e/pages/6-3-solve-sales-tax-commission-and-discount-applications LULL Mathematics station: Conic sections, Circle, used only for the `see` line.
+
+## mathematics-6 Probability
+
+- OpenStax, *Prealgebra 2e*, section 5.5: probability tells how likely an event is and is usually written as a fraction or decimal; favourable outcomes divided by total outcomes; three bananas among five pieces of fruit gives 3/5, also 0.6; the rule assumes equally likely outcomes; later classes use other methods. https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability
+- LULL Mathematics station: Platonic solids, Cube, whose note says dice are cubes. Used only for the `see` line. The station does not show a probability.
+
+## mathematics-7 Pythagoras
+
+- OpenStax, *Prealgebra 2e*, section 9.3: a right triangle has a right angle, often marked with a square; the side opposite is the hypotenuse and the other sides are legs; in any right triangle the sum of the squares of the legs equals the square of the hypotenuse; a square root finds the missing length; legs 3 and 4 give hypotenuse 5; applications include a ladder and a diagonal brace. https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem
+- LULL Mathematics station: Platonic solids, Cube, whose faces are squares and whose angle between faces is 90°. Used only for the `see` line.
+
+## mathematics-8 Infinity
+
+- OpenStax, *Precalculus 2e*, section 12.1: a limit is a value a sequence or function moves toward; the sequence 1, 1/2, 1/4, 1/8 gets closer and closer to 0; a limit can exist even when the function is not defined at that point. https://openstax.org/books/precalculus-2e/pages/12-1-finding-limits-numerical-and-graphical-approaches
+- OpenStax, *Precalculus 2e*, section 3.7, and *Calculus Volume 1*, section 2.4: approaching infinity means increasing without bound; the limit of sin(x)/x as x approaches 0 is 1. https://openstax.org/books/precalculus-2e/pages/3-7-rational-functions and https://openstax.org/books/calculus-volume-1/pages/2-4-continuity
+- LULL Mathematics station: Surfaces, Ripple, whose note says the formula reads 0 ÷ 0 at the origin and that as r shrinks, sin(r)/r gets closer and closer to 1. Used for the `see` line and checked against the calculus limit above.
