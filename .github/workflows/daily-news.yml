@@ -18,6 +18,7 @@ jobs:
   daily-news:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/grok/daily-news'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out this branch
         uses: actions/checkout@v4

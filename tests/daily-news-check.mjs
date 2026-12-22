@@ -162,7 +162,7 @@ await withRoot(async root => {
   const first = await gemini.generate('pick', { type: 'object' });
   const second = await gemini.generate('pick again', { type: 'object' });
   check(first.topic === 'housing' && second.topic === 'housing', 'a busy Flash model falls back to Flash-Lite');
-  check(seen.filter(u => u.includes('gemini-3.8-flash')).length === 1, 'later calls skip a Flash model that was busy');
+  check(seen.filter(u => u.includes('gemini-3.8-flash')).length === 1, 'later calls stay on Flash-Lite after Flash was busy');
   check(gemini.calls() === 3, 'the fallback stays inside the daily call limit');
 }
 
