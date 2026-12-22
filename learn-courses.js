@@ -694,69 +694,69 @@ check:[
 ['The hottest stars look…','Blue-white',['Red','Orange','Brown'],'Red stars are the coolest.'],
 ['How many official constellations are there?','88',['12','50','200'],'The twelve zodiac constellations are only a few of them.']]},
 {id:'astronomy-4',title:'The Sun',see:'In Astronomy, open Solar system and tap the Sun.',steps:[
-['The bright disc in the daytime sky','Picture the bright Sun, too fierce to look at directly. The Sun is a star: a hot ball of hydrogen and helium held together by gravity. It is the only star in our solar system, and its gravity holds the planets in orbit.'],
-['A star with no solid surface','The Sun is about 150 million kilometres from Earth. The layer we see is called the photosphere, which means light sphere. The Sun has no solid surface like Earth. The photosphere is the part that sends out most of the visible light.'],
-['Energy from the core','The core is the hottest part of the Sun, at about 15 million degrees Celsius. There, nuclear fusion joins hydrogen into helium and releases energy. That energy slowly works outward and leaves the Sun as the light and heat that reach Earth.'],
-['Most of the solar system\'s mass','The Sun formed about 4.6 billion years ago from a collapsing cloud of gas and dust. It holds 99.8 per cent of the mass in the solar system. The planets, moons and smaller bodies share the tiny remainder.'],
-['Why the Sun matters','Life on Earth depends on the Sun\'s light and energy. Studying the Sun also helps scientists understand distant stars. Never look straight at the Sun without proper eye protection, because its light can damage your eyes.']
+['The bright disc in the daytime sky','The Sun is too fierce to look at directly. It is a star of hydrogen and helium, held together by gravity. It is our solar system’s only star, and its gravity holds the planets in orbit.'],
+['A star with no solid surface','The Sun is about 150 million kilometres from Earth. The layer we see is the photosphere, which means light sphere. The Sun has no solid surface. The photosphere sends out most of the visible light.'],
+['Energy from the core','The core is the Sun’s hottest part, about 15 million degrees Celsius. Fusion joins hydrogen into helium and releases energy. That energy leaves as the light and heat that reach Earth.'],
+['Most of the solar system’s mass','The Sun formed about 4.6 billion years ago from a collapsing cloud of gas and dust. It holds 99.8 per cent of the solar system’s mass. Planets, moons and smaller bodies share the tiny remainder.'],
+['Light, heat and safe looking','Life on Earth depends on the Sun’s light and energy. Studying the Sun also helps scientists understand distant stars. Never look straight at the Sun without proper eye protection.']
 ],
 check:[
-['What is the Sun?','A star made mostly of hydrogen and helium',['A rocky planet','A moon of Earth','A cold ball of ice'],'The Sun is the only star in our solar system.'],
-['What is the photosphere?','The layer of the Sun that we see as its surface',['The solid crust under the Sun','A ring of ice','The Sun\'s nearest planet'],'The word photosphere means light sphere. The Sun has no solid surface.'],
-['What powers the Sun\'s heat and light?','Nuclear fusion of hydrogen into helium in the core',['Burning coal deep inside','Lightning in the corona','Reflected light from Earth'],'Fusion in the core releases the energy that reaches us as sunlight.'],
-['About how far is the Sun from Earth?','About 150 million kilometres',['About 150 kilometres','About 150 metres','About 150 light-years'],'That is the average distance from Earth to the Sun.']
+['What is the Sun?','A star made mostly of hydrogen and helium',['A rocky planet held in orbit by gravity','The photosphere of a nearby planet','A collapsing cloud that has not become a star'],'The Sun is the only star in our solar system.'],
+['What is the photosphere?','The layer of the Sun that we see as its surface',['The solid crust under the Sun’s atmosphere','The core, where fusion joins hydrogen into helium','The cloud of gas and dust the Sun formed from'],'The word photosphere means light sphere. The Sun has no solid surface.'],
+['What powers the Sun’s heat and light?','Nuclear fusion of hydrogen into helium in the core',['Burning of hydrogen in the photosphere','Heat left from the cloud the Sun formed from','Light reflected from the planets back to the Sun'],'Fusion in the core releases the energy that reaches us as sunlight.'],
+['About how far is the Sun from Earth?','About 150 million kilometres',['About 15 million kilometres','About 4.6 million kilometres','About 150 thousand kilometres'],'That is the average distance from Earth to the Sun.']
 ]},
 {id:'astronomy-5',title:'Mars',see:'In Astronomy, open Solar system and tap Mars.',steps:[
-['A small red world','Picture a cold, dusty desert under a thin, hazy sky. Mars is the fourth planet from the Sun. It is a rocky world about half the size of Earth, with seasons, polar ice and a very thin atmosphere made mostly of carbon dioxide.'],
-['Why Mars looks red','Iron minerals in Martian dust and rock have oxidised, which means they have rusted. The dust blown into the air makes the planet look red from far away. Close up, the surface also shows brown, gold and tan.'],
-['Giant landforms','Mars has the largest volcano in the solar system, Olympus Mons. It also has Valles Marineris, a vast canyon system. These features show that volcanoes, impacts and the thin air have reshaped the surface over a long time.'],
+['A small red world','Mars is a cold, dusty desert under a thin sky. It is the fourth planet from the Sun, a rocky world about half Earth’s size, with seasons, polar ice and thin carbon-dioxide air.'],
+['Why Mars looks red','Iron minerals in Martian dust and rock have oxidised, or rusted. Dust in the air makes the planet look red from far away. Close up, the surface also shows brown, gold and tan.'],
+['Giant landforms','Mars has the largest volcano in the solar system, Olympus Mons. It also has Valles Marineris, a vast canyon system. Volcanoes, impacts and the thin air have reshaped the surface over a long time.'],
 ['Two small moons','Mars has two small moons, Phobos and Deimos. They are lumpy, not round, because they have too little mass for gravity to pull them into spheres. Scientists think they may be captured asteroids.'],
-['Why Mars matters','Mars was once warmer and wetter, with a thicker atmosphere. Ancient river valleys and lake beds are evidence of that watery past. Studying Mars helps scientists ask how a planet can change, and whether life ever existed there.']
+['A warmer, wetter past','Mars was once warmer and wetter, with thicker air. Ancient river valleys and lake beds are evidence of that past. Studying Mars shows how a planet can change.']
 ],
 check:[
-['Where is Mars from the Sun?','It is the fourth planet',['It is the closest planet','It is the farthest planet','It orbits Earth'],'The order begins Mercury, Venus, Earth, then Mars.'],
-['Why does Mars look red?','Iron in its dust and rock has rusted',['Its surface is covered in red plants','It reflects only firelight','Its oceans are red'],'Oxidised iron minerals give Mars its rusty colour.'],
-['What is Olympus Mons?','The largest volcano in the solar system',['A moon of Mars','A ring of ice','A canyon on Earth'],'Olympus Mons is a giant volcano on Mars.'],
-['What are Phobos and Deimos?','The two small moons of Mars',['Two volcanoes on Mars','Two rings around Mars','Two stars near Mars'],'They are lumpy and may be captured asteroids.']
+['Where is Mars from the Sun?','It is the fourth planet',['It is the third planet, just inside Earth','It is the fifth planet, just beyond Earth','It is the second planet, between Mercury and Earth'],'The order begins Mercury, Venus, Earth, then Mars.'],
+['Why does Mars look red?','Iron in its dust and rock has rusted',['Its thin air is made of red carbon dioxide','Polar ice reflects red light onto the dust','Its two moons colour the sky red'],'Oxidised iron minerals give Mars its rusty colour.'],
+['What is Olympus Mons?','The largest volcano in the solar system',['The vast canyon system on Mars','One of the two small moons of Mars','A polar ice cap on the fourth planet'],'Olympus Mons is a giant volcano on Mars.'],
+['What are Phobos and Deimos?','The two small moons of Mars',['Two volcanoes on the Martian surface','Two parts of the Valles Marineris canyon','Two polar caps of frozen carbon dioxide'],'They are lumpy and may be captured asteroids.']
 ]},
 {id:'astronomy-6',title:'Jupiter and Saturn',see:'In Astronomy, open Solar system and tap Jupiter, then tap Saturn.',steps:[
-['Two giant planets','Picture two huge banded worlds far beyond Mars. Jupiter and Saturn are gas giants, planets made mostly of hydrogen and helium. Neither has a true solid surface where a spacecraft could land.'],
-['Jupiter, the largest planet','Jupiter is the largest planet in the solar system. Its clouds form light zones and darker belts. The Great Red Spot is a giant storm bigger than Earth, and it has lasted for hundreds of years.'],
-['Saturn and its rings','Saturn is the sixth planet from the Sun and the second largest. Its bright rings are made of billions of pieces of ice and rock. Saturn is the only planet whose average density is less than that of water.'],
-['Titan, Saturn\'s largest moon','Titan is Saturn\'s largest moon and the only moon with a thick atmosphere. That air is mostly nitrogen. Titan also has lakes and seas, but they are filled with liquid methane and ethane, not water.'],
-['Why these giants matter','Jupiter is the largest planet, and Saturn has the most striking rings. Studying these giants shows how worlds made mostly of hydrogen and helium behave, and how a moon such as Titan can have weather and liquids.']
+['Two giant planets','Two huge banded worlds lie far beyond Mars. Jupiter and Saturn are gas giants, made mostly of hydrogen and helium. Neither has a true solid surface where a spacecraft could land.'],
+['Jupiter, the largest planet','Jupiter is the largest planet. Its clouds form light zones and darker belts. The Great Red Spot is a giant storm bigger than Earth, and it has lasted for hundreds of years.'],
+['Saturn and its rings','Saturn is the sixth planet from the Sun and the second largest. Its bright rings are made of billions of pieces of ice and rock. Saturn’s average density is less than that of water.'],
+['Titan, Saturn’s largest moon','Titan is Saturn’s largest moon and the only moon with a thick atmosphere. That air is mostly nitrogen. Titan also has lakes and seas of liquid methane and ethane, not water.'],
+['Giant worlds and a moon with weather','Jupiter is the largest planet, and Saturn has the most striking rings. These giants show how worlds of hydrogen and helium behave. Titan shows that a moon can have a thick atmosphere and liquids.']
 ],
 check:[
-['What are Jupiter and Saturn mostly made of?','Hydrogen and helium',['Rock and iron only','Water ice only','Oxygen and nitrogen only'],'Both are gas giants, with no true solid surface.'],
-['What is the Great Red Spot?','A giant storm on Jupiter, bigger than Earth',['A volcano on Mars','A crater on the Moon','A ring around Saturn'],'The storm has been observed for hundreds of years.'],
-['What are Saturn\'s rings made of?','Billions of pieces of ice and rock',['Solid sheets of metal','Clouds of steam only','Captured stars'],'The pieces range from dust-sized grains to much larger chunks.'],
-['What is unusual about Titan?','It is the only moon with a thick atmosphere',['It is the largest planet','It has no atmosphere at all','It orbits Earth'],'Titan\'s atmosphere is mostly nitrogen.']
+['What are Jupiter and Saturn mostly made of?','Hydrogen and helium',['Rock and iron, like the inner planets','Nitrogen, like the air on Titan','Water ice, like the material in Saturn’s rings'],'Both are gas giants, with no true solid surface.'],
+['What is the Great Red Spot?','A giant storm on Jupiter, bigger than Earth',['A dark belt in Jupiter’s clouds','A gap in Saturn’s rings','A storm in Titan’s thick atmosphere'],'The storm has been observed for hundreds of years.'],
+['What are Saturn’s rings made of?','Billions of pieces of ice and rock',['A solid sheet of frozen nitrogen','Clouds of hydrogen torn from Jupiter','Liquid methane and ethane from Titan'],'The pieces range from dust-sized grains to much larger chunks.'],
+['What is unusual about Titan?','It is the only moon with a thick atmosphere',['It is the only moon with any ice at all','It is larger than Saturn itself','It is the only moon that orbits Jupiter'],'Titan’s atmosphere is mostly nitrogen.']
 ]},
-{id:'astronomy-7',title:'Galaxies',see:'In Astronomy, open the Night sky and look at the stars. Those stars belong to the Milky Way. The station does not show other galaxies.',steps:[
-['A faint band across the night','Picture a faint, milky band of light stretching across a dark sky. That band is our galaxy, the Milky Way, seen from the inside. A galaxy is a vast collection of stars, planets, gas and dust held together by gravity.'],
+{id:'astronomy-7',title:'Galaxies',steps:[
+['A faint band across the night','A faint milky band can stretch across a dark sky. That band is our galaxy, the Milky Way, seen from inside. A galaxy is stars, planets, gas and dust held together by gravity.'],
 ['Many sizes and shapes','Galaxies come in a range of sizes. The largest hold trillions of stars, and the smallest hold only thousands. Their shapes are mostly spirals and ellipticals, with less orderly galaxies called irregular.'],
-['Our home galaxy','The Milky Way is a spiral galaxy. Its disk of stars spans more than 100,000 light-years. A light-year is the distance light travels in one year. Earth sits along a spiral arm, about halfway from the centre.'],
-['Galaxies gather in groups','Galaxies can gather into groups held together by gravity. The Milky Way belongs to a neighbourhood called the Local Group. Andromeda is our nearest large galactic neighbour, and it is a separate galaxy, not a star.'],
-['Why galaxies matter','The stars of the night sky belong to the Milky Way. Knowing that helps you place the solar system inside a much larger home. Other galaxies show that the universe holds vast numbers of stars beyond our own sky.']
+['Our home galaxy','The Milky Way is a spiral galaxy, its disk spanning more than 100,000 light-years. A light-year is the distance light travels in one year. Earth sits about halfway out.'],
+['Galaxies gather in groups','Galaxies can gather into groups held together by gravity. The Milky Way belongs to a neighbourhood called the Local Group. Andromeda is our nearest large galactic neighbour, a separate galaxy, not a star.'],
+['A home larger than the night sky','Night-sky stars belong to the Milky Way, so the solar system sits inside a much larger home. Other galaxies show that the universe holds vast numbers of stars beyond our sky.']
 ],
 check:[
-['What is a galaxy?','Stars, planets, gas and dust held together by gravity',['A single planet','A cloud with no stars','A moon of the Sun'],'Galaxies range from thousands of stars to trillions.'],
+['What is a galaxy?','Stars, planets, gas and dust held together by gravity',['A single star with its own planets','A group of galaxies, such as the Local Group','A milky band that is only gas, with no stars'],'Galaxies range from thousands of stars to trillions.'],
 ['What is the name of our galaxy?','The Milky Way',['Andromeda','The Local Group','The Solar System'],'From Earth, the Milky Way looks like a faint milky band.'],
-['What shape is the Milky Way?','A spiral',['A perfect cube','A flat ring with no stars','A single star'],'Earth sits along one of the spiral arms.'],
-['What is a light-year?','The distance light travels in one year',['The time Earth takes to orbit the Sun','The age of a star','The width of the Moon'],'The Milky Way\'s disk spans more than 100,000 light-years.']
+['What shape is the Milky Way?','A spiral',['An elliptical, with no disk of stars','An irregular galaxy, with no spiral arms','A Local Group of separate galaxies'],'Earth sits along one of the spiral arms.'],
+['What is the Local Group?','The neighbourhood of galaxies that includes the Milky Way',['The spiral arm where Earth sits','The nearest large galaxy, Andromeda','The faint band of stars seen from Earth'],'Andromeda is a separate galaxy in that same neighbourhood.']
 ]},
-{id:'astronomy-8',title:'Black holes',see:'In Astronomy, open the Night sky and look at the stars. The station shows stars, not a black hole.',steps:[
-['An object you cannot see directly','Picture a dark region where nearby stars swing around an unseen centre. A black hole is a huge amount of matter packed into a very small space. It is not an empty hole. Its gravity is so strong that not even light can escape.'],
-['The event horizon','The event horizon is the boundary around a black hole. It is not a solid surface like Earth\'s. Inside that boundary, the matter of the black hole is contained, and nothing that crosses it can send light back out.'],
-['How black holes are found','Black holes do not shine, so telescopes cannot see them directly. Scientists find them by their effects: glowing disks of gas, stars orbiting an unseen mass, bent light, or ripples in space called gravitational waves.'],
-['Two kinds of black hole','One kind forms when a very massive star runs out of fuel and collapses. Most large galaxies also have a supermassive black hole at the centre. The Milky Way\'s central black hole is called Sagittarius A star.'],
-['Why black holes matter','Black holes are not cosmic vacuum cleaners. From far enough away, their gravity is like that of any object with the same mass. Studying them tests how gravity behaves in the most extreme places we know.']
+{id:'astronomy-8',title:'Black holes',steps:[
+['An object you cannot see directly','Nearby stars can swing around an unseen centre. A black hole packs huge matter into a tiny space. It is not empty. Its gravity is so strong that not even light can escape.'],
+['The event horizon','The event horizon is the boundary around a black hole, not a solid surface. Inside it, the black hole’s matter is contained, and nothing that crosses can send light back out.'],
+['How black holes are found','Black holes do not shine, so telescopes cannot see them directly. Scientists find them by their effects: glowing disks of gas, stars orbiting an unseen mass, bent light, or ripples called gravitational waves.'],
+['Two kinds of black hole','One kind forms when a very massive star runs out of fuel and collapses. Most large galaxies also hold a supermassive black hole. The Milky Way’s is Sagittarius A star.'],
+['Gravity at its most extreme','Black holes are not cosmic vacuum cleaners. From far away, their gravity matches any object of the same mass. Studying them tests gravity in the most extreme places we know.']
 ],
 check:[
-['What is a black hole?','A huge amount of matter packed into a very small space',['An empty tunnel through space','A dark cloud with no gravity','A cold planet with no star'],'Black holes are not really holes.'],
-['What is the event horizon?','The boundary around a black hole from which light cannot escape',['The solid crust of the black hole','A ring of ice','The surface of a nearby star'],'The event horizon is a boundary, not a solid surface.'],
-['Why can telescopes not see a black hole directly?','It does not emit or reflect light',['It is always behind the Moon','It is made of clear glass','It shines too brightly'],'Scientists detect black holes by their effects on nearby matter and light.'],
-['What is Sagittarius A star?','The supermassive black hole at the centre of the Milky Way',['A moon of Saturn','A comet','The nearest star to the Sun'],'Astronomers tracked stars orbiting it to show the black hole is there.']
+['What is a black hole?','A huge amount of matter packed into a very small space',['An empty hole with no matter inside','A dark star that still lets light escape','A glowing disk of gas around an ordinary star'],'Black holes are not really holes.'],
+['What is the event horizon?','The boundary around a black hole from which light cannot escape',['The solid surface of the packed matter','The glowing disk of gas outside the black hole','The orbit of a star circling the unseen mass'],'The event horizon is a boundary, not a solid surface.'],
+['Why can telescopes not see a black hole directly?','It does not emit or reflect light',['It is hidden behind the glowing disk of gas','It is too small for any telescope to resolve','Its stars orbit too quickly to be photographed'],'Scientists detect black holes by their effects on nearby matter and light.'],
+['What is Sagittarius A star?','The supermassive black hole at the centre of the Milky Way',['A black hole left by one collapsed star nearby','The glowing disk of gas around a stellar black hole','A star whose light is bent by a black hole'],'Astronomers tracked stars orbiting it to show the black hole is there.']
 ]}],
 more:[
 ['Which planet is famous for its bright rings?','Saturn',['Mars','Venus','Mercury'],'Jupiter, Uranus and Neptune have faint rings too.'],
