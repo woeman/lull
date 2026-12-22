@@ -477,70 +477,70 @@ check:[
 ['What is the capital of Australia?','Canberra',['Sydney','Melbourne','Perth'],'Canberra was built as a compromise between Sydney and Melbourne.'],
 ['Which country has had the most people since 2023?','India',['China','The United States','Indonesia'],'Both India and China have over 1.4 billion people.'],
 ['Which national flag is not a rectangle?','Nepal\'s',['Japan\'s','France\'s','Canada\'s'],'Nepal\'s flag is two stacked pennants.']]},
-{id:'geography-4',title:'Rivers',see:'In Geography, turn the globe and switch on Relief. Valleys show where water runs downhill, though rivers are not labelled.',steps:[
-['A creek joining a larger stream','Picture a small creek running downhill until it meets a wider stream. A river is water flowing on the land, pulled by gravity from higher ground toward lower ground. Rivers, streams and creeks are all names for that flowing water.'],
-['Where a river begins and ends','The headwaters are the source and upper part of a stream. A tributary is a smaller river or stream that flows into a larger one. The mouth is the place where a stream reaches a larger stream, a lake or the sea.'],
-['The land that feeds a river','A watershed, also called a drainage basin, is the land whose rain and melting snow can flow toward a river. Ridges of higher land separate one watershed from the next. Water on each side of a ridge runs toward a different river.'],
-['Floods and new land','A flood plain is flat land beside a river that water covers when the river is high. At the mouth, a river may drop sediment and build a delta, a low fan of new land. Some rivers dry up before they reach the sea.'],
-['Why rivers matter','Rivers carry fresh water, shape valleys and support plants, animals and people. Cities often grew beside them because a river offered water and a place to settle. Reading a river helps you see why settlements sit where they do.']
+{id:'geography-4',title:'Rivers',steps:[
+['A creek joining a stream','A small creek runs downhill until it meets a wider stream. A river is water flowing on the land, pulled by gravity from higher ground toward lower ground. Streams and creeks are flowing water too.'],
+['Where a river begins and ends','Headwaters are a stream’s source and upper part. A tributary is a smaller stream that flows into a larger one. The mouth is where a stream reaches a larger stream, a lake or the sea.'],
+['The land that feeds a river','A watershed, or drainage basin, is the land whose rain and melting snow can flow toward one river. Ridges of higher land separate watersheds, so water on each side runs toward a different river.'],
+['Floods and new land','A flood plain is flat land beside a river, covered when the river is high. At the mouth, a river may drop sediment and build a delta. Some rivers dry up before the sea.'],
+['Water, valleys and settlements','Rivers carry fresh water, shape valleys and support plants, animals and people. Cities often grew beside them because a river offered water and a place to settle.']
 ],
 check:[
-['What pulls river water downhill?','Gravity',['The Moon alone','Magnetism','The wind only'],'Water flows from higher ground toward lower ground because of gravity.'],
-['What is a tributary?','A smaller stream that flows into a larger river, stream or lake',['The place where a river meets the sea','A ridge between two valleys','A lake with no outlet'],'Tributaries join and help a river grow larger.'],
-['What is a watershed?','The land whose water can flow toward a particular river',['Only the river channel itself','A mountain summit','A flat map of a country'],'A watershed is also called a drainage basin.'],
-['What is a flood plain?','Flat land beside a river that water covers when the river is high',['The source of a river','A desert with no streams','The mouth of every river'],'Flood plains border the channel and flood at times of high water.']
+['What pulls river water downhill?','Gravity',['The push of the mouth','The pull of a nearby lake only','The ridge between two watersheds'],'Water flows from higher ground toward lower ground because of gravity.'],
+['What is a tributary?','A smaller stream that flows into a larger river, stream or lake',['The place where a river meets the sea','The source and upper part of a stream','Flat land flooded when a river is high'],'Tributaries join and help a river grow larger.'],
+['What is a watershed?','The land whose water can flow toward a particular river',['Only the river channel itself','The mouth of a river','A delta built from dropped sediment'],'A watershed is also called a drainage basin.'],
+['What is a flood plain?','Flat land beside a river that water covers when the river is high',['The source of a river','A ridge that separates two watersheds','The mouth of every river'],'Flood plains border the channel and flood at times of high water.']
 ]},
 {id:'geography-5',title:'Mountains',see:'In Geography, open Terrain index and choose Mount Everest.',steps:[
-['A high ridge on the land','Picture a steep ridge rising above the valleys around it. A mountain is a large area of land that stands well above the country nearby. Mountains can form in more than one way, and weather keeps wearing them down.'],
-['Mountains from colliding plates','Some mountains form where tectonic plates collide. When two continents meet, the crust can buckle and be pushed upward. The Himalayas rose this way after India collided with Asia, and they include the highest peaks on land.'],
-['Mountains built by volcanoes','A volcanic mountain is not made by folding. It grows as lava, ash and other erupted material pile up around a vent. Chains of volcanic mountains can form where one plate sinks beneath another and the land above is lifted.'],
-['Wearing down and lifting up','Mountains stay high while uplift proceeds faster than erosion, the wearing away and carrying off of rock. Rain, rivers, ice and wind break rock and move it downhill. Glaciers can round off ridges and enlarge valleys.'],
-['Why mountains matter','Mountains steer rivers and separate watersheds, the lands that drain toward different streams. High ground also helps shape local climate. Knowing how a range formed helps explain the rocks, the rivers and the country around it.']
+['A high ridge on the land','A steep ridge rises above nearby valleys. A mountain is land that stands well above the country around it. Mountains form in more than one way, and weather keeps wearing them down.'],
+['Mountains from colliding plates','Some mountains form where tectonic plates collide and the crust is pushed upward. The Himalayas rose this way after India collided with Asia. They include the highest peaks on land.'],
+['Mountains built by volcanoes','A volcanic mountain grows as lava, ash and other erupted material pile up around a vent. Chains of volcanic mountains can form where one plate sinks beneath another.'],
+['Wearing down and lifting up','Mountains stay high while uplift is faster than erosion, the wearing away and carrying off of rock. Rain, rivers, ice and wind move broken rock downhill. Glaciers can enlarge valleys.'],
+['Rivers, climate and the country around','Mountains steer rivers and separate watersheds, the lands that drain toward different streams. High ground also shapes local climate, including the rocks and rivers of the surrounding country.']
 ],
 check:[
-['How did the Himalayas form?','Continents collided and the crust was pushed upward',['A single volcano built the whole range','Ice carved the peaks from a flat plain','The sea pulled the land upward'],'India collided with Asia, and the crust was thrust upward into the Himalayas.'],
-['How does a volcanic mountain grow?','Lava, ash and other erupted material pile up',['The crust folds without any eruption','Ice presses the land into a cone','Rivers pile sand into a peak'],'A volcano is built by the material it erupts.'],
-['What is erosion?','The wearing away of rock and the carrying away of the pieces',['The sudden growth of a new plate','The melting of the outer core','The drawing of a map'],'Rain, rivers, ice and wind wear mountains down.'],
-['When do mountains stay high?','While uplift proceeds faster than erosion',['Only when rivers stop flowing','Only when plates stop moving','When erosion is faster than uplift'],'If erosion outpaces uplift, mountains are worn down.']
+['How did the Himalayas form?','Continents collided and the crust was pushed upward',['Lava and ash piled up around volcanic vents','One plate sank and built a chain of volcanoes','Erosion carved the peaks from a flat plain'],'India collided with Asia, and the crust was thrust upward into the Himalayas.'],
+['How does a volcanic mountain grow?','Lava, ash and other erupted material pile up',['Continents collide and fold the crust','Glaciers pile ice into a cone','Rivers drop sediment into a delta'],'A volcano is built by the material it erupts.'],
+['What is erosion?','The wearing away of rock and the carrying away of the pieces',['The upward push of colliding plates','The piling up of lava around a vent','The sinking of one plate beneath another'],'Rain, rivers, ice and wind wear mountains down.'],
+['When do mountains stay high?','While uplift proceeds faster than erosion',['While erosion proceeds faster than uplift','Only while plates have stopped moving','Only while rivers have stopped flowing'],'If erosion outpaces uplift, mountains are worn down.']
 ]},
-{id:'geography-6',title:'Climate zones',see:'In Geography, open Find a place and choose Australia. The north is tropical and the south is temperate.',steps:[
-['Darwin and Hobart feel different','Picture Darwin in the tropical north and Hobart in the cooler south. Climate is the usual pattern of temperature and rainfall in a place, not the weather on one day. Climate zones are regions that share a similar pattern.'],
-['Warmth near the Equator','Distance from the Equator strongly affects climate. Near the Equator, sunlight arrives more directly, so the tropical zone is warm. Places such as Cairns and Darwin are warm and humid for much of the year, with wet and dry seasons.'],
-['Dry air farther out','The subtropical zone lies farther from the Equator. Air that rose in the tropics sinks there as drier air, so the zone is relatively dry. Most of the world\'s deserts sit in this subtropical belt, including much of inland Australia.'],
-['Seasons in the temperate south','In the temperate zone, sunlight arrives at a lower angle, so the land is cooler than in the tropics. Because Earth\'s axis is tilted, temperate places have distinct seasons. Melbourne and Hobart have warm summers and cold winters.'],
-['Why climate zones matter','Mountains and distance from the sea also shape climate, so zones are not perfect bands. The Great Dividing Range helps the temperate zone reach along the east coast of New South Wales. Knowing the zones explains why places feel so different.']
+{id:'geography-6',title:'Climate zones',steps:[
+['Darwin and Hobart feel different','Darwin sits in the tropical north and Hobart in the cooler south. Climate is the usual pattern of temperature and rainfall, not the weather on one day. Climate zones share a similar pattern.'],
+['Warmth near the Equator','Distance from the Equator strongly affects climate. Near the Equator, sunlight arrives more directly, so the tropical zone is warm. Cairns and Darwin are warm and humid for much of the year.'],
+['Dry air farther out','The subtropical zone lies farther from the Equator. Air that rose in the tropics sinks there as drier air, so the zone is relatively dry. Most of the world’s deserts sit in this belt.'],
+['Seasons in the temperate south','In the temperate zone, sunlight arrives at a lower angle, so the land is cooler than in the tropics. Earth’s tilt gives temperate places distinct seasons. Melbourne and Hobart have warm summers and cold winters.'],
+['Mountains, coasts and local climate','Mountains and distance from the sea also shape climate, so zones are not perfect bands. The Great Dividing Range helps the temperate zone reach along the New South Wales coast.']
 ],
 check:[
-['What is climate?','The usual pattern of temperature and rainfall in a place',['The weather on a single afternoon','The height of a mountain','The name of a river'],'Climate describes a long-running pattern, not one day\'s weather.'],
-['What largely decides where climate zones lie?','Distance from the Equator',['The colour of the soil only','The shape of a flag','The length of a river name'],'Sunlight arrives more directly near the Equator and at a lower angle farther away.'],
-['Which Australian cities are in the temperate zone?','Melbourne and Hobart',['Darwin and Cairns','Only places in the desert','Cities on the Equator'],'Temperate places have distinct seasons, with warm summers and cold winters.'],
-['Where do most of the world\'s deserts sit?','In the subtropical zone',['Only at the North Pole','Only on river deltas','Only on mountain summits'],'Sinking dry air helps keep the subtropical zone dry.']
+['What is climate?','The usual pattern of temperature and rainfall in a place',['The weather on a single afternoon','The temperature at noon on one day','The rainfall in one passing storm'],'Climate describes a long-running pattern, not one day’s weather.'],
+['What largely decides where climate zones lie?','Distance from the Equator',['Distance from the nearest capital','The height of one river mouth','The shape of a country’s flag'],'Sunlight arrives more directly near the Equator and at a lower angle farther away.'],
+['Which Australian cities are in the temperate zone?','Melbourne and Hobart',['Darwin and Cairns','Darwin and Hobart','Cairns and Melbourne'],'Temperate places have distinct seasons, with warm summers and cold winters.'],
+['Where do most of the world’s deserts sit?','In the subtropical zone',['In the tropical zone beside the Equator','In the temperate zone of the far south','Only on the temperate east coast'],'Sinking dry air helps keep the subtropical zone dry.']
 ]},
 {id:'geography-7',title:'Why cities are where they are',see:'In Geography, open Find a place, choose a country, and read its Capital.',steps:[
-['A city beside a river','Picture a city spread along a river, with farms on the nearby plain. Cities need water and food. Many grew beside rivers and lakes, and most grew near productive farmland. Cities often grew around rivers, rather than rivers coming to the cities.'],
-['Water, food and travel','A river can supply fresh water, and fertile land nearby can grow food. London, New York and Buenos Aires were established on rivers in farming country and near routes for ocean shipping. The site helped those cities trade.'],
-['Capitals are chosen places','A capital is the city where a country\'s government sits. It is not always the largest city. Canberra became Australia\'s capital because neither Sydney nor Melbourne was chosen, and a new site was picked for the seat of government.'],
-['Sites can outlast their first use','Food can now be carried over long distances, and much fresh water comes from underground layers called aquifers. Many cities still sit beside the rivers where they began, because people, buildings and trade have already gathered there.'],
-['Why location matters','Knowing why a city sits beside a river, a coast or a chosen capital site helps you read a country. The first advantages of a place still shape how the city grew, even after transport and water supplies later changed.']
+['A city beside a river','A city spreads along a river, with farms on the nearby plain. Cities need water and food. Many grew beside rivers and lakes, and most grew near productive farmland.'],
+['Water, food and travel','A river can supply fresh water, and fertile land nearby can grow food. London, New York and Buenos Aires grew on rivers in farming country and near routes for ocean shipping.'],
+['Capitals are chosen places','A capital is the city where a country’s government sits. It is not always the largest city. Canberra became Australia’s capital because neither Sydney nor Melbourne was chosen.'],
+['Sites can outlast their first use','Food can now travel long distances, and much fresh water comes from underground layers called aquifers. Many cities still sit beside the rivers where they began.'],
+['Reading a city from its site','A river, a coast or a chosen capital site helps explain how a city grew. The first advantages of a place still shape the city, even after transport and water supplies change.']
 ],
 check:[
-['Why have many cities grown beside rivers?','Rivers supply water, and nearby land can grow food',['Rivers stop all trade','Rivers make the climate polar','Rivers remove the need for farms'],'Cities need water and food, so many sit beside rivers and near farmland.'],
-['Is a capital always the largest city?','No. A capital is where the government sits',['Yes, always','Only if it is on the Equator','Only if it has no river'],'A capital can be smaller than other cities in the same country.'],
-['Why did Australia choose Canberra as its capital?','Neither Sydney nor Melbourne was chosen as the seat of government',['It was the largest city','It sat on the Equator','It had no need of water'],'The federal government was not placed in either rival city.'],
-['What are aquifers?','Underground layers that hold water',['Mountain summits','River deltas only','Flat paper maps'],'Much of the world\'s fresh water now comes from aquifers.']
+['Why have many cities grown beside rivers?','Rivers supply water, and nearby land can grow food',['Rivers are always the seat of government','Rivers replace the need for nearby farmland','Rivers matter only after aquifers are used'],'Cities need water and food, so many sit beside rivers and near farmland.'],
+['Is a capital always the largest city?','No. A capital is where the government sits',['Yes, the capital is always the largest city','Yes, unless the city sits beside a river','No, a capital is always the smallest city'],'A capital can be smaller than other cities in the same country.'],
+['Why did Australia choose Canberra as its capital?','Neither Sydney nor Melbourne was chosen as the seat of government',['Canberra was already the largest Australian city','Canberra was chosen because it sat on the coast','Sydney was chosen, and Canberra was only a river port'],'The federal government was not placed in either rival city.'],
+['What are aquifers?','Underground layers that hold water',['Rivers that cities first grew beside','Farmland on the plain beside a city','Capital cities chosen by a government'],'Much of the world’s fresh water now comes from aquifers.']
 ]},
 {id:'geography-8',title:'Maps and how they mislead',see:'In Geography, drag the globe. A globe shows Earth without flattening it onto a flat map.',steps:[
-['A round world on a flat sheet','Picture trying to flatten an orange peel onto a table. It tears or stretches. A map projection is the method used to show the round Earth on a flat surface. A globe keeps the true round shape; a flat map of the whole Earth cannot.'],
-['Something has to give','No flat map can keep true directions, distances, areas and shapes all at once. A map can keep some of those qualities, but never all of them. Every flat map of the whole Earth misrepresents the surface in some way.'],
-['The Mercator map','The Mercator projection keeps compass directions as straight lines, which helps navigation. Distances and areas near the poles are badly stretched. Greenland can look larger than South America, although South America is about eight times larger.'],
-['Other maps, other choices','An equal-area map keeps the size of regions closer to true, but shapes are distorted. An equidistant map keeps distances true only along certain lines. Mapmakers choose a projection to suit the job, such as sailing or comparing areas.'],
-['Why map choices matter','A misleading map can make a northern country look far bigger than it is, or make distances look quite wrong. Checking which projection a map uses helps you read size, shape and distance with more care.']
+['A round world on a flat sheet','An orange peel tears or stretches if flattened on a table. A map projection shows the round Earth on a flat surface. A globe keeps the round shape; a flat world map cannot.'],
+['Something has to give','No flat map can keep true directions, distances, areas and shapes all at once. A map can keep some of those qualities, but never all. Every flat world map misrepresents the surface.'],
+['The Mercator map','The Mercator projection keeps compass directions as straight lines, which helps navigation. Distances and areas near the poles are badly stretched. Greenland can look larger than South America.'],
+['Other maps, other choices','An equal-area map keeps region sizes closer to true, but shapes are distorted. An equidistant map keeps distances true only along certain lines. Mapmakers choose a projection to suit the job.'],
+['Reading size and distance with care','A misleading map can make a northern country look far bigger than it is, or make distances look wrong. Checking the projection helps you read size, shape and distance more carefully.']
 ],
 check:[
-['What is a map projection?','A method for showing the round Earth on a flat surface',['A photograph taken from a plane only','A list of country capitals','A river delta'],'Every flat world map uses some projection.'],
-['What can no flat map of the whole Earth keep true all at once?','Directions, distances, areas and shapes',['Only the names of oceans','Only the colour of land','Only the date of the map'],'A flat map can keep some of those qualities, but never all of them.'],
-['What does the Mercator projection do near the poles?','It badly stretches distances and areas',['It shrinks every country to a dot','It removes Greenland','It shows the poles as ordinary points'],'Greenland can look larger than South America on a Mercator map.'],
-['Why is a globe a better picture of the whole Earth?','It keeps the round shape without flattening the surface',['It shows every street in every city','It needs no scale','It never shows oceans'],'No flat map can rival a globe for showing the whole Earth truly.']
+['What is a map projection?','A method for showing the round Earth on a flat surface',['A globe that keeps Earth’s round shape','A map that keeps every quality true at once','A list of country capitals'],'Every flat world map uses some projection.'],
+['What can no flat map of the whole Earth keep true all at once?','Directions, distances, areas and shapes',['Directions only, never distances','Areas only, never shapes','The names of oceans and countries'],'A flat map can keep some of those qualities, but never all of them.'],
+['What does the Mercator projection do near the poles?','It badly stretches distances and areas',['It keeps areas true and distorts directions','It shrinks polar lands until they vanish','It keeps distances true along every line'],'Greenland can look larger than South America on a Mercator map.'],
+['Why is a globe a better picture of the whole Earth?','It keeps the round shape without flattening the surface',['It uses the Mercator projection on a flat sheet','It keeps true distances only along certain lines','It stretches polar areas the way a flat map does'],'No flat map can rival a globe for showing the whole Earth truly.']
 ]}],
 more:[
 ['What is the capital of Canada?','Ottawa',['Toronto','Montreal','Vancouver'],'Ottawa sits on the border of Ontario and Quebec.'],
