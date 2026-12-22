@@ -1016,7 +1016,72 @@ check:[
 ['Who built the printing press with movable type in Europe?','Johannes Gutenberg',['Leonardo da Vinci','Isaac Newton','Martin Luther'],'Around 1450, in Mainz.'],
 ['Where did the Industrial Revolution begin?','Britain',['China','The United States','France'],'In the late 1700s.'],
 ['When was the Second World War?','1939 to 1945',['1914 to 1918','1950 to 1953','1899 to 1902'],'1914 to 1918 was the First World War.'],
-['When did the Berlin Wall fall?','1989',['1961','1945','2001'],'It had divided the city since 1961.']]}],
+['When did the Berlin Wall fall?','1989',['1961','1945','2001'],'It had divided the city since 1961.']]},
+{id:'history-4',title:'Roads of silk and monsoon seas',see:'In History, open Timeline of empires and tap the Han dynasty.',steps:[
+['A bolt of silk far from its looms','Chinese silk turned up in markets far from the workshops that wove it. The Silk Road was a chain of caravan tracks linking China, Central Asia, Persia and the Mediterranean.'],
+['Middlemen, not one long journey','Few travellers crossed the whole route. Goods changed hands at oases and cities, so silk might pass through many merchants. Wool, gold and silver often travelled the other way.'],
+['Winds that reverse with the season','Indian Ocean sailors used monsoon winds that reverse with the season. A ship could leave East Africa or Arabia, trade in India, and return when the wind turned.'],
+['Ideas travelled with the cargo','Buddhism spread from India into China along these links, and later merchants carried other faiths as well. Paper, spices and stories moved with the goods. Disease could travel the same paths.'],
+['A spice on a modern shelf','Cinnamon, pepper and silk still arrive after long journeys, now by container ship. The old routes explain why a kitchen cupboard can hold flavours that once crossed deserts and monsoon seas.']
+],
+check:[
+['What was the Silk Road?','A chain of caravan routes linking China with lands to the west',['A single paved highway built by the Roman Empire','A sea route that used only the Atlantic Ocean','A railway opened under the Mongol Empire'],'It was a network of tracks, not one continuous road.'],
+['How did most Silk Road goods travel?','They changed hands among middlemen at towns and oases',['One merchant carried each load from China to Rome','They moved only by river boat inside China','They were flown between imperial capitals'],'Few people crossed the whole route themselves.'],
+['What helped Indian Ocean sailors make return voyages?','Monsoon winds that reverse with the season',['Ice that closed the sea for half the year','A canal cut between Africa and India','Silk Road camels that swam beside the ships'],'Ships could sail out on one wind and home on the opposite wind.'],
+['What besides goods moved along these routes?','Ideas, faiths and sometimes disease',['Only silk, with no other cargo at all','Only gold heading east from Rome','Only maps drawn by European printers'],'Buddhism, for example, spread from India into China along these links.']
+]},
+{id:'history-5',title:'Gold, salt and a city of books',see:'In History, open Timeline of empires and tap the Mali Empire.',steps:[
+['A caravan crossing the Sahara','Camels carry salt south and gold north across a desert that looks empty from the air. For centuries that exchange tied West African kingdoms to markets in North Africa and beyond.'],
+['Mali and its founder','The Mali Empire was founded by Sundiata Keita around 1235. It grew rich on gold and on control of Saharan trade. The History station places Mali among the large empires of the medieval world.'],
+['A pilgrimage that spread gold','In 1324 Mansa Musa, ruler of Mali, travelled to Mecca. Writers of the time described the gold he gave away. The journey made Mali famous far beyond West Africa.'],
+['Timbuktu and written learning','Timbuktu became a centre of Islamic learning, with mosques, teachers and manuscript books. Trade wealth paid for scholarship as well as for palaces and armies.'],
+['Why a desert crossing still matters','Salt and gold built cities whose names still appear on maps and in family histories. Looking at a Saharan trade route is a reminder that medieval wealth and learning were not only a European story.']
+],
+check:[
+['What two goods were central to Saharan trade?','Salt and gold',['Silk and porcelain','Timber and furs','Coffee and tea'],'Salt often travelled south and gold north across the desert.'],
+['Who founded the Mali Empire?','Sundiata Keita',['Mansa Musa','Askia Muhammad','Ibn Battuta'],'He founded it around 1235.'],
+['Why is Mansa Musa’s journey of 1324 remembered?','His pilgrimage to Mecca spread Mali’s fame and gold',['He opened the first European university','He conquered the Inca Empire','He mapped the Indian Ocean monsoons'],'Writers described the gold he gave away on that journey.'],
+['What was Timbuktu known for in Mali’s golden age?','Islamic learning, mosques and manuscript books',['A harbour for Atlantic steamships','The capital of the Roman Empire','A fortress of the Mongol khans'],'Trade wealth paid for teachers and books as well as for palaces.']
+]},
+{id:'history-6',title:'The Black Death',steps:[
+['A ship arriving with sickness aboard','In 1347 plague reached Mediterranean ports, and within a few years it tore through Europe. People later called this outbreak the Black Death. Towns closed gates, and ordinary work stopped.'],
+['What historians agree the cause was','The Black Death is widely believed to have been plague caused by the bacterium Yersinia pestis. Fleas and rats helped spread it, though historians still discuss the exact paths of infection.'],
+['How far it reached','Britannica estimates that about 25 million people died in Europe between 1347 and 1351. The same pandemic also struck parts of the Middle East and North Africa. Death tolls outside Europe are less securely counted.'],
+['Wages, land and fear','With fewer workers, some labourers could demand higher pay, and some landowners struggled to find hands. Fear also fed attacks on minorities. Those social effects are clearer in some places than in others.'],
+['A street emptied of ordinary noise','The Black Death shows how a disease can remake prices, faith and power, not only health. Later outbreaks returned for centuries, which is why plague still appears in local records and old graveyards.']
+],
+check:[
+['When did the Black Death ravage Europe?','Between 1347 and 1351',['Between 1066 and 1087','Between 1492 and 1500','Between 1914 and 1918'],'It reached Mediterranean ports in 1347 and spread quickly.'],
+['What is the Black Death widely believed to have been?','Plague caused by the bacterium Yersinia pestis',['A famine caused only by failed harvests','A war between Mediterranean city-states','Influenza brought only from the Americas'],'Modern genetic work supports plague as the cause.'],
+['About how many people does Britannica estimate died in Europe?','About 25 million',['About 25 thousand','About 2.5 million','About 250 million'],'That figure is for Europe in 1347 to 1351; other regions are less securely counted.'],
+['What was one social effect where workers became scarce?','Some labourers could demand higher pay',['Every wage fell to zero at once','Landowners suddenly had more workers than before','Trade routes closed forever with no later recovery'],'Fewer workers could strengthen the bargaining power of those who survived.']
+]},
+{id:'history-7',title:'Plants, animals and a changed world',see:'In History, open Timeline of empires and tap the Spanish Empire.',steps:[
+['A tomato that was once unknown in Italy','Tomatoes, potatoes and maize now sit in kitchens far from the Americas. After 1492, plants, animals and diseases crossed the Atlantic in both directions. Historians call that movement the Columbian Exchange.'],
+['What left the Americas','Maize, potatoes, cassava, tomatoes and chilli peppers spread to Europe, Africa and Asia. In time those crops fed growing populations. Turkey also crossed from the Americas to other continents.'],
+['What arrived in the Americas','Horses, cattle, pigs, wheat and sugar cane arrived with Europeans. Horses changed hunting, travel and war on the American plains. New farm animals remade landscapes that had never held them.'],
+['Disease, conquest and disputed numbers','Smallpox and other Old World diseases caused catastrophic deaths among Native Americans, who had no earlier immunity. Historians agree the collapse was huge. They still dispute the exact population figures.'],
+['A meal that is already a world map','A plate with potato, chilli or maize is evidence of that exchange. So is a paddock of cattle in the Americas. Food and landscapes still carry that crossing.']
+],
+check:[
+['What was the Columbian Exchange?','The transfer of plants, animals and diseases between the Americas and other continents after 1492',['A trade in silk between China and Rome','A Saharan exchange of salt and gold','A monsoon trade only within the Indian Ocean'],'It began with Columbus’s voyages and continued for centuries.'],
+['Which crops moved from the Americas to other continents?','Maize, potatoes and tomatoes',['Wheat, rice and barley only','Olives, grapes and dates only','Tea, coffee and sugar cane only'],'Those American crops later became staples in many other lands.'],
+['Which animal from Europe changed life on the American plains?','The horse',['The camel','The elephant','The water buffalo'],'Horses changed hunting, travel and warfare.'],
+['What do historians agree about Old World diseases in the Americas?','They caused catastrophic deaths among Native Americans',['They had no effect because immunity already existed','They arrived only after the year 1800','They killed only European settlers, not Native peoples'],'The scale of the collapse is agreed; the exact population figures are still disputed.']
+]},
+{id:'history-8',title:'Flags raised after empire',see:'In History, set the world map to 1945, then step forward to 1960.',steps:[
+['A midnight handover of power','In August 1947 British rule ended in South Asia. India and Pakistan became independent, and the partition that split Punjab and Bengal drove millions from their homes. Freedom and mass flight arrived together.'],
+['Ghana and a first in sub-Saharan Africa','On 6 March 1957 the Gold Coast became independent Ghana, led by Kwame Nkrumah. It was the first colony in sub-Saharan Africa to win independence from European rule, and other African colonies watched closely.'],
+['A year of many new states','In 1960 a wave of African colonies became independent, including Nigeria, Senegal and many French territories. Historians often call 1960 the Year of Africa. The new flags did not all bring the same politics afterwards.'],
+['What independence did and did not settle','Independence ended formal colonial rule. Borders drawn in Europe, unpaid debts and Cold War pressure still shaped the new states. People disagree about how far economic dependence outlasted the flag change.'],
+['A map that keeps changing colour','On a classroom globe, many African and Asian countries show independence dates after 1945. Those dates explain national holidays, museum labels and family stories of a first passport issued under a new flag.']
+],
+check:[
+['When did India and Pakistan become independent?','August 1947',['August 1914','March 1957','January 1960'],'British rule ended at the partition of British India.'],
+['When did Ghana become independent?','6 March 1957',['15 August 1947','1 October 1960','26 January 1950'],'The Gold Coast became the independent state of Ghana.'],
+['What is meant by the Year of Africa?','1960, when many African colonies became independent',['1945, when the United Nations was founded','1957, when only Ghana became independent','1994, when South Africa held its first universal election'],'A wave of colonies, especially French territories, won independence that year.'],
+['What did formal independence not automatically settle?','Economic dependence, inherited borders and outside pressure',['The date of the independence ceremony itself','The raising of a new national flag','The end of formal colonial rule'],'People still disagree about how far those pressures outlasted the change of flag.']
+]}],
 more:[
 ['Who was the first Roman emperor?','Augustus',['Julius Caesar','Nero','Constantine'],'Julius Caesar was a dictator, never emperor.'],
 ['Which civilisation built Machu Picchu?','The Inca',['The Aztecs','The Maya','The Romans'],'High in the Andes of Peru, in the 1400s.'],

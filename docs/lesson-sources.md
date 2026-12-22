@@ -254,6 +254,33 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Stanford Encyclopedia of Philosophy, “Peter Singer”: the drowning-child argument. Britannica, “Robert Nozick”: entitlement criticism of patterned justice.
 - LULL Philosophy station: Thought experiments, The veil of ignorance. Used only for the `see` line.
 
+## history-4 Roads of silk and monsoon seas
+
+- Encyclopaedia Britannica, “Silk Road”: caravan network linking China with the West; silk west, wool, gold and silver east; middlemen; Buddhism from India into China.
+- UNESCO Silk Roads Programme and Britannica, Indian Ocean: monsoon winds reversing with the season. LULL History station: Han dynasty note on Silk Road trade.
+- LULL History station: Timeline of empires, Han dynasty. Used only for the `see` line.
+
+## history-5 Gold, salt and a city of books
+
+- Encyclopaedia Britannica, Mali empire: Sundiata Keita around 1235; gold and Saharan trade; Mansa Musa’s pilgrimage in 1324; Timbuktu as a centre of Islamic learning.
+- LULL History station: Timeline of empires, Mali Empire, whose note gives the same founder, date, pilgrimage and Timbuktu. Used only for the `see` line.
+
+## history-6 The Black Death
+
+- Encyclopaedia Britannica, “Black Death”: Europe 1347 to 1351; about 25 million deaths in Europe; widely believed to be plague from *Yersinia pestis*.
+- The History station does not show the Black Death, so this lesson has no `see` line.
+
+## history-7 Plants, animals and a changed world
+
+- Encyclopaedia Britannica, “Columbian Exchange”: from 1492; American crops including maize, potatoes and tomatoes; horses, cattle and wheat to the Americas; smallpox and catastrophic Native American deaths. Population totals remain disputed.
+- LULL History station: Timeline of empires, Spanish Empire. Used only for the `see` line.
+
+## history-8 Flags raised after empire
+
+- Encyclopaedia Britannica, India, “The transfer of power”: independence of India and Pakistan in August 1947, with partition. Britannica, “Ghana”: independence on 6 March 1957.
+- Britannica and UN notes on 1960 as a year of many African independences. Disagreement remains about economic dependence after formal independence.
+- LULL History station: world map snapshots for 1945 and 1960. Used only for the `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel
