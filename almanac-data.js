@@ -229,7 +229,7 @@ facts: [
   ['Emily Kam Kngwarray, a senior Anmatyerr artist, painted Alhalkere, her paternal clan country north of Alice Springs. The National Gallery of Australia describes those paintings as a response to that land and its seasons.', 'Art', 'art'],
   ['Katsushika Hokusai\'s print Under the Wave off Kanagawa, from about 1831, shows a towering wave about to crash down on three boats, with Mount Fuji small in the hollow of the wave.', 'Art', 'art'],
   ['Artemisia Gentileschi\'s Self Portrait as Saint Catherine of Alexandria, painted about 1615 to 1617, was only discovered in 2017. She holds a martyr\'s palm and leans on a broken wheel studded with iron spikes.', 'Art', 'art'],
-  ['Edo artists in Benin City carved this sixteenth-century ivory pendant, thought to represent Queen Mother Idia. The Oba wore such a mask on the hip during important ceremonies.', 'Art', 'art'],
+  ['Edo artists in Benin City carved a sixteenth-century ivory pendant mask, thought to represent Queen Mother Idia. The Oba wore such a mask on the hip during important ceremonies.', 'Art', 'art'],
   ['A standard modern piano has 88 keys, covering seven octaves plus a few extra notes.', 'Music', 'music'],
   ['Beethoven\'s deafness became total about 1819. At the premiere of the Ninth Symphony he did not notice the applause until a soloist turned him to face the audience.', 'Music', 'music'],
   ['A sitar typically has 6 or 7 main strings above the frets and 11 to 13 sympathetic strings beneath them, and the frets can be moved.', 'Music', 'music'],
