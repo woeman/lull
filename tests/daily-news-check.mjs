@@ -3,7 +3,7 @@
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { FRAMEWORKS, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
+import { FRAMEWORKS, createGemini, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
 
 const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
@@ -146,6 +146,24 @@ await withRoot(async root => {
   check(called === 0, 'a day that already exists makes no Gemini call');
   check(saved.title === 'Already saved', 'a day that already exists is left unchanged');
 });
+
+{
+  const seen = [];
+  const gemini = createGemini({
+    apiKey: 'test-key',
+    log: quiet,
+    fetchImpl: async url => {
+      seen.push(String(url));
+      if (String(url).includes('gemini-3.8-flash')) return { ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' };
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ link: LINK, topic: 'housing' }) }] } }] }) };
+    }
+  });
+  const first = await gemini.generate('pick', { type: 'object' });
+  const second = await gemini.generate('pick again', { type: 'object' });
+  check(first.topic === 'housing' && second.topic === 'housing', 'a busy Flash model falls back to Flash-Lite');
+  check(seen.filter(u => u.includes('gemini-3.8-flash')).length === 1, 'later calls skip a Flash model that was busy');
+  check(gemini.calls() === 3, 'the fallback stays inside the daily call limit');
+}
 
 if (failures.length) {
   console.error('\n' + failures.length + ' check(s) failed');

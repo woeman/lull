@@ -299,10 +299,12 @@ const redact = (text, apiKey) => String(text || '').split(apiKey || '___').join(
 
 export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_LITE_MODEL], log = console }) {
   let calls = 0;
+  let startAt = 0;
   async function generate(prompt, schema) {
     if (!apiKey) throw new Error('GEMINI_API_KEY is missing. Set the repository secret and run again.');
     let lastErr;
-    for (const model of models) {
+    for (let i = startAt; i < models.length; i++) {
+      const model = models[i];
       if (calls >= MAX_CALLS) throw new Error('Daily news stopped after ' + MAX_CALLS + ' Gemini calls.');
       calls++;
       try {
@@ -311,25 +313,38 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
           headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
           body: JSON.stringify({
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema }
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseJsonSchema: schema,
+              maxOutputTokens: 16384
+            }
           })
         });
         const raw = await r.text();
         if (!r.ok) {
           lastErr = new Error('Gemini ' + model + ' returned ' + r.status + ': ' + redact(raw, apiKey));
           log.error?.(lastErr.message);
+          if (r.status === 503 || r.status === 429 || r.status === 404) startAt = Math.max(startAt, i + 1);
           continue;
         }
         let data;
         try { data = JSON.parse(raw); } catch { lastErr = new Error('Gemini returned non-JSON'); continue; }
+        const finish = data?.candidates?.[0]?.finishReason || '';
         const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text).filter(Boolean).join('') || '';
         if (!text) {
-          lastErr = new Error('Gemini ' + model + ' returned no text' + (data?.promptFeedback ? ': ' + redact(JSON.stringify(data.promptFeedback), apiKey) : ''));
+          lastErr = new Error('Gemini ' + model + ' returned no text' + (finish ? ' (' + finish + ')' : '') + (data?.promptFeedback ? ': ' + redact(JSON.stringify(data.promptFeedback), apiKey) : ''));
           log.error?.(lastErr.message);
           continue;
         }
         const cleaned = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-        return JSON.parse(cleaned);
+        try {
+          const parsed = JSON.parse(cleaned);
+          log.log?.('Gemini ' + model + ' answered call ' + calls + (finish ? ' (' + finish + ')' : ''));
+          return parsed;
+        } catch {
+          lastErr = new Error('Gemini ' + model + ' returned text that was not JSON' + (finish ? ' (' + finish + ')' : ''));
+          log.error?.(lastErr.message);
+        }
       } catch (e) {
         lastErr = new Error(redact(e.message || e, apiKey));
         log.error?.(lastErr.message);
@@ -489,7 +504,12 @@ export async function runDailyNews(opts = {}) {
     story = await attempt('');
     errors = checkStory(story, item);
     if (errors.length) {
-      story = await attempt('The previous draft failed these checks: ' + errors.join('; ') + '. Fix every one of them.');
+      log.error('First draft failed checks: ' + errors.join('; '));
+      if (typeof gemini.calls === 'function' && gemini.calls() >= MAX_CALLS) {
+        log.error('No Gemini calls left for a retry. Saving nothing and keeping yesterday’s story.');
+        return { status: 'check-failed', dateISO, errors };
+      }
+      story = await attempt('The previous draft failed these checks: ' + errors.join('; ') + '. Fix every one of them. Use no number that is absent from the feed text. Keep every position between 25 and 60 words.');
       errors = checkStory(story, item);
     }
   } catch (e) {
@@ -497,7 +517,7 @@ export async function runDailyNews(opts = {}) {
     return { status: 'write-failed', dateISO, error: String(e.message || e) };
   }
   if (errors.length) {
-    log.error('Checks failed twice. Saving nothing and keeping yesterday’s story.');
+    log.error('Checks failed twice. Saving nothing and keeping yesterday’s story. ' + errors.join('; '));
     return { status: 'check-failed', dateISO, errors };
   }
   await saveStory(root, dateISO, story, index);
