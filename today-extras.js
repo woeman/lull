@@ -52,7 +52,10 @@ idioms: [
   { idiom: "Bury the hatchet", means: "Make peace.", origin: "English colonists in North America recorded the Haudenosaunee custom of burying weapons to mark a peace." },
   { idiom: "Turn a blind eye", means: "Choose not to notice.", origin: "The story goes that at Copenhagen in 1801 Nelson put his telescope to his blind eye so he couldn't see the signal to retreat." },
   { idiom: "Cut to the chase", means: "Skip to the point.", origin: "Early Hollywood: editors were told to cut from the slow scenes straight to the chase scene." },
-  { idiom: "Break the ice", means: "Ease the first awkwardness.", origin: "Ships called icebreakers cleared frozen rivers so trade could begin; the phrase was used figuratively by the 1500s." }
+  { idiom: "Break the ice", means: "Ease the first awkwardness.", origin: "Ships called icebreakers cleared frozen rivers so trade could begin; the phrase was used figuratively by the 1500s." },
+  { idiom: "Once in a blue moon", means: "Very rarely.", origin: "In medieval England a blue moon stood for something absurd or impossible. By the 1820s the phrase meant something that happens only after a long time." },
+  { idiom: "Bite the bullet", means: "Face a hard or painful thing and get through it.", origin: "Francis Grose recorded in the 1780s that soldiers being flogged chewed a bullet so they would not cry out. Kipling used the phrase figuratively in 1891." },
+  { idiom: "Let the cat out of the bag", means: "Reveal a secret, on purpose or by accident.", origin: "The phrase is in print by 1760. It is often linked to the old market trick of selling a cat as a piglet, though that link is not proved." }
 ],
 
 quotes: [
@@ -69,7 +72,9 @@ quotes: [
   { text: "I think, therefore I am.", who: "René Descartes", where: "Discourse on the Method (1637)", why: "The one thing he found he couldn't doubt, and the start of modern philosophy." },
   { text: "Know thyself.", who: "The Temple of Apollo at Delphi", where: "carved at the entrance, ancient Greece", why: "The Greeks' first rule of wisdom; Socrates made it his life's work." },
   { text: "The philosophers have only interpreted the world, in various ways; the point is to change it.", who: "Karl Marx", where: "Theses on Feuerbach (1845)", why: "Carved on his grave in London; a challenge to every thinker." },
-  { text: "Liberty consists in doing what one desires.", who: "John Stuart Mill", where: "On Liberty (1859)", why: "Short for his harm principle: free unless you harm others." }
+  { text: "Liberty consists in doing what one desires.", who: "John Stuart Mill", where: "On Liberty (1859)", why: "Short for his harm principle: free unless you harm others." },
+  { text: "To be, or not to be, that is the question.", who: "William Shakespeare", where: "Hamlet, Act 3, Scene 1 (c. 1600)", why: "Hamlet weighs living against dying, and the line became the play's most famous question." },
+  { text: "It is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife.", who: "Jane Austen", where: "Pride and Prejudice (1813)", why: "The opening sentence sets the novel's irony: the neighbourhood treats marriage as a hunt for fortune." }
 ],
 
 mantras: [

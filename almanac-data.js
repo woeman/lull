@@ -29,7 +29,15 @@ words: [
   ['Sonorous', 'adjective', 'Deep, full and rich in sound; (of speech) impressive.', 'Latin sonor, "sound".', 'The sonorous bells rang across the frozen river.'],
   ['Eventide', 'noun', 'Evening (literary).', 'Old English aefentid: aefen (evening) + tid (time).', 'At eventide the fishing boats came home.'],
   ['Inchoate', 'adjective', 'Only just begun, and not yet fully formed.', 'Latin inchoare, "to begin".', 'An inchoate idea, still looking for its words.'],
-  ['Verdant', 'adjective', 'Green with grass or rich growth.', 'Old French verdoyant, from Latin viridis (green).', 'The verdant valley after the autumn rains.']
+  ['Verdant', 'adjective', 'Green with grass or rich growth.', 'Old French verdoyant, from Latin viridis (green).', 'The verdant valley after the autumn rains.'],
+  ['Phosphene', 'noun', 'A flash or pattern of light seen when no light enters the eye, as when you press a closed lid.', 'Greek phos (light) + phainein (to show); the English word dates from the mid-19th century.', 'Pressing his palms to his eyes, he watched the phosphenes bloom in the dark.'],
+  ['Palimpsest', 'noun', 'A manuscript page scraped clean and written on again, with traces of the earlier text still showing; also anything with older layers visible beneath.', 'Latin palimpsestus, from Greek palimpsestos, "scraped again", from palin (again) + psen (to rub or scrape).', 'The old city is a palimpsest: Roman stone under a medieval lane under a glass tower.'],
+  ['Ineffable', 'adjective', 'Too great, beautiful or sacred to be put into words.', 'Latin ineffabilis, "unutterable", from in- (not) + effabilis (speakable), from effari (to speak out).', 'The canyon at sunset had an ineffable stillness.'],
+  ['Reverie', 'noun', 'A daydream; a pleasant state of being lost in thought.', 'French reverie, from Middle French delirium, from resver (to wander or be delirious).', 'She drifted into a reverie as the train crossed the plain.'],
+  ['Saudade', 'noun', 'A deep, tender longing for someone or something absent, often with the sense that it may not return.', 'Portuguese; usually traced to Latin solitas (solitude), through older forms such as soidade.', 'The fado singer filled the room with saudade for a harbour she had left.'],
+  ['Komorebi', 'noun', 'Sunlight filtering through the leaves of trees.', 'Japanese komorebi, written with the characters for tree, leak and sun: light that comes through the leaves.', 'They ate lunch in the komorebi under the camphor trees.'],
+  ['Fernweh', 'noun', 'A longing for faraway places; the counterpart of homesickness.', 'German Fernweh: fern (far) + Weh (pain or woe), formed as the opposite of Heimweh (homesickness).', 'A map on the wall was enough to stir fernweh in him.'],
+  ['Duende', 'noun', 'A mysterious, almost magical power in a performance or work of art; also, in Spanish folklore, a mischievous household spirit.', 'Spanish, shortened from duen de casa, "master of the house".', 'The dancer had duende: the room went quiet the moment she began.']
 ],
 
 // Fun facts: [fact, subject, station id]
@@ -53,7 +61,11 @@ facts: [
   ['If you shuffle a deck of cards well, that order has almost certainly never existed before: 52! is about 8 x 10^67.', 'Mathematics', 'mathematics'],
   ['Socrates wrote nothing down; almost everything we know of him comes from his students, chiefly Plato.', 'Philosophy', 'philosophy'],
   ['Iceland\'s parliament, the Althing, founded in 930, is one of the oldest parliaments still running.', 'Politics', 'politics'],
-  ['Saturn would float in a big enough bath: its average density is lower than water\'s.', 'Astronomy', 'astronomy']
+  ['Saturn would float in a big enough bath: its average density is lower than water\'s.', 'Astronomy', 'astronomy'],
+  ['Helium was first detected in sunlight in 1868, and was not isolated on Earth until 1895.', 'Chemistry', 'chemistry'],
+  ['Sound travels more than four times faster in seawater than in air: about 1,500 metres a second, against about 340.', 'Physics', 'physics'],
+  ['In 1893 New Zealand became the first self-governing country to give women the vote in national elections.', 'Politics', 'politics'],
+  ['Shark-like scales appear in the fossil record about 450 million years ago, before the first trees.', 'Biology', 'biology']
 ],
 
 // Places by time zone, so the Place page has a sensible starting point before anyone shares a location.
@@ -80,7 +92,10 @@ places: [
   ['America/Los_Angeles', 'Los Angeles', 'United States', 34.05, -118.24, 340, 'Washington, D.C.'],
   ['America/Toronto', 'Toronto', 'Canada', 43.65, -79.38, 41.3, 'Ottawa'],
   ['America/Sao_Paulo', 'São Paulo', 'Brazil', -23.55, -46.63, 212, 'Brasília'],
-  ['Africa/Johannesburg', 'Johannesburg', 'South Africa', -26.2, 28.05, 64, 'Pretoria']
+  ['Africa/Johannesburg', 'Johannesburg', 'South Africa', -26.2, 28.05, 64, 'Pretoria'],
+  ['Africa/Cairo', 'Cairo', 'Egypt', 30.04, 31.24, 118.4, 'Cairo'],
+  ['Asia/Seoul', 'Seoul', 'South Korea', 37.57, 126.98, 51.7, 'Seoul'],
+  ['America/Mexico_City', 'Mexico City', 'Mexico', 19.43, -99.13, 131.9, 'Mexico City']
 ],
 
 // Decks for "Something you know". Each card: [prompt, answer, [wrong answers], longitude, latitude] (the globe turns to the place).
