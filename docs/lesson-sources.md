@@ -2,6 +2,31 @@
 
 Sources checked for lessons added after the first three in each subject. Each lesson lists only works used for its facts, dates, figures and quotations. Anything that could not be confirmed was left out.
 
+## anatomy-4 Muscles
+
+- OpenStax, *Anatomy and Physiology 2e*, sections 10.1, 10.2 and 11.1: three muscle types; tendons join muscle to bone; biceps brachii and triceps brachii as an opposing pair; heat from contraction.
+- LULL Anatomy station: Muscular layer and the biceps brachii entry, used only for the `see` line.
+
+## anatomy-5 The brain and nerves
+
+- OpenStax, *Anatomy and Physiology 2e*, sections 12.2 and 13.2: neurons, dendrites, axon and myelin; cerebrum, cerebellum, brain stem and spinal cord; central nervous system.
+- LULL Anatomy station: Organs layer, Brain and Spinal cord, used only for the `see` line.
+
+## anatomy-6 The senses
+
+- OpenStax, *Anatomy and Physiology 2e*, section 14.1: cornea, iris, pupil, lens, retina and optic nerve; eardrum, ossicles, cochlea and vestibule; taste buds and smell.
+- LULL Anatomy station: Left eye and the eye cutaway, used only for the `see` line.
+
+## anatomy-7 Skin
+
+- OpenStax, *Anatomy and Physiology 2e*, sections 5.1 and 5.3: epidermis, dermis and hypodermis; melanin; sweat and vitamin D.
+- LULL Anatomy station: Skin, and Parts for the epidermis and dermis, used only for the `see` line.
+
+## anatomy-8 How the body fights infection
+
+- OpenStax, *Anatomy and Physiology 2e*, sections 21.1 to 21.4: skin barrier, phagocytes, inflammation, lymphocytes, antibodies, thymus, spleen and vaccines.
+- LULL Anatomy station: Spleen and Thymus, used only for the `see` line.
+
 ## economics-4 Elasticity
 
 - Alfred Marshall, *Principles of Economics*, Book III, Chapter IV, “The Elasticity of Wants” (first published 1890). Definition and the sentence that elasticity is one if “a fall of one per cent. in price will increase the sales by one per cent.” Text: https://fraser.stlouisfed.org/title/principles-economics-1305 and https://www.marxists.org/reference/subject/economics/marshall/bk3ch04.htm

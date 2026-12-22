@@ -44,7 +44,72 @@ check:[
 ['Where are most nutrients absorbed?','The small intestine',['The stomach','The large intestine','The oesophagus'],'Its lining has millions of tiny folds that give it a huge surface for absorbing food.'],
 ['What do the kidneys do?','Filter waste from the blood',['Pump blood','Digest protein','Store bile'],'The waste and extra water leave the body as urine.'],
 ['Which is the largest organ inside the body?','The liver',['The heart','A kidney','The stomach'],'The skin is larger overall, but it is on the outside.'],
-['The brain and spinal cord together are called…','The central nervous system',['The circulatory system','The skeleton','The digestive tract'],'Nerves branching out from them form the peripheral nervous system.']]}],
+['The brain and spinal cord together are called…','The central nervous system',['The circulatory system','The skeleton','The digestive tract'],'Nerves branching out from them form the peripheral nervous system.']]},
+{id:'anatomy-4',title:'Muscles',see:'In Anatomy, choose Muscular under Layers and tap the biceps brachii in the upper arm.',steps:[
+['A muscle you can feel','Bend your elbow and rest a hand on the front of your upper arm. You can feel the biceps brachii grow firm as it shortens. That tightening is how a skeletal muscle starts a movement, by pulling, never by pushing a bone.'],
+['Three kinds of muscle','Skeletal muscle moves bones and is mostly under your control. Cardiac muscle is found only in the heart and keeps beating without you thinking about it. Smooth muscle lines organs such as the stomach and squeezes food along the digestive tract.'],
+['Tendons carry the pull','A tendon is a strong cord of connective tissue that joins a muscle to a bone. When the muscle fibres shorten, the tendon passes that pull on to the bone. The joint then changes angle, so a limb can bend or straighten.'],
+['Muscles work in pairs','The biceps bends the elbow. The triceps brachii, on the back of the upper arm, straightens it again. Muscles with opposite actions are antagonists. They also help hold a limb still, which is how you keep an arm raised without wobbling.'],
+['Why movement needs them','Without skeletal muscles you could not walk, lift a cup, or keep your balance. They also make heat when they contract, which is why hard work warms you and shivering can warm you in the cold. Movement and posture both depend on them.']
+],
+check:[
+['What kind of muscle is the biceps brachii?','Skeletal muscle',['Cardiac muscle','Smooth muscle','Bone tissue'],'The biceps moves a bone at the elbow, so it is skeletal muscle.'],
+['How does a skeletal muscle move a bone?','It pulls through a tendon',['It pushes the bone along','It lengthens the bone','It melts the joint'],'A tendon joins muscle to bone, and the shortening muscle pulls.'],
+['Which muscle straightens the elbow after the biceps has bent it?','The triceps brachii',['The biceps brachii again','The stomach wall','The heart'],'The triceps is the antagonist of the biceps at the elbow.'],
+['Where is cardiac muscle found?','Only in the heart',['In every bone','In the skin','Only in the stomach'],'Cardiac muscle keeps the heart beating without conscious control.']
+]},
+{id:'anatomy-5',title:'The brain and nerves',see:'In Anatomy, choose Organs and pick the Brain. The spinal cord is in the same organ list.',steps:[
+['The wrinkled organ in the skull','Look at a picture of a brain and you see a soft, folded surface under the skull. That outer grey sheet is the cerebrum. Its folds let a large amount of thinking tissue fit inside the limited space of the head.'],
+['Main parts of the brain','The cerebrum is the large folded part used in memory, emotion and conscious thought. The cerebellum at the back helps coordinate movement. The brain stem joins the brain to the spinal cord and helps control breathing and heart rate.'],
+['The spinal cord','The brain and spinal cord together are the central nervous system. The spinal cord runs down inside the backbone. It carries signals up to the brain and down to the body, and it helps coordinate quick reflexes such as pulling a hand from something hot.'],
+['Neurons carry the signals','A neuron is a nerve cell. Branching parts called dendrites receive signals. One long fibre, the axon, carries the signal onward. Many axons are wrapped in myelin, a fatty covering that helps the signal travel quickly along the nerve.'],
+['Why the network matters','Nerves branch from the brain and spinal cord to the rest of the body. They let you feel, think and move, and they help keep breathing going. The skull and backbone protect this network because damage can change movement, sensation or thought.']
+],
+check:[
+['Which part of the brain is the large wrinkled outer region?','The cerebrum',['The spinal cord','A tendon','The stomach'],'The cerebrum is the folded outer part linked with memory, emotion and conscious thought.'],
+['What do the brain and spinal cord together form?','The central nervous system',['The digestive tract','The skeleton','The skin'],'Nerves that branch out from them form the peripheral nervous system.'],
+['What is a neuron?','A nerve cell that carries signals',['A type of bone','A blood vessel','A skin pigment'],'Dendrites receive signals and the axon carries them onward.'],
+['What does the cerebellum mainly help with?','Coordinating movement',['Digesting food','Making bile','Pumping blood'],'It compares movement commands with feedback from the body.']
+]},
+{id:'anatomy-6',title:'The senses',see:'In Anatomy, choose Organs, pick the Left eye, then open the eye cutaway in the realistic view.',steps:[
+['Light entering the eye','Hold a hand near a lamp and notice how the eye takes in light. Light passes through the clear cornea and the pupil, the dark opening in the coloured iris. The lens then focuses that light onto the retina at the back of the eye.'],
+['From light to a picture','The retina is a thin layer of nerve tissue. Its light-sensing cells send signals along the optic nerve to the brain. The brain, not the eye alone, builds the picture you see. Without that pathway, light would stop at the eye.'],
+['Hearing and balance','Sound waves make the eardrum vibrate. Three tiny bones in the middle ear pass the vibration on. In the inner ear, a spiral called the cochlea turns it into nerve signals. Nearby structures also sense head movement, which helps you keep your balance.'],
+['Taste, smell and touch','Taste buds on the tongue sense chemicals in food. Smell receptors high in the nose sense chemicals in the air. Touch, warmth and pain receptors in the skin report what is happening at the body surface. Together these senses keep the brain informed.'],
+['Why senses matter','Senses are how the nervous system samples the world. Sight, hearing, balance, taste, smell and touch help you find food, notice danger and move safely. When a sense is reduced, everyday tasks such as crossing a road or reading a label become harder.']
+],
+check:[
+['Where is light focused in the eye?','On the retina',['On the tongue','In the cochlea','On the skin'],'The lens focuses light onto the retina, which sends signals to the brain.'],
+['Which spiral structure in the inner ear helps with hearing?','The cochlea',['The iris','The cornea','A taste bud'],'The cochlea turns vibrations into nerve signals the brain can use.'],
+['What is the dark opening in the coloured iris called?','The pupil',['The retina','The cochlea','The spinal cord'],'Light enters the eye through the pupil after passing the cornea.'],
+['Where are taste buds found?','On the tongue',['In the cochlea','On the retina','Inside bones'],'Taste buds sit in small bumps on the tongue and sense chemicals in food.']
+]},
+{id:'anatomy-7',title:'Skin',see:'In Anatomy, choose Organs and pick Skin. In the realistic view, Parts shows the epidermis and dermis.',steps:[
+['The covering you can see','Look at the back of your hand. The surface you see is skin, the body’s outer covering and a true organ. It keeps water in, keeps many microbes out, and is the first barrier between you and the air, sun and everyday knocks.'],
+['Two main layers','The epidermis is the thin outer layer. It has no blood vessels of its own. Under it, the dermis holds blood vessels, nerves, hair follicles and sweat glands. Beneath the dermis, a fatty layer called the hypodermis cushions and insulates the body.'],
+['Colour and sunlight','Melanin is a pigment made by cells in the epidermis. It gives skin and hair their colour and helps protect deeper cells from ultraviolet light, the damaging part of sunlight. Skin with more melanin is darker and blocks more of that light.'],
+['Cooling, feeling and vitamin D','When you are hot, sweat glands wet the skin and the evaporating water cools you. Nerve endings in the skin sense touch, warmth and pain. In sunlight the skin also helps make vitamin D, which the body needs to absorb calcium for bones.'],
+['Why skin matters','Skin is easy to overlook because it is always there. It is a barrier, a sense organ and a helper in temperature control. A deep cut or bad burn breaks that barrier, which is why wound care matters for the organs beneath.']
+],
+check:[
+['What is the thin outer layer of the skin called?','The epidermis',['The dermis','The hypodermis','The spinal cord'],'The epidermis is the outer layer; the dermis lies underneath it.'],
+['What does melanin do?','It colours skin and helps protect it from ultraviolet light',['It pumps blood','It digests food','It makes bone marrow'],'Melanin is the pigment that gives skin and hair their colour.'],
+['How does sweat help on a hot day?','Evaporating sweat cools the skin',['Sweat freezes the blood','Sweat blocks all sunlight','Sweat turns skin into bone'],'When sweat evaporates, it carries heat away from the body.'],
+['Which vitamin does skin help make in sunlight?','Vitamin D',['Vitamin C only','Vitamin A only','No vitamins at all'],'Skin uses ultraviolet light to start making vitamin D, needed for calcium absorption.']
+]},
+{id:'anatomy-8',title:'How the body fights infection',see:'In Anatomy, choose Organs and pick the Spleen. The thymus is in the same organ list.',steps:[
+['A cut that starts to heal','Picture a small graze on a knee. Skin is broken, so microbes can enter. The first defence is the barrier itself: intact skin, plus sweat and other secretions that make the surface a harder place for microbes to settle and grow.'],
+['A fast, general response','Innate immunity is the body’s quick, general defence. White blood cells called phagocytes can engulf invading microbes. Inflammation, with redness and swelling, brings more blood and immune cells to the injured spot while the body starts to contain the threat.'],
+['A slower, targeted response','Adaptive immunity is slower and more specific. Lymphocytes are white blood cells of this system. B cells can become plasma cells that release antibodies, proteins that bind a particular microbe. T cells attack infected cells and help organise the response.'],
+['Where immune cells gather','Bone marrow makes blood cells, including lymphocytes. T cells mature in the thymus, an organ in the chest. Lymph nodes filter lymph, the fluid drained from tissues. The spleen filters blood and hosts immune responses against microbes carried in the blood.'],
+['Why this defence matters','Memory is the lasting benefit. After a first infection, or after a vaccine that trains the same system, a later meeting with that microbe is often faster and milder. Without these defences, ordinary infections could spread and become life-threatening.']
+],
+check:[
+['What is the body’s first barrier against microbes?','Intact skin',['The lens of the eye','Tooth enamel only','The cochlea'],'Unbroken skin keeps many microbes out; a cut opens a way in.'],
+['What is innate immunity?','A quick, general defence against invaders',['A slow response that targets one microbe only','A kind of bone','A digestive enzyme'],'Innate responses start quickly, while adaptive immunity takes longer to build.'],
+['Which cells release antibodies?','Plasma cells that come from B cells',['Red blood cells','Skin pigment cells','Bone cells'],'Antibodies are proteins that bind a particular microbe.'],
+['What does a vaccine do?','It trains immune memory without causing the full disease',['It replaces the spleen','It removes all white blood cells','It thickens the skull'],'A later meeting with the same microbe can then be faster and milder.']
+]}],
 more:[
 ['What connects a muscle to a bone?','A tendon',['A ligament','A nerve','A vein'],'Ligaments connect bone to bone at a joint.'],
 ['What is the longest bone in the body?','The femur (thigh bone)',['The humerus','The spine','The tibia'],'The femur runs from the hip to the knee.'],
