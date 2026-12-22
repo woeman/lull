@@ -152,7 +152,72 @@ check:[
 ['What is a producer?','A living thing that makes its own food, like a plant',['An animal that eats plants','An animal that hunts','A fungus that breaks down dead things'],'Producers capture energy from sunlight.'],
 ['Roughly how much energy passes up to the next level?','About 10%',['About 90%','All of it','About half'],'Most energy is used for living or lost as heat.'],
 ['What happens to the kelp if sea otters disappear?','Urchins multiply and eat the kelp',['The kelp grows faster','Nothing changes','The kelp moves to deeper water'],'Otters keep urchin numbers down, which protects the kelp.'],
-['What do decomposers do?','Break down dead things and recycle nutrients',['Make food from sunlight','Hunt herbivores','Carry pollen'],'Without them, nutrients would stay locked in dead material.']]}],
+['What do decomposers do?','Break down dead things and recycle nutrients',['Make food from sunlight','Hunt herbivores','Carry pollen'],'Without them, nutrients would stay locked in dead material.']]},
+{id:'biology-4',title:'Evolution',see:'In Biology, open DNA and genes and step along the helix. A change in that code is a mutation.',steps:[
+['Bones in a museum drawer','Picture a tray of fossil bones in a museum. Fossils are remains or traces of living things from the past, often locked in rock. They show that the plants and animals of earlier times were not the same as those alive today.'],
+['Change across generations','Evolution is change in the inherited traits of a population over generations. A population is a group of the same kind of living thing in one place. Charles Darwin and Alfred Russel Wallace explained one main way that change happens: natural selection.'],
+['Natural selection','Offspring vary, and some of those differences are inherited. More young are born than can survive, so there is competition for food and space. Individuals with helpful inherited traits are more likely to survive and reproduce, so those traits become commoner.'],
+['Where new variation comes from','A mutation is a change in DNA, the genetic material. Mutation is the ultimate source of new inherited variation. An adaptation is a heritable trait that helps survival and reproduction in the present environment, such as thick fur in a cold place.'],
+['Clues and why it matters','Homologous structures are body parts with the same basic layout inherited from a common ancestor, such as the similar bones in a human arm and a whale flipper. Evolution explains both the diversity of life and why living things fit their surroundings.']
+],
+check:[
+['What is evolution?','Change in the inherited traits of a population over generations',['A single animal changing its bones in one lifetime','The growth of one plant from seed to flower','A rock turning into a fossil overnight'],'Evolution is about inherited change in populations, not a sudden change in one body.'],
+['What is natural selection?','Helpful inherited traits becoming commoner because those individuals leave more offspring',['Every individual in a population becoming identical at birth','Fossils choosing which rocks to sit in','Animals deciding which traits to grow'],'Inherited differences that aid survival and reproduction become more common over generations.'],
+['What is a mutation?','A change in DNA',['A kind of fossil','A plant root','A food web'],'Mutation is the ultimate source of new genetic variation.'],
+['What do fossils show?','Living things of the past were not the same as those of today',['That evolution never happens','That rocks are alive','That all species appeared at once and never changed'],'The fossil record shows change in form over long stretches of time.']
+]},
+{id:'biology-5',title:'Plants',see:'In Biology, open Cells, choose Plant cell, and tap Chloroplasts.',steps:[
+['A leaf held to the light','Hold a green leaf up to the light. Most of a plant’s food is made in leaves. Vascular plants have a shoot system of stems, leaves, flowers and fruits, and a root system that anchors the plant and takes in water and minerals.'],
+['Photosynthesis','Photosynthesis uses sunlight, carbon dioxide and water to make sugars. Oxygen is released as a by-product. The process happens in chloroplasts, the green organelles in plant cells. Chlorophyll is the pigment that first captures the light.'],
+['Pores and pipes','Stomata are tiny pores, often on the underside of a leaf, that let gases move in and out. Xylem is the tissue that carries water and minerals up from the roots. Phloem carries sugars from the leaves to the rest of the plant.'],
+['Plant cells look different','Plant cells have a stiff cell wall, chloroplasts and a large central vacuole, which animal cells lack. The vacuole’s pressure helps keep the plant firm. When that pressure drops, leaves and stems wilt.'],
+['Why plants matter','Photosynthesis stores the energy that almost every food chain depends on, and it supplies oxygen that many living things need. Plants also hold soil, give shelter, and provide food, fibre and building material for people.']
+],
+check:[
+['What does photosynthesis need?','Sunlight, carbon dioxide and water',['Only soil and darkness','Only oxygen and salt','Only meat and fat'],'Those three inputs are used to make sugars, and oxygen is released.'],
+['Where does photosynthesis mainly happen in a plant cell?','In the chloroplasts',['In the vacuole only','In the cell wall only','In animal mitochondria only'],'Chloroplasts hold chlorophyll, the pigment that captures light.'],
+['What does xylem carry?','Water and minerals from the roots',['Sugars only, from leaves to roots','Air into the stomata','Seeds out of the fruit'],'Phloem carries sugars; xylem carries water and minerals.'],
+['Which parts belong to the shoot system?','Stems, leaves, flowers and fruits',['Only the underground roots','Only the soil around the plant','Only the water in the xylem'],'The root system anchors the plant and absorbs water and minerals.']
+]},
+{id:'biology-6',title:'Bacteria and viruses',see:'In Biology, open Cells, choose Animal cell, and tap Lysosomes, which can break down invading bacteria.',steps:[
+['Too small to see','A drop of pond water looks clear, yet it can hold huge numbers of microbes. Bacteria are living cells so small that you need a microscope to see them. They live in soil, water, air, and on and inside plants and animals.'],
+['A cell without a nucleus','Bacteria are prokaryotes: their DNA is not kept inside a true nucleus. Most have a cell wall that contains peptidoglycan, a mesh-like material. Most bacteria are harmless or helpful. A pathogen is a microbe that causes disease.'],
+['Viruses are not cells','A virus is not made of cells. It is genetic material, DNA or RNA, wrapped in a protein coat called a capsid. A virus must enter a host cell and use that cell’s machinery to make more virus particles.'],
+['Medicines are not the same','Antibiotics are drugs that kill bacteria or stop them growing. They do not treat viruses, because a virus is not a bacterial cell. Some viral illnesses have antiviral drugs, and vaccines can train the immune system before infection.'],
+['Why the difference matters','Knowing bacteria from viruses changes what you do. Many bacteria recycle nutrients or live harmlessly on the body. A few cause disease. Using antibiotics against a virus will not clear the infection and can help resistant bacteria survive and spread.']
+],
+check:[
+['What is a prokaryote?','A cell whose DNA is not kept in a true nucleus',['A virus with a protein coat','A plant with chloroplasts','An animal with a backbone'],'Bacteria are prokaryotes; their genetic material is not housed in a nucleus.'],
+['What is a virus made of?','Genetic material inside a protein coat',['A full cell with a nucleus','Only water and salt','A plant cell wall'],'Viruses are acellular: they are not made of cells.'],
+['Do antibiotics treat viruses?','No, antibiotics target bacteria, not viruses',['Yes, they kill every microbe','Yes, but only at night','Only if the virus has a nucleus'],'A virus is not a bacterial cell, so antibacterial drugs do not clear a viral infection.'],
+['What is a pathogen?','A microbe that causes disease',['Any helpful gut bacterium','A chloroplast','A fossil'],'Most bacteria are harmless or helpful; pathogens are the ones that cause disease.']
+]},
+{id:'biology-7',title:'How living things are classified',see:'In Biology, open the Food web and compare Giant kelp with the Sea otter. They belong to very different groups.',steps:[
+['A dog and a wolf','Picture a pet dog beside a wolf. Both have a two-word scientific name built the same way. Classification is the sorting of living things into groups, so people everywhere can use the same names and see which organisms are related.'],
+['A ladder of groups','Taxonomy is the science of classification. Groups run from broad to narrow: domain, kingdom, phylum, class, order, family, genus and species. Species is the most specific ordinary rank. Each step down gathers organisms that are more alike.'],
+['Two-word names','Binomial nomenclature is the two-word naming system. The first word is the genus and starts with a capital. The second word names the species and is not capitalised. Humans are Homo sapiens. The dog’s scientific name is Canis lupus.'],
+['Three domains of life','All life is placed in three domains. Bacteria and Archaea are prokaryotes, cells without a nucleus. Eukarya includes organisms whose cells have a nucleus, such as plants, animals and fungi. Viruses are left out of this tree because they are not cells.'],
+['Why classification matters','Shared names stop confusion when the same animal has many local names. Grouping also shows evolutionary relationships, which helps scientists study disease, crops and conservation. As new evidence appears, some classifications are revised.']
+],
+check:[
+['What is taxonomy?','The science of classifying living things',['The study of rocks only','A kind of photosynthesis','A virus coat'],'Taxonomy builds shared systems for naming and grouping organisms.'],
+['What is binomial nomenclature?','A two-word scientific name, genus then species',['A list of local nicknames','A food web','A fossil layer'],'The genus is capitalised and the species word is not.'],
+['Which domain includes plants and animals?','Eukarya',['Bacteria','Archaea','Viruses, which are cells'],'Eukarya contains organisms whose cells have a nucleus.'],
+['Why are viruses left out of the three domains?','They are not made of cells',['They are too large to name','They are a kind of plant','They live only in fossils'],'The domains classify cellular life.']
+]},
+{id:'biology-8',title:'Ecosystems under pressure',see:'In Biology, open the Food web and try removing the sea otters.',steps:[
+['A kelp forest thinning out','Picture an underwater kelp forest, with tall brown fronds and fish in the shade. An ecosystem is the living things in a place plus the non-living surroundings they depend on. When one part is damaged, the rest of the web can change.'],
+['Losing a home','Habitat loss is the greatest threat to biodiversity, the variety of living things. Clearing forest, damming a river or draining a wetland can remove the only place a species can live. If the whole habitat goes, the species can disappear.'],
+['Taking too much','Overharvesting means taking plants or animals faster than they can replace themselves. Fishing, hunting or logging at that pace can crash a population. The loss then spreads, because other species in the food web depended on the missing one.'],
+['Newcomers and a changing climate','An exotic species is brought, on purpose or by accident, into a place where it did not evolve. Some become invasive and harm native species by competing, hunting or spreading disease. Climate change is predicted to become a major cause of extinctions.'],
+['Why pressure on ecosystems matters','Biodiversity supports food, clean water, medicines and stable ecosystems. Habitat loss, overharvesting, invasive species and climate change are driven largely by human demand for resources. Protecting habitats keeps those life-support systems working.']
+],
+check:[
+['What is the greatest threat to biodiversity?','Habitat loss',['A surplus of untouched wilderness','The naming of new species','Photosynthesis in leaves'],'If a species loses its habitat, it can become extinct.'],
+['What is overharvesting?','Taking organisms faster than they can replace themselves',['Planting a habitat back','Protecting a wetland','Classifying a species'],'Populations can crash when removal outpaces recovery.'],
+['What is an invasive species?','An introduced species that spreads and harms the new ecosystem',['Any native plant','A fossil','A chloroplast'],'Exotic species can compete with, prey on, or bring disease to native species.'],
+['What is biodiversity?','The variety of living things',['Only the number of rocks in a river','The temperature of the air','A single food chain with one species'],'Biodiversity includes the variety of species and the ecosystems they form.']
+]}],
 more:[
 ['Which gas do plants give off in photosynthesis?','Oxygen',['Carbon dioxide','Nitrogen','Methane'],'Plants take in carbon dioxide and give off oxygen.'],
 ['RNA uses which letter in place of T?','U',['A','G','C'],'U stands for uracil.'],

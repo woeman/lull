@@ -27,6 +27,31 @@ Sources checked for lessons added after the first three in each subject. Each le
 - OpenStax, *Anatomy and Physiology 2e*, sections 21.1 to 21.4: skin barrier, phagocytes, inflammation, lymphocytes, antibodies, thymus, spleen and vaccines.
 - LULL Anatomy station: Spleen and Thymus, used only for the `see` line.
 
+## biology-4 Evolution
+
+- OpenStax, *Biology 2e*, section 18.1: fossils; natural selection; Darwin and Wallace; mutation; adaptation; homologous structures.
+- LULL Biology station: DNA and genes view, used only for the `see` line.
+
+## biology-5 Plants
+
+- OpenStax, *Biology 2e*, sections 8.1 and 30.1: photosynthesis, chloroplasts, stomata; shoot and root systems; xylem and phloem; plant cell wall, chloroplasts and vacuole.
+- LULL Biology station: Plant cell and Chloroplasts, used only for the `see` line.
+
+## biology-6 Bacteria and viruses
+
+- OpenStax, *Microbiology*, sections 1.3, 6.1 and 22.3: bacteria as prokaryotes; viruses as acellular; antibiotics not for viral colds. Mayo Clinic: antibiotics do not treat viruses.
+- LULL Biology station: Animal cell Lysosomes, used only for the `see` line.
+
+## biology-7 How living things are classified
+
+- OpenStax, *Biology 2e*, section 20.1: taxonomy ranks; binomial names; *Homo sapiens* and *Canis lupus*; three domains. OpenStax *Microbiology* 1.3: viruses sit outside the three domains.
+- LULL Biology station: Food web species Giant kelp and Sea otter, used only for the `see` line.
+
+## biology-8 Ecosystems under pressure
+
+- OpenStax, *Biology 2e*, section 47.3: habitat loss, overharvesting, exotic species and climate change as threats to biodiversity.
+- LULL Biology station: Food web and Remove sea otters, used only for the `see` line.
+
 ## economics-4 Elasticity
 
 - Alfred Marshall, *Principles of Economics*, Book III, Chapter IV, “The Elasticity of Wants” (first published 1890). Definition and the sentence that elasticity is one if “a fall of one per cent. in price will increase the sales by one per cent.” Text: https://fraser.stlouisfed.org/title/principles-economics-1305 and https://www.marxists.org/reference/subject/economics/marshall/bk3ch04.htm
