@@ -9,6 +9,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="review.css">
 <link rel="stylesheet" href="observatory.css">
 </head>
 <body>
@@ -22,6 +23,7 @@
   <nav class="tabs" aria-label="Learn sections">
     <a href="#learn" data-view="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 4l9 3.5-9 3.5Z"/><path d="M6.5 9.4v5c1.4 1.6 3.3 2.4 5.5 2.4s4.1-.8 5.5-2.4v-5M21 7.5v6"/></svg><span>Lessons</span></a>
     <a href="#quiz" data-view="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.7M12 16.8v.2"/></svg><span>Quiz</span></a>
+    <a href="#library" data-view="library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Who's who</span></a>
     <a href="#progress" data-view="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-8m5 8H3"/></svg><span>Progress</span></a>
   </nav>
 </div>
@@ -29,11 +31,16 @@
 <main id="main" tabindex="-1"></main>
 
 <div class="player" role="dialog" aria-modal="true" aria-labelledby="player-title" hidden></div>
+<div class="ww-runner" role="dialog" aria-modal="true" aria-label="Quick quiz" hidden></div>
 <p class="toast" role="status" aria-live="polite" hidden></p>
 
 <script src="philosophy-data.js"></script>
 <script src="economics-thinkers.js"></script>
 <script src="politics-thinkers.js"></script>
+<script src="politics-ideas.js"></script>
+<script src="today-cards.js"></script>
+<script src="today-extras.js"></script>
+<script src="today-lib.js"></script>
 <script src="learn-courses.js"></script>
 <script src="review.js"></script>
 <script src="learn.js"></script>

@@ -399,6 +399,19 @@ try {
     check(/\d+ \/ 10/.test(await page.textContent('.score')), 'a quiz of ten ends with a score');
     const store = await page.evaluate(() => JSON.parse(localStorage.getItem('lull.learn')));
     check(store.quizzes.physics?.runs === 1 && store.history.length === 1, 'quiz result saved');
+    await page.goto(base + '/learn.html#library', { waitUntil: 'load' });
+    await page.fill('.ww-search', 'Hayek');
+    check(await page.locator('.ww-lib-row', { hasText: 'Friedrich Hayek' }).count() >= 1, "Learn Who's who finds Friedrich Hayek");
+    await page.fill('.ww-search', 'お茶');
+    check(await page.locator('.ww-lib-row', { hasText: 'お茶' }).count() >= 1, "Learn Who's who searches Japanese words");
+    await page.locator('.ww-lib-row').first().click();
+    check(await page.locator('.ww-sheet:not([hidden])').count() === 1, "Learn Who's who opens a card sheet");
+    await page.keyboard.press('Escape');
+    await page.goto(base + '/learn.html#quiz', { waitUntil: 'load' });
+    await page.click('#quick-quizzes > summary');
+    await page.click('#quiz-today');
+    check(await page.locator('.ww-runner:not([hidden]) .ww-opt').count() >= 2, "Learn runs Today's 5 quick quiz");
+    await page.keyboard.press('Escape');
     await page.goto(base + '/index.html#anatomy', { waitUntil: 'load' });
     await page.click('.field-journal-port'); await page.click('text=Progress');
     check(/Lessons completed/.test(await page.textContent('.field-journal')), 'deck Progress shows lessons');
@@ -417,14 +430,28 @@ try {
     check(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways page scroll on a phone');
     await ctx.close();
   }
-  { // Observatory look: the bare address opens Home in the plain view, and Home, Stations and Profile work.
+  { // Observatory look: bare address opens Home, Today redirects, 4-item menu, Home folds, Stations and Profile work.
     const ctx = await browser.newContext({ serviceWorkers: 'block', plainDefault: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    await ctx.addInitScript(() => { try { localStorage.setItem('lull.learn', JSON.stringify({ v: 1, lessons: { 'physics-1': { done: true }, 'physics-2': { done: true } }, quizzes: { physics: { best: 80, runs: 1 } }, history: [], missed: ['physics.q1'], days: [] })); } catch {} });
+    await ctx.addInitScript(() => {
+      try {
+        localStorage.setItem('lull.learn', JSON.stringify({ v: 1, lessons: { 'physics-1': { done: true }, 'physics-2': { done: true } }, quizzes: { physics: { best: 80, runs: 1 } }, history: [], missed: ['physics.q1'], days: ['2025-01-10', '2025-01-11'] }));
+        localStorage.setItem('lull.today', JSON.stringify({ v: 2, items: { hayek: { box: 2, conf: 80, seen: 2, right: 2, wrong: 0, due: '2025-02-01' } }, days: ['2025-01-10'], streak: 1, last: '2025-01-10', quizzes: 1 }));
+      } catch {}
+    });
     const page = await ctx.newPage(), errors = watch(page), missing = [];
-    page.on('response', r => { if (r.status() === 404) missing.push(new URL(r.url()).pathname); });
+    page.on('response', r => { if (r.status() === 404 && r.url().startsWith(base)) missing.push(new URL(r.url()).pathname); });
+    await page.goto(base + '/today.html', { waitUntil: 'load' });
+    check(/home\.html$/.test(new URL(page.url()).pathname), 'today.html redirects to Home');
     await page.goto(base + '/', { waitUntil: 'load' });
     check(/home\.html$/.test(new URL(page.url()).pathname), 'the bare address opens Home');
-    check(await page.locator('.alm-daily .obs-card').count() >= 6, 'Home shows the day\'s notes');
+    const navItems = await page.locator('.obs-links a').allInnerTexts();
+    check(navItems.join(',') === 'Home,Stations,Learn,Profile', 'menu has Home, Stations, Learn and Profile only: ' + navItems.join(','));
+    check(await page.locator('#recall-text, #goal-text, .alm-review-nudge, #review').count() === 0, 'Home has no Morning recall or review nudge');
+    check(await page.locator('#today-hero h2').count() === 1 && await page.locator('.alm-fold').count() === 5, 'Home opens with one read and five collapsible sections');
+    check(await page.locator('.alm-fold[open]').count() === 0, 'Home secondary sections start folded to keep the first screen short');
+    check(await page.locator('#fold-words .alm-note').count() === 3 && await page.locator('#fold-ideas .alm-note').count() === 3, 'Home shows one word, idiom, quote/poem, philosopher, economist and politics idea');
+    check(await page.locator('#fold-languages .alm-lang-tile').count() === 8, 'Home shows the word in eight languages');
+    check(await page.locator('#fold-history .alm-otd-card').count() === 1 && await page.locator('#fold-reflect .alm-sat-btn').count() === 1, 'Home includes On this day, mantra and reflection');
     check(await page.locator('#planets li').count() === 5, 'Home lists the five naked-eye planets');
     check(await page.locator('.obs-links a[aria-current=page]').textContent() === 'Home', 'the tab bar marks Home');
     const bar = await page.locator('.obs-links').boundingBox();
@@ -442,9 +469,12 @@ try {
     await page.goto(base + '/stations.html', { waitUntil: 'load' });
     check(await page.locator('.station-tile[href^="index.html#"]').count() >= 12, 'Stations lists every station');
     check(await page.locator('.station-tile[href="index.html#physics"] .station-pips i.on').count() === 2, 'station dots show lessons done');
+    check(await page.locator('a[href^="today.html"]').count() === 0, 'Stations links to Home instead of today.html');
     await page.goto(base + '/profile.html', { waitUntil: 'load' });
-    check(await page.textContent('.prof-weak') .then(t => /Physics · 73%/.test(t)), 'Profile lists Physics to revisit at 73%');
+    check(await page.textContent('#days-label') === 'Days studied' && /2 days/.test(await page.textContent('#days-stat')), 'Profile shows total days studied after time away, not a lost streak');
+    check(await page.textContent('.prof-weak').then(t => /Physics · 73%/.test(t)), 'Profile lists Physics to revisit at 73%');
     check(!(await page.locator('#mistakes').isHidden()), 'Profile offers the missed questions');
+    check(await page.locator('#prof-me .ww-sky-map').count() === 1 && await page.locator('#prof-coach.dc').count() === 1, 'Profile includes Me constellation and Daily Coach goals');
     check(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways scroll on the new pages');
     check(missing.length === 0, 'no missing files' + (missing.length ? ': ' + missing.join(', ') : ''));
     await page.click('.obs-theme-btn'); await page.click('[data-theme-id=museum]');

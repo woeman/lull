@@ -2,52 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1324">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Today · LULL</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="today/coach/coach.css">
-<link rel="stylesheet" href="today.css">
-<link rel="stylesheet" href="observatory.css">
+<title>LULL · Moving to Home</title>
+<script>
+(() => {
+  const h = location.hash || '';
+  let dest = 'home.html';
+  if (h === '#quiz' || h.startsWith('#quiz/')) dest = 'learn.html' + h;
+  else if (h === '#library' || h.startsWith('#library/')) dest = 'learn.html' + h;
+  else if (h === '#me') dest = 'profile.html';
+  else if (h.startsWith('#today/')) dest = 'home.html' + h;
+  location.replace(dest);
+})();
+</script>
+<meta http-equiv="refresh" content="0;url=home.html">
 </head>
-<body>
-<script src="observatory-nav.js"></script>
-<div class="journal-backdrop" aria-hidden="true"></div>
-<!-- The tabs sit beside the header, not inside it: the header's backdrop blur would otherwise
-     become the containing block for the phone's fixed bottom bar and pull it up over the brand. -->
-<div class="masthead">
-  <header class="top">
-    <a class="brand" href="index.html" aria-label="Back to LULL"><span class="brand-mark">LULL</span><span class="brand-sub">Today</span></a>
-  </header>
-  <nav class="tabs" aria-label="Today sections">
-    <a href="#today" data-view="today">Today</a>
-    <a href="#quiz" data-view="quiz">Quizzes</a>
-    <a href="#library" data-view="library">Who's who</a>
-    <a href="#me" data-view="me">Me</a>
-  </nav>
-</div>
-
-<main id="main" tabindex="-1">
-  <section class="view" id="view-today" aria-labelledby="today-title"></section>
-  <section class="view" id="view-quiz" hidden></section>
-  <section class="view" id="view-library" hidden></section>
-  <section class="view" id="view-me" hidden></section>
-</main>
-
-<div class="sheet-backdrop" hidden></div>
-<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>
-<div class="runner" role="dialog" aria-modal="true" aria-label="Quiz" hidden></div>
-
-<script src="philosophy-data.js"></script>
-<script src="economics-thinkers.js"></script>
-<script src="politics-thinkers.js"></script>
-<script src="politics-ideas.js"></script>
-<script src="today-cards.js"></script>
-<script src="today-extras.js"></script>
-<script src="today/coach/foods.js"></script>
-<script src="today/coach/coach.js"></script>
-<script src="today.js"></script>
+<body style="font-family:system-ui,sans-serif;padding:2rem;background:#0b1324;color:#f0ece1">
+<p>Today is now part of <a href="home.html" style="color:#d4af6a">Home</a>.</p>
 </body>
 </html>

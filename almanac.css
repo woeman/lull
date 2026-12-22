@@ -1,7 +1,7 @@
 /* LULL daily almanac (home.html). Four pages: Today, Sky, Time and Place.
-   Desktop: one screen-tall section each, picture and words swapping sides as you scroll.
+   Desktop: clean editorial Today opening + full-height visual Sky, Time and Place sections.
    Phone: four pages side by side that you swipe across, with the date and page tabs on top.
-   Colours and fonts come from the theme variables in observatory.css, so both themes work. */
+   Colours and fonts come from the theme variables in observatory.css, so all six themes work. */
 
 .alm{position:relative;max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,48px)}
 .alm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:clamp(22px,4vh,44px) 0 8px}
@@ -23,6 +23,7 @@
 
 /* Sections */
 .alm-sec{position:relative;min-height:calc(100vh - var(--obs-nav-h));padding:clamp(24px,5vh,56px) 0;scroll-margin-top:var(--obs-nav-h);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.alm-sec-today{min-height:0;justify-content:flex-start;padding:clamp(18px,3vh,32px) 0 clamp(32px,5vh,56px)}
 .alm-sec+.alm-sec{border-top:1px solid color-mix(in srgb,var(--obs-gold) 18%,transparent)}
 .alm-row{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .alm-sec.flip .alm-row .alm-vis{order:2}
@@ -36,41 +37,94 @@
 .alm-words h2{margin:12px 0 10px;font:var(--obs-display-weight) clamp(30px,3.6vw,48px)/1.08 var(--obs-serif);letter-spacing:var(--obs-display-spacing);color:var(--obs-ivory)}
 .alm-lede{margin:0 0 18px;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:var(--obs-text-2);max-width:40em}
 .alm-lede b{color:var(--obs-ivory);font-weight:600}
-
-/* Recall */
-.alm-recall textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:14px 16px;border:1px solid color-mix(in srgb,var(--obs-gold) 35%,transparent);border-radius:12px;
-  background:color-mix(in srgb,var(--obs-glass) 80%,transparent);color:var(--obs-ivory);font:16px/1.55 var(--obs-sans)}
-.alm-recall textarea:focus{outline:2px solid var(--obs-gold-2);outline-offset:1px}
 .alm-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
 .alm-actions .note{font-size:13px;color:var(--obs-peri)}
-.alm-key{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.alm-key li label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--obs-line-2);border-radius:10px;cursor:pointer;background:color-mix(in srgb,var(--obs-glass) 60%,transparent)}
-.alm-key li input{margin:3px 0 0;accent-color:var(--obs-gold);width:16px;height:16px}
-.alm-key li b{display:block;color:var(--obs-ivory);font-weight:600;font-size:15px}
-.alm-key li span{color:var(--obs-text-2);font-size:14px;line-height:1.45}
-.alm-key li:has(input:checked) label{border-color:color-mix(in srgb,var(--obs-good) 70%,transparent)}
-.alm-score{margin:10px 0 0;font:500 14px var(--obs-sans);color:var(--obs-good)}
-.alm-goal{margin-top:20px;padding:14px 16px;border:1px dashed color-mix(in srgb,var(--obs-gold) 45%,transparent);border-radius:12px}
-.alm-goal .obs-kicker{color:var(--obs-peri)}
-.alm-goal-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.alm-goal select,.alm-goal input{min-height:40px;padding:0 12px;border:1px solid var(--obs-line-2);border-radius:10px;background:var(--obs-glass);color:var(--obs-ivory);font:15px var(--obs-sans)}
-.alm-goal input{flex:1;min-width:180px}
-.alm-goal p{margin:8px 0 0;font-size:13px;color:var(--obs-peri)}
 
-/* Daily notes */
+/* Today: opening story + clear collapsible headings */
+.alm-today-wrap{max-width:960px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.alm-hero{padding:clamp(20px,3vw,30px) clamp(20px,3.2vw,32px)}
+.alm-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.alm-hero h2{margin:0;font:var(--obs-display-weight) clamp(24px,3vw,36px)/1.18 var(--obs-serif);letter-spacing:var(--obs-display-spacing);color:var(--obs-ivory);text-wrap:balance}
+.alm-hero-sum{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--obs-text-2);max-width:56ch}
+.alm-hero-reason{margin:8px 0 0;font:italic 16px/1.5 var(--obs-serif);color:var(--obs-peri);max-width:56ch}
+.alm-hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
+.alm-text-link{color:var(--obs-gold-2);font:500 14px var(--obs-sans);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.alm-ed-nav{display:inline-flex;gap:6px}
+.alm-ed-nav button{width:32px;height:32px;border-radius:50%;border:1px solid var(--obs-line-2);background:var(--obs-glass-2);color:var(--obs-ivory);font-size:16px;line-height:1;cursor:pointer}
+.alm-ed-nav button:disabled{opacity:.35;cursor:default}
+
+.alm-subfold{margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--obs-gold) 22%,transparent)}
+.alm-subfold summary{cursor:pointer;font:600 13px/1.4 var(--obs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--obs-gold-2);list-style:none}
+.alm-subfold summary::-webkit-details-marker{display:none}
+.alm-subfold summary:after{content:' ▾';opacity:.75}
+.alm-subfold[open] summary:after{content:' ▴'}
+.alm-thread-list{display:grid;gap:8px;margin-top:12px}
+.alm-thread-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--obs-line-2);border-radius:10px;background:color-mix(in srgb,var(--obs-glass-2) 70%,transparent);text-decoration:none}
+.alm-thread-item strong{font:500 17px/1.25 var(--obs-serif);color:var(--obs-ivory)}
+.alm-takeaway{margin:0 0 6px;padding:10px 14px;border-left:2px solid var(--obs-gold-dim);font:italic 16px/1.5 var(--obs-serif);color:var(--obs-text-2)}
+.alm-takeaway p{margin:0}
+
+.alm-folds{display:flex;flex-direction:column;gap:10px}
+.alm-fold{padding:0;overflow:hidden}
+.alm-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;cursor:pointer;list-style:none;user-select:none}
+.alm-fold>summary::-webkit-details-marker{display:none}
+.alm-fold>summary:focus-visible{outline:2px solid var(--obs-gold-2);outline-offset:-3px;border-radius:12px}
+.alm-fold-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.alm-fold-text strong{font:var(--obs-display-weight) clamp(19px,2vw,23px)/1.2 var(--obs-serif);color:var(--obs-ivory)}
+.alm-fold-preview{font:400 13.5px/1.35 var(--obs-sans);color:var(--obs-peri);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alm-fold-chev{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid color-mix(in srgb,var(--obs-gold) 35%,transparent);display:grid;place-items:center;color:var(--obs-gold-2);transition:transform .2s}
+.alm-fold-chev:before{content:'';width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-1.5px) rotate(45deg)}
+.alm-fold[open]>summary .alm-fold-chev{transform:rotate(180deg)}
+.alm-fold-body{padding:2px 18px 18px;border-top:1px solid color-mix(in srgb,var(--obs-gold) 18%,transparent)}
+.alm-fold-body>.alm-daily{margin-top:14px}
+
+/* Daily notes inside folds */
 .alm-daily-head{display:flex;align-items:center;gap:14px;font:600 12px/1 var(--obs-label);letter-spacing:.18em;text-transform:uppercase;color:var(--obs-gold)}
 .alm-daily-head:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--obs-gold-dim),transparent)}
-.alm-daily{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.alm-daily .obs-card{padding:18px 20px 20px}
+.alm-daily{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.alm-note{padding:16px 18px 18px;border-color:color-mix(in srgb,var(--obs-gold) 26%,transparent);box-shadow:none}
 .alm-daily .wide{grid-column:span 2}
-.alm-word h3{margin:6px 0 0;font:italic var(--obs-display-weight) clamp(34px,3.4vw,46px)/1.05 var(--obs-serif)!important;letter-spacing:.01em}
+.alm-word h3{margin:6px 0 0;font:italic var(--obs-display-weight) clamp(30px,3vw,42px)/1.05 var(--obs-serif)!important;letter-spacing:.01em}
 .alm-word .pos{font:500 13px var(--obs-mono);color:var(--obs-peri);margin-left:8px;font-style:normal}
-.alm-word .means{font-size:17px!important;color:var(--obs-ivory)!important;margin-top:8px!important}
-.alm-word .use{font-family:var(--obs-serif);font-style:italic;font-size:17px!important}
-.alm-poem blockquote{margin:10px 0 6px;padding:0 0 0 16px;border-left:2px solid var(--obs-gold-dim);font:italic var(--obs-display-weight) clamp(19px,1.7vw,23px)/1.45 var(--obs-serif);color:var(--obs-ivory)}
-.alm-poem blockquote p{margin:0!important;color:inherit!important;font:inherit!important}
+.alm-word .means{font-size:16px!important;color:var(--obs-ivory)!important;margin-top:8px!important}
+.alm-word .use{font-family:var(--obs-serif);font-style:italic;font-size:16.5px!important}
+.alm-poem blockquote,.alm-pull{margin:10px 0 6px;padding:0 0 0 14px;border-left:2px solid var(--obs-gold-dim);font:italic var(--obs-display-weight) clamp(18px,1.6vw,22px)/1.45 var(--obs-serif);color:var(--obs-ivory)}
+.alm-poem blockquote p,.alm-pull p{margin:0!important;color:inherit!important;font:inherit!important}
+.alm-device{margin-top:10px;font-size:14px;color:var(--obs-text-2)}
+.alm-device summary{cursor:pointer;color:var(--obs-gold-2);font-weight:600}
+.alm-spot{margin-top:10px!important;padding:9px 12px;border-radius:10px;background:var(--obs-accent-bg);font-size:14px!important;color:var(--obs-ivory)!important}
+.alm-why{margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--obs-gold) 9%,transparent);border:1px solid color-mix(in srgb,var(--obs-gold) 22%,transparent)}
+.alm-why p{margin:4px 0 0;font-size:14px!important;color:var(--obs-text-2)}
+.alm-card-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
 .alm-tag{display:inline-block;margin-top:10px;padding:3px 9px;border-radius:999px;background:var(--obs-accent-bg);color:var(--obs-gold-2);font:600 11px/1.4 var(--obs-label);letter-spacing:.08em;text-transform:uppercase}
-.alm-daily a.obs-card .go{display:block;margin-top:10px;font-size:13px;color:var(--obs-gold-2)}
+.alm a.go{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--obs-gold-2);text-decoration:none}
+.alm a.go:hover{text-decoration:underline}
+.alm a.go.muted{color:var(--obs-peri)}
+.alm-card-links a.go{margin-top:0}
+
+/* Eight languages */
+.alm-langs-wrap{margin-top:12px}
+.alm-lang-head{margin:0 0 10px;font:var(--obs-display-weight) 22px/1.2 var(--obs-serif);color:var(--obs-ivory)}
+.alm-lang-head b{font-weight:500;color:var(--obs-gold-2)}
+.alm-lang-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.alm-lang-tile{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--obs-line-2);border-radius:10px;background:color-mix(in srgb,var(--obs-glass-2) 70%,transparent);text-decoration:none;color:var(--obs-ivory)}
+.alm-lang-tile:hover{border-color:var(--obs-gold)}
+.alm-lang-name{font:600 10.5px/1.3 var(--obs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--obs-peri)}
+.alm-lang-word{font:500 19px/1.25 var(--obs-serif);color:var(--obs-ivory)}
+.alm-lang-rom{font:italic 12.5px/1.3 var(--obs-sans);color:var(--obs-text-2)}
+.alm-lang-num{margin:12px 0 0;font-size:13.5px;line-height:1.7;color:var(--obs-text-2)}
+.alm-lang-num b{color:var(--obs-ivory);font-weight:600}
+.alm-lang-num i{color:var(--obs-peri)}
+
+/* On this day & Mantra / reflection */
+.alm-otd{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.alm-otd li{padding-bottom:8px;border-bottom:1px solid var(--obs-line);font-size:14.5px;line-height:1.5;color:var(--obs-text-2)}
+.alm-otd li:last-child{border-bottom:0;padding-bottom:0}
+.alm-otd b{font:600 16px var(--obs-serif);color:var(--obs-gold-2);margin-right:4px}
+.alm-mantra-text{margin:8px 0 0!important;font:var(--obs-display-weight) 20px/1.4 var(--obs-serif)!important;color:var(--obs-ivory)!important}
+.alm-evening-return{margin-top:10px!important;padding-top:10px;border-top:1px dashed var(--obs-line-2);font:italic 15px/1.45 var(--obs-serif)!important;color:var(--obs-peri)!important}
+.alm-sat-btn{margin-top:12px}
+.alm-sat-btn:disabled{opacity:.65;cursor:default}
 
 /* Sky */
 .alm-moon{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;padding:16px 18px}
@@ -107,7 +161,7 @@
 .alm-stats b{color:var(--obs-ivory);font-weight:600}
 .alm-locate{margin-top:14px}
 
-/* Practice: two panels under the place facts. The globe stays in view beside them (it turns to each quiz country). */
+/* Practice: two panels under the place facts */
 #place .alm-row{align-items:start}
 #place .alm-vis{position:sticky;top:calc(var(--obs-nav-h) + 4vh)}
 .alm-practice-head{margin:34px 0 14px}
@@ -172,22 +226,27 @@
   .alm-tabs button[aria-selected=true] i{width:22px;border-radius:3px;background:var(--obs-gold)}
   .alm-pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
   .alm-pages::-webkit-scrollbar{display:none}
-  .alm-sec{flex:0 0 100%;min-height:0;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;justify-content:flex-start;padding:14px 16px 28px;gap:18px;border:0!important}
+  .alm-sec{flex:0 0 100%;min-height:0;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;justify-content:flex-start;padding:14px 16px 28px;gap:16px;border:0!important}
   .alm-row{grid-template-columns:1fr;gap:12px}
   .alm-sec.flip .alm-row .alm-vis{order:0}
   .alm-vis{max-height:none;width:min(86%,380px)}
   .alm-words h2{font-size:28px;margin:8px 0}
+  .alm-hero{padding:18px 18px 18px}
+  .alm-hero h2{font-size:23px}
+  .alm-fold>summary{padding:12px 15px}
+  .alm-fold-text strong{font-size:18px}
+  .alm-fold-body{padding:2px 14px 14px}
   .alm-daily{grid-template-columns:1fr}
   .alm-daily .wide{grid-column:auto}
+  .alm-lang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .alm-two{grid-template-columns:1fr}
   .alm-sun{grid-template-columns:1fr 1fr}
   .alm-moon{grid-template-columns:90px 1fr;gap:12px}
   .alm-moon canvas{width:90px;height:90px}
   .alm-opts{grid-template-columns:1fr}
-  .alm a.go{display:inline-block!important;padding:10px 0}
-  /* The globe stays pinned at the top of the Place page while the practice scrolls under it. */
+  .alm a.go{display:inline-block!important;padding:8px 0}
   #place .alm-vis{position:sticky;top:-14px;z-index:3;width:calc(100% + 32px);margin:-14px -16px 0;height:34vh;aspect-ratio:auto;padding:6px 0 26px;
     background:var(--obs-navy);border-bottom:1px solid color-mix(in srgb,var(--obs-gold) 22%,transparent);box-shadow:0 10px 16px -12px #0008}
   #place .alm-vis figcaption{bottom:6px}
 }
-@media(prefers-reduced-motion:reduce){.alm-rail a span,.alm-tabs button i{transition:none}}
+@media(prefers-reduced-motion:reduce){.alm-rail a span,.alm-tabs button i,.alm-fold-chev{transition:none}}

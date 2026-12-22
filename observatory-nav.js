@@ -1,5 +1,5 @@
 // LULL shared navigation and themes. One bar on every page: the LULL mark, Home, Stations,
-// Learn, Today and Profile, today's date with the current study streak, and the theme picker.
+// Learn and Profile, today's date with any active study streak, and the theme picker.
 // On a phone the links become a bottom tab bar.
 //
 // Themes: each entry in THEMES names a folder of art (globe.webp, figure.webp, icons/*.png, cut
@@ -34,7 +34,6 @@
     ['home', 'Home', 'home.html', 'nav-home'],
     ['stations', 'Stations', 'stations.html', 'nav-stations'],
     ['learn', 'Learn', 'learn.html', 'idioms'],
-    ['today', 'Today', 'today.html', 'astronomy'],
     ['profile', 'Profile', 'profile.html', 'nav-profile']
   ];
   const file = location.pathname.split('/').pop() || 'index.html';
@@ -107,12 +106,12 @@
     return wrap;
   }
 
-  const current = { 'home.html': 'home', 'stations.html': 'stations', 'index.html': 'stations', 'learn.html': 'learn', 'today.html': 'today', 'profile.html': 'profile' }[file] || '';
+  const current = { 'home.html': 'home', 'stations.html': 'stations', 'index.html': 'stations', 'learn.html': 'learn', 'profile.html': 'profile' }[file] || '';
 
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   function studyDays() {
     const days = new Set();
-    for (const key of ['lull.profile', 'lull.learn']) {
+    for (const key of ['lull.profile', 'lull.learn', 'lull.today']) {
       try { const v = JSON.parse(localStorage.getItem(key) || '{}'); if (Array.isArray(v.days)) v.days.forEach(d => typeof d === 'string' && days.add(d)); } catch {}
     }
     return days;
@@ -153,7 +152,6 @@
     if (!document.querySelector('.obs-sky')) { const sky = document.createElement('div'); sky.className = 'obs-sky'; sky.setAttribute('aria-hidden', 'true'); document.body.prepend(sky); }
     document.body.prepend(nav);
     if (file === 'learn.html') document.body.classList.add('obs-learn');
-    if (file === 'today.html') document.body.classList.add('obs-today');
     if (!document.querySelector('meta[name=theme-color]')) { const m = document.createElement('meta'); m.name = 'theme-color'; document.head.append(m); }
     applyArt();
     // The station bar and page pictures can arrive after the bar is built.

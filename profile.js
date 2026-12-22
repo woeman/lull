@@ -123,7 +123,7 @@ globalThis.lullProfile=(()=>{
   function go(kind,id){deck?.open?.[kind]?.(id);}
 
   function render(body,close){
-    p=read();if(saveTimer)save();
+    if(saveTimer)save();p=read();
     const t=deck?.totals?.()||{},cases=deck?.cases?.()||[],filedCount=cases.filter(c=>c.filed).length;
     body.classList.add('profile-page');
 
