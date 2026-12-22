@@ -1651,7 +1651,8 @@ Each quotation was copied from the Project Gutenberg plain text, with line wraps
 - Project Gutenberg eBook 1232. https://www.gutenberg.org/ebooks/1232
 - Why this line: A clean excerpt from the answer to whether it is better to be loved or feared.
 
-### “The problem of the twentieth century is the problem of the color-line,—the relation of the darker to the lighter races of men in Asia and Africa, in America and the islands of the sea.”
-- W. E. B. Du Bois, The Souls of Black Folk (1903).
-- Project Gutenberg eBook 408. https://www.gutenberg.org/ebooks/408
-- Why this line: He names the colour line as the century's central problem. The quotation keeps the spelling and dash of the Gutenberg text.
+### “If all Men are born Free, how is it that all Women are born Slaves?”
+- Mary Astell, Some Reflections Upon Marriage, fourth edition (1730). Astell died in 1731.
+- Project Gutenberg eBook 61143. https://www.gutenberg.org/ebooks/61143
+- The opened plain text reads: If _all Men are born Free_, how is it that all Women are born Slaves? The underscores mark italics. https://www.gutenberg.org/files/61143/61143-0.txt
+- Why this line: She asks how a claim that men are born free can stand beside the subjection of women. The quotation keeps the capitalisation of the Gutenberg text.

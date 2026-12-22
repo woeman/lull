@@ -161,7 +161,7 @@ quotes: [
   { text: "Achilles’ wrath, to Greece the direful spring", who: "Homer", where: "the Iliad, translated by Alexander Pope", why: "Pope's first line names the anger that drives the poem." },
   { text: "Nothing is so painful to the human mind as a great and sudden change.", who: "Mary Shelley", where: "Frankenstein (1818)", why: "Victor says a sudden change can undo a mind more than a slow loss." },
   { text: "It may be answered that one should wish to be both, but, because it is difficult to unite them in one person, it is much safer to be feared than loved, when, of the two, either must be dispensed with.", who: "Niccolò Machiavelli, translated by W. K. Marriott", where: "The Prince (1532)", why: "He treats love and fear as political tools, and prefers the one a ruler can control." },
-  { text: "The problem of the twentieth century is the problem of the color-line,—the relation of the darker to the lighter races of men in Asia and Africa, in America and the islands of the sea.", who: "W. E. B. Du Bois", where: "The Souls of Black Folk (1903)", why: "He names the colour line as the century's central problem, across several continents." }
+  { text: "If all Men are born Free, how is it that all Women are born Slaves?", who: "Mary Astell", where: "Some Reflections Upon Marriage (1730)", why: "She asks how a claim that men are born free can stand beside the subjection of women." }
 ],
 
 mantras: [
