@@ -424,6 +424,36 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Britannica Kids, “Banana Massacre”: Ciénaga, 6 December 1928; death estimates from fewer than 50 to more than 1,000. https://kids.britannica.com/scholars/article/Banana-Massacre/637596
 - LULL Literature station: Pop-up books, One Hundred Years of Solitude. Used only for the `see` line.
 
+## mythology-4 Country that still holds a story
+
+- AIATSIS, “Languages alive”: ancestral beings shaped landforms, plants, animals, people and laws. “The Marlaloo Songline”: songlines link people and places; only the right people speak for Country.
+- National Museum of Australia, Papunya background: the Dreaming is past and present; ancestral actions made hills, rivers and lakes. Britannica Kids, “The Dreaming”: beings remain spiritually alive; places of their acts became sacred.
+- LULL Mythology station: Great myths, The Dreaming. Used only for the `see` line.
+
+## mythology-5 A hook dropped into deep water
+
+- Britannica Kids, “myth”: Maui brought islands from the sea, captured the sun, lifted the sky and gave fire. Haleakalā: the demigod imprisoned the sun to lengthen the day.
+- Te Ara, “Māui”: North Island fished up; South Island as Te Waka-a-Māui. Te Ara 1966, “Snaring the Sun”: brothers snare the sun so it moves more slowly.
+- LULL Mythology station: Great myths, Māui. Used only for the `see` line.
+
+## mythology-6 A spider who wanted the stories
+
+- UNESCO, “Working towards an African renaissance”: Anansi, Nyame, python, leopard, fairy and hornets; name from the Akan word for spider.
+- Christopher Vecsey, “The Exception Who Proves the Rules”, Journal of Religion in Africa, 1981: Ananse, Nyame, python, leopard and hornets; stories called anansesem. Jamaica Information Service: Anancy stories came from Akan culture with enslaved people.
+- LULL Mythology station: Great myths, Anansi the spider. Used only for the `see` line.
+
+## mythology-7 A cave door and a sudden laugh
+
+- Britannica Kids, “Amaterasu” and “Japanese mythology”: cave, darkness, mirror, dance and laughter; Kojiki compiled in 712; Ise and the holy mirror.
+- Kokugakuin University, Masahiro Taniguchi: Susanoo’s violence; mirror; Amaterasu drawn out; eclipse and winter-solstice readings. Ise Jingū: Naiku dedicated to Amaterasu; Holy Mirror.
+- LULL Mythology station: Gods and goddesses, Amaterasu. Used only for the `see` line.
+
+## mythology-8 Seven gates, and something left behind
+
+- World History Encyclopedia, “The Descent of Inanna”: seven gates; regalia removed; Ereshkigal; Dumuzi taken. Britannica Kids, “hell”: seven gates; Inanna later called Ishtar.
+- Oxford ETCSL, “Inana’s descent”: seven gates; Dumuzid given as substitute; sister’s half-year share.
+- LULL Mythology station: Great myths, Inanna’s descent. Used only for the `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel

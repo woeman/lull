@@ -1751,7 +1751,72 @@ check:[
 ['Which is the oldest great story we have?','The Epic of Gilgamesh',['The Odyssey','The Ramayana','Beowulf'],'From ancient Mesopotamia.'],
 ['How did Theseus find his way out of the Labyrinth?','With a thread from Ariadne',['By following the stars','With a map from Daedalus','On a flying horse'],'He killed the Minotaur first.'],
 ['In Greek myth, why is there winter?','Demeter grieves while Persephone is in the underworld',['Zeus is angry','The sun god rests','Poseidon floods the land'],'Persephone ate pomegranate seeds there.'],
-['Anansi the spider comes from the stories of…','West Africa',['Japan','Scandinavia','Mexico'],'The Akan people of Ghana.']]}],
+['Anansi the spider comes from the stories of…','West Africa',['Japan','Scandinavia','Mexico'],'The Akan people of Ghana.']]},
+{id:'mythology-4',title:'Country that still holds a story',see:'In Mythology & Religion, open Great myths and tap The Dreaming.',steps:[
+['A hill that is more than scenery','In many Aboriginal traditions, a hill, waterhole or river is not empty landscape. Ancestral beings shaped those places, and their presence is still understood to be there.'],
+['Not one story for the whole continent','The Dreaming is an English name for this. Each language has its own word. There is no single Dreaming story, because Aboriginal peoples belong to many nations, each with its own law.'],
+['Journeys that left a map','During the Dreaming, ancestral beings travelled, and their actions made landforms, plants, animals and people. They also set down laws for living. The journeys can still be traced as songlines.'],
+['Songs that carry a route','Songlines link places across Country. Singing them can hold directions, water and obligations. Only the right people may speak for a particular Country or tell a restricted story.'],
+['A place that asks for care','Next time a lookout or a waterhole is treated as just a view, remember that for Traditional Owners it may be a living place. Asking who speaks for that Country is part of respect.']
+],
+check:[
+['What did ancestral beings do in the Dreaming?','They shaped the land and set down laws for living',['They wrote the first Australian laws in English','They arrived with the first European ships','They lived only in the sky, never on the land'],'Their presence is still understood to be in Country.'],
+['Why is there no single Dreaming story?','Aboriginal peoples belong to many nations, each with its own law',['Every community tells the same written book','The stories were all collected in one song','Only one language group kept the tradition'],'The Dreaming is an English name for many traditions.'],
+['What is a songline?','A route across Country held in song and story',['A modern highway between capital cities','A written map kept only in museums','A song with no link to any place'],'Songlines can carry directions, water and obligations.'],
+['Who may speak for a particular Country?','The people with the right to speak for that Country',['Anyone who has visited the place once','Any museum that displays a painting of it','The first person to write the story down'],'Some knowledge is restricted, not public.']
+]},
+{id:'mythology-5',title:'A hook dropped into deep water',see:'In Mythology & Religion, open Great myths and tap Māui.',steps:[
+['Brothers in a canoe, and a line gone tight','In many Polynesian tellings, Māui goes fishing with reluctant brothers. The line jerks, the canoe lurches, and what rises is not an ordinary catch but land.'],
+['A trickster who finishes the world','Māui is a culture hero across Polynesia. Stories say he brought islands up from the sea, captured the sun, lifted the sky and gave people fire. Tellings differ from island to island.'],
+['A fish that is still called land','In Māori tradition, Māui fished up the North Island. The South Island is often called Te Waka-a-Māui, Māui’s canoe. Other Māori communities keep different details of that voyage.'],
+['A sun that moved too fast','Another well-known story says the days were too short. Māui and his brothers snared the sun and slowed it, so people had longer days for work. Hawaiian tradition places a sun-snaring at Haleakalā.'],
+['Names that still sit on the map','If you see Te Waka-a-Māui used for the South Island, that name is the canoe from the fishing story. The land is being remembered as something hauled up, not only as geography.']
+],
+check:[
+['Who is Māui in Polynesian tradition?','A trickster culture hero known across the Pacific',['A king of ancient Japan','A Greek god of the sea','A sky god of the Akan'],'Stories about him differ from island to island.'],
+['What does Māui fish up in Māori tradition?','The North Island of New Zealand',['The Hawaiian island of Maui only','Australia','A golden fleece'],'Te Ara records the South Island as Māui’s canoe.'],
+['Why does Māui snare the sun?','So the days would last longer',['So night would never end','So the sea would freeze','So fire would disappear'],'In the story the sun had been moving too fast.'],
+['What does Te Waka-a-Māui mean?','Māui’s canoe',['Māui’s fishing hook','The house of the sun','The lifted sky'],'Te Ara uses it for the South Island.']
+]},
+{id:'mythology-6',title:'A spider who wanted the stories',see:'In Mythology & Religion, open Great myths and tap Anansi the spider.',steps:[
+['A small spider at the sky god’s door','Anansi, also called Ananse, is a spider trickster of the Akan peoples. In a famous tale he asks Nyame, the sky god, for the stories the god is keeping.'],
+['Tasks that look impossible','Nyame will not simply hand the stories over. Anansi is set hard captures. Versions differ, but a python, a leopard and hornets appear again and again. He wins by tricks, not strength.'],
+['Stories that change their name','When Anansi succeeds, the tales are no longer only the sky god’s. Akan speakers call such stories anansesem, spider stories. Anansi’s own name comes from the Akan word for spider.'],
+['A passenger on a forced voyage','Enslaved Akan people carried Anansi stories across the Atlantic. In Jamaica the spider is often called Anancy, and the tales were told at night in households after slavery as well.'],
+['Cunning kept as a kind of memory','Anancy stories still turn up in Jamaican storytelling. They kept a West African habit of teaching by a trickster’s mistakes, long after the voyage that carried them.']
+],
+check:[
+['Who is Anansi?','A spider trickster of Akan tradition',['A sun goddess of Japan','A Sumerian queen of heaven','A Māori canoe ancestor'],'His name is linked to the Akan word for spider.'],
+['Who holds the stories Anansi wants?','Nyame, the sky god',['Amaterasu','Inanna','Māui'],'Anansi wins them by completing hard tasks.'],
+['What are anansesem?','Spider stories in Akan tradition',['Sacred songs of the Dreaming','Japanese cave rituals','Sumerian clay tablets'],'After Anansi’s bargain, the tales take his name.'],
+['How did Anansi stories reach Jamaica?','Enslaved Akan people carried them across the Atlantic',['Japanese traders brought them in the 1600s','They were invented in London theatres','Māori voyagers left them there'],'In Jamaica the spider is often called Anancy.']
+]},
+{id:'mythology-7',title:'A cave door and a sudden laugh',see:'In Mythology & Religion, open Gods and goddesses and tap Amaterasu.',steps:[
+['Heaven gone dark','Amaterasu, the sun goddess, shuts herself in a rock cave. The Kojiki, compiled in 712, tells how the world then falls dark after the violence of her brother Susanoo.'],
+['Gods who try noise and light','The other gods gather outside. They hang a mirror and jewels, set birds crowing, and watch Ame no Uzume dance. The crowd laughs, and the racket reaches the goddess inside.'],
+['A face in the mirror','Curious, Amaterasu opens the door a little and sees a brilliant figure in the mirror. She is drawn out, a strong god pulls her clear, and a sacred rope stops her hiding again.'],
+['Light returns, and a shrine remains','With her return, the darkness lifts. Her chief shrine is Ise Jingū, where a holy mirror is kept as her symbol. The imperial family traces its descent to her.'],
+['Why a mirror can stand for the sun','The mirror in the cave story is not only a trick. At Ise it still stands for Amaterasu herself. Scholars also read the hiding as a story about eclipse or the shortest days of winter.']
+],
+check:[
+['Why does Amaterasu hide in a cave?','Because of her brother Susanoo’s violence',['Because Māui has snared the sun','Because Inanna has taken her jewels','Because the sky god has stolen her stories'],'The Kojiki places the story after Susanoo’s offences.'],
+['What helps lure Amaterasu out?','A mirror, and the laughter of the other kami',['A fishing hook and a canoe','A python, a leopard and hornets','Seven locked gates'],'She is curious about the noise and the bright figure.'],
+['Where is Amaterasu’s chief shrine?','Ise Jingū',['The Grand Shrine of Izumo only','A cave on Mount Fuji','A temple in Kyoto’s palace'],'A holy mirror there is her symbol.'],
+['When was the Kojiki compiled?','712',['512','1010','1605'],'It is one of Japan’s earliest written collections of these myths.']
+]},
+{id:'mythology-8',title:'Seven gates, and something left behind',see:'In Mythology & Religion, open Great myths and tap Inanna’s descent.',steps:[
+['A queen dressed for a dangerous visit','Inanna, queen of heaven, goes down to the underworld. She wears her crown, beads and other signs of power, and she means to enter her sister Ereshkigal’s realm.'],
+['One gate, one thing removed','At each of seven gates a piece of her finery is taken. By the last gate none of her splendour remains. The poem treats this stripping as the law of that place.'],
+['Held below, then brought back','Ereshkigal keeps Inanna among the dead. Helpers later revive her. In the Sumerian telling she cannot simply walk out: someone must remain in her place.'],
+['A substitute who did not choose the journey','Inanna’s husband Dumuzi is taken. His sister shares the term, so each spends part of the year below. The story survives on clay tablets from ancient Sumer.'],
+['A story older than many later hells','The same goddess was later called Ishtar. Readers still meet the descent because it is among the oldest written journeys to the land of the dead, and it refuses a free return.']
+],
+check:[
+['Who is Inanna in this story?','The Sumerian queen of heaven',['The Japanese sun goddess','An Akan spider trickster','The Māori fisher of islands'],'She is later identified with Ishtar.'],
+['What happens at each of the seven gates?','A piece of Inanna’s regalia is removed',['She is given a new crown','The gates stay shut for ever','Her sister returns her jewels'],'By the last gate she is powerless.'],
+['Who rules the underworld Inanna enters?','Ereshkigal',['Nyame','Susanoo','Ame no Uzume'],'Ereshkigal is Inanna’s sister.'],
+['What must happen before Inanna can leave?','Someone must remain in the underworld in her place',['She must fish an island from the sea','She must give the stories back to Nyame','She must hide in a cave until dawn'],'Dumuzi is taken, and his sister shares the term.']
+]}],
 more:[
 ['How many pillars of Islam are there?','Five',['Three','Seven','Ten'],'Faith, prayer, giving, fasting and pilgrimage.'],
 ['What are the Four Noble Truths part of?','Buddhism',['Hinduism','Jainism','Taoism'],'Taught by the Buddha.'],
