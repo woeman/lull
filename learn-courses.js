@@ -1025,9 +1025,9 @@ check:[
 ['A spice on a modern shelf','Cinnamon, pepper and silk still arrive after long journeys, now by container ship. The old routes explain why a kitchen cupboard can hold flavours that once crossed deserts and monsoon seas.']
 ],
 check:[
-['What was the Silk Road?','A chain of caravan routes linking China with lands to the west',['A single paved highway built by the Roman Empire','A sea route that used only the Atlantic Ocean','A railway opened under the Mongol Empire'],'It was a network of tracks, not one continuous road.'],
-['How did most Silk Road goods travel?','They changed hands among middlemen at towns and oases',['One merchant carried each load from China to Rome','They moved only by river boat inside China','They were flown between imperial capitals'],'Few people crossed the whole route themselves.'],
-['What helped Indian Ocean sailors make return voyages?','Monsoon winds that reverse with the season',['Ice that closed the sea for half the year','A canal cut between Africa and India','Silk Road camels that swam beside the ships'],'Ships could sail out on one wind and home on the opposite wind.'],
+['What was the Silk Road?','A chain of caravan routes linking China with lands to the west',['A single paved highway built by the Roman Empire','A sea route that used only the Atlantic Ocean','One continuous road that merchants travelled from end to end'],'It was a network of tracks, not one continuous road.'],
+['How did most Silk Road goods travel?','They changed hands among middlemen at towns and oases',['One merchant carried each load from China to Rome','They moved only by river boat inside China','Camel trains crossed the whole route without stopping to trade'],'Few people crossed the whole route themselves.'],
+['What helped Indian Ocean sailors make return voyages?','Monsoon winds that reverse with the season',['Ice that closed the sea for half the year','A canal cut between Africa and India','Steady winds that blew the same way all year'],'Ships could sail out on one wind and home on the opposite wind.'],
 ['What besides goods moved along these routes?','Ideas, faiths and sometimes disease',['Only silk, with no other cargo at all','Only gold heading east from Rome','Only maps drawn by European printers'],'Buddhism, for example, spread from India into China along these links.']
 ]},
 {id:'history-5',title:'Gold, salt and a city of books',see:'In History, open Timeline of empires and tap the Mali Empire.',steps:[
@@ -1408,7 +1408,7 @@ check:[
 ['A point named before the sails','Bennelong Point is named for Bennelong, an Aboriginal man who acted as a go-between in the early years of British settlement. The shells sit on a place that still remembers him.']
 ],
 check:[
-['Where does the Sydney Opera House stand?','On Bennelong Point, on Sydney Harbour',['On the Blue Mountains','Beside Uluru','On the Great Barrier Reef'],'It is just east of the Sydney Harbour Bridge.'],
+['Where does the Sydney Opera House stand?','On Bennelong Point, on Sydney Harbour',['On the western shore of Sydney Harbour','On the northern headland opposite the city','Beside Circular Quay, west of the Harbour Bridge'],'It is just east of the Sydney Harbour Bridge.'],
 ['Who designed the Opera House?','Jørn Utzon',['Gustave Eiffel','Frank Lloyd Wright','Joan Sutherland'],'He won the competition in 1957.'],
 ['When was the Opera House completed?','1973',['1957','1966','2007'],'Utzon had resigned in 1966, and others finished the work.'],
 ['What are the famous roof shells made of?','Tiled precast concrete',['Stretched white canvas','Solid marble blocks','Sheets of plain glass only'],'From the harbour they look like sails.']
