@@ -1,4 +1,4 @@
-// Shared Who's who library, card progress (lull.today), Cedent daily story loader,
+// Shared Who's who library, card progress (lull.today), daily story loader,
 // card detail sheet and constellation sky — shared across Home, Learn and Profile.
 // Keeps the exact card IDs (norm, ph:, ec:, po:, pi:, lw:) and lull.today v2 save format
 // so everyone's existing progress carries over untouched.
@@ -170,10 +170,90 @@
   const ROTATE = ['Liberalism', 'Libertarianism', 'Conservatism', 'Social democracy', 'Socialism', 'Populism', 'Nationalism', 'Neoliberalism', 'Green politics', 'Rule of law', 'Social contract', 'Tyranny of the majority'];
   const reading = v => Array.isArray(v) ? v.join(' ') : (v || '');
 
+  const sydneyISO = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const daysApart = (fromISO, toISO) => Math.round((new Date(toISO + 'T12:00:00') - new Date(fromISO + 'T12:00:00')) / 864e5);
+  const storyKicker = day => {
+    if (!day || day.offline) return 'Offline · the library still works';
+    const date = day.dateISO ? new Date(day.dateISO + 'T12:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    const stale = day.dateISO && daysApart(day.dateISO, sydneyISO()) > 2;
+    if (day.kind === 'daily') return (stale ? 'From' : "Today's story") + (date ? ' · ' + date : '');
+    return (stale ? 'From' : "Today's story") + (day.no ? ' · Cedent ' + day.no : '') + (stale && date ? ' · ' + date : '');
+  };
+  function rememberDay(day) {
+    try { const days = JSON.parse(localStorage.getItem(DAYS_KEY) || '{}'); days[day.edition] = day; const keep = Object.keys(days).sort().slice(-30); localStorage.setItem(DAYS_KEY, JSON.stringify(Object.fromEntries(keep.map(k => [k, days[k]])))); } catch {}
+  }
+  function picksFromFrameworks(fw, text, turn, pick = {}) {
+    const why = pick.why || {};
+    const byTopic = list => (list.find(([re]) => re.test(text)) || [])[1];
+    const focus = fw.prism?.focus;
+    const econName = pick.economist || PRISM[focus] || byTopic(ECON_TOPICS) || ECON_ROTATE[turn % ECON_ROTATE.length];
+    const econShort = Object.keys(PRISM).find(k => PRISM[k] === econName || norm(econName).endsWith(norm(k)));
+    const card = econShort && fw.prism?.cards?.[econShort];
+    const economist = { name: econName, why: why[econName] || reading(fw.prism?.positions?.[econShort]) || fw.prism?.summary || '', verdict: card ? card.verdict : '', watch: card ? card.watch : '', lens: 'prism' };
+    let thinkers = [];
+    if (pick.philosophers?.length) thinkers = pick.philosophers.map(n => ({ name: n, why: why[n] || '' }));
+    else {
+      const w = fw.ethos?.weights || {}; const top = Object.keys(w).sort((a, b) => w[b] - w[a])[0];
+      if (top) thinkers = [{ name: ETHOS[top], why: ETHOS_LINE[top] + ' ' + reading(fw.ethos?.positions?.[top]), lens: 'ethos' }];
+      else thinkers = [{ name: byTopic(THINK_TOPICS) || THINK_ROTATE[turn % THINK_ROTATE.length], why: '' }];
+    }
+    let pol = pick.politics;
+    if (!pol) for (const [re, name] of TOPIC_IDEAS) if (re.test(text)) { pol = name; break; }
+    if (!pol) pol = ROTATE[turn % ROTATE.length];
+    const politics = { name: pol, why: why[pol] || (fw.spectrum?.summary ? 'Across the spectrum today: ' + fw.spectrum.summary : ''), lens: 'spectrum' };
+    let thread = pick.thread;
+    if (!thread) {
+      thread = [];
+      const seen = new Set();
+      for (const [re, link] of X.links || []) { if (re.test(text) && !seen.has(link.title)) { seen.add(link.title); thread.push(link); } if (thread.length >= 3) break; }
+    }
+    return { economist, thinkers, politics, thread };
+  }
+  function mixedEditions(cedentEditions, dailyDays) {
+    const list = [
+      ...cedentEditions.map(e => ({ id: e.id, no: e.no, dateISO: e.dateISO, kind: 'cedent' })),
+      ...dailyDays.map(d => ({ id: 'daily-' + d.dateISO, dateISO: d.dateISO, kind: 'daily', title: d.title }))
+    ];
+    list.sort((a, b) => (a.dateISO || '').localeCompare(b.dateISO || '') || (a.kind === b.kind ? 0 : a.kind === 'daily' ? 1 : -1));
+    return list;
+  }
+
   async function buildDay(editionId) {
-    const [index, picksFile, desk] = await Promise.all([getJSON('data/cedent/index.json'), getLocal('today-picks.json'), getJSON('data/news/desk.json').catch(() => null)]);
+    const dailyIndex = await getLocal('data/daily/index.json');
+    const dailyDays = (dailyIndex?.days || []).slice().sort((a, b) => (a.dateISO || '').localeCompare(b.dateISO || ''));
+    let index = { editions: [] }, picksFile = null, desk = null, cedentOk = true;
+    try {
+      [index, picksFile, desk] = await Promise.all([getJSON('data/cedent/index.json'), getLocal('today-picks.json'), getJSON('data/news/desk.json').catch(() => null)]);
+    } catch (e) {
+      cedentOk = false;
+      if (!dailyDays.length) throw e;
+    }
     const editions = (index.editions || []).slice().sort((a, b) => (a.dateISO || '').localeCompare(b.dateISO || ''));
-    const ed = editions.find(e => e.id === editionId) || editions[editions.length - 1];
+    const mixed = mixedEditions(editions, dailyDays);
+    const chosen = (editionId && mixed.find(e => e.id === editionId)) || mixed[mixed.length - 1];
+    if (!chosen) throw new Error('No story is available');
+
+    if (chosen.kind === 'daily') {
+      const storyFile = await getLocal('data/daily/' + chosen.dateISO + '.json');
+      if (!storyFile?.title) {
+        if (cedentOk && editions.length) return buildDay(editions[editions.length - 1].id);
+        throw new Error('Daily story missing');
+      }
+      const fw = storyFile.frameworks || {};
+      const text = norm([storyFile.title, storyFile.summary, storyFile.reason, fw.spectrum?.summary].join(' '));
+      const turn = Math.abs([...'daily-' + chosen.dateISO].reduce((a, c) => a + c.charCodeAt(0), 0));
+      const picked = picksFromFrameworks(fw, text, turn);
+      const day = {
+        kind: 'daily', edition: chosen.id, no: '', date: storyFile.date || chosen.dateISO, dateISO: chosen.dateISO, lead: storyFile.title,
+        story: { id: chosen.id, title: storyFile.title, summary: storyFile.summary || '', reason: storyFile.reason || '', takeaway: storyFile.takeaway || fw.prism?.takeaway || '', source: storyFile.source || '', link: storyFile.link || '' },
+        hasFrameworks: !!fw.prism, picked: false, frameworks: fw, source: storyFile.source || '', link: storyFile.link || '',
+        ...picked, editions: mixed
+      };
+      rememberDay(day);
+      return day;
+    }
+
+    const ed = editions.find(e => e.id === chosen.id) || editions[editions.length - 1];
     let d = desk && desk.edition === ed.id ? desk : null;
     if (!d) d = await getJSON('data/news/desks/' + ed.id + '.json').catch(() => null);
     const pick = picksFile?.editions?.[ed.id] || {};
@@ -182,43 +262,16 @@
     const brief = (ed.briefings || [])[story ? story.brief : 0] || { title: ed.lead, summary: '', reason: '' };
     const fw = story?.frameworks || {};
     const text = norm([brief.title, brief.summary, brief.reason, ed.lead, fw.spectrum?.summary].join(' '));
-    const why = pick.why || {};
-
-    const focus = fw.prism?.focus;
     const turn = Math.abs([...ed.id].reduce((a, c) => a + c.charCodeAt(0), 0));
-    const byTopic = list => (list.find(([re]) => re.test(text)) || [])[1];
-    const econName = pick.economist || PRISM[focus] || byTopic(ECON_TOPICS) || ECON_ROTATE[turn % ECON_ROTATE.length];
-    const econShort = Object.keys(PRISM).find(k => PRISM[k] === econName || norm(econName).endsWith(norm(k)));
-    const card = econShort && fw.prism?.cards?.[econShort];
-    const economist = { name: econName, why: why[econName] || reading(fw.prism?.positions?.[econShort]) || fw.prism?.summary || '', verdict: card ? card.verdict : '', watch: card ? card.watch : '', lens: 'prism' };
-
-    let thinkers = [];
-    if (pick.philosophers?.length) thinkers = pick.philosophers.map(n => ({ name: n, why: why[n] || '' }));
-    else {
-      const w = fw.ethos?.weights || {}; const top = Object.keys(w).sort((a, b) => w[b] - w[a])[0];
-      if (top) thinkers = [{ name: ETHOS[top], why: ETHOS_LINE[top] + ' ' + reading(fw.ethos?.positions?.[top]), lens: 'ethos' }];
-      else thinkers = [{ name: byTopic(THINK_TOPICS) || THINK_ROTATE[turn % THINK_ROTATE.length], why: '' }];
-    }
-
-    let pol = pick.politics;
-    if (!pol) for (const [re, name] of TOPIC_IDEAS) if (re.test(text)) { pol = name; break; }
-    if (!pol) pol = ROTATE[turn % ROTATE.length];
-    const politics = { name: pol, why: why[pol] || (fw.spectrum?.summary ? 'Across the spectrum today: ' + fw.spectrum.summary : ''), lens: 'spectrum' };
-
-    let thread = pick.thread;
-    if (!thread) {
-      thread = [];
-      const seen = new Set();
-      for (const [re, link] of X.links || []) { if (re.test(text) && !seen.has(link.title)) { seen.add(link.title); thread.push(link); } if (thread.length >= 3) break; }
-    }
+    const picked = picksFromFrameworks(fw, text, turn, pick);
     const day = {
-      edition: ed.id, no: ed.no, date: ed.date, dateISO: ed.dateISO, lead: ed.lead,
+      kind: 'cedent', edition: ed.id, no: ed.no, date: ed.date, dateISO: ed.dateISO, lead: ed.lead,
       story: story ? { id: story.id, title: brief.title, summary: brief.summary, reason: brief.reason, takeaway: fw.prism?.takeaway || '' } : { id: '', title: brief.title || ed.lead, summary: brief.summary || '', reason: brief.reason || '', takeaway: '' },
-      hasFrameworks: !!story, picked: !!picksFile?.editions?.[ed.id],
-      economist, thinkers, politics, thread,
-      editions: editions.map(e => ({ id: e.id, no: e.no, dateISO: e.dateISO }))
+      hasFrameworks: !!story, picked: !!picksFile?.editions?.[ed.id], frameworks: fw,
+      ...picked,
+      editions: mixed.length ? mixed : editions.map(e => ({ id: e.id, no: e.no, dateISO: e.dateISO, kind: 'cedent' }))
     };
-    try { const days = JSON.parse(localStorage.getItem(DAYS_KEY) || '{}'); days[day.edition] = day; const keep = Object.keys(days).sort().slice(-14); localStorage.setItem(DAYS_KEY, JSON.stringify(Object.fromEntries(keep.map(k => [k, days[k]])))); } catch {}
+    rememberDay(day);
     return day;
   }
   function cachedDay(editionId) {
@@ -464,7 +517,7 @@
     items, byName, all, find, catLabel,
     norm, searchKey, esc, shuffle, isoDay, addDays, dayNum, pickOf,
     get store() { return store; }, reload, save, rec, feel, isKnown, status, due, answer, setConfidence, markDay,
-    buildDay, cachedDay, fallbackDay,
+    buildDay, cachedDay, fallbackDay, storyKicker, sydneyISO,
     question, todaysFive, themed,
     matches, nameMatches, medal, dots, confidence, constellation, openCard, closeCard
   };

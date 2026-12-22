@@ -250,8 +250,9 @@
     hero.innerHTML = '';
     if (hasStory) {
       const list = day.editions || [], at = list.findIndex(e => e.id === day.edition);
+      const kicker = L?.storyKicker ? L.storyKicker(day) : ("Today's story" + (day.no ? ' · Cedent ' + day.no : ''));
       const top = h('div', { class: 'alm-hero-top' },
-        h('span', { class: 'obs-kicker', text: "Today's story" + (day.no ? ' · Cedent ' + day.no : '') }));
+        h('span', { class: 'obs-kicker', text: kicker }));
       if (list.length > 1 && at >= 0) {
         const nav = h('div', { class: 'alm-ed-nav' },
           h('button', { type: 'button', 'aria-label': 'Earlier edition', disabled: at <= 0 || null, onclick: () => loadDay(list[at - 1].id), text: '‹' }),
@@ -262,11 +263,19 @@
       if (day.story.summary) hero.append(h('p', { class: 'alm-hero-sum', text: day.story.summary }));
       if (day.story.reason) hero.append(h('p', { class: 'alm-hero-reason', text: day.story.reason }));
       const actions = h('div', { class: 'alm-hero-links' });
-      if (day.edition && L?.PAPER) {
+      if (day.kind === 'daily' && day.link) {
+        actions.append(ext(day.link, 'Read the original' + (day.source ? ' · ' + day.source : ''), 'obs-btn'));
+        if (day.hasFrameworks) {
+          const lenses = h('button', { type: 'button', class: 'alm-text-link', text: 'All eight lenses' });
+          lenses.onclick = () => openLenses(day);
+          actions.append(lenses);
+        }
+      } else if (day.edition && L?.PAPER) {
         actions.append(ext(L.PAPER + '#news/cedent/' + encodeURIComponent(day.edition), 'Read Cedent ' + (day.no || '') + ' ↗', 'obs-btn'));
         if (day.story.id && day.hasFrameworks) actions.append(ext(L.PAPER + '#news/frameworks/' + encodeURIComponent(day.story.id) + '/prism', 'All eight lenses ↗', 'alm-text-link'));
       }
       if (actions.children.length) hero.append(actions);
+      if (day.kind === 'daily') hero.append(h('p', { class: 'alm-hero-credit', text: 'Summary written by AI from the linked report.' }));
       if ((day.thread && day.thread.length) || day.story.takeaway) {
         const sub = h('details', { class: 'alm-subfold' }, h('summary', { text: "Follow today's thread" }));
         const body = h('div', { class: 'alm-thread-list' });
@@ -484,6 +493,62 @@
       makeFold('fold-reflect', 'Mantra & reflection', reflectPreview, reflectGrid, { open: openFolds.has('fold-reflect') })
     );
   }
+
+  const LENS_ORDER = [
+    ['spectrum', 'Spectrum'], ['prism', 'Prism'], ['ethos', 'Ethos'], ['signal', 'Signal'],
+    ['macro', 'Macro'], ['geopol', 'Geopol'], ['game', 'Game'], ['behav', 'Behav']
+  ];
+  let lensDay = null, lensAt = 0, lensOpener = null;
+  function lensPanel() {
+    let back = document.querySelector('.alm-lens-back'), panel = document.querySelector('.alm-lens');
+    if (!back) {
+      back = h('div', { class: 'alm-lens-back', hidden: true });
+      back.addEventListener('click', closeLenses);
+      document.body.append(back);
+    }
+    if (!panel) {
+      panel = h('div', { class: 'alm-lens', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'alm-lens-title', hidden: true });
+      document.body.append(panel);
+    }
+    return { back, panel };
+  }
+  function readingOf(v) { return Array.isArray(v) ? v.join(' ') : (v || ''); }
+  function paintLenses() {
+    const { panel } = lensPanel();
+    const fw = lensDay?.frameworks || {};
+    const [id, name] = LENS_ORDER[lensAt];
+    const block = fw[id] || {};
+    panel.innerHTML = '';
+    const close = h('button', { type: 'button', class: 'alm-lens-close', 'aria-label': 'Close', text: '×' });
+    close.onclick = closeLenses;
+    panel.append(close, h('p', { class: 'obs-kicker', text: 'Lens ' + (lensAt + 1) + ' of 8' }), h('h2', { id: 'alm-lens-title', text: name }));
+    if (block.summary) panel.append(h('p', { class: 'alm-lens-sum', text: block.summary }));
+    const list = h('div', { class: 'alm-lens-list' });
+    for (const [key, text] of Object.entries(block.positions || {})) {
+      list.append(h('article', { class: 'alm-lens-pos' }, h('h3', { text: key }), h('p', { text: readingOf(text) })));
+    }
+    panel.append(list);
+    const nav = h('div', { class: 'alm-lens-nav' },
+      h('button', { type: 'button', class: 'obs-btn', text: 'Previous', disabled: lensAt <= 0 || null, onclick: () => { lensAt--; paintLenses(); } }),
+      h('button', { type: 'button', class: 'obs-btn', text: lensAt >= LENS_ORDER.length - 1 ? 'Done' : 'Next lens', onclick: () => { if (lensAt >= LENS_ORDER.length - 1) closeLenses(); else { lensAt++; paintLenses(); } } }));
+    panel.append(nav);
+  }
+  function openLenses(day) {
+    if (!day?.frameworks) return;
+    lensDay = day; lensAt = 0; lensOpener = document.activeElement;
+    const { back, panel } = lensPanel();
+    paintLenses();
+    back.hidden = false; panel.hidden = false;
+    panel.querySelector('.alm-lens-close')?.focus();
+  }
+  function closeLenses() {
+    const back = document.querySelector('.alm-lens-back'), panel = document.querySelector('.alm-lens');
+    if (!panel || panel.hidden) return;
+    back.hidden = true; panel.hidden = true; lensDay = null;
+    if (lensOpener && lensOpener.isConnected) lensOpener.focus({ preventScroll: true });
+    lensOpener = null;
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeLenses(); });
 
   async function loadDay(editionId) {
     const cached = L?.cachedDay(editionId);
