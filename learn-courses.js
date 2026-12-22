@@ -260,7 +260,72 @@ check:[
 ['In a covalent bond, atoms…','Share electrons',['Give away protons','Melt together','Swap nuclei'],'Sharing electrons holds the atoms together.'],
 ['What holds table salt together?','Ionic bonds',['Covalent bonds','Magnetism','Glue-like proteins'],'Sodium gives an electron to chlorine, and the two ions attract.'],
 ['In a chemical reaction, the total mass…','Stays the same',['Always goes up','Always goes down','Disappears'],'Atoms are rearranged, not created or destroyed.'],
-['How do we know what stars are made of?','From the coloured lines in their light',['By visiting them','From their size','From their age'],'Each element leaves its own pattern of lines in starlight.']]}],
+['How do we know what stars are made of?','From the coloured lines in their light',['By visiting them','From their size','From their age'],'Each element leaves its own pattern of lines in starlight.']]},
+{id:'chemistry-4',title:'Solids, liquids and gases',see:'In Chemistry, open the Periodic table, pick Iron, open Matter, and move Temperature.',steps:[
+['Ice, water and steam','Picture an ice cube in a glass, and steam above a hot kettle. Ice, liquid water and steam are three states of matter. A state is the form a substance takes, such as solid, liquid or gas, under the conditions around it.'],
+['How the particles sit','In a solid, particles sit close and vibrate in place, so the solid keeps its shape. In a liquid, particles stay close but slide past one another, so the liquid takes its container\'s shape. In a gas, particles are far apart and move freely.'],
+['Melting, boiling and back','Heating gives particles more energy, so they can overcome the attractions that hold them. At the melting point a solid becomes a liquid. At the boiling point a liquid becomes a gas. Cooling can reverse those changes: a gas condenses, and a liquid freezes.'],
+['Shape and volume','A solid keeps a definite shape and volume. A liquid keeps its volume but takes the shape of its container. A gas spreads to fill both the shape and the volume of its container. Those traits follow from how tightly the particles are held.'],
+['Why states of matter matter','Changes of state happen in weather, cooking and engines. Melting ice and boiling water are the same substance changing form. Knowing the state tells you how a material fills a space, and what heating or cooling can do to it.']
+],
+check:[
+['What is a state of matter?','The form a substance takes, such as solid, liquid or gas',['The colour of a metal','The name of an element','A type of chemical bond'],'A state describes whether matter is solid, liquid or gas under the conditions around it.'],
+['How do particles behave in a solid?','They sit close and vibrate in place',['They fly freely far apart','They leave the solid as steam at once','They have no fixed arrangement and flow'],'Solid particles are packed and mostly stay in place, so the solid keeps its shape.'],
+['What happens at the boiling point?','A liquid becomes a gas',['A gas becomes a solid','A solid becomes a liquid only','The particles stop moving'],'Boiling is the change from liquid to gas.'],
+['How does a gas fill its container?','It spreads to fill both the shape and the volume',['It keeps a fixed shape like a solid','It keeps a fixed volume but no shape','It turns into a liquid at once'],'Gas particles are far apart and move freely, so the gas takes the container.']
+]},
+{id:'chemistry-5',title:'Acids and bases',see:'In Chemistry, open the Bonding panel and turn Hydrogen chloride.',steps:[
+['A lemon and baking soda','Picture a cut lemon beside a spoon of baking soda. Lemon juice is an acid. Baking soda is a base. An acid can donate a hydrogen ion, a hydrogen atom that has lost its electron. A base can accept that hydrogen ion.'],
+['Sour taste and colour changes','Many acids taste sour. Lemon juice and vinegar are everyday acids. Acids and bases can also change the colour of certain dyes. A dye that changes colour this way is an indicator, a substance used to show whether a solution is acidic or basic.'],
+['The pH scale','The pH scale shows how acidic or basic a watery solution is. Pure water is neutral, with a pH of 7. Below that value a solution is acidic. Above it, the solution is basic. Those cut-offs are the usual ones at room temperature.'],
+['When an acid meets a base','An acid and a base can cancel each other\'s effects. That reaction is neutralisation, and it often makes a salt and water. Antacids are bases used this way: they neutralise excess acid in the stomach, which is why they can ease that burning feeling.'],
+['Why acids and bases matter','Acids and bases turn up in food, cleaning and the body. Lemon juice, vinegar and stomach acid are acids. Baking soda is a base. Knowing which is which helps you read a label and see why one substance can cancel the effect of another.']
+],
+check:[
+['What can an acid donate?','A hydrogen ion',['A whole metal atom','A neutron only','A molecule of oxygen'],'An acid can donate a hydrogen ion, which is a hydrogen atom that has lost its electron.'],
+['What does a pH of 7 mean for pure water?','The water is neutral',['The water is strongly acidic','The water is strongly basic','The water has frozen'],'Pure water is neutral, with a pH of 7.'],
+['What is neutralisation?','A reaction in which an acid and a base cancel each other\'s effects',['A metal melting into a liquid','A dye changing colour only','Sugar dissolving in coffee'],'Neutralisation often makes a salt and water.'],
+['What is an indicator?','A substance whose colour shows whether a solution is acidic or basic',['A metal that conducts electricity','A gas that fills a container','A type of rust'],'Indicators are dyes that change colour with acids and bases.']
+]},
+{id:'chemistry-6',title:'Metals',see:'In Chemistry, open the Periodic table and pick Iron or Copper.',steps:[
+['A coin and a nail','Picture a shiny copper coin or an iron nail. Metals are elements that are usually shiny and that conduct heat and electricity well. Copper and iron are familiar metals. Most metals are solid at room temperature, though mercury is a liquid.'],
+['Bend, hammer and draw','Many metals are malleable, which means they can be hammered or pressed into a new shape without shattering. Many are also ductile, which means they can be drawn out into wires. Those traits make metals useful for pots, sheets and cables.'],
+['Why metals conduct','In a metal, some outer electrons can move through the solid. Scientists describe this as a sea of electrons, a shared pool of electrons that are not tied to one atom. Moving electrons carry electric current and help carry heat.'],
+['When iron rusts','Iron rusts when it is exposed to oxygen and water. Rust is a new substance, so rusting is a chemical change. Rust flakes away and leaves fresh iron open to the air. A coat of paint can keep oxygen and water from reaching the metal.'],
+['Alloys, and why metals matter','An alloy is a solid mixture of a metal with other elements. Brass is copper mixed with zinc. Steel is mostly iron, with a little carbon. Metals and alloys build tools and wires, so protecting them from rust helps those objects last.']
+],
+check:[
+['What does malleable mean?','Able to be hammered into a new shape without shattering',['Able to dissolve in vinegar only','Unable to conduct heat','Always liquid at room temperature'],'Malleable metals can be pressed into shape, which is why they suit pots and sheets.'],
+['Why can metals conduct electricity?','Some outer electrons can move through the solid',['Metals contain no electrons','Only rust carries the current','The metal must first become a gas'],'Moving electrons carry electric current through the metal.'],
+['What does iron need in order to rust?','Oxygen and water',['Only dry air with no oxygen','Only pure nitrogen','Only sunlight with no air'],'Rust forms when iron is exposed to oxygen and water.'],
+['What is an alloy?','A solid mixture of a metal with other elements',['A pure gas','A kind of acid','A plant pigment'],'Brass and steel are alloys.']
+]},
+{id:'chemistry-7',title:'Carbon',see:'In Chemistry, open the Periodic table and pick Carbon. In Bonding, Methane shows carbon joined to hydrogen.',steps:[
+['A pencil mark','Picture the grey mark a pencil leaves on paper. That mark comes from graphite, a soft form of carbon. Carbon is a non-metal. Pure carbon also occurs as diamond, which is hard and clear when pure. Different forms of one element are allotropes.'],
+['Carbon can form many bonds','A carbon atom can form four strong bonds with other atoms. Those bonds let carbon build chains and rings. In methane, carbon is joined to hydrogen so that it has a full set of bonds. That habit helps carbon make many compounds.'],
+['Diamond and graphite','In diamond, each carbon atom is joined to neighbouring carbon atoms in a tight network, which makes diamond very hard. In graphite, carbon atoms form layers that can slide over one another, so graphite is soft. Graphite also conducts electricity.'],
+['Carbon in living things','Living things on Earth are built mostly from carbon compounds. Carbon\'s ability to bond in many patterns makes the variety of molecules inside cells possible. Hydrocarbons are compounds made only of carbon and hydrogen, and many of them are used as fuels.'],
+['Why carbon matters','Carbon shows up as pencil graphite, hard diamond, fuels and the molecules of life. Knowing how carbon bonds explains why one element can be soft enough to mark paper and hard enough to be a gem, and why living chemistry depends on it.']
+],
+check:[
+['What is graphite?','A soft form of carbon',['A liquid metal','A type of acid','A noble gas'],'Graphite is the soft form of carbon used in pencils.'],
+['How many strong bonds can a carbon atom form?','Four',['One','Two','Eight'],'Carbon can form four strong bonds, which lets it build chains and rings.'],
+['Why is diamond very hard?','Its carbon atoms are joined in a tight network',['Its layers slide over one another','It is a liquid at room temperature','It contains no carbon'],'The network of strong bonds holds diamond rigidly.'],
+['What are hydrocarbons?','Compounds made only of carbon and hydrogen',['Metals mixed with zinc','Acids with a pH of 7','Gases that never burn'],'Many hydrocarbons are used as fuels.']
+]},
+{id:'chemistry-8',title:'Chemistry in the kitchen',see:'In Chemistry, open the Bonding panel and turn Carbon dioxide, then Water.',steps:[
+['A pot and a rising dough','Picture a pot of water coming to the boil, and a lump of bread dough rising on the bench. A kitchen is full of changes in matter. A physical change alters form but not the substance. A chemical change makes one or more new substances.'],
+['Dissolving and melting','Stirring sugar into warm coffee is a physical change. The sugar is still sugar, only spread through the drink. Melting ice is also physical: the water can freeze again, because the substance itself has not become something new.'],
+['Cooking makes new substances','Cooking food causes chemical changes. Browning meat, for example, makes new substances, so the cooked food is not the same material you started with. Burning a match is another chemical change: the match and oxygen become new substances.'],
+['Bubbles that lift the dough','Baking soda is a base. When it meets an acid such as lemon juice in a batter, carbon dioxide gas forms and the batter rises. Yeast can also lift bread dough: it feeds on carbohydrates and releases carbon dioxide bubbles.'],
+['Why kitchen chemistry matters','Noticing which kitchen changes are physical and which are chemical helps you cook with more confidence. Boiling, dissolving, rising dough and cooking meat are chemistry you can see. The same ideas explain reactions far beyond the kitchen.']
+],
+check:[
+['What is a physical change?','A change of form that does not make a new substance',['A change that always makes rust','A change that always burns the food','A change that destroys every atom'],'Melting ice and dissolving sugar change form, not the substance.'],
+['Is stirring sugar into coffee a chemical change?','No, it is a physical change',['Yes, the sugar becomes a new element','Yes, the coffee becomes a metal','Yes, because the sugar disappears for ever'],'The sugar is still sugar, only spread through the drink.'],
+['What gas forms when baking soda meets an acid in a batter?','Carbon dioxide',['Oxygen only','Helium','Chlorine'],'The carbon dioxide bubbles make the batter rise.'],
+['What does yeast release that lifts bread dough?','Carbon dioxide',['Iron filings','Pure nitrogen ice','Table salt crystals'],'Yeast feeds on carbohydrates and releases carbon dioxide bubbles.']
+]}],
 more:[
 ['What is the symbol for gold?','Au',['Ag','Go','Gd'],'From the Latin aurum. Ag is silver.'],
 ['What is the atomic number of oxygen?','8',['6','16','1'],'Oxygen atoms have 8 protons.'],

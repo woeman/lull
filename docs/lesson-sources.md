@@ -52,6 +52,31 @@ Sources checked for lessons added after the first three in each subject. Each le
 - OpenStax, *Biology 2e*, section 47.3: habitat loss, overharvesting, exotic species and climate change as threats to biodiversity.
 - LULL Biology station: Food web and Remove sea otters, used only for the `see` line.
 
+## chemistry-4 Solids, liquids and gases
+
+- OpenStax, *Chemistry 2e*, sections 1.2 and 10.1: solid, liquid and gas; particle arrangement; melting, boiling, condensation and freezing.
+- LULL Chemistry station: Periodic table, Iron, Matter panel and Temperature, used only for the `see` line.
+
+## chemistry-5 Acids and bases
+
+- OpenStax, *Chemistry 2e*, sections 4.2, 14.1 and 14.2: acids and bases; sour acids; indicators; pH 7 neutral; neutralisation; lemon, vinegar, baking soda and antacids.
+- LULL Chemistry station: Bonding panel, Hydrogen chloride, used only for the `see` line.
+
+## chemistry-6 Metals
+
+- OpenStax, *Chemistry 2e*, sections 2.5, 10.5, 17.6 and 18.1: shine, conduction, malleable and ductile; mercury liquid; rust; alloys, brass and steel.
+- LULL Chemistry station: Periodic table, Iron and Copper, used only for the `see` line.
+
+## chemistry-7 Carbon
+
+- OpenStax, *Chemistry 2e*, sections 10.5, 18.4 and 20.1, and *Biology 2e* 2.3: graphite and diamond as allotropes; four bonds; hydrocarbons; carbon compounds in living things.
+- LULL Chemistry station: Carbon and the Bonding panel Methane molecule, used only for the `see` line.
+
+## chemistry-8 Chemistry in the kitchen
+
+- OpenStax, *Chemistry 2e*, sections 1.3 and 4.2: physical and chemical change; sugar dissolving; cooking meat; baking soda, acid and carbon dioxide. OpenStax *Microbiology* 1.1: yeast and carbon dioxide in bread.
+- LULL Chemistry station: Bonding panel, Carbon dioxide and Water, used only for the `see` line.
+
 ## economics-4 Elasticity
 
 - Alfred Marshall, *Principles of Economics*, Book III, Chapter IV, “The Elasticity of Wants” (first published 1890). Definition and the sentence that elasticity is one if “a fall of one per cent. in price will increase the sales by one per cent.” Text: https://fraser.stlouisfed.org/title/principles-economics-1305 and https://www.marxists.org/reference/subject/economics/marshall/bk3ch04.htm
