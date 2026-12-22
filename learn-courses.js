@@ -914,7 +914,7 @@ check:[
 ['Attacking the person','An ad hominem reply rejects a claim because of who made it. Funding, accent or temper can matter in some cases, yet they do not by themselves show that a measurement or argument is wrong.'],
 ['Only two doors','A false dilemma says there are only two choices when more exist. “Either we ban the plan or we do nothing” hides middle paths, such as trying it in one place first.'],
 ['One step, then disaster','A slippery slope claims that one small step must lead to disaster, without showing why later steps would follow. The cheat is treating the slide as certain with no evidence.'],
-['Headlines, adverts and comments','These cheats turn up in adverts, comment threads and political speeches. Naming the move helps you ask whether the claim was actually answered, or only the speaker, the options, or a feared ending.']
+['The claim left unanswered','These cheats turn up in adverts, comment threads and political speeches. Naming the move helps you ask whether the claim was actually answered, or only the speaker, the options, or a feared ending.']
 ],
 check:[
 ['What is an ad hominem reply?','A reply that attacks the person instead of the claim',['A reply that offers a second reason for the claim','A reply that lists every possible choice','A reply that shows why one step leads to the next'],'The claim can still be true even if the speaker is disliked.'],
@@ -940,7 +940,7 @@ check:[
 ['A second ship from the old planks','Thomas Hobbes added a twist. If the old planks are rebuilt into a second ship, which one is the original? Sameness might follow the form, the material, or the unbroken history.'],
 ['The self under the same question','The Buddha taught that there is no permanent self: a person is a changing stream of body, feeling and thought. The ship puzzle asks what, if anything, stays the same in you.'],
 ['Knowing yourself without the senses','Ibn Sina imagined a person created in mid-air, with no sight, touch or sound. He argued that the person would still know they exist, so the self is known without the senses.'],
-['Names, repairs and growing up','People replace habits, jobs and even memories, yet keep a name. The ship puzzle is why a repaired bicycle, a rebuilt house, or a changed friend can still feel like the same thing, or not.']
+['A name that outlasts the parts','People replace habits, jobs and even memories, yet keep a name. The ship puzzle is why a repaired bicycle, a rebuilt house, or a changed friend can still feel like the same thing, or not.']
 ],
 check:[
 ['What is the ship of Theseus puzzle?','Whether a ship stays the same after every plank is replaced',['Whether a ship can sail without any planks','Whether Hobbes built the first Greek ship','Whether a name can exist without an object'],'The form and the name continue while the material changes.'],
@@ -966,7 +966,7 @@ check:[
 ['What Rawls thought you would choose','Behind the veil, he argued, people would protect basic liberties for everyone. They would also allow inequalities only if those inequalities helped the worst-off, not only the already comfortable.'],
 ['A different test of fairness','Some critics say justice is about what people are entitled to keep, not about a pattern chosen in the dark. Others say care for particular people matters more than abstract rules. The dispute is live.'],
 ['A child at the water’s edge','Peter Singer asked why you would ruin your shoes to save a nearby child, yet feel less pull toward a child dying far away. Distance, he argued, does not by itself change that duty.'],
-['Queues, taxes and who is left out','The veil is a habit you can try on a queue, a tax or a school rule. Ask whether you would still accept it without knowing which place in the line you would occupy.']
+['A rule you might have to live under','The veil is a habit you can try on a queue, a tax or a school rule. Ask whether you would still accept it without knowing which place in the line you would occupy.']
 ],
 check:[
 ['What is Rawls’s veil of ignorance?','Choosing social rules without knowing your own place in society',['Choosing rules only after you know you will be rich','A ban on asking any question about justice','Singer’s test of helping a child who is far away'],'The veil hides wealth, health and talent so the choice is not tilted toward yourself.'],
@@ -1032,10 +1032,10 @@ check:[
 ]},
 {id:'history-5',title:'Gold, salt and a city of books',see:'In History, open Timeline of empires and tap the Mali Empire.',steps:[
 ['A caravan crossing the Sahara','Camels carry salt south and gold north across a desert that looks empty from the air. For centuries that exchange tied West African kingdoms to markets in North Africa and beyond.'],
-['Mali and its founder','The Mali Empire was founded by Sundiata Keita around 1235. It grew rich on gold and on control of Saharan trade. The History station places Mali among the large empires of the medieval world.'],
+['Mali and its founder','The Mali Empire was founded by Sundiata Keita around 1235. It grew rich on gold and on control of Saharan trade. Its power rested on gold and on those trade routes.'],
 ['A pilgrimage that spread gold','In 1324 Mansa Musa, ruler of Mali, travelled to Mecca. Writers of the time described the gold he gave away. The journey made Mali famous far beyond West Africa.'],
 ['Timbuktu and written learning','Timbuktu became a centre of Islamic learning, with mosques, teachers and manuscript books. Trade wealth paid for scholarship as well as for palaces and armies.'],
-['Why a desert crossing still matters','Salt and gold built cities whose names still appear on maps and in family histories. Looking at a Saharan trade route is a reminder that medieval wealth and learning were not only a European story.']
+['A city whose books still travel','Salt and gold built cities whose names still appear on maps and in family histories. Timbuktu’s manuscripts are a reminder that medieval wealth and learning were not only a European story.']
 ],
 check:[
 ['What two goods were central to Saharan trade?','Salt and gold',['Silk and porcelain','Timber and furs','Coffee and tea'],'Salt often travelled south and gold north across the desert.'],
@@ -1046,7 +1046,7 @@ check:[
 {id:'history-6',title:'The Black Death',steps:[
 ['A ship arriving with sickness aboard','In 1347 plague reached Mediterranean ports, and within a few years it tore through Europe. People later called this outbreak the Black Death. Towns closed gates, and ordinary work stopped.'],
 ['What historians agree the cause was','The Black Death is widely believed to have been plague caused by the bacterium Yersinia pestis. Fleas and rats helped spread it, though historians still discuss the exact paths of infection.'],
-['How far it reached','Britannica estimates that about 25 million people died in Europe between 1347 and 1351. The same pandemic also struck parts of the Middle East and North Africa. Death tolls outside Europe are less securely counted.'],
+['How far it reached','Britannica estimates that about 25 million people died in Europe in those years. The same pandemic also struck parts of the Middle East and North Africa. Death tolls outside Europe are less securely counted.'],
 ['Wages, land and fear','With fewer workers, some labourers could demand higher pay, and some landowners struggled to find hands. Fear also fed attacks on minorities. Those social effects are clearer in some places than in others.'],
 ['A street emptied of ordinary noise','The Black Death shows how a disease can remake prices, faith and power, not only health. Later outbreaks returned for centuries, which is why plague still appears in local records and old graveyards.']
 ],
@@ -1153,7 +1153,7 @@ check:[
 ['Your pay rise may not be a real gain','If wages rise by less than prices, you can buy less even when the payslip number is bigger. Compare a pay rise with the latest CPI before you call it a gain.']
 ],
 check:[
-['What is inflation?','A rise in the general level of prices',['A rise in one shop’s prices only','A fall in wages','An increase in the number of coins'],'It means money buys less than before.'],
+['What is inflation?','A rise in the general level of prices',['A rise in one shop’s prices only','A fall in wages','A rise in unemployment'],'It means money buys less than before.'],
 ['What does Australia’s CPI track?','The cost of a basket of goods and services households buy',['Only the price of fuel','Only rents in one suburb','The Reserve Bank cash rate'],'The Bureau of Statistics publishes the CPI.'],
 ['What is Australia’s inflation target?','Yearly CPI inflation between 2 and 3 per cent',['Zero inflation every month','Inflation of 10 per cent','A fixed price for bread'],'The Reserve Bank and the Government agreed that range.'],
 ['Why might the CPI miss one household’s costs?','It prices goods in the capital cities',['It ignores food and fuel','It is set by each supermarket','It measures wages, not prices'],'Costs outside those cities may not show up.']
@@ -1193,9 +1193,9 @@ check:[
 ],
 check:[
 ['Which good has recently been Australia’s largest export?','Iron ore',['Passenger cars','Refined petroleum','Coffee beans'],'It is shipped in bulk from Australian ports.'],
-['Why does overseas study count as an export?','It is a service sold to people from other countries',['Students are counted as cargo','Education is a kind of iron ore','Only goods can be exported'],'Education-related travel is a major Australian export.'],
+['Why does overseas study count as an export?','It is a service sold to people from other countries',['It counts as imported goods','It is a government grant','Only goods can be exported'],'Education-related travel is a major Australian export.'],
 ['Which country has recently been Australia’s largest trading partner?','China',['Brazil','Canada','Egypt'],'It has ranked first for both exports and imports.'],
-['What often happens to import prices if the Australian dollar falls?','Imported goods usually cost more in Australia',['Imported goods usually become free','The cash rate is abolished','Exports can no longer leave port'],'A weaker dollar buys less foreign currency.']
+['What often happens to import prices if the Australian dollar falls?','Imported goods usually cost more in Australia',['Imported goods usually cost less in Australia','The cash rate is cut automatically','Exports immediately stop'],'A weaker dollar buys less foreign currency.']
 ]}
 ],
 more:[
@@ -1246,7 +1246,7 @@ check:[
 ['Laws people can actually know','Laws should be open, clear and knowable, so people can check a rule before they act. A secret order, or a punishment invented after the event, fails that test.'],
 ['Judges who are not the rulers','A common safeguard is that those who judge a use of power should not be the same people who used it. Courts that can act without political pressure help keep officials inside the law.'],
 ['Where people still disagree','Most states claim to honour the rule of law, yet they disagree about what it requires. Some stress fair procedures. Others stress the content of laws, including rights. No single blueprint fits every country.'],
-['A ticket, a tax and a minister','The idea shows up when a parking fine applies to a minister as well as a visitor, or when a court can cancel an unlawful order. Without that check, power can become a personal favour.']
+['When a fine applies to everyone','The idea shows up when a parking fine applies to a minister as well as a visitor, or when a court can cancel an unlawful order. Without that check, power can become a personal favour.']
 ],
 check:[
 ['What does the rule of law require of rulers?','That they, like citizens, must obey known laws',['That they may ignore any law they dislike','That only unelected judges may make laws','That laws may stay secret if officials agree'],'No one, including highly placed officials, is above the law.'],
@@ -1272,7 +1272,7 @@ check:[
 ['Powers split on purpose','In a federation, sovereignty is divided between a national government and state governments. Australia, the United States, Germany and India are federations. Each level has jobs the other cannot simply take over.'],
 ['A unitary state keeps the centre in charge','In a unitary state, such as Japan, France or New Zealand, the central government holds sovereign power. It may still run local councils, but those councils do not share sovereignty with the centre.'],
 ['Devolution is a loan, not a split','Devolution lends powers to regions, as with Scotland and Wales. The centre can take those powers back. That is different from a federation, where the split is built into the constitution.'],
-['A school, a hospital and a passport','In Australia a passport is a federal matter, while many school and hospital rules are state matters. Knowing which government holds a power explains who to write to when a rule feels wrong.']
+['Who to ask when a rule feels wrong','In Australia a passport is a federal matter, while many school and hospital rules are state matters. Knowing which government holds a power explains who to write to when a rule feels wrong.']
 ],
 check:[
 ['When did Australia become a federation?','1 January 1901',['26 January 1788','1 January 1945','9 May 1901'],'Six British colonies united to form the Commonwealth of Australia.'],
@@ -1298,7 +1298,7 @@ check:[
 ['Why salt, and why a march','British rules stopped Indians from making or selling salt and forced them to buy taxed salt. Gandhi walked about 240 miles from Sabarmati to Dandi so the protest would be seen, not hidden.'],
 ['A method that travelled','Martin Luther King Jr. drew on Gandhi’s non-violent methods in the US civil rights movement. Civil disobedience stays public and accepts legal punishment, unlike a riot.'],
 ['Where people still disagree','It is agreed that these campaigns broke laws on purpose. People still disagree about when, if ever, breaking a law is justified, and about how far protest may disrupt others without becoming violence.'],
-['A sit-in, a fine and a changed rule','Later protests, from lunch-counter sit-ins to climate blockades, reuse the same pattern. Watching whether a protest stays non-violent, public and willing to face the law helps tell civil disobedience from other unrest.']
+['Protest that stays public','Later protests, from lunch-counter sit-ins to climate blockades, reuse the same pattern. Watching whether a protest stays non-violent, public and willing to face the law helps tell civil disobedience from other unrest.']
 ],
 check:[
 ['What did Gandhi do at Dandi on 6 April 1930?','He picked up salt and broke the British salt laws',['He signed a treaty ending British rule','He opened a new salt factory for the government','He refused to walk and stayed at Sabarmati'],'Collecting salt was a public act of civil disobedience.'],
@@ -1595,7 +1595,7 @@ check:[
 check:[
 ['What is a raga?','A melodic framework for improvisation and composition',['A type of Indian drum','A written symphony in four movements','A dance step'],'It uses a set of notes, paths and motifs to create a mood.'],
 ['What rings under the frets of a sitar?','Sympathetic strings',['Piano hammers','A second set of drumheads','Only the player’s voice'],'They vibrate along with the plucked melody strings.'],
-['How long does a raga performance typically last?','Half an hour or more',['About ten seconds','Exactly one minute','Less time than a single drum stroke'],'It may be improvised, or mix improvisation with a memorised piece.'],
+['How long does a raga performance typically last?','Half an hour or more',['About five minutes','About ten minutes','Less than a short folk song'],'It may be improvised, or mix improvisation with a memorised piece.'],
 ['Who taught George Harrison the sitar?','Ravi Shankar',['Allauddin Khan','Yehudi Menuhin','Anoushka Shankar'],'Shankar helped bring Hindustani classical music to wider Western audiences.']
 ]},
 {id:'music-6',title:'Twenty-one strings and a family of stories',see:'In Music, open Instruments and tap Kora.',steps:[
@@ -1622,7 +1622,7 @@ check:[
 ['How is the sound of a didgeridoo first made?','By buzzing the lips into the tube',['By plucking 21 strings','By hitting a stretched skin with sticks','By blowing across a flute hole only'],'The method is close to a brass instrument.'],
 ['What lets a player keep the drone going?','Circular breathing',['Changing to a new tube every second','Using a piano pedal','Stopping to retune'],'Air stored in the cheeks covers the moment of breathing in.'],
 ['What do Yolngu speakers call their instrument?','A yidaki',['A kora','A sitar','A steelpan'],'Didgeridoo is not an Aboriginal word.'],
-['Who traditionally plays the didgeridoo, according to AIATSIS?','Men',['Only children','Only visiting tourists','Anyone, with no cultural rules'],'Women may help harvest and make instruments.']
+['Who traditionally plays the didgeridoo, according to AIATSIS?','Men',['Only women','Only children','Anyone, with no cultural rules'],'Women may help harvest and make instruments.']
 ]},
 {id:'music-8',title:'An oil drum that can play a tune',see:'In Music, open Instruments and tap Steelpan.',steps:[
 ['A dented metal face','A steelpan is made from the end of a metal drum. The face is sunk and hammered into separate dents. Each dent sounds a different pitch when struck with a rubber-tipped stick.'],
@@ -1954,15 +1954,15 @@ check:[
 check:[
 ['Who directed Rashomon?','Akira Kurosawa',['Yasujirō Ozu','Kenji Mizoguchi','Hiroshi Teshigahara'],'The film was released in 1950.'],
 ['How does Rashomon tell the crime?','Through several accounts that do not agree',['Through one police report only','As a silent film with no story','From the bandit’s view alone'],'The bandit, the wife, the dead man and a woodcutter all speak.'],
-['What did Rashomon win in 1951?','The Golden Lion at the Venice Film Festival',['The Palme d’Or at Cannes','The Oscar for best picture','The Booker Prize'],'The success helped Japanese cinema reach a wider audience.'],
-['What does a Rashomon effect mean?','Witnesses give accounts that cannot all be true',['A film with no rain','A story told in one unbroken shot','A crime with only one witness'],'The phrase comes from the film’s conflicting versions.']
+['What did Rashomon win in 1951?','The Golden Lion at the Venice Film Festival',['The Palme d’Or at Cannes','The Oscar for best picture','A prize at the Berlin Film Festival'],'The success helped Japanese cinema reach a wider audience.'],
+['What does a Rashomon effect mean?','Witnesses give accounts that cannot all be true',['Every witness tells the same story','The film has only one narrator','A crime that no one saw'],'The phrase comes from the film’s conflicting versions.']
 ]},
 {id:'film-7',title:'Children running toward a train',see:'In Film, open Milestones and tap Pather Panchali.',steps:[
 ['A brother and sister in a paddy field','Apu and his sister Durga run through a paddy field to watch a train pass. The moment is brief. People still remember it as one of the film’s bright scenes.'],
 ['A first film, made on a small budget','Satyajit Ray made his first film in 1955, in Bengali. It adapts a 1929 novel about a poor family in rural Bengal. Much of the filming happened outdoors, away from a studio.'],
 ['Ordinary days, closely watched','The film stays with daily life: meals, quarrels, small joys and losses. Ray had been moved by Bicycle Thieves, and Jean Renoir encouraged him to go on. The camera stays close to the village.'],
 ['A prize abroad, and a cooler note at home','In 1956 the film won a prize at Cannes and was hailed abroad. Some people in India said it showed poverty mainly for Western eyes. Both reactions are part of its history.'],
-['Music from a sitar player','Ravi Shankar wrote the music. The train the children run to see is a sound from beyond their village. Listen for that distant whistle, and for how quiet the fields feel afterward.']
+['A whistle from beyond the village','Ravi Shankar wrote the music. The train the children run toward is a sound from beyond their village. Watch how long they wait, and how ordinary the fields remain while it approaches.']
 ],
 check:[
 ['Who directed Pather Panchali?','Satyajit Ray',['Ritwik Ghatak','Mrinal Sen','Guru Dutt'],'It was his first feature film, released in 1955.'],
