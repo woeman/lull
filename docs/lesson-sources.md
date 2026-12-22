@@ -2,6 +2,106 @@
 
 Sources checked for lessons added after the first three in each subject. Each lesson lists only works used for its facts, dates, figures and quotations. Anything that could not be confirmed was left out.
 
+## anatomy-4 Muscles
+
+- OpenStax, *Anatomy and Physiology 2e*, sections 10.1, 10.2 and 11.1: three muscle types; tendons join muscle to bone; biceps brachii and triceps brachii as an opposing pair; heat from contraction.
+- LULL Anatomy station: Muscular layer and the biceps brachii entry, used only for the `see` line.
+
+## anatomy-5 The brain and nerves
+
+- OpenStax, *Anatomy and Physiology 2e*, sections 12.2 and 13.2: neurons, dendrites, axon and myelin; cerebrum, cerebellum, brain stem and spinal cord; central nervous system.
+- LULL Anatomy station: Organs layer, Brain and Spinal cord, used only for the `see` line.
+
+## anatomy-6 The senses
+
+- OpenStax, *Anatomy and Physiology 2e*, section 14.1: cornea, iris, pupil, lens, retina and optic nerve; eardrum, ossicles, cochlea and vestibule; taste buds and smell.
+- LULL Anatomy station: Left eye and the eye cutaway, used only for the `see` line.
+
+## anatomy-7 Skin
+
+- OpenStax, *Anatomy and Physiology 2e*, sections 5.1 and 5.3: epidermis, dermis and hypodermis; melanin; sweat and vitamin D.
+- LULL Anatomy station: Skin, and Parts for the epidermis and dermis, used only for the `see` line.
+
+## anatomy-8 How the body fights infection
+
+- OpenStax, *Anatomy and Physiology 2e*, sections 21.1 to 21.4: skin barrier, phagocytes, inflammation, lymphocytes, antibodies, thymus, spleen and vaccines.
+- LULL Anatomy station: Spleen and Thymus, used only for the `see` line.
+
+## biology-4 Evolution
+
+- OpenStax, *Biology 2e*, section 18.1: fossils; natural selection; Darwin and Wallace; mutation; adaptation; homologous structures.
+- LULL Biology station: DNA and genes view, used only for the `see` line.
+
+## biology-5 Plants
+
+- OpenStax, *Biology 2e*, sections 8.1 and 30.1: photosynthesis, chloroplasts, stomata; shoot and root systems; xylem and phloem; plant cell wall, chloroplasts and vacuole.
+- LULL Biology station: Plant cell and Chloroplasts, used only for the `see` line.
+
+## biology-6 Bacteria and viruses
+
+- OpenStax, *Microbiology*, sections 1.3, 6.1 and 22.3: bacteria as prokaryotes; viruses as acellular; antibiotics not for viral colds. Mayo Clinic: antibiotics do not treat viruses.
+- LULL Biology station: Animal cell Lysosomes, used only for the `see` line.
+
+## biology-7 How living things are classified
+
+- OpenStax, *Biology 2e*, section 20.1: taxonomy ranks; binomial names; *Homo sapiens* and *Canis lupus*; three domains. OpenStax *Microbiology* 1.3: viruses sit outside the three domains.
+- The Biology station does not show classification, so this lesson has no `see` line.
+
+## biology-8 Ecosystems under pressure
+
+- OpenStax, *Biology 2e*, section 47.3: habitat loss, overharvesting, exotic species and climate change as threats to biodiversity.
+- LULL Biology station: Food web and Remove sea otters, used only for the `see` line.
+
+## chemistry-4 Solids, liquids and gases
+
+- OpenStax, *Chemistry 2e*, sections 1.2 and 10.1: solid, liquid and gas; particle arrangement; melting, boiling, condensation and freezing.
+- LULL Chemistry station: Periodic table, Iron, Matter panel and Temperature, used only for the `see` line.
+
+## chemistry-5 Acids and bases
+
+- OpenStax, *Chemistry 2e*, sections 4.2, 14.1 and 14.2: acids and bases; sour acids; indicators; pH 7 neutral; neutralisation; lemon, vinegar, baking soda and antacids.
+- LULL Chemistry station: Bonding panel, Hydrogen chloride, used only for the `see` line.
+
+## chemistry-6 Metals
+
+- OpenStax, *Chemistry 2e*, sections 2.5, 10.5, 17.6 and 18.1: shine, conduction, malleable and ductile; mercury liquid; rust; alloys, brass and steel.
+- LULL Chemistry station: Periodic table, Iron and Copper, used only for the `see` line.
+
+## chemistry-7 Carbon
+
+- OpenStax, *Chemistry 2e*, sections 10.5, 18.4 and 20.1, and *Biology 2e* 2.3: graphite and diamond as allotropes; four bonds; hydrocarbons; carbon compounds in living things.
+- LULL Chemistry station: Carbon and the Bonding panel Methane molecule, used only for the `see` line.
+
+## chemistry-8 Chemistry in the kitchen
+
+- OpenStax, *Chemistry 2e*, sections 1.3 and 4.2: physical and chemical change; sugar dissolving; cooking meat; baking soda, acid and carbon dioxide. OpenStax *Microbiology* 1.1: yeast and carbon dioxide in bread.
+- LULL Chemistry station: Bonding panel, Carbon dioxide and Water, used only for the `see` line.
+
+## physics-4 Gravity
+
+- OpenStax, *University Physics Volume 1*, sections 3.5, 5.4 and 13.1: free fall, g about 9.8 m/s², mass and weight, universal gravitation.
+- LULL Physics station: Orbital lab, used only for the `see` line.
+
+## physics-5 Magnets
+
+- OpenStax, *University Physics Volume 2*, sections 11.1 and 11.2: north and south poles, attraction and repulsion, poles in pairs, compass, magnetic field lines.
+- LULL Physics station: Induction bench magnet marked N and S, used only for the `see` line.
+
+## physics-6 Floating and sinking
+
+- OpenStax, *University Physics Volume 1*, sections 14.1 and 14.4: density; wood and brass; buoyant force; Archimedes’ principle; clay lump and clay boat.
+- LULL Physics station: Wave tank, used only for the `see` line.
+
+## physics-7 Pressure
+
+- OpenStax, *University Physics Volume 1*, section 14.1: pressure as force per area, pascal, pressure rising with depth. OpenStax *Chemistry 2e* 9.5: gas pressure from wall collisions.
+- LULL Physics station: Gas piston, brass piston and Pressure meter, used only for the `see` line.
+
+## physics-8 A first look at relativity
+
+- OpenStax, *University Physics Volume 3*, sections 5.1 and 5.3: Einstein’s 1905 postulates; inertial frames; light speed about 3.00×10^8 m/s; mass cannot reach c; time dilation.
+- LULL Physics station: Optics rail, used only for the `see` line.
+
 ## economics-4 Elasticity
 
 - Alfred Marshall, *Principles of Economics*, Book III, Chapter IV, “The Elasticity of Wants” (first published 1890). Definition and the sentence that elasticity is one if “a fall of one per cent. in price will increase the sales by one per cent.” Text: https://fraser.stlouisfed.org/title/principles-economics-1305 and https://www.marxists.org/reference/subject/economics/marshall/bk3ch04.htm
@@ -15,3 +115,118 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Tomáš Havránek, Zuzana Iršová and Karel Janda, “Demand for gasoline is more price-inelastic than commonly thought”, *Energy Economics*, 2012. Reports Molly Espey’s 1998 averages of about −0.26 short run and −0.58 long run; their own bias-corrected averages about −0.09 and −0.31. https://doi.org/10.1016/j.eneco.2011.09.003
 - Molly Espey, “Gasoline demand revisited: an international meta-analysis of elasticities”, *Energy Economics*, 1998. Cited through the Havránek, Iršová and Janda summary above; the 1998 article itself was not re-read for this lesson.
 - LULL Economics station, `economics.js`: the Supply and demand view, and the scenario button “Frost destroys coffee crops”. Used only to write the lesson’s `see` line.
+
+## geography-4 Rivers
+
+- USGS Water Science School, “Rivers, Streams, and Creeks”: rivers, streams and creeks are water flowing on the land; flow is downhill because of gravity; watershed or drainage basin; cities grew around rivers; some rivers, such as the Colorado, no longer reach the sea. https://www.usgs.gov/water-science-school/science/rivers-streams-and-creeks
+- USGS Water Science Glossary and Washington Water Science Center glossary: headwaters, tributary, mouth, flood plain and delta. https://www.usgs.gov/water-science-school/science/water-science-glossary and https://www.usgs.gov/glossary/washington-water-science-center-glossary
+- The Geography station globe does not label rivers, so this lesson has no `see` line.
+
+## geography-5 Mountains
+
+- USGS, *This Dynamic Earth*, “Understanding plate motions” and “The Himalayas”: continental collision buckles crust upward; the Himalayas rose after India collided with Asia and are the highest continental mountains. https://pubs.usgs.gov/gip/dynamic/understanding.html and https://pubs.usgs.gov/gip/dynamic/himalaya.html
+- USGS, *Volcanoes*, “Principal Types of Volcanoes”: a volcano grows as lava, ash and other erupted material pile up. USGS Open-File Report 2004-1007, “Our Dynamic Desert”: mountains stay high while uplift proceeds faster than erosion; rain, streams and ice wear rock away. https://pubs.usgs.gov/gip/volc/types.html and https://pubs.usgs.gov/of/2004/1007/erosion.html
+- LULL Geography station: Terrain index and the elevation point Mount Everest. Used only for the `see` line.
+
+## geography-6 Climate zones
+
+- Bureau of Meteorology, “Australian climate zones”: climate zones share temperature and rainfall; location is largely set by distance from the Equator; tropics in Australia’s north, subtropics across much of the centre, temperate zones in the south; Cairns, Darwin, Melbourne and Hobart; most deserts in the subtropical zone; mountains and distance from the sea; the Great Dividing Range and the temperate zone on the New South Wales coast. https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/australian-climate-zones
+- The Geography station does not label climate zones, so this lesson has no `see` line.
+
+## geography-7 Why cities are where they are
+
+- Britannica, “City”: cities need water and food; many sit by rivers and lakes and near farmland; London, New York and Buenos Aires were established on rivers in farming areas near ocean shipping lanes; food can now be carried long distances; much fresh water comes from aquifers. https://kids.britannica.com/students/article/city/273680
+- National Capital Authority, “Canberra, the Seat of Government”: rivalry between New South Wales and Victoria meant the federal government would not sit in Sydney or Melbourne; Canberra became the seat of government. https://www.nca.gov.au/education/canberras-history/canberra-seat-government
+- LULL Geography station: Find a place, a chosen country, and the Capital fact. Used only for the `see` line.
+
+## geography-8 Maps and how they mislead
+
+- USGS, “How are different map projections used?”: a map projection shows the round Earth on a flat surface; no flat map can rival a globe; a flat map can show true directions, distances, areas or shapes, but never all of them; Mercator keeps straight-line direction and grossly distorts distances and areas near the poles; equal-area maps distort shapes; equidistant maps keep distances true only along particular lines. https://www.usgs.gov/faqs/how-are-different-map-projections-used
+- USGS Bulletin 1532, *Map Projections Used by the U.S. Geological Survey*: on Mercator, Greenland can appear larger than South America, although Greenland is only one-eighth the size of South America. https://pubs.usgs.gov/bul/1532/report.pdf
+- LULL Geography station: the draggable globe. Used only for the `see` line.
+
+## geology-4 Minerals and gems
+
+- USGS, “What is the difference between a rock and a mineral?”: a mineral is a naturally occurring inorganic element or compound with an orderly internal structure and characteristic composition; common minerals include quartz, feldspar, mica, olivine and calcite; a rock is an aggregate of minerals. https://www.usgs.gov/faqs/what-difference-between-a-rock-and-a-mineral
+- USGS, *Natural Gemstones*, “Key Terminology” and “Mineral Gemstones”: a gemstone can be cut and polished; a gem has been cut and polished; Mohs scale from talc to diamond; diamond is carbon; ruby and sapphire are corundum; emerald is beryl. https://pubs.usgs.gov/gip/gemstones/terms.html and https://pubs.usgs.gov/gip/gemstones/mineral.html
+- LULL Geology station: Rock cycle, Granite note naming quartz, feldspar and mica. Used only for the `see` line.
+
+## geology-5 Fossils
+
+- USGS, “Find-A-Feature: Fossil”: fossils are remains of ancient life; hard parts fossilise more readily; most organisms decay first; fossils are found almost only in sedimentary rock; trace fossils include footprints and burrows. https://www.usgs.gov/educational-resources/find-a-feature-fossil
+- USGS Open-File Report 94-667, “Make Your Own Paper Fossils”: trace fossils record behaviour and are found where the animals lived. https://pubs.usgs.gov/of/1994/0667a/report.pdf
+- LULL Geology station: Rock layers, Redwall Limestone, which the note says holds fossil corals, brachiopods and crinoids. Used only for the `see` line.
+
+## geology-6 How caves form
+
+- National Park Service, Ozark National Scenic Riverways, “How Caves Form”: dolomite and limestone; carbonic acid from rainwater; joints; a river valley opening a cave; stalactites, stalagmites and columns. https://www.nps.gov/ozar/learn/education/how-caves-form.htm
+- National Park Service, “How Stalactites and Stalagmites Form”: carbon dioxide makes carbonic acid; calcite dissolves, then is redeposited when the water meets cave air. https://www.nps.gov/ozar/learn/education/speleothems.htm
+- The Geology station does not show a cave, so this lesson has no `see` line.
+
+## geology-7 Ice ages
+
+- USGS, “What is a glacier?” and “Sea Level and Climate”: a glacier moves under its own weight; ice ages store ocean water on land, so sea level falls; last glacial maximum about 20,000 years ago and about 125 metres lower; most land ice is in Antarctica and Greenland. https://www.usgs.gov/faqs/what-a-glacier and https://www.usgs.gov/water-science-school/science/sea-level-and-climate
+- USGS FAQ on the Last Glacial Maximum: glaciers covered about 25 per cent of land then and about 11 per cent today. https://www.usgs.gov/faqs/how-does-present-glacier-extent-and-sea-level-compare-extent-glaciers-and-global-sea-level
+- LULL Geology station: Geologic time, Quaternary, whose note says ice ages come and go in cycles. Used only for the `see` line.
+
+## geology-8 Australia's ancient rocks
+
+- Department of Climate Change, Energy, the Environment and Water, “Erawondoo Hill”: Jack Hills zircons about 4.4 billion years old, the oldest known terrestrial material; evidence discussed for early crust and water. https://www.dcceew.gov.au/parks-heritage/heritage/places/national/erawondoo-hill
+- Geological Survey of Western Australia, “Geology of Western Australia”: 3.73-billion-year-old Archean gneiss in the Yilgarn; Pilbara stromatolites; Archean stromatolites first appeared 3.4 billion years ago; living stromatolites at Shark Bay. https://www.wa.gov.au/organisation/department-of-mines-petroleum-and-exploration/geological-survey-of-western-australia/geology-of-western-australia
+- David Huston, Geoscience Australia, “Australia through time”, *Episodes* 2012: a craton is continental crust that has attained stability and been little deformed for a prolonged period. https://doi.org/10.18814/epiiugs/2012/v35i1/004 LULL Geology station: Geologic time, Hadean, used only for the `see` line. The station note says about 4,400 million years; the lesson uses about 4.4 billion years.
+
+## astronomy-4 The Sun
+
+- NASA Science, “Our Sun: Facts”: yellow dwarf star of hydrogen and helium; about 150 million kilometres from Earth; photosphere; core about 15 million °C; fusion of hydrogen to helium; formed about 4.6 billion years ago; 99.8 per cent of the solar system’s mass; never look directly at the Sun without eye protection. https://science.nasa.gov/sun/facts/
+- LULL Astronomy station: Solar system, the Sun, whose note gives the same age, mass share and core temperature. Used for the `see` line and checked against the NASA page.
+
+## astronomy-5 Mars
+
+- NASA Science, “Mars Facts”: fourth planet; cold desert; thin atmosphere mostly carbon dioxide; red colour from oxidised iron; Olympus Mons; Valles Marineris; moons Phobos and Deimos, possibly captured asteroids; evidence of a warmer, wetter past. https://science.nasa.gov/mars/facts/
+- LULL Astronomy station: Solar system, Mars, whose note names the red colour, Olympus Mons, Valles Marineris, Phobos and Deimos. Used only for the `see` line.
+
+## astronomy-6 Jupiter and Saturn
+
+- NASA Science, “Jupiter Facts”: largest planet; hydrogen and helium; no true surface; belts and zones; Great Red Spot, a storm bigger than Earth that has lasted hundreds of years. https://science.nasa.gov/jupiter/jupiter-facts/
+- NASA Science, “Saturn Facts” and “Titan: Facts”: Saturn is the sixth planet and second largest; rings of ice and rock; average density less than water; Titan is Saturn’s largest moon, the only moon with a thick atmosphere, mostly nitrogen, with lakes and seas of methane and ethane. https://science.nasa.gov/saturn/facts/ and https://science.nasa.gov/saturn/moons/titan/facts/
+- LULL Astronomy station: Solar system, Jupiter and Saturn. Used only for the `see` line.
+
+## astronomy-7 Galaxies
+
+- NASA Science, “Galaxy Basics”: galaxies are stars, planets, gas and dust bound by gravity; spirals, ellipticals and irregulars; the Milky Way is a spiral more than 100,000 light-years across; Earth is about halfway out; the Local Group; Andromeda is the nearest large galactic neighbour; the milky band is the disk seen edge on. https://science.nasa.gov/universe/galaxies/
+- NASA Science, “Our Sun: Facts”: a light-year is the distance light travels in one year. https://science.nasa.gov/sun/facts/
+- The Astronomy station does not show other galaxies, so this lesson has no `see` line.
+
+## astronomy-8 Black holes
+
+- NASA Science, “Black Hole Basics”: black holes are matter packed into a tiny space; nothing, not even light, escapes the event horizon; they are found by accretion disks, orbiting stars, gravitational waves and lensing; they are not vacuum cleaners; stellar and supermassive kinds; Sagittarius A star at the centre of the Milky Way. https://science.nasa.gov/universe/black-holes/
+- NASA Science, “What Is the Center of Our Galaxy Like?”: Sagittarius A star is the Milky Way’s central supermassive black hole. https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-the-center-of-our-galaxy-like/
+- The Astronomy station does not show a black hole, so this lesson has no `see` line.
+
+## mathematics-4 Prime numbers
+
+- OpenStax, *Prealgebra 2e*, section 2.4: a factor divides exactly; a prime is a counting number greater than 1 whose only factors are 1 and itself; a composite has more than two factors; 1 is neither prime nor composite; the primes less than 20 include 2, 3, 5, 7 and 11. https://openstax.org/books/prealgebra-2e/pages/2-4-find-multiples-and-factors
+- OpenStax, *Prealgebra 2e*, section 2.5: every composite number can be written as a product of primes, called the prime factorisation; 12 = 2 · 2 · 3. https://openstax.org/books/prealgebra-2e/pages/2-5-prime-factorization-and-the-least-common-multiple
+- OpenStax, *Contemporary Mathematics*, chapter 3 introduction: encryption that protects exchanged information uses large prime numbers. https://openstax.org/books/contemporary-mathematics/pages/3-introduction
+
+## mathematics-5 Fractions and percentages
+
+- OpenStax, *Prealgebra 2e*, section 4.1: a fraction is equal parts of a whole; numerator and denominator; the denominator cannot be zero; a proper fraction is less than one. https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions
+- OpenStax, *Prealgebra 2e*, section 6.1: percent means per hundred; a percent is a ratio whose denominator is 100; 25% = 25/100; convert among percents, fractions and decimals; 100% means one whole. https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent
+- OpenStax, *Prealgebra 2e*, sections 6.2 and 6.3: half of an amount is 50%; percents are used for tips, sales tax and discounts. The lesson’s $40 shirt example follows the percent-of-an-amount method: 25% of 40 is 10, so the sale price is $30. https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent and https://openstax.org/books/prealgebra-2e/pages/6-3-solve-sales-tax-commission-and-discount-applications
+
+## mathematics-6 Probability
+
+- OpenStax, *Prealgebra 2e*, section 5.5: probability tells how likely an event is; favourable outcomes divided by total outcomes; three bananas among five pieces of fruit gives 3/5, also 0.6, which is 60%; the rule assumes equally likely outcomes. https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability
+- OpenStax, *College Algebra 2e*, section 9.7, and *Introductory Statistics 2e*, section 3.1: probabilities can be fractions, decimals or percents; 0 is impossible and 1 is certain; a fair coin has probability 0.5 of heads; a fair die has faces 1 to 6. https://openstax.org/books/college-algebra-2e/pages/9-7-probability and https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology
+
+## mathematics-7 Pythagoras
+
+- OpenStax, *Prealgebra 2e*, section 9.3: a right triangle has a right angle, often marked with a square; the side opposite is the hypotenuse and the other sides are legs; in any right triangle the sum of the squares of the legs equals the square of the hypotenuse; a square root finds the missing length; legs 3 and 4 give hypotenuse 5; applications include a ladder and a diagonal brace. https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem
+- The Mathematics station does not work a right-triangle length, so this lesson has no `see` line.
+
+## mathematics-8 Infinity
+
+- Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel
+- OpenStax, *Precalculus 2e*, section 12.1: a limit is a value a sequence moves toward; halving can get closer and closer to 0. https://openstax.org/books/precalculus-2e/pages/12-1-finding-limits-numerical-and-graphical-approaches
+- The Mathematics station does not show infinite sets or Hilbert’s hotel, so this lesson has no `see` line.

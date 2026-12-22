@@ -44,7 +44,72 @@ check:[
 ['Where are most nutrients absorbed?','The small intestine',['The stomach','The large intestine','The oesophagus'],'Its lining has millions of tiny folds that give it a huge surface for absorbing food.'],
 ['What do the kidneys do?','Filter waste from the blood',['Pump blood','Digest protein','Store bile'],'The waste and extra water leave the body as urine.'],
 ['Which is the largest organ inside the body?','The liver',['The heart','A kidney','The stomach'],'The skin is larger overall, but it is on the outside.'],
-['The brain and spinal cord together are called…','The central nervous system',['The circulatory system','The skeleton','The digestive tract'],'Nerves branching out from them form the peripheral nervous system.']]}],
+['The brain and spinal cord together are called…','The central nervous system',['The circulatory system','The skeleton','The digestive tract'],'Nerves branching out from them form the peripheral nervous system.']]},
+{id:'anatomy-4',title:'Muscles',see:'In Anatomy, choose Muscular under Layers and tap the biceps brachii in the upper arm.',steps:[
+['A muscle you can feel','Bend your elbow and feel your upper arm. The biceps brachii grows firm as it shortens. Skeletal muscle moves a bone by pulling, never by pushing.'],
+['Three kinds of muscle','Skeletal muscle moves bones and is mostly under your control. Cardiac muscle is found only in the heart and beats without conscious control. Smooth muscle lines organs such as the stomach.'],
+['Tendons carry the pull','A tendon is a strong cord that joins muscle to bone. When muscle fibres shorten, the tendon passes that pull to the bone. The joint then changes angle, so a limb can bend.'],
+['Muscles work in pairs','The biceps bends the elbow. The triceps brachii, on the back of the upper arm, straightens it. Muscles with opposite actions are antagonists, and they also help hold a limb still.'],
+['Movement, posture and warmth','Without skeletal muscles you could not walk, lift a cup or keep your balance. Contracting muscles also make heat, so hard work and shivering can warm you.']
+],
+check:[
+['What kind of muscle is the biceps brachii?','Skeletal muscle',['Cardiac muscle','Smooth muscle','Both cardiac and smooth muscle'],'The biceps moves a bone at the elbow, so it is skeletal muscle.'],
+['How does a skeletal muscle move a bone?','It pulls through a tendon',['It pushes the bone through a tendon','It pulls through a ligament','The muscle lengthens the bone'],'A tendon joins muscle to bone, and the shortening muscle pulls.'],
+['Which muscle straightens the elbow after the biceps has bent it?','The triceps brachii',['The biceps brachii again','Smooth muscle in the stomach','Cardiac muscle in the heart'],'The triceps is the antagonist of the biceps at the elbow.'],
+['Where is cardiac muscle found?','Only in the heart',['Only in the stomach','In the skeletal muscle of the arm','In both the heart and the stomach'],'Cardiac muscle keeps the heart beating without conscious control.']
+]},
+{id:'anatomy-5',title:'The brain and nerves',see:'In Anatomy, choose Organs and pick the Brain. The spinal cord is in the same organ list.',steps:[
+['The wrinkled organ in the skull','A brain has a soft, folded surface under the skull. That outer sheet is the cerebrum. Its folds let a large amount of thinking tissue fit inside the head.'],
+['Main parts of the brain','The cerebrum is used in memory, emotion and conscious thought. The cerebellum at the back helps coordinate movement. The brain stem joins the brain to the spinal cord and helps control breathing.'],
+['The spinal cord','The brain and spinal cord are the central nervous system. The cord runs inside the backbone, carrying signals to and from the brain. It also helps coordinate reflexes, such as pulling a hand from heat.'],
+['Neurons carry the signals','A neuron is a nerve cell. Dendrites receive signals, and one long fibre, the axon, carries the signal onward. Many axons have myelin, a fatty covering that helps the signal travel quickly.'],
+['Feeling, thinking and moving','Nerves branch from the brain and spinal cord to the rest of the body. They let you feel, think and move. The skull and backbone protect this network, because damage can change movement or sensation.']
+],
+check:[
+['Which part of the brain is the large wrinkled outer region?','The cerebrum',['The cerebellum','The brain stem','The spinal cord'],'The cerebrum is the folded outer part linked with memory, emotion and conscious thought.'],
+['What do the brain and spinal cord together form?','The central nervous system',['The peripheral nervous system','The cerebrum alone','The spinal cord alone'],'Nerves that branch out from them form the peripheral nervous system.'],
+['What is a neuron?','A nerve cell that carries signals',['A dendrite, which only receives signals','An axon, the fibre that carries a signal onward','Myelin, the fatty covering on many axons'],'Dendrites receive signals and the axon carries them onward.'],
+['What does the cerebellum mainly help with?','Coordinating movement',['Memory and conscious thought','Breathing and heart rate','Carrying signals inside the backbone'],'The cerebellum compares movement with feedback from the body.']
+]},
+{id:'anatomy-6',title:'The senses',see:'In Anatomy, choose Organs, pick the Left eye, then open the eye cutaway in the realistic view.',steps:[
+['Light entering the eye','Hold a hand near a lamp. Light passes through the clear cornea and the pupil, the dark opening in the coloured iris. The lens then focuses that light onto the retina.'],
+['From light to a picture','The retina is a thin layer of nerve tissue at the back of the eye. Its light-sensing cells send signals along the optic nerve. The brain, not the eye alone, builds the picture you see.'],
+['Hearing and balance','Sound waves make the eardrum vibrate, and tiny bones in the middle ear pass that on. The cochlea, a spiral in the inner ear, turns vibration into nerve signals. Nearby structures also help balance.'],
+['Taste, smell and touch','Taste buds on the tongue sense chemicals in food. Smell receptors high in the nose sense chemicals in the air. Touch, warmth and pain receptors in the skin report what happens at the surface.'],
+['Finding food and noticing danger','Sight, hearing, balance, taste, smell and touch are how the nervous system samples the world. They help you find food, notice danger and move safely, such as when crossing a road.']
+],
+check:[
+['Where is light focused in the eye?','On the retina',['On the cornea','On the lens','On the iris'],'The lens focuses light onto the retina, which sends signals to the brain.'],
+['Which spiral structure in the inner ear helps with hearing?','The cochlea',['The eardrum','The bones of the middle ear','The optic nerve'],'The cochlea turns vibrations into nerve signals the brain can use.'],
+['What is the dark opening in the coloured iris called?','The pupil',['The iris itself','The cornea','The retina'],'Light enters the eye through the pupil after passing the cornea.'],
+['Where are taste buds found?','On the tongue',['High in the nose','In the skin','On the retina'],'Taste buds sit on the tongue and sense chemicals in food.']
+]},
+{id:'anatomy-7',title:'Skin',see:'In Anatomy, choose Organs and pick Skin. In the realistic view, Parts shows the epidermis and dermis.',steps:[
+['The covering you can see','The back of your hand shows skin, the body’s outer covering and a true organ. It keeps water in and many microbes out. It is the first barrier against air, sun and everyday knocks.'],
+['Two main layers','The epidermis is the thin outer layer and has no blood vessels of its own. Under it, the dermis holds vessels, nerves, hair follicles and sweat glands. The hypodermis beneath is a fatty cushion.'],
+['Colour and sunlight','Melanin is a pigment made in the epidermis. It colours skin and hair and helps protect deeper cells from ultraviolet light, the damaging part of sunlight. More melanin makes skin darker.'],
+['Cooling, feeling and vitamin D','When you are hot, sweat wets the skin and evaporating water cools you. Nerve endings sense touch, warmth and pain. In sunlight, skin also helps make vitamin D, needed to absorb calcium.'],
+['A barrier that is easy to miss','Skin is a barrier, a sense organ and a helper in temperature control. A deep cut or bad burn breaks that barrier, which is why wound care protects the organs beneath.']
+],
+check:[
+['What is the thin outer layer of the skin called?','The epidermis',['The dermis','The hypodermis','A sweat gland in the dermis'],'The epidermis is the outer layer; the dermis lies underneath it.'],
+['What does melanin do?','It colours skin and helps protect it from ultraviolet light',['It wets the skin so sweat can cool you','It senses touch, warmth and pain','It helps the skin make vitamin D'],'Melanin is the pigment that gives skin and hair their colour.'],
+['How does sweat help on a hot day?','Evaporating sweat cools the skin',['Sweat thickens the epidermis','Sweat adds melanin to the skin','Sweat blocks the making of vitamin D'],'When sweat evaporates, it carries heat away from the body.'],
+['Which vitamin does skin help make in sunlight?','Vitamin D',['Vitamin D made only in the dermis','Melanin, which acts as a vitamin','Calcium made directly by sunlight'],'Skin uses ultraviolet light to start making vitamin D, needed for calcium absorption.']
+]},
+{id:'anatomy-8',title:'How the body fights infection',see:'In Anatomy, choose Organs and pick the Spleen. The thymus is in the same organ list.',steps:[
+['Picture a small graze','Picture a small graze on a knee. Broken skin lets microbes enter. Intact skin, with sweat and other secretions, is the first defence, because it makes the surface harder for microbes to settle.'],
+['A fast, general response','Innate immunity is the body’s quick, general defence. Phagocytes are white blood cells that can engulf microbes. Inflammation, with redness and swelling, brings more blood and immune cells to the spot.'],
+['A slower, targeted response','Adaptive immunity is slower and more specific. Lymphocytes are its white blood cells. B cells can become plasma cells that release antibodies, proteins that bind one microbe. T cells attack infected cells.'],
+['Where immune cells gather','Bone marrow makes lymphocytes. T cells mature in the thymus, an organ in the chest. Lymph nodes filter lymph, fluid drained from tissues. The spleen filters blood and hosts immune responses.'],
+['A faster reply the next time','After a first infection, or a vaccine that trains the same system, a later meeting with that microbe is often faster and milder. Without these defences, ordinary infections could become life-threatening.']
+],
+check:[
+['What is the body’s first barrier against microbes?','Intact skin',['The spleen, which filters the blood','The thymus, where T cells mature','A lymph node, which filters lymph'],'Unbroken skin keeps many microbes out; a cut opens a way in.'],
+['What is innate immunity?','A quick, general defence against invaders',['A slow response that targets one microbe only','Inflammation with no white blood cells','Antibodies released by plasma cells'],'Innate responses start quickly, while adaptive immunity takes longer to build.'],
+['Which cells release antibodies?','Plasma cells that come from B cells',['T cells, which attack infected cells','Phagocytes, which engulf microbes','Red blood cells, which carry oxygen'],'Antibodies are proteins that bind a particular microbe.'],
+['What does a vaccine do?','It trains immune memory without causing the full disease',['It replaces the spleen as a blood filter','It removes the need for intact skin','It stops T cells maturing in the thymus'],'A later meeting with the same microbe can then be faster and milder.']
+]}],
 more:[
 ['What connects a muscle to a bone?','A tendon',['A ligament','A nerve','A vein'],'Ligaments connect bone to bone at a joint.'],
 ['What is the longest bone in the body?','The femur (thigh bone)',['The humerus','The spine','The tibia'],'The femur runs from the hip to the knee.'],
@@ -87,7 +152,72 @@ check:[
 ['What is a producer?','A living thing that makes its own food, like a plant',['An animal that eats plants','An animal that hunts','A fungus that breaks down dead things'],'Producers capture energy from sunlight.'],
 ['Roughly how much energy passes up to the next level?','About 10%',['About 90%','All of it','About half'],'Most energy is used for living or lost as heat.'],
 ['What happens to the kelp if sea otters disappear?','Urchins multiply and eat the kelp',['The kelp grows faster','Nothing changes','The kelp moves to deeper water'],'Otters keep urchin numbers down, which protects the kelp.'],
-['What do decomposers do?','Break down dead things and recycle nutrients',['Make food from sunlight','Hunt herbivores','Carry pollen'],'Without them, nutrients would stay locked in dead material.']]}],
+['What do decomposers do?','Break down dead things and recycle nutrients',['Make food from sunlight','Hunt herbivores','Carry pollen'],'Without them, nutrients would stay locked in dead material.']]},
+{id:'biology-4',title:'Evolution',see:'In Biology, open DNA and genes and step along the helix. A change in that code is a mutation.',steps:[
+['Bones in a museum drawer','Picture a tray of fossil bones. Fossils are remains or traces of past life, often locked in rock. They show that plants and animals of earlier times were not the same as those alive today.'],
+['Change across generations','Evolution is change in the inherited traits of a population over generations. A population is one kind of living thing in one place. Darwin and Wallace explained a main route of that change: natural selection.'],
+['Natural selection','Offspring vary, and some differences are inherited. More young are born than can survive, so there is competition. Individuals with helpful inherited traits are more likely to reproduce, so those traits become commoner.'],
+['Where new variation comes from','A mutation is a change in DNA, the genetic material, and the source of new inherited variation. An adaptation is a heritable trait that aids survival, such as thick fur in a cold place.'],
+['Shared bones, shared ancestry','Homologous structures share a basic layout inherited from a common ancestor, such as bones in a human arm and a whale flipper. Evolution explains life’s diversity and why living things fit their surroundings.']
+],
+check:[
+['What is evolution?','Change in the inherited traits of a population over generations',['A single animal changing its bones in one lifetime','The growth of one plant from seed to flower','A population staying the same while only fossils change'],'Evolution is inherited change in populations, not a sudden change in one body.'],
+['What is natural selection?','Helpful inherited traits becoming commoner because those individuals leave more offspring',['Every individual in a population becoming identical at birth','Helpful traits appearing only in fossils, not in living populations','Inherited traits fading because more young are born than can survive'],'Inherited differences that aid survival and reproduction become more common over generations.'],
+['What is a mutation?','A change in DNA',['An adaptation such as thick fur','Natural selection acting on a population','A fossil locked in rock'],'Mutation is the ultimate source of new genetic variation.'],
+['What do fossils show?','Living things of the past were not the same as those of today',['That living things never inherit traits','That a population cannot change over generations','That every fossil matches a species alive today'],'The fossil record shows change in form over long stretches of time.']
+]},
+{id:'biology-5',title:'Plants',see:'In Biology, open Cells, choose Plant cell, and tap Chloroplasts.',steps:[
+['A leaf held to the light','Hold a green leaf to the light. Most of a plant’s food is made in leaves. The shoot system is stems, leaves, flowers and fruits. Roots anchor the plant and take in water and minerals.'],
+['Photosynthesis','Photosynthesis uses sunlight, carbon dioxide and water to make sugars, and it releases oxygen. It happens in chloroplasts, the green organelles in plant cells. Chlorophyll is the pigment that first captures the light.'],
+['Pores and pipes','Stomata are tiny pores, often under a leaf, that let gases move. Xylem carries water and minerals up from the roots. Phloem carries sugars from the leaves to the rest of the plant.'],
+['Plant cells look different','Plant cells have a stiff cell wall, chloroplasts and a large central vacuole, which animal cells lack. The vacuole’s pressure helps keep the plant firm. When that pressure drops, leaves wilt.'],
+['Food, oxygen and shelter','Photosynthesis stores energy that almost every food chain depends on, and it supplies oxygen many living things need. Plants also hold soil, give shelter, and provide food, fibre and building material.']
+],
+check:[
+['What does photosynthesis need?','Sunlight, carbon dioxide and water',['Sunlight, oxygen and sugar','Carbon dioxide, water and oxygen released as food','Only water drawn up by the xylem'],'Those three inputs are used to make sugars, and oxygen is released.'],
+['Where does photosynthesis mainly happen in a plant cell?','In the chloroplasts',['In the vacuole only','In the cell wall only','In the stomata only'],'Chloroplasts hold chlorophyll, the pigment that captures light.'],
+['What does xylem carry?','Water and minerals from the roots',['Sugars only, from leaves to roots','Air into and out of the stomata','Sugars made in the chloroplasts'],'Phloem carries sugars; xylem carries water and minerals.'],
+['Which parts belong to the shoot system?','Stems, leaves, flowers and fruits',['Only the underground roots','Roots together with the xylem','Only the stomata on a leaf'],'The root system anchors the plant and absorbs water and minerals.']
+]},
+{id:'biology-6',title:'Bacteria and viruses',see:'In Biology, open Cells, choose Animal cell, and tap Lysosomes, which can break down invading bacteria.',steps:[
+['Too small to see','Pond water can look clear and still hold huge numbers of microbes. Bacteria are living cells so small that you need a microscope. They live in soil, water, air, and on plants and animals.'],
+['A cell without a nucleus','Bacteria are prokaryotes: their DNA is not kept inside a true nucleus. Most have a cell wall containing peptidoglycan, a mesh-like material. Most bacteria are harmless or helpful. A pathogen causes disease.'],
+['Viruses are not cells','A virus is not made of cells. It is DNA or RNA in a protein coat called a capsid. It must enter a host cell and use that cell’s machinery to make more virus particles.'],
+['Medicines are not the same','Antibiotics kill bacteria or stop them growing. They do not treat viruses, because a virus is not a bacterial cell. Some viral illnesses have antiviral drugs, and vaccines can train immunity before infection.'],
+['Choosing the right medicine','Many bacteria recycle nutrients or live harmlessly on the body, while a few cause disease. Using antibiotics against a virus will not clear the infection and can help resistant bacteria survive.']
+],
+check:[
+['What is a prokaryote?','A cell whose DNA is not kept in a true nucleus',['A virus with DNA or RNA in a capsid','A cell whose DNA is kept in a true nucleus','A pathogen, whether it is a cell or not'],'Bacteria are prokaryotes; their genetic material is not housed in a nucleus.'],
+['What is a virus made of?','Genetic material inside a protein coat',['A full cell with a nucleus','A bacterial cell with a peptidoglycan wall','DNA kept loose, with no protein coat'],'Viruses are acellular: they are not made of cells.'],
+['Do antibiotics treat viruses?','No, antibiotics target bacteria, not viruses',['Yes, they kill bacteria and viruses alike','Yes, because a virus is a kind of bacterium','No, because antibiotics only treat pathogens that are viruses'],'A virus is not a bacterial cell, so antibacterial drugs do not clear a viral infection.'],
+['What is a pathogen?','A microbe that causes disease',['Any bacterium, including helpful ones','Any virus, but never a bacterium','A prokaryote, because it lacks a nucleus'],'Most bacteria are harmless or helpful; pathogens are the ones that cause disease.']
+]},
+{id:'biology-7',title:'How living things are classified',steps:[
+['A dog and a wolf','A pet dog and a wolf can share a naming pattern. Classification sorts living things into groups, so people everywhere can use the same names and see which organisms are related.'],
+['A ladder of groups','Taxonomy is the science of classification. Groups run from broad to narrow: domain, kingdom, phylum, class, order, family, genus and species. Species is the most specific ordinary rank.'],
+['Two-word names','Binomial nomenclature is the two-word naming system. The genus starts with a capital, and the species word does not. Humans are Homo sapiens. The dog’s scientific name is Canis lupus.'],
+['Three domains of life','All life is placed in three domains. Bacteria and Archaea are prokaryotes, cells without a nucleus. Eukarya includes organisms whose cells have a nucleus, such as plants, animals and fungi. Viruses are left out.'],
+['Shared names and relationships','Shared names stop confusion when one animal has many local names. Grouping also shows evolutionary relationships, which helps the study of disease, crops and conservation. New evidence can revise a classification.']
+],
+check:[
+['What is taxonomy?','The science of classifying living things',['The two-word naming of genus and species','The sorting of life into three domains only','The study of viruses as a fourth domain'],'Taxonomy builds shared systems for naming and grouping organisms.'],
+['What is binomial nomenclature?','A two-word scientific name, genus then species',['A local nickname used in one place','A rank above domain, such as kingdom','A species name written before the genus'],'The genus is capitalised and the species word is not.'],
+['Which domain includes plants and animals?','Eukarya',['Bacteria','Archaea','A domain made only of viruses'],'Eukarya contains organisms whose cells have a nucleus.'],
+['Why are viruses left out of the three domains?','They are not made of cells',['They belong in Eukarya with plants','They are prokaryotes in the domain Bacteria','They are too closely related to fungi'],'The domains classify cellular life.']
+]},
+{id:'biology-8',title:'Ecosystems under pressure',see:'In Biology, open the Food web and try removing the sea otters.',steps:[
+['A kelp forest thinning out','An underwater kelp forest holds tall brown fronds and fish in the shade. An ecosystem is the living things in a place plus their non-living surroundings. Damage to one part can change the web.'],
+['Losing a home','Habitat loss is the greatest threat to biodiversity, the variety of living things. Clearing forest, damming a river or draining a wetland can remove the only place a species can live.'],
+['Taking too much','Overharvesting means taking plants or animals faster than they can replace themselves. Fishing, hunting or logging at that pace can crash a population. Other species in the food web then feel the loss.'],
+['Newcomers and a changing climate','An exotic species is brought where it did not evolve. Some become invasive and harm native species by competing, hunting or spreading disease. Climate change is predicted to become a major cause of extinctions.'],
+['Food, water and stable places','Biodiversity supports food, clean water, medicines and stable ecosystems. Habitat loss, overharvesting, invasive species and climate change are driven largely by human demand. Protecting habitats keeps those supports working.']
+],
+check:[
+['What is the greatest threat to biodiversity?','Habitat loss',['Overharvesting that still leaves the habitat','An exotic species that never becomes invasive','Climate change, which is not yet the greatest threat'],'If a species loses its habitat, it can become extinct.'],
+['What is overharvesting?','Taking organisms faster than they can replace themselves',['Clearing the only habitat a species can live in','Bringing an exotic species into a new place','A predicted rise in extinctions from climate change'],'Populations can crash when removal outpaces recovery.'],
+['What is an invasive species?','An introduced species that spreads and harms the new ecosystem',['Any native plant in its own habitat','An exotic species that does not spread or cause harm','A species lost when its habitat is cleared'],'Exotic species can compete with, prey on, or bring disease to native species.'],
+['What is biodiversity?','The variety of living things',['Only the non-living surroundings of an ecosystem','The number of individuals in one population','A food web with every species removed'],'Biodiversity includes the variety of species and the ecosystems they form.']
+]}],
 more:[
 ['Which gas do plants give off in photosynthesis?','Oxygen',['Carbon dioxide','Nitrogen','Methane'],'Plants take in carbon dioxide and give off oxygen.'],
 ['RNA uses which letter in place of T?','U',['A','G','C'],'U stands for uracil.'],
@@ -130,7 +260,72 @@ check:[
 ['In a covalent bond, atoms…','Share electrons',['Give away protons','Melt together','Swap nuclei'],'Sharing electrons holds the atoms together.'],
 ['What holds table salt together?','Ionic bonds',['Covalent bonds','Magnetism','Glue-like proteins'],'Sodium gives an electron to chlorine, and the two ions attract.'],
 ['In a chemical reaction, the total mass…','Stays the same',['Always goes up','Always goes down','Disappears'],'Atoms are rearranged, not created or destroyed.'],
-['How do we know what stars are made of?','From the coloured lines in their light',['By visiting them','From their size','From their age'],'Each element leaves its own pattern of lines in starlight.']]}],
+['How do we know what stars are made of?','From the coloured lines in their light',['By visiting them','From their size','From their age'],'Each element leaves its own pattern of lines in starlight.']]},
+{id:'chemistry-4',title:'Solids, liquids and gases',see:'In Chemistry, open the Periodic table, pick Iron, open Matter, and move Temperature.',steps:[
+['Ice, water and steam','Ice, liquid water and steam are states of matter. A state is the form a substance takes, such as solid, liquid or gas. The substance can stay the same while the state changes.'],
+['How the particles sit','In a solid, particles sit close and vibrate in place, so the solid keeps its shape. In a liquid, particles stay close but slide past one another. Gas particles are far apart and move freely.'],
+['Melting, boiling and back','Heating gives particles energy to overcome attractions. At the melting point a solid becomes a liquid. At the boiling point a liquid becomes a gas. Cooling can reverse this: a gas condenses, a liquid freezes.'],
+['Shape and volume','A solid keeps a definite shape and volume. A liquid keeps its volume but takes the container’s shape. A gas fills the shape and volume of its container, because its particles are held loosely.'],
+['Weather, cooking and engines','Changes of state happen in weather, cooking and engines. Melting ice and boiling water are one substance changing form. The state shows how a material fills a space, and what heating can do.']
+],
+check:[
+['What is a state of matter?','The form a substance takes, such as solid, liquid or gas',['The melting point of a solid only','The boiling point of a liquid only','A particle vibrating in one fixed place'],'A state describes whether matter is solid, liquid or gas under the conditions around it.'],
+['How do particles behave in a solid?','They sit close and vibrate in place',['They stay close but slide past one another','They sit far apart and move freely','They leave the solid whenever it is heated a little'],'Solid particles are packed and mostly stay in place, so the solid keeps its shape.'],
+['What happens at the boiling point?','A liquid becomes a gas',['A solid becomes a liquid','A gas condenses into a liquid','A liquid freezes into a solid'],'Boiling is the change from liquid to gas.'],
+['How does a gas fill its container?','It spreads to fill both the shape and the volume',['It keeps a fixed shape and a fixed volume','It keeps its volume but takes the container’s shape','It keeps its shape but spreads to fill the volume'],'Gas particles are far apart and move freely, so the gas takes the container.']
+]},
+{id:'chemistry-5',title:'Acids and bases',see:'In Chemistry, open the Bonding panel and turn Hydrogen chloride.',steps:[
+['A lemon and baking soda','Lemon juice is an acid, and baking soda is a base. An acid can donate a hydrogen ion, a hydrogen atom that has lost its electron. A base can accept that hydrogen ion.'],
+['Sour taste and colour changes','Many acids taste sour, including lemon juice and vinegar. Acids and bases can change the colour of certain dyes. Such a dye is an indicator, used to show whether a solution is acidic or basic.'],
+['The pH scale','The pH scale shows how acidic or basic a watery solution is. Pure water is neutral, with a pH of 7. Below that value a solution is acidic, and above it the solution is basic.'],
+['When an acid meets a base','An acid and a base can cancel each other’s effects. That reaction is neutralisation, and it often makes a salt and water. Antacids are bases that neutralise excess acid in the stomach.'],
+['Labels, food and the stomach','Acids and bases turn up in food, cleaning and the body. Knowing which is which helps you read a label and see why baking soda can cancel the effect of an acid.']
+],
+check:[
+['What can an acid donate?','A hydrogen ion',['A hydrogen atom that still has its electron','A base, which then accepts the ion','A salt made during neutralisation'],'An acid can donate a hydrogen ion, which is a hydrogen atom that has lost its electron.'],
+['What does a pH of 7 mean for pure water?','The water is neutral',['The water is acidic, below 7','The water is basic, above 7','The water is an indicator'],'Pure water is neutral, with a pH of 7.'],
+['What is neutralisation?','A reaction in which an acid and a base cancel each other’s effects',['A dye changing colour in an acid','An acid donating a hydrogen ion with no base present','Pure water staying at pH 7'],'Neutralisation often makes a salt and water.'],
+['What is an indicator?','A substance whose colour shows whether a solution is acidic or basic',['A base that neutralises stomach acid','A salt made when an acid meets a base','A sour taste shared by many acids'],'Indicators are dyes that change colour with acids and bases.']
+]},
+{id:'chemistry-6',title:'Metals',see:'In Chemistry, open the Periodic table and pick Iron or Copper.',steps:[
+['A coin and a nail','Copper and iron are familiar metals. Metals are usually shiny and conduct heat and electricity well. Most metals are solid at room temperature, though mercury is a liquid.'],
+['Bend, hammer and draw','Many metals are malleable: they can be hammered into a new shape without shattering. Many are ductile: they can be drawn into wires. Those traits suit pots, sheets and cables.'],
+['Why metals conduct','In a metal, some outer electrons can move through the solid. This is a sea of electrons, a shared pool not tied to one atom. Moving electrons carry electric current and help carry heat.'],
+['When iron rusts','Iron rusts when exposed to oxygen and water. Rust is a new substance, so rusting is a chemical change. Rust flakes away and exposes fresh iron. Paint can keep oxygen and water off the metal.'],
+['Alloys in tools and wires','An alloy is a solid mixture of a metal with other elements. Brass is copper mixed with zinc. Steel is mostly iron, with a little carbon. Protecting metals from rust helps tools and wires last.']
+],
+check:[
+['What does malleable mean?','Able to be hammered into a new shape without shattering',['Able to be drawn out into wires','Able to conduct heat and electricity','Always liquid at room temperature'],'Malleable metals can be pressed into shape, which is why they suit pots and sheets.'],
+['Why can metals conduct electricity?','Some outer electrons can move through the solid',['Every electron stays tied to one metal atom','Only rust on the surface carries the current','The metal must melt before electrons can move'],'Moving electrons carry electric current through the metal.'],
+['What does iron need in order to rust?','Oxygen and water',['Oxygen, but no water','Water, but no oxygen','Paint, which starts the chemical change'],'Rust forms when iron is exposed to oxygen and water.'],
+['What is an alloy?','A solid mixture of a metal with other elements',['A pure metal such as copper or iron','Rust, formed when iron meets oxygen and water','A sea of electrons inside any metal'],'Brass and steel are alloys.']
+]},
+{id:'chemistry-7',title:'Carbon',see:'In Chemistry, open the Periodic table and pick Carbon. In Bonding, Methane shows carbon joined to hydrogen.',steps:[
+['A pencil mark','The grey mark a pencil leaves comes from graphite, a soft form of carbon. Carbon is a non-metal. Pure carbon also occurs as diamond, which is hard. Different forms of one element are allotropes.'],
+['Carbon can form many bonds','A carbon atom can form four strong bonds with other atoms, so it can build chains and rings. In methane, carbon is joined to hydrogen. That habit helps carbon make many compounds.'],
+['Diamond and graphite','In diamond, each carbon is joined to neighbours in a tight network, so diamond is very hard. In graphite, carbon atoms form layers that can slide, so graphite is soft. Graphite also conducts electricity.'],
+['Carbon in living things','Living things on Earth are built mostly from carbon compounds. Carbon’s many bonding patterns make the variety of molecules in cells possible. Hydrocarbons contain only carbon and hydrogen, and many are fuels.'],
+['Soft graphite and hard diamond','Carbon appears as pencil graphite, hard diamond, fuels and the molecules of life. Its bonds explain why one element can mark paper or be a gem, and why living chemistry depends on it.']
+],
+check:[
+['What is graphite?','A soft form of carbon',['A hard form of carbon','A hydrocarbon used as a fuel','A carbon compound found only in living cells'],'Graphite is the soft form of carbon used in pencils.'],
+['How many strong bonds can a carbon atom form?','Four',['Two, as in a simple chain only','Three, because graphite forms layers','One, because carbon is a non-metal'],'Carbon can form four strong bonds, which lets it build chains and rings.'],
+['Why is diamond very hard?','Its carbon atoms are joined in a tight network',['Its carbon layers can slide over one another','It is graphite that has been pressed flat','It conducts electricity, unlike graphite'],'The network of strong bonds holds diamond rigidly.'],
+['What are hydrocarbons?','Compounds made only of carbon and hydrogen',['Allotropes such as diamond and graphite','Carbon joined to any atom, including oxygen','Pure carbon with no other element'],'Many hydrocarbons are used as fuels.']
+]},
+{id:'chemistry-8',title:'Chemistry in the kitchen',see:'In Chemistry, open the Bonding panel and turn Carbon dioxide, then Water.',steps:[
+['Picture a pot and rising dough','Picture a pot coming to the boil, and bread dough rising. A kitchen is full of changes in matter. A physical change alters form but not the substance. A chemical change makes new substances.'],
+['Dissolving and melting','Stirring sugar into warm coffee is a physical change. The sugar is still sugar, only spread through the drink. Melting ice is also physical: the water can freeze again, because nothing new has formed.'],
+['Cooking makes new substances','Cooking food causes chemical changes. Browning meat makes new substances, so the cooked food is not the starting material. Burning a match is also chemical: the match and oxygen become new substances.'],
+['Bubbles that lift the dough','Baking soda is a base. With an acid such as lemon juice in a batter, carbon dioxide forms and the batter rises. Yeast can lift dough too: it feeds on carbohydrates and releases carbon dioxide.'],
+['Knowing which change you are seeing','Boiling, dissolving, rising dough and browning meat are kitchen changes you can watch. Telling a physical change from a chemical one helps you see why dough rises and why cooked food is different.']
+],
+check:[
+['What is a physical change?','A change of form that does not make a new substance',['A change that makes one or more new substances','A change that browns meat as it cooks','A change that burns a match in oxygen'],'Melting ice and dissolving sugar change form, not the substance.'],
+['Is stirring sugar into coffee a chemical change?','No, it is a physical change',['Yes, because the sugar is no longer solid','Yes, because coffee and sugar form a new substance','Yes, because warming the coffee cooks the sugar'],'The sugar is still sugar, only spread through the drink.'],
+['What gas forms when baking soda meets an acid in a batter?','Carbon dioxide',['Oxygen, released as the batter warms','Steam from the water in the batter','Hydrogen from the acid alone'],'The carbon dioxide bubbles make the batter rise.'],
+['What does yeast release that lifts bread dough?','Carbon dioxide',['Oxygen taken from the carbohydrates','Steam, because yeast heats the dough','Baking soda left in the flour'],'Yeast feeds on carbohydrates and releases carbon dioxide bubbles.']
+]}],
 more:[
 ['What is the symbol for gold?','Au',['Ag','Go','Gd'],'From the Latin aurum. Ag is silver.'],
 ['What is the atomic number of oxygen?','8',['6','16','1'],'Oxygen atoms have 8 protons.'],
@@ -173,7 +368,72 @@ check:[
 ['Energy is measured in…','Joules',['Watts','Volts','Newtons'],'A watt is one joule every second.'],
 ['Heat a sealed gas. What happens to its pressure?','It rises',['It falls','It stays the same','It becomes zero'],'Faster particles hit the walls harder and more often.'],
 ['What pushes a current around a circuit?','Voltage',['Resistance','Plastic insulation','Friction'],'Voltage is the push; resistance holds the current back.'],
-['Moving a magnet near a coil of wire…','Makes an electric current',['Cools the wire','Turns the wire into a magnet forever','Does nothing'],'This is electromagnetic induction.']]}],
+['Moving a magnet near a coil of wire…','Makes an electric current',['Cools the wire','Turns the wire into a magnet forever','Does nothing'],'This is electromagnetic induction.']]},
+{id:'physics-4',title:'Gravity',see:'In Physics, open the Orbital lab and launch a moon. Gravity keeps the moon on its path.',steps:[
+['A ball that falls','A ball slips from your hand and drops. Gravity is the pull between masses. Earth pulls the ball down, and the ball pulls Earth, though Earth’s answering motion is too small to notice.'],
+['Heavy and light fall together','If air resistance is negligible, heavy and light objects share the same acceleration. Near Earth it is about 9.8 metres per second squared. Air can slow a light object such as a feather.'],
+['Mass and weight','Mass is the amount of matter in an object. Weight is the gravitational force on that mass. On Earth, weight equals mass times gravitational acceleration. The same object weighs less on the Moon.'],
+['Stronger close up','Gravity grows weaker as two masses move farther apart. The pull grows stronger when either mass is larger. Earth holds us down, and the same kind of attraction keeps the Moon moving around Earth.'],
+['Feet, air and the Moon’s path','Gravity keeps feet on the ground, holds air around Earth, and keeps the Moon and planets on their paths. Without it, dropped objects would not fall and worlds would not stay bound to their stars.']
+],
+check:[
+['What is gravity?','The pull between masses',['The weight of an object on Earth only','The acceleration of a falling feather','A push that grows stronger with distance'],'Earth pulls a dropped ball down, and the ball pulls Earth as well.'],
+['If air resistance is negligible, how do heavy and light objects fall?','With the same acceleration',['The heavy one falls with greater acceleration','The light one falls with greater acceleration','Both fall, but only the heavy one has weight'],'Near Earth that shared acceleration is about 9.8 metres per second squared.'],
+['What is weight?','The gravitational force on a mass',['The amount of matter in an object','The mass of an object on the Moon','The distance between two masses'],'Mass stays the same, but weight is smaller where gravity is weaker, as on the Moon.'],
+['What happens to gravity as two masses move farther apart?','It grows weaker',['It grows stronger','It stays the same unless a mass changes','It becomes weight instead of mass'],'The pull is stronger when the masses are closer or larger.']
+]},
+{id:'physics-5',title:'Magnets',see:'In Physics, open the Induction bench. The magnet is marked N and S.',steps:[
+['A magnet on a fridge','A magnet can hold a note on a fridge. Every magnet has two poles, north and south. Poles are where magnetic force is strongest, and both poles can attract a piece of iron.'],
+['Attract and repel','Like poles repel: north pushes north, and south pushes south. Unlike poles attract. Both poles of a magnet attract unmagnetised iron, which is why a magnet can pick up a nail.'],
+['Poles come in pairs','You cannot break off a lone north pole. Cut a magnet, and each piece still has both poles. A compass needle is a small magnet that points toward Earth’s geographic north.'],
+['The field around a magnet','A magnetic field is where a magnet can exert a force without touching. Field lines leave the north pole and enter the south pole. A compass needle lines up with those lines.'],
+['Fridge notes and compass needles','Magnets hold notes, turn compass needles, and can make a current when moved near a coil. Poles and fields explain why two magnets snap together or push apart, and why a compass shows direction.']
+],
+check:[
+['How many poles does every magnet have?','Two, north and south',['One north pole, with no south pole','Two north poles, with no south pole','A north pole only after the magnet is cut'],'The poles are where the magnetic force is strongest.'],
+['What do two north poles do when brought together?','They repel',['They attract','They attract only if both magnets touch iron','They line up like a compass needle'],'Like poles repel, and unlike poles attract.'],
+['What happens if you cut a magnet in two?','Each piece still has a north pole and a south pole',['One piece keeps the north pole only','One piece keeps the south pole only','Each piece keeps the pole that was nearest the cut'],'A single magnetic pole cannot be isolated.'],
+['What is a magnetic field?','A region where a magnet can exert a force without touching',['The iron a magnet can pick up','The north pole alone','The path of a compass only when it touches the magnet'],'Field lines leave the north pole and enter the south pole.']
+]},
+{id:'physics-6',title:'Floating and sinking',see:'In Physics, open the Wave tank. The water there is a fluid, and floating depends on the upward push of a fluid.',steps:[
+['Wood floats, brass sinks','Wood can float in water while brass sinks. Floating depends on density, and on the upward push of the fluid, not only on how heavy an object feels in your hand.'],
+['What density means','Density is mass divided by volume. An object can match another’s mass yet be larger, giving a lower density. Wood can float while brass of the same mass sinks, because wood takes more space.'],
+['The upward push','Any object in a fluid feels a buoyant force, an upward force from the fluid. Pressure is higher deeper down, so the upward push on the bottom exceeds the downward push on top.'],
+['Archimedes’ principle','The buoyant force equals the weight of the fluid displaced. If that force is less than the object’s weight, the object sinks. If the forces balance, it can float. A clay boat can float.'],
+['Ships, swimmers and a clay boat','Ships, submarines and swimmers depend on buoyancy, the upward support a fluid gives. Average density decides whether an object floats. Changing shape, as with a clay boat, changes how much fluid is displaced.']
+],
+check:[
+['What is density?','Mass divided by volume',['Volume divided by mass','Mass times volume','The weight of the fluid displaced'],'A larger object with the same mass has a lower density.'],
+['What is a buoyant force?','The upward force a fluid exerts on an object',['The weight of the object in air','The downward push of the fluid on the top only','The density of the object, not of the fluid'],'Pressure is higher deeper down, so the net push from the fluid is upward.'],
+['What does Archimedes’ principle say?','The buoyant force equals the weight of the fluid displaced',['The buoyant force equals the object’s mass','The buoyant force equals the object’s density','A sinking object displaces no fluid'],'If that upward force is less than the object’s weight, the object sinks.'],
+['Why can a clay boat float when a clay lump sinks?','The boat displaces more water, so the buoyant force is greater',['The boat has less mass than the lump','The lump displaces more water than the boat','Clay floats only when it is packed into a lump'],'The mass can stay the same while the shape changes how much fluid is displaced.']
+]},
+{id:'physics-7',title:'Pressure',see:'In Physics, open the Gas piston and drag the brass piston to squeeze the neon. Watch the pressure.',steps:[
+['A drawing pin','A drawing pin’s push is sharper on the point than on a flat finger. Pressure is force divided by the area it acts on. A smaller area means higher pressure for the same force.'],
+['Measuring pressure','The SI unit of pressure is the pascal: one newton spread over one square metre. The force acts perpendicular to the surface, while pressure is that force divided by area.'],
+['Deeper water, higher pressure','In a still liquid, pressure increases with depth because of the weight of fluid above. Swimmers feel this in their ears. That pressure depends on the liquid’s density, the depth and the pull of gravity.'],
+['Squeezing a gas','Gas particles hit the container walls and create pressure. Squeeze the same gas into a smaller volume and the pressure rises, because particles strike the walls more often. Heating the gas can raise pressure too.'],
+['Points, ears and squeezed gas','Pressure explains why a sharp point pierces, why ears feel depth underwater, and why a squeezed gas pushes harder on its container. Tyres, dams and weather depend on how force is spread.']
+],
+check:[
+['What is pressure?','Force divided by the area it acts on',['Force times the area it acts on','Area divided by the force','Force alone, with no regard to area'],'The same force on a smaller area gives a higher pressure.'],
+['What is the SI unit of pressure?','The pascal',['The newton','The square metre','The newton per square centimetre only'],'A pascal is one newton spread over one square metre.'],
+['What happens to pressure as you go deeper in a still liquid?','It increases',['It decreases, because there is less liquid below','It stays the same at every depth','It depends only on the area of the swimmer'],'The weight of the fluid above grows with depth.'],
+['What happens to the pressure if the same gas is squeezed into a smaller volume?','It rises',['It falls, because the particles have less room to hit','It stays the same if the gas is not heated','It falls to the pressure of the liquid around it'],'The particles strike the walls more often.']
+]},
+{id:'physics-8',title:'A first look at relativity',see:'In Physics, open the Optics rail. Light on that bench is the same light whose speed stays the same for every inertial observer.',steps:[
+['Picture a flash of light','Picture a flash of light crossing a dark room. Special relativity is Einstein’s theory of motion, published in 1905. It starts from two postulates, statements taken as the foundation of the theory.'],
+['No special state of rest','The first postulate says the laws of physics are the same in every inertial frame, a viewpoint that is not accelerating. No such frame is absolutely at rest. Only relative motion can be measured.'],
+['Light keeps one speed','Light in a vacuum travels at the same speed for every inertial observer, whatever the source does. That speed is about 300,000 kilometres each second. An object with mass cannot reach it.'],
+['Time is not the same for everyone','Because light’s speed stays the same, clocks moving relative to each other need not agree. Time dilation is a lengthened time interval measured from a frame that moves relative to the events.'],
+['Space, time and a speed limit','Special relativity changed ideas of space and time that had seemed obvious. Light’s speed is a limit for objects with mass, so very fast motion cannot be treated by simply adding everyday speeds.']
+],
+check:[
+['What does the first postulate of special relativity say?','The laws of physics are the same in every inertial frame',['One inertial frame is absolutely at rest','The laws of physics change in every moving frame','Only relative motion of light can be measured'],'An inertial frame is a viewpoint that is not accelerating.'],
+['What does the second postulate say about light in a vacuum?','It travels at the same speed for every inertial observer',['Its speed depends on the motion of the source','Its speed depends on the motion of the observer','It travels slower than any object with mass'],'That speed is about 300,000 kilometres each second.'],
+['Can an object with mass reach the speed of light?','No',['Yes, if it moves in an inertial frame','Yes, if the light comes from a moving source','Yes, because clocks can disagree'],'Special relativity treats the speed of light as a limit for objects with mass.'],
+['What is time dilation?','The lengthening of a time interval measured from a moving frame',['A clock that runs slow for the person beside it','A change in the speed of light between two frames','The first postulate applied only to clocks at rest'],'Clocks moving relative to each other need not agree on the time between events.']
+]}],
 more:[
 ['What is the unit of force?','The newton',['The joule','The watt','The hertz'],'Named after Isaac Newton.'],
 ['Which travels faster, light or sound?','Light',['Sound','They are the same','It depends on the weather'],'That is why you see lightning before you hear thunder.'],
@@ -216,7 +476,72 @@ check:[
 ['Which is the largest country by area?','Russia',['Canada','China','The United States'],'It spans eleven time zones.'],
 ['What is the capital of Australia?','Canberra',['Sydney','Melbourne','Perth'],'Canberra was built as a compromise between Sydney and Melbourne.'],
 ['Which country has had the most people since 2023?','India',['China','The United States','Indonesia'],'Both India and China have over 1.4 billion people.'],
-['Which national flag is not a rectangle?','Nepal\'s',['Japan\'s','France\'s','Canada\'s'],'Nepal\'s flag is two stacked pennants.']]}],
+['Which national flag is not a rectangle?','Nepal\'s',['Japan\'s','France\'s','Canada\'s'],'Nepal\'s flag is two stacked pennants.']]},
+{id:'geography-4',title:'Rivers',steps:[
+['A creek joining a stream','A small creek runs downhill until it meets a wider stream. A river is water flowing on the land, pulled by gravity from higher ground toward lower ground. Streams and creeks are flowing water too.'],
+['Where a river begins and ends','Headwaters are a stream’s source and upper part. A tributary is a smaller stream that flows into a larger one. The mouth is where a stream reaches a larger stream, a lake or the sea.'],
+['The land that feeds a river','A watershed, or drainage basin, is the land whose rain and melting snow can flow toward one river. Ridges of higher land separate watersheds, so water on each side runs toward a different river.'],
+['Floods and new land','A flood plain is flat land beside a river, covered when the river is high. At the mouth, a river may drop sediment and build a delta. Some rivers dry up before the sea.'],
+['Water, valleys and settlements','Rivers carry fresh water, shape valleys and support plants, animals and people. Cities often grew beside them because a river offered water and a place to settle.']
+],
+check:[
+['What pulls river water downhill?','Gravity',['The push of the mouth','The pull of a nearby lake only','The ridge between two watersheds'],'Water flows from higher ground toward lower ground because of gravity.'],
+['What is a tributary?','A smaller stream that flows into a larger river, stream or lake',['The place where a river meets the sea','The source and upper part of a stream','Flat land flooded when a river is high'],'Tributaries join and help a river grow larger.'],
+['What is a watershed?','The land whose water can flow toward a particular river',['Only the river channel itself','The mouth of a river','A delta built from dropped sediment'],'A watershed is also called a drainage basin.'],
+['What is a flood plain?','Flat land beside a river that water covers when the river is high',['The source of a river','A ridge that separates two watersheds','The mouth of every river'],'Flood plains border the channel and flood at times of high water.']
+]},
+{id:'geography-5',title:'Mountains',see:'In Geography, open Terrain index and choose Mount Everest.',steps:[
+['A high ridge on the land','A steep ridge rises above nearby valleys. A mountain is land that stands well above the country around it. Mountains form in more than one way, and weather keeps wearing them down.'],
+['Mountains from colliding plates','Some mountains form where tectonic plates collide and the crust is pushed upward. The Himalayas rose this way after India collided with Asia. They include the highest peaks on land.'],
+['Mountains built by volcanoes','A volcanic mountain grows as lava, ash and other erupted material pile up around a vent. Chains of volcanic mountains can form where one plate sinks beneath another.'],
+['Wearing down and lifting up','Mountains stay high while uplift is faster than erosion, the wearing away and carrying off of rock. Rain, rivers, ice and wind move broken rock downhill. Glaciers can enlarge valleys.'],
+['Rivers, climate and the country around','Mountains steer rivers and separate watersheds, the lands that drain toward different streams. High ground also shapes local climate, including the rocks and rivers of the surrounding country.']
+],
+check:[
+['How did the Himalayas form?','Continents collided and the crust was pushed upward',['Lava and ash piled up around volcanic vents','One plate sank and built a chain of volcanoes','Erosion carved the peaks from a flat plain'],'India collided with Asia, and the crust was thrust upward into the Himalayas.'],
+['How does a volcanic mountain grow?','Lava, ash and other erupted material pile up',['Continents collide and fold the crust','Glaciers pile ice into a cone','Rivers drop sediment into a delta'],'A volcano is built by the material it erupts.'],
+['What is erosion?','The wearing away of rock and the carrying away of the pieces',['The upward push of colliding plates','The piling up of lava around a vent','The sinking of one plate beneath another'],'Rain, rivers, ice and wind wear mountains down.'],
+['When do mountains stay high?','While uplift proceeds faster than erosion',['While erosion proceeds faster than uplift','Only while plates have stopped moving','Only while rivers have stopped flowing'],'If erosion outpaces uplift, mountains are worn down.']
+]},
+{id:'geography-6',title:'Climate zones',steps:[
+['Darwin and Hobart feel different','Darwin sits in the tropical north and Hobart in the cooler south. Climate is the usual pattern of temperature and rainfall, not the weather on one day. Climate zones share a similar pattern.'],
+['Warmth near the Equator','Distance from the Equator strongly affects climate. Near the Equator, sunlight arrives more directly, so the tropical zone is warm. Cairns and Darwin are warm and humid for much of the year.'],
+['Dry air farther out','The subtropical zone lies farther from the Equator. Air that rose in the tropics sinks there as drier air, so the zone is relatively dry. Most of the world’s deserts sit in this belt.'],
+['Seasons in the temperate south','In the temperate zone, sunlight arrives at a lower angle, so the land is cooler than in the tropics. Earth’s tilt gives temperate places distinct seasons. Melbourne and Hobart have warm summers and cold winters.'],
+['Mountains, coasts and local climate','Mountains and distance from the sea also shape climate, so zones are not perfect bands. The Great Dividing Range helps the temperate zone reach along the New South Wales coast.']
+],
+check:[
+['What is climate?','The usual pattern of temperature and rainfall in a place',['The weather on a single afternoon','The temperature at noon on one day','The rainfall in one passing storm'],'Climate describes a long-running pattern, not one day’s weather.'],
+['What largely decides where climate zones lie?','Distance from the Equator',['Distance from the nearest capital','The height of one river mouth','The shape of a country’s flag'],'Sunlight arrives more directly near the Equator and at a lower angle farther away.'],
+['Which Australian cities are in the temperate zone?','Melbourne and Hobart',['Darwin and Cairns','Darwin and Hobart','Cairns and Melbourne'],'Temperate places have distinct seasons, with warm summers and cold winters.'],
+['Where do most of the world’s deserts sit?','In the subtropical zone',['In the tropical zone beside the Equator','In the temperate zone of the far south','Only on the temperate east coast'],'Sinking dry air helps keep the subtropical zone dry.']
+]},
+{id:'geography-7',title:'Why cities are where they are',see:'In Geography, open Find a place, choose a country, and read its Capital.',steps:[
+['A city beside a river','A city spreads along a river, with farms on the nearby plain. Cities need water and food. Many grew beside rivers and lakes, and most grew near productive farmland.'],
+['Water, food and travel','A river can supply fresh water, and fertile land nearby can grow food. London, New York and Buenos Aires grew on rivers in farming country and near routes for ocean shipping.'],
+['Capitals are chosen places','A capital is the city where a country’s government sits. It is not always the largest city. Canberra became Australia’s capital because neither Sydney nor Melbourne was chosen.'],
+['Sites can outlast their first use','Food can now travel long distances, and much fresh water comes from underground layers called aquifers. Many cities still sit beside the rivers where they began.'],
+['Reading a city from its site','A river, a coast or a chosen capital site helps explain how a city grew. The first advantages of a place still shape the city, even after transport and water supplies change.']
+],
+check:[
+['Why have many cities grown beside rivers?','Rivers supply water, and nearby land can grow food',['Rivers are always the seat of government','Rivers replace the need for nearby farmland','Rivers matter only after aquifers are used'],'Cities need water and food, so many sit beside rivers and near farmland.'],
+['Is a capital always the largest city?','No. A capital is where the government sits',['Yes, the capital is always the largest city','Yes, unless the city sits beside a river','No, a capital is always the smallest city'],'A capital can be smaller than other cities in the same country.'],
+['Why did Australia choose Canberra as its capital?','Neither Sydney nor Melbourne was chosen as the seat of government',['Canberra was already the largest Australian city','Canberra was chosen because it sat on the coast','Sydney was chosen, and Canberra was only a river port'],'The federal government was not placed in either rival city.'],
+['What are aquifers?','Underground layers that hold water',['Rivers that cities first grew beside','Farmland on the plain beside a city','Capital cities chosen by a government'],'Much of the world’s fresh water now comes from aquifers.']
+]},
+{id:'geography-8',title:'Maps and how they mislead',see:'In Geography, drag the globe. A globe shows Earth without flattening it onto a flat map.',steps:[
+['A round world on a flat sheet','An orange peel tears or stretches if flattened on a table. A map projection shows the round Earth on a flat surface. A globe keeps the round shape; a flat world map cannot.'],
+['Something has to give','No flat map can keep true directions, distances, areas and shapes all at once. A map can keep some of those qualities, but never all. Every flat world map misrepresents the surface.'],
+['The Mercator map','The Mercator projection keeps compass directions as straight lines, which helps navigation. Distances and areas near the poles are badly stretched. Greenland can look larger than South America.'],
+['Other maps, other choices','An equal-area map keeps region sizes closer to true, but shapes are distorted. An equidistant map keeps distances true only along certain lines. Mapmakers choose a projection to suit the job.'],
+['Reading size and distance with care','A misleading map can make a northern country look far bigger than it is, or make distances look wrong. Checking the projection helps you read size, shape and distance more carefully.']
+],
+check:[
+['What is a map projection?','A method for showing the round Earth on a flat surface',['A globe that keeps Earth’s round shape','A map that keeps every quality true at once','A list of country capitals'],'Every flat world map uses some projection.'],
+['What can no flat map of the whole Earth keep true all at once?','Directions, distances, areas and shapes',['Directions only, never distances','Areas only, never shapes','The names of oceans and countries'],'A flat map can keep some of those qualities, but never all of them.'],
+['What does the Mercator projection do near the poles?','It badly stretches distances and areas',['It keeps areas true and distorts directions','It shrinks polar lands until they vanish','It keeps distances true along every line'],'Greenland can look larger than South America on a Mercator map.'],
+['Why is a globe a better picture of the whole Earth?','It keeps the round shape without flattening the surface',['It uses the Mercator projection on a flat sheet','It keeps true distances only along certain lines','It stretches polar areas the way a flat map does'],'No flat map can rival a globe for showing the whole Earth truly.']
+]}],
 more:[
 ['What is the capital of Canada?','Ottawa',['Toronto','Montreal','Vancouver'],'Ottawa sits on the border of Ontario and Quebec.'],
 ['Which ocean lies between Africa and Australia?','The Indian Ocean',['The Pacific Ocean','The Atlantic Ocean','The Arctic Ocean'],'It is the third-largest ocean.'],
@@ -259,7 +584,72 @@ check:[
 ['Which rock forms from cooled magma or lava?','Igneous',['Sedimentary','Metamorphic','Fossil rock'],'Igneous comes from the Latin for fire.'],
 ['Marble is made when what is changed by heat and pressure?','Limestone',['Granite','Sand','Coal'],'Marble is a metamorphic rock.'],
 ['Where are most fossils found?','In sedimentary rock',['In igneous rock','In the outer core','In lava'],'Living things get buried in the layers of sediment.'],
-['About how old is Earth?','4.5 billion years',['6,000 years','45 million years','450 billion years'],'Dated from meteorites and the oldest minerals.']]}],
+['About how old is Earth?','4.5 billion years',['6,000 years','45 million years','450 billion years'],'Dated from meteorites and the oldest minerals.']]},
+{id:'geology-4',title:'Minerals and gems',see:'In Geology, open Rock cycle and tap Granite. The note names large crystals of quartz, feldspar and mica.',steps:[
+['Crystals in a piece of granite','A speckled piece of granite holds glassy, pale and dark crystals. Each kind of crystal is a mineral. A mineral is a naturally occurring inorganic material with an orderly structure and a characteristic composition.'],
+['Common minerals','Common minerals include quartz, feldspar, mica, olivine and calcite. Granite holds large crystals of quartz, feldspar and mica because it cooled slowly underground. Colour alone is a poor guide to identity.'],
+['How hard a mineral is','Hardness is resistance to scratching. The Mohs scale ranks minerals from talc, the softest, to diamond, the hardest. Quartz sits near the hard end. Diamond is the hardest natural gemstone on that scale.'],
+['When a mineral becomes a gem','A gemstone can be cut and polished for ornament. A gem is a gemstone that has been cut and polished. Ruby and sapphire are both corundum. Emerald is green beryl.'],
+['Rocks, ores and look-alike stones','Minerals build the rocks under your feet and the ores people mine. Hardness and composition help identify them. Two red stones need not be the same mineral, even if both have been cut as gems.']
+],
+check:[
+['What is a mineral?','A naturally occurring inorganic material with an orderly structure',['Any rock made of several minerals mixed together','A gemstone after it has been cut and polished','A crystal identified by colour alone'],'Rocks are made of one or more minerals.'],
+['Which minerals are named in the granite note?','Quartz, feldspar and mica',['Olivine, calcite and quartz','Feldspar, calcite and diamond','Mica, talc and corundum'],'Granite cooled slowly, so those crystals grew large enough to see.'],
+['What does the Mohs scale measure?','How well a mineral resists scratching',['How heavy a mineral is for its size','How old a mineral crystal is','How brightly a cut gem shines'],'Talc is the softest mineral on the scale, and diamond is the hardest.'],
+['What is a gem?','A gemstone that has been cut and polished',['Any mineral crystal still locked in granite','A gemstone that has not yet been cut','A rock made of quartz, feldspar and mica'],'A gemstone can be cut and polished; a gem is the finished stone.']
+]},
+{id:'geology-5',title:'Fossils',see:'In Geology, open Rock layers and tap Redwall Limestone. The note says the layer holds fossil corals, brachiopods and crinoids.',steps:[
+['A shell locked in stone','A seashell shape can sit inside a slab of rock. A fossil is a remain or trace of ancient life. Fossils include bones, shells, plant remains, or an imprint of a vanished creature.'],
+['Hard parts last longer','Animals with hard parts, such as shells and bones, are more likely to become fossils. Soft creatures such as worms are rarely preserved. Most living things decay first, so the fossil record is incomplete.'],
+['Buried where sediment gathers','A plant or animal that dies near water can be covered quickly by sediment, which raises its chance of becoming a fossil. Fossils are found almost only in sedimentary rock.'],
+['Traces, not only bodies','A trace fossil records what a living thing did, not the body itself. Footprints, burrows and trails are trace fossils. They can survive where body fossils do not, and show where an animal lived.'],
+['Reading a place from its fossils','Fossils show what lived in a place and what the environment was like. Sea fossils in limestone tell you the rock formed under water. Geologists also use fossils to match rock layers.']
+],
+check:[
+['What is a fossil?','A remain or trace of ancient life',['Any crystal locked inside granite','A shell that has not been buried','Sediment that has not yet become rock'],'Fossils can be body parts, imprints or traces of activity.'],
+['Why are soft-bodied animals rare as fossils?','They usually decay before they can be preserved',['They always lived far from water and sediment','They turn into igneous rock before burial','They leave footprints, which are body fossils'],'Hard parts such as shells and bones fossilise more readily.'],
+['In which rock are fossils found almost only?','Sedimentary rock',['Igneous rock formed from lava','Metamorphic rock changed by heat','Fresh sediment that is still loose'],'Heat and pressure in other rocks usually destroy the evidence.'],
+['What is a trace fossil?','Evidence of activity, such as a footprint or burrow',['A bone or shell from the animal’s body','An imprint that preserves the whole body','A sedimentary layer with no sign of life'],'Trace fossils record what a living thing did, not the body itself.']
+]},
+{id:'geology-6',title:'How caves form',steps:[
+['A dark space under the ground','A dark opening in a limestone cliff can hide dripping water. Many caves form in limestone or the similar rock dolomite. These rocks dissolve in weakly acidic water, so spaces can open along cracks.'],
+['Rainwater becomes weakly acidic','Rainwater picks up carbon dioxide from air and from rotting plants in soil. Water and carbon dioxide make carbonic acid, a weak acid. That water seeps into cracks and begins to dissolve the rock.'],
+['Cracks widen into passages','The acidic water follows cracks called joints and the gaps between layers. It dissolves calcite and carries it away. Over a long time, openings widen into passages.'],
+['Stalactites and stalagmites','When cave water meets air, it can release carbon dioxide and deposit calcite. A stalactite grows down from the ceiling. A stalagmite grows up from the floor. If they meet, they form a column.'],
+['Springs, sinkholes and limestone country','Caves show that water can reshape solid rock underground. The same water can feed springs that people drink. Cave country also helps explain sinkholes and underground water in limestone.']
+],
+check:[
+['In which rocks do many caves form?','Limestone and dolomite',['Granite that cooled slowly underground','Loose sediment that has not become rock','Sandstone that does not dissolve in weak acid'],'These rocks dissolve in weakly acidic water.'],
+['What makes rainwater weakly acidic underground?','Carbon dioxide, which forms carbonic acid',['Calcite deposited on the cave ceiling','Carbon dioxide released as a stalactite grows','Dissolved limestone carried out of a joint'],'Carbonic acid can dissolve limestone and dolomite.'],
+['Where does a stalactite grow?','Down from the cave ceiling',['Up from the cave floor','Along a joint before a passage opens','Only where a sinkhole reaches the surface'],'A stalagmite grows up from the floor. The two can meet as a column.'],
+['What is a joint, in cave country?','A crack in the rock that water can follow',['A column formed when ceiling and floor deposits meet','A passage already widened into a cave','A layer of calcite left by dripping water'],'Water moving along joints helps open cave passages.']
+]},
+{id:'geology-7',title:'Ice ages',see:'In Geology, open Geologic time and tap Quaternary. The note says ice ages come and go in cycles.',steps:[
+['Ice covering the land','A huge ice sheet can cover land that is green today. A glacier is a large mass of ice moving under its own weight. In an ice age, ice covers much more land than now.'],
+['Water locked up as ice','During an ice age, ocean water is stored on land as ice. Because that water does not return to the sea, global sea level falls. Melting ice later returns the water, and sea level rises.'],
+['The last glacial maximum','The last glacial maximum was the cold peak of the latest ice age, about 20,000 years ago. Sea level was then about 125 metres lower, because so much water was locked in ice.'],
+['Ice then and ice now','At that cold peak, glaciers covered about 25 per cent of Earth’s land. Today glaciers cover about 11 per cent. Most remaining ice sits in the Antarctic and Greenland ice sheets.'],
+['Shorelines that moved with the ice','Ice ages stored ocean water on land and lowered the sea, then released that water as ice melted. That link explains why shorelines moved, and why sea level rises when large ice sheets shrink.']
+],
+check:[
+['What happens to sea level during an ice age?','It falls, because water is stored on land as ice',['It rises, because melting ice returns water to the sea','It stays the same, because glaciers do not hold ocean water','It falls only where a glacier has already melted'],'Evaporated ocean water is locked in ice sheets and glaciers.'],
+['About how long ago was the last glacial maximum?','About 20,000 years ago',['About 125,000 years ago','About 11,000 years ago','About 25,000 years ago'],'That cold peak came during the most recent ice age.'],
+['What was sea level like at the last glacial maximum?','About 125 metres lower than today',['About 125 metres higher than today','About 20 metres lower than today','About the same as today, with ice still growing'],'Coastlines stood far from their present positions.'],
+['Where is most of today’s land ice?','In the Antarctic and Greenland ice sheets',['In glaciers that cover about 25 per cent of land','In ice that melted at the last glacial maximum','In mountain glaciers only, with no large ice sheets'],'Melting of those ice sheets would raise sea level the most.']
+]},
+{id:'geology-8',title:'Australia\'s ancient rocks',see:'In Geology, open Geologic time and tap Hadean. The note names the oldest known mineral grains, zircons from Western Australia.',steps:[
+['A crystal in ancient rock','Tiny crystals sit in ancient rock in the dry hills of Western Australia. In the Jack Hills, zircon crystals are the oldest known material from Earth itself. They are about 4.4 billion years old.'],
+['What the zircons suggest','Jack Hills zircons sit in sedimentary rock and are older than the rock that holds them. They are evidence that continental crust and liquid water existed early in Earth’s history. Research there continues.'],
+['Ancient crust in the west','Western Australia also holds very old rocks, not only loose crystals. Yilgarn Craton gneiss is about 3.73 billion years old. A craton is continental crust that has long stayed stable.'],
+['Some of the earliest fossils','In the Pilbara, layered structures called stromatolites are linked to some of the earliest life. Archean stromatolites first appeared about 3.4 billion years ago. Living ones still grow at Shark Bay.'],
+['A rare record worth protecting','Australia keeps a rare record of Earth’s early crust, early water and early life. Dating zircons and reading ancient fossils shows how long these rocks have been forming, and why fragile sites need care.']
+],
+check:[
+['Where are Earth’s oldest known zircon crystals?','In the Jack Hills of Western Australia',['In the Yilgarn Craton gneiss','In Pilbara stromatolite layers','In the living mats at Shark Bay'],'The Jack Hills grains are about 4.4 billion years old.'],
+['What is a craton?','A stable, ancient core of a continent',['A loose zircon crystal in sedimentary rock','A layered structure linked to early life','A young volcanic island on the coast'],'Western Australia’s crust grew from ancient cratons.'],
+['What is a stromatolite?','A layered rock structure linked to microbial life',['A zircon crystal older than its host rock','A stable core of continental crust','A fossil shell locked in limestone'],'Ancient stromatolites are among the oldest fossils, and living ones grow at Shark Bay.'],
+['Why are the Jack Hills zircons important?','They are evidence of very early continental crust and water',['They are younger than the sedimentary rock around them','They are living stromatolites from Shark Bay','They formed in the Yilgarn gneiss about 3.73 billion years ago'],'The crystals survived after surrounding rock was worn away.']
+]}],
 more:[
 ['Hawaii\'s volcanoes sit over a…','Hotspot',['Transform fault','Deep trench','Glacier'],'The chain of islands records the plate moving over it.'],
 ['How did the Himalayas form?','India collided with Asia',['A giant volcano erupted','Ice pushed them up','The sea level dropped'],'The collision is still going on, so the mountains are still rising.'],
@@ -302,7 +692,72 @@ check:[
 ['What is a light-year?','A distance',['A length of time','A kind of star','The speed of light'],'About 9.5 trillion kilometres.'],
 ['Which is the nearest star after the Sun?','Proxima Centauri',['Sirius','Polaris','Betelgeuse'],'About 4.2 light-years away.'],
 ['The hottest stars look…','Blue-white',['Red','Orange','Brown'],'Red stars are the coolest.'],
-['How many official constellations are there?','88',['12','50','200'],'The twelve zodiac constellations are only a few of them.']]}],
+['How many official constellations are there?','88',['12','50','200'],'The twelve zodiac constellations are only a few of them.']]},
+{id:'astronomy-4',title:'The Sun',see:'In Astronomy, open Solar system and tap the Sun.',steps:[
+['The bright disc in the daytime sky','The Sun is too fierce to look at directly. It is a star of hydrogen and helium, held by gravity. It is our solar system’s only star, and its gravity holds the planets in orbit.'],
+['A star with no solid surface','The Sun is about 150 million kilometres from Earth. The layer we see is the photosphere, which means light sphere. The Sun has no solid surface. The photosphere sends out most of the visible light.'],
+['Energy from the core','The core is the Sun’s hottest part, about 15 million degrees Celsius. Fusion joins hydrogen into helium and releases energy. That energy leaves as the light and heat that reach Earth.'],
+['Most of the solar system’s mass','The Sun formed about 4.6 billion years ago from a collapsing cloud of gas and dust. It holds 99.8 per cent of the solar system’s mass. Planets, moons and smaller bodies share the tiny remainder.'],
+['Light, heat and safe looking','Life on Earth depends on the Sun’s light and energy. Studying the Sun also helps scientists understand distant stars. Never look straight at the Sun without proper eye protection.']
+],
+check:[
+['What is the Sun?','A star made mostly of hydrogen and helium',['A rocky planet held in orbit by gravity','The photosphere of a nearby planet','A collapsing cloud that has not become a star'],'The Sun is the only star in our solar system.'],
+['What is the photosphere?','The layer of the Sun that we see as its surface',['The solid crust under the Sun’s atmosphere','The core, where fusion joins hydrogen into helium','The cloud of gas and dust the Sun formed from'],'The word photosphere means light sphere. The Sun has no solid surface.'],
+['What powers the Sun’s heat and light?','Nuclear fusion of hydrogen into helium in the core',['Burning of hydrogen in the photosphere','Heat left from the cloud the Sun formed from','Light reflected from the planets back to the Sun'],'Fusion in the core releases the energy that reaches us as sunlight.'],
+['About how far is the Sun from Earth?','About 150 million kilometres',['About 15 million kilometres','About 4.6 million kilometres','About 150 thousand kilometres'],'That is the average distance from Earth to the Sun.']
+]},
+{id:'astronomy-5',title:'Mars',see:'In Astronomy, open Solar system and tap Mars.',steps:[
+['A small red world','Mars is a cold, dusty desert under a thin sky. It is the fourth planet from the Sun, a rocky world about half Earth’s size, with seasons, polar ice and thin carbon-dioxide air.'],
+['Why Mars looks red','Iron minerals in Martian dust and rock have oxidised, or rusted. Dust in the air makes the planet look red from far away. Close up, the surface also shows brown, gold and tan.'],
+['Giant landforms','Mars has the largest volcano in the solar system, Olympus Mons. It also has Valles Marineris, a vast canyon system. Volcanoes, impacts and the thin air have reshaped the surface over a long time.'],
+['Two small moons','Mars has two small moons, Phobos and Deimos. They are lumpy, not round, because they have too little mass for gravity to pull them into spheres. Scientists think they may be captured asteroids.'],
+['A warmer, wetter past','Mars was once warmer and wetter, with thicker air. Ancient river valleys and lake beds are evidence of that past. Studying Mars shows how a planet can change.']
+],
+check:[
+['Where is Mars from the Sun?','It is the fourth planet',['It is the third planet, just inside Earth','It is the fifth planet, just beyond Earth','It is the second planet, between Mercury and Earth'],'The order begins Mercury, Venus, Earth, then Mars.'],
+['Why does Mars look red?','Iron in its dust and rock has rusted',['Its thin air is made of red carbon dioxide','Polar ice reflects red light onto the dust','Its two moons colour the sky red'],'Oxidised iron minerals give Mars its rusty colour.'],
+['What is Olympus Mons?','The largest volcano in the solar system',['The vast canyon system on Mars','One of the two small moons of Mars','A polar ice cap on the fourth planet'],'Olympus Mons is a giant volcano on Mars.'],
+['What are Phobos and Deimos?','The two small moons of Mars',['Two volcanoes on the Martian surface','Two parts of the Valles Marineris canyon','Two polar caps of frozen carbon dioxide'],'They are lumpy and may be captured asteroids.']
+]},
+{id:'astronomy-6',title:'Jupiter and Saturn',see:'In Astronomy, open Solar system and tap Jupiter, then tap Saturn.',steps:[
+['Two giant planets','Two huge banded worlds lie far beyond Mars. Jupiter and Saturn are gas giants, made mostly of hydrogen and helium. Neither has a true solid surface where a spacecraft could land.'],
+['Jupiter, the largest planet','Jupiter is the largest planet. Its clouds form light zones and darker belts. The Great Red Spot is a giant storm bigger than Earth, and it has lasted for hundreds of years.'],
+['Saturn and its rings','Saturn is the sixth planet from the Sun and the second largest. Its bright rings are made of billions of pieces of ice and rock. Saturn’s average density is less than that of water.'],
+['Titan, Saturn’s largest moon','Titan is Saturn’s largest moon and the only moon with a thick atmosphere. That air is mostly nitrogen. Titan also has lakes and seas of liquid methane and ethane, not water.'],
+['Giant worlds and a moon with weather','Jupiter is the largest planet, and Saturn has the most striking rings. These giants show how worlds of hydrogen and helium behave. Titan shows that a moon can have a thick atmosphere and liquids.']
+],
+check:[
+['What are Jupiter and Saturn mostly made of?','Hydrogen and helium',['Rock and iron, like the inner planets','Nitrogen, like the air on Titan','Water ice, like the material in Saturn’s rings'],'Both are gas giants, with no true solid surface.'],
+['What is the Great Red Spot?','A giant storm on Jupiter, bigger than Earth',['A dark belt in Jupiter’s clouds','A gap in Saturn’s rings','A storm in Titan’s thick atmosphere'],'The storm has been observed for hundreds of years.'],
+['What are Saturn’s rings made of?','Billions of pieces of ice and rock',['A solid sheet of frozen nitrogen','Clouds of hydrogen torn from Jupiter','Liquid methane and ethane from Titan'],'The pieces range from dust-sized grains to much larger chunks.'],
+['What is unusual about Titan?','It is the only moon with a thick atmosphere',['It is the only moon with any ice at all','It is larger than Saturn itself','It is the only moon that orbits Jupiter'],'Titan’s atmosphere is mostly nitrogen.']
+]},
+{id:'astronomy-7',title:'Galaxies',steps:[
+['A faint band across the night','A faint milky band can stretch across a dark sky. That band is our galaxy, the Milky Way, seen from inside. A galaxy is stars, planets, gas and dust held together by gravity.'],
+['Many sizes and shapes','Galaxies come in a range of sizes. The largest hold trillions of stars, and the smallest hold only thousands. Their shapes are mostly spirals and ellipticals, with less orderly galaxies called irregular.'],
+['Our home galaxy','The Milky Way is a spiral galaxy, its disk spanning more than 100,000 light-years. A light-year is the distance light travels in one year. Earth sits about halfway out.'],
+['Galaxies gather in groups','Galaxies can gather into groups held together by gravity. The Milky Way belongs to a neighbourhood called the Local Group. Andromeda is our nearest large galactic neighbour, a separate galaxy, not a star.'],
+['A home larger than the night sky','Night-sky stars belong to the Milky Way, so the solar system sits inside a much larger home. Other galaxies show that the universe holds vast numbers of stars beyond our sky.']
+],
+check:[
+['What is a galaxy?','Stars, planets, gas and dust held together by gravity',['A single star with its own planets','A group of galaxies, such as the Local Group','A milky band that is only gas, with no stars'],'Galaxies range from thousands of stars to trillions.'],
+['What is the name of our galaxy?','The Milky Way',['Andromeda','The Local Group','The Solar System'],'From Earth, the Milky Way looks like a faint milky band.'],
+['What shape is the Milky Way?','A spiral',['An elliptical, with no disk of stars','An irregular galaxy, with no spiral arms','A Local Group of separate galaxies'],'Earth sits along one of the spiral arms.'],
+['What is the Local Group?','The neighbourhood of galaxies that includes the Milky Way',['The spiral arm where Earth sits','The nearest large galaxy, Andromeda','The faint band of stars seen from Earth'],'Andromeda is a separate galaxy in that same neighbourhood.']
+]},
+{id:'astronomy-8',title:'Black holes',steps:[
+['An object you cannot see directly','Nearby stars can swing around an unseen centre. A black hole packs huge matter into a tiny space. It is not empty. Its gravity is so strong that not even light can escape.'],
+['The event horizon','The event horizon is the boundary around a black hole, not a solid surface. Inside it, the black hole’s matter is contained, and nothing that crosses can send light back out.'],
+['How black holes are found','Black holes do not shine, so telescopes cannot see them directly. Scientists find them by their effects: glowing disks of gas, stars orbiting an unseen mass, bent light, or ripples called gravitational waves.'],
+['Two kinds of black hole','One kind forms when a very massive star runs out of fuel and collapses. Most large galaxies also hold a supermassive black hole. The Milky Way’s is Sagittarius A star.'],
+['Gravity at its most extreme','Black holes are not cosmic vacuum cleaners. From far away, their gravity matches any object of the same mass. Studying them tests gravity in the most extreme places we know.']
+],
+check:[
+['What is a black hole?','A huge amount of matter packed into a very small space',['An empty hole with no matter inside','A dark star that still lets light escape','A glowing disk of gas around an ordinary star'],'Black holes are not really holes.'],
+['What is the event horizon?','The boundary around a black hole from which light cannot escape',['The solid surface of the packed matter','The glowing disk of gas outside the black hole','The orbit of a star circling the unseen mass'],'The event horizon is a boundary, not a solid surface.'],
+['Why can telescopes not see a black hole directly?','It does not emit or reflect light',['It is hidden behind the glowing disk of gas','It is too small for any telescope to resolve','Its stars orbit too quickly to be photographed'],'Scientists detect black holes by their effects on nearby matter and light.'],
+['What is Sagittarius A star?','The supermassive black hole at the centre of the Milky Way',['A black hole left by one collapsed star nearby','The glowing disk of gas around a stellar black hole','A star whose light is bent by a black hole'],'Astronomers tracked stars orbiting it to show the black hole is there.']
+]}],
 more:[
 ['Which planet is famous for its bright rings?','Saturn',['Mars','Venus','Mercury'],'Jupiter, Uranus and Neptune have faint rings too.'],
 ['Which planet is called the Red Planet?','Mars',['Jupiter','Venus','Mercury'],'Iron oxide (rust) in its dust makes it red.'],
@@ -345,7 +800,72 @@ check:[
 ['What does a derivative tell you?','The slope at a point',['The area under a curve','The length of a curve','The highest point'],'It is the steepness of the tangent line.'],
 ['What is the derivative of x²?','2x',['x','x³','2'],'So the slope of y = x² at x = 3 is 6.'],
 ['What does an integral measure?','The area under a curve',['The slope at a point','The number of turns','The average of two numbers'],'Thin rectangles give a good estimate.'],
-['Who developed calculus?','Newton and Leibniz',['Euclid and Pythagoras','Einstein and Bohr','Euler and Gauss'],'Each worked it out independently in the late 1600s.']]}],
+['Who developed calculus?','Newton and Leibniz',['Euclid and Pythagoras','Einstein and Bohr','Euler and Gauss'],'Each worked it out independently in the late 1600s.']]},
+{id:'mathematics-4',title:'Prime numbers',steps:[
+['Sharing counters into rows','A handful of counters can sometimes make a neat rectangle with more than one row. A factor is a whole number that divides another whole number exactly, with nothing left over.'],
+['Only itself and one','A prime is a counting number greater than 1 whose only factors are 1 and itself. The first primes are 2, 3, 5, 7 and 11. The number 1 is neither prime nor composite.'],
+['More than two factors','A composite number has more than two factors. The number 8 is composite. To test a larger number, check whether any smaller prime divides it. If none does, the number is prime.'],
+['Breaking 12 into primes','Every composite number can be written as a product of primes, called its prime factorisation. For example, 12 = 2 × 2 × 3. Primes are the building blocks of the counting numbers.'],
+['Keeping a message secret','Large primes help keep online messages secret. Encryption can hide a message inside the product of two large primes. Finding those primes again is hard, which protects the message.']
+],
+check:[
+['What is a prime number?','A counting number greater than 1 whose only factors are 1 and itself',['A counting number with more than two factors','The number 1, because it divides every counting number','Any even number, including 8 and 12'],'The first few primes are 2, 3, 5, 7 and 11.'],
+['Which of these is composite?','8',['2','3','11'],'8 has more than two factors.'],
+['Is 1 a prime number?','No. 1 is neither prime nor composite',['Yes, because its only factor is itself','Yes, because it is the first counting number','No, because 1 is a composite number'],'1 has only one factor, itself.'],
+['What is the prime factorisation of 12?','2 × 2 × 3',['2 × 6','3 × 4','2 × 2 × 2'],'6 and 4 are not prime, so 12 = 2 × 2 × 3.']
+]},
+{id:'mathematics-5',title:'Fractions and percentages',steps:[
+['Equal slices of a pizza','A round pizza cut into equal slices shows a fraction, equal parts of a whole. The denominator tells how many equal parts there are. The numerator tells how many parts you have.'],
+['Parts of a whole','The denominator cannot be zero, because division by zero is undefined. If the numerator is smaller than the denominator, the fraction is proper and its value is less than a whole.'],
+['Percent means out of 100','A percent is a ratio whose denominator is 100. So 25% means 25 out of 100. A percent can also be written as a fraction or a decimal. Half of a whole is 50%.'],
+['25% off a $40 shirt','To find 25% of 40, take 25/100 of 40, which is 10. A $40 shirt with 25% off costs $30. The same method works for any percent: write it over 100, then take that share.'],
+['Discounts, tax and a fair share','Percents appear in discounts, tips and sales tax. Knowing that 25% off $40 saves $10 helps you check a price. Fractions and percentages both describe a share of a whole.']
+],
+check:[
+['In a fraction, what does the denominator tell you?','How many equal parts the whole is split into',['How many of those parts you have','The percent written over 100','The amount left after a discount'],'The numerator is how many of those parts are included.'],
+['What is a proper fraction?','A fraction whose numerator is smaller than its denominator',['A fraction whose denominator is zero','A percent greater than 100','A whole number written as a discount'],'A proper fraction is less than one whole.'],
+['What does 25% mean?','25 out of 100',['25 out of 40','40 out of 25','100 out of 25'],'A percent is a ratio with denominator 100.'],
+['A $40 shirt is 25% off. What is the sale price?','$30',['$10','$25','$35'],'25% of 40 is 10, and 40 − 10 = 30.']
+]},
+{id:'mathematics-6',title:'Probability',steps:[
+['Picking fruit without looking','A bowl holds bananas and apples. You pick one piece without looking. Probability tells how likely an event is. Probabilities are usually written as fractions, decimals or percents.'],
+['Three bananas out of five','The probability of an event is favourable outcomes divided by all outcomes. With 3 bananas among 5 fruit, the chance of picking a banana is 3 out of 5, or 60%.'],
+['A coin and a die','The rule assumes equally likely outcomes. A fair coin gives heads with chance 1 out of 2, or 50%. A fair die gives one chosen face with chance 1 out of 6.'],
+['From impossible to certain','A probability of 0 means the event cannot happen. A probability of 1 means it is certain. A chance of 60% sits between those ends, closer to certain than to impossible.'],
+['Judging an everyday chance','Probability helps judge a choice, from fruit in a bowl to a coin or a die. Count equally likely outcomes, then write the chance as a fraction or percent.']
+],
+check:[
+['What does a probability tell you?','How likely an event is',['How many outcomes are impossible only','The percent that is always 100','Whether a coin has two faces'],'Probabilities are usually written as fractions, decimals or percents.'],
+['If 3 of 5 fruit are bananas, what is the chance of picking a banana?','3/5',['2/5','3/2','5/3'],'3 out of 5 is also 60%.'],
+['What is the chance of heads on a fair coin?','1 out of 2, or 50%',['1 out of 6','3 out of 5, or 60%','2 out of 2, or 100%'],'A fair coin has two equally likely faces.'],
+['What does the simple probability rule assume?','That every outcome is equally likely',['That one face of a die is more likely','That every chance must be 60%','That a coin cannot show heads'],'A fair die has equally likely faces.']
+]},
+{id:'mathematics-7',title:'Pythagoras',steps:[
+['A triangle with a square corner','A triangle with a square corner is a right triangle. The side opposite the right angle is the hypotenuse. The sides that meet at that angle are the legs.'],
+['The rule for the three sides','In a right triangle, the hypotenuse squared equals the legs’ squares added together. If the legs are a and b and the hypotenuse is c, then a² + b² = c².'],
+['Legs of 3 and 4','Legs of 3 and 4 square to 9 and 16. Adding gives 9 + 16 = 25. The hypotenuse is the square root of that sum, 25.'],
+['The missing length is 5','The square root of 25 is 5, because 5 × 5 = 25. So legs 3 and 4 give a hypotenuse of 5. A square root multiplies by itself to make the square.'],
+['Ladders, braces and missing lengths','A ladder against a wall, or a diagonal brace on a corner, makes a right triangle. The theorem finds a missing length when the right angle is there and the other sides are known.']
+],
+check:[
+['What is a right triangle?','A triangle with a right angle',['A triangle with three equal sides','A triangle whose longest side is a leg','Any triangle with a hypotenuse'],'The side opposite the right angle is the hypotenuse.'],
+['What does the Pythagorean theorem say?','The square of the hypotenuse equals the sum of the squares of the legs',['The hypotenuse equals the sum of the two legs','The squares of all three sides are equal','The longest side is always 5'],'It applies to any right triangle.'],
+['A right triangle has legs 3 and 4. What is the hypotenuse?','5',['7','12','25'],'The squares add to 25, and the square root of 25 is 5.'],
+['When can you use the Pythagorean theorem?','Only when the triangle has a right angle',['For every triangle, including those with no right angle','Only when all three sides are equal','Only when the hypotenuse is already known'],'The theorem is a property of right triangles.']
+]},
+{id:'mathematics-8',title:'Infinity',steps:[
+['No biggest counting number','Counting numbers run 1, 2, 3 onward, with no last one. There is no biggest number, because adding 1 always makes a larger one. Infinity means without bound.'],
+['As many evens as counting numbers','Pair each counting number with an even number: 1 with 2, 2 with 4, 3 with 6. Every even number is matched. So there are as many even numbers as counting numbers.'],
+['Hilbert’s hotel','Hilbert’s hotel has infinitely many rooms, all full. A new guest can stay: move room 1 to room 2, room 2 to room 3, and so on. Room 1 is then free.'],
+['One step about limits','A limit is a value a sequence moves toward. Halve a length again and again, and the pieces get closer to zero. A limit can be finite even if the steps never stop.'],
+['A hotel that is full and still has room','Infinity behaves unlike any ordinary count. A full hotel can take another guest, and the even numbers are not fewer than all counting numbers. That is the wonder of an endless collection.']
+],
+check:[
+['Is there a biggest counting number?','No. Adding 1 always makes a larger counting number',['Yes, the largest even number','Yes, the last room number in Hilbert’s hotel','No, because counting stops at the largest prime'],'There is no biggest number.'],
+['How do the even numbers compare with the counting numbers?','There are as many even numbers as counting numbers',['There are half as many even numbers','There are twice as many even numbers','There are more counting numbers, because odds are missing'],'Each counting number can be paired with one even number.'],
+['In Hilbert’s hotel, how can a full hotel take a new guest?','Move each guest to the next room, freeing room 1',['Ask the last guest to leave, because the hotel has a last room','Put the new guest in a room that was never built','Move every guest into an even room and leave the odds empty'],'The hotel has no last room, so every guest still has a room.'],
+['What is a limit?','A value that a sequence moves toward',['The biggest counting number','The number of rooms in Hilbert’s hotel','An even number paired with itself'],'Halved pieces can get closer and closer to zero.']
+]}],
 more:[
 ['Slice straight across a cone, parallel to its base. What shape do you get?','A circle',['A parabola','A hyperbola','A triangle'],'Tilting the slice gives an ellipse, then a parabola, then a hyperbola.'],
 ['π is about…','3.14',['2.72','1.62','4.13'],'2.72 is e and 1.62 is the golden ratio.'],
