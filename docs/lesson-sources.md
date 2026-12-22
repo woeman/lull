@@ -365,6 +365,34 @@ Sources checked for lessons added after the first three in each subject. Each le
 - British Museum, Man’s Cloth: recycled bottle-top metal, Nsukka; strip-weaving comparison. Metropolitan Museum, Dusasa II.
 - LULL Art station: Artists through time, El Anatsui. Used only for the `see` line.
 
+## music-4 Five notes, no clash
+
+- Encyclopaedia Britannica, “Pentatonic scale”: five tones; the common form has no semitones; found in many world traditions, including Javanese slendro and European folk.
+- LULL Music station: Keyboard, Major pentatonic, and the note that the black keys make one. Used only for the `see` line.
+
+## music-5 A raga is not just a scale
+
+- Encyclopaedia Britannica, “Raga”: melodic framework, mood, time and season associations, performances of half an hour or more. Britannica, “Sitar”: gourd body, sympathetic strings.
+- Britannica, “Ravi Shankar”: study with Allauddin Khan; lessons for George Harrison.
+- LULL Music station: Instruments, Sitar; Musicians through time, Ravi Shankar. Used only for the `see` line.
+
+## music-6 Twenty-one strings and a family of stories
+
+- Britannica Kids, “kora” and “griot”: 21 strings, 10 and 11 across the bridge; Gambia River valley; griots as hereditary historians who often play the kora.
+- LULL Music station: Instruments, Kora. Used only for the `see` line.
+
+## music-7 A drone that does not stop
+
+- AIATSIS, “Didjeridu”: not an Aboriginal word; yidaki in Yolngu; eucalyptus hollowed by fire or termites; traditionally played by men.
+- Britannica Kids, “didjeridu” and “circular breathing”; UNSW Music Acoustics on circular breathing.
+- LULL Music station: Instruments, Didgeridoo. Used only for the `see` line.
+
+## music-8 An oil drum that can play a tune
+
+- Encyclopaedia Britannica, “Steel drum”: Trinidad and Tobago; oil drums; hammered bosses set the pitch.
+- NALIS, Trinidad and Tobago, “Steelband”: tamboo bamboo after restrictions; first made around 1939; national instrument; Panorama since 1963.
+- LULL Music station: Instruments, Steelpan. Used only for the `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel

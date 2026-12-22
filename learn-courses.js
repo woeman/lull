@@ -1519,7 +1519,72 @@ check:[
 ['Who wrote the Ninth Symphony while completely deaf?','Ludwig van Beethoven',['Mozart','Bach','Haydn'],'It ends with the Ode to Joy.'],
 ['Which Baroque composer wrote The Four Seasons?','Antonio Vivaldi',['Bach','Handel','Monteverdi'],'Four violin concertos from 1725.'],
 ['Where did hip hop begin?','The Bronx, New York',['Kingston, Jamaica','Los Angeles','London'],'At a block party in 1973.'],
-['Who is called the father of the symphony?','Joseph Haydn',['Mozart','Beethoven','Brahms'],'He wrote 104 symphonies.']]}],
+['Who is called the father of the symphony?','Joseph Haydn',['Mozart','Beethoven','Brahms'],'He wrote 104 symphonies.']]},
+{id:'music-4',title:'Five notes, no clash',see:'In Music, open Keyboard: scales and chords, choose Major pentatonic, and play it.',steps:[
+['Only the black keys','Play every black key from one end of a short stretch of piano and skip the white keys. You get a five-note ladder. Nothing in that set sits a harsh semitone from its neighbour.'],
+['A scale with five steps','A pentatonic scale has five different notes before the pattern repeats. The common form has no semitones. Britannica notes that five-note scales appear, in different shapes, in most of the world’s music.'],
+['Not one single folk tune','Versions turn up in East and Southeast Asian music, including the Javanese slendro scale, in many African and Native American traditions, and in European folk songs. The notes are not always the same five.'],
+['Why guitarists like it','Because neighbouring notes are a step or more apart, a player can wander through the scale and rarely hit a sour clash. Rock and blues often lean on a minor pentatonic for that reason.'],
+['A tune hiding in the black keys','Next time you pass a piano, try only the black keys. Many people can invent a short phrase at once, because the gaps leave fewer ways to go badly wrong.']
+],
+check:[
+['How many different notes does a pentatonic scale use before it repeats?','Five',['Seven','Twelve','Three'],'Penta means five.'],
+['What is special about the common pentatonic form?','It has no semitone steps',['It uses only white keys','It has no repeating octave','It can be played only on drums'],'The gaps are whole steps or wider.'],
+['Where do pentatonic scales appear?','In many musical traditions around the world',['Only in European classical music','Only on the piano','Only in one Javanese village'],'They take different shapes in different places.'],
+['Why can a beginner often invent a phrase on the black keys?','The notes sit far enough apart that clashes are rarer',['Black keys play only one pitch','The piano ignores black keys','Every black key is the same note'],'A major pentatonic uses those five notes.']
+]},
+{id:'music-5',title:'A raga is not just a scale',see:'In Music, open Instruments and tap Sitar, then Musicians through time and tap Ravi Shankar.',steps:[
+['A long neck and a round gourd','A sitar has a long wooden neck, a round body often made from a gourd, and metal strings. Some strings are plucked for the melody. Others, under the frets, ring in sympathy.'],
+['More than a list of notes','A raga is a melodic framework. It uses a set of notes, preferred paths between them, and typical motifs. The player aims to build a mood, not just to run up and down a scale.'],
+['Time, season and a long performance','In North India, ragas have traditional links with times of day or seasons. Many concert players now treat those links lightly. A raga performance often lasts half an hour or more.'],
+['A player who carried it abroad','Ravi Shankar studied sitar with Allauddin Khan and became the best-known player of North Indian classical music outside India. George Harrison later took lessons from him.'],
+['Listening for the return','In a raga, notice a short motif that keeps coming back in new shapes. The pleasure is less a finished tune than hearing one idea turn, pause and return.']
+],
+check:[
+['What is a raga?','A melodic framework for improvisation and composition',['A type of Indian drum','A written symphony in four movements','A dance step'],'It uses a set of notes, paths and motifs to create a mood.'],
+['What rings under the frets of a sitar?','Sympathetic strings',['Piano hammers','A second set of drumheads','Only the player’s voice'],'They vibrate along with the plucked melody strings.'],
+['How long does a raga performance typically last?','Half an hour or more',['About ten seconds','Exactly one minute','Less time than a single drum stroke'],'It may be improvised, or mix improvisation with a memorised piece.'],
+['Who taught George Harrison the sitar?','Ravi Shankar',['Allauddin Khan','Yehudi Menuhin','Anoushka Shankar'],'Shankar helped bring Hindustani classical music to wider Western audiences.']
+]},
+{id:'music-6',title:'Twenty-one strings and a family of stories',see:'In Music, open Instruments and tap Kora.',steps:[
+['A gourd standing on the ground','The kora is a West African harp-lute. A long wooden neck runs through a calabash covered with skin. The player sits, rests the instrument upright, and plucks with thumbs and forefingers.'],
+['Strings on two sides of a bridge','Twenty-one strings pass over a notched bridge, usually 10 on one side and 11 on the other. Leather rings on the neck are slid to tune them.'],
+['Players who keep the record','Griots, also called jeli or jali, are hereditary musician-historians in parts of West Africa. Many play the kora while they recite genealogies, histories and praise.'],
+['Where the playing is strong','The Gambia River valley is one centre of kora playing. The instrument is tied to Mande musical life, and its exact origin is still discussed.'],
+['A name that is not the local one','Outsiders say griot. Many players use jeli or jali. Listening for the local name is a small way to hear the tradition from inside, not only from a tourist label.']
+],
+check:[
+['What kind of instrument is the kora?','A West African harp-lute',['A pair of hand drums','A bamboo flute','A steel oil drum'],'Its body is a gourd with a long neck.'],
+['How many strings does a kora usually have?','21',['6','12','88'],'They pass over a notched bridge.'],
+['What is a griot’s traditional role?','To keep genealogies, histories and praise songs',['To tune pianos in concert halls','To conduct European orchestras','To carve wooden masks only'],'Many griots play the kora.'],
+['What do many kora players call themselves?','Jeli or jali',['Raga','Sitar','Pentatonic'],'Griot is the name more often used by outsiders.']
+]},
+{id:'music-7',title:'A drone that does not stop',see:'In Music, open Instruments and tap Didgeridoo.',steps:[
+['A wooden tube resting on the ground','The instrument widely called a didgeridoo is a straight tube, often eucalyptus. The far end sits on the ground. The player buzzes the lips, much as a brass player does.'],
+['Made hollow by insects or fire','In northern Australia, makers use logs hollowed by termites or fire, then add a wax or resin mouthpiece. Earlier instruments in some regions were bamboo.'],
+['Breathing in while the sound goes on','Circular breathing lets the player store air in the cheeks, blow that air out, and snatch a breath through the nose. The drone can continue without a gap.'],
+['Many names, and rules about playing','Didgeridoo is not an Aboriginal word. Yolngu speakers in north-east Arnhem Land call their instrument a yidaki. AIATSIS notes that, in tradition, the instrument is played by men.'],
+['Listen for the rhythm inside one note','The pitch may stay almost the same, yet the tone pulses as the player breathes, hums and changes the mouth. The music lives in that moving colour, not in a run of different notes.']
+],
+check:[
+['How is the sound of a didgeridoo first made?','By buzzing the lips into the tube',['By plucking 21 strings','By hitting a stretched skin with sticks','By blowing across a flute hole only'],'The method is close to a brass instrument.'],
+['What lets a player keep the drone going?','Circular breathing',['Changing to a new tube every second','Using a piano pedal','Stopping to retune'],'Air stored in the cheeks covers the moment of breathing in.'],
+['What do Yolngu speakers call their instrument?','A yidaki',['A kora','A sitar','A steelpan'],'Didgeridoo is not an Aboriginal word.'],
+['Who traditionally plays the didgeridoo, according to AIATSIS?','Men',['Only children','Only visiting tourists','Anyone, with no cultural rules'],'Women may help harvest and make instruments.']
+]},
+{id:'music-8',title:'An oil drum that can play a tune',see:'In Music, open Instruments and tap Steelpan.',steps:[
+['A dented metal face','A steelpan is made from the end of a metal drum. The face is sunk and hammered into separate dents. Each dent sounds a different pitch when struck with a rubber-tipped stick.'],
+['From banned drums to bamboo','In Trinidad, officials restricted drums and other instruments at Carnival. Players turned to tamboo bamboo, lengths of bamboo stamped on the ground, before metal took over.'],
+['A shared invention','Pans grew in Trinidad and Tobago from leftover oil drums. Several players shaped the instrument. Trinidad’s national library says it was first made around 1939.'],
+['A band, not one pot','A steelband uses pans of different sizes, from high tenor pans that carry the tune to deep bass pans. An engine room of irons and shakers keeps the time.'],
+['Carnival still sets the test','Each year before Carnival, bands compete at Panorama. The instrument that began as street experiment is now the national instrument of Trinidad and Tobago.']
+],
+check:[
+['What is a steelpan made from?','The hammered end of a metal drum',['A hollow gourd with 21 strings','A eucalyptus tube','A wooden box with piano keys'],'Each dent is tuned to a pitch.'],
+['What did Carnival players use after drums were restricted?','Tamboo bamboo',['Church organs','Sitars','Korás only'],'Bamboo lengths were stamped on the ground.'],
+['Where was the steelpan invented?','Trinidad and Tobago',['Trinidad alone, with no link to Tobago','Japan','Scotland'],'It developed from oil drums in the 20th century.'],
+['What is Panorama?','A steelband competition held before Carnival',['A type of kora tuning','A raga for morning','A pentatonic scale'],'It has been held since 1963.']
+]}],
 more:[
 ['Which instrument does the orchestra tune to?','The oboe',['The violin','The piano','The trumpet'],'It plays an A.'],
 ['Which family does the saxophone belong to?','Woodwind',['Brass','Strings','Percussion'],'It uses a reed, even though it is made of brass.'],
