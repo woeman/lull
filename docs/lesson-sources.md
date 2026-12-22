@@ -115,3 +115,32 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Tomáš Havránek, Zuzana Iršová and Karel Janda, “Demand for gasoline is more price-inelastic than commonly thought”, *Energy Economics*, 2012. Reports Molly Espey’s 1998 averages of about −0.26 short run and −0.58 long run; their own bias-corrected averages about −0.09 and −0.31. https://doi.org/10.1016/j.eneco.2011.09.003
 - Molly Espey, “Gasoline demand revisited: an international meta-analysis of elasticities”, *Energy Economics*, 1998. Cited through the Havránek, Iršová and Janda summary above; the 1998 article itself was not re-read for this lesson.
 - LULL Economics station, `economics.js`: the Supply and demand view, and the scenario button “Frost destroys coffee crops”. Used only to write the lesson’s `see` line.
+
+## geography-4 Rivers
+
+- USGS Water Science School, “Rivers, Streams, and Creeks”: rivers, streams and creeks are water flowing on the land; flow is downhill because of gravity; watershed or drainage basin; cities grew around rivers; some rivers, such as the Colorado, no longer reach the sea. https://www.usgs.gov/water-science-school/science/rivers-streams-and-creeks
+- USGS Water Science Glossary and Washington Water Science Center glossary: headwaters, tributary, mouth, flood plain and delta. https://www.usgs.gov/water-science-school/science/water-science-glossary and https://www.usgs.gov/glossary/washington-water-science-center-glossary
+- LULL Geography station: the globe and the Relief control. Used only for the `see` line. Rivers are not labelled on the globe.
+
+## geography-5 Mountains
+
+- USGS, *This Dynamic Earth*, “Understanding plate motions” and “The Himalayas”: continental collision buckles crust upward; the Himalayas rose after India collided with Asia and are the highest continental mountains. https://pubs.usgs.gov/gip/dynamic/understanding.html and https://pubs.usgs.gov/gip/dynamic/himalaya.html
+- USGS, *Volcanoes*, “Principal Types of Volcanoes”: a volcano grows as lava, ash and other erupted material pile up. USGS Open-File Report 2004-1007, “Our Dynamic Desert”: mountains stay high while uplift proceeds faster than erosion; rain, streams and ice wear rock away. https://pubs.usgs.gov/gip/volc/types.html and https://pubs.usgs.gov/of/2004/1007/erosion.html
+- LULL Geography station: Terrain index and the elevation point Mount Everest. Used only for the `see` line.
+
+## geography-6 Climate zones
+
+- Bureau of Meteorology, “Australian climate zones”: climate zones share temperature and rainfall; location is largely set by distance from the Equator; tropics in Australia’s north, subtropics across much of the centre, temperate zones in the south; Cairns, Darwin, Melbourne and Hobart; most deserts in the subtropical zone; mountains and distance from the sea; the Great Dividing Range and the temperate zone on the New South Wales coast. https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/australian-climate-zones
+- LULL Geography station: Find a place, and the country Australia on the globe. Used only for the `see` line. The station does not label climate zones.
+
+## geography-7 Why cities are where they are
+
+- Britannica, “City”: cities need water and food; many sit by rivers and lakes and near farmland; London, New York and Buenos Aires were established on rivers in farming areas near ocean shipping lanes; food can now be carried long distances; much fresh water comes from aquifers. https://kids.britannica.com/students/article/city/273680
+- National Capital Authority, “Canberra, the Seat of Government”: rivalry between New South Wales and Victoria meant the federal government would not sit in Sydney or Melbourne; Canberra became the seat of government. https://www.nca.gov.au/education/canberras-history/canberra-seat-government
+- LULL Geography station: Find a place, a chosen country, and the Capital fact. Used only for the `see` line.
+
+## geography-8 Maps and how they mislead
+
+- USGS, “How are different map projections used?”: a map projection shows the round Earth on a flat surface; no flat map can rival a globe; a flat map can show true directions, distances, areas or shapes, but never all of them; Mercator keeps straight-line direction and grossly distorts distances and areas near the poles; equal-area maps distort shapes; equidistant maps keep distances true only along particular lines. https://www.usgs.gov/faqs/how-are-different-map-projections-used
+- USGS Bulletin 1532, *Map Projections Used by the U.S. Geological Survey*: on Mercator, Greenland can appear larger than South America, although Greenland is only one-eighth the size of South America. https://pubs.usgs.gov/bul/1532/report.pdf
+- LULL Geography station: the draggable globe. Used only for the `see` line. The station does not draw a flat world map.
