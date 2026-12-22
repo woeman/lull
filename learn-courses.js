@@ -584,7 +584,72 @@ check:[
 ['Which rock forms from cooled magma or lava?','Igneous',['Sedimentary','Metamorphic','Fossil rock'],'Igneous comes from the Latin for fire.'],
 ['Marble is made when what is changed by heat and pressure?','Limestone',['Granite','Sand','Coal'],'Marble is a metamorphic rock.'],
 ['Where are most fossils found?','In sedimentary rock',['In igneous rock','In the outer core','In lava'],'Living things get buried in the layers of sediment.'],
-['About how old is Earth?','4.5 billion years',['6,000 years','45 million years','450 billion years'],'Dated from meteorites and the oldest minerals.']]}],
+['About how old is Earth?','4.5 billion years',['6,000 years','45 million years','450 billion years'],'Dated from meteorites and the oldest minerals.']]},
+{id:'geology-4',title:'Minerals and gems',see:'In Geology, open Rock cycle and tap Granite. The note names large crystals of quartz, feldspar and mica.',steps:[
+['Crystals in a piece of granite','Picture a speckled piece of granite, with glassy, pale and dark crystals locked together. Each kind of crystal is a mineral. A mineral is a naturally occurring inorganic material with an orderly internal structure and a characteristic composition. A rock is made of minerals.'],
+['Common minerals','Common minerals include quartz, feldspar, mica, olivine and calcite. Granite holds large crystals of quartz, feldspar and mica because it cooled slowly underground. Colour alone is a poor guide, because different minerals can share the same colour.'],
+['How hard a mineral is','Hardness is resistance to scratching. The Mohs scale ranks minerals from talc, the softest, to diamond, the hardest. Quartz sits near the hard end of that scale. Diamond is made of carbon, and it is the hardest natural gemstone on the scale.'],
+['When a mineral becomes a gem','A gemstone is a mineral, stone or organic material that can be cut and polished for jewellery or ornament. A gem is a gemstone that has been cut and polished. Ruby and sapphire are both the mineral corundum; emerald is a green variety of beryl.'],
+['Why minerals and gems matter','Minerals build the rocks under your feet and the ores people mine. Hardness and composition help identify them. Knowing what a gem is made of explains why two red stones need not be the same mineral.']
+],
+check:[
+['What is a mineral?','A naturally occurring inorganic material with an orderly structure',['Any coloured stone','A mixture of several rocks','A living crystal'],'Rocks are made of one or more minerals.'],
+['Which minerals are named in the granite note?','Quartz, feldspar and mica',['Only coal and chalk','Ice and salt only','Gold, silver and copper'],'Granite cooled slowly, so those crystals grew large enough to see.'],
+['What does the Mohs scale measure?','How well a mineral resists scratching',['How heavy a mineral is','How old a mineral is','How brightly a mineral shines'],'Talc is the softest mineral on the scale, and diamond is the hardest.'],
+['What is a gem?','A gemstone that has been cut and polished',['Any uncut pebble','A rock made only of sand','A fossil shell'],'A gemstone can be cut and polished; a gem is the finished stone.']
+]},
+{id:'geology-5',title:'Fossils',see:'In Geology, open Rock layers and tap Redwall Limestone. The note says the layer holds fossil corals, brachiopods and crinoids.',steps:[
+['A shell locked in stone','Picture a seashell shape held inside a slab of rock. A fossil is a remain or trace of ancient life preserved from a past age. Fossils can be bones, shells, plant remains, or the imprint of a creature that has long since disappeared.'],
+['Hard parts last longer','Animals with hard parts, such as shells and bones, are more likely to become fossils. Soft creatures such as worms are rarely preserved. Most plants and animals decay before they can be fossilised, so the fossil record is incomplete.'],
+['Buried where sediment gathers','A plant or animal that dies in or near water can be covered quickly by sediment, which raises its chance of becoming a fossil. Fossils are found almost only in sedimentary rock. Heat and pressure in other rocks usually destroy the evidence.'],
+['Traces, not only bodies','A trace fossil is evidence of what a living thing did, not the body itself. Footprints, burrows and trails are trace fossils. They form in sediment and can survive where body fossils do not, showing where the animal actually lived.'],
+['Why fossils matter','Fossils show what lived in a place and what the environment was like. Sea fossils in a limestone layer tell you the rock formed under water. Reading fossils helps geologists match layers and follow the history of life.']
+],
+check:[
+['What is a fossil?','A remain or trace of ancient life',['Any shiny crystal','A river stone with no life history','Molten rock'],'Fossils can be body parts, imprints or traces of activity.'],
+['Why are soft-bodied animals rare as fossils?','They usually decay before they can be preserved',['They never lived near water','They turn into granite','They are too heavy to bury'],'Hard parts such as shells and bones fossilise more readily.'],
+['In which rock are fossils found almost only?','Sedimentary rock',['Fresh lava','The outer core','Molten magma'],'Igneous rock is too hot when it forms, and metamorphic heat and pressure usually destroy fossils.'],
+['What is a trace fossil?','Evidence of activity, such as a footprint or burrow',['A cut and polished gem','A crystal of quartz','A river delta'],'Trace fossils record what a living thing did, not the body itself.']
+]},
+{id:'geology-6',title:'How caves form',see:'In Geology, open Rock layers and tap Redwall Limestone. The layer is limestone, the kind of rock in which many caves form.',steps:[
+['A dark space under the ground','Picture a dark opening in a limestone cliff, with water dripping inside. Many caves form in limestone or the similar rock dolomite. These rocks dissolve in weakly acidic water, so underground spaces can slowly open along cracks.'],
+['Rainwater becomes weakly acidic','Rainwater picks up carbon dioxide from the air and from rotting plants in the soil. The water and carbon dioxide make carbonic acid, a weak acid. That acidic water seeps into cracks and begins to dissolve the rock.'],
+['Cracks widen into passages','The acidic water moves along cracks called joints and between rock layers. It dissolves calcite and carries it away. Over a long time, openings widen into passages. A river valley may later cut down and open the cave.'],
+['Stalactites and stalagmites','When cave water meets the air, it can release carbon dioxide and deposit calcite. A stalactite grows down from the ceiling. A stalagmite grows up from the floor. If the two meet, they form a column.'],
+['Why caves matter','Caves show that water can reshape solid rock without carving it like a river on the surface. The same water can feed springs that people drink. Knowing how caves form helps explain limestone country, sinkholes and underground water.']
+],
+check:[
+['In which rocks do many caves form?','Limestone and dolomite',['Fresh lava only','Loose beach sand','Solid granite with no cracks'],'These rocks dissolve in weakly acidic water.'],
+['What makes rainwater weakly acidic underground?','Carbon dioxide, which forms carbonic acid',['Salt from the sea only','Sunlight on bare rock','Magnetism in the soil'],'Carbonic acid can dissolve limestone and dolomite.'],
+['Where does a stalactite grow?','Down from the cave ceiling',['Up from the cave floor','Only outside the cave','Inside a river delta'],'A stalagmite grows up from the floor. The two can meet as a column.'],
+['What is a joint, in cave country?','A crack in the rock that water can follow',['A polished gemstone','A fossil footprint','A layer of ice'],'Water moving along joints helps open cave passages.']
+]},
+{id:'geology-7',title:'Ice ages',see:'In Geology, open Geologic time and tap Quaternary. The note says ice ages come and go in cycles.',steps:[
+['Ice covering the land','Picture a huge sheet of ice spreading across land that is green today. A glacier is a large mass of ice that moves under its own weight. In an ice age, ice sheets and glaciers cover much more land than they do now.'],
+['Water locked up as ice','During an ice age, water evaporates from the oceans and is stored on land as ice sheets and glaciers. Because that water does not return to the sea, global sea level falls. When the climate warms, melting ice returns water and sea level rises.'],
+['The last glacial maximum','The last glacial maximum was the cold peak of the most recent ice age, about 20,000 years ago. Sea level then was about 125 metres lower than today. Coastlines stood far from where they are now, because so much water was locked in ice.'],
+['Ice then and ice now','At that cold peak, glaciers covered about 25 per cent of Earth\'s land. Today glaciers cover about 11 per cent of the land. Most of the ice that remains sits in the Antarctic and Greenland ice sheets.'],
+['Why ice ages matter','Ice ages stored ocean water on land and lowered the sea, then released that water as the ice melted. Knowing this link helps explain why shorelines moved, and why sea level rises when large ice sheets shrink.']
+],
+check:[
+['What happens to sea level during an ice age?','It falls, because water is stored on land as ice',['It rises, because ice melts at once','It stays exactly the same','It falls only in lakes'],'Evaporated ocean water is locked in ice sheets and glaciers.'],
+['About how long ago was the last glacial maximum?','About 20,000 years ago',['About 200 years ago','About 2 million years ago','About 20 years ago'],'That cold peak came during the last phase of the Pleistocene.'],
+['What was sea level like at the last glacial maximum?','About 125 metres lower than today',['About 125 metres higher than today','Exactly the same as today','Higher than any mountain'],'Coastlines stood far from their present positions.'],
+['Where is most of today\'s land ice?','In the Antarctic and Greenland ice sheets',['Only on tropical beaches','Only in desert sand','Only in river deltas'],'Melting of those ice sheets would raise sea level the most.']
+]},
+{id:'geology-8',title:'Australia\'s ancient rocks',see:'In Geology, open Geologic time and tap Hadean. The note names the oldest known mineral grains, zircons from Western Australia.',steps:[
+['A crystal in ancient rock','Picture a tiny crystal held in ancient rock in the dry hills of Western Australia. In the Jack Hills, zircon crystals are the oldest known material from Earth itself. They are about 4.4 billion years old.'],
+['What the zircons suggest','The Jack Hills zircons sit in sedimentary rock and are older than the rock that holds them. They are evidence that continental crust and liquid water existed early in Earth\'s history. Research on the site is still going on.'],
+['Ancient crust in the west','Western Australia also holds very old rocks, not only loose crystals. Archean gneiss in the Yilgarn Craton is about 3.73 billion years old. A craton is continental crust that has stayed stable and little deformed for a very long time.'],
+['Some of the earliest fossils','In the Pilbara, layered rock structures called stromatolites are linked to some of the earliest life. Archean stromatolites first appeared about 3.4 billion years ago. Living stromatolites still grow in the salty waters of Shark Bay.'],
+['Why these rocks matter','Australia keeps a rare record of Earth\'s early crust, early water and early life. Dating zircons and reading ancient fossils shows how long the continent\'s rocks have been forming, and why fragile sites need protection.']
+],
+check:[
+['Where are Earth\'s oldest known zircon crystals?','In the Jack Hills of Western Australia',['In the ice of Antarctica only','On the floor of the Pacific only','In the sands of the Sahara only'],'The Jack Hills grains are about 4.4 billion years old.'],
+['What is a craton?','A stable, ancient core of a continent',['A young volcanic island','A river delta','A cave passage'],'Western Australia\'s crust grew from ancient cratons.'],
+['What is a stromatolite?','A layered rock structure linked to microbial life',['A kind of metal ore','A polished diamond','A glacial valley'],'Ancient stromatolites are among the oldest fossils, and living ones grow at Shark Bay.'],
+['Why are the Jack Hills zircons important?','They are evidence of very early continental crust and water',['They are the youngest rocks on Earth','They formed in the last ice age','They are pieces of the Moon'],'The crystals survived after surrounding rock was worn away.']
+]}],
 more:[
 ['Hawaii\'s volcanoes sit over a…','Hotspot',['Transform fault','Deep trench','Glacier'],'The chain of islands records the plate moving over it.'],
 ['How did the Himalayas form?','India collided with Asia',['A giant volcano erupted','Ice pushed them up','The sea level dropped'],'The collision is still going on, so the mountains are still rising.'],

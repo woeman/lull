@@ -144,3 +144,33 @@ Sources checked for lessons added after the first three in each subject. Each le
 - USGS, “How are different map projections used?”: a map projection shows the round Earth on a flat surface; no flat map can rival a globe; a flat map can show true directions, distances, areas or shapes, but never all of them; Mercator keeps straight-line direction and grossly distorts distances and areas near the poles; equal-area maps distort shapes; equidistant maps keep distances true only along particular lines. https://www.usgs.gov/faqs/how-are-different-map-projections-used
 - USGS Bulletin 1532, *Map Projections Used by the U.S. Geological Survey*: on Mercator, Greenland can appear larger than South America, although Greenland is only one-eighth the size of South America. https://pubs.usgs.gov/bul/1532/report.pdf
 - LULL Geography station: the draggable globe. Used only for the `see` line. The station does not draw a flat world map.
+
+## geology-4 Minerals and gems
+
+- USGS, “What is the difference between a rock and a mineral?”: a mineral is a naturally occurring inorganic element or compound with an orderly internal structure and characteristic composition; common minerals include quartz, feldspar, mica, olivine and calcite; a rock is an aggregate of minerals. https://www.usgs.gov/faqs/what-difference-between-a-rock-and-a-mineral
+- USGS, *Natural Gemstones*, “Key Terminology” and “Mineral Gemstones”: a gemstone can be cut and polished; a gem has been cut and polished; Mohs scale from talc to diamond; diamond is carbon; ruby and sapphire are corundum; emerald is beryl. https://pubs.usgs.gov/gip/gemstones/terms.html and https://pubs.usgs.gov/gip/gemstones/mineral.html
+- LULL Geology station: Rock cycle, Granite note naming quartz, feldspar and mica. Used only for the `see` line.
+
+## geology-5 Fossils
+
+- USGS, “Find-A-Feature: Fossil”: fossils are remains of ancient life; hard parts fossilise more readily; most organisms decay first; fossils are found almost only in sedimentary rock; trace fossils include footprints and burrows. https://www.usgs.gov/educational-resources/find-a-feature-fossil
+- USGS Open-File Report 94-667, “Make Your Own Paper Fossils”: trace fossils record behaviour and are found where the animals lived. https://pubs.usgs.gov/of/1994/0667a/report.pdf
+- LULL Geology station: Rock layers, Redwall Limestone, which the note says holds fossil corals, brachiopods and crinoids. Used only for the `see` line.
+
+## geology-6 How caves form
+
+- National Park Service, Ozark National Scenic Riverways, “How Caves Form”: dolomite and limestone; carbonic acid from rainwater; joints; a river valley opening a cave; stalactites, stalagmites and columns. https://www.nps.gov/ozar/learn/education/how-caves-form.htm
+- National Park Service, “How Stalactites and Stalagmites Form”: carbon dioxide makes carbonic acid; calcite dissolves, then is redeposited when the water meets cave air. https://www.nps.gov/ozar/learn/education/speleothems.htm
+- LULL Geology station: Rock layers, Redwall Limestone. Used only for the `see` line. The station does not show a cave.
+
+## geology-7 Ice ages
+
+- USGS, “What is a glacier?” and “Sea Level and Climate”: a glacier moves under its own weight; ice ages store ocean water on land, so sea level falls; last glacial maximum about 20,000 years ago and about 125 metres lower; most land ice is in Antarctica and Greenland. https://www.usgs.gov/faqs/what-a-glacier and https://www.usgs.gov/water-science-school/science/sea-level-and-climate
+- USGS FAQ on the Last Glacial Maximum: glaciers covered about 25 per cent of land then and about 11 per cent today. https://www.usgs.gov/faqs/how-does-present-glacier-extent-and-sea-level-compare-extent-glaciers-and-global-sea-level
+- LULL Geology station: Geologic time, Quaternary, whose note says ice ages come and go in cycles. Used only for the `see` line.
+
+## geology-8 Australia's ancient rocks
+
+- Department of Climate Change, Energy, the Environment and Water, “Erawondoo Hill”: Jack Hills zircons about 4.4 billion years old, the oldest known terrestrial material; evidence discussed for early crust and water. https://www.dcceew.gov.au/parks-heritage/heritage/places/national/erawondoo-hill
+- Geological Survey of Western Australia, “Geology of Western Australia”: 3.73-billion-year-old Archean gneiss in the Yilgarn; Pilbara stromatolites; Archean stromatolites first appeared 3.4 billion years ago; living stromatolites at Shark Bay. https://www.wa.gov.au/organisation/department-of-mines-petroleum-and-exploration/geological-survey-of-western-australia/geology-of-western-australia
+- David Huston, Geoscience Australia, “Australia through time”, *Episodes* 2012: a craton is continental crust that has attained stability and been little deformed for a prolonged period. https://doi.org/10.18814/epiiugs/2012/v35i1/004 LULL Geology station: Geologic time, Hadean, used only for the `see` line. The station note says about 4,400 million years; the lesson uses about 4.4 billion years.
