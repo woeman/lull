@@ -174,3 +174,31 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Department of Climate Change, Energy, the Environment and Water, “Erawondoo Hill”: Jack Hills zircons about 4.4 billion years old, the oldest known terrestrial material; evidence discussed for early crust and water. https://www.dcceew.gov.au/parks-heritage/heritage/places/national/erawondoo-hill
 - Geological Survey of Western Australia, “Geology of Western Australia”: 3.73-billion-year-old Archean gneiss in the Yilgarn; Pilbara stromatolites; Archean stromatolites first appeared 3.4 billion years ago; living stromatolites at Shark Bay. https://www.wa.gov.au/organisation/department-of-mines-petroleum-and-exploration/geological-survey-of-western-australia/geology-of-western-australia
 - David Huston, Geoscience Australia, “Australia through time”, *Episodes* 2012: a craton is continental crust that has attained stability and been little deformed for a prolonged period. https://doi.org/10.18814/epiiugs/2012/v35i1/004 LULL Geology station: Geologic time, Hadean, used only for the `see` line. The station note says about 4,400 million years; the lesson uses about 4.4 billion years.
+
+## astronomy-4 The Sun
+
+- NASA Science, “Our Sun: Facts”: yellow dwarf star of hydrogen and helium; about 150 million kilometres from Earth; photosphere; core about 15 million °C; fusion of hydrogen to helium; formed about 4.6 billion years ago; 99.8 per cent of the solar system’s mass; never look directly at the Sun without eye protection. https://science.nasa.gov/sun/facts/
+- LULL Astronomy station: Solar system, the Sun, whose note gives the same age, mass share and core temperature. Used for the `see` line and checked against the NASA page.
+
+## astronomy-5 Mars
+
+- NASA Science, “Mars Facts”: fourth planet; cold desert; thin atmosphere mostly carbon dioxide; red colour from oxidised iron; Olympus Mons; Valles Marineris; moons Phobos and Deimos, possibly captured asteroids; evidence of a warmer, wetter past. https://science.nasa.gov/mars/facts/
+- LULL Astronomy station: Solar system, Mars, whose note names the red colour, Olympus Mons, Valles Marineris, Phobos and Deimos. Used only for the `see` line.
+
+## astronomy-6 Jupiter and Saturn
+
+- NASA Science, “Jupiter Facts”: largest planet; hydrogen and helium; no true surface; belts and zones; Great Red Spot, a storm bigger than Earth that has lasted hundreds of years. https://science.nasa.gov/jupiter/jupiter-facts/
+- NASA Science, “Saturn Facts” and “Titan: Facts”: Saturn is the sixth planet and second largest; rings of ice and rock; average density less than water; Titan is Saturn’s largest moon, the only moon with a thick atmosphere, mostly nitrogen, with lakes and seas of methane and ethane. https://science.nasa.gov/saturn/facts/ and https://science.nasa.gov/saturn/moons/titan/facts/
+- LULL Astronomy station: Solar system, Jupiter and Saturn. Used only for the `see` line.
+
+## astronomy-7 Galaxies
+
+- NASA Science, “Galaxy Basics”: galaxies are stars, planets, gas and dust bound by gravity; spirals, ellipticals and irregulars; the Milky Way is a spiral more than 100,000 light-years across; Earth is about halfway out; the Local Group; Andromeda is the nearest large galactic neighbour; the milky band is the disk seen edge on. https://science.nasa.gov/universe/galaxies/
+- NASA Science, “Our Sun: Facts”: a light-year is the distance light travels in one year. https://science.nasa.gov/sun/facts/
+- LULL Astronomy station: Night sky. Used only for the `see` line. The station shows stars, not other galaxies.
+
+## astronomy-8 Black holes
+
+- NASA Science, “Black Hole Basics”: black holes are matter packed into a tiny space; nothing, not even light, escapes the event horizon; they are found by accretion disks, orbiting stars, gravitational waves and lensing; they are not vacuum cleaners; stellar and supermassive kinds; Sagittarius A star at the centre of the Milky Way. https://science.nasa.gov/universe/black-holes/
+- NASA Science, “What Is the Center of Our Galaxy Like?”: Sagittarius A star is the Milky Way’s central supermassive black hole. https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-the-center-of-our-galaxy-like/
+- LULL Astronomy station: Night sky. Used only for the `see` line. The station does not show a black hole.
