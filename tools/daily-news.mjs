@@ -217,15 +217,26 @@ function pickSchema() {
   };
 }
 
-function readingSchema() {
-  const lens = {
+function positionSchema(lens) {
+  const properties = {};
+  for (const p of lens.positions) properties[p.key] = { type: 'string', description: p.question + ' One paragraph of 25 to 60 words.' };
+  return { type: 'object', properties, required: lens.positions.map(p => p.key) };
+}
+
+function lensSchema(lens, extra = {}) {
+  return {
     type: 'object',
     properties: {
-      summary: { type: 'string' },
-      positions: { type: 'object', additionalProperties: { type: 'string' } }
+      summary: { type: 'string', description: 'One sentence.' },
+      positions: positionSchema(lens),
+      ...extra.properties
     },
-    required: ['summary', 'positions']
+    required: ['summary', 'positions', ...(extra.required || [])]
   };
+}
+
+function readingSchema() {
+  const byId = Object.fromEntries(FRAMEWORKS.map(f => [f.id, f]));
   return {
     type: 'object',
     properties: {
@@ -236,29 +247,23 @@ function readingSchema() {
       frameworks: {
         type: 'object',
         properties: {
-          spectrum: lens, prism: {
-            type: 'object',
+          spectrum: lensSchema(byId.spectrum),
+          prism: lensSchema(byId.prism, { properties: { focus: { type: 'string', enum: PRISM_FOCUS } }, required: ['focus'] }),
+          ethos: lensSchema(byId.ethos, {
             properties: {
-              summary: { type: 'string' },
-              focus: { type: 'string', enum: PRISM_FOCUS },
-              positions: { type: 'object', additionalProperties: { type: 'string' } }
-            },
-            required: ['summary', 'focus', 'positions']
-          },
-          ethos: {
-            type: 'object',
-            properties: {
-              summary: { type: 'string' },
-              positions: { type: 'object', additionalProperties: { type: 'string' } },
               weights: {
                 type: 'object',
                 properties: { Duties: { type: 'number' }, Consequences: { type: 'number' }, Virtues: { type: 'number' } },
                 required: ['Duties', 'Consequences', 'Virtues']
               }
             },
-            required: ['summary', 'positions', 'weights']
-          },
-          signal: lens, macro: lens, geopol: lens, game: lens, behav: lens
+            required: ['weights']
+          }),
+          signal: lensSchema(byId.signal),
+          macro: lensSchema(byId.macro),
+          geopol: lensSchema(byId.geopol),
+          game: lensSchema(byId.game),
+          behav: lensSchema(byId.behav)
         },
         required: FRAMEWORKS.map(f => f.id)
       }
@@ -290,7 +295,9 @@ function asDeskFrameworks(raw) {
   return out;
 }
 
-export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_LITE_MODEL] }) {
+const redact = (text, apiKey) => String(text || '').split(apiKey || '___').join('[key]').slice(0, 400);
+
+export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_LITE_MODEL], log = console }) {
   let calls = 0;
   async function generate(prompt, schema) {
     if (!apiKey) throw new Error('GEMINI_API_KEY is missing. Set the repository secret and run again.');
@@ -308,14 +315,24 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
           })
         });
         const raw = await r.text();
-        if (!r.ok) { lastErr = new Error('Gemini ' + model + ' returned ' + r.status); continue; }
+        if (!r.ok) {
+          lastErr = new Error('Gemini ' + model + ' returned ' + r.status + ': ' + redact(raw, apiKey));
+          log.error?.(lastErr.message);
+          continue;
+        }
         let data;
         try { data = JSON.parse(raw); } catch { lastErr = new Error('Gemini returned non-JSON'); continue; }
         const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text).filter(Boolean).join('') || '';
+        if (!text) {
+          lastErr = new Error('Gemini ' + model + ' returned no text' + (data?.promptFeedback ? ': ' + redact(JSON.stringify(data.promptFeedback), apiKey) : ''));
+          log.error?.(lastErr.message);
+          continue;
+        }
         const cleaned = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
         return JSON.parse(cleaned);
       } catch (e) {
-        lastErr = e;
+        lastErr = new Error(redact(e.message || e, apiKey));
+        log.error?.(lastErr.message);
       }
     }
     throw lastErr || new Error('Gemini request failed');
@@ -377,7 +394,7 @@ export async function runDailyNews(opts = {}) {
   const fetchImpl = opts.fetchImpl || fetch;
   const log = opts.log || console;
   const apiKey = opts.apiKey !== undefined ? opts.apiKey : process.env.GEMINI_API_KEY;
-  const gemini = opts.gemini || createGemini({ apiKey, fetchImpl });
+  const gemini = opts.gemini || createGemini({ apiKey, fetchImpl, log });
   const feeds = opts.feeds || FEEDS;
 
   const index = await loadIndex(root);
@@ -417,7 +434,7 @@ export async function runDailyNews(opts = {}) {
     pick = await gemini.generate(pickPrompt, pickSchema());
     item = items.find(i => i.link === pick.link);
   } catch (e) {
-    log.error('Could not pick a story. Keeping yesterday’s story.');
+    log.error('Could not pick a story. Keeping yesterday’s story. ' + redact(e.message || e, apiKey));
     return { status: 'pick-failed', dateISO, error: String(e.message || e) };
   }
   if (!item || BLOCKED.test(item.title + ' ' + item.body) || (recentTopics.length && MARKETISH.test(pick.topic || '') && recentTopics.every(t => MARKETISH.test(t)))) {
@@ -476,7 +493,7 @@ export async function runDailyNews(opts = {}) {
       errors = checkStory(story, item);
     }
   } catch (e) {
-    log.error('Could not write a reading. Keeping yesterday’s story.');
+    log.error('Could not write a reading. Keeping yesterday’s story. ' + redact(e.message || e, apiKey));
     return { status: 'write-failed', dateISO, error: String(e.message || e) };
   }
   if (errors.length) {
@@ -491,7 +508,6 @@ export async function runDailyNews(opts = {}) {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   const result = await runDailyNews();
-  if (result.status === 'no-key') process.exit(1);
   if (result.status === 'exists' || result.status === 'saved') process.exit(0);
-  process.exit(result.status === 'check-failed' || result.status === 'write-failed' || result.status === 'pick-failed' || result.status === 'no-feeds' || result.status === 'no-story' ? 0 : 1);
+  process.exit(1);
 }

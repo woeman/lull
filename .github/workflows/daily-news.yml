@@ -71,7 +71,7 @@ jobs:
           fi
           if [ ! -f "data/daily/${DATE}.json" ]; then
             echo "No new story was saved. Yesterday's story stays on Home."
-            exit 0
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
