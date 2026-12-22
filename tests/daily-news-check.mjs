@@ -152,6 +152,7 @@ await withRoot(async root => {
   const gemini = createGemini({
     apiKey: 'test-key',
     log: quiet,
+    retryDelayMs: 0,
     fetchImpl: async url => {
       seen.push(String(url));
       if (String(url).includes('gemini-3.8-flash')) return { ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' };
@@ -163,6 +164,24 @@ await withRoot(async root => {
   check(first.topic === 'housing' && second.topic === 'housing', 'a busy Flash model falls back to Flash-Lite');
   check(seen.filter(u => u.includes('gemini-3.8-flash')).length === 1, 'later calls skip a Flash model that was busy');
   check(gemini.calls() === 3, 'the fallback stays inside the daily call limit');
+}
+
+{
+  let liteCalls = 0;
+  const gemini = createGemini({
+    apiKey: 'test-key',
+    log: quiet,
+    retryDelayMs: 0,
+    fetchImpl: async url => {
+      if (String(url).includes('gemini-3.8-flash')) return { ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' };
+      liteCalls++;
+      if (liteCalls === 2) return { ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' };
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ title: 'Housing plan' }) }] } }] }) };
+    }
+  });
+  await gemini.generate('pick', { type: 'object' });
+  const written = await gemini.generate('write', { type: 'object' });
+  check(written.title === 'Housing plan' && gemini.calls() === 4, 'a busy Flash-Lite model is tried once more');
 }
 
 if (failures.length) {

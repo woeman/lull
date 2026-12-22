@@ -297,14 +297,17 @@ function asDeskFrameworks(raw) {
 
 const redact = (text, apiKey) => String(text || '').split(apiKey || '___').join('[key]').slice(0, 400);
 
-export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_LITE_MODEL], log = console }) {
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_LITE_MODEL], log = console, retryDelayMs = 5000 }) {
   let calls = 0;
-  let startAt = 0;
+  let prefer = 0;
   async function generate(prompt, schema) {
     if (!apiKey) throw new Error('GEMINI_API_KEY is missing. Set the repository secret and run again.');
     let lastErr;
-    for (let i = startAt; i < models.length; i++) {
-      const model = models[i];
+    let busy = false;
+    const order = [prefer, ...models.map((_, i) => i).filter(i => i !== prefer)];
+    const tryModel = async model => {
       if (calls >= MAX_CALLS) throw new Error('Daily news stopped after ' + MAX_CALLS + ' Gemini calls.');
       calls++;
       try {
@@ -324,30 +327,52 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
         if (!r.ok) {
           lastErr = new Error('Gemini ' + model + ' returned ' + r.status + ': ' + redact(raw, apiKey));
           log.error?.(lastErr.message);
-          if (r.status === 503 || r.status === 429 || r.status === 404) startAt = Math.max(startAt, i + 1);
-          continue;
+          if (r.status === 503 || r.status === 429) busy = true;
+          return null;
         }
         let data;
-        try { data = JSON.parse(raw); } catch { lastErr = new Error('Gemini returned non-JSON'); continue; }
+        try { data = JSON.parse(raw); } catch { lastErr = new Error('Gemini returned non-JSON'); return null; }
         const finish = data?.candidates?.[0]?.finishReason || '';
         const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text).filter(Boolean).join('') || '';
         if (!text) {
           lastErr = new Error('Gemini ' + model + ' returned no text' + (finish ? ' (' + finish + ')' : '') + (data?.promptFeedback ? ': ' + redact(JSON.stringify(data.promptFeedback), apiKey) : ''));
           log.error?.(lastErr.message);
-          continue;
+          return null;
         }
         const cleaned = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
         try {
           const parsed = JSON.parse(cleaned);
           log.log?.('Gemini ' + model + ' answered call ' + calls + (finish ? ' (' + finish + ')' : ''));
+          prefer = models.indexOf(model);
           return parsed;
         } catch {
           lastErr = new Error('Gemini ' + model + ' returned text that was not JSON' + (finish ? ' (' + finish + ')' : ''));
           log.error?.(lastErr.message);
+          return null;
         }
       } catch (e) {
         lastErr = new Error(redact(e.message || e, apiKey));
         log.error?.(lastErr.message);
+        return null;
+      }
+    };
+    let parsed = await tryModel(models[prefer]);
+    if (parsed) return parsed;
+    // Keep one call back so a busy model can be tried again after the fallback.
+    for (const i of order.slice(1)) {
+      if (busy && calls >= MAX_CALLS - 1) break;
+      parsed = await tryModel(models[i]);
+      if (parsed) return parsed;
+    }
+    if (busy && calls < MAX_CALLS) {
+      log.error?.('Gemini is busy. Waiting once, then trying again.');
+      await sleep(retryDelayMs);
+      parsed = await tryModel(models[prefer]);
+      if (parsed) return parsed;
+      for (const i of order.slice(1)) {
+        if (calls >= MAX_CALLS) break;
+        parsed = await tryModel(models[i]);
+        if (parsed) return parsed;
       }
     }
     throw lastErr || new Error('Gemini request failed');
