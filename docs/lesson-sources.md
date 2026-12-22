@@ -77,6 +77,31 @@ Sources checked for lessons added after the first three in each subject. Each le
 - OpenStax, *Chemistry 2e*, sections 1.3 and 4.2: physical and chemical change; sugar dissolving; cooking meat; baking soda, acid and carbon dioxide. OpenStax *Microbiology* 1.1: yeast and carbon dioxide in bread.
 - LULL Chemistry station: Bonding panel, Carbon dioxide and Water, used only for the `see` line.
 
+## physics-4 Gravity
+
+- OpenStax, *University Physics Volume 1*, sections 3.5, 5.4 and 13.1: free fall, g about 9.8 m/s², mass and weight, universal gravitation.
+- LULL Physics station: Orbital lab, used only for the `see` line.
+
+## physics-5 Magnets
+
+- OpenStax, *University Physics Volume 2*, sections 11.1 and 11.2: north and south poles, attraction and repulsion, poles in pairs, compass, magnetic field lines.
+- LULL Physics station: Induction bench magnet marked N and S, used only for the `see` line.
+
+## physics-6 Floating and sinking
+
+- OpenStax, *University Physics Volume 1*, sections 14.1 and 14.4: density; wood and brass; buoyant force; Archimedes’ principle; clay lump and clay boat.
+- LULL Physics station: Wave tank, used only for the `see` line.
+
+## physics-7 Pressure
+
+- OpenStax, *University Physics Volume 1*, section 14.1: pressure as force per area, pascal, pressure rising with depth. OpenStax *Chemistry 2e* 9.5: gas pressure from wall collisions.
+- LULL Physics station: Gas piston, brass piston and Pressure meter, used only for the `see` line.
+
+## physics-8 A first look at relativity
+
+- OpenStax, *University Physics Volume 3*, sections 5.1 and 5.3: Einstein’s 1905 postulates; inertial frames; light speed about 3.00×10^8 m/s; mass cannot reach c; time dilation.
+- LULL Physics station: Optics rail, used only for the `see` line.
+
 ## economics-4 Elasticity
 
 - Alfred Marshall, *Principles of Economics*, Book III, Chapter IV, “The Elasticity of Wants” (first published 1890). Definition and the sentence that elasticity is one if “a fall of one per cent. in price will increase the sales by one per cent.” Text: https://fraser.stlouisfed.org/title/principles-economics-1305 and https://www.marxists.org/reference/subject/economics/marshall/bk3ch04.htm
