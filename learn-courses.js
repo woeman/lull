@@ -1145,6 +1145,58 @@ check:[
 ['If demand is inelastic, what happens to total revenue when the price rises?','Total revenue rises',['Total revenue falls','Total revenue stays the same','Total revenue becomes zero'],'Total revenue is price times quantity. With inelastic demand, quantity falls by a smaller percentage than price rises, so revenue rises.'],
 ['When demand is inelastic and supply is more elastic, who bears most of a tax on the good?','Buyers, through a higher price',['Sellers, through a lower price received','Buyers and sellers equally, whatever the elasticities','Neither side, because the tax changes only the quantity'],'Tax incidence falls more heavily on the less elastic side. Buyers with inelastic demand cannot easily cut back, so they pay most of the tax in a higher price.']
 ]},
+{id:'economics-5',title:'The same basket, a higher bill',steps:[
+['A trolley that costs more than last year','You buy the same milk, bread and fuel, and the bill is higher. Inflation is a rise in the general level of prices, not a jump in one special item.'],
+['A basket, not a single receipt','Australia’s main measure is the Consumer Price Index, or CPI. The Bureau of Statistics prices a basket of goods and services that households buy, then tracks how the cost of that basket changes.'],
+['Why one price can jump alone','A cyclone can wreck a banana crop and send banana prices soaring for a while. That spike is real, but it is not prices rising across the whole basket.'],
+['A target, and a limit of the measure','The Reserve Bank aims for yearly CPI inflation between 2 and 3 per cent. The CPI prices goods in the capital cities, so costs outside those cities may not show up.'],
+['Your pay rise may not be a real gain','If wages rise by less than prices, you can buy less even when the payslip number is bigger. Compare a pay rise with the latest CPI before you call it a gain.']
+],
+check:[
+['What is inflation?','A rise in the general level of prices',['A rise in one shop’s prices only','A fall in wages','An increase in the number of coins'],'It means money buys less than before.'],
+['What does Australia’s CPI track?','The cost of a basket of goods and services households buy',['Only the price of fuel','Only rents in one suburb','The Reserve Bank cash rate'],'The Bureau of Statistics publishes the CPI.'],
+['What is Australia’s inflation target?','Yearly CPI inflation between 2 and 3 per cent',['Zero inflation every month','Inflation of 10 per cent','A fixed price for bread'],'The Reserve Bank and the Government agreed that range.'],
+['Why might the CPI miss one household’s costs?','It prices goods in the capital cities',['It ignores food and fuel','It is set by each supermarket','It measures wages, not prices'],'Costs outside those cities may not show up.']
+]},
+{id:'economics-6',title:'A rate set overnight between banks',steps:[
+['The news says the cash rate has moved','On the afternoon of a Reserve Bank decision, the cash rate is the number in the headline. It is not the rate printed on your mortgage letter, but it pulls on that rate.'],
+['Overnight loans between banks','The cash rate is the interest rate on overnight loans between banks. The Reserve Bank sets a target for it, and keeps the market rate close to that target.'],
+['Who decides, and how often','The Monetary Policy Board decides the target. It meets eight times a year, after fresh figures on prices and the economy, and announces the decision that afternoon.'],
+['Why a dearer loan cools spending','When the cash rate rises, banks usually lift lending rates. A variable mortgage then costs more each month, so the household has less left to spend. Lower rates work the other way.'],
+['The effect arrives late','Some estimates say a cash-rate change takes one to two years to have its fullest effect. A decision this month may show up in prices and jobs long after the headline has faded.']
+],
+check:[
+['What is the cash rate?','The interest rate on overnight loans between banks',['The interest rate on every home loan','The inflation rate','The tax rate on wages'],'It strongly influences other interest rates.'],
+['Who sets the cash rate target?','The Reserve Bank’s Monetary Policy Board',['Each commercial bank alone','The Bureau of Statistics','The local council'],'The Board announces the decision after it meets.'],
+['What usually happens to a variable mortgage when the cash rate rises?','The repayments usually rise',['The repayments usually fall','The loan is cancelled','The house price is fixed by law'],'Banks usually pass higher funding costs into lending rates.'],
+['Why can a cash-rate change take time to show up?','Households and businesses adjust their spending slowly',['The cash rate is announced a year late','Banks ignore the cash rate completely','Inflation is measured only once a decade'],'Some estimates put the fullest effect at one to two years.']
+]},
+{id:'economics-7',title:'Looking for work, and counted as looking',steps:[
+['A person refreshing a job ad','Someone who wants paid work, and cannot find it, is the picture most people have of unemployment. The official count is stricter, and narrower, than that feeling.'],
+['Three tests for the official count','The Bureau of Statistics counts a person as unemployed if they did no paid work in the survey week, had actively looked for work in the past four weeks, and were available to start.'],
+['One hour can count as a job','Anyone who worked at least one hour for pay in that week is counted as employed. The rule matches international practice, and it can hide how little work some people actually have.'],
+['Wanting more hours is a different count','Underemployment covers employed people who want more hours and are available to work them. A person with a short shift can be employed and still short of the work they need.'],
+['Giving up looking changes the label','If someone stops looking, they leave the unemployed count even if they still want a job. When you hear an unemployment rate, ask who was left out of that number.']
+],
+check:[
+['Who does the ABS count as unemployed?','People without work who looked for work and could start',['Anyone who wants a higher wage','Anyone working fewer hours than they wish','Anyone who has retired'],'They must also have been available to start.'],
+['How much paid work makes someone employed in the survey?','At least one hour in the survey week',['At least a full-time week','At least one month','Only a permanent job'],'The one-hour rule follows international practice.'],
+['What is underemployment?','Having a job but wanting and being able to work more hours',['Being unemployed for more than a year','Working only for cash','Refusing every job offer'],'These people are employed, not unemployed.'],
+['What happens if someone stops looking for work?','They are no longer counted as unemployed',['They are counted as employed','The unemployment rate must rise','Their wage is recorded as zero'],'Wanting a job is not enough for the official count.']
+]},
+{id:'economics-8',title:'Ore leaving the coast, cars coming in',steps:[
+['A ship loaded with red rock','Iron ore leaves Australian ports as a bulk cargo. In recent official figures it has been the country’s largest export. The rock becomes steel somewhere else, often far from the mine.'],
+['What else Australia sells','Coal, natural gas and gold are also large exports. So is education: overseas students paying to study here count as a service export, even though nothing is loaded onto a ship.'],
+['What comes the other way','Australia buys refined fuel, cars and many manufactured goods. In recent years China has been the largest partner for both exports and imports. Japan and the United States also rank high.'],
+['A dollar that changes the price','If the Australian dollar falls, imported fuel and cars usually cost more in local shops. A higher dollar does the opposite. The exchange rate is one reason a world price becomes a local price.'],
+['Trade is not only a port story','A student in a classroom and a driver at a bowser are both part of trade. Next time you see “made in” on a label, you are looking at the import side.']
+],
+check:[
+['Which good has recently been Australia’s largest export?','Iron ore',['Passenger cars','Refined petroleum','Coffee beans'],'It is shipped in bulk from Australian ports.'],
+['Why does overseas study count as an export?','It is a service sold to people from other countries',['Students are counted as cargo','Education is a kind of iron ore','Only goods can be exported'],'Education-related travel is a major Australian export.'],
+['Which country has recently been Australia’s largest trading partner?','China',['Brazil','Canada','Egypt'],'It has ranked first for both exports and imports.'],
+['What often happens to import prices if the Australian dollar falls?','Imported goods usually cost more in Australia',['Imported goods usually become free','The cash rate is abolished','Exports can no longer leave port'],'A weaker dollar buys less foreign currency.']
+]}
 ],
 more:[
 ['Which of these is NOT one of money\'s three jobs?','Making goods',['Medium of exchange','Unit of account','Store of value'],'Money helps trade but does not make goods.'],

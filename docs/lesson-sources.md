@@ -484,6 +484,30 @@ Sources checked for lessons added after the first three in each subject. Each le
 - Academy newsletter: 9 February 2020, Parasite first non-English-language film to win best picture. Britannica: title names an organism that benefits at a host’s expense; critics said the label could apply widely.
 - LULL Film station: Milestones, Parasite. Used only for the `see` line.
 
+## economics-5 The same basket, a higher bill
+
+- RBA, “Inflation and its Measurement”: inflation is a rise in household prices; CPI basket; cyclone banana spike; capital-city coverage noted with the ABS. ABS CPI FAQ: basket; weighted average of the eight capitals; regional costs may differ.
+- RBA, “Australia’s Inflation Target”, and the Statement on the Conduct of Monetary Policy (10 July 2025): yearly CPI inflation between 2 and 3 per cent. RBA target page: a wage rise below inflation cuts what you can buy.
+- The Economics station does not show the CPI or the inflation target, so this lesson has no `see` line.
+
+## economics-6 A rate set overnight between banks
+
+- RBA, “Cash rate target overview”: overnight bank loans; target influences mortgage and deposit rates; Monetary Policy Board; eight meetings a year; announced that afternoon.
+- RBA, “The Transmission of Monetary Policy”: cash rate strongly influences lending rates; variable mortgage repayments; some estimates of one to two years for the fullest effect.
+- The Economics station does not show the cash rate, so this lesson has no `see` line.
+
+## economics-7 Looking for work, and counted as looking
+
+- ABS Labour Force concepts guide: unemployed means aged 15 and over, not employed in the reference week, actively looked for work in the past four weeks, and available to start. Employed includes one hour or more of paid work.
+- ABS, “Underutilised labour” and the same concepts guide: underemployed workers want and are available for more hours. People who stop looking are outside the unemployed count.
+- The Economics station does not show unemployment, so this lesson has no `see` line.
+
+## economics-8 Ore leaving the coast, cars coming in
+
+- DFAT goods and services fact sheet, 2025: iron ore largest export; coal, gas, gold and education-related travel also large; refined petroleum and passenger cars among large imports; China largest export market and import source; Japan and the United States also high.
+- ABS international trade, 2025–26: China top partner for merchandise and services exports. RBA transmission explainer: a lower exchange rate makes foreign goods dearer in Australia.
+- The Economics station’s trade routes do not show Australia’s current trade, so this lesson has no `see` line.
+
 ## mathematics-8 Infinity
 
 - Stanford Encyclopedia of Philosophy, “Infinity”, and Plus Magazine, “Hilbert’s hotel”: there is no last natural number; even numbers pair one-to-one with counting numbers; Hilbert’s full infinite hotel can free room 1 by moving each guest to the next room. https://plato.stanford.edu/entries/infinity/ and https://plus.maths.org/hilberts-hotel
