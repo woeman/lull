@@ -1041,7 +1041,7 @@ check:[
 ['What two goods were central to Saharan trade?','Salt and gold',['Silk and porcelain','Timber and furs','Coffee and tea'],'Salt often travelled south and gold north across the desert.'],
 ['Who founded the Mali Empire?','Sundiata Keita',['Mansa Musa','Askia Muhammad','Ibn Battuta'],'He founded it around 1235.'],
 ['Why is Mansa Musa’s journey of 1324 remembered?','His pilgrimage to Mecca spread Mali’s fame and gold',['He opened the first European university','He conquered the Inca Empire','He mapped the Indian Ocean monsoons'],'Writers described the gold he gave away on that journey.'],
-['What was Timbuktu known for in Mali’s golden age?','Islamic learning, mosques and manuscript books',['A harbour for Atlantic steamships','The capital of the Roman Empire','A fortress of the Mongol khans'],'Trade wealth paid for teachers and books as well as for palaces.']
+['What was Timbuktu known for in Mali’s golden age?','Islamic learning, mosques and manuscript books',['A port for Indian Ocean spice ships','The capital of the Songhai salt mines only','A fortress built by Portuguese traders'],'Trade wealth paid for teachers and books as well as for palaces.']
 ]},
 {id:'history-6',title:'The Black Death',steps:[
 ['A ship arriving with sickness aboard','In 1347 plague reached Mediterranean ports, and within a few years it tore through Europe. People later called this outbreak the Black Death. Towns closed gates, and ordinary work stopped.'],
@@ -1054,7 +1054,7 @@ check:[
 ['When did the Black Death ravage Europe?','Between 1347 and 1351',['Between 1066 and 1087','Between 1492 and 1500','Between 1914 and 1918'],'It reached Mediterranean ports in 1347 and spread quickly.'],
 ['What is the Black Death widely believed to have been?','Plague caused by the bacterium Yersinia pestis',['A famine caused only by failed harvests','A war between Mediterranean city-states','Influenza brought only from the Americas'],'Modern genetic work supports plague as the cause.'],
 ['About how many people does Britannica estimate died in Europe?','About 25 million',['About 25 thousand','About 2.5 million','About 250 million'],'That figure is for Europe in 1347 to 1351; other regions are less securely counted.'],
-['What was one social effect where workers became scarce?','Some labourers could demand higher pay',['Every wage fell to zero at once','Landowners suddenly had more workers than before','Trade routes closed forever with no later recovery'],'Fewer workers could strengthen the bargaining power of those who survived.']
+['What was one social effect where workers became scarce?','Some labourers could demand higher pay',['Wages fell because workers were easier to replace','Landowners suddenly had more workers than before','Trade stopped and never recovered'],'Fewer workers could strengthen the bargaining power of those who survived.']
 ]},
 {id:'history-7',title:'Plants, animals and a changed world',see:'In History, open Timeline of empires and tap the Spanish Empire.',steps:[
 ['A tomato that was once unknown in Italy','Tomatoes, potatoes and maize now sit in kitchens far from the Americas. After 1492, plants, animals and diseases crossed the Atlantic in both directions. Historians call that movement the Columbian Exchange.'],
@@ -1359,7 +1359,7 @@ check:[
 ['How do most visitors first enter Petra?','Through the Siq, a narrow gorge',['By boat across a harbour','Through a tunnel under the sea','Across an open desert with no cliffs'],'The gorge opens onto the carved front called the Khaznah.'],
 ['What is the Khaznah?','A large tomb, later nicknamed the Treasury',['A Nabataean royal palace still in use','A Roman theatre built of imported marble','A Christian church finished in 1812'],'The treasury story came later.'],
 ['Who made Petra their capital?','The Nabataeans',['The Romans, from the start','The Crusaders','The Swiss traveller Burckhardt'],'They grew rich on long-distance trade and stored rain in cisterns.'],
-['Who reached Petra in 1812 and brought it to wider European notice?','Johann Ludwig Burckhardt',['Thomas Stamford Raffles','Jørn Utzon','Qin Shi Huang'],'Local people had not forgotten the city.']
+['Who reached Petra in 1812 and brought it to wider European notice?','Johann Ludwig Burckhardt',['Lady Hester Stanhope','Richard Francis Burton','T. E. Lawrence'],'Local people had not forgotten the city.']
 ]},
 {id:'wonders-5',title:'An army under a farmer’s field',see:'In Wonders, open Wonders on the globe, choose More wonders and tap Terracotta Army.',steps:[
 ['A well that struck clay soldiers','In 1974 farmers digging a well near Xi’an hit fragments of life-size clay figures. Archaeologists then found pits of soldiers, horses and chariots.'],
@@ -1496,7 +1496,7 @@ check:[
 check:[
 ['What does The Two Fridas show?','Two versions of Kahlo seated together',['Kahlo painting Diego Rivera','A crowded market in Mexico City','A single figure with no background'],'The painting dates from 1939.'],
 ['How do the two figures differ most clearly?','They wear different dresses',['One is a child and one is old','One is painted in black and white','Only one has a face'],'One wears European-style dress; the other wears Tehuana dress.'],
-['What happened to Kahlo in 1925?','A bus crash left her seriously injured',['She moved permanently to Paris','She stopped painting','She designed the Alhambra'],'She began to paint while recovering.'],
+['What happened to Kahlo in 1925?','A bus crash left her seriously injured',['She moved permanently to Paris','She stopped painting','She married Diego Rivera for the first time'],'She began to paint while recovering.'],
 ['How did Kahlo regard the label Surrealist?','She rejected it',['She founded the Surrealist group','She said it was her only subject','She never heard the word'],'Others still often placed her work under that name.']
 ]},
 {id:'art-7',title:'Travellers under a cliff',see:'In Art & Architecture, open Artists through time and tap Fan Kuan.',steps:[
@@ -1609,7 +1609,7 @@ check:[
 ['What kind of instrument is the kora?','A West African harp-lute',['A pair of hand drums','A bamboo flute','A steel oil drum'],'Its body is a gourd with a long neck.'],
 ['How many strings does a kora usually have?','21',['6','12','88'],'They pass over a notched bridge.'],
 ['What is a griot’s traditional role?','To keep genealogies, histories and praise songs',['To tune pianos in concert halls','To conduct European orchestras','To carve wooden masks only'],'Many griots play the kora.'],
-['What do many kora players call themselves?','Jeli or jali',['Raga','Sitar','Pentatonic'],'Griot is the name more often used by outsiders.']
+['What do many kora players call themselves?','Jeli or jali',['Griot, and never another name','Ngoni player only','Ashanti court drummer'],'Griot is the name more often used by outsiders.']
 ]},
 {id:'music-7',title:'A drone that does not stop',see:'In Music, open Instruments and tap Didgeridoo.',steps:[
 ['A wooden tube resting on the ground','The instrument widely called a didgeridoo is a straight tube, often eucalyptus. The far end sits on the ground. The player buzzes the lips, much as a brass player does.'],
@@ -1621,7 +1621,7 @@ check:[
 check:[
 ['How is the sound of a didgeridoo first made?','By buzzing the lips into the tube',['By plucking 21 strings','By hitting a stretched skin with sticks','By blowing across a flute hole only'],'The method is close to a brass instrument.'],
 ['What lets a player keep the drone going?','Circular breathing',['Changing to a new tube every second','Using a piano pedal','Stopping to retune'],'Air stored in the cheeks covers the moment of breathing in.'],
-['What do Yolngu speakers call their instrument?','A yidaki',['A kora','A sitar','A steelpan'],'Didgeridoo is not an Aboriginal word.'],
+['What do Yolngu speakers call their instrument?','A yidaki',['A didgeridoo, which is the Yolngu word','A coolamon','A clapstick'],'Didgeridoo is not an Aboriginal word.'],
 ['Who traditionally plays the didgeridoo, according to AIATSIS?','Men',['Only women','Only children','Anyone, with no cultural rules'],'Women may help harvest and make instruments.']
 ]},
 {id:'music-8',title:'An oil drum that can play a tune',see:'In Music, open Instruments and tap Steelpan.',steps:[
@@ -1633,7 +1633,7 @@ check:[
 ],
 check:[
 ['What is a steelpan made from?','The hammered end of a metal drum',['A hollow gourd with 21 strings','A eucalyptus tube','A wooden box with piano keys'],'Each dent is tuned to a pitch.'],
-['What did Carnival players use after drums were restricted?','Tamboo bamboo',['Church organs','Sitars','Korás only'],'Bamboo lengths were stamped on the ground.'],
+['What did Carnival players use after drums were restricted?','Tamboo bamboo',['Church bells only','Imported brass bands','Wooden violins'],'Bamboo lengths were stamped on the ground.'],
 ['Where was the steelpan invented?','Trinidad and Tobago',['Trinidad alone, with no link to Tobago','Japan','Scotland'],'It developed from oil drums in the 20th century.'],
 ['What is Panorama?','A steelband competition held before Carnival',['A type of kora tuning','A raga for morning','A pentatonic scale'],'It has been held since 1963.']
 ]}],
