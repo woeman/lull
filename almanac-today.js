@@ -37,6 +37,22 @@
   ];
   const mixed = (lists, n) => at(at(lists, n), Math.floor(n / lists.length));
   const WONDERS = globalThis.lullWonders?.wonders || [];
+  const wonderSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // Stage 1 style test for Petra; ?wonder=petra shows Petra (optional &style=a|b|c picks a style).
+  const WONDER_STYLE_TEST = {
+    a: { file: 'assets/wonders/style-test/petra-a.webp', paper: true, alt: 'Petra’s carved rose-sandstone Treasury seen from the shadowed end of the narrow Siq gorge, with two tiny travellers on the canyon floor.' },
+    b: { file: 'assets/wonders/style-test/petra-b.webp', alt: 'Petra’s rose-red Treasury glowing in late-afternoon sunlight beyond the dark walls of the Siq gorge, with two tiny travellers casting long shadows.' },
+    c: { file: 'assets/wonders/style-test/petra-c.webp', alt: 'Petra’s carved Treasury lit by lanterns at the end of the moonlit blue walls of the Siq gorge under a starry night sky.' }
+  };
+  const wonderParams = new URLSearchParams(location.search);
+  const rawWonder = (wonderParams.get('wonder') || '').trim().toLowerCase();
+  const rawStyle = (wonderParams.get('style') || '').trim().toLowerCase();
+  const styleMatch = rawWonder.match(/^petra-([abc])$/);
+  const wonderStyle = WONDER_STYLE_TEST[rawStyle] ? rawStyle : (styleMatch ? styleMatch[1] : 'a');
+  const wantedWonder = styleMatch ? 'petra' : rawWonder;
+  const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
+  const wonderArt = w => wonderSlug(w[0]) === 'petra' ? WONDER_STYLE_TEST[wonderStyle] : null;
+  const pickWonder = (n, offset) => forcedWonder >= 0 ? at(WONDERS, forcedWonder + offset * 11) : at(WONDERS, n * 11);
   const firstSentences = (text, max = 170) => { let out = ''; for (const s of text.match(/[^]*?[.!?]+["”’]?(?=\s|$)\s*/g) || [text]) { if (out && (out + s).length > max) break; out += s; } return out.trim(); };
   const asks = (q, a, wrong, from) => ({ q, a, wrong: H.shuffle([...new Set(wrong.filter(w => w && w !== a))]).slice(0, 3), from });
   const SAY = X.languages || [];
@@ -56,8 +72,8 @@
       quiz: n => { const [kind, list] = at(THINKERS, n), c = at(list, Math.floor(n / 3)); return asks((kind === 'Political idea' ? 'Which idea is this? ' : 'Whose big idea is this? ') + '“' + c.idea + '”', c.name, list.map(x => x.name), 'the thinker or idea'); } },
     { id: 'science', name: 'A bit of science', on: true, more: true,
       view: n => { const c = mixed(SCIENCE, n), el = c.cat === 'elements'; return { title: c.name, tag: el ? c.tag : '', sub: el ? 'Element ' + c.era : c.tag, text: c.idea, go: el || c.tag === 'Chemistry' ? station('chemistry', 'Chemistry') : c.cat === 'body' ? station('anatomy', 'Anatomy') : c.tag === 'Physics' ? station('physics', 'Physics') : c.tag === 'Biology' ? station('biology', 'Biology') : station('mathematics', 'Mathematics') }; } },
-    { id: 'world', name: 'A place to see', on: true, more: true,
-      view: n => { const w = at(WONDERS, n * 11); return { title: w[0], sub: w[4], text: firstSentences(w[14]), atlas: WONDERS.indexOf(w) }; },
+    { id: 'world', name: 'Wonder of the day', on: true, more: true,
+      view: (n, offset = 0) => { const w = pickWonder(n, offset); if (!w) return {}; return { cls: 'is-wonder', art: wonderArt(w), lost: w[10] != null, title: w[0], sub: [w[4], w[6]].filter(Boolean).join(' · '), text: firstSentences(w[14]), atlas: WONDERS.indexOf(w) }; },
       quiz: n => { const w = at(WONDERS, n * 11), where = x => x[4]; if (where(w).includes(';')) return null; return asks('Where is ' + (/^(Great (?!Zimbabwe)|Statue|Temple|Hanging|Colossus|Lighthouse|Mausoleum)/.test(w[0]) ? 'the ' : '') + w[0] + '?', where(w), WONDERS.map(where).filter(x => !x.includes(';')), 'the place to see'); } },
     { id: 'arts', name: 'Art, music and film', on: true, more: true, view: n => mixed(ARTS, n) },
     { id: 'quote', name: 'Quote or poem', on: true, more: true,
@@ -211,7 +227,7 @@
     box.append(h('h3', { text: 'Year of the ' + c.animal }), h('p', { text: c.month + ', day ' + c.day + '. Solar term: ' + cur[1] + ', “' + cur[2] + '”.' }), h('p', { class: 'small', text: 'The lunar month begins at each new Moon.' }));
   }
   function drawCard(card, offset = 0) {
-    const n = dayNum + offset, v = card.id === 'fact' && offset ? (f => ({ title: f[0], cls: 'is-fact', go: station(f[2], f[1]) }))(factAt(dayNum * 7 + offset)) : card.view(n);
+    const n = dayNum + offset, v = card.id === 'fact' && offset ? (f => ({ title: f[0], cls: 'is-fact', go: station(f[2], f[1]) }))(factAt(dayNum * 7 + offset)) : card.view(n, offset);
     const box = h('div', { class: 'card-body' }), foot = h('div', { class: 'card-foot' });
     const node = h('article', { class: 'obs-card read ' + (v.cls || ''), id: 'card-' + card.id }, h('span', { class: 'obs-kicker', text: v.kicker ? card.name + ': ' + v.kicker.toLowerCase() : card.name }), box, foot);
     if (v.walk) walkBody(box, foot, v.walk);
@@ -220,6 +236,12 @@
     else if (v.calendar) calendarBody(box);
     else if (v.mantra || v.faith) reflectionBody(box, v);
     else {
+      if (v.art?.file) {
+        const img = h('img', { src: v.art.file, alt: v.art.alt || '', width: 1200, height: 900, loading: 'lazy', decoding: 'async' });
+        const fig = h('figure', { class: 'wonder-art' + (v.art.paper ? ' is-paper' : '') }, img, v.lost ? h('figcaption', { class: 'wonder-note', text: 'As it may have looked' }) : null);
+        img.addEventListener('error', () => fig.remove());
+        box.append(fig);
+      }
       if (v.lines) box.append(h('blockquote', null, v.lines.map(l => h('p', { text: l }))));
       if (v.title) box.append(h('h3', null, v.title, v.tag ? h('small', { text: v.tag }) : null));
       if (v.sub) box.append(h('p', { class: 'small', text: v.sub }));
@@ -310,6 +332,7 @@
   }
   H.openers.today = (detail, first) => {
     if (detail) visiting = detail;
+    else if (first && forcedWonder >= 0 && !visiting) visiting = 'world';
     if (first) { drawCards(); drawMarkets(); loadDay((location.hash.match(/^#today\/([\w-]+)/) || [])[1]); }
     else if (detail) drawCards();
     if (detail) requestAnimationFrame(() => document.getElementById('card-' + detail)?.scrollIntoView({ block: 'center' }));
