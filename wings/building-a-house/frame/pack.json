@@ -1,0 +1,1123 @@
+{
+  "station": "frame",
+  "wing": "building-a-house",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Knock on the wall",
+      "idea": "Most Australian house walls are thin lining sheets fixed over a hidden skeleton of vertical studs, horizontal plates and noggings with hollow cavities between them.",
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Holding up the roof",
+      "idea": "Weight travels along a continuous load path from the roof through load-bearing walls to the ground, so removing any wall without a professional structural check risks collapse or losing vital bracing.",
+      "facts": [
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Standing up to wind",
+      "idea": "Wind both pushes walls sideways and sucks roofs upwards, so Australian house frames rely on triangular bracing, sheet shear walls and continuous roof-to-footing tie-downs strengthened nationwide after Cyclone Tracy in 1974.",
+      "facts": [
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Timber or steel",
+      "idea": "Australian frames use mostly plantation pine, durable hardwoods or coated light-gauge steel, each trading off thermal bridging, moisture, termites and fire behaviour differently—and CCA-treated timber must never be burnt.",
+      "facts": [
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Brick on the outside",
+      "idea": "Most Australian brick houses are brick veneer—the inner frame carries the roof while the outer brick skin sheds weather across a drained cavity—and mandatory state inspections check the frame before anything covers it.",
+      "facts": [
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Lightweight timber or steel framing is the most common structural skeleton in Australian homes, hidden behind external cladding on the outside and internal lining sheets such as plasterboard on the inside.",
+      "kind": "fact",
+      "who": "Australian Government Your Home and WoodSolutions",
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "A lightweight frame is like a skeleton to which exterior wall claddings, internal linings, flooring, roofing, windows and doors are attached."
+        },
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "lightweight framing keeps the structural elements hidden beneath cladding (e.g. brick veneer, siding) and linings (e.g. plasterboard) once the building is complete."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Framed walls consist of lining sheets fixed across spaced structural members with open cavities between them where thermal or sound-absorbing insulation is placed, so solid framing sits only at regular support lines behind the plasterboard.",
+      "kind": "fact",
+      "who": "Australian Government Your Home and WorkSafe Victoria",
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Insulation in lightweight framing is typically placed between the structural elements (for example, studs, plates, noggins)"
+        },
+        {
+          "title": "Using enclosures, barriers and screens to control noise",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/using-enclosures-barriers-and-screens-control-noise",
+          "words": "filling the cavity with sound-absorbing material"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "A typical Australian stud wall frame is built from a horizontal bottom plate fixed to the floor or slab, upright vertical studs, horizontal noggings between the studs, and one or more horizontal top plates.",
+      "kind": "fact",
+      "who": "WoodSolutions and RMIT University",
+      "sources": [
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "A typical wall frame consists of a bottom plate (fixed to the floor or slab), vertical studs, noggings, and one or more top plates"
+        },
+        {
+          "title": "Timber wall framing — Introduction",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/11_wall_systems/01_timber_wall_framing/page_001.htm",
+          "words": "The most common wall frame system in Australia is the timber stud wall frame."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Common studs are the evenly spaced upright members inside a wall frame that transfer vertical loads downward to the bottom plate and provide solid backing for fixing internal linings and external cladding.",
+      "kind": "fact",
+      "who": "RMIT University and WoodSolutions",
+      "sources": [
+        {
+          "title": "Timber wall framing — Common studs",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/11_wall_systems/01_timber_wall_framing/page_004.htm",
+          "words": "Common studs are vertical members which transfer loads vertically to bottom plates."
+        },
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "A typical wall frame consists of a bottom plate (fixed to the floor or slab), vertical studs, noggings, and one or more top plates"
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Bottom plates run along the full length of walls except at door openings to attach the frame to the floor system, while top plates run continuously along the top of walls—including over openings—and are often doubled to carry concentrated loads from trusses or upper floors.",
+      "kind": "fact",
+      "who": "RMIT University and WoodSolutions",
+      "sources": [
+        {
+          "title": "Timber wall framing — Bottom plates",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/11_wall_systems/01_timber_wall_framing/page_009.htm",
+          "words": "Bottom plates are provided along the full length of all walls except at door openings."
+        },
+        {
+          "title": "Timber wall framing — Top plate",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/11_wall_systems/01_timber_wall_framing/page_002.htm",
+          "words": "Top plates are built along the full length of all walls, including over openings."
+        },
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "Support point loads from trusses or upper floors"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Noggings (also called noggins or blocking) are horizontal pieces fitted between studs to stop the studs buckling sideways and to provide extra backing for fixing wall linings and cladding.",
+      "kind": "fact",
+      "who": "WoodSolutions, Your Home and RMIT University",
+      "sources": [
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "To provide lateral stability and fixings for linings, noggings (also called blocking) are installed between studs"
+        },
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Noggins are installed between studs to provide lateral support"
+        },
+        {
+          "title": "Timber wall framing — Noggings",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/11_wall_systems/01_timber_wall_framing/page_008.htm",
+          "words": "A nogging is a horizontal member that runs between studs. It provides lateral support to studs."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Door and window openings interrupt the line of studs, so each opening is framed with a horizontal overhead beam called a lintel, supported at its ends by trimmer (jack) studs beside full-height jamb studs that direct loads safely around the gap.",
+      "kind": "fact",
+      "who": "WoodSolutions and Your Home",
+      "sources": [
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "Wall frames are regularly interrupted by openings for doors and windows, each of which must be framed out to safely transfer loads around the void."
+        },
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Openings require overhead lintels (beams)."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Asbestos was used in over 3,000 common products in Australia before being phased out by 1990 and totally banned nationwide from 31 December 2003, so homes built or renovated before 1990 are likely to contain asbestos that cannot be identified simply by looking.",
+      "kind": "fact",
+      "who": "Asbestos and Silica Safety and Eradication Agency and Asbestos NSW",
+      "sources": [
+        {
+          "title": "Trades and construction workers",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency (Australian Government)",
+          "url": "https://www.asbestossafety.gov.au/about-asbestos/practical-guidance/trades-and-construction-workers",
+          "words": "Asbestos was used in over 3,000 common products prior to being phased out by 1990 and banned in 2003."
+        },
+        {
+          "title": "When was asbestos banned in Australia?",
+          "publisher": "Asbestos NSW (NSW Environment Protection Authority)",
+          "url": "https://www.asbestos.nsw.gov.au/safety/safety-in-the-home/when-was-asbestos-banned-in-australia",
+          "words": "Asbestos was totally banned in NSW and Australia from 31 December 2003."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Breathing in asbestos fibres can cause fatal lung diseases including asbestosis, lung cancer and mesothelioma with no known safe exposure level, because cutting, drilling, sanding or disturbing asbestos wall linings releases airborne fibres; treat suspect materials in older homes as asbestos, never cut, drill, sand or water-blast them, and use a licensed asbestos assessor for laboratory testing and a licensed removalist for removal and legal disposal.",
+      "kind": "fact",
+      "who": "Asbestos and Silica Safety and Eradication Agency and Asbestos NSW",
+      "sources": [
+        {
+          "title": "Trades and construction workers",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency (Australian Government)",
+          "url": "https://www.asbestossafety.gov.au/about-asbestos/practical-guidance/trades-and-construction-workers",
+          "words": "Inhaling asbestos fibres is associated with fatal diseases including asbestosis, lung cancer and mesothelioma."
+        },
+        {
+          "title": "When was asbestos banned in Australia?",
+          "publisher": "Asbestos NSW (NSW Environment Protection Authority)",
+          "url": "https://www.asbestos.nsw.gov.au/safety/safety-in-the-home/when-was-asbestos-banned-in-australia",
+          "words": "There is no known safe level of exposure to asbestos. Asbestos contains fibres that can cause life-threatening health conditions"
+        },
+        {
+          "title": "Asbestos safety in the home",
+          "publisher": "Asbestos NSW (NSW Environment Protection Authority)",
+          "url": "https://www.asbestos.nsw.gov.au/safety/asbestos-safety-in-the-home",
+          "words": "Do not sand, scrub, water-blast, cut or drill suspected asbestos."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "A load path is the continuous connected route through which gravity and other structural forces travel from the roof and floors down through beams, walls and connections into the footings and supporting foundation soil.",
+      "kind": "fact",
+      "who": "OnShift Education and Building and Plumbing Commission Victoria",
+      "sources": [
+        {
+          "title": "Structural systems and load paths — Demolition fieldbook",
+          "publisher": "OnShift Education",
+          "url": "https://onshift.edu.au/training/nsw-demolition-supervisor/fieldbook/chapter-42",
+          "words": "A load path describes how force travels through a structure to its supports and ultimately the ground."
+        },
+        {
+          "title": "Earthquake design and construction",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/safety-guides/earthquake-design-and-construction",
+          "words": "transfer the earthquake actions generated in the earthquake, together with gravity loads, to the supporting foundation soil."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "A house frame must carry both permanent dead loads from the weight of the building itself and variable live or imposed loads from occupants, furniture, stored items and weather.",
+      "kind": "fact",
+      "who": "OnShift Education and RMIT University",
+      "sources": [
+        {
+          "title": "Structural systems and load paths — Demolition fieldbook",
+          "publisher": "OnShift Education",
+          "url": "https://onshift.edu.au/training/nsw-demolition-supervisor/fieldbook/chapter-42",
+          "words": "Permanent elements contribute dead load. Occupants, stored items and use of the building contribute imposed loads."
+        },
+        {
+          "title": "Wind bracing — Introduction",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/04_struct_members/03_wind_bracing/page_001.htm",
+          "words": "Most buildings are designed strongly enough to support the vertical loads created by dead loads and live loads."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Prefabricated timber roof trusses—factory-built from connected triangles joined with pressed metal nail plates—are the default in modern Australian homes because their triangular members carry loads primarily in tension and compression, spanning wider spaces more efficiently than simple beams.",
+      "kind": "fact",
+      "who": "WoodSolutions and RMIT University",
+      "sources": [
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "Prefabricated timber roof trusses, factory-assembled and connected by pressed metal nail plates, are now the default across almost all Australian residential construction"
+        },
+        {
+          "title": "Roof trusses — Introduction",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/04_struct_members/04_roof_trusses/page_001.htm",
+          "words": "Roof trusses are load bearing frames constructed of connected triangular shapes. They take advantage of a triangle's natural attributes, its strength and its stability."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Most prefabricated roof trusses are engineered to span between the external load-bearing walls with a small clearance above internal walls, so many internal partitions carry no roof weight.",
+      "kind": "fact",
+      "who": "RMIT University, Building and Energy WA and WoodSolutions",
+      "sources": [
+        {
+          "title": "Roof trusses — On-site cautions: Load bearing",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/08_roof_trusses_on_site_cautions/page_003.htm",
+          "words": "Most roof trusses are only designed to be supported on external load bearing walls."
+        },
+        {
+          "title": "Industry Bulletin 121: Tie-down of timber framed sheet metal clad roofs to timber frame walls and beams",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2024-10/ib_121_-_roof_tie_downs_web_0.pdf",
+          "words": "Generally, trusses span between the external walls and have a clearance above the internal walls. Therefore, the perimeter connections provide all the tie-down"
+        },
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "Engineered to carry roof loads over long spans without internal support walls or beams"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Load-bearing walls carry vertical weight from the roof or upper storeys to the footings, whereas non-load-bearing walls only divide rooms—yet an internal wall carrying little vertical weight can still provide essential lateral bracing against wind and earthquakes.",
+      "kind": "fact",
+      "who": "OnShift Education and Building and Plumbing Commission Victoria",
+      "sources": [
+        {
+          "title": "Structural systems and load paths — Demolition fieldbook",
+          "publisher": "OnShift Education",
+          "url": "https://onshift.edu.au/training/nsw-demolition-supervisor/fieldbook/chapter-42",
+          "words": "An element that carries little gravity load can still provide essential lateral stability. Removing it may change the behaviour of the structure that remains."
+        },
+        {
+          "title": "Earthquake design and construction",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/safety-guides/earthquake-design-and-construction",
+          "words": "Building alterations may also affect the ability of a building to resist seismic loads where internal bracing walls are removed without providing replacement bracing."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Australian timber housing evolved from heavy post-and-beam hardwood framing to platform framing governed by Australian Standard AS 1684, which sets national design rules for residential timber frames, bracing and tie-downs under the National Construction Code.",
+      "kind": "fact",
+      "who": "WoodSolutions and Timber Queensland / QBCC",
+      "sources": [
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "Timber construction in Australia has evolved from heavy post-and-beam framing, using large hand-worked hardwood members widely spaced apart, to the platform framing system"
+        },
+        {
+          "title": "Wind Tie-Down Connections — Getting It Right (Technical Data Sheet 32)",
+          "publisher": "Timber Queensland / Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/2021-10/guide-wind-tie-down-connections.pdf",
+          "words": "Refer also to TDS 26 - Truss Installation and AS 1684 Part 2 and 3 for more detailed design information."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Structural framing and building work is regulated and licensed under state law across Australia: builders and tradespeople must hold state contractor licences for residential building work above statutory thresholds in states such as New South Wales and Queensland, and in Victoria altering any supporting element such as a load-bearing wall requires a building permit.",
+      "kind": "fact",
+      "who": "Service NSW, Queensland Building and Construction Commission and City of Boroondara",
+      "sources": [
+        {
+          "title": "Apply for an individual contractor licence",
+          "publisher": "Service NSW",
+          "url": "https://www.service.nsw.gov.au/transaction/apply-individual-contractor-licence",
+          "words": "Builders and tradespeople in NSW need to be licensed to do building work"
+        },
+        {
+          "title": "When you need a licence",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/licences/start-your-career/when-you-need-licence",
+          "words": "individuals (sole traders, partners, trustees), and companies must hold a QBCC licence to carry out (contract for) building work"
+        },
+        {
+          "title": "Alter or extend your house",
+          "publisher": "City of Boroondara (Victoria)",
+          "url": "https://www.boroondara.vic.gov.au/services/planning-and-building/building/your-property-improvements/alter-or-extend-your-house",
+          "words": "making an internal change that affects a supporting element of the building, for example removing a load-bearing wall, beam or column."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Removing walls or cutting openings changes both the loads and the resistance of a house at the same time, because taking out supports, bracing or connections redirects forces into parts that were not designed to carry them.",
+      "kind": "fact",
+      "who": "OnShift Education and Building and Plumbing Commission Victoria",
+      "sources": [
+        {
+          "title": "Structural systems and load paths — Demolition fieldbook",
+          "publisher": "OnShift Education",
+          "url": "https://onshift.edu.au/training/nsw-demolition-supervisor/fieldbook/chapter-42",
+          "words": "Demolition can reduce total weight while also removing supports, bracing, continuity or connections. It can redistribute the remaining load into a different route."
+        },
+        {
+          "title": "Earthquake design and construction",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/safety-guides/earthquake-design-and-construction",
+          "words": "Building alterations may also affect the ability of a building to resist seismic loads where internal bracing walls are removed without providing replacement bracing."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Nobody should remove or alter a wall without a professional structural check: dismantling a supporting or bracing element risks structural failure or collapse that can cause serious injury or death, because hidden load paths and lateral restraints cannot be judged by looking at plasterboard; engage a structural engineer or licensed builder to inspect the building and obtain required state or council building permits before altering any wall.",
+      "kind": "fact",
+      "who": "Building and Plumbing Commission Victoria, City of Boroondara and OnShift Education",
+      "sources": [
+        {
+          "title": "What is demolition work?",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/guides/what-is-demolition-work",
+          "words": "Demolition work can expose workers and the public to significant risks that may cause injury or death."
+        },
+        {
+          "title": "Alter or extend your house",
+          "publisher": "City of Boroondara (Victoria)",
+          "url": "https://www.boroondara.vic.gov.au/services/planning-and-building/building/your-property-improvements/alter-or-extend-your-house",
+          "words": "Structural soundness means removing or changing any element of the building that supports another element."
+        },
+        {
+          "title": "Structural systems and load paths — Demolition fieldbook",
+          "publisher": "OnShift Education",
+          "url": "https://onshift.edu.au/training/nsw-demolition-supervisor/fieldbook/chapter-42",
+          "words": "An element that carries little gravity load can still provide essential lateral stability. Removing it may change the behaviour of the structure that remains."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Wind pushes sideways against a house with horizontal racking forces; in a conventional framed home, those wind forces travel from external walls and the roof into the ceiling diaphragm, across to bracing walls, and down through the floor and footings into the ground.",
+      "kind": "fact",
+      "who": "RMIT University and OnShift Education",
+      "sources": [
+        {
+          "title": "Bracing systems",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/11_wall_systems/02_bracing/page_004.htm",
+          "words": "The horizontal loads that winds produce on buildings must be transmitted through the structure to the foundation."
+        },
+        {
+          "title": "Structural systems and load paths — Demolition fieldbook",
+          "publisher": "OnShift Education",
+          "url": "https://onshift.edu.au/training/nsw-demolition-supervisor/fieldbook/chapter-42",
+          "words": "A diaphragm is a floor or roof system that transfers forces within its plane to the vertical resisting elements."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "Rectangular frames with pinned or nailed corners can easily be pushed out of shape by sideways forces, whereas dividing frames into triangular shapes—known as triangulation—gives roof trusses and diagonally braced walls built-in geometric stability.",
+      "kind": "fact",
+      "who": "RMIT University and WoodSolutions",
+      "sources": [
+        {
+          "title": "Theory of triangulation",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/04_struct_members/03_wind_bracing/page_005.htm",
+          "words": "Triangulation involves the use of triangular shapes to give stability to structures. It relates particularly to pinned or hinged structures."
+        },
+        {
+          "title": "Architectural Roof Trusses",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/applications-products/structural/architectural-roof-trusses",
+          "words": "A truss is a structure comprising one or more triangular units. Each triangle is constructed with straight and usually slender members of timber"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Wall frames resist sideways racking either through diagonal bracing—where thin tension straps or cables must be paired in opposing directions because each resists pulling in one direction only—or through structural sheet bracing such as plywood, fibre cement, oriented strand board or hardboard fixed directly to the frame.",
+      "kind": "fact",
+      "who": "RMIT University and Your Home",
+      "sources": [
+        {
+          "title": "Wind bracing — Introduction",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/04_struct_members/03_wind_bracing/page_001.htm",
+          "words": "When using cable for cross bracing, it is necessary to use two cables to stabilise the structure against lateral forces from both directions."
+        },
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Bracing can be efficiently provided by fixing a suitable sheet to the inside or outside of the frame."
+        },
+        {
+          "title": "Nominal wall bracing",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/11_wall_systems/02_bracing/page_008.htm",
+          "words": "Nominal (minimum) wall bracing is wall framing lined with sheet materials such as plywood, plasterboard, fibre cement or hardboard, or similar."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Wind blowing across a roof creates upward suction called wind uplift, so lightweight sheet-metal roofs experience net uplift requiring specific tie-downs even in low non-cyclonic wind zones, and stronger wind zones require tie-downs on all roof types.",
+      "kind": "fact",
+      "who": "Timber Queensland / QBCC and Building and Energy WA",
+      "sources": [
+        {
+          "title": "Wind Tie-Down Connections — Getting It Right (Technical Data Sheet 32)",
+          "publisher": "Timber Queensland / Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/2021-10/guide-wind-tie-down-connections.pdf",
+          "words": "Even at low wind speed classifications such as non-cyclonic N2, sheet roofed houses will have net wind uplift forces that need to be tied-down"
+        },
+        {
+          "title": "Industry Bulletin 121: Tie-down of timber framed sheet metal clad roofs to timber frame walls and beams",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2024-10/ib_121_-_roof_tie_downs_web_0.pdf",
+          "words": "Generally, trusses span between the external walls and have a clearance above the internal walls. Therefore, the perimeter connections provide all the tie-down"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Metal tie-down connectors—such as framing anchors, cyclone straps, bolts and cyclone rods—form a continuous tension chain anchoring the roof through the walls to the floor or footings, and a single weak link in that chain can allow an entire roof to fail in high winds.",
+      "kind": "fact",
+      "who": "Timber Queensland / QBCC, Building and Energy WA and WoodSolutions",
+      "sources": [
+        {
+          "title": "Wind Tie-Down Connections — Getting It Right (Technical Data Sheet 32)",
+          "publisher": "Timber Queensland / Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/2021-10/guide-wind-tie-down-connections.pdf",
+          "words": "One of the most critical links in the tie-down chain is the connection of trusses/rafters to top plates"
+        },
+        {
+          "title": "Industry Bulletin 121: Tie-down of timber framed sheet metal clad roofs to timber frame walls and beams",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2024-10/ib_121_-_roof_tie_downs_web_0.pdf",
+          "words": "this may create a weak point in the chain of tie-down that could lead to a roof failure."
+        },
+        {
+          "title": "Resilient construction",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/resilient-construction",
+          "words": "advanced tie-down connections create a continuous load path that holds the structure together even in cyclonic gusts."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Tropical Cyclone Tracy hit Darwin in the early hours of Christmas Day 1974, killing 66 people and devastating most of the city, with wind gusts at Darwin Airport reaching 217 km/h before the anemometer was destroyed.",
+      "kind": "fact",
+      "who": "National Museum of Australia, Bureau of Meteorology and CSIRO",
+      "sources": [
+        {
+          "title": "Cyclone Tracy",
+          "publisher": "National Museum of Australia",
+          "url": "https://www.nma.gov.au/defining-moments/resources/cyclone-tracy",
+          "words": "Cyclone Tracy, which hit Darwin in the small hours of Christmas Day 1974, killed 66 people and devastated 80 per cent of the city."
+        },
+        {
+          "title": "Severe Tropical Cyclone Tracy",
+          "publisher": "Bureau of Meteorology",
+          "url": "https://www.bom.gov.au/cyclone/history/tracy.shtml",
+          "words": "The anemometer at Darwin Airport recorded a gust of 217 km/h before the instrument was destroyed."
+        },
+        {
+          "title": "Housing performance and extreme events: Lessons learnt from Cyclone Tracy for a more resilient Darwin",
+          "publisher": "CSIRO Darwin Living Lab",
+          "url": "https://research.csiro.au/darwinlivinglab/housing-performance-and-extreme-events-lessons-learnt-from-cyclone-tracy-for-a-more-resilient-darwin/",
+          "words": "On Christmas Day 1974, Tropical Cyclone Tracy hit Darwin resulting in 66 deaths."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "Investigations after Cyclone Tracy showed that widespread structural collapse stemmed largely from loose pre-1974 building designs and construction errors rather than material properties alone, as poorly tied structures failed under extreme gusts and internal roof pressure.",
+      "kind": "fact",
+      "who": "Bureau of Meteorology and CSIRO",
+      "sources": [
+        {
+          "title": "Severe Tropical Cyclone Tracy",
+          "publisher": "Bureau of Meteorology",
+          "url": "https://www.bom.gov.au/cyclone/history/tracy.shtml",
+          "words": "the combination of extremely powerful winds, and the loose design of many buildings at that time, was such that wholesale destruction was probably inevitable anyway."
+        },
+        {
+          "title": "Housing performance and extreme events: Lessons learnt from Cyclone Tracy for a more resilient Darwin",
+          "publisher": "CSIRO Darwin Living Lab",
+          "url": "https://research.csiro.au/darwinlivinglab/housing-performance-and-extreme-events-lessons-learnt-from-cyclone-tracy-for-a-more-resilient-darwin/",
+          "words": "For rare events such as cyclones, the risk of structural collapse was not due primarily to material properties, rather it was due to construction errors."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Cyclone Tracy reshaped Australian building standards nationwide, driving engineered requirements that roofs be tied continuously down to foundations, buildings be clad against flying debris, and cyclonic regions follow stringent National Construction Code and AS 1684.3 rules.",
+      "kind": "fact",
+      "who": "National Museum of Australia, CSIRO and WoodSolutions",
+      "sources": [
+        {
+          "title": "Cyclone Tracy",
+          "publisher": "National Museum of Australia",
+          "url": "https://www.nma.gov.au/defining-moments/resources/cyclone-tracy",
+          "words": "These included requirements that buildings be clad to protect them against flying debris, and that their roofs be tied to the foundations."
+        },
+        {
+          "title": "Housing performance and extreme events: Lessons learnt from Cyclone Tracy for a more resilient Darwin",
+          "publisher": "CSIRO Darwin Living Lab",
+          "url": "https://research.csiro.au/darwinlivinglab/housing-performance-and-extreme-events-lessons-learnt-from-cyclone-tracy-for-a-more-resilient-darwin/",
+          "words": "Post Cyclone Tracy engineered construction has been incorporated in many building standards in Australia."
+        },
+        {
+          "title": "Resilient construction",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/resilient-construction",
+          "words": "The National Construction Code specifies stringent measures for Cyclonic Regions (Region C and D), and AS 1684.3 (Residential Timber Framed Construction for Cyclonic Areas)"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Falls from height are a leading cause of death and traumatic injury in Australian construction, occurring most often near unprotected edges or uncovered voids without guardrails; framing and roof work at height must be left to licensed trades using fall-protection controls such as ground-level assembly, scaffolding or barriers, and construction work involving a risk of falling 2 metres or more is high-risk work requiring a site-specific Safe Work Method Statement.",
+      "kind": "fact",
+      "who": "Safe Work Australia, SafeWork NSW and Building and Plumbing Commission Victoria",
+      "sources": [
+        {
+          "title": "Working at heights — Construction",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/duties-tool/construction/hazards-information/working-heights",
+          "words": "If construction work involves a risk of falling more than 2 metres, this is classified as a high risk construction work."
+        },
+        {
+          "title": "Construction incident information releases",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/compliance-and-prosecutions/incident-information-releases/industries/construction",
+          "words": "a site-specific Safe Work Method Statement (SWMS) is developed and implemented where the risk of falls is two metres or more"
+        },
+        {
+          "title": "What is demolition work?",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/guides/what-is-demolition-work",
+          "words": "If the work is conducted above ground level, then fall protection equipment is required."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Australian timber house frames are made predominantly from locally grown plantation softwood—typically radiata pine, a renewable material that stores carbon—whereas denser native hardwoods such as ironbark, spotted gum and blackbutt provide higher natural durability in their heartwood and include species classified as bushfire-resisting.",
+      "kind": "fact",
+      "who": "WoodSolutions and Your Home",
+      "sources": [
+        {
+          "title": "Lightweight Timber Framing Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+          "words": "The timber used in house frames is predominantly locally sourced, plantation-grown softwood - typically radiata pine grown in sustainably managed Australian forests."
+        },
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Timber from approved sustainable sources provides a renewable building material that takes in carbon from the atmosphere while growing"
+        },
+        {
+          "title": "Resilient construction",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/resilient-construction",
+          "words": "several native hardwood species are classified as bushfire-resisting timbers suitable for use in higher bushfire risk zones without additional treatment."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Light-gauge steel framing can form floors, walls and roofs with higher tensile strength than timber—allowing longer spans or thinner members—and uses metallic and polymer coatings to protect against rust, though steel has high embodied energy and can corrode if protective coatings are damaged.",
+      "kind": "fact",
+      "who": "Your Home and Queensland Building and Construction Commission",
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Steel has greater tensile strength than timber (resistance to structural failure under tension), allowing longer spans and cantilevers or thinner structures."
+        },
+        {
+          "title": "Termite Management Systems — Advisory Notes for Builders and Homeowners (April 2024)",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/documents/publication-termite-management-systems-homeowners-builders.pdf",
+          "words": "Steel: Steel frame systems can consist of steel floor, wall and roof framing."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Timber is a natural insulator and poor thermal bridge, whereas steel conducts heat readily and requires an effective thermal break to stop heat bypassing wall insulation and raising the risk of internal condensation.",
+      "kind": "fact",
+      "who": "Australian Government Your Home",
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Steel is an excellent conductor and always requires an effective thermal break to prevent thermal bridging."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Water vapour condensing inside walls threatens both timber and steel frames: trapped moisture fosters fungi, mould and rot that can decay even naturally durable timber if ventilation is poor, while damp insulation can damage linings and corrode steel.",
+      "kind": "fact",
+      "who": "Your Home and WoodSolutions",
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Water vapour condensing as it passes through walls is a significant threat to lightweight framed structures, both timber and steel."
+        },
+        {
+          "title": "Cladding systems",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/cladding-systems",
+          "words": "Condensation can cause mould and rot that can lead to substantial structural damage and health issues."
+        },
+        {
+          "title": "Durability Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/durability-guide",
+          "words": "Decay fungi thrive in stagnant moisture zones-ventilation is as important as sealing."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Subterranean termites attack homes from underground nests, so the National Construction Code and Australian Standard AS 3660.1 require termite management in new homes—using physical barriers such as graded granite, stainless steel mesh or ant caps, chemical systems, or termite-resistant framing—backed by ongoing inspections to help achieve a 50-year structural design life.",
+      "kind": "fact",
+      "who": "Queensland Building and Construction Commission, Victorian Department of Health and WoodSolutions",
+      "sources": [
+        {
+          "title": "Termite Management Systems — Advisory Notes for Builders and Homeowners (April 2024)",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/documents/publication-termite-management-systems-homeowners-builders.pdf",
+          "words": "In Queensland, the risk of primary building elements being damaged by subterranean termites must be minimised and provide for a 50 year design life."
+        },
+        {
+          "title": "Pest control — termites",
+          "publisher": "Department of Health (Victoria)",
+          "url": "https://www.health.vic.gov.au/environmental-health/pest-control-termites",
+          "words": "Physical barriers can be built into new homes to prevent termites reaching wood structures."
+        },
+        {
+          "title": "Durability Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/durability-guide",
+          "words": "NCC 2022 mandates that building elements be designed for a service life appropriate to their function"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "A steel house frame does not eliminate the need for termite protection: Australian Government guidance and CSIRO research cited by Victorian health authorities note that termites still infest steel-framed homes to eat plasterboard paper linings, wooden trim and contents.",
+      "kind": "fact",
+      "who": "Your Home and Victorian Department of Health (citing CSIRO)",
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "A steel frame does not remove the need for termite protection to the home. Termites can still infest steel-framed homes"
+        },
+        {
+          "title": "Pest control — termites",
+          "publisher": "Department of Health (Victoria)",
+          "url": "https://www.health.vic.gov.au/environmental-health/pest-control-termites",
+          "words": "steel-framed homes are also attacked because termites find other food sources inside."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Because plantation softwoods have low natural durability, Australian Standard AS 1604 classifies preservative-treated timber into six hazard classes (H1 to H6) matched to exposure, ranging from H2/H2F indoor dry framing protected against termites and borers up to H4, H5 and H6 for in-ground and marine environments.",
+      "kind": "fact",
+      "who": "WoodSolutions and Queensland Building and Construction Commission",
+      "sources": [
+        {
+          "title": "Durability Guide",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/timber-wiki/durability-guide",
+          "words": "To standardise treatment requirements based on hazard, the AS 1604 series defines Hazard Classes (H1 to H6), which describe increasing levels of biological threat."
+        },
+        {
+          "title": "Termite Management Systems — Advisory Notes for Builders and Homeowners (April 2024)",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/documents/publication-termite-management-systems-homeowners-builders.pdf",
+          "words": "Treatments to H4 and H5 levels are required externally where timber is in contact with the ground."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Never burn copper chrome arsenate (CCA) treated timber: burning it releases toxic smoke and leaves poisonous ash containing copper, chromium and arsenic that harm human health, soil and water because combustion releases and concentrates the preservative chemicals; CCA is a Restricted Chemical Product no longer permitted for new residential decks, handrails or playground equipment, and waste CCA timber must never be burnt or mulched but disposed of at a licensed landfill or council waste facility.",
+      "kind": "fact",
+      "who": "HealthyWA, EPA South Australia, Your Home and Victorian Department of Health",
+      "sources": [
+        {
+          "title": "Stay safe around copper chrome arsenate treated wood",
+          "publisher": "HealthyWA (Government of Western Australia Department of Health)",
+          "url": "https://www.healthywa.wa.gov.au/Articles/S_T/Stay-safe-around-copper-chrome-arsenate-treated-wood",
+          "words": "Do not burn treated or painted wood in open fires, stoves, fireplaces, or residential boilers. Burning CCA treated wood releases toxic smoke and ash"
+        },
+        {
+          "title": "CCA treated timber",
+          "publisher": "Environment Protection Authority South Australia",
+          "url": "https://www.epa.sa.gov.au/environmental_info/waste_recycling/cca-treated-timber",
+          "words": "The burning, chipping, shredding or grinding of CCA timber can result in environmental harm through the release of toxic gases and creation of toxic residue"
+        },
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "It emits highly toxic smoke if burned and cannot be mulched. Any quantities, including shavings and offcuts, must be disposed of as landfill."
+        },
+        {
+          "title": "Pest control — termites",
+          "publisher": "Department of Health (Victoria)",
+          "url": "https://www.health.vic.gov.au/environmental-health/pest-control-termites",
+          "words": "Timber treated with copper, chromium and arsenic (CCA) is listed as a restricted chemical product"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "In a fire, thick or exposed timber burns on the outside to form an insulating char layer that slows heat reaching its inner core—maintaining structural integrity longer—whereas unprotected steel loses strength rapidly as heat rises; lightweight frames of either material rely on fire-rated linings such as plasterboard to delay heating and meet fire resistance requirements.",
+      "kind": "fact",
+      "who": "Your Home and WoodSolutions",
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Timber maintains structural integrity longer than steel which loses strength rapidly when exposed to heat."
+        },
+        {
+          "title": "Resilient construction",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/resilient-construction",
+          "words": "heavy timber will char on the outside during a fire, forming an insulating layer that protects the inner core of the wood."
+        },
+        {
+          "title": "CLT Fire Performance",
+          "publisher": "WoodSolutions",
+          "url": "https://www.woodsolutions.com.au/publications/clt-fire-performance",
+          "words": "Fire-rated plasterboard linings delay the onset of charring by shielding the timber surface from direct heat and flame exposure."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Most brick-looking houses in Australia are brick veneer, where the internal lightweight timber or steel frame carries the roof and structural loads while the single outer skin of brickwork acts as a non-load-bearing weather barrier.",
+      "kind": "fact",
+      "who": "Your Home and RMIT University",
+      "sources": [
+        {
+          "title": "Brickwork and blockwork",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/brickwork-and-blockwork",
+          "words": "Lightweight framing is the main structural part of brick veneer construction. It is quick, uses no wet trades and allows roofs to be erected early"
+        },
+        {
+          "title": "Masonry cladding — Introduction",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/13_cladding_systems/04_masonry_cladding/page_001.htm",
+          "words": "This single skin of brickwork is not load bearing, that is, it does not support any roof loads."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Brick veneer differs from double brick, which uses two leaves of brickwork separated by a cavity, and from reverse brick veneer, which places lightweight non-load-bearing cladding outside and masonry inside while the frame still provides strength and stability.",
+      "kind": "fact",
+      "who": "Australian Government Your Home",
+      "sources": [
+        {
+          "title": "Brickwork and blockwork",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/brickwork-and-blockwork",
+          "words": "For brick veneer and reverse brick veneer homes, frames provide the required strength and stability."
+        },
+        {
+          "title": "Cladding systems",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/cladding-systems",
+          "words": "Cladding material is the non-loadbearing skin or layer that forms the exterior of the walls."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Metal wall ties connect the outer brick veneer across the cavity to the internal frame, keeping the single brick skin stable and transferring horizontal wind and earthquake loads safely into the structural frame.",
+      "kind": "fact",
+      "who": "RMIT University and James Cook University / University of Newcastle researchers",
+      "sources": [
+        {
+          "title": "Masonry cladding — Ties and cavities",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/13_cladding_systems/04_masonry_cladding/page_002.htm",
+          "words": "The brick veneer is attached to the timber frame using a series of brick ties. These provide sufficient support against wind loads."
+        },
+        {
+          "title": "Experimental and probabilistic analysis of masonry cavity wall ties under out-of-plane loading",
+          "publisher": "James Cook University ResearchOnline (Engineering Structures, 2026)",
+          "url": "https://researchonline.jcu.edu.au/90916/1/90916.pdf",
+          "words": "ensure that horizontal loads are transferred safely under wind or earthquake loading conditions."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Clay bricks and mortar are porous rather than completely waterproof, so an air gap called a cavity separates the outer brickwork from the inner frame to prevent wind-driven rainwater migrating into the frame and allow moisture to drain and evaporate.",
+      "kind": "fact",
+      "who": "Your Home and RMIT University",
+      "sources": [
+        {
+          "title": "Brickwork and blockwork",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/brickwork-and-blockwork",
+          "words": "external brickwork is generally constructed with a space separating it from the internal leaf in the form of brick veneer or cavity walling."
+        },
+        {
+          "title": "Masonry cladding — Ties and cavities",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/13_cladding_systems/04_masonry_cladding/page_002.htm",
+          "words": "The cavity is necessary as bricks are extremely porous and absorb a lot of water."
+        },
+        {
+          "title": "Cladding systems",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/cladding-systems",
+          "words": "Any water that penetrates through the cladding should be drained in the cavity behind."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "A pliable building membrane wrapped over the outside of the wall framing serves as a water control layer to keep moisture out of the building, while flexible cavity flashings direct water that enters the cavity back to the outside.",
+      "kind": "fact",
+      "who": "Your Home and Building Commission NSW",
+      "sources": [
+        {
+          "title": "Cladding systems",
+          "publisher": "Your Home (Australian Government Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.yourhome.gov.au/materials/cladding-systems",
+          "words": "A water control layer – often the pliable membrane on the outside of the wall framing – ultimately prevents water entering the building"
+        },
+        {
+          "title": "Damp proof courses and flashing installation in masonry construction",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/departments-and-agencies/building-commission/tradespeople-and-certifiers/damp-proof-courses-and-flashing-installation-masonry-construction",
+          "words": "A flashing is a flexible sheet material designed to discharge moisture from inside the cavity to the outside."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "A damp-proof course (DPC) near ground level stops ground moisture wicking up through the bricks, while open vertical joints called weep holes near the base of the wall let drained cavity water escape outside and must be kept clear of soil, garden beds and paving.",
+      "kind": "fact",
+      "who": "Building Commission NSW and Queensland Building and Construction Commission",
+      "sources": [
+        {
+          "title": "Damp proof courses and flashing installation in masonry construction",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/departments-and-agencies/building-commission/tradespeople-and-certifiers/damp-proof-courses-and-flashing-installation-masonry-construction",
+          "words": "A DPC is a flexible sheet material designed to stop moisture from the ground migrating up through the bricks."
+        },
+        {
+          "title": "Termite Management Systems — Advisory Notes for Builders and Homeowners (April 2024)",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/documents/publication-termite-management-systems-homeowners-builders.pdf",
+          "words": "vertical joints between bricks close to ground level that are left open to allow any moisture to escape outside the house"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "In Victoria, the frame stage is a mandatory notification stage under the Building Act 1993: the relevant building surveyor (or an authorised registered inspector) must inspect the frame in person, and the builder must not cover the frame or continue until it is approved.",
+      "kind": "fact",
+      "who": "Building and Plumbing Commission Victoria, Corangamite Shire Council and City of Greater Geelong",
+      "sources": [
+        {
+          "title": "MI 01 Mandatory Notifications and Inspections of Building Work",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/practice-notes/mi-01-mandatory-notifications-and-inspections-of-building-work",
+          "words": "the builder must not allow building work to be covered, until the building work has been inspected and approved."
+        },
+        {
+          "title": "Apply for a building permit",
+          "publisher": "Corangamite Shire Council (Victoria)",
+          "url": "https://www.corangamite.vic.gov.au/Property/Building/Apply-for-a-building-permit",
+          "words": "Works should not continue until each relevant inspection has been approved by the Building Surveyor."
+        },
+        {
+          "title": "Book a mandatory building inspection",
+          "publisher": "City of Greater Geelong (Victoria)",
+          "url": "https://www.geelongcity.vic.gov.au/services/building-planning-and-development/building-and-renovating/building-permits/book-mandatory-building-inspection",
+          "words": "You must have an inspection and approval before you can continue with the project."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "In New South Wales, a mandatory critical stage inspection by the appointed principal certifier is required before covering the framework for any floor, wall, roof or other building element; missing it can prevent an Occupation Certificate being issued, and in Victoria a building surveyor can order concealed work to be opened up, cut into or demolished.",
+      "kind": "fact",
+      "who": "Armidale Regional Council, Hornsby Shire Council and Building and Plumbing Commission Victoria",
+      "sources": [
+        {
+          "title": "Inspections and certifications",
+          "publisher": "Armidale Regional Council (NSW)",
+          "url": "https://www.armidale.nsw.gov.au/Development/Building-and-construction/Inspections-certifications",
+          "words": "Before covering the framework for a floor, wall, roof or other building element."
+        },
+        {
+          "title": "Critical Stage Inspections and Occupation Certificates",
+          "publisher": "Hornsby Shire Council (NSW)",
+          "url": "https://www.hornsby.nsw.gov.au/Property/Building-and-development/Building-certification/Critical-Stage-Inspections-and-Occupation-Certificates",
+          "words": "any missed inspections may result in the inability to issue an Occupation Certificate for your building project."
+        },
+        {
+          "title": "MI 01 Mandatory Notifications and Inspections of Building Work",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/practice-notes/mi-01-mandatory-notifications-and-inspections-of-building-work",
+          "words": "the RBS may cause any building work to be demolished, opened up or cut into or tested"
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "During a frame inspection, the certifier or building surveyor verifies that the structure complies with the approved plans, building permit and National Construction Code—checking manufacturer roof and floor truss designs and certifications, frame member placement, wall bracing and wind tie-down details before the frame is lined.",
+      "kind": "fact",
+      "who": "Armidale Regional Council, City of Greater Geelong, Corangamite Shire Council and Building and Plumbing Commission Victoria",
+      "sources": [
+        {
+          "title": "Inspections and certifications",
+          "publisher": "Armidale Regional Council (NSW)",
+          "url": "https://www.armidale.nsw.gov.au/Development/Building-and-construction/Inspections-certifications",
+          "words": "Truss design, frame bracing, and tie-down details are to be provided before or are to be on site at the time of the frame inspection"
+        },
+        {
+          "title": "Book a mandatory building inspection",
+          "publisher": "City of Greater Geelong (Victoria)",
+          "url": "https://www.geelongcity.vic.gov.au/services/building-planning-and-development/building-and-renovating/building-permits/book-mandatory-building-inspection",
+          "words": "a copy of the roof truss and/or floor truss computations layout plans and certification in PDF format from the manufacturer"
+        },
+        {
+          "title": "Apply for a building permit",
+          "publisher": "Corangamite Shire Council (Victoria)",
+          "url": "https://www.corangamite.vic.gov.au/Property/Building/Apply-for-a-building-permit",
+          "words": "the inspector checks all frame members are installed with the same size, type and spacing as shown on the plans or approved documents."
+        },
+        {
+          "title": "MI 01 Mandatory Notifications and Inspections of Building Work",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/practice-notes/mi-01-mandatory-notifications-and-inspections-of-building-work",
+          "words": "These inspections enable assessment of building work ensuring key structural, safety and amenity matters are compliant up to that stage of work."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Timber member sizes, stud and nogging spacings, fastener and nailing patterns, and step-by-step construction, framing or wall-removal instructions were deliberately omitted because structural work is licensed in Australia and outside the scope of this station.",
+    "The exact acoustic explanation of why knocking on plasterboard sounds duller over a stud and more resonant over a hollow cavity could not be confirmed from an authoritative Australian government or university page; Lesson 1 instead documents the verified stud-and-cavity wall structure behind the lining.",
+    "Exact percentage market share figures for timber versus steel framing in Australian detached houses (such as WoodSolutions' 70–80% estimate) were left out because they could not be confirmed across two independent Australian sources.",
+    "Exact state dollar thresholds for when a residential builder's licence is required (such as $5,000 in NSW or $3,300 in Queensland), the 2005 and 2012 APVMA dates for CCA restrictions, and the quadratic wind-uplift speed scaling example were left out because each figure was opened on only one domain.",
+    "The exact first-publication year of AS 1684 (1975) and the 2025 NCC ventilated-cavity recommendation date were omitted because each date appeared in only a single opened source."
+  ]
+}
