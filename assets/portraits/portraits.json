@@ -1,9 +1,39 @@
 [
   {
+    "name": "Socrates",
+    "file": "socrates.webp",
+    "alt": "Indigo pen-and-ink portrait of Socrates with a balding brow, snub nose and full curling beard in a draped Greek cloak, following the traditional likeness.",
+    "traditional": true
+  },
+  {
+    "name": "Plato",
+    "file": "plato.webp",
+    "alt": "Indigo pen-and-ink portrait of Plato with wavy hair and a full beard in a classical Greek cloak and tunic, following the traditional likeness.",
+    "traditional": true
+  },
+  {
+    "name": "Aristotle",
+    "file": "aristotle.webp",
+    "alt": "Indigo pen-and-ink portrait of Aristotle with short combed hair and a closely trimmed beard in a draped cloak, following the traditional likeness.",
+    "traditional": true
+  },
+  {
     "name": "Confucius",
     "file": "confucius.webp",
     "alt": "Indigo pen-and-ink portrait of Confucius in a folded scholar's cap and crossed-collar robe, following the traditional likeness.",
     "traditional": true
+  },
+  {
+    "name": "Epicurus",
+    "file": "epicurus.webp",
+    "alt": "Indigo pen-and-ink portrait of Epicurus with a lean contemplative face and long wavy beard in a simple Greek cloak, following the traditional likeness.",
+    "traditional": true
+  },
+  {
+    "name": "Marcus Aurelius",
+    "file": "marcus.webp",
+    "alt": "Indigo pen-and-ink portrait of Marcus Aurelius with tight Roman curls, a full curled beard and an imperial cloak clasped at the shoulder.",
+    "traditional": false
   },
   {
     "name": "Simone de Beauvoir",
