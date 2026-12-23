@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
+  FRAMEWORKS, LENS_QUIET, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, formatDate, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -132,6 +132,10 @@ function mockGemini(script) {
   };
 }
 
+function fitReply(ids = TOPICS) {
+  return { stories: ids.map(id => ({ id, link: LINKS[id] })) };
+}
+
 function pickReply(ids = TOPICS) {
   return {
     stories: ids.map((id, i) => ({
@@ -164,7 +168,7 @@ function lensReply(id = 'markets') {
 }
 
 function dayScript(ids = TOPICS, readings = {}) {
-  const script = [pickReply(ids), shortReply(ids, readings), { claims: [] }];
+  const script = [fitReply(ids), pickReply(ids), shortReply(ids, readings), { claims: [] }];
   for (const id of ids) script.push(longDraft(), longDraft(), { claims: [] });
   for (const id of ids) script.push(lensReply(id), { claims: [] });
   script.push({ text: '', date: '', source: '', link: '' });
@@ -274,7 +278,7 @@ await withRoot(async root => {
 
 await withRoot(async root => {
   const broken = { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }, ...shortReply(['politics', 'tech', 'insurance']).stories] };
-  const script = [pickReply(), broken, broken, broken];
+  const script = [fitReply(), pickReply(), broken, broken, broken];
   script.push({ claims: [] });
   for (const id of ['politics', 'tech', 'insurance']) script.push(longDraft(), longDraft(), { claims: [] });
   for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
@@ -347,7 +351,7 @@ await withRoot(async root => {
 
 await withRoot(async root => {
   const broken = { stories: TOPICS.map(id => ({ id, title: 'Broken', summary: 'Broken', why: '', picture: id + '.webp' })) };
-  const result = await run(root, [pickReply(), broken, broken]);
+  const result = await run(root, [fitReply(), pickReply(), broken, broken]);
   let exists = true;
   try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { exists = false; }
   check(result.status !== 'saved' && !exists, 'a broken reply saves no story file');
@@ -376,7 +380,7 @@ await withRoot(async root => {
   const script = [lensReply('markets'), { claims: [] }, { text: '', date: '', source: '', link: '' }];
   await run(root, script);
   const saved = JSON.parse(await readFile(path, 'utf8'));
-  check(saved.stories[0].frameworks && !/radio/i.test(JSON.stringify(saved.stories[0].frameworks)), 'saved lenses that invent a radio network are dropped and written again');
+  check(saved.stories[0].frameworks && /radio/i.test(JSON.stringify(saved.stories[0].frameworks)), 'saved lenses stay even if a later check would rewrite them');
 });
 
 {
@@ -440,7 +444,7 @@ await withRoot(async root => {
     }
   });
   const reply = await gemini.generate('pick', { type: 'object' });
-  check(reply.ok === true && seen.some(url => url.includes('gemini-3.8-flash')) && seen.some(url => url.includes('gemini-3.5-flash-lite')), 'a per-day 429 on the first model succeeds on the second');
+  check(reply.ok === true && seen.some(url => url.includes('gemini-3.8-flash')) && seen.some(url => url.includes('gemini-3.5-flash-lite')), 'a per-day 429 on the first model carries on with the next model');
 }
 
 function series(start, days, value, last) {
@@ -553,7 +557,7 @@ check(!fitsTopic({ title: 'Molly Picklum claims surfing crown', body: 'She won a
 check(fitsTopic({ title: 'Canberra minister sets a housing plan', body: 'The government named 12 homes.', topics: ['politics', 'insurance'] }, 'politics'), 'a politics story on a shared feed still fits');
 
 await withRoot(async root => {
-  const script = [pickReply(), shortReply(), { claims: [] }];
+  const script = [fitReply(), pickReply(), shortReply(), { claims: [] }];
   for (const id of TOPICS) script.push({ paragraphs: [{ text: 'Canberra will finish 999 homes.' }] }, { paragraphs: [{ text: 'Canberra will finish 999 homes.' }] });
   for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
   script.push({ text: '', date: '', source: '', link: '' });
@@ -574,14 +578,15 @@ await withRoot(async root => {
 await withRoot(async root => {
   const quota = new Error('Gemini free limit is used up.');
   quota.quota = true;
-  const result = await run(root, [pickReply(), shortReply(), { claims: [] }, quota]);
+  const result = await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, quota]);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(saved.stories.length === 4 && saved.stories.every(s => s.title && !s.long), 'a free-limit stop still saves the finished short stories');
   check(result.status === 'partial' && saved.complete === false, 'a free-limit stop finishes with the day marked incomplete');
+  check(saved.missing_why === 'Google said the daily limit is reached.', 'a free-limit stop saves the reason in missing_why');
 });
 
 await withRoot(async root => {
-  await run(root, [pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
   const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
@@ -602,7 +607,7 @@ await withRoot(async root => {
       { id: 'insurance', link: LINKS.insurance, event: 'event-insurance', people: 'renters', impact: 'homes', rank: 1 }
     ]
   };
-  await run(root, [picks, shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  await run(root, [fitReply(), picks, shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
   const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const script = [];
   for (const id of ['insurance', 'politics', 'markets', 'tech']) script.push(longDraft(), longDraft(), { claims: [] });
@@ -617,20 +622,20 @@ await withRoot(async root => {
 await withRoot(async root => {
   const reply = shortReply();
   reply.stories.forEach(row => { row.id = row.id[0].toUpperCase() + row.id.slice(1); });
-  await run(root, [pickReply(), reply, { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  await run(root, [fitReply(), pickReply(), reply, { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(saved.stories.length === 4 && saved.stories.every(story => story.title), 'a short draft with capitalised topic ids still saves');
 });
 
 await withRoot(async root => {
   const reply = shortReply().stories.map(({ id, ...rest }) => rest);
-  await run(root, [pickReply(), reply, { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  await run(root, [fitReply(), pickReply(), reply, { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(saved.stories.length === 4 && saved.stories.map(story => story.id).join(',') === TOPICS.join(','), 'a short draft returned as a bare list still saves in topic order');
 });
 
 await withRoot(async root => {
-  const script = [pickReply(), shortReply(), { claims: [{ paragraph: 'summary', problem: '999 is not in the source' }] }];
+  const script = [fitReply(), pickReply(), shortReply(), { claims: [{ paragraph: 'summary', problem: '999 is not in the source' }] }];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
   for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
   script.push({ text: '', date: '', source: '', link: '' });
@@ -642,7 +647,7 @@ await withRoot(async root => {
 
 await withRoot(async root => {
   const broken = { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }, ...shortReply(['politics', 'tech', 'insurance']).stories] };
-  const script = [pickReply(), broken, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { claims: [] }];
+  const script = [fitReply(), pickReply(), broken, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { claims: [] }];
   for (const id of ['politics', 'tech', 'insurance']) script.push(longDraft(), longDraft(), { claims: [] });
   for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
   script.push({ text: '', date: '', source: '', link: '' });
@@ -653,7 +658,7 @@ await withRoot(async root => {
 });
 
 await withRoot(async root => {
-  await run(root, [pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
   const bad = lensReply('markets');
   bad.spotlight = { ...bad.spotlight, fits: '' };
   const script = [];
@@ -672,7 +677,7 @@ await withRoot(async root => {
   const pages = Object.fromEntries(Object.values(LINKS).map(link => [link, { status: 200, body: articleHtml(longArticle) }]));
   const shortLong = { paragraphs: [{ heading: 'Canberra', text: 'The minister in Canberra said 12 homes would be finished this year after builders signed the first contracts.' }] };
   const fullLong = { paragraphs: [{ heading: 'Canberra', text: ('The minister in Canberra said on Tuesday that 12 homes would be finished this year. ' + 'Builders had already signed the first contracts, and renters in Canberra were still waiting for a clearer timetable. ').repeat(12) }] };
-  const script = [pickReply(), shortReply(), { claims: [] }];
+  const script = [fitReply(), pickReply(), shortReply(), { claims: [] }];
   for (const id of TOPICS) script.push(shortLong, shortLong, fullLong, { claims: [] });
   for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
   script.push({ text: '', date: '', source: '', link: '' });
@@ -680,6 +685,142 @@ await withRoot(async root => {
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(saved.stories.every(story => story.long && story.long.words >= 300), 'a short long read is rewritten when the sources can fill 300 words');
 });
+
+await withRoot(async root => {
+  const replies = JSON.parse(await readFile(new URL('./samples/daily-news/replies.json', import.meta.url), 'utf8'));
+  const bushfire = await readFile(new URL('./samples/daily-news/bushfire.html', import.meta.url), 'utf8');
+  const sandMine = await readFile(new URL('./samples/daily-news/sand-mine.html', import.meta.url), 'utf8');
+  const SAND = 'https://www.abc.net.au/news/2026-12-22/sand-mine/9';
+  const FIRE = 'https://www.abc.net.au/news/2026-12-22/bushfire/8';
+  check(!fitsTopic({ title: 'Bushfire closes the highway', body: 'A bushfire burned beside the highway near Hobart.', topics: ['politics', 'insurance'] }, 'insurance'), 'a bushfire story is not treated as insurance');
+  const fetchImpl = async url => {
+    const href = String(url);
+    if (href === FIRE) return { ok: true, status: 200, text: async () => bushfire };
+    if (href === SAND) return { ok: true, status: 200, text: async () => sandMine };
+    if (href.includes('rba.gov.au') || href.includes('abs.gov.au')) return { ok: true, status: 200, text: async () => '<html><body><p>No dated meeting is listed.</p></body></html>' };
+    if (href.startsWith('https://www.abc.net.au/news/')) return { ok: true, status: 200, text: async () => articleHtml() };
+    if (href.endsWith('/markets')) return { ok: true, status: 200, text: async () => rss([{ title: 'Sand mine opens near Newcastle', link: SAND, body: 'A sand mine opened near Newcastle after a council visit.', date: 'Tue, 22 Dec 2026 01:00:00 GMT' }]) };
+    if (href.endsWith('/insurance')) return { ok: true, status: 200, text: async () => rss([{ title: 'Bushfire closes the highway', link: FIRE, body: 'A bushfire burned beside the highway near Hobart.', date: 'Tue, 22 Dec 2026 02:00:00 GMT' }]) };
+    const topic = TOPICS.find(id => href.endsWith('/' + id));
+    const items = topic ? feedItems().filter(it => it.link === LINKS[topic]) : feedItems();
+    return { ok: true, status: 200, text: async () => rss(items) };
+  };
+  const script = [replies.fitNone, pickReply(['politics', 'tech']), shortReply(['politics', 'tech']), { claims: [] }];
+  for (const id of ['politics', 'tech']) script.push(longDraft(), longDraft(), { claims: [] });
+  for (const id of ['politics', 'tech']) script.push(lensReply(id), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  await runDailyNews({ root, now: NOW, dateISO: DATE, log: quiet, fetchImpl, gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: true });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(!saved.stories.some(story => story.link === FIRE || story.id === 'insurance'), 'the bushfire story is refused for insurance');
+  check(!saved.stories.some(story => story.link === SAND || story.id === 'markets'), 'the sand mine story is refused for markets');
+});
+
+await withRoot(async root => {
+  await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  const weak = lensReply('markets');
+  weak.frameworks.spectrum.summary = 'Too short';
+  weak.frameworks.spectrum.positions['Far left'] = 'short';
+  const stillWeak = { frameworks: { spectrum: weak.frameworks.spectrum }, spotlight: weak.spotlight };
+  const script = [];
+  for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
+  script.push(weak, stillWeak, { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const markets = saved.stories.find(story => story.id === 'markets');
+  check(Boolean(markets?.frameworks?.prism?.summary) && markets.frameworks.prism.summary !== LENS_QUIET, 'a good lens is kept when another lens fails');
+  check(markets?.frameworks?.spectrum?.summary === LENS_QUIET, 'a lens that still fails is saved with the quiet line');
+});
+
+await withRoot(async root => {
+  const replies = JSON.parse(await readFile(new URL('./samples/daily-news/replies.json', import.meta.url), 'utf8'));
+  const workflow = await readFile(new URL('../.github/workflows/daily-news.yml', import.meta.url), 'utf8');
+  check(!/^\s*push:/m.test(workflow) && /workflow_dispatch:/.test(workflow) && /cron: '17 19 \* \* \*'/.test(workflow) && /cron: '17 21 \* \* \*'/.test(workflow), 'the workflow keeps the morning times and the manual button, and has no push trigger');
+  let calls = 0;
+  const gemini = createGemini({
+    apiKey: 'test-key', log: quiet, retryDelayMs: 0,
+    fetchImpl: async () => {
+      calls++;
+      return { ok: false, status: 429, text: async () => JSON.stringify(replies.quota) };
+    }
+  });
+  let stopped = '';
+  try { await gemini.generate('pick', { type: 'object' }); }
+  catch (e) { stopped = String(e.message || e); }
+  check(stopped.includes('free limit is used up') && calls === 2, 'a daily limit on every model stops only after the last model');
+  await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.missing_why === 'Google said the daily limit is reached.', 'a daily-limit stop saves the reason in missing_why');
+});
+
+await withRoot(async root => {
+  await run(root, dayScript());
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.date === formatDate(DATE) && saved.date === 'Tuesday 22 December', 'the saved day date is written in words');
+  check(!/\d{4}-\d{2}-\d{2}/.test(saved.date), 'the day date is never written as 2026-12-24');
+});
+
+await withRoot(async root => {
+  const seen = [];
+  const gemini = createGemini({
+    apiKey: 'test-key', log: quiet, retryDelayMs: 0,
+    fetchImpl: async url => {
+      seen.push(String(url));
+      if (String(url).includes('gemini-3.8-flash')) {
+        return { ok: false, status: 429, text: async () => JSON.stringify({ error: { code: 429, message: 'quota', details: [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }] } }) };
+      }
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }] }) };
+    }
+  });
+  const first = await gemini.generate('pick', { type: 'object' });
+  const second = await gemini.generate('pick again', { type: 'object' });
+  check(first.ok === true && second.ok === true, 'a daily limit on one model still lets the next model answer');
+  check(seen.filter(url => url.includes('gemini-3.8-flash')).length === 1, 'a model that hit its daily limit is not called again in this run');
+  check(seen.filter(url => url.includes('gemini-3.5-flash-lite')).length === 2, 'later calls stay on the backup model');
+});
+
+await withRoot(async root => {
+  await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  const weak = lensReply('markets');
+  weak.frameworks.spectrum.summary = 'Too short';
+  const rewritten = lensReply('markets');
+  const script = [];
+  for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
+  script.push(weak, rewritten, { claims: [{ paragraph: 'Spectrum / Far left: Canberra will finish 999 homes.', problem: '999 is not in the source.' }] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const markets = saved.stories.find(story => story.id === 'markets');
+  check(markets?.frameworks?.spectrum?.summary === LENS_QUIET, 'a rewritten lens flagged by the fact check is saved with the quiet line');
+  check(Boolean(markets?.frameworks?.prism?.summary) && markets.frameworks.prism.summary !== LENS_QUIET, 'a lens the fact check did not flag is kept');
+});
+
+await withRoot(async root => {
+  const result = await run(root, [{ not: 'a topic reply' }, { still: 'unreadable' }, pickReply(), shortReply(), { claims: [] }]);
+  let exists = true;
+  try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { exists = false; }
+  check(!exists && result.status !== 'saved', 'two unreadable topic replies save no new stories');
+});
+
+await withRoot(async root => {
+  const script = dayScript();
+  script[script.length - 1] = { text: 'A vote is due on Thursday 24 December.', date: '2026-12-24', source: 'ABC News Australia', link: LINKS.markets };
+  await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.watch?.date === '2026-12-24', 'Coming up keeps watch.date as 2026-12-24 for the page');
+  check(/Thursday 24 December/.test(saved.watch?.text || '') && !/2026-12-24/.test(saved.watch?.text || ''), 'readers see the Coming up date in words');
+});
+
+await withRoot(async root => {
+  const script = dayScript();
+  script[script.length - 1] = { text: 'A vote is due soon.', date: 'not a date', source: 'ABC News Australia', link: LINKS.markets };
+  await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(!saved.watch, 'an unreadable Coming up date leaves the watch line out');
+});
+
 
 if (failures.length) {
   console.error('\n' + failures.length + ' check(s) failed');
