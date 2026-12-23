@@ -74,7 +74,12 @@
     'alhambra': 'The terracotta towers and palaces of Granada’s Alhambra glowing at twilight atop the wooded Sabika hill with the snow-capped Sierra Nevada rising behind.',
     'forbidden-city': 'Beijing’s Hall of Supreme Harmony in the Forbidden City at winter twilight, its snow-dusted imperial yellow roofs and glowing lanterns rising above three tiers of white marble terraces.',
     'moai-of-easter-island': 'The solemn row of volcanic-stone moai statues standing along the coastal stone platform at Ahu Tongariki on Rapa Nui beneath brooding twilight storm clouds and Pacific surf.',
-    'statue-of-liberty': 'The green copper Statue of Liberty rising from her stone pedestal and star-shaped fort above dark New York Harbor waters at dusk, her raised torch glowing warm gold.'
+    'statue-of-liberty': 'The green copper Statue of Liberty rising from her stone pedestal and star-shaped fort above dark New York Harbor waters at dusk, her raised torch glowing warm gold.',
+    'eiffel-tower': 'The Eiffel Tower glowing warm gold through its iron latticework against a deep-blue Paris evening sky and reflecting across the dark Seine beside a stone bridge.',
+    'panama-canal': 'A cargo ship transiting the twin concrete chambers and steel mitre gates of the Panama Canal’s Miraflores Locks beneath misty rainforest hills at golden dawn.',
+    'golden-gate-bridge': 'San Francisco’s International Orange Golden Gate Bridge stretching from the Marin Headlands cliffs across banks of curling coastal fog at twilight.',
+    'sydney-opera-house': 'The white tiled sail-like shells of the Sydney Opera House on Bennelong Point glowing warmly from within and reflecting across dark blue Sydney Harbour at dusk.',
+    'burj-khalifa': 'Dubai’s Burj Khalifa rising in slender stepped setbacks into a starry midnight-blue sky, towering above surrounding buildings and mirrored in the dark lake below.'
   };
   const wantedWonder = (new URLSearchParams(location.search).get('wonder') || '').trim().toLowerCase();
   const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
