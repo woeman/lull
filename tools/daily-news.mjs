@@ -1082,7 +1082,8 @@ async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiK
       'Shape: the hook, what happened, how it got here, who wins and who pays, what to watch, and a last line worth reading.',
       '300 to 450 words. If the sources cannot honestly fill 300, write less. Never pad, and never repeat the summary.',
       'Every fact, figure, name and quote must come from the sources. Never invent a scene, a quote, a thought or a detail. No "imagine" passages told as real.',
-      'Put everything in your own words, with at most one short quote, named to its speaker. Where sources disagree, say so.',
+      'Put everything in your own words, with at most one short quote, named to its speaker. Do not copy a sentence from a source. Where sources disagree, say so.',
+      'Do not end with a future outlook, public trust or what happens next unless a source says it.',
       'Explain any jargon in the same sentence. Australian spelling. No Markdown or HTML. Headings are optional and short.',
       'No tired lines: buckle up, in a world where, only time will tell, game changer, rhetorical questions one after another, or exclamation marks.',
       'SUMMARY, which you must not repeat: ' + story.summary,
@@ -1159,9 +1160,46 @@ async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiK
       properties: { claims: { type: 'array', items: { type: 'object', properties: { sentence: { type: 'string' }, problem: { type: 'string' } }, required: ['sentence', 'problem'] } } },
       required: ['claims']
     });
-    const claims = Array.isArray(fact?.claims) ? fact.claims.filter(c => c && (c.sentence || c.problem)) : [{ problem: 'fact check returned no claim list' }];
+    let claims = Array.isArray(fact?.claims) ? fact.claims.filter(c => c && (c.sentence || c.problem)) : [{ problem: 'fact check returned no claim list' }];
+    if (claims.length && callsLeft() >= 2) {
+      log.error(story.id + ' long read failed the fact check: ' + claims.map(c => c.problem || c.sentence).join('; '));
+      const fixed = await gemini.generate([
+        'Rewrite this long read so every sentence is supported by the sources. Remove or correct each failed claim. Use your own words. Do not copy a sentence. Australian spelling. No exclamation marks.',
+        'Keep 300 to 450 words if the sources can fill that. Do not add an outlook the sources do not report.',
+        sad ? 'Keep the humour out. This is a sad story.' : 'Keep the dry humour.',
+        'FAILED CLAIMS:',
+        JSON.stringify(claims),
+        'DRAFT:',
+        JSON.stringify(long.paragraphs),
+        'SOURCES:',
+        sourceText
+      ].join('\n'), schema);
+      long.paragraphs = cleanParas(fixed.paragraphs);
+      long.words = countParas(long.paragraphs);
+      const again = checkLong(long, { summary: story.summary, sourceText, sad });
+      if (long.words < 300 && wordCount(sourceText) > 450) again.push('long read is under 300 words and the sources can fill that');
+      if (again.length) {
+        log.error(story.id + ' long read rewrite failed checks: ' + again.join('; '));
+        return null;
+      }
+      if (callsLeft() < 1) return null;
+      const factAgain = await gemini.generate([
+        'Check this long read against the sources, sentence by sentence. List every claim the sources do not support.',
+        'Flag a copied sentence, and flag a closing line about future rules, public trust or what happens next unless the source says it.',
+        'Return JSON with a claims array. Empty if every sentence is supported.',
+        'LONG READ:',
+        longText(long),
+        'SOURCES:',
+        sourceText
+      ].join('\n'), {
+        type: 'object',
+        properties: { claims: { type: 'array', items: { type: 'object', properties: { sentence: { type: 'string' }, problem: { type: 'string' } }, required: ['sentence', 'problem'] } } },
+        required: ['claims']
+      });
+      claims = Array.isArray(factAgain?.claims) ? factAgain.claims.filter(c => c && (c.sentence || c.problem)) : [{ problem: 'fact check returned no claim list' }];
+    }
     if (claims.length) {
-      log.error(story.id + ' long read failed the fact check.');
+      log.error(story.id + ' long read failed the fact check: ' + claims.map(c => c.problem || c.sentence).join('; '));
       return null;
     }
     return long;
@@ -1727,7 +1765,7 @@ export async function runDailyNews(opts = {}) {
           if (lensNewsMissing(JSON.stringify(next.frameworks), sourceText)) claims.push({ paragraph: 'lenses', problem: 'a news detail is not in the source' });
           if (claims.length) {
             lastErrors = claims.map(c => c.problem);
-            log.error(story.id + ' lenses failed the fact check.');
+            log.error(story.id + ' lenses failed the fact check: ' + lastErrors.join('; '));
             continue;
           }
           story.frameworks = next.frameworks;
@@ -1754,6 +1792,7 @@ export async function runDailyNews(opts = {}) {
         'It must be confirmed by today\'s articles or an official calendar below. If nothing can be confirmed, return empty text.',
         'A dated next step in an article counts, such as a check due on a named day.',
         'One sentence. Include the date as YYYY-MM-DD, the source name and the exact https link of that article or calendar.',
+        'The link must be exactly one of these: ' + [...savedStories.map(s => s.link), 'https://www.rba.gov.au/schedules-events/board-meeting-schedules.html', 'https://www.abs.gov.au/release-calendar/future-releases'].join(' '),
         'Today is ' + dateISO + '.',
         'ARTICLES:',
         savedStories.map(s => s.title + '\n' + (sources[s.link] || '').slice(0, 5000)).join('\n\n'),
