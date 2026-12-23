@@ -1,6 +1,6 @@
 // Checks the daily news script with made-up feeds and made-up Gemini replies.
 // Run with `node tests/daily-news-check.mjs`.
-import { mkdtemp, mkdir, readFile, writeFile, rm, copyFile, access } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm, copyFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { IMAGE_MODEL, MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
@@ -78,8 +78,14 @@ function frameworks() {
   const out = {};
   for (const lens of FRAMEWORKS) {
     const positions = {};
-    for (const p of lens.positions) positions[p.key] = para('In Canberra the plan still names 12 homes.');
-    out[lens.id] = { summary: 'This lens asks how the 12 homes in Canberra would land for people who rent.', misses: 'This lens cannot see the private costs behind the 12 homes in Canberra.', positions };
+    for (const p of lens.positions) {
+      positions[p.key] = p.key + ' starts from who waits for housing. ' + words(52) + ' In Canberra the plan still names 12 homes, and renters are still waiting.';
+    }
+    out[lens.id] = {
+      summary: 'The 12 homes in Canberra can be read as a question of who waits and who pays.',
+      misses: 'Private costs behind the 12 homes in Canberra sit outside the official count.',
+      positions
+    };
   }
   out.prism.focus = 'North';
   out.ethos.weights = { Duties: 0.4, Consequences: 0.4, Virtues: 0.2 };
@@ -858,7 +864,7 @@ function pictureWriter(extra = {}) {
   return {
     generate: async prompt => {
       const text = String(prompt || '');
-      if (/Look at the attached picture/.test(text)) return extra.look || LOOK_OK;
+      if (/Picture check/.test(text)) return extra.look || LOOK_OK;
       if (/Pick the lightest/.test(text)) return { id: extra.light || 'markets' };
       if (/Write a three-panel comic/.test(text)) return extra.script || COMIC_OK;
       if (/Check this comic script/.test(text)) {
@@ -990,6 +996,129 @@ await withPictureRoot(async root => {
   check(/pictures_only:/.test(workflow) && /grok\/daily-pictures/.test(workflow), 'the manual button can run pictures only on grok/daily-pictures');
   check(!/^\s*push:/m.test(workflow), 'the picture workflow still has no push trigger');
 }
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  let looks = 0;
+  const keys = [];
+  const models = [];
+  const imageBytes = await readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+  const fetchImpl = async (url, init) => {
+    const href = String(url);
+    if (href.includes('flash-lite') && /Picture check/.test(String(init?.body || ''))) {
+      looks++;
+      keys.push(init.headers['x-goog-api-key']);
+      models.push(href);
+      if (looks <= 2) return { ok: false, status: 500, text: async () => 'check failed' };
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(LOOK_OK) }] } }] }) };
+    }
+    if (href.includes('gemini-3.1-flash-image')) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/webp', data: imageBytes.toString('base64') } }] } }] }) };
+    }
+    return mockFetch()(url);
+  };
+  const writerFetch = async (url, init) => {
+    const href = String(url);
+    const body = String(init?.body || '');
+    if (href.includes('flash-lite') && /Picture check/.test(body)) return fetchImpl(url, init);
+    if (href.includes('gemini-3.1-flash-image')) return fetchImpl(url, init);
+    const reply = /Pick the lightest/.test(body) ? { id: 'markets' }
+      : /Write a three-panel comic/.test(body) ? COMIC_OK
+      : /Check this comic script/.test(body) ? { ok: true, trueToStory: true, kind: true, funny: true }
+      : null;
+    if (reply) return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
+    return mockFetch()(url);
+  };
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: writerFetch,
+    feeds, catalog: CATALOG, skipMarkets: true,
+    picturesOnly: true, imageKey: 'paid-image', apiKey: 'free-key', retryDelayMs: 0
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(looks >= 3 && keys.every(key => key === 'paid-image') && models.every(url => url.includes('gemini-3.5-flash-lite')), 'a picture check uses the paid key and Flash-Lite, and retries a failed check');
+  check(saved.stories.some(story => story.art.file.endsWith(DATE + '-' + story.id + '.webp')), 'a picture is published after a check answers on a retry');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  let draws = 0;
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini: pictureWriter(), feeds, catalog: CATALOG, skipMarkets: true,
+    picturesOnly: true, imageKey: 'paid-image', apiKey: 'free-key',
+    look: async () => { throw new Error('check never answered'); },
+    drawImage: async () => { draws++; return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART)); }
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(draws === 1, 'drawing stops for the run when no picture check answers');
+  check(saved.stories.every(story => CATALOG.some(picture => story.art.file.endsWith(picture.file))), 'a picture with no answering check is not published');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  let imageCalls = 0;
+  const imageBytes = await readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+  const fetchImpl = async (url, init) => {
+    const href = String(url);
+    if (href.includes('gemini-3.1-flash-image')) {
+      imageCalls++;
+      if (imageCalls === 1) return { ok: false, status: 429, text: async () => '{}' };
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/webp', data: imageBytes.toString('base64') } }] } }] }) };
+    }
+    if (href.includes('flash-lite')) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(LOOK_OK) }] } }] }) };
+    }
+    return mockFetch()(url);
+  };
+  const writerFetch = async (url, init) => {
+    const href = String(url);
+    const body = String(init?.body || '');
+    if (href.includes('gemini-3.1-flash-image') || href.includes('flash-lite')) return fetchImpl(url, init);
+    const reply = /Pick the lightest/.test(body) ? { id: 'markets' }
+      : /Write a three-panel comic/.test(body) ? COMIC_OK
+      : /Check this comic script/.test(body) ? { ok: true, trueToStory: true, kind: true, funny: true }
+      : /Picture check/.test(body) ? LOOK_OK
+      : null;
+    if (reply) return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
+    return mockFetch()(url);
+  };
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: writerFetch,
+    feeds, catalog: CATALOG, skipMarkets: true,
+    picturesOnly: true, imageKey: 'paid-image', apiKey: 'free-key', retryDelayMs: 0
+  });
+  const count = JSON.parse(await readFile(join(root, 'data/daily/pictures.json'), 'utf8'));
+  check(imageCalls > count.count && count.count <= 10, 'a 429 picture call gives the daily count back');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const looks = [];
+  await run(root, [], {
+    picturesOnly: true, gemini: pictureWriter(), imageKey: 'test-image',
+    look: async ({ prompt, images }) => { looks.push({ prompt, n: images.length }); return LOOK_OK; },
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const comicLooks = looks.filter(row => /comic panel/.test(row.prompt));
+  check(comicLooks.some(row => row.n === 2 && /character sheet/.test(row.prompt) && /panel 1/.test(row.prompt)), 'the comic checker gets the character sheet with panel 1');
+  check(comicLooks.some(row => row.n === 3 && /panel 2/.test(row.prompt) && /panel 1/.test(row.prompt)), 'the comic checker gets panel 1 with panels 2 and 3');
+});
+
+await withPictureRoot(async root => {
+  const day = await savedDay(root);
+  const older = '2026-12-21';
+  day.dateISO = older;
+  await writeFile(join(root, 'data/daily', older + '.json'), JSON.stringify(day, null, 2));
+  await rm(join(root, 'data/daily', DATE + '.json'));
+  await run(root, [], {
+    picturesOnly: true, gemini: pictureWriter(), imageKey: 'test-image',
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', older + '.json'), 'utf8'));
+  let todayExists = true;
+  try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { todayExists = false; }
+  check(!todayExists && saved.stories.every(story => story.art.file.endsWith(older + '-' + story.id + '.webp')), 'a pictures-only run uses the newest saved day and saves pictures under that date');
+});
 
 await withRoot(async root => {
   const result = await run(root, dayScript());

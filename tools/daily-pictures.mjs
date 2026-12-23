@@ -1,6 +1,7 @@
 // Draw one picture for each saved daily story, and one three-panel comic.
-// Pictures use GEMINI_IMAGE_KEY only. Writing, the comic script and the picture
-// checks use GEMINI_API_KEY. Neither key is printed, saved or committed.
+// Pictures and picture checks use GEMINI_IMAGE_KEY. The comic script uses
+// GEMINI_API_KEY. Picture checks use the Flash-Lite model. Neither key is
+// printed, saved or committed.
 import { spawn } from 'node:child_process';
 import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -126,6 +127,11 @@ async function reservePicture(state) {
   return true;
 }
 
+async function refundPicture(state) {
+  state.count = Math.max(0, (Number(state.count) || 0) - 1);
+  await saveJson(state.path, { dateISO: state.dateISO, count: state.count });
+}
+
 function imagePart(bytes, mime = 'image/webp') {
   return { inlineData: { mimeType: mime, data: Buffer.from(bytes).toString('base64') } };
 }
@@ -142,7 +148,7 @@ function readImageBytes(raw) {
   return null;
 }
 
-export function createImageGemini({ apiKey, fetchImpl, log = console }) {
+export function createImageGemini({ apiKey, fetchImpl, log = console, count, retryDelayMs = 5000 }) {
   async function draw({ prompt, images = [], aspectRatio }) {
     if (!apiKey) throw new Error('GEMINI_IMAGE_KEY is missing.');
     const parts = [{ text: prompt }, ...images.map(img => imagePart(img.bytes, img.mime || 'image/webp'))];
@@ -155,6 +161,11 @@ export function createImageGemini({ apiKey, fetchImpl, log = console }) {
     };
     let lastErr;
     for (let attempt = 1; attempt <= 3; attempt++) {
+      if (count && !(await reservePicture(count))) {
+        const err = new Error('Daily picture limit is reached.');
+        err.pictureLimit = true;
+        throw err;
+      }
       try {
         const r = await fetchImpl('https://generativelanguage.googleapis.com/v1beta/models/' + IMAGE_MODEL + ':generateContent', {
           method: 'POST',
@@ -167,7 +178,8 @@ export function createImageGemini({ apiKey, fetchImpl, log = console }) {
           lastErr = new Error('Gemini ' + IMAGE_MODEL + ' returned ' + r.status + ': ' + redact(raw, apiKey));
           log.error?.(lastErr.message);
           if (r.status === 429 || r.status === 503) {
-            await sleep(Math.min(65, attempt * 5) * 1000);
+            if (count) await refundPicture(count);
+            await sleep(Math.min(65, retryDelayMs / 1000 * attempt) * 1000);
             continue;
           }
           throw lastErr;
@@ -176,9 +188,10 @@ export function createImageGemini({ apiKey, fetchImpl, log = console }) {
         if (!bytes) throw new Error('Gemini ' + IMAGE_MODEL + ' returned no picture');
         return bytes;
       } catch (e) {
+        if (e?.pictureLimit) throw e;
         lastErr = new Error(redact(e.message || e, apiKey));
         if (attempt === 3) throw lastErr;
-        await sleep(attempt * 2000);
+        await sleep(Math.min(retryDelayMs, attempt * 2000));
       }
     }
     throw lastErr || new Error('picture request failed');
@@ -186,15 +199,12 @@ export function createImageGemini({ apiKey, fetchImpl, log = console }) {
   return { draw };
 }
 
-async function writingJson({ apiKey, fetchImpl, prompt, schema, images = [], log }) {
-  const models = [FLASH_MODEL, FLASH_LITE_MODEL];
+async function writingJson({ apiKey, fetchImpl, prompt, schema, images = [], log, models = [FLASH_MODEL, FLASH_LITE_MODEL] }) {
   let lastErr;
   for (const model of models) {
     try {
       const parts = [{ text: prompt }, ...images.map(img => imagePart(img.bytes, img.mime || 'image/webp'))];
-      const generationConfig = images.length
-        ? { responseMimeType: 'application/json', responseJsonSchema: schema }
-        : { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 4096 };
+      const generationConfig = { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 4096 };
       const r = await fetchImpl('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
@@ -221,15 +231,36 @@ async function writingJson({ apiKey, fetchImpl, prompt, schema, images = [], log
 }
 
 async function askWriter(opts, prompt, schema, images = []) {
-  if (images.length) {
-    if (typeof opts.look === 'function') return opts.look({ prompt, schema, images });
-    if (typeof opts.gemini?.generate === 'function') return opts.gemini.generate(prompt, schema);
-    if (opts.apiKey) return writingJson({ apiKey: opts.apiKey, fetchImpl: opts.fetchImpl, prompt, schema, images, log: opts.log });
-    throw new Error('GEMINI_API_KEY is missing.');
-  }
   if (typeof opts.gemini?.generate === 'function') return opts.gemini.generate(prompt, schema);
   if (opts.apiKey) return writingJson({ apiKey: opts.apiKey, fetchImpl: opts.fetchImpl, prompt, schema, images, log: opts.log });
   throw new Error('GEMINI_API_KEY is missing.');
+}
+
+async function askLook(opts, prompt, schema, images = []) {
+  if (typeof opts.look === 'function') return opts.look({ prompt, schema, images });
+  if (typeof opts.gemini?.generate === 'function') return opts.gemini.generate(prompt, schema);
+  if (opts.imageKey) {
+    return writingJson({
+      apiKey: opts.imageKey, fetchImpl: opts.fetchImpl, prompt, schema, images, log: opts.log,
+      models: [FLASH_LITE_MODEL]
+    });
+  }
+  throw new Error('GEMINI_IMAGE_KEY is missing.');
+}
+
+async function lookPicture(opts, prompt, images) {
+  let lastErr;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const look = await askLook(opts, prompt, LOOK_SCHEMA, images);
+      if (look && typeof look === 'object') return { answered: true, look };
+      lastErr = new Error('picture check returned no answer');
+    } catch (e) {
+      lastErr = e;
+      opts.log.error?.('Picture check failed. ' + redact(e.message || e, opts.imageKey, opts.apiKey));
+    }
+  }
+  return { answered: false, error: lastErr };
 }
 
 function styleRefs(catalog, topic) {
@@ -264,19 +295,22 @@ function comicPrompt(panel, script) {
   ].join('\n');
 }
 
-function lookPrompt(kind) {
-  return [
-    'Look at the attached picture.',
-    'Answer JSON only.',
+function lookPrompt(kind, panel) {
+  const lines = [
+    'Picture check. Answer JSON only.',
+    kind === 'comic'
+      ? 'The first attached picture is the character sheet. The second attached picture is comic panel ' + panel + ', the panel being checked.' + (panel > 1 ? ' The third attached picture is comic panel 1, sent so the characters can be compared.' : '')
+      : 'The attached picture is the story picture being checked.',
     'lettering is true if any words, numbers, logos or flags of parties are drawn.',
     'likeness is true if it shows a real person.',
     'extraLimbs is true if a person or animal has extra or missing limbs.',
     kind === 'comic'
-      ? 'wrongCharacter is true if the Gaffer, the woman in the mustard jumper, or the greyhound does not match the character sheet, or if a face or clothes changed.'
+      ? 'wrongCharacter is true if the Gaffer, the woman in the mustard jumper, or the greyhound does not match the character sheet, or if a face or clothes changed from the sheet or from panel 1.'
       : 'wrongCharacter is false.',
     'ok is true only when lettering, likeness, extraLimbs and wrongCharacter are all false.',
     'alt is one sentence that describes the drawing only, with no news claim.'
-  ].join('\n');
+  ];
+  return lines.join('\n');
 }
 
 const LOOK_SCHEMA = {
@@ -370,39 +404,44 @@ export async function tidyOldPictures({ root, dateISO, catalog, log }) {
   }
 }
 
-async function drawChecked({ opts, count, prompt, images, aspectRatio, size, kind }) {
-  if (!(await reservePicture(count))) return null;
-  const draw = opts.drawImage || (req => opts.imageGemini.draw(req));
+async function countedDraw(opts, count, req) {
+  if (opts.drawImage) {
+    if (!(await reservePicture(count))) return null;
+    return opts.drawImage(req);
+  }
+  return opts.imageGemini.draw(req);
+}
+
+async function drawChecked({ opts, count, prompt, images, aspectRatio, size, kind, panel, checkImages }) {
+  const draw = req => countedDraw(opts, count, req);
   let bytes;
   try { bytes = await draw({ prompt, images, aspectRatio }); }
   catch (e) {
     opts.log.error?.('Picture draw failed. ' + redact(e.message || e, opts.imageKey, opts.apiKey));
-    return null;
+    return e?.pictureLimit ? { stop: true } : null;
   }
+  if (!bytes) return { stop: true };
   let encoded;
   try { encoded = await encodeWebp(bytes, size); }
   catch (e) {
     opts.log.error?.('Picture could not be saved as WebP. ' + (e.message || e));
     return null;
   }
-  let look;
-  try { look = await askWriter(opts, lookPrompt(kind), LOOK_SCHEMA, [{ bytes: encoded, mime: 'image/webp' }]); }
-  catch (e) {
-    opts.log.error?.('Picture check failed. ' + redact(e.message || e, opts.apiKey));
-    look = null;
-  }
-  if (lookPassed(look)) return { bytes: encoded, alt: String(look.alt).trim() };
-  if (!(await reservePicture(count))) return null;
+  const lookImages = checkImages ? checkImages(encoded) : [{ bytes: encoded, mime: 'image/webp' }];
+  let verdict = await lookPicture(opts, lookPrompt(kind, panel), lookImages);
+  if (!verdict.answered) return { stop: true };
+  if (lookPassed(verdict.look)) return { bytes: encoded, alt: String(verdict.look.alt).trim() };
   try { bytes = await draw({ prompt: prompt + '\nRedraw with no lettering, no real likeness, correct limbs and the same characters.', images, aspectRatio }); }
   catch (e) {
     opts.log.error?.('Picture redraw failed. ' + redact(e.message || e, opts.imageKey, opts.apiKey));
-    return null;
+    return e?.pictureLimit ? { stop: true } : null;
   }
+  if (!bytes) return { stop: true };
   try { encoded = await encodeWebp(bytes, size); }
   catch { return null; }
-  try { look = await askWriter(opts, lookPrompt(kind), LOOK_SCHEMA, [{ bytes: encoded, mime: 'image/webp' }]); }
-  catch { look = null; }
-  if (lookPassed(look)) return { bytes: encoded, alt: String(look.alt).trim() };
+  verdict = await lookPicture(opts, lookPrompt(kind, panel), checkImages ? checkImages(encoded) : [{ bytes: encoded, mime: 'image/webp' }]);
+  if (!verdict.answered) return { stop: true };
+  if (lookPassed(verdict.look)) return { bytes: encoded, alt: String(verdict.look.alt).trim() };
   return null;
 }
 
@@ -521,8 +560,15 @@ async function makeComic(opts, day, count, sheet) {
       opts, count, prompt: comicPrompt(panel, { ...script, story: story.title }),
       images, aspectRatio: '5:4',
       size: { width: COMIC_WIDTH, height: COMIC_HEIGHT },
-      kind: 'comic'
+      kind: 'comic',
+      panel: i + 1,
+      checkImages: encoded => {
+        const look = [{ bytes: sheet, mime: 'image/webp' }, { bytes: encoded, mime: 'image/webp' }];
+        if (firstBytes) look.push({ bytes: firstBytes, mime: 'image/webp' });
+        return look;
+      }
     });
+    if (drawn?.stop) return { stop: true };
     if (!drawn) return null;
     if (i === 0) firstBytes = drawn.bytes;
     const file = drawnComicFile(day.dateISO, i + 1);
@@ -561,16 +607,22 @@ export async function runDailyPictures(opts = {}) {
     log.log?.('Picture stage skipped: writing key is missing.');
     return { status: 'skipped', reason: 'no-writing-key', day };
   }
+  if (!imageKey && !opts.look && !opts.gemini) {
+    log.log?.('Picture stage skipped: picture key is missing.');
+    return { status: 'skipped', reason: 'no-image-key', day };
+  }
 
+  const count = await loadPictureCount(root, dateISO);
   const work = {
     ...opts, root, dateISO, log, apiKey, imageKey, fetchImpl, catalog,
-    imageGemini: opts.drawImage ? null : createImageGemini({ apiKey: imageKey, fetchImpl, log })
+    imageGemini: opts.drawImage ? null : createImageGemini({ apiKey: imageKey, fetchImpl, log, count, retryDelayMs: opts.retryDelayMs ?? 5000 })
   };
-  const count = await loadPictureCount(root, dateISO);
   await mkdir(join(root, 'data/daily/art'), { recursive: true });
 
   const usedToday = new Set();
+  let stopDrawing = false;
   for (const story of day.stories) {
+    if (stopDrawing) break;
     const current = String(story.art?.file || '').replace(/^.*\//, '');
     if (isDrawnStoryArt(current, dateISO, story.id) && await readArt(root, current)) {
       usedToday.add(current);
@@ -597,6 +649,14 @@ export async function runDailyPictures(opts = {}) {
       size: { width: STORY_WIDTH, height: STORY_HEIGHT, maxBytes: STORY_MAX_BYTES },
       kind: 'story'
     });
+    if (drawn?.stop) {
+      stopDrawing = true;
+      if (isDrawnStoryArt(current)) await restoreEngraving(root, catalog, story, usedToday);
+      if (story.art?.file) usedToday.add(String(story.art.file).replace(/^.*\//, ''));
+      await saveJson(dayPath, day);
+      log.error?.('Picture check never answered. Drawing stopped for this run.');
+      break;
+    }
     if (!drawn) {
       if (isDrawnStoryArt(current)) await restoreEngraving(root, catalog, story, usedToday);
       if (story.art?.file) usedToday.add(String(story.art.file).replace(/^.*\//, ''));
@@ -610,12 +670,17 @@ export async function runDailyPictures(opts = {}) {
     await saveJson(dayPath, day);
   }
 
-  if (!day.comic) {
+  if (!day.comic && !stopDrawing) {
     const sheet = await readFile(join(root, 'data/daily/comic-reference/characters.webp')).catch(() => null);
     if (sheet) {
       try {
         const comic = await makeComic(work, day, count, sheet);
-        if (comic) day.comic = comic;
+        if (comic?.stop) {
+          stopDrawing = true;
+          for (const n of [1, 2, 3]) {
+            try { await unlink(artPath(root, drawnComicFile(dateISO, n))); } catch {}
+          }
+        } else if (comic) day.comic = comic;
         else {
           for (const n of [1, 2, 3]) {
             try { await unlink(artPath(root, drawnComicFile(dateISO, n))); } catch {}

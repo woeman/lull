@@ -6,7 +6,7 @@
 // is present, and fall back to the free key when it is missing. Neither key is
 // printed, saved or committed.
 // A push that clears today's file also touches this maker so the workflow starts.
-import { mkdir, readFile, writeFile, unlink, access } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile, unlink, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { refreshMarkets } from './daily-numbers.mjs';
@@ -271,6 +271,8 @@ function storyBlob(story) {
 
 const STOP_NAMES = new Set('The A An And But For With From This That These Those After Before When While Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December News'.split(' '));
 const STOCK = /perspectives argue|viewpoints emphasise|viewpoints emphasize|radical perspectives|moderate progressive|progressive viewpoints|pragmatic observers|pro-market voices|nationalist perspectives/i;
+const LENS_STOCK = /the article does not|stays a question|this lens/i;
+const openingOf = text => String(text || '').toLowerCase().replace(/[^a-z0-9'\s]/g, ' ').trim().split(/\s+/).slice(0, 4).join(' ');
 const US_TO_AU = {
   defense: 'defence', offense: 'offence', organize: 'organise', organized: 'organised', organizing: 'organising',
   organization: 'organisation', organizations: 'organisations', color: 'colour', colors: 'colours', favor: 'favour',
@@ -511,6 +513,7 @@ export function checkStory(story, item, opts = {}) {
       if (sentences < 1 || sentences > 2) errors.push(lens.name + ' summary must be one or two sentences');
       if (!isPlain(block.misses) || sentenceCount(block.misses) !== 1) errors.push(lens.name + ' needs one sentence on what this lens misses');
     }
+    const openings = [];
     for (const p of lens.positions) {
       const text = readingText(block.positions?.[p.key]);
       const n = wordCount(text);
@@ -519,6 +522,12 @@ export function checkStory(story, item, opts = {}) {
       else if (opts.lenses && (n < 60 || n > 90)) errors.push(lens.name + ' / ' + p.key + ' has ' + n + ' words and needs 60 to 90');
       else if (!opts.lenses && (n < 25 || n > 90)) errors.push(lens.name + ' / ' + p.key + ' has ' + n + ' words and needs 25 to 90');
       if (opts.lenses && !lensHasFact(text, names, item?.text || '')) errors.push(lens.name + ' / ' + p.key + ' needs a specific fact from the story');
+      if (opts.lenses && LENS_STOCK.test(text)) errors.push(lens.name + ' / ' + p.key + ' uses a stock lens phrase');
+      if (opts.lenses) openings.push(openingOf(text));
+    }
+    if (opts.lenses && !quiet) {
+      if (LENS_STOCK.test(String(block.summary || '') + ' ' + String(block.misses || ''))) errors.push(lens.name + ' uses a stock lens phrase');
+      if (new Set(openings.filter(Boolean)).size < openings.filter(Boolean).length) errors.push(lens.name + ' positions open the same way');
     }
     if (!quiet) {
       const seen = lensBlob(block, lens);
@@ -1016,6 +1025,19 @@ async function loadCatalog(root) {
   catch { return []; }
 }
 
+async function newestSavedDay(root, todayISO) {
+  let names = [];
+  try { names = await readdir(join(root, 'data/daily')); } catch { return null; }
+  const days = names.filter(name => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)).map(name => name.replace(/\.json$/, '')).filter(day => day <= todayISO).sort().reverse();
+  for (const dayISO of days) {
+    try {
+      const day = JSON.parse(await readFile(join(root, 'data/daily', dayISO + '.json'), 'utf8'));
+      if (day?.stories?.length) return { dateISO: dayISO, day };
+    } catch {}
+  }
+  return null;
+}
+
 async function loadJsonFile(path, fallback) {
   try { return JSON.parse(await readFile(path, 'utf8')); }
   catch { return fallback; }
@@ -1059,12 +1081,17 @@ function lensWriteGuide(lenses) {
 
 const LENS_VOICE = [
   'Write in plain English for someone who has never read economics. Explain any term in the same sentence.',
-  'Each position is 60 to 90 words. It says what this view notices first in this story, why, and what it would want done.',
+  'Each position is 60 to 90 words and makes one clear argument, in its own voice, as its smartest defender would put it to a friend.',
+  'The label already says whose view it is, so do not repeat the name in every opening.',
+  'Start with the point. Then use the story\'s facts as evidence. Then say what follows from it, worked into the argument and worded differently each time.',
+  'Bring in the thinker\'s or tradition\'s real idea and explain it in passing. Example of the voice: "Prices are a message, not just a till receipt. Hayek thought market prices tell people facts that no single office can collect: where something is plentiful, where it is short, and how urgently buyers want it. Queensland\'s forecast of 4.35 million trays and Darwin\'s slump to about 2.9 million trays are different local stories, and the fall in mango prices is how that difference reached shoppers."',
   'Use at least one fact from the source in each position. Add no news fact that the source does not report.',
-  'The positions must disagree with each other for real reasons, never as cartoons of left and right. Give each side its best case.',
-  'Say "Hayek might say", never a made-up quote from a real thinker.',
+  'Never write "the article does not", "stays a question" or "this lens". If a view needs a fact the story has not got, make a different point.',
+  'Within a lens, no two positions may open the same way, and at least two must truly disagree about something.',
+  'The positions must disagree for real reasons, never as cartoons of left and right. Give each side its best case.',
+  'Never invent a quote from a real thinker.',
   'Each lens keeps a summary of one or two sentences on what the story looks like through it.',
-  'Each lens also needs misses: one sentence on what this lens cannot see in this story.',
+  'Each lens also needs misses: one sentence on what that view cannot see in this story.',
   'If a lens truly has little to say, use this exact quiet line for the summary and every position: ' + LENS_QUIET,
   'Australian spelling. No stock phrases.'
 ].join(' ');
@@ -1385,13 +1412,13 @@ export async function runDailyNews(opts = {}) {
   const feeds = opts.feeds || FEEDS;
   const path = join(root, 'data/daily', dateISO + '.json');
 
-  const drawPictures = async day => {
+  const drawPictures = async (day, pictureDate = dateISO) => {
     if (!day) return day;
     try {
       const { runDailyPictures } = await import('./daily-pictures.mjs');
       const drawn = await runDailyPictures({
-        root, dateISO, log, apiKey, imageKey, fetchImpl, catalog: opts.catalog || await loadCatalog(root),
-        gemini: opts.gemini || (apiKey ? null : gemini), look: opts.look, drawImage: opts.drawImage
+        root, dateISO: pictureDate, log, apiKey, imageKey, fetchImpl, catalog: opts.catalog || await loadCatalog(root),
+        gemini: opts.gemini || (apiKey ? null : gemini), look: opts.look, drawImage: opts.drawImage, retryDelayMs: opts.retryDelayMs
       });
       return drawn.day || day;
     } catch (e) {
@@ -1401,14 +1428,20 @@ export async function runDailyNews(opts = {}) {
   };
 
   if (picturesOnly) {
+    let pictureDate = dateISO;
     let existingDay = null;
     try { existingDay = JSON.parse(await readFile(path, 'utf8')); } catch {}
     if (!existingDay?.stories?.length) {
-      log.error('Pictures only: today\'s stories are not saved yet.');
-      return { status: 'no-stories', dateISO };
+      const newest = await newestSavedDay(root, dateISO);
+      if (!newest) {
+        log.error('Pictures only: no saved stories are there yet.');
+        return { status: 'no-stories', dateISO };
+      }
+      pictureDate = newest.dateISO;
+      existingDay = newest.day;
     }
-    const day = await drawPictures(existingDay);
-    return { status: 'partial', dateISO, story: day, picturesOnly: true };
+    const day = await drawPictures(existingDay, pictureDate);
+    return { status: 'partial', dateISO: pictureDate, story: day, picturesOnly: true };
   }
 
   let markets = null;

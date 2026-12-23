@@ -70,13 +70,13 @@ Gemini picks a picture by themes and mood. The code checks that the file exists.
 
 To add a picture, copy a Cedent engraving into `data/daily/art/` as WebP, look at it, and add a row to the index. Leave out any drawing that shows words, a brand, a price or a real person. Never take a picture from a news site.
 
-After the stories are saved, a last stage may draw a new picture for each story that is not sad. The writing key stays `GEMINI_API_KEY`. Pictures use `GEMINI_IMAGE_KEY` only. If that picture key is missing, the stage is skipped and the page keeps the saved engravings. The image model is `gemini-3.1-flash-image` at 1K.
+After the stories are saved, a last stage may draw a new picture for each story that is not sad. The writing key stays `GEMINI_API_KEY`. Pictures and picture checks use `GEMINI_IMAGE_KEY`. Checks use the Flash-Lite model. If a check call fails, it is tried again up to twice on the same picture. A picture is redrawn only when a check says something is wrong. If no check ever answers, that picture is not published and drawing stops for this run. If the picture key is missing, the stage is skipped and the page keeps the saved engravings. The image model is `gemini-3.1-flash-image` at 1K. A pictures-only run uses the newest saved day that has stories if today's file is not there, and saves the pictures under that day's date.
 
 Send two Cedent engravings with every story picture as style references. The new picture is one strong idea in big shapes, wide, saved as `data/daily/art/YYYY-MM-DD-<topic>.webp` at 900 by 507 and under 150 KB. Then that story's `art` and `alt` are updated. Sad stories keep a calm saved engraving.
 
-Never more than 10 pictures a day, counting redraws and both morning runs. The count is saved in `data/daily/pictures.json` before each picture call. The 8:17 run draws only what is missing.
+Never more than 10 pictures a day, counting redraws, retries and both morning runs. The count is saved in `data/daily/pictures.json` before each image-model call. A 429 or 503 is not charged, so that count is given back. The 8:17 run draws only what is missing.
 
-No picture may contain lettering, numbers, logos, flags of parties, or the likeness of a real person. The writing key looks at each finished picture. If it shows lettering, a real likeness, extra limbs or the wrong character, it is redrawn once. If it still fails, the story keeps its saved engraving.
+No picture may contain lettering, numbers, logos, flags of parties, or the likeness of a real person. The picture key looks at each finished picture with Flash-Lite. If it shows lettering, a real likeness, extra limbs or the wrong character, it is redrawn once. If it still fails, the story keeps its saved engraving.
 
 Drawn files older than 60 days are deleted, and those old stories are pointed back to a saved engraving.
 
@@ -84,7 +84,7 @@ Home credits the pictures as drawn by AI. The comic is saved in the day file and
 
 ## Comic
 
-The character sheet is `data/daily/comic-reference/characters.webp`. It is sent with every panel, and panel 1 is sent with panels 2 and 3.
+The character sheet is `data/daily/comic-reference/characters.webp`. It is sent with every panel, and panel 1 is sent with panels 2 and 3. The comic checker gets the same pictures, and the prompt says which picture is which.
 
 The style is ink and wash on cream paper, with natural proportions, real faces and muted colours. The characters are the Gaffer (flat cap, moustache, waxed jacket), the young woman in the mustard jumper, and the greyhound.
 
