@@ -246,7 +246,8 @@ const US_TO_AU = {
   prioritize: 'prioritise', prioritizes: 'prioritises', prioritizing: 'prioritising', prioritized: 'prioritised',
   modernization: 'modernisation', modernizing: 'modernising', modernize: 'modernise',
   decentralized: 'decentralised', decentralize: 'decentralise', minimize: 'minimise', minimizes: 'minimises',
-  behavioral: 'behavioural', analyzes: 'analyses'
+  behavioral: 'behavioural', analyzes: 'analyses',
+  commercialized: 'commercialised', commercialization: 'commercialisation'
 };
 const US_SPELLING = new RegExp('\\b(' + Object.keys(US_TO_AU).join('|') + ')\\b', 'i');
 
@@ -903,6 +904,24 @@ async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiK
     };
     let errors = checkLong(long, { summary: story.summary, sourceText, sad });
     if (long.words < 300 && wordCount(sourceText) > 450) errors.push('long read is under 300 words and the sources can fill that');
+    if (errors.length && long.words < 300 && wordCount(sourceText) > 450 && callsLeft() >= 2) {
+      log.error(story.id + ' long read was short. Asking for a fuller one.');
+      const fuller = await gemini.generate([
+        'Rewrite this long read so it is 300 to 450 words. Use only facts from the sources. Do not pad with invented detail. Australian spelling. No exclamation marks.',
+        sad ? 'Keep the humour out. This is a sad story.' : 'Keep the dry humour.',
+        'DRAFT:',
+        JSON.stringify(long.paragraphs),
+        'SOURCES:',
+        sourceText
+      ].join('\n'), schema);
+      long.paragraphs = (fuller.paragraphs || []).map(p => ({
+        heading: australianise(String(p.heading || '').trim(), sourceText),
+        text: australianise(String(p.text || '').trim(), sourceText)
+      })).filter(p => p.text);
+      long.words = wordCount(long.paragraphs.map(p => [p.heading, p.text].filter(Boolean).join(' ')).join(' '));
+      errors = checkLong(long, { summary: story.summary, sourceText, sad });
+      if (long.words < 300 && wordCount(sourceText) > 450) errors.push('long read is under 300 words and the sources can fill that');
+    }
     if (errors.length) {
       log.error(story.id + ' long read failed checks: ' + errors.join('; '));
       return null;
@@ -1124,7 +1143,8 @@ export async function runDailyNews(opts = {}) {
           if (!next[lens.id].summary) next[lens.id].summary = story.frameworks[lens.id]?.summary || '';
           for (const p of lens.positions) {
             const text = readingText(next[lens.id].positions?.[p.key]);
-            if (wordCount(text) < 25) next[lens.id].positions[p.key] = story.frameworks[lens.id]?.positions?.[p.key];
+            const old = readingText(story.frameworks[lens.id]?.positions?.[p.key]);
+            if (wordCount(text) < 25 || wordCount(text) < wordCount(old)) next[lens.id].positions[p.key] = story.frameworks[lens.id]?.positions?.[p.key];
           }
         }
         if (!next.prism.focus) next.prism.focus = story.frameworks.prism?.focus;
@@ -1147,6 +1167,7 @@ export async function runDailyNews(opts = {}) {
           'Count a hypothetical told as fact, a made-up figure, or a what-if number told as real.',
           'A lens paragraph is a reading, not a news report. Do not flag it merely because a thinker, political position, duty, market force or bias is not named in the source.',
           'Flag a lens paragraph only when it states a news fact, figure, name, place, date or quote that the source does not contain.',
+          'Also flag a figure that the source ties to a different place, country or date.',
           'Return JSON with a claims array. Empty if every claim is supported or is clearly an opinion.',
           'SOURCE TEXT:', chosen.text, 'DRAFT:', draft.join('\n')
         ].join('\n'), {
@@ -1167,7 +1188,11 @@ export async function runDailyNews(opts = {}) {
           'SOURCE TEXT:', chosen.text,
           'DRAFT TITLE: ' + story.title,
           'DRAFT SUMMARY: ' + story.summary,
-          'DRAFT WHY: ' + story.why
+          'DRAFT WHY: ' + story.why,
+          'DRAFT SPOTLIGHT: ' + story.spotlight.text,
+          'DRAFT FRAMEWORKS:',
+          JSON.stringify(story.frameworks),
+          'If a named claim sits in a lens paragraph, return the corrected frameworks as well.'
         ].join('\n'), {
           type: 'object',
           properties: {
