@@ -1,0 +1,26 @@
+# Temporary: runs the browser tests for this branch only. Removed before the branch is finished.
+name: Today branch check
+on:
+  push:
+    branches: [claude/lull-today-9pcpja]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/smoke.mjs
+      - if: always()
+        run: node tests/culture.mjs
+      - if: always()
+        run: node tests/play.mjs
+      - if: always()
+        run: node tests/review.mjs
+      - if: always()
+        run: node tests/daily-news-check.mjs
