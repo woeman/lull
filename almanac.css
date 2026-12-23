@@ -127,6 +127,7 @@ html[data-lull-scheme=dark] .plate img{filter:brightness(.87) saturate(.95)}
 .lens-list .is-spot{margin-left:-14px;padding-left:12px;border-left:2px solid var(--obs-gold)}
 
 /* ---------- Visualise ---------- */
+.alm [role=tabpanel]{scroll-margin-top:100vh}   /* an address such as #visualise opens at the top of the page */
 .vis-switch{display:flex;width:fit-content;margin:16px auto;padding:4px;border:1px solid var(--obs-line-2);border-radius:999px;background:color-mix(in srgb,var(--obs-navy-2) 80%,transparent)}
 .vis-switch button{min-height:40px;padding:0 clamp(14px,4vw,24px);border:0;border-radius:999px;background:none;color:var(--obs-peri);font:500 14px var(--obs-sans);white-space:nowrap;cursor:pointer}
 .vis-switch button[aria-pressed=true]{background:var(--obs-gold);color:var(--obs-on-gold);font-weight:600}

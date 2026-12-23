@@ -37,7 +37,7 @@
   ];
   const mixed = (lists, n) => at(at(lists, n), Math.floor(n / lists.length));
   const WONDERS = globalThis.lullWonders?.wonders || [];
-  const firstSentences = (text, max = 170) => { let out = ''; for (const s of text.match(/[^.!?]+[.!?]+["”’]?\s*/g) || [text]) { if (out && (out + s).length > max) break; out += s; } return out.trim(); };
+  const firstSentences = (text, max = 170) => { let out = ''; for (const s of text.match(/[^]*?[.!?]+["”’]?(?=\s|$)\s*/g) || [text]) { if (out && (out + s).length > max) break; out += s; } return out.trim(); };
   const asks = (q, a, wrong, from) => ({ q, a, wrong: H.shuffle([...new Set(wrong.filter(w => w && w !== a))]).slice(0, 3), from });
   const SAY = X.languages || [];
 

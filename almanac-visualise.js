@@ -47,7 +47,7 @@ if(rr>1.){float a=exp(-(sqrt(rr)-1.)*13.)*.62;gl_FragColor=vec4(vec3(.36,.62,.95
 float d=sqrt(1.-rr),x1=d*v.z-q.y*v.w,z=d*v.w+q.y*v.z;vec3 n=vec3(x1*v.x-q.x*v.y,x1*v.y+q.x*v.x,z);
 vec2 uv=vec2(atan(n.y,n.x)/6.2831853+.5,.5-asin(clamp(n.z,-1.,1.))/3.14159265);
 vec3 col=texture2D(tex,uv).rgb*(.62+.46*d);float dt=dot(n,sun),day=smoothstep(-.1,.16,dt);
-col=mix(col*vec3(.10,.13,.24)+vec3(.012,.018,.04),col,day);col+=vec3(.75,.32,.10)*.22*(1.-smoothstep(0.,.13,abs(dt-.015)));
+col=mix(col*vec3(.24,.29,.46)+vec3(.012,.018,.04),col,day);col+=vec3(.75,.32,.10)*.22*(1.-smoothstep(0.,.13,abs(dt-.015)));
 float rim=pow(1.-d,3.);col=mix(col,vec3(.45,.70,1.),rim*(.30+.40*day));
 float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*.62,col,edge),mix(.62,1.,edge));}`;
   function makeGL() {
@@ -95,7 +95,7 @@ float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*
         const dt = x * sun[0] + y * sun[1] + z * sun[2]; let day = (dt + .1) / .26; day = day < 0 ? 0 : day > 1 ? 1 : day * day * (3 - 2 * day);
         let dusk = Math.abs(dt - .015) / .13; dusk = dusk > 1 ? 0 : 56 * (1 - dusk * dusk * (3 - 2 * dusk)); const sh = .62 + .46 * d, rim = (1 - d) ** 3 * (.3 + .4 * day);
         const lit = (c, nn, b) => { const v = c * sh; return v * nn + b + (v - v * nn - b) * day; };
-        px[i4] = (lit(tex[at], .10, 3) + dusk * .75) * (1 - rim) + 115 * rim; px[i4 + 1] = (lit(tex[at + 1], .13, 5) + dusk * .32) * (1 - rim) + 178 * rim; px[i4 + 2] = (lit(tex[at + 2], .24, 10) + dusk * .1) * (1 - rim) + 255 * rim;
+        px[i4] = (lit(tex[at], .24, 3) + dusk * .75) * (1 - rim) + 115 * rim; px[i4 + 1] = (lit(tex[at + 1], .29, 5) + dusk * .32) * (1 - rim) + 178 * rim; px[i4 + 2] = (lit(tex[at + 2], .46, 10) + dusk * .1) * (1 - rim) + 255 * rim;
         px[i4 + 3] = 255 * Math.min(1, (1 - Math.sqrt(rr)) * R * k);
       }
       soft.g.putImageData(soft.img, 0, 0);
@@ -131,7 +131,7 @@ float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*
     panel() {
       const p = H.place(), st = S.sunTimes(H.now, p.lat, p.lon), cell = (k, v) => h('div', null, h('small', { text: k }), h('b', { text: v }));
       if (earth.wonder >= 0) {
-        const w = WONDERS[earth.wonder], line = (w[14].match(/[^.!?]+[.!?]+/g) || [w[14]]).slice(0, 2).join('').trim();
+        const w = WONDERS[earth.wonder], line = (w[14].match(/[^]*?[.!?]+["”’]?(?=\s|$)\s*/g) || [w[14]]).slice(0, 2).join('').trim();
         info.replaceChildren(h('article', { class: 'obs-card vis-card' }, h('span', { class: 'obs-kicker', text: KINDS[w[1]] }), h('h3', { text: w[0] }), h('p', { class: 'small', text: w[4] + ' · ' + w[6] }), h('p', { text: line }),
           h('div', { class: 'card-foot' }, h('a', { class: 'go', href: 'index.html#wonders', text: 'Go to Wonders' }), h('button', { type: 'button', class: 'another', text: 'Take me somewhere else', onclick: surprise }))));
         return;
@@ -147,7 +147,10 @@ float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*
     const a = [earth.lon, earth.lat, earth.zoom], dl = S.wrap180(lon - earth.lon);
     flyWith(dur, k => { earth.lon = a[0] + dl * k; earth.lat = a[1] + (lat - a[1]) * k; earth.zoom = a[2] + (zoom - a[2]) * k - Math.sin(k * Math.PI) * Math.min(.35, Math.abs(dl) / 300) * Math.max(0, a[2] - .8); });
   }
-  function visit(i) { earth.wonder = i; flyTo(WONDERS[i][2], clamp(WONDERS[i][3], -70, 70), Math.max(1.5, earth.zoom)); atlas.panel(); }
+  function visit(i) { earth.wonder = i; flyTo(WONDERS[i][2], clamp(WONDERS[i][3], -70, 70), Math.max(1.5, earth.zoom)); atlas.panel();
+    // The button sits below the globe, so bring the place itself back into view if it has slipped under the tabs.
+    const r = canvas.getBoundingClientRect(), y = r.top + r.height * .47; if (y < 210) scrollBy({ top: y - 260, behavior: reduce ? 'auto' : 'smooth' });
+  }
   let tour = null;
   function surprise() { tour = tour?.length ? tour : H.shuffle(WONDERS.map((_, i) => i)).filter(i => i !== earth.wonder); visit(tour.pop()); }
   function locate(note) {
