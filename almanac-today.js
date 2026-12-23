@@ -288,7 +288,7 @@
     return node;
   }
   function drawCards() {
-    const list = CARDS.filter(c => isOn(c) || c.id === visiting);
+    const list = CARDS.filter(c => (isOn(c) || c.id === visiting) && !(c.id === 'fact' && H.factsOn));
     $('#cards').replaceChildren(...list.map(c => drawCard(c)));
     $('#cards-empty').hidden = !!list.length;
     note();
@@ -369,6 +369,6 @@
     else if (detail) drawCards();
     if (detail) requestAnimationFrame(() => document.getElementById('card-' + detail)?.scrollIntoView({ block: 'center' }));
   };
-  H.cards = CARDS; H.cardOn = isOn; H.dayNumber = dayNumber;
+  H.cards = CARDS; H.cardOn = isOn; H.dayNumber = dayNumber; H.drawCards = drawCards;
   H.newsToday = () => storiesOf(day && day.dateISO === TODAY ? day : null).map(s => ({ topic: topicName(s), title: s.title }));
 })();

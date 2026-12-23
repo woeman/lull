@@ -12,6 +12,7 @@
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="observatory.css">
 <link rel="stylesheet" href="almanac.css">
+<link rel="stylesheet" href="home-facts.css">
 </head>
 <body class="obs-page alm-page">
 <script src="observatory-nav.js"></script>
@@ -28,6 +29,7 @@
       <button type="button" class="obs-btn" data-choose>Choose cards</button>
     </header>
     <div id="news" class="news" hidden></div>
+    <section id="home-facts" class="hf" aria-label="Daily fact" hidden></section>
     <div id="markets" class="markets" hidden></div>
     <div id="cards" class="cards"></div>
     <p id="cards-empty" class="small" hidden>No reading cards are switched on. <button type="button" class="plain" data-choose>Choose some</button></p>
@@ -87,5 +89,6 @@
 <script src="almanac-today.js"></script>
 <script src="almanac-visualise.js"></script>
 <script src="almanac-remember.js"></script>
+<script src="home-facts.js"></script>
 </body>
 </html>
