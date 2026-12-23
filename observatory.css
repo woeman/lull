@@ -275,7 +275,7 @@ html[data-view=plain] .field-journal-port{border-color:color-mix(in srgb,var(--o
 body.obs-learn{
   --bg:var(--obs-navy);--panel:var(--obs-glass);--raised:var(--obs-glass-2);--hover:var(--obs-glass-3);--line:var(--obs-line-2);--line-strong:var(--obs-line-3);
   --text:var(--obs-ivory);--muted:var(--obs-peri);--accent:var(--obs-gold);--accent-bg:var(--obs-accent-bg);--accent-ink:var(--obs-on-gold);--gold:var(--obs-gold-2);
-  --good:var(--obs-good);--bad:var(--obs-bad);--sans:var(--obs-sans);background:transparent}
+  --good:var(--obs-good);--bad:var(--obs-bad);--good-bg:color-mix(in srgb,var(--obs-good) 14%,transparent);--bad-bg:color-mix(in srgb,var(--obs-bad) 14%,transparent);--sans:var(--obs-sans);background:transparent}
 body.obs-learn h1,body.obs-learn h2,body.obs-learn .lesson-title{font-family:var(--obs-serif);font-weight:400;letter-spacing:.01em}
 body.obs-learn .masthead .top{display:none}
 body.obs-learn .masthead,body.obs-today .masthead{background:transparent!important;border:0!important;box-shadow:none!important}
