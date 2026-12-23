@@ -1,0 +1,97 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F5": "ok",
+    "F6": "ok",
+    "F7": "ok",
+    "F9": "ok",
+    "F10": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F15": "ok",
+    "F16": "ok",
+    "F17": "ok",
+    "F20": "ok",
+    "F21": "ok",
+    "F22": "ok",
+    "F23": "ok",
+    "F25": "ok",
+    "F26": "ok",
+    "F27": "ok",
+    "F28": "ok",
+    "F29": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F34": "ok",
+    "F35": "ok",
+    "F36": "ok",
+    "F37": "ok",
+    "F38": "ok",
+    "F39": "ok",
+    "F41": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "overheating-1 step 1, step 3, step 4, step 5, question 2 and question 4",
+      "problem": "Step 1 never explains that 'engine coolant' is a liquid circulating through the engine (though Question 1's 'why' uses 'circulating through the engine'). Step 3 drops 'On many newer cars' / 'Most new cars' from pack F3 and RACV, presenting blue and red thermometer symbols as if every car uses them. Step 4 states the coolant temperature sensor sends its signal 'to the dashboard', whereas F4's opened sources (NRMA, The AA) say it sends the signal to the onboard computer (ECU); it also leaves 'sensor' unexplained and combines F4 and F5. Step 5 repeats 'steam under the bonnet' across the heading and both sentences, and mentions a bonnet that feels unusually hot and steam in this standalone lesson with no warning against touching a hot bonnet or opening it while steam escapes. Question 2 has an unbelievable wrong answer ('The oil-pressure light turning green'), and Question 4 asks NRMA patrol Terry Smith's claim (F5) without naming him in the question and includes an absurd wrong answer ('The sensor only works when the radiator cap is open').",
+      "evidence": "wings/car-problems/overheating/pack.json (F1, F3, F4, F5, F6); https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care; https://www.theaa.com/breakdown-cover/advice/how-to-check-your-cars-cooling-fan; https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+      "answer": ""
+    },
+    {
+      "id": "C2",
+      "where": "overheating-2 step 2, step 5 and step 6",
+      "problem": "Uses 'corrosion inhibitors', 'internal corrosion', 'ethylene glycol' (introduced in Step 3 without saying it is the common antifreeze ingredient) and 'heat exchanger' without explaining them in plain words (Step 6 never says a heat exchanger transfers heat from hot liquid into passing air, or that thin fins increase surface area). Step 6 also packs two separate parts (F16 radiator and F17 cooling fan) into one step and attributes 'forces air through those fins' to NRMA, when NRMA's opened page does not mention fins (Lamar University has fins, and The AA uses 'forces air').",
+      "evidence": "wings/car-problems/overheating/pack.json (F10, F15, F16, F17); https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care; docs/lesson-rules.md: Explain any special term in the same step; one idea per step.",
+      "answer": ""
+    },
+    {
+      "id": "C3",
+      "where": "overheating-2 step 3, step 4, question 2 and question 3",
+      "problem": "Coolant-poisoning safety warnings are missing key parts, and Questions 2 and 3 test details the steps omit: Step 3 (F12) gives Australian numbers (13 11 26 and Triple Zero (000)) without stating 'in Australia' (yet Question 2 asks 'what should you do in Australia?'), omits calling 'immediately' / not waiting for symptoms (yet Question 2's wrong answer 1 tests waiting for symptoms and 'why' says 'immediately'), and omits keeping spills off the ground and why ethylene glycol kills (toxic acids and kidney-damaging crystals). Step 4 (F13) uses clipped phrasing ('licking paws after a puddle' instead of 'after walking through a puddle') and never mentions 'dogs' or 'kidney failure', yet Question 3's right answer is 'Tiny amounts can cause fatal kidney failure in dogs and cats'. Question 2 also includes a silly wrong answer ('Call a mechanic before calling for any medical help' for a poisoned person), and Question 3 ('Why is spilled coolant dangerous to pets?') has two wrong answers that contradict the question by claiming coolant is 'safe outdoors' or 'harmless to pets'.",
+      "evidence": "wings/car-problems/overheating/pack.json (F12, F13); https://www.poisonsinfo.nsw.gov.au/; https://hospital.vetmed.wsu.edu/2021/10/29/antifreeze-poisoning-in-dogs-and-cats/; docs/lesson-rules.md: 4 questions a lesson, answerable from its steps.",
+      "answer": ""
+    },
+    {
+      "id": "C4",
+      "where": "overheating-3 step 1 and step 2",
+      "problem": "Repeated point: Step 1 and Step 2 both cite only F20 and cover hose and radiator leaks twice with almost identical wording ('External leaks commonly come from hoses that harden and crack, or from a damaged or rusted radiator' in Step 1, and 'External leaks commonly come from hoses that harden and crack, loose clamps, a damaged radiator or a leaking water pump' in Step 2). Step 1 also states 'A coloured puddle under a parked car can mean coolant is leaking' while citing only F20, which does not mention puddles under a parked car (that comes from F7). Step 2 uses 'water pump' and 'system pressure' without explaining them in this standalone lesson.",
+      "evidence": "wings/car-problems/overheating/lessons.json (overheating-3 steps 1-2); wings/car-problems/overheating/pack.json (F7, F20)",
+      "answer": ""
+    },
+    {
+      "id": "C5",
+      "where": "overheating-3 step 4, step 5, step 6 and question 4",
+      "problem": "Question 4 asks 'Why does a dead cooling fan often show up first in slow traffic?', yet no step in overheating-3 ever mentions a 'cooling fan' (Step 6 only says 'A weak cooling system'). Across this standalone lesson, 'thermostat', 'radiator', 'water pump' and 'drive belt' are used without explanation. Step 5 repeats 'water pump failure' in its second sentence without adding new information, and Step 6 packs two facts (F25 slow traffic airflow and F26 hills/towing heat stress) into one step.",
+      "evidence": "wings/car-problems/overheating/lessons.json (overheating-3 steps 4-6 and question 4); docs/lesson-rules.md: Explain any special term in the same step; one idea per step; 4 questions a lesson, answerable from its steps.",
+      "answer": ""
+    },
+    {
+      "id": "C6",
+      "where": "overheating-3 question 1, question 2, question 3 and question 4",
+      "problem": "Question 1 ('Where do external coolant leaks commonly come from?') includes a confusing, potentially second right answer ('The cabin heater when it is switched off' — pack F20 explicitly lists a failed heater core, the small radiator that warms the cabin, as a common coolant leak source, and coolant still enters and pressurises the heater core even when the cabin heater is switched off), alongside two absurd wrong answers ('The fuel tank when it is nearly empty', 'The battery once the engine is running'). Question 2 ('Yes, but only from the fuel tank, never the engine'), Question 3 ('Stop the fuel pump from reaching the tank', which makes no physical sense) and Question 4 ('Traffic makes the coolant freeze in the radiator') also use wrong answers nobody would believe.",
+      "evidence": "wings/car-problems/overheating/pack.json (F20); wings/car-problems/overheating/lessons.json (overheating-3 questions 1-4); docs/lesson-rules.md: Wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C7",
+      "where": "overheating-4 step 3, step 4, step 5, step 6, question 2 and question 3",
+      "problem": "Safety warnings in Pull over are missing important parts: Step 5 (F33) omits holding the burn under cool running water 'immediately' and does not state that Triple Zero (000) is Australia's emergency number (or attribute the first aid to Australian health authorities, which Question 4's 'why' cites). Step 6 (F32, F34) cuts 'or several hours' (saying only 'more than an hour') and omits the critical NSW Resources Regulator safety point that cooling system temperatures can actually rise after shutdown once coolant stops circulating; it also says 'take the car to a mechanic' without 'arrange a tow' (pack F34), which could be misread as driving an overheated car. Step 3 uses 'scalds' without explaining that scalds are hot-liquid or steam burns, and Step 4 warns not to open the bonnet while steam escapes and to keep clear of the fan without NRMA's advice to keep the bonnet closed until cool or help arrives. Question 2 ('only a dust cover', 'can only be removed while the engine is running') and Question 3 ('Hold the bonnet open while the fan is still spinning', 'Stand close so you can see where the steam is coming from') include unbelievable wrong answers, and Question 3's 'why' names 'Mazda's manual' though Step 4 never mentions Mazda.",
+      "evidence": "wings/car-problems/overheating/pack.json (F29, F31, F32, F33, F34); https://www.resources.nsw.gov.au/sites/default/files/documents/safety-alert-06-03-radiator-scald.pdf; https://www.racq.com.au/articles/driving-tips/what-to-do-if-youre-engine-overheats; https://www.mynrma.com.au/open-road/advice-and-how-to-do/driving/what-to-do-if-car-overheats",
+      "answer": ""
+    },
+    {
+      "id": "C8",
+      "where": "overheating-5 step 1, step 2, step 3, step 4, step 5 and step 6",
+      "problem": "Uses 'thermal stress', 'alloy', 'cylinder head' (used in Step 2 before Step 3 defines it), 'cast-iron block' / 'engine block', 'cylinders', 'combustion chambers' and 'blows' without explaining them in this standalone lesson (pack F35 and F38 defined these terms). Step 3's second sentence repeats warped cylinder heads instead of explaining the damage from pack F37 (ruining the flat mating surface needed to keep the engine sealed). Step 6 warns that continuing to drive an overheating car 'even for a very short distance' greatly increases engine damage, yet immediately tells the reader 'Take the car to a mechanic rather than pressing on' without saying to stop and arrange a tow or roadside assistance — contradicting the warning not to drive even a short distance.",
+      "evidence": "wings/car-problems/overheating/pack.json (F35, F36, F37, F38, F39, F41); wings/car-problems/overheating/lessons.json (overheating-5); docs/lesson-rules.md: Explain any special term in the same step.",
+      "answer": ""
+    }
+  ]
+}

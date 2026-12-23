@@ -1,0 +1,134 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F6": "ok",
+    "F8": "cannot open",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F14": "ok",
+    "F15": "ok",
+    "F16": "ok",
+    "F18": "ok",
+    "F19": "ok",
+    "F20": "ok",
+    "F21": "ok",
+    "F22": "ok",
+    "F24": "ok",
+    "F25": "ok",
+    "F27": "ok",
+    "F28": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F34": "ok",
+    "F37": "cannot open",
+    "F38": "ok",
+    "F39": "ok",
+    "F40": "ok",
+    "F41": "ok",
+    "F44": "ok",
+    "F46": "ok",
+    "F47": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "warning-lights-1 step 1, step 3, step 4 and question 2",
+      "problem": "Step 3 drops RACV's qualifier 'often' ('red or flashing lights often mean you should stop driving immediately') and says 'RACV says a flashing warning light is treated as urgent', which Question 2 ('How is a flashing warning light treated?' -> 'As urgent') turns into a flat universal rule for every car — contradicting flashing stability-control lights when ESC is actively assisting (pack F43) and flashing TPMS sensor-fault lights (pack F46). Step 4 also states green dipped-beam headlights as a general rule even though that detail came solely from Kia UK's guide (while attributing blue high beam to Kia's guide in the next sentence). Step 1 uses 'sensor' without explaining it, and Question 2's wrong answers mention 'engine is cold' and 'cruise control', neither of which appears in this standalone lesson.",
+      "evidence": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html; https://www.kia.com/content/dam/kwcms/kme/uk/en/assets/static/owners/service-maintenance/Kia_Dashboard_Warning_Lights.pdf; wings/car-problems/warning-lights/pack.json (F1, F3, F4, F43, F46)",
+      "answer": ""
+    },
+    {
+      "id": "C2",
+      "where": "warning-lights-1 step 5, step 6, question 3 and question 4",
+      "problem": "Step 5 misattributes 'proves each lamp works' to RACV (the opened RACV page calls it a self-check system; the bulb-check / lamp-function wording comes from 49 CFR § 571.101 and § 571.126). Question 3's right answer ('As a self-check that each lamp and system is ready') and 'why' ('lets the car's modules verify they are ready') then rely on 'modules' and 'system is ready', which neither Step 5 nor F6's opened sources state. Step 6 uses 'ABS' and 'stability-control' without explaining them in this standalone lesson and ends with stiff, vague 'so take it in' without naming a mechanic or workshop (repeated in Question 4). Question 4 also includes an unbelievable wrong answer ('The light only works after a crash').",
+      "evidence": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html; wings/car-problems/warning-lights/pack.json (F6, F8); docs/lesson-rules.md: Explain any special term in the same step; 4 questions a lesson, answerable from its steps.",
+      "answer": ""
+    },
+    {
+      "id": "C3",
+      "where": "warning-lights-2 step 1, step 3, question 1 and question 2",
+      "problem": "Step 1 uses 'the sump' without explaining it, and Step 3 uses 'a seized engine' without explaining 'seized' (locked-up) and cites only F12 even though 'protective film' comes from F10's NRMA source rather than F12's cited sources. Question 1 includes an unbelievable wrong answer ('Switch the headlights on and carry on slowly'), and Question 2 includes an impossible wrong answer ('The coolant will freeze in the radiator' during low oil pressure) and an unrelated wrong answer ('The battery will overcharge and leak acid', not in this lesson), while its right answer is noticeably longer than the wrong answers.",
+      "evidence": "wings/car-problems/warning-lights/pack.json (F10, F12); wings/car-problems/warning-lights/lessons.json (warning-lights-2 steps 1, 3 and questions 1, 2); docs/lesson-rules.md: Wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C4",
+      "where": "warning-lights-2 step 4",
+      "problem": "Misattributes Caltech's cooling-system explanation to NRMA: states 'NRMA says a water pump circulates it, a thermostat regulates it, and the radiator cools it', whereas the opened NRMA page (how-to-check-coolant) never mentions a water pump or a thermostat (those come from Caltech's page in F14). Also uses 'corrosion inhibitors', 'thermostat' and 'radiator' without explaining any of them in this standalone lesson.",
+      "evidence": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant; https://www.caltech.edu/about/news/question-week-why-does-engine-cooling-system-have-thermostat-and-hos-does-it-relate-coolant; wings/car-problems/warning-lights/pack.json (F14)",
+      "answer": ""
+    },
+    {
+      "id": "C5",
+      "where": "warning-lights-2 step 5",
+      "problem": "The overheating and hot radiator cap safety warning is missing critical parts: 'Never remove a hot radiator cap: steam can spray and burn' omits the pressurised coolant reservoir cap, omits why it sprays (high pressure), omits scalding hot liquid / boiling coolant (mentioning only steam) and severe burns/scalds, and omits letting the engine cool completely before anyone inspects it (pack F16). It also packs F15 and F16 together and leaves out why continuing to drive while overheating is dangerous (severe engine damage, F15).",
+      "evidence": "wings/car-problems/warning-lights/pack.json (F15, F16); https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant; https://www.federalregister.gov/documents/2001/06/01/01-13800/federal-motor-vehicle-safety-standards-radiator-and-coolant-reservoir-caps-venting-of-motor-vehicle",
+      "answer": ""
+    },
+    {
+      "id": "C6",
+      "where": "warning-lights-2 step 6 and question 4",
+      "problem": "Uses stiff 'stop safely and take it in' without saying to have a qualified workshop inspect or tow the car — jarring right next to 'The brakes may not work at all' (Mazda's warning in F19, stated flatly without F19's split dual-circuit context or F18's low brake fluid / braking-fault causes). Question 4 repeats bare 'take it in' and includes a nonsensical wrong answer ('Release the handbrake again and continue' when the question already says 'after the handbrake is released').",
+      "evidence": "wings/car-problems/warning-lights/pack.json (F18, F19); wings/car-problems/warning-lights/lessons.json (warning-lights-2 step 6 and question 4)",
+      "answer": ""
+    },
+    {
+      "id": "C7",
+      "where": "warning-lights-3 step 1, step 2, step 5 and step 6",
+      "problem": "Uses 'engine management computer', 'ignition', 'misfires', 'sensors', 'emissions' and 'stored fault codes' without explaining them in plain words for a newcomer (pack F20 defines the engine computer as 'the computer that runs the engine', and pack F25 explains how the computer stores codes read with a scan tool). Step 5 packs two facts (F25, F27) and Step 6 packs two separate ideas (clearing a light only hides the symptom, and Mazda's battery-disconnect fire warning).",
+      "evidence": "wings/car-problems/warning-lights/pack.json (F20, F21, F25, F27, F28); docs/lesson-rules.md: Explain any special term in the same step; one idea per step.",
+      "answer": ""
+    },
+    {
+      "id": "C8",
+      "where": "warning-lights-3 step 3, question 1, question 2 and question 3",
+      "problem": "Question 2 ('What can a flashing check engine light warn of?') has the right answer 'A serious fault that can damage the catalytic converter', yet no step in warning-lights-3 ever mentions or explains 'catalytic converter' (Step 3 stopped at 'a serious fault that needs immediate attention'). All three of Question 2's wrong answers also describe normal or positive states ('finished its warm-up', 'tightened correctly', 'working normally') that nobody would pick for a flashing warning light, and one uses untaught 'oxygen sensor'. Question 1 also has an absurd, untaught wrong answer ('The catalytic converter has already been replaced'), and Question 3 has absurd wrong answers ('proves the warning light can be ignored', 'shows the engine has no remaining faults') for a stored fault code.",
+      "evidence": "wings/car-problems/warning-lights/lessons.json (warning-lights-3 step 3 and questions 1-3); docs/lesson-rules.md: 4 questions a lesson, answerable from its steps; wrong answers must be believable mix-ups.",
+      "answer": ""
+    },
+    {
+      "id": "C9",
+      "where": "warning-lights-4 step 1, step 2, step 3, step 4, step 5, question 2 and question 3",
+      "problem": "Step 1 says the battery 'stores chemical energy as direct current', which garbles physics and misstates RACV (a battery stores chemical energy and converts it into direct-current electrical energy; chemical energy is not direct current). Across this standalone lesson, 'direct current', 'alternating current', 'starter motor', 'crank', 'alternator' (used in Step 2 before Step 3 explains how it works) and 'drive belt' (used in Step 4 without saying the engine drives the alternator through a belt) are left unexplained. Step 5 cites F34 without mentioning that carmakers differ on how charging lights behave. Question 2 overstates Step 4's 'can point to' as 'usually warn of' and includes an absurd wrong answer ('That the starter motor has already been replaced') plus unrelated 'engine oil pressure'; Question 3's 'why' adds 'the car will not restart', which Step 5 never states.",
+      "evidence": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html; wings/car-problems/warning-lights/pack.json (F29, F30, F31, F32, F33, F34); wings/car-problems/warning-lights/lessons.json (warning-lights-4)",
+      "answer": ""
+    },
+    {
+      "id": "C10",
+      "where": "warning-lights-4 step 6 and question 4",
+      "problem": "The high-voltage safety warning is missing essential parts: Step 6 never says why high-voltage parts must not be touched — omitting electric shock, arc flash and fire — omits orange cables, omits leaving the car if instructed by the handbook, and ends with stiff 'take it in' instead of a qualified EV technician (pack F37). Question 4's 'why' then introduces 'shock, arc flash and fire' and 'qualified technician', and its wrong answers introduce 'the turtle light' and 'the orange cables', none of which appear anywhere in warning-lights-4.",
+      "evidence": "wings/car-problems/warning-lights/pack.json (F37); wings/car-problems/warning-lights/lessons.json (warning-lights-4 step 6 and question 4); https://www.worksafe.vic.gov.au/working-hybrid-and-electric-vehicles-safely",
+      "answer": ""
+    },
+    {
+      "id": "C11",
+      "where": "warning-lights-5 title, step 1, step 2, step 6 and question 1",
+      "problem": "The lesson title promises 'stability control' ('The safety lights: ABS, airbags, stability control and tyre pressure'), yet stability control is completely absent from all six steps and all four questions (pack F42 and F43 are unused). Step 1 never spells out 'ABS' (Anti-lock Braking System) or explains 'wheel-speed sensors', 'lock' or how ABS pulses brake pressure; Question 1's 'why' uses unexplained 'hydraulic braking'. Step 6 combines F46 and F47, refers to 'this system' without ever naming TPMS, drops RACV's 'not all' qualifier, and omits why under-inflated tyres are dangerous (handling, braking, overheating and tyre failure) and that TPMS cannot detect sudden road-hazard damage.",
+      "evidence": "wings/car-problems/warning-lights/lessons.json (warning-lights-5); wings/car-problems/warning-lights/pack.json (F38, F39, F42, F43, F46, F47)",
+      "answer": ""
+    },
+    {
+      "id": "C12",
+      "where": "warning-lights-5 step 3, step 4, step 5, question 2, question 3 and question 4",
+      "problem": "Stiff 'take it in' wording is repeated across Steps 2-5 and Questions 2-4 (and without mentioning towing in Step 3 where braking may fail). Step 3 omits why ABS plus the red brake light together is urgent (rear wheels can lock quickly under hard braking), and Question 2 turns Mazda CX-30's specific 'stop in a safe place immediately' instruction into a general quiz rule (pack F40 notes Hyundai and Kia manuals give different advice) while using a bizarre wrong answer ('Ignore the ABS light if the red light is also on'). Step 4 omits why an airbag light matters ('airbags may fail in a crash', which Question 3's 'why' then uses) and why tampering is dangerous (accidental deployment or disabling causing serious injury or death), omits 'at start-up' after 'fails to appear', turns MG ZS's 'stop the car' instruction into a universal rule, and Question 3 includes a silly wrong answer ('Tap the dashboard until the light switches off'). Step 5 states 'Stop safely and take it in' unconditionally (turning MG ZS's flashing-lamp warning into a blanket rule), whereas Question 4 adds 'if steering becomes hard' and 'why' adds 'Steering assistance may be reduced or lost', neither of which Step 5 states.",
+      "evidence": "wings/car-problems/warning-lights/pack.json (F40, F41, F44); wings/car-problems/warning-lights/lessons.json (warning-lights-5 steps 2-5 and questions 2-4)",
+      "answer": ""
+    },
+    {
+      "id": "C13",
+      "where": "pack.json F8, F37",
+      "problem": "Both facts marked 'cannot open' because cited government pages returned HTTP 403 Forbidden: infrastructure-ni.gov.uk/articles/brakes-anti-lock-braking-and-electronic-control-system (F8) and safework.nsw.gov.au/hazards-a-z/electric-vehicles (F37). For F8, the blocked Northern Ireland Department for Infrastructure page was the sole source for stability-control (ESC) warning lamps failing to illuminate at start-up (used in warning-lights-1 step 6) and the second source for ABS lamps failing to illuminate; for F37, the blocked SafeWork NSW page was the second Australian safety-regulator source for high-voltage contact and shock risks and left arc-flash confirmed by only one opened source (WorkSafe Victoria).",
+      "evidence": "HTTP 403 Forbidden: https://www.infrastructure-ni.gov.uk/articles/brakes-anti-lock-braking-and-electronic-control-system ; https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
+      "answer": ""
+    }
+  ]
+}
