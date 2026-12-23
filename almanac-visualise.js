@@ -173,7 +173,11 @@ float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*
     // The Milky Way's glow follows the real galactic plane, brightest towards its centre in Sagittarius.
     const r = rnd(11), g0 = 27.12825 * RAD, a0 = 192.85948 * RAD, l0 = 122.93192 * RAD;
     const gal = (l, b) => { const s = Math.sin(b) * Math.sin(g0) + Math.cos(b) * Math.cos(g0) * Math.cos(l0 - l), dec = Math.asin(s), y = Math.cos(b) * Math.sin(l0 - l), x = Math.sin(b) * Math.cos(g0) - Math.cos(b) * Math.sin(g0) * Math.cos(l0 - l); const ra = a0 + Math.atan2(y, x); return [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), s]; };
-    for (let l = 0; l < 360; l += 3) for (let k = 0; k < 2; k++) { const near = (1 + Math.cos(l * RAD)) / 2; WAY.push([gal((l + r() * 3) * RAD, (r() + r() - 1) * 7 * RAD), .05 + .10 * near * near, 7 + r() * 7 + near * 4]); }
+    for (let l = 0; l < 360; l += 1.5) for (let k = 0; k < 3; k++) {
+      const near = (1 + Math.cos(l * RAD)) / 2, b = (r() + r() - 1) * (5 + 4 * near), size = 2 + r() * r() * 7 + near * 2;
+      if (near > .7 && Math.abs(b - 1.5) < 1.6 && size < 7) continue;   // the dark lane of dust in front of the bright centre
+      WAY.push([gal((l + r() * 1.5) * RAD, b * RAD), (.018 + .05 * near * near) * (.5 + r()) * 5 / (size + 2), size]);
+    }
   }
   const TONES = [[.72, .82, 1], [.95, .97, 1], [1, .94, .82], [1, .82, .62]], toneOf = bv => bv < .1 ? 0 : bv < .6 ? 1 : bv < 1.1 ? 2 : 3;
   const sprite = c => { const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'), q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, rgba([1, 1, 1])); q.addColorStop(.1, rgba(c, .95)); q.addColorStop(.28, rgba(c, .26)); q.addColorStop(1, rgba(c, 0)); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return s; };
@@ -265,14 +269,14 @@ float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*
   let shownLayer = -1;
   const time = {
     draw(g, w, ht, t) {
-      const Hl = ht * .56 * dig.span, mid = ht * .46, y = p => mid + (p - dig.p) * Hl, top = y(0), mix = (c, d, k) => c.map((v, i) => v * k + d[i] * (1 - k));
+      const Hl = ht * .38 * dig.span, mid = ht * .42, y = p => mid + (p - dig.p) * Hl, top = y(0), mix = (c, d, k) => c.map((v, i) => v * k + d[i] * (1 - k));
       const bg = g.createLinearGradient(0, top - ht * .6, 0, top); bg.addColorStop(0, '#050a1a'); bg.addColorStop(.65, '#1a2a56'); bg.addColorStop(1, '#8a6a6e'); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
       if (top > 0) for (const [x, yy, r, a] of dust) { const q = top - ht * .1 - yy * ht * .8; if (q > 0) { g.fillStyle = rgba(INK, a * .8); g.fillRect(x * w, q, r, r); } }
       const edge = (i, x) => wave(x / w * 3 + i * 1.3, i * 1.9) * Math.min(20, Hl * .055) + (i ? Math.sin(x / w * 2.2 + i) * 8 : 0), step = Math.max(8, w / 70);
       LAYERS.forEach((l, i) => {
         const y0 = y(i), y1 = y(i + 1); if (y1 < -40 || y0 > ht + 40) return;
         const path = (off, k) => { g.beginPath(); for (let x = 0; x <= w + step; x += step) { const e = edge(i, x) * (1 - k) + edge(i + 1, x) * k; x ? g.lineTo(x, off + e) : g.moveTo(x, off + e); } };
-        const near = 1 - clamp(Math.abs(dig.p - i - .5) - .3, 0, 1), body = g.createLinearGradient(0, y0, 0, y1), base = mix(l.color, [.10, .07, .09], .62);
+        const near = 1 - clamp(Math.abs(dig.p - i - .5) - .3, 0, 1), body = g.createLinearGradient(0, y0, 0, y1), base = mix(l.color, [.30, .19, .15], .4);
         body.addColorStop(0, rgba(mix(base, NAVY, .74 + .2 * near))); body.addColorStop(.55, rgba(mix(base, NAVY, .5 + .22 * near))); body.addColorStop(1, rgba(mix(base, NAVY, .34 + .14 * near)));
         path(y0, 0); g.lineTo(w + step, ht + 60); g.lineTo(0, ht + 60); g.closePath(); g.fillStyle = body; g.fill();
         for (let k = 1; k < 7; k++) { path(y0 + (y1 - y0) * k / 7, k / 7); g.strokeStyle = k % 2 ? rgba(l.color, .10 + .06 * near) : rgba(NAVY, .3); g.lineWidth = k % 3 ? 1 : 2.4; g.stroke(); }
@@ -288,14 +292,14 @@ float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*
         g.textAlign = 'right'; g.font = font(11.5, 'sans', 600); g.fillStyle = 'rgba(255,206,164,.95)'; g.fillText('Mass extinction, ' + num.format(ma) + ' million years ago', w - 46, yy + edge(i, w * .7) * (1 - (p - i)) + edge(i + 1, w * .7) * (p - i) - 10);
       }
       // Down the side: all of Earth's history drawn to scale, and where you are in it.
-      const bx = w - 24, by = ht * .1, bh = ht * .62; for (const l of LAYERS) { g.fillStyle = rgba(l.color, .92); g.fillRect(bx, by + bh * l.to / AGE, 7, Math.max(.6, bh * (l.from - l.to) / AGE)); }
+      const bx = w - 24, by = ht * .1, bh = ht * .62; for (const l of LAYERS) { g.fillStyle = rgba(mix(l.color, [.30, .19, .15], .62)); g.fillRect(bx, by + bh * l.to / AGE, 7, Math.max(.6, bh * (l.from - l.to) / AGE)); }
       const ma = dig.p <= 0 ? 0 : maAt(dig.p), my = by + bh * ma / AGE; g.beginPath(); g.moveTo(bx - 3, my); g.lineTo(bx - 11, my - 5.5); g.lineTo(bx - 11, my + 5.5); g.closePath(); g.fillStyle = rgba(INK); g.fill();
       const i = clamp(Math.floor(dig.p), 0, LAYERS.length - 1); caption(dig.p < .12 ? 'You are here' : years(ma), dig.p < .12 ? 'The Holocene. Dig down to go back in time' : 'On a one-day clock of Earth, ' + clock(ma));
       if (i !== shownLayer) { shownLayer = i; time.panel(); }
     },
-    move(dx, dy, w, ht) { dig.p = clamp(dig.p - dy / (ht * .56 * dig.span), 0, LAYERS.length - .5); },
+    move(dx, dy, w, ht) { dig.p = clamp(dig.p - dy / (ht * .38 * dig.span), 0, LAYERS.length - .5); },
     zoom(f) { dig.span = clamp(dig.span * f, .45, 1.5); },
-    tap(x, y, w, ht) { const p = dig.p + (y - ht * .46) / (ht * .56 * dig.span); if (p > 0) digTo(Math.floor(clamp(p, 0, LAYERS.length - 1)) + .5); },
+    tap(x, y, w, ht) { const p = dig.p + (y - ht * .42) / (ht * .38 * dig.span); if (p > 0) digTo(Math.floor(clamp(p, 0, LAYERS.length - 1)) + .5); },
     reset() { dig.span = 1; digTo(.02); },
     panel() {
       const i = Math.max(0, shownLayer), l = LAYERS[i];

@@ -218,7 +218,6 @@ html[data-lull-scheme=dark] .plate img{filter:brightness(.87) saturate(.95)}
   .vis-switch{margin:12px auto}
 }
 
-/* A5 recall sheet on paper: first the prompts with room to write, then the same sheet with answers. */
 /* The full story: one quiet page, over the news. */
 .reader{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;overflow:auto;overscroll-behavior:contain;background:var(--obs-navy);color:var(--obs-text-2)}
 html:has(.reader[open]){overflow:hidden}
@@ -240,6 +239,7 @@ html:has(.reader[open]){overflow:hidden}
 .reader-foot .fine{margin:12px 0 20px;font-size:12.5px;color:var(--obs-peri)}
 .long-btn+.long-min{margin-left:-12px}
 .card-foot .long-btn{margin:8px 0}
+/* A5 recall sheet on paper: first the prompts with room to write, then the same sheet with answers. */
 @media print{
   @page{size:A5;margin:12mm}
   body.printing{background:#fff!important;padding:0!important}

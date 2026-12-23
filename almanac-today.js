@@ -58,7 +58,7 @@
       view: n => { const c = mixed(SCIENCE, n), el = c.cat === 'elements'; return { title: c.name, tag: el ? c.tag : '', sub: el ? 'Element ' + c.era : c.tag, text: c.idea, go: el || c.tag === 'Chemistry' ? station('chemistry', 'Chemistry') : c.cat === 'body' ? station('anatomy', 'Anatomy') : c.tag === 'Physics' ? station('physics', 'Physics') : c.tag === 'Biology' ? station('biology', 'Biology') : station('mathematics', 'Mathematics') }; } },
     { id: 'world', name: 'A place to see', on: true, more: true,
       view: n => { const w = at(WONDERS, n * 11); return { title: w[0], sub: w[4], text: firstSentences(w[14]), atlas: WONDERS.indexOf(w) }; },
-      quiz: n => { const w = at(WONDERS, n * 11); return asks('Where is ' + (/^(Great|Statue|Temple|Hanging|Colossus|Lighthouse|Mausoleum)/.test(w[0]) ? 'the ' : '') + w[0] + '?', w[4], WONDERS.map(x => x[4]), 'the place to see'); } },
+      quiz: n => { const w = at(WONDERS, n * 11), where = x => x[4]; if (where(w).includes(';')) return null; return asks('Where is ' + (/^(Great (?!Zimbabwe)|Statue|Temple|Hanging|Colossus|Lighthouse|Mausoleum)/.test(w[0]) ? 'the ' : '') + w[0] + '?', where(w), WONDERS.map(where).filter(x => !x.includes(';')), 'the place to see'); } },
     { id: 'arts', name: 'Art, music and film', on: true, more: true, view: n => mixed(ARTS, n) },
     { id: 'quote', name: 'Quote or poem', on: true, more: true,
       view: n => { if (n % 2 === 0) { const p = at(X.poems, n / 2); return { lines: p.lines, sub: p.who + ', ' + p.from }; } const q = at(X.quotes, (n - 1) / 2); return { lines: ['“' + q.text + '”'], sub: q.who + (q.where ? ', ' + q.where : '') }; },
@@ -250,7 +250,7 @@
   const chip = (name, on, set) => { const b = h('button', { type: 'button', class: 'pick', 'aria-pressed': String(on), text: name }); b.onclick = () => { const to = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(to)); set(to); saveHome(); }; return b; };
   function choose() {
     const d = $('#choose'), group = (title, kids) => h('section', null, h('h3', { text: title }), h('div', { class: 'picks' }, kids));
-    d.textContent = '';
+    d.textContent = ''; d.setAttribute('aria-label', 'Choose your cards');
     d.append(h('div', { class: 'sheet-head' }, h('h2', { text: 'Your Today page' }), h('button', { type: 'button', class: 'obs-btn solid', text: 'Done', onclick: () => d.close() })),
       group('Reading cards', CARDS.map(c => chip(c.name, isOn(c), v => { home.cards[c.id] = v; drawCards(); }))),
       group('News', TOPICS.map(([id, name]) => chip(name, topicOn(id), v => { home.topics[id] = v; drawNews(); note(); }))),
