@@ -159,6 +159,29 @@
   const reading = v => Array.isArray(v) ? v.join(' ') : (v || '');
 
   async function buildDay(editionId) {
+    if (globalThis.lullTodayLib?.buildDay) return globalThis.lullTodayLib.buildDay(editionId);
+    const dailyIndex = await getLocal('data/daily/index.json');
+    const dailyDays = (dailyIndex?.days || []).slice().sort((a, b) => (a.dateISO || '').localeCompare(b.dateISO || ''));
+    const dailyPick = editionId && String(editionId).startsWith('daily-') ? dailyDays.find(d => 'daily-' + d.dateISO === editionId) : (!editionId && dailyDays.length ? dailyDays[dailyDays.length - 1] : null);
+    if (dailyPick) {
+      const storyFile = await getLocal('data/daily/' + dailyPick.dateISO + '.json');
+      if (storyFile?.title) {
+        const fw = storyFile.frameworks || {};
+        const mixed = dailyDays.map(d => ({ id: 'daily-' + d.dateISO, dateISO: d.dateISO, kind: 'daily' }));
+        const focus = fw.prism?.focus;
+        const econName = PRISM[focus] || 'Adam Smith';
+        const w = fw.ethos?.weights || {}; const top = Object.keys(w).sort((a, b) => w[b] - w[a])[0];
+        return {
+          kind: 'daily', edition: 'daily-' + dailyPick.dateISO, no: '', date: storyFile.date || dailyPick.dateISO, dateISO: dailyPick.dateISO, lead: storyFile.title,
+          story: { id: 'daily-' + dailyPick.dateISO, title: storyFile.title, summary: storyFile.summary || '', reason: storyFile.reason || '', takeaway: storyFile.takeaway || '' },
+          hasFrameworks: true, frameworks: fw, source: storyFile.source || '', link: storyFile.link || '',
+          economist: { name: econName, why: reading(fw.prism?.positions?.[focus]) || fw.prism?.summary || '', lens: 'prism' },
+          thinkers: [{ name: ETHOS[top] || 'Aristotle', why: (ETHOS_LINE[top] || '') + ' ' + reading(fw.ethos?.positions?.[top]), lens: 'ethos' }],
+          politics: { name: 'Liberalism', why: fw.spectrum?.summary || '', lens: 'spectrum' },
+          thread: [], editions: mixed
+        };
+      }
+    }
     const [index, picksFile, desk] = await Promise.all([getJSON('data/cedent/index.json'), getLocal('today-picks.json'), getJSON('data/news/desk.json').catch(() => null)]);
     const editions = (index.editions || []).slice().sort((a, b) => (a.dateISO || '').localeCompare(b.dateISO || ''));
     const ed = editions.find(e => e.id === editionId) || editions[editions.length - 1];
@@ -204,11 +227,11 @@
       for (const [re, link] of X.links || []) { if (re.test(text) && !seen.has(link.title)) { seen.add(link.title); thread.push(link); } if (thread.length >= 3) break; }
     }
     const day = {
-      edition: ed.id, no: ed.no, date: ed.date, dateISO: ed.dateISO, lead: ed.lead,
+      kind: 'cedent', edition: ed.id, no: ed.no, date: ed.date, dateISO: ed.dateISO, lead: ed.lead,
       story: story ? { id: story.id, title: brief.title, summary: brief.summary, reason: brief.reason, takeaway: fw.prism?.takeaway || '' } : { id: '', title: brief.title || ed.lead, summary: brief.summary || '', reason: brief.reason || '', takeaway: '' },
       hasFrameworks: !!story, picked: !!picksFile?.editions?.[ed.id],
       economist, thinkers, politics, thread,
-      editions: editions.map(e => ({ id: e.id, no: e.no, dateISO: e.dateISO }))
+      editions: [...editions.map(e => ({ id: e.id, no: e.no, dateISO: e.dateISO, kind: 'cedent' })), ...dailyDays.map(d => ({ id: 'daily-' + d.dateISO, dateISO: d.dateISO, kind: 'daily' }))].sort((a, b) => (a.dateISO || '').localeCompare(b.dateISO || '') || (a.kind === 'daily' ? 1 : -1))
     };
     try { const days = JSON.parse(localStorage.getItem(DAYS_KEY) || '{}'); days[day.edition] = day; const keep = Object.keys(days).sort().slice(-14); localStorage.setItem(DAYS_KEY, JSON.stringify(Object.fromEntries(keep.map(k => [k, days[k]])))); } catch {}
     return day;
@@ -452,6 +475,27 @@
     box.append(ul, el('p', 'fine', 'From Wikipedia\'s On this day.'));
   }
 
+  function openTodayLenses(day) {
+    const names = ['spectrum', 'prism', 'ethos', 'signal', 'macro', 'geopol', 'game', 'behav'];
+    let at = 0;
+    const back = el('div', 'sheet-backdrop'); const panel = el('div', 'sheet');
+    const close = () => { back.remove(); panel.remove(); };
+    back.onclick = close;
+    const paint = () => {
+      const id = names[at], block = day.frameworks?.[id] || {};
+      panel.innerHTML = '';
+      const x = el('button', 'close', '×'); x.type = 'button'; x.onclick = close;
+      panel.append(x, el('p', 'kicker', 'Lens ' + (at + 1) + ' of 8'), el('h2', '', id[0].toUpperCase() + id.slice(1)));
+      if (block.summary) panel.append(el('p', '', block.summary));
+      for (const [key, text] of Object.entries(block.positions || {})) panel.append(el('p', '', key + ': ' + reading(text)));
+      const nav = el('p', 'hero-links');
+      const prev = el('button', 'link-btn', 'Previous'); prev.type = 'button'; prev.disabled = at <= 0; prev.onclick = () => { at--; paint(); };
+      const next = el('button', 'link-btn', at >= names.length - 1 ? 'Done' : 'Next lens'); next.type = 'button'; next.onclick = () => { if (at >= names.length - 1) close(); else { at++; paint(); } };
+      nav.append(prev, next); panel.append(nav);
+    };
+    paint(); document.body.append(back, panel); back.hidden = false; panel.hidden = false;
+  }
+
   function drawToday(day) {
     lastDay = day; const v = $('#view-today'); v.innerHTML = '';
     v.append(coachSlot());
@@ -466,10 +510,17 @@
 
     const hero = el('div', 'hero');
     const h = el('h1', 'hero-title'); h.id = 'today-title'; h.textContent = day.story?.title || 'Your daily check-in';
-    hero.append(el('p', 'kicker', day.offline ? 'Offline · the library still works' : 'Today\'s story'), h);
+    const stale = day.dateISO && Math.round((new Date(isoDay() + 'T12:00:00') - new Date(day.dateISO + 'T12:00:00')) / 864e5) > 2;
+    const kicker = day.offline ? 'Offline · the library still works' : day.kind === 'daily' ? ((stale ? 'From' : 'Today\'s story') + (day.date ? ' · ' + day.date : '')) : ((stale ? 'From' : 'Today\'s story') + (day.no ? ' · Cedent ' + day.no : ''));
+    hero.append(el('p', 'kicker', kicker), h);
     if (day.story?.summary) hero.append(el('p', 'hero-sum', day.story.summary));
     if (day.story?.reason) hero.append(el('p', 'hero-reason', day.story.reason));
-    if (day.edition) {
+    if (day.kind === 'daily' && day.link) {
+      const links = el('p', 'hero-links');
+      links.append(ext(day.link, 'Read the original' + (day.source ? ' · ' + day.source : '')));
+      if (day.hasFrameworks) { const b = el('button', 'link-btn', 'All eight lenses'); b.type = 'button'; b.onclick = () => openTodayLenses(day); links.append(b); }
+      hero.append(links, el('p', 'fine', 'Summary written by AI from the linked report.'));
+    } else if (day.edition) {
       const links = el('p', 'hero-links');
       links.append(ext(PAPER + '#news/cedent/' + encodeURIComponent(day.edition), 'Read Cedent ' + (day.no || '')));
       if (day.story?.id && day.hasFrameworks) links.append(ext(PAPER + '#news/frameworks/' + encodeURIComponent(day.story.id) + '/prism', 'All eight lenses'));
