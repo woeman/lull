@@ -2,7 +2,7 @@
   "id": "warning-lights",
   "intro": "Dashboard colours, red stop-now lights, the engine light, the charging light, and the safety lights for brakes, airbags and stability.",
   "theory": ["physics-3", "physics-5", "chemistry-3"],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "warning-lights-1",
@@ -19,7 +19,7 @@
           "facts": ["F2"]
         },
         {
-          "heading": "Amber can wait a little",
+          "heading": "Amber means check it soon",
           "text": "Amber, yellow or orange lights generally warn of a fault that needs prompt checking. RACV says red or flashing lights often mean an urgent problem.",
           "facts": ["F3"]
         },
@@ -137,7 +137,7 @@
           "ask": "Why is it dangerous to keep driving with low oil pressure?",
           "right": "Moving metal parts lose their protective oil film and can seize",
           "wrong": [
-            "The engine can overheat once the oil film is gone",
+            "The battery stops charging, because oil pressure drives the alternator",
             "Low oil pressure can lock the wheels under braking",
             "The oil light means the coolant is about to boil"
           ],
@@ -189,7 +189,7 @@
         },
         {
           "heading": "When a steady light still means stop",
-          "text": "Even a steady check engine light can come with trouble. RACV says if it appears with strange noises, smoke, loss of power or another warning light, pull over safely.",
+          "text": "Even a steady check engine light can come with trouble. RACV says if it appears with strange noises, smoke, loss of power or another warning light, pull over safely and call roadside assistance.",
           "facts": ["F24"]
         },
         {
@@ -281,7 +281,7 @@
         },
         {
           "heading": "High-voltage battery lights",
-          "text": "If a red high-voltage warning appears, stop safely. A shock can kill, even with the car off, so never touch orange cables. Have a qualified technician check the car.",
+          "text": "If a red high-voltage warning appears, stop safely, and get out if the handbook says so. A shock can kill, even with the car off, so never touch orange cables. Have a qualified technician check it.",
           "facts": ["F37"]
         }
       ],
@@ -363,7 +363,7 @@
         },
         {
           "heading": "The tyre-pressure light",
-          "text": "A steady tyre-pressure light means a tyre is under-inflated, which harms braking and can make the tyre fail. RACV says not all new cars have this system, and it cannot spot sudden road damage.",
+          "text": "A steady tyre-pressure light means a tyre is under-inflated, which harms braking and can make the tyre fail. The system cannot spot sudden road damage, so still check your tyres with a gauge every month.",
           "facts": ["F46", "F47"]
         }
       ],

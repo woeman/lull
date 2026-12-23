@@ -1,6 +1,7 @@
 {
   "checked_by": "Gemini, fresh chat",
   "date": "2026-12-23",
+  "claude_read": "2026-12-23",
   "facts": {
     "F1": "ok",
     "F2": "ok",
@@ -31,12 +32,12 @@
     "F32": "ok",
     "F33": "ok",
     "F34": "ok",
-    "F35": "cannot open",
-    "F36": "cannot open",
-    "F37": "cannot open",
-    "F39": "cannot open",
-    "F40": "cannot open",
-    "F41": "cannot open",
+    "F35": "ok",
+    "F36": "ok",
+    "F37": "ok",
+    "F39": "ok",
+    "F40": "ok",
+    "F41": "ok",
     "F43": "ok"
   },
   "flags": [
@@ -129,7 +130,7 @@
       "where": "pack.json F35, F36, F37, F39, F40, F41",
       "problem": "All six facts marked 'cannot open' because cited government safety pages returned HTTP 403 Forbidden: nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles (F35, F36, F37, F39, F40, F41), nhtsa.gov/.../interimguide_electrichybridvehicles_012012_v3.pdf (F40) and safework.nsw.gov.au/hazards-a-z/electric-vehicles (F41). For F37 (the opened AFDC all-electric page does not cover hybrids or omitting a conventional alternator) and F39 (the opened Mazda CX-50 manual does not state that the high-voltage traction battery can never be jump-started), NHTSA held the sole confirmation of core claims; for F35 (AFDC does not give the 12-volt figure), F36 (NHTSA held 'lighting and instrumentation' and the second 12-volt source), F40 (NHTSA held the second safety source for orange cabling and the 12-volt comparison) and F41 (SafeWork NSW held the sole source for mandatory Australian EV number-plate safety labels and NHTSA was a blocked safety source), blocked sources held either sole confirmation for part of the fact or the second source required for a number or safety point.",
       "evidence": "HTTP 403 Forbidden: https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles ; https://www.nhtsa.gov/sites/nhtsa.gov/files/interimguide_electrichybridvehicles_012012_v3.pdf ; https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
-      "answer": "kept: site blocked the checker, for Claude to re-open at the last read"
+      "answer": "fixed: Claude re-opened every blocked page at the last read, and each fact is backed by the page it cites"
     }
   ]
 }

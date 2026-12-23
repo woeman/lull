@@ -2,7 +2,7 @@
   "id": "overheating",
   "intro": "How to read overheating signs, how the cooling system works, what goes wrong, and why you stop and wait.",
   "theory": ["physics-3", "physics-7", "chemistry-6"],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "overheating-1",
@@ -102,7 +102,7 @@
         },
         {
           "heading": "Coolant is a poison to people",
-          "text": "Ethylene glycol, the usual antifreeze, can kill if swallowed. In Australia call 13 11 26 at once, and do not wait for symptoms. Keep coolant away from children.",
+          "text": "Ethylene glycol, the usual antifreeze, can kill if swallowed, so keep it away from children. In Australia call 13 11 26 at once, and do not wait for symptoms. If someone collapses, call Triple Zero (000).",
           "facts": ["F12"]
         },
         {
@@ -271,7 +271,7 @@
         },
         {
           "heading": "Steam and the cooling fan",
-          "text": "Do not open the bonnet while steam is escaping, because steam can seriously burn you. Keep the bonnet closed until the engine is cool, and keep clear of the fan.",
+          "text": "Do not open the bonnet while steam is escaping, because steam can seriously burn you. Keep hands and clothing clear of the fan, which can keep spinning even with the ignition off.",
           "facts": ["F31"]
         },
         {
@@ -343,7 +343,7 @@
         },
         {
           "heading": "Aluminium and iron grow differently",
-          "text": "Aluminium expands roughly twice as much as iron or steel. An alloy cylinder head on a cast-iron engine block can bend and stress the joint between them.",
+          "text": "Aluminium expands roughly twice as much as iron or steel. When an aluminium cylinder head, the metal top of the engine, sits on an iron block, heat can bend and stress the joint between them.",
           "facts": ["F36"]
         },
         {

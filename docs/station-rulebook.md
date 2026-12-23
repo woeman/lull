@@ -121,7 +121,7 @@ Nobody sets a status. `node tools/stations.mjs status` works it out from the fil
 ## The map
 
 <!-- map: built by node tools/stations.mjs build -->
-6 floors, 22 wings, 132 stations. 24 are in the app (✓). **L** means licensed work, **T** means "take it in" (see Safety).
+6 floors, 22 wings, 132 stations. 27 are in the app (✓). **L** means licensed work, **T** means "take it in" (see Safety).
 
 **Science**
 
@@ -143,7 +143,7 @@ Nobody sets a status. `node tools/stations.mjs status` works it out from the fil
 
 - How a house is built (`building-a-house`): The slab `slab` **L**, The frame `frame` **L**, The roof `roof` **L**, Plumbing `house-plumbing` **L**, Wiring `house-wiring` **L**, Finishing `finishing`
 - Home how-to (`home-how-to`): Changing a light bulb `light-bulbs`, A running toilet `running-toilet` **L**, Patching plasterboard `plasterboard`, A blocked drain `blocked-drain` **L**, Painting a room `painting`, Hand tools `hand-tools`
-- Car problems (`car-problems`): A car that won't start `wont-start`, Warning lights `warning-lights`, Brake noises `brake-noises` **T**, Overheating `overheating`, Tyres `tyres`, Servicing `servicing`
+- Car problems (`car-problems`): A car that won't start `wont-start` ✓, Warning lights `warning-lights` ✓, Brake noises `brake-noises` **T**, Overheating `overheating` ✓, Tyres `tyres`, Servicing `servicing`
 
 **Business**
 

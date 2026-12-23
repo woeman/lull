@@ -2,7 +2,7 @@
   "id": "wont-start",
   "intro": "Dashboard lights, a flat battery, fuel and spark, jump-start dangers, and the small 12-volt battery in hybrids and electric cars.",
   "theory": ["physics-3", "physics-5", "chemistry-3"],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "wont-start-1",
@@ -35,7 +35,7 @@
         },
         {
           "heading": "A brake light that stays on",
-          "text": "If the red brake light stays on, do not drive: the brakes could fail, so have it towed. If the airbag light stays on, airbags may not deploy in a crash; never tamper with them.",
+          "text": "If the red brake light stays on, do not drive: the brakes could fail, so have it towed. If the airbag light stays on, airbags may fail in a crash. Have a mechanic check it, and never tamper.",
           "facts": ["F7", "F8"]
         }
       ],
@@ -358,12 +358,12 @@
         },
         {
           "heading": "Orange cables can kill",
-          "text": "Orange cables carry high voltage. A shock can kill, even with the car switched off. Never touch those cables, the service plug or the traction pack. Have a trained electric-car technician deal with any fault.",
+          "text": "Orange cables carry high voltage, and a shock can kill even with the car off. Never touch them, the big battery or its service plug, a technician's disconnect plug. Leave any fault to a trained electric-car technician.",
           "facts": ["F40", "F41"]
         },
         {
           "heading": "When the car needs a flatbed",
-          "text": "Do not tow an electric or hybrid car with driven wheels rolling. The spinning motor can make current that causes heat and fire. Call roadside help for a flatbed tow.",
+          "text": "Do not tow an electric or hybrid car with its driven wheels rolling. The spinning motor can make current that causes heat and fire. Call roadside help for a flatbed, a truck that carries the whole car.",
           "facts": ["F43"]
         }
       ],

@@ -1,13 +1,14 @@
 {
   "checked_by": "Gemini, fresh chat",
   "date": "2026-12-23",
+  "claude_read": "2026-12-23",
   "facts": {
     "F1": "ok",
     "F2": "ok",
     "F3": "ok",
     "F4": "ok",
     "F6": "ok",
-    "F8": "cannot open",
+    "F8": "ok",
     "F10": "ok",
     "F11": "ok",
     "F12": "ok",
@@ -29,7 +30,7 @@
     "F32": "ok",
     "F33": "ok",
     "F34": "ok",
-    "F37": "cannot open",
+    "F37": "ok",
     "F38": "ok",
     "F39": "ok",
     "F40": "ok",
@@ -130,7 +131,7 @@
       "where": "pack.json F8, F37",
       "problem": "Both facts marked 'cannot open' because cited government pages returned HTTP 403 Forbidden: infrastructure-ni.gov.uk/articles/brakes-anti-lock-braking-and-electronic-control-system (F8) and safework.nsw.gov.au/hazards-a-z/electric-vehicles (F37). For F8, the blocked Northern Ireland Department for Infrastructure page was the sole source for stability-control (ESC) warning lamps failing to illuminate at start-up (used in warning-lights-1 step 6) and the second source for ABS lamps failing to illuminate; for F37, the blocked SafeWork NSW page was the second Australian safety-regulator source for high-voltage contact and shock risks and left arc-flash confirmed by only one opened source (WorkSafe Victoria).",
       "evidence": "HTTP 403 Forbidden: https://www.infrastructure-ni.gov.uk/articles/brakes-anti-lock-braking-and-electronic-control-system ; https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
-      "answer": "kept: site blocked the checker, for Claude to re-open at the last read"
+      "answer": "fixed: Claude re-opened every blocked page at the last read, and each fact is backed by the page it cites"
     }
   ]
 }
