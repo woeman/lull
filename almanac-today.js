@@ -38,20 +38,17 @@
   const mixed = (lists, n) => at(at(lists, n), Math.floor(n / lists.length));
   const WONDERS = globalThis.lullWonders?.wonders || [];
   const wonderSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  // Stage 1 style test for Petra; ?wonder=petra shows Petra (optional &style=a|b|c picks a style).
-  const WONDER_STYLE_TEST = {
-    a: { file: 'assets/wonders/style-test/petra-a.webp', paper: true, alt: 'Petra’s carved rose-sandstone Treasury seen from the shadowed end of the narrow Siq gorge, with two tiny travellers on the canyon floor.' },
-    b: { file: 'assets/wonders/style-test/petra-b.webp', alt: 'Petra’s rose-red Treasury glowing in late-afternoon sunlight beyond the dark walls of the Siq gorge, with two tiny travellers casting long shadows.' },
-    c: { file: 'assets/wonders/style-test/petra-c.webp', alt: 'Petra’s carved Treasury lit by lanterns at the end of the moonlit blue walls of the Siq gorge under a starry night sky.' }
+  // Gouache illustrations live in assets/wonders/<slug>.webp; only today's wonder image is loaded.
+  const WONDER_ART = {
+    'petra': 'Petra’s carved Treasury lit by lanterns at the end of the moonlit blue walls of the Siq gorge under a starry night sky.',
+    'great-pyramid-of-giza': 'The Great Pyramid of Giza rising in weathered limestone blocks at rose-gold first light, with two smaller pyramids across the desert plateau and two camels along a dune.',
+    'hanging-gardens-of-babylon': 'Stepped Babylonian terraces of vaulted brick, cobalt tilework, palms, vines and falling water glowing by torchlight beside the Euphrates under a crescent moon.',
+    'temple-of-artemis-at-ephesus': 'A monumental white marble Ionic temple surrounded by double rows of tall fluted columns and glowing bronze braziers under a deep-blue Anatolian twilight sky.',
+    'statue-of-zeus-at-olympia': 'The colossal seated ivory-and-gold statue of Zeus holding winged Nike and an eagle-topped sceptre inside the shadowed Doric temple at Olympia, reflected in a dark oil basin.'
   };
-  const wonderParams = new URLSearchParams(location.search);
-  const rawWonder = (wonderParams.get('wonder') || '').trim().toLowerCase();
-  const rawStyle = (wonderParams.get('style') || '').trim().toLowerCase();
-  const styleMatch = rawWonder.match(/^petra-([abc])$/);
-  const wonderStyle = WONDER_STYLE_TEST[rawStyle] ? rawStyle : (styleMatch ? styleMatch[1] : 'a');
-  const wantedWonder = styleMatch ? 'petra' : rawWonder;
+  const wantedWonder = (new URLSearchParams(location.search).get('wonder') || '').trim().toLowerCase();
   const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
-  const wonderArt = w => wonderSlug(w[0]) === 'petra' ? WONDER_STYLE_TEST[wonderStyle] : null;
+  const wonderArt = w => { const slug = wonderSlug(w[0]), alt = WONDER_ART[slug]; return alt ? { file: 'assets/wonders/' + slug + '.webp', alt } : null; };
   const pickWonder = (n, offset) => forcedWonder >= 0 ? at(WONDERS, forcedWonder + offset * 11) : at(WONDERS, n * 11);
   const firstSentences = (text, max = 170) => { let out = ''; for (const s of text.match(/[^]*?[.!?]+["”’]?(?=\s|$)\s*/g) || [text]) { if (out && (out + s).length > max) break; out += s; } return out.trim(); };
   const asks = (q, a, wrong, from) => ({ q, a, wrong: H.shuffle([...new Set(wrong.filter(w => w && w !== a))]).slice(0, 3), from });
@@ -238,7 +235,7 @@
     else {
       if (v.art?.file) {
         const img = h('img', { src: v.art.file, alt: v.art.alt || '', width: 1200, height: 900, loading: 'lazy', decoding: 'async' });
-        const fig = h('figure', { class: 'wonder-art' + (v.art.paper ? ' is-paper' : '') }, img, v.lost ? h('figcaption', { class: 'wonder-note', text: 'As it may have looked' }) : null);
+        const fig = h('figure', { class: 'wonder-art' }, img, v.lost ? h('figcaption', { class: 'wonder-note', text: 'As it may have looked' }) : null);
         img.addEventListener('error', () => fig.remove());
         box.append(fig);
       }
