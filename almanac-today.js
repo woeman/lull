@@ -282,7 +282,6 @@
     const count = +s.long.words || parts.reduce((n, p) => n + p.text.split(/\s+/).length, 0);
     return { parts, sources: (s.long.sources || []).filter(x => x?.name || x?.link), minutes: Math.max(1, Math.round(count / 200)) };
   }
-  let longStep = false;   // true while the phone's back button should close the story
   function openLong(s, long) {
     const d = $('#reader'), back = () => h('button', { type: 'button', class: 'obs-btn', text: 'Back to the news', onclick: () => d.close() });
     const when = new Date((day?.dateISO || TODAY) + 'T12:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'long' });
@@ -294,11 +293,11 @@
           long.sources.length ? h('ul', null, long.sources.map(x => h('li', null, /^https?:/.test(x.link || '') ? ext(x.link, x.name || x.link) : x.name))) : null,
           h('p', { class: 'fine', text: 'Written by AI from the reports listed here.' }), back())));
     d.showModal(); d.scrollTop = 0;
-    try { history.pushState({ reader: true }, ''); longStep = true; } catch { longStep = false; }
+    // One step in the history, so the phone's back button closes the story instead of leaving Lull.
+    if (self === top && !history.state?.reader) history.pushState({ reader: true }, '');
   }
   // The page behind never moves, so closing lands on the same spot.
-  $('#reader').addEventListener('close', () => { if (longStep) { longStep = false; history.back(); } });
-  addEventListener('popstate', () => { if (longStep) { longStep = false; $('#reader').close(); } });
+  addEventListener('popstate', () => { if ($('#reader').open) $('#reader').close(); });
 
   // ---------- Loading ----------
   async function loadDay(id) {
