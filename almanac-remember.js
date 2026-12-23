@@ -18,7 +18,7 @@
   const LISTS = [
     { id: 'elements', name: 'Elements', on: true, all: () => cards('elements').map(c => ({ k: c.id, q: 'Element ' + c.era + ', name and symbol', a: c.name + ', ' + c.tag, lib: c.id })) },
     { id: 'capitals', name: 'Capitals', on: true, all: () => (A.decks.capitals?.cards || []).map(c => ({ k: 'cap-' + c[0], q: 'The capital of ' + c[0], a: c[1] })) },
-    { id: 'body', name: 'Bones and organs', on: true, all: () => cards('body').map(c => ({ k: c.id, q: c.name + ': the job in the body', a: c.idea, lib: c.id })) },
+    { id: 'body', name: 'Bones and organs', on: true, all: () => cards('body').map(c => ({ k: c.id, q: c.name + (c.tag === 'Bone' ? ': which bone is it?' : ': what does it do?'), a: c.idea, lib: c.id })) },
     { id: 'philosophers', name: 'Philosophers', on: true, all: () => cards('thinkers').map(idea) },
     { id: 'stars', name: 'Constellations', on: true, all: () => Object.entries(globalThis.lullAstronomyData?.cons || {}).filter(([, c]) => c[5] === 1 && c[0] !== c[2]).map(([id, c]) => ({ k: 'con-' + id, q: 'What the constellation ' + c[0] + ' stands for', a: c[2] })) },
     { id: 'languages', name: 'Languages', all: () => X.langWords.flatMap(w => X.languages.filter(l => w[l.id]).map(l => ({ k: 'say-' + w.en + '-' + l.id, q: '“' + w.en + '” in ' + l.name, a: w[l.id].join(', ') }))) },

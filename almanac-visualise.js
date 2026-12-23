@@ -289,10 +289,10 @@ float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*
         const p = pAt(ma), i = Math.floor(p), yy = y(p); if (yy < -30 || yy > ht + 30) continue;
         const pts = q => { g.beginPath(); for (let x = 0; x <= w + step; x += step) { const e = edge(i, x) * (1 - (p - i)) + edge(i + 1, x) * (p - i); x ? g.lineTo(x, yy + e + q) : g.moveTo(x, yy + e + q); } };
         const heat = reduce ? .8 : .7 + .3 * Math.sin(t * 1.6 + ma); pts(0); g.strokeStyle = 'rgba(255,120,60,' + (.22 * heat).toFixed(3) + ')'; g.lineWidth = 12; g.stroke(); g.strokeStyle = 'rgba(255,170,100,' + (.9 * heat).toFixed(3) + ')'; g.lineWidth = 2; g.stroke();
-        g.textAlign = 'right'; g.font = font(11.5, 'sans', 600); g.fillStyle = 'rgba(255,206,164,.95)'; g.fillText('Mass extinction, ' + num.format(ma) + ' million years ago', w - 46, yy + edge(i, w * .7) * (1 - (p - i)) + edge(i + 1, w * .7) * (p - i) - 10);
+        g.textAlign = 'left'; g.font = font(11.5, 'sans', 600); g.fillStyle = 'rgba(255,206,164,.95)'; g.fillText('Mass extinction, ' + num.format(ma) + ' million years ago', clamp(w * .06, 18, 60) + 2, yy + edge(i, w * .2) * (1 - (p - i)) + edge(i + 1, w * .2) * (p - i) - 11);
       }
       // Down the side: all of Earth's history drawn to scale, and where you are in it.
-      const bx = w - 24, by = ht * .1, bh = ht * .62; for (const l of LAYERS) { g.fillStyle = rgba(mix(l.color, [.30, .19, .15], .62)); g.fillRect(bx, by + bh * l.to / AGE, 7, Math.max(.6, bh * (l.from - l.to) / AGE)); }
+      const bx = w - 24, by = ht * .08, bh = ht * .56; for (const l of LAYERS) { g.fillStyle = rgba(mix(l.color, [.30, .19, .15], .62)); g.fillRect(bx, by + bh * l.to / AGE, 7, Math.max(.6, bh * (l.from - l.to) / AGE)); }
       const ma = dig.p <= 0 ? 0 : maAt(dig.p), my = by + bh * ma / AGE; g.beginPath(); g.moveTo(bx - 3, my); g.lineTo(bx - 11, my - 5.5); g.lineTo(bx - 11, my + 5.5); g.closePath(); g.fillStyle = rgba(INK); g.fill();
       const i = clamp(Math.floor(dig.p), 0, LAYERS.length - 1); caption(dig.p < .12 ? 'You are here' : years(ma), dig.p < .12 ? 'The Holocene. Dig down to go back in time' : 'On a one-day clock of Earth, ' + clock(ma));
       if (i !== shownLayer) { shownLayer = i; time.panel(); }
