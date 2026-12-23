@@ -92,7 +92,9 @@ export const FRAMEWORKS = [
 
 const PRISM_FOCUS = ['Smith', 'Marx', 'Keynes', 'Hayek', 'Friedman', 'North', 'Buchanan'];
 const ETHOS_KEYS = ['Duties', 'Consequences', 'Virtues'];
-const BLOCKED = /suicide|self-harm|sexual (assault|violence|abuse)|rape|molest|paedophil|pedophil|child (abuse|sex|porn)|harm to children|celebrity gossip|who is dating/i;
+const BLOCKED = /suicide|self-harm|took (?:his|her|their) own life|sexual (assault|violence|abuse)|rape|molest|paedophil|pedophil|child (abuse|sex|porn)|harm to children|celebrity gossip|who is dating/i;
+const SOURCE_WEEKDAYS = [['Monday', 'Mon'], ['Tuesday', 'Tue'], ['Wednesday', 'Wed'], ['Thursday', 'Thu'], ['Friday', 'Fri'], ['Saturday', 'Sat'], ['Sunday', 'Sun']];
+const weekdayMissingFromSource = (text, source) => SOURCE_WEEKDAYS.some(([full, abbr]) => new RegExp('\\b' + full + '\\b', 'i').test(text || '') && !new RegExp('\\b(?:' + full + '|' + abbr + ')\\b', 'i').test(source || ''));
 const SAD = /\b(died|dies|dead|death|deaths|killed|killing|fatal|fatality|injured|injury|injuries|lost their homes?|homes? destroyed|homeless)\b/i;
 const UA = 'LullDailyNews/1.0 (+https://woeman.github.io/lull/)';
 const LENS_BY_NAME = Object.fromEntries(FRAMEWORKS.flatMap(f => [[f.id, f], [f.name.toLowerCase(), f], [f.name, f]]));
@@ -381,6 +383,7 @@ export function checkStory(story, item, opts = {}) {
   if (!mentionsName(story.summary, names)) errors.push('summary must name a person, place or organisation from the source');
   if (!WHEN.test(story.summary)) errors.push('summary must say when');
   if (weekdayClash(story.summary) || weekdayClash(story.title)) errors.push('summary names a weekday that does not match the date');
+  if (weekdayMissingFromSource(story.summary, item?.text || '')) errors.push('summary names a weekday that is not in the source');
   if (story.why && !whySupported(story.why, item?.text || '')) errors.push('why line is not supported by the source');
   const fw = story.frameworks || {};
   const lensesReady = FRAMEWORKS.every(lens => fw[lens.id]);
@@ -1105,12 +1108,23 @@ export async function runDailyNews(opts = {}) {
   for (const [i, story] of (existing?.stories || []).entries()) {
     if (!shortDone(story)) continue;
     // Keep the saved order. Rank is not a required field, so a later run must not reshuffle the lead.
-    savedStories.push({ ...story, rank: Number(story.rank) || (story.lead ? 1 : i + 2) });
     const feed = items.find(item => item.link === story.link);
+    let sourceText = '';
     try {
       const page = await readArticle(story.link, fetchImpl);
-      if (page.ok) sources[story.link] = [story.title, feed?.body, page.text].filter(Boolean).join('\n');
+      if (page.ok) sourceText = [story.title, feed?.body, page.text].filter(Boolean).join('\n');
     } catch {}
+    const written = [story.title, story.summary, story.why].join(' ');
+    if (BLOCKED.test(written) || BLOCKED.test(sourceText)) {
+      log.error(story.id + ' was dropped because the story or its source is a blocked subject.');
+      continue;
+    }
+    if (sourceText && weekdayMissingFromSource(story.summary, sourceText)) {
+      log.error(story.id + ' was dropped because the summary names a weekday that is not in the source.');
+      continue;
+    }
+    savedStories.push({ ...story, rank: Number(story.rank) || (story.lead ? 1 : i + 2) });
+    if (sourceText) sources[story.link] = sourceText;
   }
 
   const missingNow = () => {
@@ -1250,6 +1264,7 @@ export async function runDailyNews(opts = {}) {
         if (usedEvents.some(ev => sameEvent(ev, { title: candidate.title, link: candidate.link, event: pick?.event }))) continue;
         const page = await readArticle(candidate.link, fetchImpl);
         if (!page.ok) { log.error('Skipping ' + candidate.link + ': ' + page.reason); continue; }
+        if (BLOCKED.test(page.text)) { log.error('Skipping ' + candidate.link + ': blocked subject'); continue; }
         found = { topic, pick, item: { ...candidate, text: [candidate.title, candidate.body, page.text].join('\n') } };
         break;
       }
