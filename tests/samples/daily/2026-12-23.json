@@ -319,6 +319,57 @@
     "alt": "Engraving: a ute piled high with boxes in a suburban street.",
     "width": 1080,
     "height": 608
+   },
+   "long": {
+    "paragraphs": [
+     {
+      "heading": "",
+      "text": "In February 2014 somebody pinched a mango from Bowen, in north Queensland. It made news on the other side of the world, because the mango was ten metres tall and had stood by the town for twelve years. There was CCTV footage. There was talk of a ransom. The thief turned out to be Nando’s, a chicken chain, doing it for the publicity."
+     },
+     {
+      "heading": "",
+      "text": "So Queensland has a history of misplacing mangoes. For about ten years it has also been missing a bigger prize, the title of Australia’s top mango grower, which slipped over the border to the Northern Territory and made itself comfortable. Now it’s back."
+     },
+     {
+      "heading": "A thumping, in trays",
+      "text": "The Australian Mango Industry Association expects Queensland to pick 4.35 million trays this season, about 59 per cent of the national crop. The Territory is heading for about 2.9 million. In the summer of 2019–20 it managed more than 5.5 million, so this is less a photo finish than a champion falling down the stairs. One caution before anyone engraves the trophy: this is a forecast, it usually covers 75 to 85 per cent of the crop, and plenty of Queensland’s fruit is still on the tree."
+     },
+     {
+      "heading": "Rain, then rot",
+      "text": "Darwin’s wet season arrived very late, then overdid it. The crop that followed is one of the smallest in years. Behind the weather lurks something worse. Mango twig tip dieback is a fungal disease that creeps in through young shoots, thins the canopy and robs the tree of flowers, and a mango tree without flowers is just shade. By June, reports put the number of trees bulldozed at 30,000 to 40,000."
+     },
+     {
+      "heading": "",
+      "text": "The fungus seems especially fond of the Kensington Pride, the very variety Bowen’s stolen giant was built to honour. Trevor Dunmall, who runs the growers’ association, said the sight of the sick trees “would make you cry”. There is no single cure yet. Researchers are sampling the air above the orchards, using automated microscopes and AI to catch the spores in transit."
+     },
+     {
+      "heading": "The trouble with winning",
+      "text": "Queensland, meanwhile, is having a lovely time. Mareeba and Dimbulah are well up on last year, and some growers near Rockhampton say they’ve never had a better season. Their reward for all that fruit is cheaper fruit. Up to half a million trays went to market in the week before Christmas, and prices slid while the growers’ own costs climbed. Dunmall’s line in the sand is $2 a mango. At that price, he says, it’s too low."
+     },
+     {
+      "heading": "",
+      "text": "It’s one of farming’s older jokes. In a bad year you have nothing to sell. In a good year you have plenty, and so does everyone else. The only clean winner is whoever is standing over the sink this week with juice running down both wrists."
+     }
+    ],
+    "sources": [
+     {
+      "name": "ABC News, 23 December 2026: Queensland reclaims the mango crown",
+      "link": "https://www.abc.net.au/news/2026-12-23/queensland-reclaims-mango-crown-producing-more-fruit-than-nt/107529068"
+     },
+     {
+      "name": "FreshPlaza, 3 June 2026: up to 40,000 mango trees removed",
+      "link": "https://www.freshplaza.com/north-america/article/9843509/up-to-40-000-mango-trees-removed-in-australia-due-to-fungal-disease/"
+     },
+     {
+      "name": "NT Department of Agriculture, 5 March 2026: the dieback project",
+      "link": "https://daf.nt.gov.au/news/2026/progress-on-the-mango-twig-tip-dieback-mttd-project"
+     },
+     {
+      "name": "NPR, 25 February 2014: the missing mango mystery, solved",
+      "link": "https://www.npr.org/sections/thetwo-way/2014/02/25/282396768/missing-mango-mystery-solved-here-are-the-juicy-details"
+     }
+    ],
+    "words": 449
    }
   },
   {
@@ -341,6 +392,25 @@
     "alt": "Engraving: a small figure at the entrance of a vast maze of filing cabinets.",
     "width": 1080,
     "height": 608
+   },
+   "long": {
+    "paragraphs": [
+     {
+      "heading": "",
+      "text": "This is a placeholder. On a real morning the full story goes here, in the same voice as the mango one, at about 300 to 450 words."
+     },
+     {
+      "heading": "A small heading",
+      "text": "A real one would carry on in short sections like this, then list every report it was written from."
+     }
+    ],
+    "sources": [
+     {
+      "name": "Sample, not a real report",
+      "link": ""
+     }
+    ],
+    "words": 46
    }
   },
   {
@@ -363,6 +433,25 @@
     "alt": "Engraving: a robot writing in a ledger by lamplight.",
     "width": 1080,
     "height": 608
+   },
+   "long": {
+    "paragraphs": [
+     {
+      "heading": "",
+      "text": "This is a placeholder. On a real morning the full story goes here, in the same voice as the mango one, at about 300 to 450 words."
+     },
+     {
+      "heading": "A small heading",
+      "text": "A real one would carry on in short sections like this, then list every report it was written from."
+     }
+    ],
+    "sources": [
+     {
+      "name": "Sample, not a real report",
+      "link": ""
+     }
+    ],
+    "words": 46
    }
   },
   {
@@ -385,6 +474,25 @@
     "alt": "Engraving: a man in a top hat holds a broken umbrella against a storm on the seafront.",
     "width": 1280,
     "height": 720
+   },
+   "long": {
+    "paragraphs": [
+     {
+      "heading": "",
+      "text": "This is a placeholder. On a real morning the full story goes here, in the same voice as the mango one, at about 300 to 450 words."
+     },
+     {
+      "heading": "A small heading",
+      "text": "A real one would carry on in short sections like this, then list every report it was written from."
+     }
+    ],
+    "sources": [
+     {
+      "name": "Sample, not a real report",
+      "link": ""
+     }
+    ],
+    "words": 46
    }
   }
  ],

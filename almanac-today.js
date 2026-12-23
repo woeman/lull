@@ -98,7 +98,8 @@
     return h('aside', { class: 'news-lens' }, h('span', { class: 'obs-kicker', text: 'The lens that matters' + (sp.position ? ': ' + lensName(sp.lens) : '') }), h('h4', { text: WHO[sp.position] || sp.position || lensName(sp.lens) }), h('p', { text: words(sp.text) }), sp.fits ? h('p', { class: 'small', text: sp.fits }) : null);
   }
   function storyFoot(s) {
-    const foot = h('div', { class: 'card-foot' });
+    const foot = h('div', { class: 'card-foot' }), long = longRead(s);
+    if (long) foot.append(h('button', { type: 'button', class: 'obs-btn long-btn', onclick: () => openLong(s, long), text: 'Read the full story' }), h('span', { class: 'small long-min', text: long.minutes + ' min' }));
     if (s.frameworks && LENSES.some(([id]) => s.frameworks[id])) foot.append(h('button', { type: 'button', class: 'news-lenses', onclick: () => openLenses(s), text: 'All eight lenses' }));
     if (/^https?:/.test(s.link || '')) foot.append(ext(s.link, s.source || 'Read the report', 'go'));
     else if (day.kind === 'cedent' && L?.PAPER) foot.append(ext(L.PAPER + '#news/cedent/' + encodeURIComponent(day.edition), 'Read Cedent ' + (day.no || ''), 'go'));
@@ -273,6 +274,31 @@
     d.scrollTop = 0;
   }
   $('#lenses').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+  // ---------- The full story ----------
+  // Most mornings the short version is enough. This is the magazine version, for whoever wants it.
+  function longRead(s) {
+    const parts = (s.long?.paragraphs || []).filter(p => p?.text); if (!parts.length) return null;
+    const count = +s.long.words || parts.reduce((n, p) => n + p.text.split(/\s+/).length, 0);
+    return { parts, sources: (s.long.sources || []).filter(x => x?.name || x?.link), minutes: Math.max(1, Math.round(count / 200)) };
+  }
+  let longStep = false;   // true while the phone's back button should close the story
+  function openLong(s, long) {
+    const d = $('#reader'), back = () => h('button', { type: 'button', class: 'obs-btn', text: 'Back to the news', onclick: () => d.close() });
+    const when = new Date((day?.dateISO || TODAY) + 'T12:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+    d.setAttribute('aria-label', s.title);
+    d.replaceChildren(h('div', { class: 'reader-bar' }, back(), h('span', { class: 'small', text: long.minutes + ' min read' })),
+      h('article', { class: 'reader-page' }, h('span', { class: 'obs-kicker', text: topicName(s) + ', ' + when }), h('h2', { text: s.title }), plate(s.art, true),
+        h('div', { class: 'reader-text' }, long.parts.map(p => [p.heading ? h('h3', { text: p.heading }) : null, h('p', { text: p.text })]).flat()),
+        h('footer', { class: 'reader-foot' }, long.sources.length ? h('h3', { text: 'Where it comes from' }) : null,
+          long.sources.length ? h('ul', null, long.sources.map(x => h('li', null, /^https?:/.test(x.link || '') ? ext(x.link, x.name || x.link) : x.name))) : null,
+          h('p', { class: 'fine', text: 'Written by AI from the reports listed here.' }), back())));
+    d.showModal(); d.scrollTop = 0;
+    try { history.pushState({ reader: true }, ''); longStep = true; } catch { longStep = false; }
+  }
+  // The page behind never moves, so closing lands on the same spot.
+  $('#reader').addEventListener('close', () => { if (longStep) { longStep = false; history.back(); } });
+  addEventListener('popstate', () => { if (longStep) { longStep = false; $('#reader').close(); } });
 
   // ---------- Loading ----------
   async function loadDay(id) {
