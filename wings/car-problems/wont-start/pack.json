@@ -1,0 +1,1246 @@
+{
+  "station": "wont-start",
+  "wing": "car-problems",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Turn the key and nothing: what each dash light and sound tells you",
+      "idea": "Dashboard lights run a brief self-check at startup, colours show urgency, and silence, clicking or cranking narrow down why a car will not start—while brake, steering and airbag warnings always end at taking the car in.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
+    },
+    {
+      "n": 2,
+      "title": "Click, click, click: a flat battery, what a battery does, and why cold and age kill it",
+      "idea": "A 12-volt lead-acid car battery uses a reversible chemical reaction to supply a heavy starting burst to the starter motor, but age, heat, sulphation, short trips and cold weather rob it of the current it needs.",
+      "facts": ["F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18"]
+    },
+    {
+      "n": 3,
+      "title": "It cranks but won't fire: fuel, spark and the immobiliser",
+      "idea": "When the starter spins the engine strongly without it catching, the battery and starter are doing their job, so something is stopping fuel delivery, ignition or the electronic immobiliser from letting the engine fire.",
+      "facts": ["F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26"]
+    },
+    {
+      "n": 4,
+      "title": "Jump starting: how it works, and the safety rules official sources give",
+      "idea": "Jump starting links two 12-volt batteries in parallel to supply starting current, but corrosive acid, explosive hydrogen gas and sensitive car computers mean official sources set strict safety rules—and advise calling roadside help if unsure.",
+      "facts": ["F27", "F28", "F29", "F30", "F31", "F32", "F33", "F34"]
+    },
+    {
+      "n": 5,
+      "title": "Hybrids and electric cars: the small 12 volt battery, and when to call for roadside help",
+      "idea": "Hybrids and electric cars still depend on a small 12-volt auxiliary battery to wake up their computers, while orange-cabled high-voltage parts belong strictly to qualified technicians—so faults and towing need trained roadside help.",
+      "facts": ["F35", "F36", "F37", "F38", "F39", "F40", "F41", "F42", "F43"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "When you turn the ignition on, most warning symbols on the instrument cluster (the panel of gauges and lights behind the steering wheel) light up briefly as a self-check and turn off a few seconds later or when the engine starts; if no dashboard lights work at all, there is likely a flat battery or wider electrical fault.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Most dashboard lights briefly illuminate during startup as part of the vehicle's self-check system. They should switch off after a few seconds."
+        },
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If none of your car dashboard lights are working, then it's likely a larger electrical fault."
+        },
+        {
+          "title": "2018 Mazda6 Owner's Manual: Warning Indication/Warning Lights",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2018/mazda6/contents/05021015.html",
+          "words": "turns on when the ignition is switched on for an operation check, and turns off a few seconds later"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Dashboard warning lights generally follow a colour code: red or flashing lights warn of an urgent or serious problem, amber or orange lights signal a fault that needs checking soon, and green or blue lights show a system is operating normally.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Red or flashing warning lights - usually indicate urgent or serious issues. Amber or orange lights - typically mean a fault needs checking soon."
+        },
+        {
+          "title": "What do the warning lights on my car dashboard mean?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-do-my-dashboard-warning-lights-mean",
+          "words": "A red warning light generally indicates a serious issue with your car. You should act quickly if your dashboard warning light is red"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "A healthy car can stay completely silent when you try to start it because built-in safety switches block the starter motor (the electric motor that turns the engine over): an automatic car will not operate the starter unless the gear selector is in Park (P) or Neutral (N) with the brake pedal pressed, and a manual car will not operate it unless the clutch pedal is pressed firmly.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2021 MX-5 Owner's Manual: Starting the Engine",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2021/mx-5/contents/05010200.html",
+          "words": "The starter will not operate if the selector lever is not in P or N and the brake pedal is not depressed sufficiently."
+        },
+        {
+          "title": "Mazda3 Owner's Manual: Starting the Engine",
+          "publisher": "Mazda",
+          "url": "https://owners-manual.mazda.com/gen/en/mazda3/mazda3_8hc8ee19b/contents/05010203.html",
+          "words": "The starter will not operate if the clutch pedal is not depressed sufficiently."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "A steering wheel lock (an anti-theft lock that holds the steering wheel when the ignition is off) can also stop a car from starting; in push-button cars, a flashing green start-button light and beep can alert the driver that the steering wheel is still locked.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2017 CX-5 Owner's Manual: Push Button Start Positions",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2017/cx5/contents/05010101.html",
+          "words": "push button start indicator light (green) is flashing and the beep sound is heard, this indicates that the steering wheel is not unlocked."
+        },
+        {
+          "title": "What do the warning lights on my car dashboard mean?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-do-my-dashboard-warning-lights-mean",
+          "words": "Press clutch pedal Press brake pedal Steering lock warning"
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "The sound when you turn the key helps narrow down the cause: silence, dim lights and a weak horn point to a flat battery, loose connections or a failed starter motor; rapid clicking points to a weak battery; and strong cranking (the starter spinning the engine normally) without firing means the battery and starter are working.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "7 signs of car trouble and how to spot them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/7-signs-of-car-trouble",
+          "words": "The battery may be a suspect if it is old, has loose connections or if the cranking and dashboard lighting are weak."
+        },
+        {
+          "title": "Why does my vehicle not want to start?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/faq/cm_autoservicing_why-does-my-vehicle-not-want-to-start",
+          "words": "There could be several reasons why your vehicle does not want to start, including a failed starter motor, a flat battery, a faulty alternator"
+        },
+        {
+          "title": "Warning Signs You Need Your Car Battery Tested",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/roadside-assistance/car-batteries/warning-signs-you-need-your-car-battery-tested",
+          "words": "Slow starting, dim lights, clicking sounds and a dashboard battery light are the main signs a car battery is failing."
+        },
+        {
+          "title": "2024 CX-90 Owner's Manual: Taking Action with Depleted Lead-acid Battery",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2024/cx-90/contents/68050100.html",
+          "words": "The horn sound is weak or it does not sound. The brightness of the lights is extremely low."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "The battery warning light on the dashboard usually signals a fault in the car's charging system rather than just the battery itself—such as a failing alternator (the generator that charges the battery while driving), loose wiring, a broken drive belt or a damaged battery—meaning the car may soon lose power and not restart.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Despite the name, this light can point to issues with the vehicle's charging system rather than the battery itself."
+        },
+        {
+          "title": "Help Centre – Battery Services",
+          "publisher": "RAA",
+          "url": "https://www.raa.com.au/help-centre/motoring-services-support/battery-services",
+          "words": "When the battery light comes on, it's usually due to the electrical system in the car. An RAA Patrol can inspect your battery"
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "If the red brake warning light stays on after the handbrake is fully released, do not drive—it can warn of low brake fluid or a braking-system fault where the brakes could fail, so stop safely and take the car in to a qualified mechanic immediately.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If the light remains on after releasing the handbrake, have the braking system checked immediately - even if your brakes seem to be working fine."
+        },
+        {
+          "title": "2026 CX-70 PHEV Owner's Manual: Brake System Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2026/cx-70-phev/contents/2576836107.html",
+          "words": "Driving with the brake system warning light illuminated is dangerous. It indicates that your brakes may not work at all"
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "If the airbag warning light (for the Supplemental Restraint System, which controls airbags and seatbelt pretensioners) stays on or flashes, the airbags may not deploy in a crash; never tamper with or try to service airbag parts yourself—take the car in to a qualified dealer or mechanic immediately.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If this light stays on, there may be a fault with the airbag or seatbelt pretensioner system. In a crash, airbags may not deploy correctly."
+        },
+        {
+          "title": "2025 CX-50 HEV Owner's Manual: Air Bag/Seat Belt Pretensioner System Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-50-hev/contents/68142100.html",
+          "words": "Self-servicing or tampering with the systems is dangerous. An air bag/pretensioner could accidentally activate or become disabled causing serious injury or death."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "If the power steering warning light stays on, the hydraulic or electric assistance that makes turning the steering wheel easy has a fault and steering may feel heavy or uneven; pull over safely and take the car in to a qualified mechanic or dealer for inspection.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2020 CX-30 Owner's Manual: Power Steering Malfunction Indication/Indicator Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2020/cx-30/contents/08070310.html",
+          "words": "the steering wheel can still be operated, however, the operation may feel heavy compared to normal"
+        },
+        {
+          "title": "5 common car repair costs in New Zealand – and how to avoid the sting",
+          "publisher": "New Zealand Automobile Association",
+          "url": "https://www.aa.co.nz/cars/motoring-blog/five-common-repair-costs/",
+          "words": "Power steering systems use hydraulic or electric assist to make turning the wheel easier."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "A conventional 12-volt car battery is a lead-acid battery made of six 2-volt cells connected in series (linked end-to-end so their voltages add up to 12 volts), with lead and lead-oxide plates sitting in an electrolyte (a liquid solution of sulfuric acid and water) that turns chemical energy into direct-current electricity.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chemistry 2e: 17.5 Batteries and Fuel Cells",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells",
+          "words": "Each cell produces 2 V, so six cells are connected in series to produce a 12-V car battery."
+        },
+        {
+          "title": "College Physics 2e: 21.2 Electromotive Force: Terminal Voltage",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/21-2-electromotive-force-terminal-voltage",
+          "words": "Both plates are immersed in sulfuric acid, the electrolyte for the system."
+        },
+        {
+          "title": "8.3: Electrochemistry—Cells and Batteries",
+          "publisher": "Chemistry LibreTexts",
+          "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Chemistry_for_Changing_Times_(Hill_and_McCreary)/08%3A_Oxidation_and_Reduction/8.03%3A_Electrochemistry-_Cells_and_Batteries",
+          "words": "The lead acid battery in your automobile consists of six cells connected in series to give 12 V."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Unlike a phone battery or a deep-cycle battery (built to give steady power for a long time), a car starting battery is designed to deliver a large, brief burst of current to crank the engine and is not built to be run completely flat repeatedly.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Can Flat Car Batteries Be Charged?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/recharge-flat-battery",
+          "words": "regular 12-volt car batteries are designed to be able to produce large outputs for short periods (such as when starting the engine)"
+        },
+        {
+          "title": "Help Centre – Battery Services",
+          "publisher": "RAA",
+          "url": "https://www.raa.com.au/help-centre/motoring-services-support/battery-services",
+          "words": "Deep cycle batteries are designed to provide a small amount of power over a long period of time as opposed to starting batteries"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Turning the key sends a small current to a starter relay (an electrically operated switch whose wire coil, called a solenoid, turns magnetic to close the heavy starter circuit); when a flat battery is too weak to supply enough voltage to crank the engine, you hear a distinctive clicking sound instead.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electricity and Magnets Notes",
+          "publisher": "Duke University",
+          "url": "https://sites.math.duke.edu/~plesser/outreachstuff/EM/Electricity%20and%20Magnets%2005%20Notes.pdf",
+          "words": "A relay is a switch that allows us to turn things on and off electrically."
+        },
+        {
+          "title": "Electricity and Magnets Notes",
+          "publisher": "Duke University",
+          "url": "https://sites.math.duke.edu/~plesser/outreachstuff/EM/Electricity%20and%20Magnets%2005%20Notes.pdf",
+          "words": "When current flows in the solenoid (the coil surrounding this) the coil becomes magnetic"
+        },
+        {
+          "title": "AA Battery Service: Frequently asked questions",
+          "publisher": "New Zealand Automobile Association",
+          "url": "https://www.aa.co.nz/cars/maintenance/batteries/faq/",
+          "words": "too weak to provide a sufficient voltage to the starter, you'll hear a distinctive clicking sound and the engine won't crank over."
+        },
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "Your engine may try to crank, in which case you will hear a clicking sound, but it will not come to life."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Once the engine starts, the alternator (an engine-driven generator) supplies power for the car's electrical systems and pushes current back through the battery at a higher voltage to reverse its chemical reaction and keep it charged.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "Once the car is running, the alternator takes over to charge the battery and power the electrical systems."
+        },
+        {
+          "title": "College Physics 2e: 21.2 Electromotive Force: Terminal Voltage",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/21-2-electromotive-force-terminal-voltage",
+          "words": "Some batteries can be recharged by passing a current through them in the direction opposite to the current they supply to a resistance."
+        },
+        {
+          "title": "Lead-Acid Batteries",
+          "publisher": "HyperPhysics, Georgia State University",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/leadacid.html",
+          "words": "The discharge reaction can be reversed by applying a voltage from a charging source."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "As a car battery runs down or wears out, its internal resistance (its own inner opposition to electric current) rises, so its terminal voltage drops under heavy electrical loads—explaining dim headlights, slow cranking and weak starting power.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "College Physics 2e: 21.2 Electromotive Force: Terminal Voltage",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/21-2-electromotive-force-terminal-voltage",
+          "words": "We see that the increased internal resistance has significantly decreased terminal voltage, current, and power delivered to a load."
+        },
+        {
+          "title": "Warning Signs You Need Your Car Battery Tested",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/roadside-assistance/car-batteries/warning-signs-you-need-your-car-battery-tested",
+          "words": "A car engine that's slow to start Dim or flickering headlights A fast clicking sound when you turn your key"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Cold weather hits a weak battery from two sides at once: low temperatures slow the chemical reactions inside the battery so it supplies less power, while cold thickens the engine oil so the engine is harder to turn over.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Warning Signs You Need Your Car Battery Tested",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/roadside-assistance/car-batteries/warning-signs-you-need-your-car-battery-tested",
+          "words": "The chemical reactions inside a battery slow down on cold days, causing it to deliver less power."
+        },
+        {
+          "title": "3 ways to boost your car battery",
+          "publisher": "RAA (sa move)",
+          "url": "https://samove.raa.com.au/3-ways-to-boost-your-car-battery/",
+          "words": "The cold can also thicken your engine oil, so the battery needs to work harder to get your car started."
+        },
+        {
+          "title": "How to maintain your car in winter and cold weather",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/winter-car-maintenance-tips.html",
+          "words": "Cold temperatures slow the chemical reactions inside the battery, making it harder for it to produce enough power to start the engine."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Car batteries carry a Cold Cranking Amps (CCA) rating on the label—the industry measure of how much starting power the battery can deliver in cold temperatures—and that available cranking power falls as the battery ages.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Warning Signs You Need Your Car Battery Tested",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/roadside-assistance/car-batteries/warning-signs-you-need-your-car-battery-tested",
+          "words": "CCA ratings are a measure of how much starting power the battery can deliver in low temperatures, and that figure drops as the battery ages."
+        },
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "Look out for a Cold-Cranking Amperage (CCA) rating when buying an automotive battery, which tells you how well the battery performs in cold weather"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "A standard lead-acid car battery typically lasts around 3 to 5 years: hot weather speeds up chemical wear, fluid evaporation and internal corrosion, and discharging builds up solid lead-sulfate crystals (sulphation) on the plates—some of which flake off or harden permanently—so summer heat wears a battery down and a cold morning often exposes the damage.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car Battery Lifespans Explained",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/roadside-assistance/car-batteries/car-battery-lifespans-explained",
+          "words": "Most car batteries last three to five years, and often closer to three in the warmer parts of Australia"
+        },
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "A standard lead-acid battery usually lasts three to five years."
+        },
+        {
+          "title": "Car battery care",
+          "publisher": "New Zealand Automobile Association",
+          "url": "https://www.aa.co.nz/cars/maintenance/batteries/battery-care/",
+          "words": "Excessive heat causes the fluid in your battery to evaporate, weakening the battery’s charge and causing plate corrosion. This eventually leads to sulfation"
+        },
+        {
+          "title": "8.3: Electrochemistry—Cells and Batteries",
+          "publisher": "Chemistry LibreTexts",
+          "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Chemistry_for_Changing_Times_(Hill_and_McCreary)/08%3A_Oxidation_and_Reduction/8.03%3A_Electrochemistry-_Cells_and_Batteries",
+          "words": "some of the lead (II) sulfate falls from the electrodes and collects on the bottom of the cells."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Frequent short trips leave the alternator too little time to recharge the battery, leaving a car parked lets parasitic drain (small constant loads from clocks, alarms and onboard computers) flatten it, and flaky corrosion or loose clamps on the battery terminals (metal cable posts) add electrical resistance; many modern stop-start cars use spill-resistant Absorbent Glass Mat (AGM) batteries that hold electrolyte in a fibreglass mat to cope better with short trips and heavier loads.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "3 ways to boost your car battery",
+          "publisher": "RAA (sa move)",
+          "url": "https://samove.raa.com.au/3-ways-to-boost-your-car-battery/",
+          "words": "Even when the engine is off, batteries are susceptible to parasitic drain."
+        },
+        {
+          "title": "3 ways to boost your car battery",
+          "publisher": "RAA (sa move)",
+          "url": "https://samove.raa.com.au/3-ways-to-boost-your-car-battery/",
+          "words": "Over time, sulphuric acid in a neglected battery can cause corrosive material to form on the terminals and cables."
+        },
+        {
+          "title": "Can Flat Car Batteries Be Charged?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/recharge-flat-battery",
+          "words": "the most common causes of a flat battery are short trips and infrequent use."
+        },
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "AGM batteries, on the other hand, suspend the electrolyte in a fibreglass mat between the plates."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "When the engine cranks strongly and the dashboard lights look normal yet the car refuses to fire up, the battery and starter motor are doing their job, so the fault usually involves fuel delivery, ignition, faulty sensors, a blown fuse, an empty tank or the engine immobiliser.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "7 signs of car trouble and how to spot them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/7-signs-of-car-trouble",
+          "words": "If the cranking and dash lights are OK, and the battery and starter are exonerated, then further investigation is needed."
+        },
+        {
+          "title": "7 signs of car trouble and how to spot them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/7-signs-of-car-trouble",
+          "words": "Other culprits can include faulty fuel or ignition systems (poor fuel delivery, faulty spark plugs or leads)"
+        },
+        {
+          "title": "5 common car repair costs in New Zealand – and how to avoid the sting",
+          "publisher": "New Zealand Automobile Association",
+          "url": "https://www.aa.co.nz/cars/motoring-blog/five-common-repair-costs/",
+          "words": "Common warning signs: Engine warning light on Car cranks but doesn’t start"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "In an internal combustion engine (an engine that burns fuel and air inside closed metal cylinders to push pistons and turn the wheels), a spark-ignition petrol engine draws in and squeezes a fuel-and-air mixture before lighting it with an electric spark.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Internal Combustion Engine Basics",
+          "publisher": "US Department of Energy",
+          "url": "https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics",
+          "words": "After the piston compresses the fuel-air mixture, the spark ignites it, causing combustion. The expansion of the combustion gases pushes the piston"
+        },
+        {
+          "title": "How Do Gasoline Cars Work?",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+          "words": "The air/fuel mixture is ignited by a spark from the spark plug."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "An electric fuel pump moves fuel from the tank along a fuel line to the fuel injection system (which introduces measured fuel into the engine's intake or cylinders), and a brief hum from the fuel pump near the tank is normal when you switch the ignition on; running out of fuel can damage the fuel pump.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How Do Gasoline Cars Work?",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+          "words": "Fuel pump: A pump that transfers fuel from the tank to the engine's fuel injection system via the fuel line."
+        },
+        {
+          "title": "2017 CX-5 Owner's Manual: Push Button Start Positions",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2017/cx5/contents/05010101.html",
+          "words": "When the push button start is pressed to ON, the sound of the fuel pump motor operating near the fuel tank can be heard."
+        },
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Running out of fuel is not only inconvenient but it can cause damage to components within the fuel delivery system including the fuel pump."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "In cold weather, a petrol car can also crank without starting because of engine flooding, where petrol fails to turn into vapour and collects as liquid inside the cylinders, stopping the mixture from igniting.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Winter car problems: Top roadside callout reasons",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/victoria-winter-car-breakdowns.html",
+          "words": "Engine flooding is where petrol inside the engine fails to vaporise and sits as a liquid inside the cylinders, stopping the engine from igniting."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "To make an electric spark jump the gap at a spark plug in a petrol engine, an ignition coil (a step-up transformer made of two wire coils) boosts the car battery's 12 volts up to roughly 40,000 volts when its primary current is switched off.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Faraday's Law and Auto Ignition",
+          "publisher": "HyperPhysics, Georgia State University",
+          "url": "https://hyperphysics.gsu.edu/hbase/magnetic/ignition.html",
+          "words": "Modern coil designs produce voltage pulses up in the neighborhood of 40,000 volts from the interruption of the 12 volt power supplied by the battery."
+        },
+        {
+          "title": "Ignition Coil",
+          "publisher": "National High Magnetic Field Laboratory",
+          "url": "https://nationalmaglab.org/magnet-academy/watch-play/interactive-tutorials/ignition-coil/",
+          "words": "The vehicle’s ignition system is designed so that a 12-volt battery can generate the very high voltage required to create such a discharge."
+        },
+        {
+          "title": "Ignition Coil",
+          "publisher": "National High Magnetic Field Laboratory",
+          "url": "https://nationalmaglab.org/magnet-academy/watch-play/interactive-tutorials/ignition-coil/",
+          "words": "This allows some 40,000 volts of electricity to be generated by a modest battery."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Diesel engines do not use spark plugs: they compress air until it gets hot enough to ignite sprayed diesel fuel on its own, and diesel cars use glow plugs (small electric pre-heaters indicated by a dashboard glow light) that warm up before the starter turns.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Internal Combustion Engine Basics",
+          "publisher": "US Department of Energy",
+          "url": "https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics",
+          "words": "Diesel engines then spray the fuel into the hot compressed air at a suitable, measured rate, causing it to ignite."
+        },
+        {
+          "title": "Mazda3 Owner's Manual: Starting the Engine",
+          "publisher": "Mazda",
+          "url": "https://owners-manual.mazda.com/gen/en/mazda3/mazda3_8hc8ee19b/contents/05010203.html",
+          "words": "The starter does not rotate until the glow indicator light turns off."
+        },
+        {
+          "title": "CX-5 Owner's Manual: Glow Indicator Light",
+          "publisher": "Mazda",
+          "url": "https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8gj1ee18b/contents/05020428.html",
+          "words": "When the ignition is switched ON, the glow indicator light turns on. The glow indicator light turns off when preheating is finished."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "An engine immobiliser is an anti-theft device covered by Australian Design Rule 82/00 (ADR 82/00) that stops a vehicle being driven away under its own power unless it recognises the unique electronic code in a tiny immobiliser chip (transponder) inside the matching key; if the security indicator light stays on or flashes with the right key, the system needs a dealer or qualified specialist.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Current Australian Design Rules (Third Edition)",
+          "publisher": "Australian Government Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts",
+          "url": "https://www.infrastructure.gov.au/infrastructure-transport-vehicles/vehicles/vehicle-design-regulation/australian-design-rules/third-edition",
+          "words": "ADR 82—Engine Immobilisers The function of this Australian Design Rule is to prescribe requirements for engine immobilising devices"
+        },
+        {
+          "title": "Vehicle Standard (Australian Design Rule 82/00 – Engine Immobilisers) 2006",
+          "publisher": "Federal Register of Legislation (Australian Government)",
+          "url": "https://www.legislation.gov.au/Series/F2006L02665",
+          "words": "Vehicle Standard (Australian Design Rule 82/00 – Engine Immobilisers) 2006 In force"
+        },
+        {
+          "title": "2025 CX-5 Owner's Manual: Immobilizer System",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-5/contents/04080200.html",
+          "words": "The immobilizer system allows the engine to start only with a key the system recognizes."
+        },
+        {
+          "title": "2021 MX-5 Owner's Manual: Starting the Engine",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2021/mx-5/contents/05010200.html",
+          "words": "The key must be carried because the key carries an immobilizer chip that must communicate with the engine controls at short range."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "In keyless push-button cars, a flat coin battery inside the key fob can prevent the car reading the key's magnetic transponder unless the fob is held against the start button or emergency slot; persistent no-start faults or problems with the electronic control module (ECM, or engine control unit / ECU—the onboard computer controlling fuel mixture and ignition timing) need professional diagnostic tools rather than DIY work.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do when your car key goes flat",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/how-to-replace-car-key-battery-when-its-not-working.html",
+          "words": "try pressing the button with your key fob rather than your finger. The fob’s magnetic transponder should reach the car and start the engine."
+        },
+        {
+          "title": "How Do Gasoline Cars Work?",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+          "words": "The ECM controls the fuel mixture, ignition timing, and emissions system; monitors the operation of the vehicle; safeguards the engine from abuse"
+        },
+        {
+          "title": "5 common car repair costs in New Zealand – and how to avoid the sting",
+          "publisher": "New Zealand Automobile Association",
+          "url": "https://www.aa.co.nz/cars/motoring-blog/five-common-repair-costs/",
+          "words": "The engine control unit (ECU) is the computer that manages your car’s performance."
+        },
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "It's always best to consult a professional for this work, as a fault code is merely a starting point towards a range of potential issues"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Jump starting connects a second 12-volt battery (from another vehicle or a portable jump pack) in parallel—positive to positive and negative to the car's negative ground—so the voltage stays at 12 volts while total internal resistance drops, letting more current flow to crank the starter motor; official manuals warn to use only a matching 12-volt booster source.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "College Physics 2e: 21.2 Electromotive Force: Terminal Voltage",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/21-2-electromotive-force-terminal-voltage",
+          "words": "two 12-V batteries in parallel; they produce a total emf of 12 V but can deliver the larger current needed to start a diesel engine."
+        },
+        {
+          "title": "2018 Mazda3 Owner's Manual: Jump-Starting",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2018/mazda3/contents/08030100.html",
+          "words": "Use only a 12 V booster system."
+        },
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "connect one clamp to the positive (+) terminal on the flat battery and the other clamp to the positive (+) terminal on the charged battery."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Official jump-starting safety rules keep the two vehicles from touching, require both to be switched off in Park (automatic) or Neutral (manual) with handbrakes applied, and route jumper leads (heavy insulated clamping cables) clear of moving parts such as cooling fans and belts so cables cannot snag and cause serious injury.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "Turn off both cars. Put them in park (automatic) or neutral (manual) and apply the handbrakes."
+        },
+        {
+          "title": "2018 Mazda3 Owner's Manual: Jump-Starting",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2018/mazda3/contents/08030100.html",
+          "words": "Connecting a jumper cable near or to moving parts (cooling fans, belts) is dangerous. The cable could get caught when the engine starts"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Lead-acid car batteries contain liquid sulfuric acid (battery acid), a strongly corrosive chemical that can severely burn skin and cause permanent eye damage or blindness; official safety guides warn to wear eye protection and gloves, keep children away, and flush any splash on eyes or skin immediately with large amounts of clean water and seek urgent medical help.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Lead acid batteries",
+          "publisher": "SafeWork SA",
+          "url": "https://safework.sa.gov.au/workplaces/chemicals-and-substances/exposure-to-hazardous-chemicals/lead-acid-batteries",
+          "words": "The acid used as an electrolyte in batteries is also very corrosive and can cause injuries if it comes into contact with workers."
+        },
+        {
+          "title": "Sulfuric acid (National Pollutant Inventory)",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.dcceew.gov.au/environment/protection/npi/substances/sulfuric-acid",
+          "words": "Sulfuric acid is a corrosive chemical and can severely burn the skin and eyes. It may cause third degree burns and blindness on contact."
+        },
+        {
+          "title": "Sulfuric Acid",
+          "publisher": "US National Institute for Occupational Safety and Health (CDC/NIOSH)",
+          "url": "https://archive.cdc.gov/www_cdc_gov/niosh/topics/sulfuric-acid/default.html",
+          "words": "Sulfuric acid (H 2 SO 4 ) is a corrosive substance, destructive to the skin, eyes, teeth, and lungs."
+        },
+        {
+          "title": "2024 CX-90 Owner's Manual: Taking Action with Depleted Lead-acid Battery",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2024/cx-90/contents/68050100.html",
+          "words": "Lead-acid battery fluid contains SULFURIC ACID which could cause blindness if splashed into your eyes."
+        },
+        {
+          "title": "AA Battery Service: Frequently asked questions",
+          "publisher": "New Zealand Automobile Association",
+          "url": "https://www.aa.co.nz/cars/maintenance/batteries/faq/",
+          "words": "If this happens, use large amounts of water to neutralise and flush acid away"
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Lead-acid batteries give off flammable hydrogen gas (along with oxygen), especially while charging; any spark, open flame, burning cigarette, or short circuit (a metal tool, watch or ring bridging battery terminals, or the positive terminal touching the metal car body) can ignite the gas and make the battery explode.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Lead acid batteries",
+          "publisher": "SafeWork SA",
+          "url": "https://safework.sa.gov.au/workplaces/chemicals-and-substances/exposure-to-hazardous-chemicals/lead-acid-batteries",
+          "words": "Gases released when batteries are charging – hydrogen (very flammable and easily ignited) and oxygen (supports combustion) – can result in an explosion."
+        },
+        {
+          "title": "Can Flat Car Batteries Be Charged?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/recharge-flat-battery",
+          "words": "Gases emitted from lead acid car batteries (hydrogen and oxygen) are highly flammable. Great care must be taken in all situations"
+        },
+        {
+          "title": "Help Centre – Battery Services",
+          "publisher": "RAA",
+          "url": "https://www.raa.com.au/help-centre/motoring-services-support/battery-services",
+          "words": "take off any metal jewellery like rings and watches. Batteries give off explosive gases, so avoid sparks, flames and burning cigarettes."
+        },
+        {
+          "title": "2024 CX-90 Owner's Manual: Taking Action with Depleted Lead-acid Battery",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2024/cx-90/contents/68050100.html",
+          "words": "Hydrogen gas, produced during normal lead-acid battery operation, could ignite and cause the lead-acid battery to explode."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Official jump-starting rules attach the final negative (black) clamp to a bare, unpainted metal earth point (a chassis or engine ground connected to the battery's negative side) away from the flat battery—never directly to the flat battery's negative terminal—so any spark made when completing the circuit happens away from explosive gas around the battery.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "Attach the other black clamp to a piece of bare, unpainted metal on the car with the flat battery"
+        },
+        {
+          "title": "2018 Mazda3 Owner's Manual: Jump-Starting",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2018/mazda3/contents/08030100.html",
+          "words": "Connect the negative cable to a good ground point away from the battery: Connecting the end of the second jumper cable to the negative"
+        },
+        {
+          "title": "2024 CX-90 Owner's Manual: Taking Action with Depleted Lead-acid Battery",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2024/cx-90/contents/68050100.html",
+          "words": "A spark could cause the gas around the lead-acid battery to explode and injure someone."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Never attempt to jump-start or charge a battery that is cracked, leaking acid, physically damaged, smells like rotten eggs, has low fluid or may be frozen, because it can rupture or explode; a discharged lead-acid battery also freezes sooner than a fully charged one.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if you have a flat battery",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-to-do-if-you-have-a-flat-battery",
+          "words": "Before you jump-start, check the battery for damage. If you notice cracks or leaking battery acid, do not jump-start."
+        },
+        {
+          "title": "The risks of jumpstarting a modern car",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/why-jumpstarting-your-car-is-not-a-good-idea",
+          "words": "Do not jumpstart a damaged battery. If you can spot physical damage, get a rotten egg smell"
+        },
+        {
+          "title": "Lead acid batteries",
+          "publisher": "SafeWork SA",
+          "url": "https://safework.sa.gov.au/workplaces/chemicals-and-substances/exposure-to-hazardous-chemicals/lead-acid-batteries",
+          "words": "not allow batteries to freeze an empty battery freezes sooner than one that is fully charged never charge a frozen battery"
+        },
+        {
+          "title": "2024 CX-90 Owner's Manual: Taking Action with Depleted Lead-acid Battery",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2024/cx-90/contents/68050100.html",
+          "words": "Jump-starting a frozen lead-acid battery or one with a low fluid level is dangerous. It may rupture or explode, causing serious injury."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Modern cars carry many onboard computers (Electronic Control Units, or ECUs) that can suffer expensive damage from electrical voltage spikes (sudden voltage surges) or reversed clamps during an improper jump start; Australian motoring clubs advise checking the owner's manual first, using spike-protected leads, and calling roadside assistance if unsure—and RAC WA notes keeping the donor engine off lowers voltage spikes.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The risks of jumpstarting a modern car",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/why-jumpstarting-your-car-is-not-a-good-idea",
+          "words": "There are complex electronic systems in today's cars, which is why jumpstarting a modern car can cause major damage if done incorrectly."
+        },
+        {
+          "title": "Can jump-starting another car cause damage to my car's computer system?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/faq/cm_car_doctor_jumpstart",
+          "words": "The engine of the vehicle with the good battery should not be running during the procedure. This helps reduce the voltage differential"
+        },
+        {
+          "title": "5 common car repair costs in New Zealand – and how to avoid the sting",
+          "publisher": "New Zealand Automobile Association",
+          "url": "https://www.aa.co.nz/cars/motoring-blog/five-common-repair-costs/",
+          "words": "Sometimes even a poor jump-start can cause a voltage surge leading to failure."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Jump starting is only a temporary fix that does not fully recharge a deeply flat battery—modern alternators are built to top up normal starting loss rather than recharge a dead battery—and carmaker manuals also warn never to tow a vehicle to start it because it can surge forward and collide when it starts.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if you have a flat battery",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-to-do-if-you-have-a-flat-battery",
+          "words": "This won't fully recharge the battery, even after a long drive but will get you home or to a mechanic."
+        },
+        {
+          "title": "Help Centre – Battery Services",
+          "publisher": "RAA",
+          "url": "https://www.raa.com.au/help-centre/motoring-services-support/battery-services",
+          "words": "Modern vehicle systems aren't designed to recharge a flat battery – they'll only replenish the charge that was lost when the vehicle was started."
+        },
+        {
+          "title": "2024 CX-90 Owner's Manual: Push-Starting",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2024/cx-90/contents/68050100.html",
+          "words": "Never tow a vehicle to start it. Towing a vehicle to start it is dangerous. The vehicle being towed could surge forward"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Battery electric vehicles (BEVs, driven only by electricity), hybrid electric vehicles (HEVs, pairing a fuel engine with an electric motor) and plug-in hybrids (PHEVs) all carry two separate battery systems: a large high-voltage traction battery pack that powers the drive motor, and a small 12-volt auxiliary battery like a petrol car.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "EV battery guide: types, capacity, charge levels, and safety",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/ev-car-battery-capacity-tech.html",
+          "words": "EVs rely on two systems: a small 12-volt battery that powers basic electronics, and a large, high-voltage lithium-ion battery pack that runs the electric motor."
+        },
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "This high-voltage battery is very different from a vehicle’s 12-volt battery that powers lighting and instrumentation systems."
+        },
+        {
+          "title": "How Do Hybrid Electric Cars Work?",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
+          "words": "Hybrid electric vehicles are powered by an internal combustion engine and one or more electric motors, which uses energy stored in batteries"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "In a hybrid or electric car, the small 12-volt auxiliary battery powers the lights, locks, instrument cluster and onboard computers, and supplies the power needed to start the vehicle's systems before the high-voltage traction battery engages—so a flat 12-volt battery stops the car starting even when the main pack is charged.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How Do Hybrid Electric Cars Work?",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
+          "words": "the low-voltage auxiliary battery provides electricity to start the car before the traction battery is engaged; it also powers vehicle accessories."
+        },
+        {
+          "title": "Mobile Car Battery Replacement: Your Questions Answered",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/roadside-assistance/car-batteries/mobile-car-battery-replacement",
+          "words": "On a hybrid, the 12-volt battery sits alongside the hybrid pack and is usually the culprit behind a no-start."
+        },
+        {
+          "title": "2024 CX-90 PHEV Owner's Manual: Charging Is Not Possible",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2024/cx-90-phev/contents/68220100.html",
+          "words": "If the instrument cluster does not turn on even if the vehicle power is switched ON, the Lead-acid battery may be depleted."
+        },
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "This high-voltage battery is very different from a vehicle’s 12-volt battery that powers lighting and instrumentation systems."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Fully electric cars and many hybrids do not use a conventional belt-driven alternator; instead, a DC-to-DC converter steps high-voltage direct current from the traction battery pack down to low-voltage direct current to power accessories and recharge the auxiliary battery.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "Typically, fully electric and many hybrid-electric vehicles do not use a conventional alternator to recharge the 12-volt battery. Instead, these vehicles use a DC-DC converter"
+        },
+        {
+          "title": "How Do All-Electric Cars Work?",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work",
+          "words": "converts higher-voltage DC power from the traction battery pack to the lower-voltage DC power needed to run vehicle accessories and recharge the auxiliary battery."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "While an electric vehicle's main high-voltage battery pack commonly carries an 8-year warranty, the smaller 12-volt auxiliary battery inside hybrids and EVs still has a typical lifespan of around 3 to 5 years and remains a common cause of roadside callouts.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "EV battery guide: types, capacity, charge levels, and safety",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/ev-car-battery-capacity-tech.html",
+          "words": "Many manufacturers provide warranties for at least eight years or 160,000 kilometres."
+        },
+        {
+          "title": "EV battery guide: types, capacity, charge levels, and safety",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/ev-car-battery-capacity-tech.html",
+          "words": "the smaller 12-volt battery found in hybrids and EVs still has a typical lifespan of just three to five years."
+        },
+        {
+          "title": "Electric vehicle batteries and motors",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/electric-vehicle-batteries-and-motors",
+          "words": "Most EVs come with 8-year battery warranties. Many EV batteries last up to 13 years or more"
+        },
+        {
+          "title": "Towing an EV: An electric car owner’s guide",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/towing-an-ev",
+          "words": "the NRMA is often called out to help with things like flat tyres or 12-volt battery problems."
+        },
+        {
+          "title": "Car Battery Lifespans Explained",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/roadside-assistance/car-batteries/car-battery-lifespans-explained",
+          "words": "Most car batteries last three to five years, and often closer to three in the warmer parts of Australia"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "The high-voltage traction battery in an electric or hybrid car can never be jump-started; only the 12-volt auxiliary battery can be boosted where the owner's manual allows (often through a dedicated booster battery terminal), and carmaker manuals such as Mazda's hybrid manual warn never to use the hybrid itself as a donor booster vehicle.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "The high-voltage battery found in EVs and HEVs cannot be jumped."
+        },
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "in most cases, the 12-volt battery, which powers things like lighting and instrumentation, can be jumped"
+        },
+        {
+          "title": "2026 CX-50 Hybrid Owner's Manual: Hybrid System Does Not Start",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2026/cx-50/contents/68050100.html",
+          "words": "Use only a 12 V booster system. You can damage a 12 V ignition system and other electrical parts beyond repair"
+        },
+        {
+          "title": "2026 CX-50 Hybrid Owner's Manual: Hybrid System Does Not Start",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2026/cx-50/contents/68050100.html",
+          "words": "Do not use your vehicle as a booster vehicle to prevent damaging your vehicle."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "High-voltage cables linking an EV or hybrid's traction battery to the electric motor are colour-coded bright orange by standard; these high-voltage systems operate at much higher voltages than a 12-volt battery and can cause fatal electric shock or arc-flash burns (explosive bursts of intense heat and molten metal), with dangerous energy remaining stored even when the car is switched off.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric Vehicle Incidents (Operational Protocol)",
+          "publisher": "NSW Rural Fire Service",
+          "url": "https://www.rfs.nsw.gov.au/resources/publications/doctrine/operational-protocols/electric-vehicle-incidents",
+          "words": "EV and PHEVs have high voltage cabling connecting the battery to the motor. Cabling colour is standardised as orange."
+        },
+        {
+          "title": "Interim Guidance for Electric and Hybrid-Electric Vehicles Equipped With High Voltage Batteries",
+          "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+          "url": "https://www.nhtsa.gov/sites/nhtsa.gov/files/interimguide_electrichybridvehicles_012012_v3.pdf",
+          "words": "Avoid contact with orange high voltage cabling and areas identified as high voltage risk by warning labels."
+        },
+        {
+          "title": "Working on hybrid and electric vehicles safely",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/working-hybrid-and-electric-vehicles-safely",
+          "words": "burns and injuries from arc flashes due to the intense heat, pressure, and molten metal ejected when an arc flash occurs"
+        },
+        {
+          "title": "Working on hybrid and electric vehicles safely",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/working-hybrid-and-electric-vehicles-safely",
+          "words": "stored battery energy with the potential for fires, explosions, arc flashes and electric shocks"
+        },
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "This high-voltage battery is very different from a vehicle’s 12-volt battery that powers lighting and instrumentation systems."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Drivers and unqualified people must never touch orange high-voltage cables, exposed wiring, the high-voltage service plug (a disconnect plug used only by technicians) or the traction battery pack—every high-voltage fault ends at taking the car in to a specially trained, qualified EV technician; in Australia, electric and hybrid light vehicles also carry mandatory EV safety labels on their front and rear number plates.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "It is important that a qualified technician with specialized EV-specific high-voltage training service your electric vehicle."
+        },
+        {
+          "title": "Electric vehicles",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
+          "words": "All electric, hybrid and hydrogen light vehicles are legally required to have a safety label fixed to the front and rear number plates."
+        },
+        {
+          "title": "2026 CX-70 PHEV Owner's Manual: Warning and Cautions for Using the e-SKYACTIV PHEV",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2026/cx-70-phev/contents/2572235275.html",
+          "words": "Do not touch the service plug. If you handle the service plug mistakenly, it could lead to an electrical shock causing serious injury or death."
+        },
+        {
+          "title": "EV battery guide: types, capacity, charge levels, and safety",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/ev-car-battery-capacity-tech.html",
+          "words": "qualified professionals should be the only people who work on EV batteries, as there is a danger of electrocution from high-powered electrical systems"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "If a hybrid or electric car's traction battery is damaged, flooded, smoking, hissing, popping or leaking fluid, it can enter thermal runaway (a chain-reaction failure inside battery cells that releases intense heat, toxic gases, flammable vapours and fire, sometimes hours or days later); move well clear, keep a damaged EV at least 15 metres away from buildings and other vehicles, and call emergency services and the dealer.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric Vehicle Incidents (Operational Protocol)",
+          "publisher": "NSW Rural Fire Service",
+          "url": "https://www.rfs.nsw.gov.au/resources/publications/doctrine/operational-protocols/electric-vehicle-incidents",
+          "words": "Thermal runaway is a chemical reaction where a cell fails inside a battery, releasing excessive heat, toxic gases, and flammable vapours."
+        },
+        {
+          "title": "Electric Vehicle Incidents (Operational Protocol)",
+          "publisher": "NSW Rural Fire Service",
+          "url": "https://www.rfs.nsw.gov.au/resources/publications/doctrine/operational-protocols/electric-vehicle-incidents",
+          "words": "Damaged EVs, PHEVs, and LEVs must be stored a minimum of 15 m from other exposures"
+        },
+        {
+          "title": "Working on hybrid and electric vehicles safely",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/working-hybrid-and-electric-vehicles-safely",
+          "words": "Employers should ensure that damaged vehicles are parked at least 15 m away from any flammable materials such as other vehicles and buildings."
+        },
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "Physical damage to the vehicle or high-voltage battery may result in immediate or delayed release of toxic and/or flammable gases and fire."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "Electric and hybrid vehicles should not be flat-towed with their driven wheels rolling on the road, because spinning the electric motor generates electrical current (the same generator effect used in regenerative braking) that can damage the drivetrain or cause shock, heat and fire; call roadside assistance—included at no extra cost by major Australian motoring clubs with high-voltage-aware patrols—for 12-volt help or a flatbed tow truck carrying all four wheels off the ground.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Towing an EV: An electric car owner’s guide",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/towing-an-ev",
+          "words": "the safest method is usually by putting it on a flatbed truck. This method ensures that all four wheels are off the ground"
+        },
+        {
+          "title": "Working on hybrid and electric vehicles safely",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/working-hybrid-and-electric-vehicles-safely",
+          "words": "flat towing, allowing its driven wheels to turn, then this may cause the generation of an electrical charge that may create heat and fire."
+        },
+        {
+          "title": "2026 CX-70 PHEV Owner's Manual: Warning and Cautions for Using the e-SKYACTIV PHEV",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2026/cx-70-phev/contents/2572235275.html",
+          "words": "When towing the vehicle, tow it with all 4 wheels off the ground."
+        },
+        {
+          "title": "Electric Vehicle Roadside Assistance",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/car/roadside-assistance/roadside-assistance-for-electric-vehicles",
+          "words": "Attendance by an expert patrol who is High Voltage Aware. No extra cost to have roadside assistance for an electric vehicle."
+        },
+        {
+          "title": "NRMA Electric Vehicle Roadside Assistance",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/roadside-assistance/electric-vehicles",
+          "words": "All NRMA Roadside Assistance packages include cover for electric and hybrid vehicles at no extra cost."
+        },
+        {
+          "title": "EV battery guide: types, capacity, charge levels, and safety",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/ev-car-battery-capacity-tech.html",
+          "words": "Replacing the auxiliary 12-volt battery is simpler and costs about the same as in traditional cars."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact Cold Cranking Amps (CCA) laboratory test numbers (30 seconds at -18 °C, minimum 7.2 V): only one openable authoritative source (NRMA) stated 30 seconds at -18 °C while other search hits were commercial battery retailers, so CCA is explained qualitatively without the test figures.",
+    "Exact freezing temperatures of a fully charged versus flat lead-acid battery (-50 °C vs -1 °C): only NRMA gave those temperatures among opened sources, while SafeWork SA confirmed the qualitative fact that a flat battery freezes sooner than a fully charged one.",
+    "Specific EV high-voltage traction battery voltage ranges (such as 200 V to 800 V or up to 1,000 V stranded energy): WorkSafe Queensland returned HTTP 403 and only NSW RFS gave a figure (up to 1,000 V) among opened pages, so traction packs are described as operating at far higher, potentially lethal voltages than a 12-volt system.",
+    "Specific 24-volt booster damage warning: only Mazda owner's manuals among opened sources stated the 24-volt figure, so the pack keeps the confirmed rule to use only a matching 12-volt source.",
+    "Exact recommended eye-flush duration for battery acid splashes (15 minutes in Mazda manuals vs at least 30 minutes in CCOHS): omitted as a single number because official guides differ, stating immediate flushing with large amounts of clean water and urgent medical care instead.",
+    "Exact driving times to recharge a battery after a jump start or during weekly driving: motoring clubs give differing figures (10-20 minutes, 30 minutes, one hour, or up to 8 hours for a full recharge), so the pack states that short trips and brief runs do not fully recharge a flat battery.",
+    "Specific resting battery multimeter voltage charts (which differed between RACV's 12.6 V and RAC WA's 12.4-12.8 V) and any DIY repair, battery-swap, fuse-testing or component-removal steps: omitted because this station never gives repair steps and routes brake, steering, airbag and high-voltage issues to qualified technicians."
+  ]
+}
