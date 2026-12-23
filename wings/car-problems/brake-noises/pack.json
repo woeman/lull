@@ -730,10 +730,10 @@
           "words": "controls braking force to prevent your tyres from skidding"
         },
         {
-          "title": "Get A Grip - A Guide to Wet Weather Driving",
-          "publisher": "AAA Hoosier",
-          "url": "https://www.hoosier.aaa.com/insurance/get-grip-guide-wet-weather-driving",
-          "words": "Anti-lock braking systems (ABS) are designed to prevent wheels from locking and to retain steering control during panic braking."
+          "title": "Driver Crash Avoidance Behavior with ABS in an Intersection Incursion Scenario on Dry Versus Wet Pavement",
+          "publisher": "US National Highway Traffic Safety Administration",
+          "url": "https://www.nhtsa.gov/sites/nhtsa.dot.gov/files/sae1999-01-1288.pdf",
+          "words": "the vehicle does not lose directional control capability during hard braking"
         }
       ]
     },
@@ -770,12 +770,6 @@
           "publisher": "NZ Transport Agency Waka Kotahi",
           "url": "https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/hazards-and-emergencies/tips-for-handling-driving-emergencies",
           "words": "If your vehicle has ABS brakes, never pump the brakes in an emergency. Keep the pedal pressed down hard and steer out of trouble."
-        },
-        {
-          "title": "Get A Grip - A Guide to Wet Weather Driving",
-          "publisher": "AAA Hoosier",
-          "url": "https://www.hoosier.aaa.com/insurance/get-grip-guide-wet-weather-driving",
-          "words": "Just hold the brake pedal down and steer. Pumping the pedal actually works against the system."
         },
         {
           "title": "Re-train Your Brain for Snow, Ice, and Rain",
@@ -1076,6 +1070,7 @@
     "Warning not to turn off the vehicle before stopping during brake failure because power steering turns off: stated by RACV, but not confirmed in a second opened official road authority source.",
     "Exact percentage of extra driving range gained from regenerative braking in electric vehicles: varies by model and driving conditions and was not confirmed across two independent sources.",
     "Stopping distance numbers at speeds other than 70 km/h (such as 30 to 60 km/h from Transport for NSW): different Australian state road authorities use different reaction-time and surface assumptions (for example, Transport for NSW lists 56 metres at 60 km/h whereas Queensland lists 45 metres dry and 54 metres wet), so only the 70 km/h dry and wet figures confirmed across both Queensland and Western Australia were included.",
-    "Changed in Claude's source check: AEB now gives both dates and the vehicles the rule covers (F32); the emergency-stop advice for ABS is kept apart from the pumping advice for a failed pedal (F31). Two regenerative braking quotes from Transport for NSW were not on the page when opened, so that source was taken off F38 and F39, which other sources back. Britannica's two pages could not be opened, so F13 to F15 and F18 gained other sources."
+    "Changed in Claude's source check: AEB now gives both dates and the vehicles the rule covers (F32); the emergency-stop advice for ABS is kept apart from the pumping advice for a failed pedal (F31). Two regenerative braking quotes from Transport for NSW were not on the page when opened, so that source was taken off F38 and F39, which other sources back. Britannica's two pages could not be opened, so F13 to F15 and F18 gained other sources.",
+    "Changed at Claude's last read: AAA Hoosier's page no longer opens, so F29 now rests on a US National Highway Traffic Safety Administration paper for steering, and F31 on NZ Transport Agency and AAA Oregon/Idaho."
   ]
 }
