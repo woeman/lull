@@ -103,9 +103,18 @@ keep working.
 - **Daily story and notes on Home.** `today-lib.js` reads `data/cedent/index.json` and the Frameworks desk
   (`data/news/desk.json`, or `data/news/desks/<edition>.json`) from woeman.github.io/oddly-enough, with
   raw GitHub as a fallback and the last 14 days cached in the browser. `today-picks.json` overrides any edition's
-  picks. `almanac.js` renders today's story (or a built-in reading offline) first, then puts the word, idiom,
-  quote or poem, philosopher, economist, politics idea, word in eight languages, On this day, mantra and reflection
-  behind clear headings alongside Sky, Time and Place.
+  picks. LULL's own daily news in `data/daily/` comes first when there is a file for the day.
+- **Home has three tabs**, one file each on top of `almanac.js` (shared helpers, sky maths, canvas stages, tabs):
+  - *Today* (`almanac-today.js`): the news (up to four stories, each with one lens picked out and, when the file has
+    `long`, a full story to open), four market numbers from `data/daily/markets.json`, then reading cards. Everyone
+    chooses their cards, news topics and numbers. Nothing here asks a question.
+  - *Visualise* (`almanac-visualise.js`): the Earth as it is lit now with the wonders to visit
+    (`assets/globe-relief.webp`, built by `tools/build-globe-relief.py`), tonight's sky, and deep time as layers of
+    rock. All move by touch, mouse and I, J, K, L.
+  - *Remember* (`almanac-remember.js`): a few questions about yesterday's page (or today's if there wasn't one) and
+    a recall sheet of eight prompts from chosen lists or your own pairs, which also prints at A5.
+  - Choices are kept in `lull.home`, recall progress in `lull.recall`. Old links such as `home.html#sky` still work.
+  - `tests/preview.html` shows Home with made-up news from `tests/samples/daily/`.
 - **Quizzes and Who's who in Learn.** `today-cards.js` and `today-extras.js` join LULL's own philosophy,
   economics and politics libraries inside `learn.html` (`#quiz` for Today's 5 and quick 5-question quizzes,
   `#library` for Who's who).

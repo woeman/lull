@@ -282,7 +282,7 @@ float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*
         for (let k = 1; k < 7; k++) { path(y0 + (y1 - y0) * k / 7, k / 7); g.strokeStyle = k % 2 ? rgba(l.color, .10 + .06 * near) : rgba(NAVY, .3); g.lineWidth = k % 3 ? 1 : 2.4; g.stroke(); }
         for (const [x, q, r, c] of GRAINS[i]) { const yy = y0 + (y1 - y0) * q + edge(i, x * w) * (1 - q); if (yy > -4 && yy < ht + 4) { g.fillStyle = c > .5 ? rgba(l.color, .16 + .2 * near) : rgba(NAVY, .4); g.beginPath(); g.ellipse(x * w, yy, r * 1.7, r, 0, 0, TAU); g.fill(); } }
         path(y0, 0); g.strokeStyle = rgba(mix(l.color, [1, 1, 1], .7), i ? .55 : .95); g.lineWidth = i ? 1.4 : 2.4; g.stroke();
-        const ty = (y0 + y1) / 2, a = clamp(1.25 - Math.abs(ty - mid) / (ht * .5), 0, 1);
+        const ty = (y0 + y1) / 2, a = clamp(1.25 - Math.abs(ty - mid) / (ht * .5), 0, 1) * clamp((ht * .84 - ty) / (ht * .08), 0, 1);
         if (a > .02) { g.textAlign = 'left'; g.globalAlpha = a; g.fillStyle = rgba(INK); g.font = font(clamp(w * .085, 30, 58), 'serif', 400); g.fillText(l.name, clamp(w * .06, 18, 60), ty); g.font = font(clamp(w * .032, 12.5, 16), 'sans', 500); g.fillStyle = rgba(INK, .82); g.fillText(span(l), clamp(w * .06, 18, 60) + 2, ty + clamp(w * .055, 22, 32)); g.globalAlpha = 1; }
       });
       for (const ma of A.time.EXTINCTIONS) {
