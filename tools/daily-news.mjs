@@ -405,6 +405,23 @@ export function keepFactClaim(claim, sourceText) {
   if (inventedNumber) return true;
   return !(lensLine && frameworkOnly && thinkerComplaint && !newsComplaint);
 }
+export function monthOnWrongEvent(summary, source) {
+  const months = 'january february march april may june july august september october november december'.split(' ');
+  for (const month of months) {
+    if (!new RegExp('\\bin ' + month + '\\b', 'i').test(summary || '')) continue;
+    if (!/\b(reveal\w*|publish\w*|releas\w*|report\w*|found|finds)\b/i.test(summary || '')) continue;
+    const dated = new RegExp('\\b(reveal\\w*|publish\\w*|releas\\w*|found|finds)\\b[^.!?]{0,48}\\bin ' + month + '\\b', 'i');
+    if (!dated.test(source || '')) return true;
+  }
+  return false;
+}
+export function copiedLongSentence(text, source) {
+  const sourceSentences = new Set(sentences(source).map(s => s.toLowerCase()));
+  return sentences(text).some(s => sourceSentences.has(s.toLowerCase()));
+}
+export function longAddsOutlook(text, source) {
+  return /\b(public trust|future campaign rules|what happens next)\b/i.test(text || '') && !/\b(public trust|future campaign rules|what happens next)\b/i.test(source || '');
+}
 export function quotedFigureAsFact(text, source) {
   const names = sourceNames(source);
   const sourceSentences = sentences(source);
@@ -589,6 +606,8 @@ export function checkLong(long, opts = {}) {
       if (!sourceNums.has(n) && !sourceNums.has(n.replace(/,/g, ''))) errors.push('long read number ' + n + ' is not in the sources');
     }
   }
+  if (sourceText && copiedLongSentence(text, sourceText)) errors.push('long read copied a sentence from the source');
+  if (sourceText && longAddsOutlook(text, sourceText)) errors.push('long read adds an outlook the source does not report');
   if (opts.sad && LONG_JOKE.test(text)) errors.push('long read jokes about a sad story');
   if (long.words != null && long.words !== words) errors.push('long read word count is wrong');
   return errors;
@@ -1128,6 +1147,8 @@ async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiK
       'Check this long read against the sources, sentence by sentence. List every claim the sources do not support.',
       'Count a hypothetical told as fact, a made-up figure, an invented scene, quote, thought or detail, and a what-if number told as real.',
       'Also flag an added place, motive, object or feeling the sources do not report.',
+      'Flag a copied sentence, and flag a closing line about future rules, public trust or what happens next unless the source says it.',
+      'Write in your own words. A sentence copied from a source is not allowed.',
       'Return JSON with a claims array. Empty if every sentence is supported.',
       'LONG READ:',
       longText(long),
@@ -1218,6 +1239,10 @@ export async function runDailyNews(opts = {}) {
     }
     if (sourceText && lastWeekApprovalMissing(story.summary, sourceText)) {
       log.error(story.id + ' was dropped because the summary dates a last-week approval as if it happened now.');
+      continue;
+    }
+    if (sourceText && monthOnWrongEvent(story.summary, sourceText)) {
+      log.error(story.id + ' was dropped because the summary puts a month on the wrong event.');
       continue;
     }
     const kept = australianiseStory({ ...story, rank: Number(story.rank) || (story.lead ? 1 : i + 2) }, sourceText || story.summary);
@@ -1524,6 +1549,7 @@ export async function runDailyNews(opts = {}) {
       const factPrompt = rows => [
         'Check each short story against its own source text. List every claim the source does not support.',
         'Count a hypothetical told as fact, a made-up figure, or a what-if number told as real.',
+        'Flag a month or date that the draft attaches to the wrong event, such as dating a report by the month of a different announcement.',
         'Each claim needs topic, one of markets, politics, tech or insurance, and the problem. A claim belongs only to its own story.',
         'Return JSON with a claims array. Empty if every claim is supported.',
         ...rows.map(({ row, story }) => ['TOPIC ' + story.id, 'SOURCE TEXT:', row.item.text, 'DRAFT:', 'title: ' + story.title, 'summary: ' + story.summary, 'why: ' + story.why].join('\n'))

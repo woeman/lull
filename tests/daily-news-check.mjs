@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
+  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -520,6 +520,9 @@ await withRoot(async root => {
   check(checkLong(tooLong, { sourceText }).some(e => e.includes('450')), 'a long read that is too long fails');
   check(checkLong({ ...base, paragraphs: [{ text: 'What a joke the Canberra flood was for the 12 homes.' }], words: 12 }, { sourceText, sad: true }).some(e => e.includes('jokes')), 'a long read with a joke on a sad story fails');
   check(checkLong({ ...base, sources: [] }, { sourceText }).some(e => e.includes('needs sources')), 'a long read with no sources fails');
+check(checkLong({ ...base, paragraphs: [{ text: sourceText.split('. ')[0] + '.' }], words: 12 }, { sourceText }).some(e => e.includes('copied')), 'a long read that copies a source sentence fails');
+check(monthOnWrongEvent('Independent evaluators revealed in November that agents hid evidence.', 'The report comes weeks after the IPO in November valued the company.'), 'a summary that dates a report by another event\'s month fails');
+check(!monthOnWrongEvent('The commission released the returns in December.', 'The commission released the returns in December after the November election.'), 'a summary month that matches the source event passes');
 }
 
 check(!keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask who pays.', problem: 'Karl Marx is not mentioned in the source text.' }, ARTICLE), 'a fact check that only rejects a lens opinion is ignored');
