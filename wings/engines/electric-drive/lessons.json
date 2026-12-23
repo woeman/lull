@@ -1,0 +1,411 @@
+{
+  "id": "electric-drive",
+  "intro": "How electric motors, batteries, charging and overhead wires move cars, trains and trams.",
+  "theory": ["physics-3", "physics-5"],
+  "live": true,
+  "lessons": [
+    {
+      "id": "electric-drive-1",
+      "title": "Magnets that chase each other",
+      "steps": [
+        {
+          "heading": "Pulling away from the lights",
+          "text": "An electric car pulls away from the lights with a quiet surge. Its motor converts electrical energy into mechanical motion, turning a shaft that drives the vehicle.",
+          "facts": ["F1"]
+        },
+        {
+          "heading": "A twist from current and magnets",
+          "text": "When current flows through wire loops inside a magnetic field, the field exerts torque. Torque is a twisting force, and here it rotates the shaft.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "A field that turns",
+          "text": "An induction motor uses alternating current, which reverses direction. Wire windings in the stator, the still outer frame, make a turning magnetic field that speeds up the rotor, the spinning inner part.",
+          "facts": ["F3", "F4"]
+        },
+        {
+          "heading": "From battery current to motor current",
+          "text": "The battery supplies direct current, which flows one way. An inverter changes it to alternating current. Power electronics, the controls, set voltage and current to control speed and torque.",
+          "facts": ["F5", "F6"]
+        },
+        {
+          "heading": "Strong pull at a slow start",
+          "text": "An electric motor can give maximum torque even when it turns very slowly. A conventional engine's torque drops off at low speed and peaks only when it spins rapidly.",
+          "facts": ["F7", "F8"]
+        },
+        {
+          "heading": "A simpler path to the wheels",
+          "text": "Sending motor power to the wheels is simpler, because it does not need a multi-speed set of gears. That is why an electric car can pull away without changing gear.",
+          "facts": ["F9"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does an electric motor do in a vehicle?",
+          "right": "It turns electrical energy into motion of a shaft",
+          "wrong": [
+            "It stores energy as chemical charge in the cells",
+            "It turns the wheels only after the engine is hot",
+            "It changes alternating current into stored fuel"
+          ],
+          "why": "The motor converts electrical energy into mechanical motion that turns a shaft.",
+          "facts": ["F1"]
+        },
+        {
+          "ask": "What is torque?",
+          "right": "A twisting force",
+          "wrong": [
+            "A store of chemical energy",
+            "The speed of the wheels only",
+            "A type of battery cell"
+          ],
+          "why": "Torque is the twisting force that a magnetic field exerts to rotate the shaft.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "In an induction motor, what does the stator do?",
+          "right": "Its windings create a rotating magnetic field",
+          "wrong": [
+            "It stores direct current for the battery",
+            "It rubs on the wheels to make heat",
+            "It spins while the outer frame stays still"
+          ],
+          "why": "Wire windings in the stator create the rotating magnetic field.",
+          "facts": ["F3"]
+        },
+        {
+          "ask": "When can an electric motor deliver its maximum torque?",
+          "right": "Even when it is turning very slowly",
+          "wrong": [
+            "Only when it is spinning very rapidly",
+            "Only after a multi-speed gear change",
+            "Only when the battery is nearly empty"
+          ],
+          "why": "An electric motor delivers maximum torque even at a very low turning speed.",
+          "facts": ["F7"]
+        }
+      ]
+    },
+    {
+      "id": "electric-drive-2",
+      "title": "The battery pack",
+      "steps": [
+        {
+          "heading": "The battery under the floor",
+          "text": "An electric car's battery pack is made of many connected cells, plus the hardware and software that manage them. Those cells together store the energy for the trip.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "Charged particles inside a cell",
+          "text": "Lithium ions are charged particles of lithium. While the cell supplies power, they move from the anode to the cathode, the two sides of the cell. A separator keeps those sides from touching.",
+          "facts": ["F12", "F13"]
+        },
+        {
+          "heading": "Energy counted in kilowatt-hours",
+          "text": "Battery capacity is the energy the pack can store, measured in kilowatt-hours. One kilowatt-hour is 1,000 watts of power used for one hour.",
+          "facts": ["F15", "F16"]
+        },
+        {
+          "heading": "Suppose a round example",
+          "text": "Suppose an electric car uses 20 kilowatt-hours to travel 100 kilometres. 100 divided by 20 is 5 kilometres for each kilowatt-hour.",
+          "facts": ["F17", "F18"]
+        },
+        {
+          "heading": "From each kilowatt-hour to range",
+          "text": "Suppose a usable charge of 60 kilowatt-hours. Each kilowatt-hour moves the car 5 kilometres, so 60 times 5 gives 300 kilometres.",
+          "facts": ["F18"]
+        },
+        {
+          "heading": "High voltage stays with trained people",
+          "text": "Work on the high-voltage electrical parts of an electric car is only for suitably trained and qualified technicians. A driver should leave that work to them.",
+          "facts": ["F19"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is an electric vehicle battery pack made of?",
+          "right": "Many connected cells, plus hardware and software",
+          "wrong": [
+            "One single cell and a fuel tank",
+            "Only the motor and its spinning shaft",
+            "Overhead wires and the running rails"
+          ],
+          "why": "The pack links many cells with the hardware and software that manage them.",
+          "facts": ["F11"]
+        },
+        {
+          "ask": "What does a kilowatt-hour measure?",
+          "right": "Energy, such as 1,000 watts used for one hour",
+          "wrong": [
+            "The twisting force on the motor shaft",
+            "The voltage of a tram overhead wire",
+            "The time a charger stays plugged in"
+          ],
+          "why": "A kilowatt-hour is 1,000 watts of power used for one hour.",
+          "facts": ["F15"]
+        },
+        {
+          "ask": "In this example, how far does each kilowatt-hour move the car?",
+          "right": "5 kilometres",
+          "wrong": ["20 kilometres", "60 kilometres", "100 kilometres"],
+          "why": "Dividing 100 kilometres by 20 kilowatt-hours gives 5 kilometres.",
+          "facts": ["F17", "F18"]
+        },
+        {
+          "ask": "Who may work on an electric vehicle's high-voltage parts?",
+          "right": "Suitably trained and qualified technicians",
+          "wrong": [
+            "Any driver who has read the handbook",
+            "A passenger during a normal trip",
+            "Anyone who can open the charging flap"
+          ],
+          "why": "High-voltage work must be carried out only by suitably trained and qualified technicians.",
+          "facts": ["F19"]
+        }
+      ]
+    },
+    {
+      "id": "electric-drive-3",
+      "title": "Slowing down makes power",
+      "steps": [
+        {
+          "heading": "The brakes you already know",
+          "text": "When a car slows, ordinary brakes use friction. They turn the vehicle's motion energy into heat, and that heat escapes into the air.",
+          "facts": ["F21"]
+        },
+        {
+          "heading": "The motor running backwards",
+          "text": "In regenerative braking, the wheels turn the electric motor. The motor then acts as a generator, slowing the vehicle and sending electricity back to the battery.",
+          "facts": ["F22"]
+        },
+        {
+          "heading": "Some energy is lost on the way",
+          "text": "Regenerative braking cannot recover all the motion energy. Energy is lost as the generator makes electricity, and again as the battery stores it.",
+          "facts": ["F25", "F26"]
+        },
+        {
+          "heading": "City traffic and efficiency",
+          "text": "Regenerative braking has little effect on efficiency in steady highway driving. In city traffic, with more slowing, it can improve efficiency much more.",
+          "facts": ["F24"]
+        },
+        {
+          "heading": "Why friction brakes stay",
+          "text": "Electric cars keep ordinary friction brakes. Regenerative braking cannot supply enough stopping force in an emergency, and it is limited when the battery is full.",
+          "facts": ["F28"]
+        },
+        {
+          "heading": "A braking train can share power",
+          "text": "A braking train can send recovered energy to another train speeding up nearby. It can also send that energy back to the grid through a substation, a site that handles the supply.",
+          "facts": ["F29"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What do ordinary friction brakes do with a car's motion energy?",
+          "right": "They turn it into heat that escapes into the air",
+          "wrong": [
+            "They send it back into the battery as electricity",
+            "They store it in the motor until the next start",
+            "They pass it to another car on the same road"
+          ],
+          "why": "Friction brakes turn motion energy into heat that escapes into the air.",
+          "facts": ["F21"]
+        },
+        {
+          "ask": "During regenerative braking, what does the electric motor do?",
+          "right": "It acts as a generator and sends electricity back",
+          "wrong": [
+            "It draws more current to spin the wheels faster",
+            "It locks the wheels the way a handbrake does",
+            "It turns the battery current into petrol"
+          ],
+          "why": "The rotating wheels turn the motor, which generates electricity and slows the vehicle.",
+          "facts": ["F22"]
+        },
+        {
+          "ask": "Why can regenerative braking not recover all the motion energy?",
+          "right": "Energy is lost while it is converted and stored",
+          "wrong": [
+            "The battery refuses any charge while moving",
+            "Friction brakes recover the energy as electricity",
+            "The motor stops turning as soon as braking starts"
+          ],
+          "why": "Energy is lost in making electricity and again in storing it in the battery.",
+          "facts": ["F25", "F26"]
+        },
+        {
+          "ask": "Why do electric cars still have friction brakes?",
+          "right": "Regenerative braking is not enough in an emergency stop",
+          "wrong": [
+            "Regenerative braking works only on the highway",
+            "The motor cannot turn unless the brakes are hot",
+            "Friction brakes are the only way to charge the battery"
+          ],
+          "why": "Regenerative braking cannot supply enough stopping force in an emergency stop.",
+          "facts": ["F28"]
+        }
+      ]
+    },
+    {
+      "id": "electric-drive-4",
+      "title": "Plugging in",
+      "steps": [
+        {
+          "heading": "A car beside a power point",
+          "text": "In Australia, a household power point can charge a car. The battery needs direct current, which flows one way. The point supplies alternating current, which reverses, at most 2.4 kilowatts.",
+          "facts": ["F30", "F31"]
+        },
+        {
+          "heading": "A dedicated home charger",
+          "text": "In Australia, a dedicated home charger can supply up to 7 kilowatts on single-phase power, one alternating supply. A licensed electrician installs it.",
+          "facts": ["F32", "F33"]
+        },
+        {
+          "heading": "Fast chargers and the battery",
+          "text": "A fast charger sends direct current more directly to the battery. It bypasses the car's own charger, the part that turns alternating current into direct current.",
+          "facts": ["F34"]
+        },
+        {
+          "heading": "The last part of a fast charge",
+          "text": "During fast charging, batteries generally reduce charging power at 80 per cent. Filling from there up to 100 per cent is therefore slower.",
+          "facts": ["F35"]
+        },
+        {
+          "heading": "Cold weather and the battery",
+          "text": "In the cold, the electrolyte, the liquid inside the battery, begins to freeze. It then carries ions, charged particles, less well, and driving range falls because energy heats the pack.",
+          "facts": ["F37", "F38"]
+        },
+        {
+          "heading": "Warming up before a cold trip",
+          "text": "Many electric vehicles offer a feature called preconditioning. It warms the cabin and the battery before driving in cold weather.",
+          "facts": ["F39"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why does an electric car have an onboard charger?",
+          "right": "The battery needs direct current, and the supply is alternating",
+          "wrong": [
+            "The motor can run only on alternating current",
+            "The onboard charger replaces the friction brakes",
+            "Household power points already supply direct current"
+          ],
+          "why": "The battery needs direct current, so incoming alternating current must be converted.",
+          "facts": ["F30"]
+        },
+        {
+          "ask": "What is the maximum charging power from a standard Australian power point?",
+          "right": "2.4 kilowatts",
+          "wrong": ["7 kilowatts", "22 kilowatts", "80 kilowatts"],
+          "why": "In Australia, a standard household power point supplies at most 2.4 kilowatts.",
+          "facts": ["F31"]
+        },
+        {
+          "ask": "Who installs a dedicated home charger in Australia?",
+          "right": "A licensed electrician",
+          "wrong": [
+            "The driver, using the cable supplied with the car",
+            "Any adult who can reach the switchboard",
+            "The car maker, during a normal service visit"
+          ],
+          "why": "In Australia, installing a dedicated home charger is a job for a licensed electrician.",
+          "facts": ["F33"]
+        },
+        {
+          "ask": "What usually happens to fast charging after 80 per cent?",
+          "right": "Charging power drops, so the last part is slower",
+          "wrong": [
+            "Charging power rises until the battery is full",
+            "The onboard charger takes over and speeds up",
+            "The car switches from direct current to petrol"
+          ],
+          "why": "Batteries generally reduce charging power once they reach 80 per cent.",
+          "facts": ["F35"]
+        }
+      ]
+    },
+    {
+      "id": "electric-drive-5",
+      "title": "Trains and trams",
+      "steps": [
+        {
+          "heading": "The arm on a train roof",
+          "text": "An electric train draws power from an overhead wire. A roof-mounted apparatus called a pantograph keeps contact with that wire as the train moves.",
+          "facts": ["F40"]
+        },
+        {
+          "heading": "The return path through the rails",
+          "text": "After the current has powered the train or tram, it passes through the wheels into the running rails. That completes the circuit back to the supply.",
+          "facts": ["F41"]
+        },
+        {
+          "heading": "Different voltages on different lines",
+          "text": "Melbourne trams use 600 volts of direct current, which flows one way. Melbourne trains use 1,500 volts of direct current. A volt is the unit of that electrical push.",
+          "facts": ["F42"]
+        },
+        {
+          "heading": "Queensland's higher overhead voltage",
+          "text": "Queensland Rail uses 25,000 volts of alternating current, which keeps reversing direction. That is many times the voltage on Melbourne's tram and train lines.",
+          "facts": ["F42"]
+        },
+        {
+          "heading": "Why some lines use higher voltage",
+          "text": "Stepping up alternating-current voltage lowers the current needed to carry power. Tram lines use lower-voltage direct current, so their voltage drops quickly over distance.",
+          "facts": ["F43"]
+        },
+        {
+          "heading": "Overhead wires stay live",
+          "text": "Overhead railway wires carry dangerous high voltage and are always treated as live. Electricity can jump across an air gap, so a shock does not need direct contact.",
+          "facts": ["F44"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is a pantograph?",
+          "right": "A roof apparatus that draws power from the overhead wire",
+          "wrong": [
+            "The running rail that returns current to the supply",
+            "The onboard charger inside an electric car",
+            "A friction brake used only in an emergency"
+          ],
+          "why": "A pantograph on the roof draws power from the overhead wire.",
+          "facts": ["F40"]
+        },
+        {
+          "ask": "How does current return after powering a tram?",
+          "right": "Through the wheels and into the running rails",
+          "wrong": [
+            "Back up the overhead wire on a second contact",
+            "Through the air gap beside the pantograph",
+            "Into a household power point at the depot"
+          ],
+          "why": "Current passes through the wheels into the running rails to complete the circuit.",
+          "facts": ["F41"]
+        },
+        {
+          "ask": "What voltage do Melbourne trams use?",
+          "right": "600 volts direct current",
+          "wrong": [
+            "1,500 volts direct current",
+            "25,000 volts alternating current",
+            "2.4 volts alternating current"
+          ],
+          "why": "Melbourne trams use 600 volts of direct current on their overhead wires.",
+          "facts": ["F42"]
+        },
+        {
+          "ask": "How should overhead railway wires be treated?",
+          "right": "As live and dangerous at all times",
+          "wrong": [
+            "As safe whenever a train is not passing",
+            "As live only if someone is touching them",
+            "As harmless because the rails carry the current"
+          ],
+          "why": "Overhead wires must always be treated as live, because electricity can jump across an air gap.",
+          "facts": ["F44"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}

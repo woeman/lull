@@ -333,12 +333,6 @@
           "publisher": "Australian Government (energy.gov.au)",
           "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/electric-vehicle-batteries-and-motors",
           "words": "An EV's battery capacity is measured in kilowatt-hours (kWh). This represents the amount of energy the battery can store."
-        },
-        {
-          "title": "Electric car battery fact of the week",
-          "publisher": "United States Department of Energy",
-          "url": "https://www.energy.gov/node/915956",
-          "words": "Battery-electric vehicles have capacities ranging from 12 kilowatt-hours (kWh) in the Scion iQ EV"
         }
       ]
     },
@@ -658,12 +652,6 @@
           "words": "A dedicated EV charger is directly connected to your home power supply and must be installed by a licensed electrician."
         },
         {
-          "title": "Making your apartment building EV ready",
-          "publisher": "NSW Government (NSW Climate and Energy Action)",
-          "url": "https://www.energy.nsw.gov.au/households/transport/electric-vehicles/apartment",
-          "words": "All electrical work must be carried out by a licensed electrician."
-        },
-        {
           "title": "Preparing for your new EV",
           "publisher": "Government of Western Australia",
           "url": "https://www.wa.gov.au/service/environment/environment-information-services/preparing-your-new-ev",
@@ -799,12 +787,6 @@
       "from": [],
       "sources": [
         {
-          "title": "Dewirement involving freight train YC77 (RO-2018-011)",
-          "publisher": "Australian Transport Safety Bureau",
-          "url": "https://atsb.gov.au/sites/default/files/media/5778580/ro-2018-011_final.pdf",
-          "words": "traction power is supplied to electric locomotives and train units through a train-borne pantograph contacting the OHLE contact wire."
-        },
-        {
           "title": "Derailment of train TD1094, Clifton Hill, Victoria, on 13 July 2025 (RO-2025-005)",
           "publisher": "Australian Transport Safety Bureau",
           "url": "https://www.atsb.gov.au/sites/default/files/2025-10/RO-2025-005%20Preliminary.pdf",
@@ -819,12 +801,6 @@
       "who": "",
       "from": [],
       "sources": [
-        {
-          "title": "Dewirement involving freight train YC77 (RO-2018-011)",
-          "publisher": "Australian Transport Safety Bureau",
-          "url": "https://atsb.gov.au/sites/default/files/media/5778580/ro-2018-011_final.pdf",
-          "words": "The traction power circuit is completed by the current passing from the locomotive through the wheels of the train, into the rail"
-        },
         {
           "title": "Brunswick West Tramway Substation including plant and equipment",
           "publisher": "Heritage Victoria (Victorian Heritage Database)",
@@ -857,12 +833,6 @@
           "publisher": "Australian Transport Safety Bureau",
           "url": "https://www.atsb.gov.au/sites/default/files/2025-10/RO-2025-005%20Preliminary.pdf",
           "words": "The Melbourne metropolitan rail system is an electrified network. Trains were supplied 1500 V direct current (DC) by an overhead wire system."
-        },
-        {
-          "title": "Dewirement involving freight train YC77 (RO-2018-011)",
-          "publisher": "Australian Transport Safety Bureau",
-          "url": "https://atsb.gov.au/sites/default/files/media/5778580/ro-2018-011_final.pdf",
-          "words": "QR's mainline electrification adopted an autotransformer type system for OHLE supply at 25 kV alternating current (AC)."
         },
         {
           "title": "Basic Electrical Safety Requirements (CIVIL-SR-003)",
@@ -1033,6 +1003,7 @@
     "Changed in the check. F29 rewritten from a rail engineering paper: the Transport for NSW standard it cited opens as an unreadable file.",
     "Changed in the check. F38 keeps its two US sources: the sentence quoted from Transport for NSW is not on that page.",
     "Changed in the check. F46 reworded to match the US Department of Energy page, because the YourHome page would not open.",
-    "Changed in the check. F48 trimmed: the part about extended-range cars rested only on the YourHome page."
+    "Changed in the check. F48 trimmed: the part about extended-range cars rested only on the YourHome page.",
+    "Changed in the last read. Sources taken off F33 (the sentence is no longer on the NSW page) and off F16, F40, F41 and F42 (links that no longer open). Each fact keeps at least one other source."
   ]
 }
