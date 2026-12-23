@@ -3,7 +3,7 @@
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { FRAMEWORKS, checkStory, createGemini, readArticle, runDailyNews, sydneyDate, wordCount } from '../tools/daily-news.mjs';
+import { FRAMEWORKS, MAX_CALLS, checkStory, createGemini, readArticle, runDailyNews, sydneyDate, wordCount } from '../tools/daily-news.mjs';
 
 const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
@@ -117,6 +117,7 @@ const pick = { link: LINK, topic: 'housing' };
 const quiet = { log() {}, error() {} };
 
 check(wordCount(ARTICLE) >= 120, 'the made-up article is long enough to count as source text');
+check(MAX_CALLS === 8, 'the daily Gemini call cap is 8');
 
 {
   const item = sourceItem();
@@ -303,7 +304,23 @@ await withRoot(async root => {
   });
   await gemini.generate('pick', { type: 'object' });
   const written = await gemini.generate('write', { type: 'object' });
-  check(written.title === 'Housing plan' && gemini.calls() === 4, 'a busy Flash-Lite model is tried once more');
+  check(written.title === 'Housing plan' && gemini.calls() === 5 && gemini.calls() <= MAX_CALLS, 'a busy Flash-Lite model is tried once more');
+}
+
+{
+  const gemini = createGemini({
+    apiKey: 'test-key',
+    log: quiet,
+    retryDelayMs: 0,
+    fetchImpl: async () => ({ ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' })
+  });
+  let stopped = '';
+  for (let i = 0; i < 3; i++) {
+    try { await gemini.generate('pick', { type: 'object' }); }
+    catch (e) { stopped = String(e.message || e); }
+  }
+  check(gemini.calls() === 8, 'busy models may use all 8 calls');
+  check(stopped.includes('stopped after 8 Gemini calls'), 'a ninth Gemini call is refused by our own cap');
 }
 
 if (failures.length) {

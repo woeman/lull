@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const FLASH_MODEL = 'gemini-3.8-flash';
 export const FLASH_LITE_MODEL = 'gemini-3.5-flash-lite';
-export const MAX_CALLS = 4;
+export const MAX_CALLS = 8;
 
 export const FEEDS = [
   { name: 'ABC News Australia', url: 'https://www.abc.net.au/news/feed/51120/rss.xml' },
