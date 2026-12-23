@@ -1488,6 +1488,25 @@ export async function runDailyNews(opts = {}) {
     savedStories.push(kept);
     if (sourceText) sources[story.link] = sourceText;
   }
+  for (const story of savedStories) {
+    const sourceText = sources[story.link] || '';
+    if (!story.long?.paragraphs?.length || !sourceText) continue;
+    const sad = isSadStory([story.title, story.summary, story.why, sourceText].join(' '));
+    const longErrors = checkLong(story.long, { summary: story.summary, sourceText, sad });
+    if (!longErrors.length) continue;
+    log.error(story.id + ' long read failed checks. ' + longErrors.join('; '));
+    const kept = [];
+    for (const paragraph of story.long.paragraphs) {
+      const piece = { ...story.long, paragraphs: [paragraph] };
+      piece.words = wordCount(longText(piece));
+      if (!checkLong(piece, { summary: story.summary, sourceText, sad }).length) kept.push(paragraph);
+    }
+    if (kept.length) {
+      const next = { ...story.long, paragraphs: kept, words: wordCount(longText({ paragraphs: kept })) };
+      if (!checkLong(next, { summary: story.summary, sourceText, sad }).length) story.long = next;
+      else delete story.long;
+    } else delete story.long;
+  }
   if (watch?.date && !/^\d{4}-\d{2}-\d{2}$/.test(watch.date)) {
     const keptISO = watchISODate(watch.dateISO || watch.date, dateISO);
     if (keptISO) watch = { ...watch, date: keptISO };
@@ -1562,6 +1581,26 @@ export async function runDailyNews(opts = {}) {
     Object.assign(story, copyJson(prev));
     if (rank) story.rank = rank;
   };
+  const dropFailedLong = (story, sourceText, sad) => {
+    if (!story?.long?.paragraphs?.length) return false;
+    const opts = { summary: story.summary, sourceText, sad };
+    if (!checkLong(story.long, opts).length) return false;
+    const kept = [];
+    for (const paragraph of story.long.paragraphs) {
+      const piece = { ...story.long, paragraphs: [paragraph] };
+      piece.words = wordCount(longText(piece));
+      if (!checkLong(piece, opts).length) kept.push(paragraph);
+    }
+    if (kept.length) {
+      const next = { ...story.long, paragraphs: kept, words: wordCount(longText({ paragraphs: kept })) };
+      if (!checkLong(next, opts).length) {
+        story.long = next;
+        return true;
+      }
+    }
+    delete story.long;
+    return true;
+  };
   const persist = async () => {
     const files = new Set(catalog.map(p => p.file));
     const checkedDay = () => {
@@ -1615,6 +1654,16 @@ export async function runDailyNews(opts = {}) {
           const indexAt = savedStories.findIndex(item => item.id === id);
           if (indexAt >= 0) savedStories.splice(indexAt, 1);
           changed = true;
+          continue;
+        }
+        if (reasons.every(error => /long read/.test(error))) {
+          if (dropFailedLong(story, sources[story.link] || '', isSadStory([story.title, story.summary, story.why, sources[story.link] || ''].join(' ')))) {
+            if (!keptLogged.has(id + ':long')) {
+              log.error(id + ' long read failed checks. ' + reasons.join('; '));
+              keptLogged.add(id + ':long');
+            }
+            changed = true;
+          }
           continue;
         }
         if (!keptLogged.has(id)) {

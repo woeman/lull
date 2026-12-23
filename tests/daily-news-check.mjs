@@ -1230,7 +1230,7 @@ await withRoot(async root => {
   before.complete = false;
   await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(before, null, 2));
   const techArticle = ARTICLE + ' Metr found a fault in the Canberra housing software.';
-  const script = [];
+  const script = [longDraft(), longDraft(), { claims: [] }];
   for (const id of TOPICS) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await runDailyNews({
@@ -1239,9 +1239,39 @@ await withRoot(async root => {
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const good = ['markets', 'politics', 'insurance'].map(id => saved.stories.find(story => story.id === id));
+  const savedTech = saved.stories.find(story => story.id === 'tech');
   check(good.every(story => story?.frameworks?.prism && story?.frameworks?.spectrum), 'one failing old story still saves the good lenses on the other three');
-  check(saved.stories.find(story => story.id === 'tech').long.paragraphs[0].text.includes('Anthropic recently found the same fault.'), 'a failed old story keeps its last saved long read');
-  check(checkLong(saved.stories.find(story => story.id === 'tech').long, { summary: saved.stories.find(story => story.id === 'tech').summary, sourceText: techArticle }).includes('long read names the wrong finder'), 'the finder fact check still fails the old tech long read');
+  check(savedTech?.frameworks?.prism && savedTech?.frameworks?.spectrum, 'a long-read failure keeps the good lenses on that story');
+  check(!JSON.stringify(savedTech?.long || {}).includes('Anthropic recently found the same fault.'), 'a long read that fails the fact check is not left published');
+  check(!savedTech?.long || checkLong(savedTech.long, { summary: savedTech.summary, sourceText: techArticle }).length === 0, 'a rewritten long read still has to pass the same fact checks');
+  check(checkLong({ paragraphs: [{ heading: 'The Canberra count', text: tech.long.paragraphs[0].text }], sources: tech.long.sources, words: wordCount(tech.long.paragraphs[0].text) }, { summary: tech.summary, sourceText: techArticle }).includes('long read names the wrong finder'), 'the finder fact check still fails the old tech long read');
+});
+
+await withRoot(async root => {
+  await savedDay(root);
+  const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  for (const story of before.stories) {
+    delete story.frameworks;
+    delete story.spotlight;
+  }
+  const tech = before.stories.find(story => story.id === 'tech');
+  tech.long.paragraphs.push({ heading: 'The fault', text: 'Anthropic recently found the same fault in the Canberra housing software.' });
+  tech.long.words = wordCount(tech.long.paragraphs.map(paragraph => paragraph.text).join(' '));
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(before, null, 2));
+  const techArticle = ARTICLE + ' Metr found a fault in the Canberra housing software.';
+  const badLong = longDraft('Anthropic recently found the same fault.');
+  const script = [badLong, badLong];
+  for (const id of TOPICS) script.push(...lensSteps(id));
+  script.push({ text: '', date: '', source: '', link: '' });
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: true,
+    fetchImpl: mockFetch({ pages: { [LINKS.tech]: { status: 200, body: articleHtml(techArticle) } } })
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const savedTech = saved.stories.find(story => story.id === 'tech');
+  check(savedTech?.frameworks?.spectrum, 'a failed long-read rewrite still keeps that story and its new lenses');
+  check(!JSON.stringify(saved).includes('Anthropic recently found the same fault.'), 'a paragraph that fails the fact check is not published');
+  check(savedTech?.long?.paragraphs?.some(paragraph => paragraph.text.includes('12 homes')), 'a long-read paragraph that still passes is kept');
 });
 
 await withPictureRoot(async root => {
@@ -1294,6 +1324,22 @@ await withRoot(async root => {
   check(result.status === 'lens-unsaved', 'paid calls with nothing saved finish red');
   check(notes.includes('Paid lens calls were made and no lens was saved.'), 'paid calls with nothing saved say why in one line');
 });
+
+{
+  const workflow = await readFile(new URL('../.github/workflows/daily-news.yml', import.meta.url), 'utf8');
+  const commitAt = workflow.indexOf('Commit today\'s files');
+  const keyAt = workflow.indexOf('Stop if GEMINI_API_KEY is missing');
+  const newsAt = workflow.indexOf('Write today\'s stories and market numbers');
+  const commit = workflow.slice(commitAt, workflow.indexOf('Request a Pages build'));
+  const news = workflow.slice(newsAt, commitAt);
+  check(keyAt >= 0 && newsAt > keyAt && commitAt > newsAt, 'the key check still runs before the news step and the commit');
+  check(/id: key/.test(workflow.slice(keyAt, newsAt)) && /id: news/.test(news), 'the key check and the news step are named for the commit rule');
+  check(/if: always\(\) && steps\.key\.outcome == 'success' && \(steps\.news\.outcome == 'success' \|\| steps\.news\.outcome == 'failure'\)/.test(commit), 'the commit step still runs when the news step fails');
+  check(!/continue-on-error:\s*true/.test(news), 'a failed news step still leaves the run red');
+  check(/git add data\/daily/.test(commit) && !/git add (?!data\/daily)/.test(commit), 'the commit step still saves only data/daily');
+  check(/Refusing to commit on \$BRANCH/.test(commit) && /Refusing to save a test push onto main/.test(commit) && /Pictures only saves to grok\/daily-pictures, never to main/.test(commit) && /grok\/daily-pictures saves only from the manual button/.test(commit), 'the commit step keeps every branch rule');
+  check(/steps\.key\.outcome == 'success'/.test(commit), 'a failed key check does not commit');
+}
 
 function runStarter(cwd, env, timeoutMs = 20000) {
   return new Promise((resolve, reject) => {

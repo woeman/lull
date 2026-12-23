@@ -35,6 +35,7 @@ jobs:
         run: ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
 
       - name: Stop if GEMINI_API_KEY is missing
+        id: key
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -44,6 +45,7 @@ jobs:
           fi
 
       - name: Write today's stories and market numbers
+        id: news
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_IMAGE_KEY: ${{ secrets.GEMINI_IMAGE_KEY }}
@@ -51,6 +53,7 @@ jobs:
         run: node tools/run-daily-news.mjs
 
       - name: Commit today's files
+        if: always() && steps.key.outcome == 'success' && (steps.news.outcome == 'success' || steps.news.outcome == 'failure')
         run: |
           DATE=$(TZ=Australia/Sydney date +%F)
           BRANCH="${{ github.ref_name }}"
