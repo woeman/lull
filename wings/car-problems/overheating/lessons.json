@@ -1,6 +1,6 @@
 {
   "id": "overheating",
-  "intro": "How to read overheating signs, how the cooling system works, what goes wrong, and why you pull over and wait.",
+  "intro": "How to read overheating signs, how the cooling system works, what goes wrong, and why you stop and wait.",
   "theory": ["physics-3", "physics-7", "chemistry-6"],
   "live": false,
   "lessons": [
@@ -10,7 +10,7 @@
       "steps": [
         {
           "heading": "The gauge watches the coolant",
-          "text": "The temperature gauge on the dashboard shows how hot the engine coolant has become. NRMA says coolant draws excess heat from the engine to keep it at a working temperature.",
+          "text": "The temperature gauge shows how hot the engine coolant has become. Coolant is the liquid circulating through the engine to carry heat away. NRMA says it draws excess heat from the engine.",
           "facts": ["F1"]
         },
         {
@@ -20,18 +20,18 @@
         },
         {
           "heading": "Blue for cold, red for too hot",
-          "text": "RACV says a blue thermometer symbol means the coolant is still cold, while a red thermometer warns that the engine is too hot and may be overheating.",
+          "text": "RACV says that on many newer cars a blue thermometer symbol means the coolant is still cold. A red thermometer warns that the engine is too hot and may be overheating.",
           "facts": ["F3"]
         },
         {
           "heading": "A gauge can mislead after a leak",
-          "text": "A coolant temperature sensor reads the coolant's heat and sends that signal to the dashboard. NRMA patrol Terry Smith warns that a gauge can look cooler once the sensor is no longer sitting in liquid.",
+          "text": "A coolant temperature sensor reads the coolant's heat and sends that signal to the car's computer. NRMA patrol Terry Smith warns the gauge can look cooler once the sensor is no longer in liquid.",
           "facts": ["F4", "F5"]
         },
         {
-          "heading": "Steam under the bonnet",
-          "text": "Steam under the bonnet, or a bonnet that feels unusually hot, is a clear sign of overheating. RACV lists steam from under the bonnet among the signs of trouble in hot weather.",
-          "facts": ["F6"]
+          "heading": "Steam, or a bonnet that feels hot",
+          "text": "Steam under the bonnet, or a bonnet that feels unusually hot, can mean overheating. Do not open the bonnet while steam is escaping, because the steam can burn you.",
+          "facts": ["F6", "F31"]
         },
         {
           "heading": "A sweet smell or a coloured puddle",
@@ -56,7 +56,7 @@
           "right": "The temperature needle climbing towards the red zone",
           "wrong": [
             "The fuel gauge dropping faster than usual",
-            "The oil-pressure light turning green",
+            "The temperature needle dropping towards cold",
             "The headlights dimming at idle"
           ],
           "why": "NRMA says the first sign is usually the temperature needle rising towards the red zone.",
@@ -74,12 +74,12 @@
           "facts": ["F3"]
         },
         {
-          "ask": "Why can a temperature gauge mislead you after coolant has leaked away?",
+          "ask": "Why does NRMA patrol Terry Smith say a temperature gauge can mislead you after coolant has leaked away?",
           "right": "The sensor may no longer be sitting in liquid, so the car can appear to have cooled",
           "wrong": [
             "The gauge always reads cold once the engine is switched off",
             "A leak makes the coolant hotter, so the needle stays in the red",
-            "The sensor only works when the radiator cap is open"
+            "The sensor only reads correctly after the engine has cooled"
           ],
           "why": "NRMA patrol Terry Smith warns that the sensor can mislead once it is no longer sitting in liquid.",
           "facts": ["F5"]
@@ -97,17 +97,17 @@
         },
         {
           "heading": "Coolant is more than water",
-          "text": "Engine coolant is a mixture of water and additives, including antifreeze and corrosion inhibitors. NRMA says those additives help prevent overheating, freezing and internal corrosion.",
+          "text": "Engine coolant is a mixture of water and additives, including antifreeze and corrosion inhibitors, chemicals that slow rust. NRMA says those additives help prevent overheating, freezing and internal corrosion.",
           "facts": ["F10"]
         },
         {
           "heading": "Coolant is a poison to people",
-          "text": "Sweet coolant with ethylene glycol can kill if swallowed. Keep it from children. Call the Poisons Information Centre on 13 11 26, or Triple Zero (000) if someone collapses, has a seizure or stops breathing.",
+          "text": "Ethylene glycol, the usual antifreeze, can kill if swallowed. In Australia call 13 11 26 at once, and do not wait for symptoms. Keep coolant away from children.",
           "facts": ["F12"]
         },
         {
           "heading": "Coolant is a poison to pets",
-          "text": "Ethylene glycol coolant is deadly to pets drawn to its sweet taste. A cat licking paws after a puddle can take a fatal amount. Clean spills at once and call a vet straight away.",
+          "text": "Ethylene glycol coolant is deadly to dogs and cats. A cat licking paws after walking through a puddle can suffer fatal kidney failure. Clean spills at once and call a vet.",
           "facts": ["F13"]
         },
         {
@@ -117,7 +117,7 @@
         },
         {
           "heading": "The radiator and the fan",
-          "text": "The radiator is a heat exchanger with many small tubes and thin metal fins. NRMA says the cooling fan forces air through those fins when the car is stuck in traffic.",
+          "text": "The radiator is a heat exchanger that passes heat from hot coolant into the air. Thin fins add surface. In traffic, the cooling fan forces air through the radiator.",
           "facts": ["F16", "F17"]
         }
       ],
@@ -135,24 +135,24 @@
         },
         {
           "ask": "If someone swallows engine coolant, what should you do in Australia?",
-          "right": "Call 13 11 26, or Triple Zero (000) in a collapse or seizure",
+          "right": "Call 13 11 26 at once, and do not wait for symptoms",
           "wrong": [
             "Wait for symptoms before calling anyone for advice",
             "Give them water and wait until the next morning",
-            "Call a mechanic before calling for any medical help"
+            "Call roadside help first and wait to see if they recover"
           ],
-          "why": "Coolant with ethylene glycol can be fatal, so call 13 11 26 immediately, or Triple Zero (000) in an emergency.",
+          "why": "In Australia, call the Poisons Information Centre on 13 11 26 immediately, and do not wait for symptoms.",
           "facts": ["F12"]
         },
         {
           "ask": "Why is spilled coolant dangerous to pets?",
           "right": "Tiny amounts can cause fatal kidney failure in dogs and cats",
           "wrong": [
-            "Pets avoid the smell, so a spill is safe outdoors",
             "Only a large drink can harm a dog or a cat",
-            "Coolant is harmful to people but harmless to pets"
+            "A pet is safe if it only walks through the spill",
+            "Coolant harms people, but pets can usually recover alone"
           ],
-          "why": "Ethylene glycol coolant is deadly to pets, and even a cat licking its paws after a puddle can take a fatal amount.",
+          "why": "Even a small amount of ethylene glycol coolant can cause fatal kidney failure in dogs and cats.",
           "facts": ["F13"]
         },
         {
@@ -173,14 +173,9 @@
       "title": "What goes wrong",
       "steps": [
         {
-          "heading": "A leak is a common starting point",
-          "text": "A coloured puddle under a parked car can mean coolant is leaking. External leaks commonly come from hoses that harden and crack, or from a damaged or rusted radiator.",
-          "facts": ["F20"]
-        },
-        {
           "heading": "Where coolant commonly escapes",
-          "text": "External leaks commonly come from hoses that harden and crack, loose clamps, a damaged radiator or a leaking water pump. A split hose drops both coolant level and system pressure.",
-          "facts": ["F20"]
+          "text": "A coloured puddle under a parked car can mean coolant is leaking. External leaks commonly come from hoses that harden and crack, loose clamps, or a damaged radiator.",
+          "facts": ["F7", "F20"]
         },
         {
           "heading": "Not every leak leaves a puddle",
@@ -189,18 +184,23 @@
         },
         {
           "heading": "A thermostat stuck closed",
-          "text": "A faulty thermostat can jam stuck closed. That disrupts coolant circulation to the radiator and can cause the engine to overheat.",
+          "text": "A thermostat is the temperature-controlled valve between the engine and the radiator. If it jams stuck closed, coolant cannot circulate properly and the engine can overheat.",
           "facts": ["F22"]
         },
         {
           "heading": "When the pump or belt fails",
-          "text": "If the water pump fails, or the drive belt that spins it becomes loose or breaks, coolant can no longer circulate properly. RAC WA lists water pump failure among the causes of overheating.",
+          "text": "The water pump pushes coolant through the engine and out to the radiator. If the pump fails, or the drive belt that spins it breaks, coolant can no longer circulate and the engine overheats.",
           "facts": ["F23"]
         },
         {
-          "heading": "Traffic jams and long hills",
-          "text": "A weak cooling system often shows up first in slow traffic, when natural airflow across the radiator disappears. Climbing a long hill or towing a trailer adds extra heat stress.",
-          "facts": ["F25", "F26"]
+          "heading": "The cooling fan in slow traffic",
+          "text": "The cooling fan sits near the radiator and forces air through it when the car is stopped or crawling. A dead fan often shows up first in slow traffic, when natural airflow disappears.",
+          "facts": ["F17", "F25"]
+        },
+        {
+          "heading": "Hills, loads and hot weather",
+          "text": "Climbing a long hill, towing a trailer or driving in hot weather adds extra heat. That extra load can push coolant temperatures higher and expose a weak cooling system.",
+          "facts": ["F26"]
         }
       ],
       "check": [
@@ -208,11 +208,11 @@
           "ask": "Where do external coolant leaks commonly come from?",
           "right": "Hoses that harden and crack, or a damaged radiator",
           "wrong": [
-            "The fuel tank when it is nearly empty",
-            "The cabin heater when it is switched off",
-            "The battery once the engine is running"
+            "A hose clamp that is still tight and undamaged",
+            "The radiator only after the engine has cooled",
+            "A water pump that is still circulating coolant"
           ],
-          "why": "External coolant leaks commonly come from cracked hoses, a damaged radiator or similar cooling parts.",
+          "why": "External coolant leaks commonly come from cracked hoses, loose clamps or a damaged radiator.",
           "facts": ["F20"]
         },
         {
@@ -221,7 +221,7 @@
           "wrong": [
             "No. Every coolant leak leaves a bright puddle",
             "No. Coolant only leaks when the engine is cold",
-            "Yes, but only from the fuel tank, never the engine"
+            "Yes, but only after the radiator has been drained"
           ],
           "why": "NRMA says coolant can leak inside the engine even when none is seen coming out.",
           "facts": ["F21"]
@@ -231,8 +231,8 @@
           "right": "Disrupt coolant circulation and cause the engine to overheat",
           "wrong": [
             "Cool the engine too quickly on a cold morning",
-            "Stop the fuel pump from reaching the tank",
-            "Keep the radiator fan running after shutdown"
+            "Keep the cooling fan off while the car is stopped",
+            "Let coolant circulate only while the car is moving"
           ],
           "why": "A thermostat stuck closed disrupts coolant circulation and can cause overheating.",
           "facts": ["F22"]
@@ -241,11 +241,11 @@
           "ask": "Why does a dead cooling fan often show up first in slow traffic?",
           "right": "Natural airflow across the radiator disappears when the car stops",
           "wrong": [
-            "Traffic makes the coolant freeze in the radiator",
-            "The fan only runs when the car is on a motorway",
-            "Slow traffic switches the water pump off completely"
+            "The fan only needs to run when the car is moving fast",
+            "Slow traffic makes the coolant too cold to circulate",
+            "The radiator cools best when no air is moving past it"
           ],
-          "why": "Driving at speed forces air across the radiator, but that natural airflow disappears when the car slows or stops.",
+          "why": "When the car slows or stops, natural airflow across the radiator disappears, so the fan must move the air.",
           "facts": ["F25"]
         }
       ]
@@ -266,22 +266,22 @@
         },
         {
           "heading": "Never open a hot radiator cap",
-          "text": "Never remove a radiator cap or coolant reservoir cap while the engine is hot. The cooling system stays under high pressure and can spray boiling coolant and steam, causing severe scalds.",
+          "text": "Never remove a hot radiator cap or coolant reservoir cap. High pressure can spray boiling coolant and steam, causing severe scalds, burns from hot liquid or steam.",
           "facts": ["F29"]
         },
         {
           "heading": "Steam and the cooling fan",
-          "text": "Do not open the bonnet while steam is escaping, because escaping steam can seriously burn you. Keep hands and clothing clear of the cooling fan, which can keep spinning after the ignition is off.",
+          "text": "Do not open the bonnet while steam is escaping, because steam can seriously burn you. Keep the bonnet closed until the engine is cool, and keep clear of the fan.",
           "facts": ["F31"]
         },
         {
           "heading": "If someone is scalded",
-          "text": "Hold a steam or coolant scald under cool running water for 20 minutes. Never apply ice or creams. Call Triple Zero (000) for severe or deep burns, or burns to the face, hands or airway.",
+          "text": "Hold a steam or coolant burn under cool running water at once for 20 minutes. Never use ice or creams. Call Triple Zero (000) for severe burns.",
           "facts": ["F33"]
         },
         {
-          "heading": "Waiting, then getting help",
-          "text": "Letting an overheated engine cool completely can take more than an hour. RACQ says just adding water will not fix the cause, so call roadside assistance or take the car to a mechanic.",
+          "heading": "Waiting, then a tow",
+          "text": "Letting an overheated engine cool can take more than an hour or several hours. Heat can even rise after shutdown. Do not drive on. Call roadside assistance or arrange a tow to a mechanic.",
           "facts": ["F32", "F34"]
         }
       ],
@@ -294,16 +294,16 @@
             "Open the bonnet at once to look for steam",
             "Remove the radiator cap to release the pressure"
           ],
-          "why": "RACQ says pull over in a safe place as soon as any signs of overheating are noted and switch off the engine.",
+          "why": "Australian motoring clubs say pull over somewhere safe and switch off the engine.",
           "facts": ["F27"]
         },
         {
           "ask": "Why must you never remove a radiator cap while the engine is hot?",
           "right": "The system stays under pressure and can spray boiling coolant and steam",
           "wrong": [
-            "The cap is only a dust cover and does not affect pressure",
+            "The cap only keeps dust out and does not hold pressure",
             "Opening it lets cold air in, which cracks the radiator",
-            "The cap can only be removed while the engine is running"
+            "The cap is safe to open as soon as the engine is switched off"
           ],
           "why": "A hot cooling system can spray boiling coolant and steam with enough force to cause severe scalds.",
           "facts": ["F29"]
@@ -313,21 +313,21 @@
           "right": "Do not open the bonnet, because escaping steam can seriously burn you",
           "wrong": [
             "Open the bonnet at once so the steam can escape faster",
-            "Hold the bonnet open while the fan is still spinning",
-            "Stand close so you can see where the steam is coming from"
+            "Open the bonnet a little and stand back from the steam",
+            "Wait until the steam stops, then open the hot radiator cap"
           ],
-          "why": "Mazda's manual says steam from an overheated engine is dangerous and could seriously burn you.",
+          "why": "Escaping steam can seriously burn you, so do not open the bonnet while steam is escaping.",
           "facts": ["F31"]
         },
         {
           "ask": "If someone is scalded by steam or hot coolant, what is the first aid?",
-          "right": "Cool running water for 20 minutes, with no ice or creams",
+          "right": "Cool running water at once for 20 minutes, with no ice or creams",
           "wrong": [
             "Put ice on the burn until the pain eases",
             "Cover the burn with cream and wrap it tightly",
             "Run warm water over the burn for a few minutes"
           ],
-          "why": "Australian health authorities advise cool running water for 20 minutes, and never ice or creams.",
+          "why": "Australian health authorities advise cool running water at once for 20 minutes, and never ice or creams.",
           "facts": ["F33"]
         }
       ]
@@ -338,32 +338,32 @@
       "steps": [
         {
           "heading": "Metal grows when it is heated",
-          "text": "Solid metals grow larger when heated. If a hot engine part is bolted tightly so it cannot expand freely, thermal stress builds up and can damage it.",
+          "text": "Solid metals grow larger when heated. If a hot engine part is bolted tightly so it cannot expand freely, thermal stress, the force from that trapped expansion, builds up and can damage it.",
           "facts": ["F35"]
         },
         {
           "heading": "Aluminium and iron grow differently",
-          "text": "Different metals expand at different rates. Aluminium expands roughly twice as much as iron or steel, so an alloy cylinder head on a cast-iron block can bend and stress the joint.",
+          "text": "Aluminium expands roughly twice as much as iron or steel. An alloy cylinder head on a cast-iron engine block can bend and stress the joint between them.",
           "facts": ["F36"]
         },
         {
           "heading": "A cylinder head can warp",
-          "text": "Extreme heat can bend or warp the cylinder head, the bolted-on metal top that seals the cylinders. RACV lists warped cylinder heads among the serious damage overheating can cause.",
+          "text": "The cylinder head is the bolted-on metal top that seals the cylinders, the chambers where fuel burns. Extreme heat can warp it and ruin the flat surface needed to keep the engine sealed.",
           "facts": ["F37"]
         },
         {
           "heading": "The head gasket is a tight seal",
-          "text": "The head gasket is clamped between the engine block and the cylinder head. It seals the combustion chambers and keeps oil and coolant separate. Overheating is the most common reason it fails.",
+          "text": "The head gasket is clamped between the engine block and the cylinder head. It seals the combustion chambers, where fuel burns, and keeps oil and coolant separate. Overheating is the most common reason it fails.",
           "facts": ["F38"]
         },
         {
           "heading": "Signs a head gasket has blown",
-          "text": "When a head gasket blows, coolant can leak into the cylinders and make persistent white exhaust smoke. It can also mix into the engine oil and turn it into a milky residue.",
+          "text": "When a head gasket blows, meaning the seal fails, coolant can leak into the cylinders and make persistent white exhaust smoke. It can also mix into the engine oil and turn it milky.",
           "facts": ["F39"]
         },
         {
-          "heading": "A short extra drive can cost a lot",
-          "text": "RACQ says continuing to drive an overheating car, even for a very short distance, greatly increases engine damage and repair costs. Take the car to a mechanic rather than pressing on.",
+          "heading": "Stop, and arrange a tow",
+          "text": "RACQ says continuing to drive an overheating car, even for a very short distance, greatly increases engine damage. Stop safely and arrange a tow. Never drive on to a mechanic.",
           "facts": ["F41"]
         }
       ],
@@ -406,10 +406,10 @@
           "right": "Even a very short extra distance can greatly increase engine damage",
           "wrong": [
             "A short drive helps the fan cool the engine",
-            "Damage only starts after several hours of driving",
-            "The engine is safe if the heater is on full"
+            "Damage only starts after a long drive at speed",
+            "The engine is safe if you drive slowly to a mechanic"
           ],
-          "why": "RACQ says engine damage and repair costs can be greatly increased by continuing to drive, even for a very short distance.",
+          "why": "RACQ says engine damage can be greatly increased by continuing to drive, even for a very short distance.",
           "facts": ["F41"]
         }
       ]
