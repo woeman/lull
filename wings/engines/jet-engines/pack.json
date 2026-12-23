@@ -1,0 +1,1020 @@
+{
+  "station": "jet-engines",
+  "wing": "engines",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Pushing air backwards",
+      "idea": "A jet engine moves an aeroplane forward by accelerating a stream of air backwards, using the same action-reaction principle that sends an untied balloon across a room.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
+    },
+    {
+      "n": 2,
+      "title": "The trip through the engine",
+      "idea": "Air flows continuously through a jet engine in one steady stream—slowed by the inlet, squeezed by the fan and compressor, heated at constant pressure in the combustion chamber, expanded through the turbine that drives the front, and accelerated out the nozzle.",
+      "facts": ["F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18"]
+    },
+    {
+      "n": 3,
+      "title": "The big fan at the front",
+      "idea": "On a modern airliner's turbofan engine, the large front fan pushes most of the incoming air around the hot core rather than through it, improving fuel efficiency and reducing jet exhaust noise.",
+      "facts": ["F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28"]
+    },
+    {
+      "n": 4,
+      "title": "Hotter than its own metal",
+      "idea": "High-pressure turbine blades spin at more than 10,000 revolutions per minute inside gas hotter than their metal's melting point, surviving through single-crystal nickel superalloys, internal and surface air cooling, ceramic thermal coatings and blade-containment testing.",
+      "facts": ["F29", "F30", "F31", "F32", "F33", "F34", "F35", "F36", "F37", "F38"]
+    },
+    {
+      "n": 5,
+      "title": "What passengers notice",
+      "idea": "The sounds and events passengers experience—from auxiliary power hum and start-up whine to reverse thrust on landing, bird strikes and engine-out safeguards—reflect how jet engines are started, slowed, tested and backed up by safety rules.",
+      "facts": ["F39", "F40", "F41", "F42", "F43", "F44", "F45", "F46", "F47", "F48"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Thrust is the forward force produced by an aircraft's engines to overcome aerodynamic drag and move the aeroplane through the air.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What is Thrust? — Beginner's Guide to Aeronautics",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-thrust/",
+          "words": "Thrust is the force which moves an aircraft through the air. Thrust is used to overcome the drag of an airplane"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "When the opening of an inflated balloon is released, air escapes through it and propels the balloon in the opposite direction.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Rocket Principles",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/rocket/TRCRocket/rocket_principles.html",
+          "words": "When the nozzle is released, air escapes through it and the balloon is propelled in the opposite direction."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "Under Newton's third law of motion, whenever one body exerts a force on a second body, the first experiences an equal force in the opposite direction.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "4.4 Newton's Third Law of Motion: Symmetry in Forces — College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/4-4-newtons-third-law-of-motion-symmetry-in-forces",
+          "words": "Whenever one body exerts a force on a second body, the first body experiences a force that is equal in magnitude and opposite in direction"
+        },
+        {
+          "title": "Gas Turbine Propulsion — Beginner's Guide to Aeronautics",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/turbine-engines/",
+          "words": "all thrust is generated through some application of Newton's third law of motion. For every action there is an equal and opposite reaction."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "A jet engine generates forward thrust by accelerating gas towards the rear of the engine, which pushes the engine and aircraft forward in the opposite direction.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What is Thrust? — Beginner's Guide to Aeronautics",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-thrust/",
+          "words": "The engine does work on the gas and accelerates the gas to the rear of the engine; the thrust is generated in the opposite direction"
+        },
+        {
+          "title": "How do the Blades of a Jet Engine Start Turning? — Ask an Engineer",
+          "publisher": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://alum.mit.edu/slice/how-do-blades-jet-engine-start-turning",
+          "words": "gases form and expand, exerting force and providing forward thrust as they shoot from the rear of the engine, causing the aircraft to move forward."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "A reaction engine such as a rocket does not move forward by pushing on the ground or the air behind it; the engine pushes on the gas it expels, and the gas pushes back on the engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "4.4 Newton's Third Law of Motion: Symmetry in Forces — College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/4-4-newtons-third-law-of-motion-symmetry-in-forces",
+          "words": "It is a common misconception that rockets propel themselves by pushing on the ground or on the air behind them."
+        },
+        {
+          "title": "Rocket Principles",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/rocket/TRCRocket/rocket_principles.html",
+          "words": "The rocket pushes on the gas, and the gas in turn pushes on the rocket."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Unlike a rocket engine, which carries its own oxygen, a gas turbine engine takes the oxygen it needs for combustion from the surrounding air.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Gas Turbine Propulsion — Beginner's Guide to Aeronautics",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/turbine-engines/",
+          "words": "unlike the rocket engine which must carry its oxygen for combustion, the turbine engine gets its oxygen from the surrounding air."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Because a gas turbine engine relies on surrounding air as its working fluid, it cannot work in outer space where there is no air.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Gas Turbine Propulsion — Beginner's Guide to Aeronautics",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/turbine-engines/",
+          "words": "A turbine engine does not work in outer space because there is no surrounding air."
+        },
+        {
+          "title": "What is Thrust? — Beginner's Guide to Aeronautics",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-thrust/",
+          "words": "Thrust is a mechanical force, so the propulsion system must be in physical contact with a working fluid to produce thrust."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "The amount of thrust a jet engine produces depends on both the amount of gas accelerated through the engine and the increase in its velocity from entry to exit.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What is Thrust? — Beginner's Guide to Aeronautics",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-thrust/",
+          "words": "depends on the amount of gas that is accelerated and on the difference in velocity of the gas through the engine."
+        },
+        {
+          "title": "Thrust Equation — Beginner's Guide to Aeronautics",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/",
+          "words": "The thrust is then equal to the exit mass flow rate times the exit velocity minus the free stream mass flow rate"
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "One way to generate high thrust efficiently for transport aeroplanes is to move a large amount of air each second while changing its velocity only modestly.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Thrust Equation — Beginner's Guide to Aeronautics",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/",
+          "words": "A large amount of air is processed each second, but the velocity is not changed very much."
+        },
+        {
+          "title": "Unified Propulsion Lecture: Efficiencies of Aircraft Engines",
+          "publisher": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://web.mit.edu/16.unified/www/SPRING/propulsion/UnifiedPropulsion3/UnifiedPropulsion3.htm",
+          "words": "require higher efficiency and fly at lower speeds usually employ engines with relatively larger inlet areas and lower thrust per unit mass flow"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Unlike a car's spark-ignited piston engine, which burns fuel in intermittent bursts, a gas turbine engine runs continuously on the open Brayton cycle, with intake, compression, combustion, expansion and exhaust all taking place at the same time in different sections.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Aviation Maintenance Technician Handbook — Powerplant (FAA-H-8083-32B), Glossary",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/14_amtp_glossary.pdf",
+          "words": "the intake, compression, combustion, expansion, and exhaust events all take place at the same time, but in different locations within the engine."
+        },
+        {
+          "title": "Gas Turbine Handbook — Section 3.2.1.1 Conventional Type Combustion",
+          "publisher": "U.S. Department of Energy National Energy Technology Laboratory (NETL) / University of California, Irvine",
+          "url": "https://www.netl.doe.gov/sites/default/files/gas-turbine-handbook/3-2-1-1.pdf",
+          "words": "are “continuous” rather than intermittent, and occur at constant pressure. This is in contrast to the automobile spark ignited “Otto Cycle” engine"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "In cruising flight, the engine inlet slows the incoming airstream before it reaches the front stage of blades, which has the largest diameter and biggest blades visible from the front.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Turbine Engine Thermodynamic Cycle — Brayton Cycle",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/WWW/K-12/airplane/brayton.html",
+          "words": "In cruising flight, the inlet slows the air stream as it is brought to the compressor face"
+        },
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "The first stage, visible from the front of the engine, is the largest diameter and has the biggest blades."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "An axial-flow compressor directs air along the engine axis through alternating stages of rotating blades (rotors) and fixed stationary vanes (stators).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Aviation Maintenance Technician Handbook — Powerplant (FAA-H-8083-32B), Glossary",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/14_amtp_glossary.pdf",
+          "words": "The compressor is made of a number of stages of rotating compressor blades between stages of stationary stator vanes."
+        },
+        {
+          "title": "Power Turbine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/WWW/K-12/airplane/powturb.html",
+          "words": "rows, called rotors, are connected to the central shaft and rotate at high speed. Other rows, called stators, are fixed"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Each successive compressor stage squeezes the air through smaller blades, raising both its pressure and its temperature before it enters the combustion chamber.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "Each subsequent stage contains smaller diameter and thinner blades of increasing pitch. The compression in each stage raises the air temperature and pressure."
+        },
+        {
+          "title": "Gas Turbine Handbook — Section 3.2.1.1 Conventional Type Combustion",
+          "publisher": "U.S. Department of Energy National Energy Technology Laboratory (NETL) / University of California, Irvine",
+          "url": "https://www.netl.doe.gov/sites/default/files/gas-turbine-handbook/3-2-1-1.pdf",
+          "words": "As a result, the air exits the compressor and enters the combustor at both an elevated pressure and an elevated temperature."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "In the ring-shaped combustion chamber sitting between the compressor and the turbine, fuel is sprayed into the high-pressure air and burns at constant pressure, heating and expanding the gas.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Combustor — Burner",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/WWW/K-12/airplane/burner.html",
+          "words": "The burner sits between the compressor and the power turbine. The burner is arranged like an annulus, or a doughnut"
+        },
+        {
+          "title": "Aviation Maintenance Technician Handbook — Powerplant (FAA-H-8083-32B), Glossary",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/14_amtp_glossary.pdf",
+          "words": "Fuel is sprayed into the air passing through the engine and burned. Heat from the burning air/fuel mixture expands the air"
+        },
+        {
+          "title": "Turbine Engine Thermodynamic Cycle — Brayton Cycle",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/WWW/K-12/airplane/brayton.html",
+          "words": "The combustion process in the burner occurs at constant pressure"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "In a running jet engine, the amount of fuel injected into the combustion chamber controls the thrust.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "In a jet engine, the amount of fuel injected into the combustion chamber controls thrust."
+        },
+        {
+          "title": "How do the Blades of a Jet Engine Start Turning? — Ask an Engineer",
+          "publisher": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://alum.mit.edu/slice/how-do-blades-jet-engine-start-turning",
+          "words": "Thrust is produced when the pilot adds more fuel, which speeds up the engine even more, increasing its power output."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Downstream of the combustion chamber, hot gas spins the power turbine, which extracts energy to turn a shaft that drives the compressor.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Power Turbine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/WWW/K-12/airplane/powturb.html",
+          "words": "All gas turbine engines have a power turbine located downstream of the burner to extract energy from the hot flow and turn the compressor."
+        },
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "The turbine section extracts a portion of the available energy from the airflow to turn a shaft, which drives the compressor."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Turbofan engines split their compressors and turbines into separate sections linked by nested shafts—called spools—with the fan shaft passing through the core shaft in a two-spool layout.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Turbofan Engine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html",
+          "words": "The fan shaft passes through the core shaft for mechanical reasons. This type of arrangement is called a two spool engine"
+        },
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "Each sub-section in the turbine section connects to a specific sub-section of the compressor section via a split-spool shaft."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "At the rear of the engine, the nozzle accelerates the remaining hot exhaust gas out into the surrounding air to produce thrust and sets the mass flow rate through the engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Nozzles — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/airplane/nozzle.html",
+          "words": "have a nozzle to produce thrust, to conduct the exhaust gases back to the free stream, and to set the mass flow rate"
+        },
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "The remaining energy causes rapid air expansion in the nozzle of the tail pipe, accelerates the gas to a high velocity, and produces thrust."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Modern passenger airliners widely use turbofan engines because they combine high thrust with good fuel efficiency and lower noise than pure turbojets.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Turbofan Engine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html",
+          "words": "Most modern airliners use turbofan engines because of their high thrust and good fuel efficiency."
+        },
+        {
+          "title": "Jet Engine Noise Generation, Prediction and Control — Handbook of Noise and Vibration Control, Chapter 86",
+          "publisher": "NASA Technical Reports Server (NASA Glenn Research Center)",
+          "url": "https://ntrs.nasa.gov/api/citations/20050198876/downloads/20050198876.pdf",
+          "words": "The turbofan engine was developed for subsonic transports, which in addition to better fuel efficiency also helped mitigate engine noise"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "A turbofan's large ducted front fan splits incoming air into two paths: part enters the hot core for combustion, while the rest is diverted around the outside of the core.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Turbofan Engine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html",
+          "words": "The rest of the incoming air passes through the fan and bypasses, or goes around the engine, just like the air through a propeller."
+        },
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "The large first stage design of a turbofan engine, a ducted fan, diverts some of the air around the engine core."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "An engine's bypass ratio is the mass of air moved around the outside of the core by the fan divided by the mass of air moving through the core.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Aviation Maintenance Technician Handbook — Powerplant (FAA-H-8083-32B), Glossary",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/14_amtp_glossary.pdf",
+          "words": "Bypass ratio. The ratio of the mass of air moved by the fan to the mass of air moved by the core engine."
+        },
+        {
+          "title": "Turbofan Engine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html",
+          "words": "The ratio of the air that goes around the engine to the air that goes through the core is called the bypass ratio."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Adding a large bypass fan allows a turbofan to generate more thrust for nearly the same fuel burned in the core, improving propulsive efficiency.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Turbofan Engine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html",
+          "words": "a turbofan generates more thrust for nearly the same amount of fuel used by the core."
+        },
+        {
+          "title": "Unified Propulsion Lecture: Efficiencies of Aircraft Engines",
+          "publisher": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://web.mit.edu/16.unified/www/SPRING/propulsion/UnifiedPropulsion3/UnifiedPropulsion3.htm",
+          "words": "Whereas trends in propulsive efficiency are due to generally higher bypass ratio engines."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Because a turbofan's fan has many blades enclosed inside an inlet duct, it can operate efficiently at higher flight speeds than an open propeller.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Turbofan Engine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html",
+          "words": "Because the fan is enclosed by the inlet and is composed of many blades, it can operate efficiently at higher speeds than a simple propeller."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Turbofans cut jet exhaust noise compared with pure turbojets because moving a larger mass of air lets the engine produce the same thrust at lower exhaust velocities.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Jet Engine Noise Generation, Prediction and Control — Handbook of Noise and Vibration Control, Chapter 86",
+          "publisher": "NASA Technical Reports Server (NASA Glenn Research Center)",
+          "url": "https://ntrs.nasa.gov/api/citations/20050198876/downloads/20050198876.pdf",
+          "words": "The most common and effective way to reduce jet noise is to simply reduce the exhaust velocity."
+        },
+        {
+          "title": "Suppression of Turbofan and Turbojet Engine Generated Noise (Master's Thesis, 1972)",
+          "publisher": "University of Central Florida Libraries (STARS)",
+          "url": "https://stars.library.ucf.edu/context/rtd/article/1021/viewcontent/26335.pdf",
+          "words": "Compared to turbojet engines, the turbofan engine has higher airflows and thus can produce a given thrust with lower exhaust velocities."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "High-speed fighter aeroplanes typically use slimmer, low-bypass turbofans fitted with afterburners, which inject and burn extra fuel in the oxygen-rich exhaust for additional thrust.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Turbofan Engine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html",
+          "words": "Many modern fighter planes actually use low bypass ratio turbofans equipped with afterburners."
+        },
+        {
+          "title": "Unified Propulsion Lecture: Efficiencies of Aircraft Engines",
+          "publisher": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://web.mit.edu/16.unified/www/SPRING/propulsion/UnifiedPropulsion3/UnifiedPropulsion3.htm",
+          "words": "For fighter aircraft that need high thrust/weight and fly at high speed, it is typical to employ engines with smaller inlet areas"
+        },
+        {
+          "title": "Aviation Maintenance Technician Handbook — Powerplant (FAA-H-8083-32B), Glossary",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/14_amtp_glossary.pdf",
+          "words": "Fuel is sprayed into the hot, oxygen-rich exhaust in the afterburner, where it is ignited and burned to produce additional thrust."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Rolls-Royce states that its Trent 1000 turbofan engine has a 10:1 bypass ratio.",
+      "kind": "claim",
+      "who": "Rolls-Royce",
+      "from": [],
+      "sources": [
+        {
+          "title": "Trent 1000: Boeing 787 Engine",
+          "publisher": "Rolls-Royce",
+          "url": "https://www.rolls-royce.com/products-and-services/civil-aerospace/widebody/trent-1000.aspx",
+          "words": "10:1 bypass ratio is the highest bypass ratio of any Trent, a key feature providing fuel efficiency and reduced noise."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Rolls-Royce states that over 85% of the Trent 1000 engine's thrust is generated by its 2.8-metre-diameter front fan.",
+      "kind": "claim",
+      "who": "Rolls-Royce",
+      "from": [],
+      "sources": [
+        {
+          "title": "Trent 1000: Boeing 787 Engine",
+          "publisher": "Rolls-Royce",
+          "url": "https://www.rolls-royce.com/products-and-services/civil-aerospace/widebody/trent-1000.aspx",
+          "words": "Over 85% of the engine's thrust is generated by the 2.8m diameter fan."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "With a 10:1 bypass ratio such as Rolls-Royce's figure for the Trent 1000, every 1 kilogram of air entering the core is matched by 10 kilograms bypassing it, making 11 kilograms in total; dividing 10 by 11 shows that about 90.9% of the incoming air never passes through the combustion chamber.",
+      "kind": "worked",
+      "who": "",
+      "from": ["F21", "F26"],
+      "sources": []
+    },
+    {
+      "id": "F29",
+      "says": "The hot combustion gas striking the first-stage turbine blades of a modern jet engine can be hotter than the melting point of the metal alloy the blades are made from.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "ARCANE Research — High Temperature Research Centre",
+          "publisher": "University of Birmingham",
+          "url": "https://www.birmingham.ac.uk/research/centres-institutes/high-temperature-research/arcane/arcane-research",
+          "words": "Operating in a gas stream ~ 200 to 300 ºC above the melting point of the alloy"
+        },
+        {
+          "title": "Coatings for Turbine Blades",
+          "publisher": "University of Cambridge (Department of Materials Science & Metallurgy)",
+          "url": "https://www.phase-trans.msm.cam.ac.uk/2003/Superalloys/coatings/images/",
+          "words": "Because they allow surface temperatures higher than the melting point of the substrate, ensuring the integrity of TBCs is critical."
+        },
+        {
+          "title": "Special Projects Laboratory — Turbine Cooling",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/special-projects-laboratory-turbine-cooling/",
+          "words": "Cooling has allowed engines to operate at temperatures above the temperature limits of their materials, thus producing more thrust."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "High-pressure turbine blades rotate at more than 10,000 revolutions per minute while enduring extreme heat, placing heavy rotational stress on the metal.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Coatings for Turbine Blades",
+          "publisher": "University of Cambridge (Department of Materials Science & Metallurgy)",
+          "url": "https://www.phase-trans.msm.cam.ac.uk/2003/Superalloys/coatings/images/",
+          "words": "To temperatures approaching the substrated melting point, one must add the considerable stresses caused by rotation at more than 10,000 rpm."
+        },
+        {
+          "title": "ARCANE Research — High Temperature Research Centre",
+          "publisher": "University of Birmingham",
+          "url": "https://www.birmingham.ac.uk/research/centres-institutes/high-temperature-research/arcane/arcane-research",
+          "words": "Rotating at more than 12,000rpm with blade tip speeds up to 1,200mph"
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Jet engines use titanium alloys in cooler sections where low density and strength suit the conditions, but replace them with nickel-based superalloys in the hottest turbine stages.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Coatings for Turbine Blades",
+          "publisher": "University of Cambridge (Department of Materials Science & Metallurgy)",
+          "url": "https://www.phase-trans.msm.cam.ac.uk/2003/Superalloys/coatings/images/",
+          "words": "titanium is ideal for its strength and density, but not at high temperatures, where it is replaced by nickel-based superalloys"
+        },
+        {
+          "title": "ARCANE Research — High Temperature Research Centre",
+          "publisher": "University of Birmingham",
+          "url": "https://www.birmingham.ac.uk/research/centres-institutes/high-temperature-research/arcane/arcane-research",
+          "words": "Nickel superalloy single crystal (SX) castings operate in the very hottest parts of the modern jet engine"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "When metal turbine blades are continuously exposed to high temperatures and centrifugal loads, they can gradually deform through a process called creep.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Aviation Maintenance Technician Handbook — Powerplant (FAA-H-8083-32B), Glossary",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/14_amtp_glossary.pdf",
+          "words": "Creep. The deformation of a metal part that is continually exposed to high centrifugal loads and temperatures."
+        },
+        {
+          "title": "Creep Deformation of Metals — Designing for Creep Resistance (DoITPoMS)",
+          "publisher": "University of Cambridge",
+          "url": "https://www.doitpoms.ac.uk/tlplib/creep/other_metals.php",
+          "words": "creep is still a major concern in when designing metallic components that have to function at high temperatures."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Casting a turbine blade as a single crystal removes internal grain boundaries, which have weaker properties and otherwise act as pathways for creep deformation.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Creep Deformation of Metals — Designing for Creep Resistance (DoITPoMS)",
+          "publisher": "University of Cambridge",
+          "url": "https://www.doitpoms.ac.uk/tlplib/creep/other_metals.php",
+          "words": "A single crystal structure shows the highest creep resistance as there are no grain boundaries."
+        },
+        {
+          "title": "ARCANE Research — High Temperature Research Centre",
+          "publisher": "University of Birmingham",
+          "url": "https://www.birmingham.ac.uk/research/centres-institutes/high-temperature-research/arcane/arcane-research",
+          "words": "the properties of the grain boundary are degraded compared to those of the individual grains."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "To form a single-crystal turbine blade instead of freezing the metal all at once, the molten alloy solidifies gradually as its mould is moved slowly from a furnace zone above its melting point to one below.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "ARCANE Research — High Temperature Research Centre",
+          "publisher": "University of Birmingham",
+          "url": "https://www.birmingham.ac.uk/research/centres-institutes/high-temperature-research/arcane/arcane-research",
+          "words": "solidifies by slowly moving from a region of a furnace above the melting point to one below."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "First-stage turbine blades are built hollow so cooler air tapped from the compressor can be pumped through internal passages to carry heat away from the metal.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Power Turbine — Beginner's Guide to Propulsion",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www.grc.nasa.gov/WWW/K-12/airplane/powturb.html",
+          "words": "The blade is hollow and cool air, which is bled off the compressor, is pumped through the blade and out through the small holes"
+        },
+        {
+          "title": "Aviation Maintenance Technician Handbook — Powerplant (FAA-H-8083-32B), Glossary",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/14_amtp_glossary.pdf",
+          "words": "Compressor bleed air is used for anti-icing the inlet ducts and for cooling the turbine inlet guide vanes and first stage turbine blades."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "In film cooling, air ejected through tiny holes on a turbine blade creates a thin blanket of cooler air across the blade surface to lower the temperature near the metal.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Special Projects Laboratory — Turbine Cooling",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/special-projects-laboratory-turbine-cooling/",
+          "words": "Film cooling ejects cooling air from holes in the blade, resulting in a thin layer of cool air on the blade surface."
+        },
+        {
+          "title": "Coatings for Turbine Blades",
+          "publisher": "University of Cambridge (Department of Materials Science & Metallurgy)",
+          "url": "https://www.phase-trans.msm.cam.ac.uk/2003/Superalloys/coatings/images/",
+          "words": "note the drop of temperature close to the blade surface due to the presence of a thin cooling air film"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "High-temperature turbine parts are also insulated by ceramic thermal barrier coatings that have low thermal conductivity.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Coatings for Turbine Blades",
+          "publisher": "University of Cambridge (Department of Materials Science & Metallurgy)",
+          "url": "https://www.phase-trans.msm.cam.ac.uk/2003/Superalloys/coatings/images/",
+          "words": "A second type of coatings applied to high-temperature parts are known as thermal barrier coatings (TBC). These are ceramic coatings with very low thermal conductivity."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Safety rules in the United States and the European Union require engine makers to show that if a compressor or turbine blade breaks off, the engine contains it without a dangerous failure. The US rule calls for this to be shown in engine tests.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "14 CFR § 33.94 — Blade containment and rotor unbalance tests",
+          "publisher": "Electronic Code of Federal Regulations (U.S. Federal Aviation Administration)",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/subpart-F/section-33.94",
+          "words": "it must be demonstrated by engine tests that the engine is capable of containing damage without catching fire and without failure of its mounting attachments"
+        },
+        {
+          "title": "EASA/FAA Significant Standard Differences (SSD) — Turbine Engines (CS-E 810)",
+          "publisher": "European Union Aviation Safety Agency (EASA)",
+          "url": "https://www.easa.europa.eu/sites/default/files/dfu/EASA-FAA%20SSD%20List%20%28TIP%20Rev6%29_Turb%20Eng_CS-E%20Am4%20vs%20Part33%20Am34_FINAL2.pdf",
+          "words": "It must be demonstrated that any single compressor or turbine blade will be contained after Failure and that no Hazardous Engine Effect can arise"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "While an airliner is on the ground with its main engines shut down, a small turbine called an auxiliary power unit (APU) supplies electrical power and compressed air.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Aviation Maintenance Technician Handbook — Powerplant (FAA-H-8083-32B), Glossary",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/14_amtp_glossary.pdf",
+          "words": "APUs are installed in the aircraft and are used to supply electrical power, air, and hydraulic pressure when the main engines are not running."
+        },
+        {
+          "title": "How do the Blades of a Jet Engine Start Turning? — Ask an Engineer",
+          "publisher": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://alum.mit.edu/slice/how-do-blades-jet-engine-start-turning",
+          "words": "provides the plane with electricity and compressed air for the air conditioning system while the plane is on the ground."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "To start a jet engine, a starter must first spin the engine up to a speed that builds enough airflow for fuel to be ignited, and the engine then accelerates to a self-sustaining idle speed.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Aviation Maintenance Technician Handbook — Powerplant (FAA-H-8083-32B), Chapter 5: Engine Starting Systems",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/07_amtp_ch5.pdf",
+          "words": "the starter must turn the engine up to a speed that provides enough airflow through the engine for fuel to be ignited."
+        },
+        {
+          "title": "How do the Blades of a Jet Engine Start Turning? — Ask an Engineer",
+          "publisher": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://alum.mit.edu/slice/how-do-blades-jet-engine-start-turning",
+          "words": "speeding up the engine until it reaches idle, the point at which it is self-sustaining."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "The pitched whine heard from a turbofan inlet comes from spinning fan and compressor blades passing through the air, with the pitch rising as blade speed or blade count increases.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Suppression of Turbofan and Turbojet Engine Generated Noise (Master's Thesis, 1972)",
+          "publisher": "University of Central Florida Libraries (STARS)",
+          "url": "https://stars.library.ucf.edu/context/rtd/article/1021/viewcontent/26335.pdf",
+          "words": "The higher the speed of the fan or the greater the number of blades, the higher the pitch of sound produced."
+        },
+        {
+          "title": "Jet Engine Noise Generation, Prediction and Control — Handbook of Noise and Vibration Control, Chapter 86",
+          "publisher": "NASA Technical Reports Server (NASA Glenn Research Center)",
+          "url": "https://ntrs.nasa.gov/api/citations/20050198876/downloads/20050198876.pdf",
+          "words": "identified using narrowband spectra in the far field knowing the shaft rotational speed and the number of rotor blades"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "When the relative speed of incoming air meeting the spinning fan blade tips becomes supersonic, the fan produces an inlet sound known as buzz-saw noise.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Jet Engine Noise Generation, Prediction and Control — Handbook of Noise and Vibration Control, Chapter 86",
+          "publisher": "NASA Technical Reports Server (NASA Glenn Research Center)",
+          "url": "https://ntrs.nasa.gov/api/citations/20050198876/downloads/20050198876.pdf",
+          "words": "Multiple Pure Tones or “buzzsaw” noise is also associated with the rotor operating at supersonic tip speeds."
+        },
+        {
+          "title": "On the prediction of \"buzz-saw\" noise in aero-engine inlet ducts",
+          "publisher": "University of Southampton Institutional Repository (ePrints Soton)",
+          "url": "https://eprints.soton.ac.uk/10234",
+          "words": "\"Buzz-saw\" noise radiated from an aero-engine inlet duct occurs when the relative speed of the inlet flow impinging on the fan blades is supersonic."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "Thrust reversers redirect engine airflow forward at an angle of about 45 degrees rather than straight ahead, making reverse thrust less forceful than normal forward thrust.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "Typically, the final path of the exhaust gases is about 45° from straight ahead."
+        },
+        {
+          "title": "Thrust Reversing — Propulsion Basics",
+          "publisher": "Purdue University School of Aeronautics and Astronautics",
+          "url": "https://engineering.purdue.edu/~propulsi/propulsion/jets/basics/reverse.html",
+          "words": "A discharge angle near 45 degrees is usually chosen, resulting in a proportionally less effective reverse thrust than the thrust of the same engine"
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "Wheel brakes are the primary means of stopping a jet aeroplane on landing, while reverse thrust assists deceleration and provides extra stopping help when runways are icy or snow-covered.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "While wheel brakes serve as the primary means to stop the airplane, reverse thrust, when available, assists in deceleration."
+        },
+        {
+          "title": "Thrust Reversing — Propulsion Basics",
+          "publisher": "Purdue University School of Aeronautics and Astronautics",
+          "url": "https://engineering.purdue.edu/~propulsi/propulsion/jets/basics/reverse.html",
+          "words": "when runways become icy or snow covered, an additional method of bringing the aircraft to stop is needed."
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "Bird strikes can happen in any phase of flight, but for aeroplanes they happen most during take-off and landing, close to the ground.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Wildlife Hazard Mitigation — Frequently Asked Questions and Answers",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/airports/airport_safety/wildlife/faq",
+          "words": "70% of strikes occur between 0 and 500 feet above ground level."
+        },
+        {
+          "title": "Australian aviation wildlife strike statistics (AR-2018-035)",
+          "publisher": "Australian Transport Safety Bureau",
+          "url": "https://www.atsb.gov.au/sites/default/files/media/5775747/ar-2018-035_final.pdf",
+          "words": "birds and aircraft more commonly share the same airspace while the aircraft is on the runway for take-off and landing"
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "says": "To be certified for airliner service, turbine engines must pass bird-ingestion tests in which a bird is launched at the most critical exposed location on the front blades.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "100 things that make safer skies: 91–100 — Flight Safety Australia",
+          "publisher": "Civil Aviation Safety Authority (CASA)",
+          "url": "https://www.flightsafetyaustralia.com/2014/09/100-things-that-make-safer-skies-91-100/",
+          "words": "This test involves the launching of a bird carcass at the engine's most critical exposed location."
+        },
+        {
+          "title": "14 CFR § 33.76 — Bird ingestion",
+          "publisher": "Electronic Code of Federal Regulations (U.S. Federal Aviation Administration)",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/subpart-E/section-33.76",
+          "words": "aimed at the most critical exposed location on the first stage rotor blades and ingested at a bird speed of 200-knots"
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "says": "During take-off, V1 is the decision speed: below V1 a crew can safely reject the take-off and stop on the remaining runway, whereas past V1 a multi-engine airliner is certified to continue taking off and climbing even if an engine fails.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "100 things that make safer skies: 91–100 — Flight Safety Australia",
+          "publisher": "Civil Aviation Safety Authority (CASA)",
+          "url": "https://www.flightsafetyaustralia.com/2014/09/100-things-that-make-safer-skies-91-100/",
+          "words": "V1, for instance, is known as the take-off decision speed. Beyond this speed, the aircraft is committed to flying even if an engine failure occurs"
+        },
+        {
+          "title": "Airplane Flying Handbook (FAA-H-8083-3C), Chapter 16: Transition to Jet-Powered Airplanes",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+          "words": "At speeds less than V1, it is considered safer to stop the aircraft within the accelerate-stop distance."
+        },
+        {
+          "title": "14 CFR § 25.121 — Climb: One-engine-inoperative",
+          "publisher": "Electronic Code of Federal Regulations (U.S. Federal Aviation Administration)",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-B/subject-group-ECFR14f0e2fcc647a42/section-25.121",
+          "words": "the steady gradient of climb must be positive for two-engine airplanes"
+        }
+      ]
+    },
+    {
+      "id": "F48",
+      "says": "To fly routes far from diversion airports—under rules called EDTO in Australia and ETOPS in the United States—both the specific aircraft-engine combination and the airline operator must hold special certification and approval.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Protocol (OPS.06) Extended diversion time operations (EDTO), May 2025",
+          "publisher": "Civil Aviation Safety Authority (CASA)",
+          "url": "https://www.casa.gov.au/sites/default/files/2024-02/protocol-ops-06-extended-diversion-time-operations-edto.pdf",
+          "words": "To perform EDTO, the aircraft engine combination (AEC) must be certified for use in EDTO during its type certification"
+        },
+        {
+          "title": "Advisory Circular AC 135-42 — Extended Operations (ETOPS) and Operations in the North Polar Area",
+          "publisher": "Federal Aviation Administration (FAA)",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_135-42.pdf",
+          "words": "To conduct ETOPS, the specified airplane-engine combination must be certificated to the airworthiness standards of transport-category airplanes and be approved for ETOPS."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact turbine gas-to-melting-point margin (200 to 300 degrees Celsius above alloy melting point) and exact thermal barrier coating temperature drop (100 to 300 degrees Celsius): each numeric range came from a single university source after a second academic paper could not be reliably reopened, so only the dual-sourced general fact (gas hotter than the metal's melting point) was included.",
+    "Specific national bird-strike figures (such as the FAA's US 1990-2025 phase percentages of 61% landing and 36% take-off/climb, and the ATSB's Australian 2004-2013 count of 14,571 reported birdstrikes with one in nine turbofan strikes involving engine ingestion): each statistic is reported by a single national regulator rather than two separate sources, so only the dual-sourced pattern (most frequent during take-off and landing at low heights) was included.",
+    "Specific US engine-test numeric thresholds such as the 15-second run-on time after fan-blade release (14 CFR 33.94) and 200-knot bird-ingestion speed (14 CFR 33.76): these exact figures were drawn from US regulations alone, so the pack states the shared US and European/Australian safety requirements without single-source test numbers.",
+    "Jet engine acceleration time from idle to full power (up to 10 seconds, FAA Airplane Flying Handbook) and chevron exhaust noise reduction (about 3 EPNdB, NASA): each figure came from a single source and was left out under the two-source rule for numbers.",
+    "Changed in the check. F15 trimmed: the part about engine speed rested only on an MIT alumni page that would not open in the check.",
+    "Changed in the check. F38 corrected: only the US rule spells out engine tests, and it covers the most critical fan or compressor blade and turbine blade. The European rule says it must be demonstrated for any single blade.",
+    "Changed in the check. F45 trimmed: the reason given, more birds at lower heights, came from an ATSB page that would not open, so a longer ATSB report now supports the pattern."
+  ]
+}

@@ -36,6 +36,58 @@ Add only those three files. Run node tools/stations.mjs check circuits power-gri
 Commit and push after each station. Do not merge. Then give me the branch link and anything a pack was missing.
 ```
 
+### Round 2: engines, one Grok prompt a station
+
+The three packs are checked and on `claude/lull-rulebook-g7dbcr`. Each prompt has its own branch and file, so all three can run at once. Two lessons from round 1 are built in: no more than two numbers in a step, and a reason whenever a sum and a stated limit differ.
+
+**Petrol engines**
+
+```
+Repo: github.com/woeman/lull. Read docs/station-rulebook.md and docs/lesson-rules.md on the branch claude/lull-rulebook-g7dbcr first, and follow them. You are the writer.
+
+Create the branch grok/station-petrol-engines from claude/lull-rulebook-g7dbcr. Write five lessons for the Petrol engines station from the facts in wings/engines/petrol-engines/pack.json. Add one file and touch nothing else: wings/engines/petrol-engines/lessons.json (theory: physics-3, physics-7, chemistry-3)
+
+Use only facts in that pack, and list the fact ids on every step and question. Start each lesson with something the reader has seen, heard or used, then explain it in plain English for a newcomer. Read the pack's left_out list too, and don't put anything from it back in.
+
+Numbers: no more than two in a step. Show a worked sum one stage at a time. If two figures differ, say why in the same step: for example, petrol holds 32 to 35 megajoules a litre because there are two ways of measuring it, and the worked sum uses 32.
+Safety: keep the carbon monoxide and hot radiator warnings plain and complete. Explain how things work, never how to repair them, and end any fault at "take it to a mechanic".
+No ship, no Quen, no aliens, no made-up plots.
+
+Run node tools/stations.mjs check petrol-engines and fix what it says, including the "look" notes. Commit and push. Do not merge and do not open a pull request. Then give me the branch link and anything the pack was missing.
+```
+
+**Jet engines**
+
+```
+Repo: github.com/woeman/lull. Read docs/station-rulebook.md and docs/lesson-rules.md on the branch claude/lull-rulebook-g7dbcr first, and follow them. You are the writer.
+
+Create the branch grok/station-jet-engines from claude/lull-rulebook-g7dbcr. Write five lessons for the Jet engines station from the facts in wings/engines/jet-engines/pack.json. Add one file and touch nothing else: wings/engines/jet-engines/lessons.json (theory: physics-1, physics-7)
+
+Use only facts in that pack, and list the fact ids on every step and question. Start each lesson with something the reader has seen, heard or used, then explain it in plain English for a newcomer. Read the pack's left_out list too, and don't put anything from it back in.
+
+Numbers: no more than two in a step. Show a worked sum one stage at a time. If two figures differ, say why. For example, spread the bypass sum over two steps: first that 10 parts go around the core for every 1 that goes through it, then that this makes 90.9% of all the air.
+Safety: say what the safety rules require, never that flying has no risk. Name Rolls-Royce in the sentence whenever you use its figures for the Trent 1000.
+No ship, no Quen, no aliens, no made-up plots.
+
+Run node tools/stations.mjs check jet-engines and fix what it says, including the "look" notes. Commit and push. Do not merge and do not open a pull request. Then give me the branch link and anything the pack was missing.
+```
+
+**Electric drive**
+
+```
+Repo: github.com/woeman/lull. Read docs/station-rulebook.md and docs/lesson-rules.md on the branch claude/lull-rulebook-g7dbcr first, and follow them. You are the writer.
+
+Create the branch grok/station-electric-drive from claude/lull-rulebook-g7dbcr. Write five lessons for the Electric drive station from the facts in wings/engines/electric-drive/pack.json. Add one file and touch nothing else: wings/engines/electric-drive/lessons.json (theory: physics-3, physics-5)
+
+Use only facts in that pack, and list the fact ids on every step and question. Start each lesson with something the reader has seen, heard or used, then explain it in plain English for a newcomer. Read the pack's left_out list too, and don't put anything from it back in.
+
+Numbers: no more than two in a step. Show a worked sum one stage at a time. The 20 kilowatt-hours per 100 kilometres is an example, so say "suppose". If a sum and a stated limit differ, say why in the same step.
+Safety: high-voltage car parts, home chargers and overhead wires get "how it works", never "how to". Work on them is for trained or licensed people, and overhead wires are always treated as live.
+No ship, no Quen, no aliens, no made-up plots.
+
+Run node tools/stations.mjs check electric-drive and fix what it says, including the "look" notes. Commit and push. Do not merge and do not open a pull request. Then give me the branch link and anything the pack was missing.
+```
+
 ## 3. Check: Gemini, a fresh chat that did none of the research
 
 In round 1 Grok wrote each station on its own branch, so Claude gathered the lessons on its branch and the check starts there.
