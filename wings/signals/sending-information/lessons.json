@@ -415,5 +415,202 @@
       ]
     }
   ],
-  "more": []
+  "more": [
+    {
+      "ask": "What kind of wave does a voice make in the air before a microphone picks it up?",
+      "right": "A pressure wave of squeezes and gaps in the air",
+      "wrong": [
+        "A light wave trapped inside a glass fibre",
+        "A steady voltage that never changes height",
+        "A packet of bits already labelled with an address"
+      ],
+      "why": "Sound travels as pressure waves of high-pressure compressions and low-pressure rarefactions.",
+      "facts": [
+        "F1"
+      ]
+    },
+    {
+      "ask": "In a moving-coil microphone, what does the vibrating diaphragm push?",
+      "right": "A small coil of wire inside a magnetic field",
+      "wrong": [
+        "A glass core that guides pulses of light",
+        "A router that reads the destination address",
+        "A carrier wave that keeps its height fixed"
+      ],
+      "why": "The diaphragm moves a coil in a magnetic field, and that motion induces a matching electrical signal.",
+      "facts": [
+        "F3"
+      ]
+    },
+    {
+      "ask": "How does a phone speaker turn the electrical signal back into sound?",
+      "right": "A coil and magnet drive a cone that moves the air",
+      "wrong": [
+        "A diaphragm stores the sound as a row of bits",
+        "A laser writes the sound onto a copper pair",
+        "A checksum pushes the air without any moving part"
+      ],
+      "why": "Changing current in the voice coil drives the cone, and the cone moves the air to make sound.",
+      "facts": [
+        "F5"
+      ]
+    },
+    {
+      "ask": "Why can a short text use fewer bytes in basic English than in some other scripts?",
+      "right": "UTF-8 may use up to 4 bytes for one character",
+      "wrong": [
+        "UTF-8 always uses exactly 1 bit per character",
+        "Basic English is stored only as sound samples",
+        "Other scripts are sent as analogue voltages"
+      ],
+      "why": "UTF-8 encodes Unicode characters as sequences of 1 to 4 bytes, beyond the basic English set.",
+      "facts": [
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "ask": "A recording must keep sounds up to 20,000 Hz. What must the sampling rate be?",
+      "right": "Above 40,000 samples each second",
+      "wrong": [
+        "Exactly half of 20,000 samples each second",
+        "No higher than 3,400 samples each second",
+        "The same as the number of bits in one byte"
+      ],
+      "why": "Digital audio cannot accurately hold frequencies above half the sampling rate.",
+      "facts": [
+        "F14"
+      ]
+    },
+    {
+      "ask": "You need a photo to rebuild with every original bit after it is shrunk. Which compression fits?",
+      "right": "Lossless compression, which keeps every bit",
+      "wrong": [
+        "Lossy compression, which drops some detail",
+        "A checksum, which only spots flipped bits",
+        "A narrower phone band, which cuts high sounds"
+      ],
+      "why": "Lossless compression preserves every bit so the original file can be rebuilt identically.",
+      "facts": [
+        "F18"
+      ]
+    },
+    {
+      "ask": "Why can a fibre link carry data farther before the signal needs boosting than a copper pair?",
+      "right": "Clear glass lets light travel many kilometres",
+      "wrong": [
+        "Copper keeps high frequencies stronger than low ones",
+        "Fibre sends the bits as sound waves in the air",
+        "Twisted copper pairs never pick up any noise"
+      ],
+      "why": "Ultra-clear glass lets light travel many kilometres before it becomes dim enough to need amplification.",
+      "facts": [
+        "F22"
+      ]
+    },
+    {
+      "ask": "Several strands share one fibre cable. Why is fibre less troubled by crosstalk than copper?",
+      "right": "Light in one fibre does not leak into the next",
+      "wrong": [
+        "Copper pairs are immune to lights and power cables",
+        "Fibre carries only one wavelength, so nothing overlaps",
+        "Crosstalk happens only in radio waves, never in cables"
+      ],
+      "why": "Optical signals in one fibre do not disturb neighbouring fibres, so crosstalk is greatly reduced.",
+      "facts": [
+        "F23"
+      ]
+    },
+    {
+      "ask": "How can one glass strand carry several separate light signals at the same time?",
+      "right": "Different wavelengths of light share the strand",
+      "wrong": [
+        "The strand is twisted like a copper pair",
+        "Each signal waits until the previous one arrives",
+        "The cladding turns the light into radio waves"
+      ],
+      "why": "Wavelength-division multiplexing combines separate wavelengths so they travel down one fibre together.",
+      "facts": [
+        "F24"
+      ]
+    },
+    {
+      "ask": "An AM station still comes in behind a hill, while a higher-frequency link drops out. Why?",
+      "right": "Longer AM wavelengths can bend over large obstacles",
+      "wrong": [
+        "AM waves travel only inside optical fibre",
+        "Higher frequencies always bend around hills better",
+        "Hills absorb FM and leave AM completely unchanged"
+      ],
+      "why": "Long AM wavelengths can go over and around hills, while shorter waves work best with a clear line of sight.",
+      "facts": [
+        "F33"
+      ]
+    },
+    {
+      "ask": "As a radio wave's frequency rises, what happens to its wavelength?",
+      "right": "The wavelength becomes shorter",
+      "wrong": [
+        "The wavelength becomes longer",
+        "The wavelength stays exactly the same",
+        "The wave stops being electromagnetic"
+      ],
+      "why": "For electromagnetic waves, a higher frequency goes with a shorter wavelength.",
+      "facts": [
+        "F28"
+      ]
+    },
+    {
+      "ask": "What do ARPANSA and the ACMA say about radiofrequency levels below the Australian exposure limits?",
+      "right": "There is no established evidence of health harm",
+      "wrong": [
+        "Any radio wave below the limit is known to cause harm",
+        "Only AM radio is covered, and FM has no limit",
+        "The limits apply to copper cables, not to radio"
+      ],
+      "why": "Both agencies report no established evidence of health harm at levels below those exposure limits.",
+      "facts": [
+        "F36"
+      ]
+    },
+    {
+      "ask": "What does the header of an internet packet carry?",
+      "right": "Delivery details, such as the addresses",
+      "wrong": [
+        "Only the sound of the original voice",
+        "The glass cladding from the fibre link",
+        "A spare copy of every earlier packet"
+      ],
+      "why": "The header carries delivery details, while the payload is the actual information being sent.",
+      "facts": [
+        "F38"
+      ]
+    },
+    {
+      "ask": "You walk from one street to the next during a mobile call. What does the network do?",
+      "right": "It hands the call from one base station to the next",
+      "wrong": [
+        "It keeps the phone tied to the first tower only",
+        "It turns the call into an AM radio broadcast",
+        "It stores the whole call until you stop walking"
+      ],
+      "why": "A moving phone's link is switched from one base station to the next, an operation called handoff.",
+      "facts": [
+        "F41"
+      ]
+    },
+    {
+      "ask": "A wireless link cannot wait for a resend. How can the receiver still repair a few flipped bits?",
+      "right": "Extra redundant bits let it correct small errors",
+      "wrong": [
+        "It guesses the bits and never checks them",
+        "It asks the sender to raise the radio volume",
+        "It converts the damaged bits into analogue noise"
+      ],
+      "why": "Forward error correction sends extra bits so the receiver can repair small errors without a resend.",
+      "facts": [
+        "F46"
+      ]
+    }
+  ]
 }

@@ -407,5 +407,204 @@
       ]
     }
   ],
-  "more": []
+  "more": [
+    {
+      "ask": "In an electric car's motor, what does the magnetic field do to the wire loops?",
+      "right": "It exerts a twisting force that turns the shaft",
+      "wrong": [
+        "It heats the loops until they melt and drive the wheels",
+        "It stores petrol vapour inside the stationary frame",
+        "It locks the shaft so the car cannot roll"
+      ],
+      "why": "Current in wire loops inside a magnetic field produces torque, the twisting force that turns the shaft.",
+      "facts": [
+        "F2"
+      ]
+    },
+    {
+      "ask": "Why does an electric car feel strong pull even when it is barely moving?",
+      "right": "The motor can give its maximum torque at very low speed",
+      "wrong": [
+        "The motor gives no torque until it spins very fast",
+        "The motor stores up torque while the car is parked",
+        "The battery disconnects until the car reaches highway speed"
+      ],
+      "why": "An electric motor delivers maximum torque even when it is turning very slowly.",
+      "facts": [
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "ask": "What sits between the battery and the traction motor, and what does it change?",
+      "right": "An inverter, which turns battery DC into AC for the motor",
+      "wrong": [
+        "A radiator, which turns motor heat into extra voltage",
+        "A rectifier, which turns battery AC into DC for the motor",
+        "A pantograph, which draws power from a household socket"
+      ],
+      "why": "The inverter converts direct current from the battery into alternating current for the motor.",
+      "facts": [
+        "F5"
+      ]
+    },
+    {
+      "ask": "While a lithium-ion battery is powering the car, which way do the lithium ions move?",
+      "right": "From the anode to the cathode through the electrolyte",
+      "wrong": [
+        "From the cathode to the anode, the charging direction",
+        "They stay still until the battery is completely full",
+        "They leave the cell and travel through the drive shaft"
+      ],
+      "why": "During discharge, lithium ions move from the anode to the cathode; charging drives them back.",
+      "facts": [
+        "F12"
+      ]
+    },
+    {
+      "ask": "What does the separator inside a lithium-ion cell prevent?",
+      "right": "Direct contact between the anode and the cathode",
+      "wrong": [
+        "Any movement of lithium ions through the electrolyte",
+        "The battery case from being opened by a technician",
+        "The motor from turning when the car is switched on"
+      ],
+      "why": "The separator keeps the anode and the cathode from touching directly.",
+      "facts": [
+        "F13"
+      ]
+    },
+    {
+      "ask": "Suppose an electric car uses 20 kilowatt-hours to travel 100 kilometres. A usable charge of 60 kilowatt-hours would give about what range?",
+      "right": "About 300 kilometres",
+      "wrong": [
+        "About 60 kilometres",
+        "About 20 kilometres",
+        "About 100 kilometres"
+      ],
+      "why": "In that example each kilowatt-hour moves the car 5 kilometres, so 60 kilowatt-hours gives 300 kilometres.",
+      "facts": [
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "ask": "Where does regenerative braking help efficiency more: steady highway driving, or city traffic?",
+      "right": "City traffic, where the car slows more often",
+      "wrong": [
+        "Steady highway driving, where the speed never changes",
+        "Neither, because regeneration works only when parked",
+        "Only when the battery is already completely full"
+      ],
+      "why": "Regenerative braking has little effect on a steady highway, but it can help a lot in city traffic.",
+      "facts": [
+        "F24"
+      ]
+    },
+    {
+      "ask": "Why does regenerative braking fade as the car slows to a crawl?",
+      "right": "It loses stopping power and efficiency at low speed",
+      "wrong": [
+        "The motor becomes a heater and stops generating",
+        "The friction brakes switch off completely below walking pace",
+        "The battery can accept charge only at highway speed"
+      ],
+      "why": "Regenerative braking loses stopping power and conversion efficiency at low vehicle speeds.",
+      "facts": [
+        "F27"
+      ]
+    },
+    {
+      "ask": "On an electrified railway, where can energy from a braking train go?",
+      "right": "To another train nearby, or back to the grid",
+      "wrong": [
+        "Only into the air as heat, the same as friction brakes",
+        "Only into the braking train's own fuel tank",
+        "Only into the overhead wire, where it is thrown away"
+      ],
+      "why": "Regenerated rail energy can feed a nearby train or return to the grid through a reversible substation.",
+      "facts": [
+        "F29"
+      ]
+    },
+    {
+      "ask": "Why is charging from 80 per cent to full usually slower on a fast charger?",
+      "right": "The battery generally reduces charging power after 80 per cent",
+      "wrong": [
+        "The charger switches off completely at 80 per cent",
+        "Fast charging is fastest only above 80 per cent",
+        "The car's onboard charger takes over for the last part"
+      ],
+      "why": "During fast charging, batteries generally reduce charging power once they reach 80 percent.",
+      "facts": [
+        "F35"
+      ]
+    },
+    {
+      "ask": "Why can charging a conventional lithium-ion battery in the cold be harder?",
+      "right": "The electrolyte starts to freeze and carries ions poorly",
+      "wrong": [
+        "Cold weather makes the electrolyte carry ions faster",
+        "Lithium ions lose their charge when the temperature drops",
+        "Cold charging always fills the battery more quickly"
+      ],
+      "why": "In the cold, the liquid electrolyte begins to freeze and loses its ability to carry lithium ions into the anode.",
+      "facts": [
+        "F37"
+      ]
+    },
+    {
+      "ask": "On a cold morning, why might an electric car travel fewer kilometres on the same charge?",
+      "right": "Some stored energy heats the battery and the cabin",
+      "wrong": [
+        "Cold air makes the motor produce extra spare energy",
+        "The tyres store the missing energy until summer",
+        "Cold weather increases the pack's usable capacity"
+      ],
+      "why": "In cold weather, battery energy is spent heating the pack and cabin instead of only moving the car.",
+      "facts": [
+        "F38"
+      ]
+    },
+    {
+      "ask": "After current has powered a tram, how does it get back to the supply?",
+      "right": "Through the wheels and the running rails",
+      "wrong": [
+        "Through a second overhead wire above the first",
+        "Through the air, with no return path needed",
+        "Through the passenger doors and the station floor"
+      ],
+      "why": "Current passes through the wheels into the running rails to complete the circuit back to the supply.",
+      "facts": [
+        "F41"
+      ]
+    },
+    {
+      "ask": "Can a hybrid that cannot be plugged in still recharge its battery?",
+      "right": "Yes, from regenerative braking and the fuel engine",
+      "wrong": [
+        "No, it must be plugged in after every short trip",
+        "Yes, but only from the tram overhead wires",
+        "No, the battery is sealed and is never recharged"
+      ],
+      "why": "A conventional hybrid cannot be plugged in, so regenerative braking and the engine recharge its battery.",
+      "facts": [
+        "F45"
+      ]
+    },
+    {
+      "ask": "How is a plug-in hybrid different from a hybrid that cannot be plugged in?",
+      "right": "It can charge its battery from an outside supply",
+      "wrong": [
+        "It has no fuel engine at any point in a trip",
+        "It draws all its power from tram overhead wires",
+        "It cannot use regenerative braking at all"
+      ],
+      "why": "A plug-in hybrid charges from an external connection, then can switch to its fuel engine when the battery is nearly depleted.",
+      "facts": [
+        "F45",
+        "F49"
+      ]
+    }
+  ]
 }
