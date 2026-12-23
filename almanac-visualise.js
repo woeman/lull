@@ -35,7 +35,7 @@
   const RELIEF = { w: 0, h: 0, data: null, img: null };
   function loadRelief() {
     if (RELIEF.img) return;
-    const img = RELIEF.img = new Image();
+    const img = RELIEF.img = new Image(); img.crossOrigin = 'anonymous';
     img.onload = () => { const c = document.createElement('canvas'); RELIEF.w = c.width = img.naturalWidth; RELIEF.h = c.height = img.naturalHeight; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); RELIEF.data = g.getImageData(0, 0, c.width, c.height).data; globeGL?.load(img); wake(); };
     img.src = 'assets/globe-relief.webp';
   }
@@ -120,7 +120,7 @@ float edge=clamp((1.-sqrt(rr))*R,0.,1.);gl_FragColor=vec4(mix(vec3(.36,.62,.95)*
       WUNIT.forEach((v, i) => { const p = P(v); if (p[2] < .08 || i === earth.wonder) return; hits.push([p[0], p[1], i]); const f = Math.min(1, p[2] * 2.4); g.beginPath(); g.arc(p[0], p[1], 6.5, 0, TAU); g.fillStyle = rgba(GOLD, .18 * f); g.fill(); g.beginPath(); g.arc(p[0], p[1], 2.8, 0, TAU); g.fillStyle = rgba(GOLD, f); g.fill(); });
       const pulse = reduce ? .4 : (t * .55) % 1, me = P(home());
       if (me[2] > .02) { ring(g, me[0], me[1], 6 + pulse * 15, rgba(INK, .8 * (1 - pulse)), 1.5); g.beginPath(); g.arc(me[0], me[1], 4.5, 0, TAU); g.fillStyle = rgba(INK); g.fill(); if (earth.wonder < 0) pillText(g, H.place().approx ? H.place().name : 'You', me[0] + 11, me[1], INK); }
-      if (earth.wonder >= 0) { const p = P(WUNIT[earth.wonder]); if (p[2] > .02) { ring(g, p[0], p[1], 9 + pulse * 13, rgba(GOLD, .9 * (1 - pulse)), 1.6); g.beginPath(); g.arc(p[0], p[1], 5, 0, TAU); g.fillStyle = rgba(GOLD); g.fill(); pillText(g, WONDERS[earth.wonder][0], clamp(p[0] + 12, 6, Math.max(6, w - 230)), p[1], GOLD, 13.5); } }
+      if (earth.wonder >= 0) { const p = P(WUNIT[earth.wonder]); if (p[2] > .02) { ring(g, p[0], p[1], 9 + pulse * 13, rgba(GOLD, .9 * (1 - pulse)), 1.6); g.beginPath(); g.arc(p[0], p[1], 5, 0, TAU); g.fillStyle = rgba(GOLD); g.fill(); const name = WONDERS[earth.wonder][0]; g.font = font(13.5, 'sans', 600); const half = g.measureText(name).width / 2 + 8; pillText(g, name, clamp(p[0] - half, 6, Math.max(6, w - half * 2 - 6)), p[1] - 34, GOLD, 13.5); } }
       const at = home(), night = at[0] * sun[0] + at[1] * sun[1] + at[2] * sun[2] < -.01;
       caption('The Earth right now', 'It is ' + (night ? 'night' : 'day') + ' in ' + (H.place().approx ? H.place().name : 'your part of the world'));
     },
