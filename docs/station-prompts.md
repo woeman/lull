@@ -88,6 +88,61 @@ No ship, no Quen, no aliens, no made-up plots.
 Run node tools/stations.mjs check electric-drive and fix what it says, including the "look" notes. Commit and push. Do not merge and do not open a pull request. Then give me the branch link and anything the pack was missing.
 ```
 
+### Round 3: car problems, one Grok prompt a station
+
+The three packs are checked and on `claude/lull-rulebook-g7dbcr`. Each prompt has its own branch and file, so all three can run at once.
+
+**A car that won't start**
+
+```
+Repo: github.com/woeman/lull. Read docs/station-rulebook.md and docs/lesson-rules.md on the branch claude/lull-rulebook-g7dbcr first, and follow them. You are the writer.
+
+Create the branch grok/station-wont-start from claude/lull-rulebook-g7dbcr. Write five lessons, with four questions each (20 in all), for the station "A car that won't start" from the facts in wings/car-problems/wont-start/pack.json. Add one file and touch nothing else: wings/car-problems/wont-start/lessons.json (theory: physics-3, physics-5, chemistry-3)
+
+Use only facts in that pack, and list the fact ids on every step and question. Many facts hold three or four points, so use one or two in a step and leave the rest. Start each lesson with something the reader has seen, heard or used, then explain it in plain English for a newcomer. Read the pack's left_out list too, and don't put anything from it back in.
+
+Numbers: no more than two in a step. Name the carmaker or motoring club in the sentence whenever the fact does.
+Wrong answers must be believable to a newcomer and still clearly wrong. No silly ones.
+Safety: explain how things work, never how to repair them, with no repair steps at all. Brakes, steering, airbags and high-voltage faults end at "take it in". The jump-starting lesson explains why each safety rule exists. It is not a set of steps: never number the clamps or tell the reader to connect anything. High-voltage parts are never touched, and every high-voltage fault ends at a qualified technician.
+No ship, no Quen, no aliens, no made-up plots.
+
+Run node tools/stations.mjs check wont-start and fix what it says, including the "look" notes. Commit and push. Do not merge and do not open a pull request. Then give me the branch link and anything the pack was missing.
+```
+
+**Warning lights**
+
+```
+Repo: github.com/woeman/lull. Read docs/station-rulebook.md and docs/lesson-rules.md on the branch claude/lull-rulebook-g7dbcr first, and follow them. You are the writer.
+
+Create the branch grok/station-warning-lights from claude/lull-rulebook-g7dbcr. Write five lessons, with four questions each (20 in all), for the station "Warning lights" from the facts in wings/car-problems/warning-lights/pack.json. Add one file and touch nothing else: wings/car-problems/warning-lights/lessons.json (theory: physics-3, physics-5, chemistry-3)
+
+Use only facts in that pack, and list the fact ids on every step and question. Many facts hold three or four points, so use one or two in a step and leave the rest. Start each lesson with something the reader has seen, heard or used, then explain it in plain English for a newcomer. Read the pack's left_out list too, and don't put anything from it back in.
+
+Numbers: no more than two in a step. Name the carmaker or motoring club in the sentence whenever the fact does.
+Wrong answers must be believable to a newcomer and still clearly wrong. No silly ones.
+Safety: explain how things work, never how to repair them, with no repair steps at all. Brakes, steering, airbags and high-voltage faults end at "take it in". Red means stop safely, and say so plainly for oil pressure, overheating and brakes. Brake, steering, airbag and high-voltage lights end at "stop safely and take it in". Never tell the reader to clear a code, unplug a battery or reset a light.
+No ship, no Quen, no aliens, no made-up plots.
+
+Run node tools/stations.mjs check warning-lights and fix what it says, including the "look" notes. Commit and push. Do not merge and do not open a pull request. Then give me the branch link and anything the pack was missing.
+```
+
+**Overheating**
+
+```
+Repo: github.com/woeman/lull. Read docs/station-rulebook.md and docs/lesson-rules.md on the branch claude/lull-rulebook-g7dbcr first, and follow them. You are the writer.
+
+Create the branch grok/station-overheating from claude/lull-rulebook-g7dbcr. Write five lessons, with four questions each (20 in all), for the station "Overheating" from the facts in wings/car-problems/overheating/pack.json. Add one file and touch nothing else: wings/car-problems/overheating/lessons.json (theory: physics-3, physics-7, chemistry-6)
+
+Use only facts in that pack, and list the fact ids on every step and question. Many facts hold three or four points, so use one or two in a step and leave the rest. Start each lesson with something the reader has seen, heard or used, then explain it in plain English for a newcomer. Read the pack's left_out list too, and don't put anything from it back in.
+
+Numbers: no more than two in a step. Name the carmaker or motoring club in the sentence whenever the fact does.
+Wrong answers must be believable to a newcomer and still clearly wrong. No silly ones.
+Safety: explain how things work, never how to repair them, with no repair steps at all. Brakes, steering, airbags and high-voltage faults end at "take it in". Keep the hot radiator cap, steam and fan warnings whole. Keep the coolant poisoning warnings whole for people and for pets, with 13 11 26 and Triple Zero (000) exactly as the facts give them. Burn first aid is 20 minutes of cool running water, with no ice or creams.
+No ship, no Quen, no aliens, no made-up plots.
+
+Run node tools/stations.mjs check overheating and fix what it says, including the "look" notes. Commit and push. Do not merge and do not open a pull request. Then give me the branch link and anything the pack was missing.
+```
+
 ## 3. Check: Gemini, a fresh chat that did none of the research
 
 In round 1 Grok wrote each station on its own branch, so Claude gathered the lessons on its branch and the check starts there.
