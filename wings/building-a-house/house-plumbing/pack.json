@@ -1,0 +1,1092 @@
+{
+  "station": "house-plumbing",
+  "wing": "building-a-house",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Turn on the tap",
+      "idea": "Gravity-fed mains push drinking water past your meter and stop tap under controlled pressure, while valves and licensed plumbers keep pipes safe from shock and backflow.",
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Where it goes",
+      "idea": "Household drains carry wastewater away to the sewer while water-filled traps, roof vent pipes and outdoor relief gullies keep sewer gas and overflows out of the house.",
+      "facts": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Hot water",
+      "idea": "Hot water systems balance two opposite dangers—storing water hot enough to stop Legionella while delivering it cool enough to prevent scalding—and gas heaters also carry fire and carbon monoxide risks.",
+      "facts": [
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "The toilet",
+      "idea": "A toilet uses a cistern, float valve and curved trapway to flush waste and seal out smells, leaks waste thousands of litres when valves wear out, and Australia's dual-flush design cut flush volumes dramatically.",
+      "facts": [
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Rain and storms",
+      "idea": "Stormwater and sewage run in separate networks so rain does not flood sewers, while rainwater tanks and greywater systems need careful separation and hygiene to keep people and waterways safe.",
+      "facts": [
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Town drinking water is pushed from public supply mains into private house pipes by water pressure, commonly created by gravity from water reservoirs built on high ground.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Water Pressure Management Program",
+          "publisher": "Sydney Water",
+          "url": "https://www.sydneywater.com.au/residential/community/projects-in-your-area/water-pressure-management-program.html",
+          "words": "Water reservoirs are located at high points in each supply zone and water is distributed from the reservoir across the zone using gravity."
+        },
+        {
+          "title": "Water Pressure Management Program",
+          "publisher": "Sydney Water",
+          "url": "https://www.sydneywater.com.au/residential/community/projects-in-your-area/water-pressure-management-program.html",
+          "words": "Water pressure is the force needed to move water from our main supply pipes into customers' private pipes."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Household water pressure varies with where a home sits on a hill and how far it is from the reservoir or main, with properties on lower ground generally receiving higher pressure.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Water Pressure Management Program",
+          "publisher": "Sydney Water",
+          "url": "https://www.sydneywater.com.au/residential/community/projects-in-your-area/water-pressure-management-program.html",
+          "words": "Properties in low areas receive higher water pressure. If water pressure is too high, it can cause pipes to break."
+        },
+        {
+          "title": "What to do if my water pressure changes?",
+          "publisher": "SA Water",
+          "url": "https://www.sawater.com.au/help-and-support/what-to-do-if-my-water-pressure-changes",
+          "words": "Your location on a hill (pressure may differ at the top versus the bottom). Distance from the nearest reservoir, storage tank, or water main."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "A water meter marks the boundary of responsibility: the water authority maintains pipes up to and including the meter, the property owner is responsible for private pipes beyond it, and a stop tap at the meter controls water flow into the property.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Water leaks and water main breaks",
+          "publisher": "Logan City Council",
+          "url": "https://www.logan.qld.gov.au/residents/water-and-wastewater/water-leaks-and-mater-main-breaks",
+          "words": "Water leaks that come from water pipes and fittings on the property side of the water meter connection are the responsibility of the property owner."
+        },
+        {
+          "title": "Water pressure",
+          "publisher": "City of Gold Coast",
+          "url": "https://www.goldcoast.qld.gov.au/Services/Water-sewerage/Water-supply/Water-pressure",
+          "words": "Check your stop tap or valves on your water meter and make sure they are fully open."
+        },
+        {
+          "title": "Water Pressure Management Program",
+          "publisher": "Sydney Water",
+          "url": "https://www.sydneywater.com.au/residential/community/projects-in-your-area/water-pressure-management-program.html",
+          "words": "First check that the tap on your water meter that controls flow to your property is fully turned on."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Excessive water pressure can damage pipes and appliances, so Australian plumbing standards cap internal building water pressure at 500 kPa; where mains pressure is higher, a licensed plumber fits or adjusts a pressure-limiting or pressure-reduction valve (City of Gold Coast, 2026; SA Water, 2026).",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Water pressure",
+          "publisher": "City of Gold Coast",
+          "url": "https://www.goldcoast.qld.gov.au/Services/Water-sewerage/Water-supply/Water-pressure",
+          "words": "the maximum operating pressure within a building, other than a fire service outlet, does not exceed 500kPa."
+        },
+        {
+          "title": "What to do if my water pressure changes?",
+          "publisher": "SA Water",
+          "url": "https://www.sawater.com.au/help-and-support/what-to-do-if-my-water-pressure-changes",
+          "words": "Homes built after November 2005 are required to have a Pressure Limiting Valve (PLV) installed if water pressure exceeds 500 kPa."
+        },
+        {
+          "title": "Water pressure",
+          "publisher": "City of Gold Coast",
+          "url": "https://www.goldcoast.qld.gov.au/Services/Water-sewerage/Water-supply/Water-pressure",
+          "words": "A licensed plumber will be needed to repair or adjust a pressure reduction valve."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Banging pipes when a tap or appliance shuts off quickly is called water hammer. A sudden change in mains pressure can cause the same noise. A water hammer arrestor reduces the shock and helps the pipes last longer.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Water leaks and water main breaks",
+          "publisher": "Logan City Council",
+          "url": "https://www.logan.qld.gov.au/residents/water-and-wastewater/water-leaks-and-mater-main-breaks",
+          "words": "If you have a water hammer problem, install water hammer arrestors. By reducing shock, these help to extend the life of affected pipes."
+        },
+        {
+          "title": "What to do if my water pressure changes?",
+          "publisher": "SA Water",
+          "url": "https://www.sawater.com.au/help-and-support/what-to-do-if-my-water-pressure-changes",
+          "words": "Sometimes high-water pressure or a sudden change in water pressure due to maintenance work can result in a hammering noise in your pipes."
+        },
+        {
+          "title": "What is water hammer?",
+          "publisher": "South East Water (Victoria)",
+          "url": "https://southeastwater.com.au/faults-and-works/maintenance/water-hammers/",
+          "words": "Water hammer happens when flowing water is forced to stop or change direction suddenly."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Backflow is water running the wrong way, from a contaminated source back into the drinking-water pipes. It happens when mains pressure drops, such as during a burst main or firefighting, or when pressure on the house side is higher than the supply. It can carry chemicals or bacteria that cause illness or death.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "What is backflow?",
+          "publisher": "Water Corporation (Western Australia)",
+          "url": "https://www.watercorporation.com.au/developing-and-building/building/backflow-prevention/what-is-backflow",
+          "words": "Back siphonage can occur when there is a burst or ruptured water main, or due to excessive demand during fire-fighting operations"
+        },
+        {
+          "title": "Backflow Prevention Devices",
+          "publisher": "Douglas Shire Council",
+          "url": "https://douglas.qld.gov.au/backflow-prevention-devices/",
+          "words": "Back Pressure—when downstream pressure becomes greater than the supply pressure."
+        },
+        {
+          "title": "What is backflow?",
+          "publisher": "Water Corporation (Western Australia)",
+          "url": "https://www.watercorporation.com.au/developing-and-building/building/backflow-prevention/what-is-backflow",
+          "words": "Contaminated water can cause health problems or death and because of this, there are obligations under legislation to install a backflow prevention device:"
+        },
+        {
+          "title": "Backflow Prevention Devices",
+          "publisher": "Douglas Shire Council",
+          "url": "https://douglas.qld.gov.au/backflow-prevention-devices/",
+          "words": "Either situation can allow chemicals, bacteria, or other pollutants to enter drinking water."
+        }
+      ],
+      "who": "Water Corporation (WA) and Douglas Shire Council"
+    },
+    {
+      "id": "F7",
+      "says": "Backflow is stopped by an approved backflow prevention device, which a licensed plumber must install. Rules differ by state: in Western Australia, devices at the boundary of medium-risk and high-risk properties must be tested every 12 months, and Queensland councils must keep a register of devices that can be tested.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "What is backflow?",
+          "publisher": "Water Corporation (Western Australia)",
+          "url": "https://www.watercorporation.com.au/developing-and-building/building/backflow-prevention/what-is-backflow",
+          "words": "Only a licensed plumbing contractor may install backflow prevention devices."
+        },
+        {
+          "title": "Backflow Prevention Devices",
+          "publisher": "Douglas Shire Council",
+          "url": "https://douglas.qld.gov.au/backflow-prevention-devices/",
+          "words": "local governments are legally required to maintain a register of all testable backflow prevention devices under Section 101 of the Plumbing and Drainage Regulation 2019."
+        },
+        {
+          "title": "What is backflow?",
+          "publisher": "Water Corporation (Western Australia)",
+          "url": "https://www.watercorporation.com.au/developing-and-building/building/backflow-prevention/what-is-backflow",
+          "words": "Testable backflow prevention devices at the property boundary (those installed on high or medium risk properties and fire services), legally require testing"
+        }
+      ],
+      "who": "Water Corporation (WA) and Douglas Shire Council"
+    },
+    {
+      "id": "F8",
+      "says": "Plumbing, drainage and gasfitting are licensed trades across Australia—rules differ by state and change over time—so householders must use licensed tradespeople rather than doing DIY work; for instance, New South Wales requires a licence for all plumbing, drainage and gasfitting regardless of cost (Building Commission NSW, 2026), Victoria requires a licensed plumber for all household plumbing (Better Health Channel), and Western Australia legally requires a licence for all gasfitting (Building and Energy WA, 2025).",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Checking your contractor or tradesperson is qualified",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home/preparing/checking-your-contractor-or-tradesperson-qualified",
+          "words": "Specialist work includes electrical wiring, plumbing, drainage and gasfitting work and air conditioning and refrigeration work (except plug-in appliances)."
+        },
+        {
+          "title": "Greywater - recycling water at home",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/greywater-recycling-water-at-home",
+          "words": "All household plumbing work must be undertaken by a licensed plumber and comply with the Australian Standard AS 3500."
+        },
+        {
+          "title": "Gas safety at home",
+          "publisher": "Building and Energy (Western Australia)",
+          "url": "https://www.wa.gov.au/organisation/building-and-energy/gas-safety-home",
+          "words": "In Western Australia, the law requires that all gasfitting work is carried out by a person who holds a licence issued by Building and Energy."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Household drains connect sinks, basins, tubs and toilets into a wider network of sewer pipes that carry wastewater away to treatment works before it is released or reused.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Understanding stormwater",
+          "publisher": "Environment Protection Authority South Australia",
+          "url": "https://www.epa.sa.gov.au/environmental_info/water_quality/programs/stormwater/understanding_stormwater",
+          "words": "The sewer takes wastewater to treatment works, where it is treated, before being piped to the sea or irrigated over land."
+        },
+        {
+          "title": "Traps & Vents",
+          "publisher": "Union Sanitary District",
+          "url": "https://unionsanitary.ca.gov/wp-content/uploads/2016/04/maintaing_traps_and_vents.pdf",
+          "words": "Drains begin at each fixture and connect into a larger network of pipes to carry the water used in sinks, toilets, tubs, etc."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Every sink, basin and drain connected to a sewerage system has a curved bend called a trap that holds a standing plug of water to seal out offensive and harmful sewer gases.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "4.3 Drain, Waste, and Vent (DWV)",
+          "publisher": "University of Hawai'i Pressbooks",
+          "url": "https://pressbooks.oer.hawaii.edu/buildingmaint/chapter/drain-waste-and-venting/",
+          "words": "Every plumbing fixture connected to a drainage system must be protected by a fitting or device that serves as a protective water seal"
+        },
+        {
+          "title": "Traps & Vents",
+          "publisher": "Union Sanitary District",
+          "url": "https://unionsanitary.ca.gov/wp-content/uploads/2016/04/maintaing_traps_and_vents.pdf",
+          "words": "Water resting at the bottom of this “U' shaped device creates a constant seal between the fixture and the sanitary sewer system."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "When a sink, spare bathroom or floor drain is rarely used, the water held in its trap can evaporate and break the seal, allowing sewer gas to escape indoors; running water into unused drains periodically restores the water seal.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Cup Sinks & Floor Drains",
+          "publisher": "Columbia University Environmental Health and Safety",
+          "url": "https://research.columbia.edu/sites/default/files/content/EHS/Lab%20Safety/FAQ_Sheets/FAQ-CupSinks_FloorDrains.pdf",
+          "words": "the water held in the p-trap can evaporate and let gas escape (See Figure 1)."
+        },
+        {
+          "title": "Traps & Vents",
+          "publisher": "Union Sanitary District",
+          "url": "https://unionsanitary.ca.gov/wp-content/uploads/2016/04/maintaing_traps_and_vents.pdf",
+          "words": "Infrequently used plumbing facilities such as guest bathrooms will experience a loss of seal at the fixtures through evaporation."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Plumbing vent pipes are dry pipes linked to the drainage system that normally extend through the roof to open air, allowing sewer gases to escape safely outside while letting fresh air replace water as it drains.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "4.3 Drain, Waste, and Vent (DWV)",
+          "publisher": "University of Hawai'i Pressbooks",
+          "url": "https://pressbooks.oer.hawaii.edu/buildingmaint/chapter/drain-waste-and-venting/",
+          "words": "It is a dry piping system that typically extends through the roof, but can connect with the vent stack prior to terminating to open air."
+        },
+        {
+          "title": "Traps & Vents",
+          "publisher": "Union Sanitary District",
+          "url": "https://unionsanitary.ca.gov/wp-content/uploads/2016/04/maintaing_traps_and_vents.pdf",
+          "words": "You must have adequate venting because as water leaves, it is replaced with air; without airflow, drains will not function properly and will move slowly."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "A blocked, broken or undersized vent stops air moving through the drains. Leaves and nests can block one. Drains then run slowly, and sewer smells can get into the building.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Sewer System Cleaning",
+          "publisher": "City of Snoqualmie",
+          "url": "https://www.snoqualmiewa.gov/1097/Sewer-System-Cleaning",
+          "words": "A healthy plumbing vent stack allows sewer gases to escape and fresh air to enter the drainage system, which keeps pressure balanced."
+        },
+        {
+          "title": "Cup Sinks & Floor Drains",
+          "publisher": "Columbia University Environmental Health and Safety",
+          "url": "https://research.columbia.edu/sites/default/files/content/EHS/Lab%20Safety/FAQ_Sheets/FAQ-CupSinks_FloorDrains.pdf",
+          "words": "Along with this, if the vent is broken or blocked, odors can permeate into the surrounding environment."
+        },
+        {
+          "title": "Traps & Vents",
+          "publisher": "Union Sanitary District",
+          "url": "https://unionsanitary.ca.gov/wp-content/uploads/2016/04/maintaing_traps_and_vents.pdf",
+          "words": "Leaves and other types of debris can fall into the vents and block the circulation of air that is critical to ensuring the proper operation"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Raw sewage overflows are a serious health danger because sewage carries harmful bacteria and viruses that can spread infectious diseases—including gastrointestinal infections, diarrhoea, salmonella, giardia and hepatitis A—through contact with sewage or contaminated surfaces.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Emergencies - floods",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/emergencies-floods",
+          "words": "A number of infectious diseases, including gastrointestinal infections and hepatitis A, can spread through contact with contaminated surfaces."
+        },
+        {
+          "title": "Sewer blockages, overflows and maintenance",
+          "publisher": "Toowoomba Regional Council",
+          "url": "https://www.tr.qld.gov.au/Waste-and-water/Sewerage-and-wastewater/Sewer-blockages-overflows-and-maintenance",
+          "words": "Sewage can carry harmful microorganisms that cause illnesses like diarrhoea, Hepatitis A, salmonella, and giardia."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Sewage overflows happen when drains block with fats, oils, solids, flushed wet wipes or sanitary products, or intruding tree roots, or when stormwater overloads the sewer; an outdoor overflow relief gully (ORG) is designed to release sewage outside rather than inside the house if a blockage occurs.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Sewer Blockage",
+          "publisher": "Whitsunday Regional Council",
+          "url": "https://www.whitsundayrc.qld.gov.au/Water-Waste-and-Roads/Water-and-Sewerage/Sewer-Blockage",
+          "words": "fats or solids being washed down household pipes or flushed down toilets, tree roots entering and growing inside pipes"
+        },
+        {
+          "title": "Sewer blockages, overflows and maintenance",
+          "publisher": "Toowoomba Regional Council",
+          "url": "https://www.tr.qld.gov.au/Waste-and-water/Sewerage-and-wastewater/Sewer-blockages-overflows-and-maintenance",
+          "words": "The ORG is designed to release sewage outside instead of inside your house if a blockage happens."
+        },
+        {
+          "title": "Sewer blockages, overflows and maintenance",
+          "publisher": "Toowoomba Regional Council",
+          "url": "https://www.tr.qld.gov.au/Waste-and-water/Sewerage-and-wastewater/Sewer-blockages-overflows-and-maintenance",
+          "words": "wet wipes and other hygiene or sanitary products being flushed down toilets"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "If sewage overflows, avoid contact with raw sewage, keep children and pets away, and do not try to clear the blockage yourself—call a licensed plumber for a property-side blockage, wash exposed skin with soap and water, clean and disinfect contaminated areas, and see a doctor immediately if anyone shows signs of illness.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Sewer Blockage",
+          "publisher": "Whitsunday Regional Council",
+          "url": "https://www.whitsundayrc.qld.gov.au/Water-Waste-and-Roads/Water-and-Sewerage/Sewer-Blockage",
+          "words": "Do not attempt to clear the blockage yourself. We recommend you call a licensed plumber to assess the problem."
+        },
+        {
+          "title": "Emergencies - floods",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/emergencies-floods",
+          "words": "Sewage contains harmful bacteria and viruses. Keep children and pets away from sewage affected areas until it has been cleaned up."
+        },
+        {
+          "title": "Sewer blockages, overflows and maintenance",
+          "publisher": "Toowoomba Regional Council",
+          "url": "https://www.tr.qld.gov.au/Waste-and-water/Sewerage-and-wastewater/Sewer-blockages-overflows-and-maintenance",
+          "words": "Keep children and pets away from the area. Monitor your family's health and see a doctor immediately if anyone shows signs of illness."
+        },
+        {
+          "title": "Emergencies - floods",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/emergencies-floods",
+          "words": "Clean and disinfect all contaminated areas with hot water and detergent, then disinfect."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Storage hot water systems heat and hold water in an insulated tank ready for use, whereas instantaneous (continuous flow) heaters have no storage tank and heat water only as it is needed.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Hot water systems",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/energy/hot-water-systems",
+          "words": "In a storage hot water system, water is heated and stored in an insulated tank."
+        },
+        {
+          "title": "Hot water systems",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/energy/hot-water-systems",
+          "words": "Instantaneous or continuous flow hot water systems heat water only when it is required. They do not use a storage tank"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Heat-pump hot water systems draw heat from the surrounding air using far less energy than direct electric heating, while solar hot water systems use roof collectors to absorb sunlight and usually include a gas or electric booster for cloudy days or high demand.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Hot water systems",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/energy/hot-water-systems",
+          "words": "The heat pump pulls heat from the surrounding environment to heat the water, using much less energy than an electric system that heats water directly."
+        },
+        {
+          "title": "Hot water systems",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/energy/hot-water-systems",
+          "words": "To provide hot water on cloudy days or when demand exceeds supply, most solar hot water systems come with a gas or electric booster."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Stagnant or warm water between 25 °C and 50 °C can harbour Legionella bacteria; inhaling tiny airborne droplets of contaminated water can cause Legionnaires' disease, a severe lung infection that can lead to pneumonia.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Legionella, legionellosis and Legionnaires' disease",
+          "publisher": "Queensland Health",
+          "url": "https://www.health.qld.gov.au/public-health/industry-environment/disease-prevention-control/legionella",
+          "words": "where there may be stagnant or warm water (25-50 degrees Celsius), have the potential to harbour Legionella bacteria."
+        },
+        {
+          "title": "Legionnaires' disease and reducing the risks",
+          "publisher": "SA Health",
+          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/healthy+living/protecting+your+health/your+home/legionnaires+disease+and+reducing+the+risks",
+          "words": "Legionnaires' disease typically infects the lungs and can cause severe pneumonia."
+        },
+        {
+          "title": "Legionnaires' disease and reducing the risks",
+          "publisher": "SA Health",
+          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/healthy+living/protecting+your+health/your+home/legionnaires+disease+and+reducing+the+risks",
+          "words": "Legionella will grow in devices containing warm water (25oC to 50oC)."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "To prevent Legionella growth, residential hot water storage tanks must heat and store water at 60 °C or higher, and health authorities advise flushing warm-water taps that are not used daily once a week and having systems serviced by a licensed plumber.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Legionella, legionellosis and Legionnaires' disease",
+          "publisher": "Queensland Health",
+          "url": "https://www.health.qld.gov.au/public-health/industry-environment/disease-prevention-control/legionella",
+          "words": "hot water must be heated to a minimum of 60 degrees Celsius to prevent the growth of bacteria such as Legionella"
+        },
+        {
+          "title": "Legionnaires' disease and reducing the risks",
+          "publisher": "SA Health",
+          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/healthy+living/protecting+your+health/your+home/legionnaires+disease+and+reducing+the+risks",
+          "words": "Hot water storage tanks should be set to store water at 60oC or greater to reduce the risk."
+        },
+        {
+          "title": "Legionnaires' disease and reducing the risks",
+          "publisher": "SA Health",
+          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/healthy+living/protecting+your+health/your+home/legionnaires+disease+and+reducing+the+risks",
+          "words": "All warm water taps that are not used on a daily basis should be flushed weekly."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Water at 60 °C can cause a serious burn in about 1 second for a child and 5 seconds for an adult, says South Australia's technical regulator. Queensland's guide warns of third-degree burns in 1 second. Small children, older people and people with a disability are most at risk.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Heated water temperature control",
+          "publisher": "Office of the Technical Regulator (South Australia)",
+          "url": "https://www.energymining.sa.gov.au/__data/assets/pdf_file/0004/845005/OTR-PAN-Heated-water-temperature-control.pdf",
+          "words": "Children and the elderly are more likely to suffer injury than other age groups as their skin tends to be softer"
+        },
+        {
+          "title": "Requirements for installing temperature control devices",
+          "publisher": "Queensland Department of Housing and Public Works",
+          "url": "https://www.hpw.qld.gov.au/__data/assets/pdf_file/0021/11379/installing-temperature-control-devices.pdf",
+          "words": "Heated water delivered at 60°C takes one second to cause third-degree burns."
+        },
+        {
+          "title": "Hot water systems",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/energy/hot-water-systems",
+          "words": "However, water at 60 °C will cause a burn to skin within 5 seconds."
+        },
+        {
+          "title": "Requirements for installing temperature control devices",
+          "publisher": "Queensland Department of Housing and Public Works",
+          "url": "https://www.hpw.qld.gov.au/__data/assets/pdf_file/0021/11379/installing-temperature-control-devices.pdf",
+          "words": "The risk of scalding is far greater for people who are more vulnerable, such as those with a disability, older people and children"
+        }
+      ],
+      "who": "Office of the Technical Regulator (SA) and Queensland's public works department"
+    },
+    {
+      "id": "F22",
+      "says": "Hot water is stored hot and delivered cooler. A tempering valve or other temperature control device keeps water at the tap to 50 °C or less in homes, and 45 °C or less in places such as aged care, schools and early childhood centres. State rules vary: Queensland asks for a device even when an old tank is swapped for the same kind (2020 guide), and South Australia has its own rules for solar hot water (2022 note).",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Hot water systems",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/energy/hot-water-systems",
+          "words": "all new hot water systems require a tempering valve or other method to ensure the water temperature at the tap does not exceed 50 °C."
+        },
+        {
+          "title": "Requirements for installing temperature control devices",
+          "publisher": "Queensland Department of Housing and Public Works",
+          "url": "https://www.hpw.qld.gov.au/__data/assets/pdf_file/0021/11379/installing-temperature-control-devices.pdf",
+          "words": "The delivery temperature of heated water at the outlet of each sanitary fixture must be: (a) not more than 45°C"
+        },
+        {
+          "title": "Requirements for installing temperature control devices",
+          "publisher": "Queensland Department of Housing and Public Works",
+          "url": "https://www.hpw.qld.gov.au/__data/assets/pdf_file/0021/11379/installing-temperature-control-devices.pdf",
+          "words": "In Queensland, the word 'new' has been interpreted to include 'like-for-like' replacements of existing hot water systems"
+        },
+        {
+          "title": "Heated water temperature control",
+          "publisher": "Office of the Technical Regulator (South Australia)",
+          "url": "https://www.energymining.sa.gov.au/__data/assets/pdf_file/0004/845005/OTR-PAN-Heated-water-temperature-control.pdf",
+          "words": "Where the Plumbing Code of Australia requires the maximum hot water delivery temperature of 45⁰C the temperature control device must be a TMV"
+        },
+        {
+          "title": "Heated water temperature control",
+          "publisher": "Office of the Technical Regulator (South Australia)",
+          "url": "https://www.energymining.sa.gov.au/__data/assets/pdf_file/0004/845005/OTR-PAN-Heated-water-temperature-control.pdf",
+          "words": "South Australia has specific requirements for heated water temperature control associated with solar hot water heaters, all new and replacement solar hot water heater installations"
+        },
+        {
+          "title": "Legionella, legionellosis and Legionnaires' disease",
+          "publisher": "Queensland Health",
+          "url": "https://www.health.qld.gov.au/public-health/industry-environment/disease-prevention-control/legionella",
+          "words": "it should be delivered to taps at a maximum of 50 degrees Celsius to reduce the risk of scalding-related injuries."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Gas hot water systems and gas heaters burn flammable natural gas or LP gas, so a leak from pipes or appliances creates a fire or explosion hazard; an odour is added to hydrocarbon gases so leaks can be smelled early.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Gas safety at home",
+          "publisher": "Building and Energy (Western Australia)",
+          "url": "https://www.wa.gov.au/organisation/building-and-energy/gas-safety-home",
+          "words": "All hydrocarbon gases have an odour/smell added to them to help you detect a leak."
+        },
+        {
+          "title": "Gas emergencies",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/emergencies/gas-emergencies",
+          "words": "Extinguish all flames and do not smoke or strike matches. Do not operate electrical switches or devices."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "If you smell gas: put out any flames, don't smoke or light a match, and don't touch electrical switches. Turn off the gas at the meter or cylinder only if it is safe. Open doors and windows, keep everyone away, and call the gas emergency number on your gas bill, or 000 if there is a fire or an emergency. Only a licensed gasfitter should do the repair.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Gas emergencies",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/emergencies/gas-emergencies",
+          "words": "at the meter (natural gas users) or at the tank or cylinder (LP gas users) – only if safe to do so."
+        },
+        {
+          "title": "Gas safety at home",
+          "publisher": "Building and Energy (Western Australia)",
+          "url": "https://www.wa.gov.au/organisation/building-and-energy/gas-safety-home",
+          "words": "Make sure there are no naked flames, no one is smoking, don't use matches or lighters and don't touch any electrical switches."
+        },
+        {
+          "title": "Gas emergencies",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/emergencies/gas-emergencies",
+          "words": "If inside a building or home, open doors and windows to ventilate the area. Keep people away from the affected area."
+        }
+      ],
+      "who": "Energy Safe Victoria and Building and Energy WA"
+    },
+    {
+      "id": "F25",
+      "says": "Carbon monoxide (CO) is a colourless, odourless, poisonous gas that stops blood carrying oxygen and can cause flu-like symptoms, loss of consciousness, seizures and death; gas heaters can release CO indoors when they are faulty or unmaintained, have a blocked flue, lack ventilation, or run with exhaust fans creating negative pressure.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Heating your home with gas",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/heating-your-home-gas",
+          "words": "Carbon monoxide (CO) is a poisonous, colourless and odourless gas. CO interferes with the blood's ability to carry oxygen."
+        },
+        {
+          "title": "Gas safety at home",
+          "publisher": "Building and Energy (Western Australia)",
+          "url": "https://www.wa.gov.au/organisation/building-and-energy/gas-safety-home",
+          "words": "Carbon monoxide is a colourless, odourless, poisonous gas which may be produced by faulty, poorly maintained or misused gas appliances."
+        },
+        {
+          "title": "Carbon monoxide poisoning",
+          "publisher": "Victorian Department of Health",
+          "url": "https://www.health.vic.gov.au/health-advisories/carbon-monoxide-poisoning-1",
+          "words": "Very high levels of carbon monoxide can cause loss of consciousness, seizures and death."
+        },
+        {
+          "title": "Heating your home with gas",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/heating-your-home-gas",
+          "words": "Negative pressure can occur when a home isn't ventilated enough and an exhaust fan is on."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Have gas heaters serviced at least every 2 years by a licensed gasfitter; in Victoria, rental providers must arrange gas safety checks every 2 years. Never use outdoor gas appliances indoors. If you suspect carbon monoxide, and you can do it without putting yourself at risk, turn off all gas appliances and open doors and windows. Leave straight away and get medical help. Call 000 in an emergency.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Heating your home with gas",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/heating-your-home-gas",
+          "words": "To avoid the risk, we recommend that all gas heaters are serviced at least every two years by a qualified gasfitter."
+        },
+        {
+          "title": "Gas safety at home",
+          "publisher": "Building and Energy (Western Australia)",
+          "url": "https://www.wa.gov.au/organisation/building-and-energy/gas-safety-home",
+          "words": "Your heater should be serviced as often as is outlined the manufacturer's instructions or at least every two years by a licensed gas fitter."
+        },
+        {
+          "title": "Carbon monoxide poisoning",
+          "publisher": "Victorian Department of Health",
+          "url": "https://www.health.vic.gov.au/health-advisories/carbon-monoxide-poisoning-1",
+          "words": "Immediately turn off all gas appliances. Open doors and windows to ventilate the area. Leave the property"
+        },
+        {
+          "title": "Carbon monoxide poisoning",
+          "publisher": "Victorian Department of Health",
+          "url": "https://www.health.vic.gov.au/health-advisories/carbon-monoxide-poisoning-1",
+          "words": "Residential Tenancy Regulations 2021, rental providers are required to arrange gas safety checks of all gas installations and fittings in rental properties"
+        },
+        {
+          "title": "If the poison is inhaled",
+          "publisher": "NSW Poisons Information Centre",
+          "url": "https://www.poisonsinfo.nsw.gov.au/First-Aid/If-the-poison-is-INHALED.aspx",
+          "words": "Immediately get the person to fresh air, without placing yourself at risk."
+        }
+      ],
+      "who": "Victorian Department of Health, Energy Safe Victoria and NSW Poisons Information Centre"
+    },
+    {
+      "id": "F27",
+      "says": "When a toilet is flushed, pressing the button or lever lifts the flush valve inside the cistern, releasing stored water so it rushes into the bowl to carry waste away.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Worthy of Praise: The Modern Flush Toilet",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/worthy-of-praise-the-modern-flush-toilet/",
+          "words": "When the flushing lever is pressed, the chain is pulled upward, opening the flush valve and permitting the water stored in the tank to rush"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Standing water in the toilet bowl's curved trap seals out foul sewer smells; during a flush, water fills the bend to siphon waste out until air enters and breaks the siphon, producing the gurgle at the end of a flush.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Worthy of Praise: The Modern Flush Toilet",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/worthy-of-praise-the-modern-flush-toilet/",
+          "words": "the presence of this water prevents foul-smelling odors from rising through the pipelines and diffusing into the bathroom."
+        },
+        {
+          "title": "How A Toilet Works",
+          "publisher": "MIT Mechanical Engineering (Course 2.972)",
+          "url": "https://web.mit.edu/2.972/www/reports/toilet/toilet.html",
+          "words": "Once all the water has passed through the tube, air enters and interrupts the siphoning process (causing the gurgle you hear after you flush)."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "As the cistern refills after a flush, a buoyant float rises with the water level until it reaches the set height and closes the inlet valve to stop fresh water entering.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Worthy of Praise: The Modern Flush Toilet",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/worthy-of-praise-the-modern-flush-toilet/",
+          "words": "As the amount of water in the tank increases, the buoyant ball float is carried up by the rising surface of the water."
+        },
+        {
+          "title": "How A Toilet Works",
+          "publisher": "MIT Mechanical Engineering (Course 2.972)",
+          "url": "https://web.mit.edu/2.972/www/reports/toilet/toilet.html",
+          "words": "When the water reaches a certain level, it causes the inlet valve to close and stops the tank from filling further."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "One common cause of a running toilet is a deteriorated rubber valve inside the cistern, which lets water trickle—often silently—from the cistern into the bowl.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "How To Save Water",
+          "publisher": "Bellingen Shire Council",
+          "url": "https://www.bellingen.nsw.gov.au/Community/Water-Resilience/How-To-Save-Water",
+          "words": "Toilet leaks are often a result of the rubber valve in the cistern deteriorating. You can contact a licensed plumber to fix this for you."
+        },
+        {
+          "title": "Water leaks and water main breaks",
+          "publisher": "Logan City Council",
+          "url": "https://www.logan.qld.gov.au/residents/water-and-wastewater/water-leaks-and-mater-main-breaks",
+          "words": "Slow leaks that you can't hear can form in the toilet cistern (the part of the toilet that holds the flush water)."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "A toilet also runs continuously if the shut-off or inlet valve fails to close; an overflow tube inside the cistern directs the extra water into the bowl so the tank does not flood the floor.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Worthy of Praise: The Modern Flush Toilet",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/worthy-of-praise-the-modern-flush-toilet/",
+          "words": "If this shut-off mechanism malfunctions and water continues to flow into the tank, an overflow tube directs the extra water into the toilet bowl."
+        },
+        {
+          "title": "How A Toilet Works",
+          "publisher": "MIT Mechanical Engineering (Course 2.972)",
+          "url": "https://web.mit.edu/2.972/www/reports/toilet/toilet.html",
+          "words": "If the inlet valve did not shut off, and the water kept flowing into the tank, the overflow tube would prevent it from doing so."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "A running toilet can waste thousands of litres of drinking water a year without anyone noticing. Bellingen Shire Council in New South Wales says one that never stops can waste 60,000 to 96,000 litres a year. A licensed plumber can replace the worn valve.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "How To Save Water",
+          "publisher": "Bellingen Shire Council",
+          "url": "https://www.bellingen.nsw.gov.au/Community/Water-Resilience/How-To-Save-Water",
+          "words": "A continuously running toilet can waste up to 60,000 - 96,000 litres of water per year, yet toilet leaks often go unnoticed"
+        }
+      ],
+      "who": "Bellingen Shire Council"
+    },
+    {
+      "id": "F33",
+      "says": "Until the early 1980s, Australian toilets were single-flush models using about 11 litres per flush; Australian company Caroma developed and field-tested dual-flush designs with a half-flush option that brought flush volumes down to 6/3-litre cisterns.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Impact of 6/3 litre dual-flushing toilets",
+          "publisher": "Western Australian Government",
+          "url": "https://www.wa.gov.au/government/media-statements/Court%20Coalition%20Government/Impact-of-6-3-litre-dual-flushing-toilets-19930318",
+          "words": "the new slim-line 6/3 litre toilets, featuring substantially smaller tanks, which have been developed by Caroma Industries."
+        },
+        {
+          "title": "Analysis of Australian Opportunities for More Water-Efficient Toilets",
+          "publisher": "Australian Government WELS / UTS Institute for Sustainable Futures",
+          "url": "https://www.waterrating.gov.au/sites/default/files/2019-01/water-efficient-toilets.pdf",
+          "words": "Up until 1982, all toilets in Australia were single flush models. The average flush volume of these toilets was about eleven litres."
+        },
+        {
+          "title": "Impact of 6/3 litre dual-flushing toilets",
+          "publisher": "Western Australian Government",
+          "url": "https://www.wa.gov.au/government/media-statements/Court%20Coalition%20Government/Impact-of-6-3-litre-dual-flushing-toilets-19930318",
+          "words": "The 6/3 litre dual flush system uses about 67 per cent less water than the old single-flush 11-litre toilets still operating in many households."
+        },
+        {
+          "title": "Analysis of Australian Opportunities for More Water-Efficient Toilets",
+          "publisher": "Australian Government WELS / UTS Institute for Sustainable Futures",
+          "url": "https://www.waterrating.gov.au/sites/default/files/2019-01/water-efficient-toilets.pdf",
+          "words": "In 1995, again after extensive field testing by Caroma (now GWA Caroma), the 6/3L class was introduced."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Modern water-efficient dual-flush toilets in Australia use 4.5 litres for a full flush and 3 litres for a half flush, with efficiency rated under the Australian Government's Water Efficiency Labelling and Standards (WELS) scheme.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Analysis of Australian Opportunities for More Water-Efficient Toilets",
+          "publisher": "Australian Government WELS / UTS Institute for Sustainable Futures",
+          "url": "https://www.waterrating.gov.au/sites/default/files/2019-01/water-efficient-toilets.pdf",
+          "words": "Dual flush 4.5/3L toilets are the standard models of highly efficient toilets in Australia at present. The average flush volume is nominally 3.3 litres."
+        },
+        {
+          "title": "How To Save Water",
+          "publisher": "Bellingen Shire Council",
+          "url": "https://www.bellingen.nsw.gov.au/Community/Water-Resilience/How-To-Save-Water",
+          "words": "These toilets use just 4.5 litres for a full flush and 3 litres for a half flush."
+        },
+        {
+          "title": "Analysis of Australian Opportunities for More Water-Efficient Toilets",
+          "publisher": "Australian Government WELS / UTS Institute for Sustainable Futures",
+          "url": "https://www.waterrating.gov.au/sites/default/files/2019-01/water-efficient-toilets.pdf",
+          "words": "The label shows a one to six star rating that allows a comparative assessment of the model's water efficiency"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "In Australia, the stormwater network is separate from the sewerage system: sewage is piped to treatment works, whereas stormwater generally flows untreated straight into creeks, rivers and the sea.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Stormwater",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/stormwater",
+          "words": "In Australia, the stormwater system is separate from the sewer system. Unlike sewage, stormwater is generally not treated before being discharged to waterways"
+        },
+        {
+          "title": "Understanding stormwater",
+          "publisher": "Environment Protection Authority South Australia",
+          "url": "https://www.epa.sa.gov.au/environmental_info/water_quality/programs/stormwater/understanding_stormwater",
+          "words": "The stormwater drainage network is separate from the sewage system."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Because stormwater drains run untreated into natural water bodies, pollutants picked up from streets and yards travel directly into local waterways.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Understanding stormwater",
+          "publisher": "Environment Protection Authority South Australia",
+          "url": "https://www.epa.sa.gov.au/environmental_info/water_quality/programs/stormwater/understanding_stormwater",
+          "words": "It generally flows from the streets and drains untreated into natural water bodies, taking with it a range of pollutants collected on its journey."
+        },
+        {
+          "title": "Stormwater",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/stormwater",
+          "words": "In Australia, the stormwater system is separate from the sewer system. Unlike sewage, stormwater is generally not treated before being discharged to waterways"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Stormwater drains must never be cross-connected to sewer pipes, because heavy rain entering the sewer can overload the network and cause raw sewage overflows on properties.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Stormwater",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/stormwater",
+          "words": "Ensure there are no illegal cross-connections of sewer and stormwater drains. This can cause sewage overflows on your property during heavy rain."
+        },
+        {
+          "title": "Sewer blockages, overflows and maintenance",
+          "publisher": "Toowoomba Regional Council",
+          "url": "https://www.tr.qld.gov.au/Waste-and-water/Sewerage-and-wastewater/Sewer-blockages-overflows-and-maintenance",
+          "words": "stormwater entering and overloading the sewerage network."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Rainwater tanks collect cleaner roof rainfall for household or garden use, and a first-flush diverter intercepts the initial dirty runoff carrying dust, debris and bird droppings before water enters the tank.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Rainwater",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/rainwater",
+          "words": "First flush diverters intercept the first roof runoff and prevent it from entering your rainwater tank"
+        },
+        {
+          "title": "Rainwater Tank Use",
+          "publisher": "Department for Environment and Water (South Australia)",
+          "url": "https://cdn.environment.sa.gov.au/landscape/docs/mr/rainwater-tank-use-fact.pdf",
+          "words": "A first flush diverter then collects dirt, debris and contaminants (e.g. bird droppings) which are washed from the roof during rainfall events"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Australian state and territory health departments recommend using filtered, disinfected public mains water for drinking and cooking where available rather than tank rainwater, and rainwater tank inlets and overflows must be fitted with mosquito-proof mesh so mosquitoes cannot breed inside.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Rainwater",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/rainwater",
+          "words": "state and territory health departments recommend using the public reticulated water supply (if available) for drinking and cooking because it is filtered, disinfected"
+        },
+        {
+          "title": "Protect yourself from mosquitoes at home",
+          "publisher": "SA Health",
+          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/conditions/infectious+diseases/mozzies+suck/protect+yourself+from+mosquitoes+at+home",
+          "words": "cover rainwater tank overflows, septic tank openings, wells or other large water containers with mosquito-proof mesh."
+        },
+        {
+          "title": "Rainwater",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/rainwater",
+          "words": "To avoid creating a mosquito breeding habitat, ensure tank inlets and overflows are properly screened to exclude mosquitoes."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Where a rainwater tank is plumbed into a house with mains water as backup, a licensed plumber must isolate the mains supply with a backflow prevention device or a visible air gap so tank water cannot contaminate drinking water.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Rainwater",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/rainwater",
+          "words": "the mains water must be isolated from the rainwater system by a suitable backflow prevention device or a visible air gap"
+        },
+        {
+          "title": "Rainwater Tank Use",
+          "publisher": "Department for Environment and Water (South Australia)",
+          "url": "https://cdn.environment.sa.gov.au/landscape/docs/mr/rainwater-tank-use-fact.pdf",
+          "words": "rainwater tank with the mains supply to provide a pressure supply to the entire house is permitted providing you install a backflow prevention device"
+        },
+        {
+          "title": "Rainwater Tank Use",
+          "publisher": "Department for Environment and Water (South Australia)",
+          "url": "https://cdn.environment.sa.gov.au/landscape/docs/mr/rainwater-tank-use-fact.pdf",
+          "words": "Ensure a qualified plumber completes the installation of this valve, where required."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Greywater is wastewater from non-toilet household fixtures such as showers, baths, hand basins and washing machines; toilet wastewater is blackwater, and kitchen sink and dishwasher water is excluded from untreated reuse because it carries food waste, grease and bacteria.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Wastewater reuse",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/wastewater-reuse",
+          "words": "Because of the potential for contamination by food waste, pathogens and grease, water from kitchens and dishwashers should be excluded from greywater"
+        },
+        {
+          "title": "Greywater - recycling water at home",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/greywater-recycling-water-at-home",
+          "words": "Don't use greywater from the kitchen sink or dishwasher, as this can be contaminated with grease, bacteria and chemicals."
+        },
+        {
+          "title": "Greywater",
+          "publisher": "SA Health",
+          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/public+health/water+quality/wastewater/greywater/greywater",
+          "words": "Blackwater (wastewater from toilets and urinals) is required to be directed to either a reticulated wastewater system"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Untreated greywater can carry germs. Don't store it for more than 24 hours, because it turns septic and smells. Put it below ground through subsurface irrigation instead of spraying it, and keep it off anything you plan to eat. Rules differ across Australia.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Wastewater reuse",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/wastewater-reuse",
+          "words": "begins to turn septic and smell if stored for longer than 24 hours untreated."
+        },
+        {
+          "title": "Greywater",
+          "publisher": "SA Health",
+          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/public+health/water+quality/wastewater/greywater/greywater",
+          "words": "don't store untreated greywater for more than 24 hours, as bacteria and organic contaminants in greywater will cause it to turn septic"
+        },
+        {
+          "title": "Greywater - recycling water at home",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/greywater-recycling-water-at-home",
+          "words": "Regulations about greywater use are different in different parts of Australia."
+        },
+        {
+          "title": "Wastewater reuse",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/water/wastewater-reuse",
+          "words": "Subsurface irrigation systems — slotted drainage pipe or special driplines — spread water evenly around the garden and are safer for untreated greywater."
+        },
+        {
+          "title": "Greywater",
+          "publisher": "Better Health Channel (Victoria)",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/greywater-recycling-water-at-home",
+          "words": "vegetables, fruit, herbs or anything you plan to eat"
+        }
+      ],
+      "who": "YourHome, SA Health and Better Health Channel"
+    }
+  ],
+  "left_out": [
+    "Exact annual water loss from a running toilet cistern: Australian utility figures vary widely depending on leak rate (Water Corporation cites around 9,000 litres a year, while Bellingen Shire Council cites up to 60,000 to 96,000 litres a year), so F32 states the waste qualitatively as thousands of litres a year.",
+    "State-by-state start dates for mandatory 500 kPa pressure-limiting valves: only SA Water gave South Australia's November 2005 commencement date, without a second opened source for other Australian states.",
+    "Exact percentage water saving of 6/3-litre dual-flush toilets over 11-litre single-flush models: the Western Australian Government's 1993 media statement cited about 67 per cent less water, without a second opened source confirming that exact percentage.",
+    "Minimum pipe diameters, fall gradients and valve sizing from AS/NZS 3500: the standard is paywalled, and detailed sizing and installation specifications are licensed plumbing design work rather than plain-English how-it-works facts.",
+    "Victorian Building and Plumbing Commission (bpc.vic.gov.au) licensing pages: the site blocked automated access, so Victorian plumbing, greywater and gas safety rules were sourced from Better Health Channel, Energy Safe Victoria and the Victorian Department of Health instead.",
+    "Changed in Claude's source check: Water Corporation's leak page could not be opened, and Defence Housing's page no longer mentions water hammer, so F32 and F5 rest on other pages. F6 and F7 no longer mention submerged hoses, and F13 no longer says that suction pulls water out of traps, because the pages opened do not say so. F21 credits the one-second and five-second burn times. F24 and F26 now follow the official order of steps. F42 follows Better Health Channel's stricter advice on food plants."
+  ]
+}
