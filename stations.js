@@ -31,8 +31,8 @@
       ['film', 'Film', 'How films work, and the films that changed them']
     ]],
     ['Language & Literature', [
-      ['poetry', 'Poetry & Devices', 'A poem a day and the device it uses', null, 'home.html#words'],
-      ['idioms', 'Idioms & Quotes', 'Where everyday sayings come from', null, 'home.html#words'],
+      ['poetry', 'Poetry & Devices', 'A poem a day and the device it uses', null, 'home.html#poem'],
+      ['idioms', 'Idioms & Quotes', 'Where everyday sayings come from', null, 'home.html#idiom'],
       ['languages', 'Daily Languages', 'A few words a day in eight languages', null, 'home.html#languages']
     ]]
   ];

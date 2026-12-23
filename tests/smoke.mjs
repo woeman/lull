@@ -456,6 +456,11 @@ try {
     check(await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('lull.recall')).items).filter(x => x.box === 0).length) === 1, 'a missed prompt is kept for tomorrow');
     await page.goto(base + '/home.html#languages', { waitUntil: 'load' });
     check(await page.locator('#card-languages').isVisible(), 'old links to a part of Home still open it');
+    for (const [tile, card, what] of [['Poetry & Devices', '#card-quote blockquote', 'a poem'], ['Idioms & Quotes', '#card-idiom h3', 'an idiom'], ['Daily Languages', '#card-languages li', 'the words']]) {
+      await page.goto(base + '/stations.html', { waitUntil: 'load' });
+      await page.locator('.station-tile', { hasText: tile }).click(); await page.waitForURL('**/home.html#*'); await page.waitForTimeout(400);
+      check(await page.locator(card).first().isVisible() && await page.locator(card).first().evaluate(n => { const r = n.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }), 'the ' + tile + ' tile opens ' + what);
+    }
     await page.goto(base + '/stations.html', { waitUntil: 'load' });
     check(await page.locator('.station-tile[href^="index.html#"]').count() >= 12, 'Stations lists every station');
     check(await page.locator('.station-tile[href="index.html#physics"] .station-pips i.on').count() === 2, 'station dots show lessons done');
