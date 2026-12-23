@@ -30,7 +30,7 @@ Create the branch grok/stations-round-1 from claude/lull-rulebook-g7dbcr. Write 
 3. wings/signals/sending-information/lessons.json (theory: physics-2)
 
 If a pack.json is missing, skip that station and tell me.
-Use only facts in that station's pack, and list the fact ids on every step and question. Start each lesson with something the reader has seen or used, then explain it. Licensed work gets "how it works", never "how to". No ship, no Quen, no aliens, no made-up plots.
+Use only facts in that station's pack, and list the fact ids on every step and question. Start each lesson with something the reader has seen or used, then explain it. Licensed work gets "how it works", never "how to". Never say or imply that a safety switch stops every electric shock. No ship, no Quen, no aliens, no made-up plots.
 
 Add only those three files. Run node tools/stations.mjs check circuits power-grid sending-information and fix what it says.
 Commit and push after each station. Do not merge. Then give me the branch link and anything a pack was missing.
