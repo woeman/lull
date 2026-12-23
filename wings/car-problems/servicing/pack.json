@@ -1,0 +1,1180 @@
+{
+  "station": "servicing",
+  "wing": "car-problems",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "The sticker on the windscreen",
+      "idea": "Regular servicing prevents breakdowns by replacing wearing parts and fluids on a schedule based on both time and distance, recorded in the car's logbook.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"]
+    },
+    {
+      "n": 2,
+      "title": "What oil does",
+      "idea": "Engine oil reduces friction, carries away heat, traps dirt, and prevents corrosion, so it wears out over time—and working safely around hot engines, raised cars, and used oil protects people and waterways.",
+      "facts": ["F9", "F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17"]
+    },
+    {
+      "n": 3,
+      "title": "Filters, fluids, belts and plugs",
+      "idea": "Filters, brake and transmission fluids, drive and timing belts, and spark plugs each protect a specific system, and skipping them can cause poor performance, breakdowns, or major engine damage.",
+      "facts": ["F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26"]
+    },
+    {
+      "n": 4,
+      "title": "Reading the quote and the bill",
+      "idea": "Australian Consumer Law and state fair trading rules give general protections around quotes, independent mechanics, parts quality, and service standards alongside any manufacturer warranty.",
+      "facts": ["F27", "F28", "F29", "F30", "F31", "F32", "F33", "F34", "F35"]
+    },
+    {
+      "n": 5,
+      "title": "Servicing an electric car or hybrid",
+      "idea": "Pure electric cars drop engine oil and many moving parts while hybrids keep them, both still need checks on shared wear items like tyres and brakes, and high-voltage work is strictly for trained technicians.",
+      "facts": ["F36", "F37", "F38", "F39", "F40", "F41", "F42", "F43", "F44"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Car servicing is preventative maintenance carried out before parts fail, whereas repairs fix something that is already broken.",
+      "kind": "fact",
+      "who": "RACV",
+      "sources": [
+        {
+          "title": "What you need to know about car services",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-service-questions-how-long-cost-and-terminology.html",
+          "words": "Unlike repairs, which fix something that's already broken, servicing is preventative maintenance."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Drivers can check when their next service is due by looking at the reminder sticker most mechanics place inside the windscreen, checking the last stamp in the service booklet, or reading the owner's handbook.",
+      "kind": "fact",
+      "who": "RACV",
+      "sources": [
+        {
+          "title": "How to save fuel and money on a road trip",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/travel/travel-advice/fuel-saving-tips-for-road-trips.html",
+          "words": "checking when your car's service booklet was last stamped, looking at the sticker that most mechanics place on the inside of your windscreen"
+        },
+        {
+          "title": "What you need to know about car services",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-service-questions-how-long-cost-and-terminology.html",
+          "words": "The best guide is your vehicle manufacturer's recommended service schedule, which can be found in your owner's manual or service booklet."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "Scheduled car services are set by either a time interval or a distance travelled in kilometres, whichever comes first.",
+      "kind": "fact",
+      "who": "NRMA",
+      "sources": [
+        {
+          "title": "Why sticking to your car's service schedule matters",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-servicing-guide",
+          "words": "Service your car at the specified time or kilometre interval – whichever comes first"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Driving fewer kilometres does not guarantee less wear, because car parts deteriorate through repeated heating and cooling cycles and engine oil additives deplete over time.",
+      "kind": "fact",
+      "who": "NRMA and Arizona Department of Environmental Quality",
+      "sources": [
+        {
+          "title": "Why sticking to your car's service schedule matters",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-servicing-guide",
+          "words": "Fewer kilometres travelled does not necessarily mean less wear, so it's important to respect both time and distance."
+        },
+        {
+          "title": "Why sticking to your car's service schedule matters",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-servicing-guide",
+          "words": "Many components in a car reach high temperatures during normal operation, and after many of these 'heat cycles', they can begin to deteriorate."
+        },
+        {
+          "title": "P2 Self-Guided Automotive Maintenance and Repair Training — Section 2: Used Oil",
+          "publisher": "Arizona Department of Environmental Quality",
+          "url": "https://azdeq.gov/P2/Auto/Section_2-pg3",
+          "words": "Additives present in the used oil, such as detergents, dispersants, antioxidants, and anti-wear agents, can deplete over time and use."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "A car may need servicing more often than usual if it is regularly driven short distances where the engine does not fully warm up.",
+      "kind": "fact",
+      "who": "RACV",
+      "sources": [
+        {
+          "title": "What you need to know about car services",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-service-questions-how-long-cost-and-terminology.html",
+          "words": "drive short distances where the engine doesn't fully warm up"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "A vehicle's logbook or owner's handbook lists when servicing is due and what maintenance is required, helping owners and mechanics track upcoming work across the car's life and distance travelled.",
+      "kind": "fact",
+      "who": "NRMA and NSW Fair Trading",
+      "sources": [
+        {
+          "title": "Why sticking to your car's service schedule matters",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-servicing-guide",
+          "words": "The logbook helps owners and mechanics know what upcoming work will be required based on the life and mileage of a car."
+        },
+        {
+          "title": "Vehicle repairs and maintenance",
+          "publisher": "NSW Fair Trading",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+          "words": "your car or vehicle should have come with a logbook or owner's handbook. These set out when the vehicle should be serviced"
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Mazda Australia states that petrol Mazda vehicles built from 1 December 2022 require base scheduled maintenance every 15,000 kilometres or 12 months, whichever comes first, compared with every 10,000 kilometres or 12 months for standard earlier Mazda models.",
+      "kind": "claim",
+      "who": "Mazda Australia",
+      "sources": [
+        {
+          "title": "Help & Support",
+          "publisher": "Mazda Australia",
+          "url": "https://www.mazda.com.au/owners/help-and-support/",
+          "words": "For Mazda vehicles built from 01/12/2022 you should service it every 15,000 km or 12 months, whichever comes first (petrol only)."
+        },
+        {
+          "title": "Help & Support",
+          "publisher": "Mazda Australia",
+          "url": "https://www.mazda.com.au/owners/help-and-support/",
+          "words": "To keep your Mazda in peak condition, you should service it every 10,000 km or 12 months, whichever comes first."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Toyota Australia states that scheduled services for the Toyota HiLux Double-Cab occur every six months or 10,000 kilometres, whichever comes first, showing that service intervals vary between carmakers and models.",
+      "kind": "claim",
+      "who": "Toyota Australia",
+      "sources": [
+        {
+          "title": "Ute for daily driving | HiLux Double-Cab",
+          "publisher": "Toyota Australia",
+          "url": "https://www.toyota.com.au/discover/car-buying-guides/hilux-dual-cab-daily-living",
+          "words": "Services occur every six months or 10,000km, whichever comes first"
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Engine oil creates a thin lubricating film between moving metal surfaces that slide or roll against each other, reducing friction and wear.",
+      "kind": "fact",
+      "who": "Purdue University Extension",
+      "sources": [
+        {
+          "title": "Engine Oils and Their Filters (PPP-124)",
+          "publisher": "Purdue University Extension",
+          "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-1241.html",
+          "words": "Creating a thin layer of lubricating film between the metal surfaces that slide or roll against each other. This layer reduces friction and wear."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Engine oil helps cool the engine by transferring heat generated inside the engine into the circulating oil.",
+      "kind": "fact",
+      "who": "Purdue University Extension",
+      "sources": [
+        {
+          "title": "Engine Oils and Their Filters (PPP-124)",
+          "publisher": "Purdue University Extension",
+          "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-1241.html",
+          "words": "Transferring the heat generated by the engine into the “cooler” oil circulation."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Engine oil carries contaminants such as dirt, sludge, soot, and tiny metal particles to the oil filter, while also protecting metal engine surfaces from rust and corrosion.",
+      "kind": "fact",
+      "who": "Purdue University Extension",
+      "sources": [
+        {
+          "title": "Engine Oils and Their Filters (PPP-124)",
+          "publisher": "Purdue University Extension",
+          "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-1241.html",
+          "words": "Transporting or dispersing contaminants such as dirt, sludge, soot, and metal particles. These contaminants are removed when the oil passes through the filters."
+        },
+        {
+          "title": "Engine Oils and Their Filters (PPP-124)",
+          "publisher": "Purdue University Extension",
+          "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-1241.html",
+          "words": "Protecting metal surfaces from rust and corrosion."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Engine oil wears out because heat, oxygen, and contaminants oxidise it into sludge, varnish, and acids, while protective additives such as detergents and anti-wear agents are gradually depleted.",
+      "kind": "fact",
+      "who": "Arizona Department of Environmental Quality",
+      "sources": [
+        {
+          "title": "P2 Self-Guided Automotive Maintenance and Repair Training — Section 2: Used Oil",
+          "publisher": "Arizona Department of Environmental Quality",
+          "url": "https://azdeq.gov/P2/Auto/Section_2-pg3",
+          "words": "Exposure to heat, oxygen, and contaminants can cause oil oxidation, leading to the formation of sludge, varnish, and acids."
+        },
+        {
+          "title": "P2 Self-Guided Automotive Maintenance and Repair Training — Section 2: Used Oil",
+          "publisher": "Arizona Department of Environmental Quality",
+          "url": "https://azdeq.gov/P2/Auto/Section_2-pg3",
+          "words": "Additives present in the used oil, such as detergents, dispersants, antioxidants, and anti-wear agents, can deplete over time and use."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "In a multigrade engine oil rating, the letter W does not stand for weight; it stands for winter and indicates the oil's cold-weather viscosity.",
+      "kind": "fact",
+      "who": "Purdue University Extension",
+      "sources": [
+        {
+          "title": "Engine Oils and Their Filters (PPP-124)",
+          "publisher": "Purdue University Extension",
+          "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-1241.html",
+          "words": "The W in the front number does not stand for “weight” (as many people often refer to it)."
+        },
+        {
+          "title": "Engine Oils and Their Filters (PPP-124)",
+          "publisher": "Purdue University Extension",
+          "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-1241.html",
+          "words": "the W is an abbreviation that indicates the oil's wintertime viscosity."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Running on low or overdue engine oil can cause serious engine failure, and the oil filter must be replaced alongside the oil because a clogged filter can open a bypass that sends unfiltered oil through the engine.",
+      "kind": "fact",
+      "who": "RACV and Purdue University Extension",
+      "sources": [
+        {
+          "title": "Car repairs and maintenance you shouldn't delay",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-repairs-you-shouldnt-delay.html",
+          "words": "Poor or low engine oil can result in engine damage, including stretched timing chains, which can result in major engine failure."
+        },
+        {
+          "title": "Car repairs and maintenance you shouldn't delay",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-repairs-you-shouldnt-delay.html",
+          "words": "Remember to always change an oil filter with your oil. A worn filter can cause serious damage as it deteriorates with use."
+        },
+        {
+          "title": "Engine Oils and Their Filters (PPP-124)",
+          "publisher": "Purdue University Extension",
+          "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-1241.html",
+          "words": "It's important to remember that the oil lubricating the engine will be unfiltered when it is in this bypass mode."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Never remove a radiator cap or coolant reservoir cap while an engine is hot, because the cooling system stays pressurised and temperatures can rise after shutdown, causing boiling coolant and steam to erupt and inflict severe burns.",
+      "kind": "fact",
+      "who": "NRMA and NSW Department of Primary Industries",
+      "sources": [
+        {
+          "title": "How to check you car's coolant levels",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant",
+          "words": "Never remove the radiator or coolant reservoir cap while the engine is hot. Pressurised coolant can cause serious burns."
+        },
+        {
+          "title": "How to check you car's coolant levels",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant",
+          "words": "The cooling system can remain pressurised after driving, and escaping steam or hot coolant can cause serious burns."
+        },
+        {
+          "title": "Safety Alert SA06-03: Severe Scald From Radiator Cap Removal",
+          "publisher": "NSW Department of Primary Industries",
+          "url": "https://www.resources.nsw.gov.au/sites/default/files/documents/safety-alert-06-03-radiator-scald.pdf",
+          "words": "The depressurised radiator caused the coolant to boil violently and erupt through the outlet of the radiator top tank, causing severe burns to the operator."
+        },
+        {
+          "title": "Safety Alert SA06-03: Severe Scald From Radiator Cap Removal",
+          "publisher": "NSW Department of Primary Industries",
+          "url": "https://www.resources.nsw.gov.au/sites/default/files/documents/safety-alert-06-03-radiator-scald.pdf",
+          "words": "Cooling system temperatures can rise considerably when equipment is shut down as no coolant is being circulated through the radiator for cooling."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Never get under or place any part of your body under a car supported only by a jack, as falling vehicles have crushed people to death; a lifted vehicle must sit on firm, level ground on proper vehicle support stands, never makeshift blocks or bricks, with the wheels chocked.",
+      "kind": "fact",
+      "who": "ACCC Product Safety Australia and Consumer Protection WA",
+      "sources": [
+        {
+          "title": "Vehicle jacks guide",
+          "publisher": "ACCC Product Safety Australia",
+          "url": "https://www.productsafety.gov.au/consumers/drive-and-ride-safely/vehicle-jacks-guide",
+          "words": "Never get under or place any part of your body under a car that is being supported by a jack. Use vehicle support stands."
+        },
+        {
+          "title": "Vehicle jacks guide",
+          "publisher": "ACCC Product Safety Australia",
+          "url": "https://www.productsafety.gov.au/consumers/drive-and-ride-safely/vehicle-jacks-guide",
+          "words": "People have been crushed to death or severely injured when they have used jacks incorrectly."
+        },
+        {
+          "title": "Car safety",
+          "publisher": "Consumer Protection WA",
+          "url": "https://www.consumerprotection.wa.gov.au/car-safety",
+          "words": "Use vehicle support stands on a flat, hard surface before working under the car."
+        },
+        {
+          "title": "Car safety",
+          "publisher": "Consumer Protection WA",
+          "url": "https://www.consumerprotection.wa.gov.au/car-safety",
+          "words": "Avoid using makeshift supports like blocks of wood or bricks."
+        },
+        {
+          "title": "Car safety",
+          "publisher": "Consumer Protection WA",
+          "url": "https://www.consumerprotection.wa.gov.au/car-safety",
+          "words": "Always 'chock' the wheels of a raised vehicle to prevent movement."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Used motor oil is hazardous and toxic—one litre can contaminate up to one million litres of water—so it must be taken to a local council or used oil collection facility, where used oil, oil filters, oily rags, and containers can be cleaned and recycled.",
+      "kind": "fact",
+      "who": "Australian Government (DCCEEW) and Cabonne Council",
+      "sources": [
+        {
+          "title": "Used motor oil: a valuable resource",
+          "publisher": "Australian Government (Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.dcceew.gov.au/sites/default/files/documents/fs-used-motor-oil.pdf",
+          "words": "One litre of oil can contaminate one million litres of water."
+        },
+        {
+          "title": "Used motor oil: a valuable resource",
+          "publisher": "Australian Government (Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.dcceew.gov.au/sites/default/files/documents/fs-used-motor-oil.pdf",
+          "words": "Contact your local council for the nearest used oil collection facility."
+        },
+        {
+          "title": "Used motor oil: a valuable resource",
+          "publisher": "Australian Government (Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.dcceew.gov.au/sites/default/files/documents/fs-used-motor-oil.pdf",
+          "words": "Used oil can be cleaned of contaminants and can be recycled again and again."
+        },
+        {
+          "title": "Used motor oil: a valuable resource",
+          "publisher": "Australian Government (Department of Climate Change, Energy, the Environment and Water)",
+          "url": "https://www.dcceew.gov.au/sites/default/files/documents/fs-used-motor-oil.pdf",
+          "words": "Remember: you can also recycle used oil filters, oily rags and oil containers."
+        },
+        {
+          "title": "Used Oil Collection",
+          "publisher": "Cabonne Council",
+          "url": "https://www.cabonne.nsw.gov.au/Services/Waste-and-Recycling/Used-Oil-Collection",
+          "words": "One litre of used oil can contaminate up to one million litres of water, which is about half the size of an Olympic swimming pool."
+        },
+        {
+          "title": "Used Oil Collection",
+          "publisher": "Cabonne Council",
+          "url": "https://www.cabonne.nsw.gov.au/Services/Waste-and-Recycling/Used-Oil-Collection",
+          "words": "Used oil is potentially hazardous, toxic, carcinogenic and harmful to the environment when irresponsibly discarded."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "The engine air filter keeps dirt, sand, and other contaminants out of the air drawn into the engine; if it becomes blocked, the engine can run less smoothly and use more fuel, and contaminants reaching the engine can cause severe damage.",
+      "kind": "fact",
+      "who": "RAA",
+      "sources": [
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "if dirt, sand or other contaminants reach the engine it could be severely damaged."
+        },
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "Eventually, this filter can become blocked, which can affect the smooth running of the engine and cause increased fuel consumption."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "A cabin filter stops dust and pollen from entering the car's interior; when blocked, it degrades cabin air quality, reduces heating and air-conditioning efficiency, and weakens windscreen demister airflow.",
+      "kind": "fact",
+      "who": "RAA",
+      "sources": [
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "a cabin filter helps prevent dust and pollen from entering the car's cabin."
+        },
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "A blocked cabin filter can affect the air quality inside the car and reduce the efficiency of the heating, ventilation, and air conditioning (HVAC) system."
+        },
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "Reduced airflow through the vents can also lessen the effectiveness of the windscreen demister."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "A fuel filter catches contaminants from the fuel tank before they reach the engine; if the filter becomes blocked, it can starve the engine of fuel, reduce performance, and overwork the fuel pump.",
+      "kind": "fact",
+      "who": "RAA",
+      "sources": [
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "A fuel filter catches any muck before it ends up in the engine and causes major damage."
+        },
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "A blocked filter can starve the engine of fuel, leading to poor engine performance. A blockage could also overwork the fuel pump"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Brake fluid transfers force from the brake pedal to the braking components, and most brake fluids absorb moisture from the air over time, lowering their boiling point and corroding brake parts.",
+      "kind": "fact",
+      "who": "RACQ and NRMA",
+      "sources": [
+        {
+          "title": "What is brake fluid?",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/what-is-brake-fluid",
+          "words": "Brake fluid transfers the effort applied to the brake pedal by the driver's foot to the components that stop the vehicle."
+        },
+        {
+          "title": "What is brake fluid?",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/what-is-brake-fluid",
+          "words": "Over time, brake fluid absorbs moisture from the atmosphere. This reduces its boiling point and corrodes brake system components."
+        },
+        {
+          "title": "Why you should have your brake fluid checked",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/understanding-brake-fluid",
+          "words": "Most brake fluids such as DOT 3 and DOT 4 are hygroscopic, meaning they will absorb moisture when exposed to air."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "If water-contaminated brake fluid overheats and boils during braking, compressible vapour bubbles form in the brake lines and can cause sudden brake failure, so brake fluid must be replaced at scheduled intervals.",
+      "kind": "fact",
+      "who": "RACQ and NRMA",
+      "sources": [
+        {
+          "title": "What is brake fluid?",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/what-is-brake-fluid",
+          "words": "Heat generated by the brakes can cause water-logged fluid to boil, resulting in sudden and unexpected brake failure, which is why it must be changed"
+        },
+        {
+          "title": "Why you should have your brake fluid checked",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/understanding-brake-fluid",
+          "words": "When the fluid gets too hot, small air bubbles start to form as it begins to boil and because air is more compressible than fluid"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Transmission fluid lubricates and cools moving gearbox parts and acts as a hydraulic fluid for smooth gear shifts; it needs replacing far less often than engine oil because it is not exposed to combustion and fuel.",
+      "kind": "fact",
+      "who": "Arizona Department of Environmental Quality",
+      "sources": [
+        {
+          "title": "P2 Self-Guided Automotive Maintenance and Repair Training — Section 2: Used Oil",
+          "publisher": "Arizona Department of Environmental Quality",
+          "url": "https://azdeq.gov/P2/Auto/Section_2-pg3",
+          "words": "This fluid provides lubrication, which reduces friction and acts as a coolant."
+        },
+        {
+          "title": "P2 Self-Guided Automotive Maintenance and Repair Training — Section 2: Used Oil",
+          "publisher": "Arizona Department of Environmental Quality",
+          "url": "https://azdeq.gov/P2/Auto/Section_2-pg3",
+          "words": "acts as a hydraulic fluid, enabling the transmission to shift gears smoothly."
+        },
+        {
+          "title": "P2 Self-Guided Automotive Maintenance and Repair Training — Section 2: Used Oil",
+          "publisher": "Arizona Department of Environmental Quality",
+          "url": "https://azdeq.gov/P2/Auto/Section_2-pg3",
+          "words": "Transmission fluid must be replaced far less often than engine oil due to the absence of combustion and fuel."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "In petrol engines, spark plugs ignite compressed fuel with an electric spark, whereas diesel engines ignite fuel through compression without spark plugs; worn or fouled spark plugs cause hard starting, rough idling, misfiring, poor acceleration, and higher fuel use.",
+      "kind": "fact",
+      "who": "RAA and RACV",
+      "sources": [
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "When a piston rises up in a cylinder to compress the fuel, the spark plug ignites the petrol with an electronically created spark."
+        },
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "Diesel fuel combusts through compression and doesn't require a spark for ignition."
+        },
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "Symptoms include difficulty starting the engine, rough idling, poor acceleration, engine misfiring and reduced fuel economy."
+        },
+        {
+          "title": "Car repairs and maintenance you shouldn't delay",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-repairs-you-shouldnt-delay.html",
+          "words": "It's recommended to replace at the stated interval to avoid starting issues over time."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "A timing belt links the crankshaft to the camshaft so engine valves open at the right moment; if a worn timing belt snaps, the valves can collide with the pistons and cause catastrophic engine failure, whereas some engines use a timing chain instead.",
+      "kind": "fact",
+      "who": "RAA and RACV",
+      "sources": [
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "The timing belt runs from the crankshaft to the camshaft and ensures the engine's induction and exhaust valves open at precisely the right time."
+        },
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "If the belt snaps or becomes too loose, the valves can collide with the pistons, which typically results in catastrophic engine damage"
+        },
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "Some cars have timing chains, which are usually expected to last the life of the vehicle."
+        },
+        {
+          "title": "Car repairs and maintenance you shouldn't delay",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-repairs-you-shouldnt-delay.html",
+          "words": "A worn timing belt can snap, causing engine failure. It is best practice to replace other timing components (including tensioner) at the same time"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Other drive belts operate accessories such as the alternator, air conditioner, and hydraulic power steering; if a drive belt breaks, the components it drives stop working.",
+      "kind": "fact",
+      "who": "RAA",
+      "sources": [
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "A car has other belts that operate components like the air conditioner, power steering (unless its electrically controlled) and the alternator."
+        },
+        {
+          "title": "8 car parts you shouldn't neglect",
+          "publisher": "RAA",
+          "url": "https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+          "words": "If a belt breaks, the component(s) its driving will cease to function."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "A logbook service follows the specific checks and replacements set by the vehicle's manufacturer for that make and model, helping keep the vehicle's warranty valid and its service history complete.",
+      "kind": "fact",
+      "who": "RACV and NSW Fair Trading",
+      "sources": [
+        {
+          "title": "What you need to know about car services",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-service-questions-how-long-cost-and-terminology.html",
+          "words": "A logbook service is a car service that keeps your vehicle warranty valid. The service will include specific checks recommended by your car's manufacturer."
+        },
+        {
+          "title": "What you need to know about car services",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-service-questions-how-long-cost-and-terminology.html",
+          "words": "Essentially, a logbook service is particular to your vehicle make and model rather than cars in general."
+        },
+        {
+          "title": "Vehicle repairs and maintenance",
+          "publisher": "NSW Fair Trading",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+          "words": "If your vehicle is still under warranty and you do not have it serviced to the manufacturer's maintenance schedule, you may void your warranty."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Under general Australian Consumer Law guidance from the ACCC (2017) and state fair trading offices in Victoria (2023–2025) and New South Wales (2026), scheduled servicing can generally be carried out by a qualified independent mechanic without voiding a standard manufacturer's warranty if done to manufacturer standards, although optional extended warranties may restrict choice of mechanic or parts.",
+      "kind": "fact",
+      "who": "ACCC, Consumer Affairs Victoria, and NSW Fair Trading",
+      "sources": [
+        {
+          "title": "New Car Retailing Industry market study: independent repairers' factsheet",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/system/files/Independent%20repairers%20factsheet.pdf",
+          "words": "consumers may choose who carries out repairs and service on their cars under the manufacturer's warranty"
+        },
+        {
+          "title": "Warranties on new cars",
+          "publisher": "Consumer Affairs Victoria",
+          "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/buying-a-new-car/warranties",
+          "words": "scheduled services can be done by qualified independent mechanics without affecting the warranty"
+        },
+        {
+          "title": "Warranties on new cars",
+          "publisher": "Consumer Affairs Victoria",
+          "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/buying-a-new-car/warranties",
+          "words": "Note that extended warranties are optional. Extended warranties may restrict your choice of mechanic and parts used"
+        },
+        {
+          "title": "Vehicle repairs and maintenance",
+          "publisher": "NSW Fair Trading",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+          "words": "Any licenced repairer can do the service as long as it is in line with the manufacturer's standards."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "From 1 July 2022, Australia's mandatory Motor Vehicle Information Scheme under the Competition and Consumer Act 2010 has required car manufacturers and data providers to make diagnostic, service, and repair information available to all Australian repairers at no more than fair market value.",
+      "kind": "fact",
+      "who": "ACCC and Australian Government Directory (Treasury)",
+      "sources": [
+        {
+          "title": "Motor vehicle information scheme - information for industry",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/by-industry/cars-and-vehicles/about-the-motor-vehicle-information-scheme/motor-vehicle-information-scheme-information-for-industry",
+          "words": "The Motor Vehicle Information Scheme is mandatory and came into effect on 1 July 2022."
+        },
+        {
+          "title": "Motor vehicle information scheme - information for industry",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/by-industry/cars-and-vehicles/about-the-motor-vehicle-information-scheme/motor-vehicle-information-scheme-information-for-industry",
+          "words": "Data providers must supply scheme information at a price that doesn't exceed the fair market value."
+        },
+        {
+          "title": "Motor vehicle information scheme - information for industry",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/by-industry/cars-and-vehicles/about-the-motor-vehicle-information-scheme/motor-vehicle-information-scheme-information-for-industry",
+          "words": "This includes information used for diagnostics, services or repairs."
+        },
+        {
+          "title": "About the motor vehicle information scheme",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/by-industry/cars-and-vehicles/about-the-motor-vehicle-information-scheme",
+          "words": "The Motor Vehicle Information Scheme is mandatory under the Competition and Consumer Act 2010."
+        },
+        {
+          "title": "Motor Vehicle Service and Repair Information Scheme Adviser",
+          "publisher": "Australian Government Directory (Department of the Treasury)",
+          "url": "https://www.directory.gov.au/portfolios/treasury/department-treasury/motor-vehicle-service-and-repair-information-scheme-adviser",
+          "words": "The Australian Automotive Service and Repair Authority Limited was first appointed as Scheme Adviser for a period of three years from 1 July 2022."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Genuine (original equipment) parts are made by or to the exact specifications of the vehicle manufacturer, whereas aftermarket parts are made by other manufacturers and may be of equivalent quality and lower cost, while counterfeit parts sold online can be dangerous.",
+      "kind": "fact",
+      "who": "RAC WA",
+      "sources": [
+        {
+          "title": "Should my mechanic only use genuine parts on my car?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/genuine-versus-aftermarket-car-parts",
+          "words": "Genuine parts are made either by the vehicle manufacturer or by suppliers making parts to their exact specifications."
+        },
+        {
+          "title": "Should my mechanic only use genuine parts on my car?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/genuine-versus-aftermarket-car-parts",
+          "words": "These are called original equipment parts or OE."
+        },
+        {
+          "title": "Should my mechanic only use genuine parts on my car?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/genuine-versus-aftermarket-car-parts",
+          "words": "Aftermarket parts may be of the same or better quality and also cheaper."
+        },
+        {
+          "title": "Should my mechanic only use genuine parts on my car?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/genuine-versus-aftermarket-car-parts",
+          "words": "counterfeit and of questionable quality. These are often marketed online directly to consumers and are potentially dangerous when in use."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Under general Australian Consumer Law guidance published by the ACCC (2018) and Consumer Protection WA (updated December 2023), a vehicle warranty against defects may require servicing using appropriate quality parts to manufacturer specifications, and any parts fitted during a repair—even second-hand ones—must be free of defects and reasonably fit for purpose.",
+      "kind": "fact",
+      "who": "ACCC and Consumer Protection WA",
+      "sources": [
+        {
+          "title": "Motor vehicle sales and repairs: an industry guide to the Australian Consumer Law",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/system/files/1449_ACL%20Motor%20vehicle%20sales%20and%20repairs_FA_WEB.pdf",
+          "words": "a warranty against defects on a vehicle may require the consumer to ensure any servicing is carried out"
+        },
+        {
+          "title": "Motor vehicle sales and repairs: an industry guide to the Australian Consumer Law",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/system/files/1449_ACL%20Motor%20vehicle%20sales%20and%20repairs_FA_WEB.pdf",
+          "words": "using appropriate quality parts where required."
+        },
+        {
+          "title": "Repairs to your Motor Vehicle",
+          "publisher": "Consumer Protection WA",
+          "url": "https://www.consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle",
+          "words": "The repair should be free of any defective parts, even if second-hand parts are used, and be reasonably fit for its normal purpose"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "General guidance from state fair trading offices in Queensland (2020), Western Australia (2023), Victoria (2025), and New South Wales (2026) notes that accepting a written quote forms a binding agreement on the stated work and price, whereas an estimate is only approximate, and repairers must obtain the owner's authorisation before doing extra work.",
+      "kind": "fact",
+      "who": "Queensland Office of Fair Trading, Consumer Protection WA, Consumer Affairs Victoria, and NSW Fair Trading",
+      "sources": [
+        {
+          "title": "Get your car repaired",
+          "publisher": "Queensland Office of Fair Trading",
+          "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/vehicle-services/get-your-car-repaired",
+          "words": "Estimates are often verbal and approximate, while quotes are more specific and itemise the work to be done."
+        },
+        {
+          "title": "Repairs to your Motor Vehicle",
+          "publisher": "Consumer Protection WA",
+          "url": "https://www.consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle",
+          "words": "When you accept a quote a contract is formed, binding you and the repairer to the details contained in it."
+        },
+        {
+          "title": "Car services and repairs",
+          "publisher": "Consumer Affairs Victoria",
+          "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/services-and-repairs",
+          "words": "Make it clear you must be called before any work commences on any repair you have not authorised."
+        },
+        {
+          "title": "Vehicle repairs and maintenance",
+          "publisher": "NSW Fair Trading",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+          "words": "The repairer must only conduct work you have authorised."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Under general Australian Consumer Law and state fair trading guidance in Victoria (2025), Western Australia (2023), and New South Wales (2026), car owners can ask for an itemised bill listing parts and labour, can ask to see or keep replaced parts unless they must be returned, and a repairer may hold the car under a mechanic's lien if an agreed bill is not paid.",
+      "kind": "fact",
+      "who": "Consumer Affairs Victoria, Consumer Protection WA, and NSW Fair Trading",
+      "sources": [
+        {
+          "title": "Car services and repairs",
+          "publisher": "Consumer Affairs Victoria",
+          "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/services-and-repairs",
+          "words": "Before you pay, obtain an itemised account listing the work undertaken and how the costs were calculated."
+        },
+        {
+          "title": "Car services and repairs",
+          "publisher": "Consumer Affairs Victoria",
+          "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/services-and-repairs",
+          "words": "The mechanic must give you any parts removed from your car if you ask for them, except those that must be returned to the manufacturer"
+        },
+        {
+          "title": "Vehicle repairs and maintenance",
+          "publisher": "NSW Fair Trading",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+          "words": "If you cannot pay for the repairs done to your vehicle, the repairer can keep your vehicle until you pay the bill."
+        },
+        {
+          "title": "Vehicle repairs and maintenance",
+          "publisher": "NSW Fair Trading",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+          "words": "When this happens, it's called a possessory lien. This is also known as a mechanics lien or repairers lien."
+        },
+        {
+          "title": "Repairs to your Motor Vehicle",
+          "publisher": "Consumer Protection WA",
+          "url": "https://www.consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle",
+          "words": "You also have the right to ask the repairer to provide you with an itemised bill for services provided."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Under the Australian Consumer Law (general information as published by Consumer Protection WA in 2023 and NSW Fair Trading in 2026), vehicle servicing and repair services carry automatic consumer guarantees that work must be done with due care and skill, be fit for the agreed purpose, and be delivered within a reasonable time when no end date is agreed.",
+      "kind": "fact",
+      "who": "Consumer Protection WA and NSW Fair Trading",
+      "sources": [
+        {
+          "title": "Repairs to your Motor Vehicle",
+          "publisher": "Consumer Protection WA",
+          "url": "https://www.consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle",
+          "words": "all work is to be carried out with due care and skill and services are fit for purpose and provided within a reasonable time."
+        },
+        {
+          "title": "Vehicle repairs and maintenance",
+          "publisher": "NSW Fair Trading",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+          "words": "be provided with acceptable care and skill or technical knowledge and taking all necessary steps to avoid loss and damage"
+        },
+        {
+          "title": "Vehicle repairs and maintenance",
+          "publisher": "NSW Fair Trading",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+          "words": "be fit for the purpose or give the results that you and the business had agreed to"
+        },
+        {
+          "title": "Vehicle repairs and maintenance",
+          "publisher": "NSW Fair Trading",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+          "words": "be delivered within a reasonable time when there is no agreed end date."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Under general Australian Consumer Law guidance published by the ACCC (December 2025), Consumer Affairs Victoria (2023), and Consumer Protection WA (2023), automatic consumer guarantees cannot be removed by any warranty or workshop disclaimer such as 'all care taken but no responsibility accepted', and owners with unresolved disputes can contact their state or territory consumer protection agency.",
+      "kind": "fact",
+      "who": "ACCC, Consumer Affairs Victoria, and Consumer Protection WA",
+      "sources": [
+        {
+          "title": "New and second-hand cars",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/business/specific-products-and-activities/new-and-second-hand-cars",
+          "words": "Manufacturers and extended warranties may apply in addition to the consumer guarantee rights. Warranties cannot replace, change or take away these rights."
+        },
+        {
+          "title": "New and second-hand cars",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/business/specific-products-and-activities/new-and-second-hand-cars",
+          "words": "This includes state and territory consumer protection agencies, legal advice centres and small claims courts and tribunals."
+        },
+        {
+          "title": "Warranties on new cars",
+          "publisher": "Consumer Affairs Victoria",
+          "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/buying-a-new-car/warranties",
+          "words": "regardless of the type of warranty you have (or even after a manufacturer's warranty expires), you still have protection under the Australian Consumer Law"
+        },
+        {
+          "title": "Repairs to your Motor Vehicle",
+          "publisher": "Consumer Protection WA",
+          "url": "https://www.consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle",
+          "words": "displaying signs or using documents which contain phrases such as 'all care taken but no responsibility accepted'."
+        },
+        {
+          "title": "Repairs to your Motor Vehicle",
+          "publisher": "Consumer Protection WA",
+          "url": "https://www.consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle",
+          "words": "These statements are misleading and do not relieve a repairer of their responsibility for faulty parts or defective repairs."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Battery electric vehicles have far fewer moving parts than petrol or diesel cars and need less routine maintenance, because they do not require engine oil and oil filter changes, spark plugs, fuel filters, engine air filters, or exhaust components.",
+      "kind": "fact",
+      "who": "Australian Government (energy.gov.au) and RAC WA",
+      "sources": [
+        {
+          "title": "Electric vehicle maintenance and servicing",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/electric-vehicle-maintenance-and-servicing",
+          "words": "EVs have fewer moving parts than petrol or diesel vehicles and require much less maintenance."
+        },
+        {
+          "title": "Servicing an electric car",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/electric-car-service",
+          "words": "It does not demand the engine oil and oil filter changes, spark plugs, fuel filters, engine air filters"
+        },
+        {
+          "title": "Servicing an electric car",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/electric-car-service",
+          "words": "Similarly, on an EV there are no exhaust pipes, mufflers, manifolds, particulate filters, catalytic converters or other emissions-related items."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Hybrid electric vehicles and plug-in hybrids still have internal combustion engines, so their routine servicing requirements remain similar to conventional petrol cars even though their electrical drive components need minimal scheduled maintenance.",
+      "kind": "fact",
+      "who": "US Department of Energy (Alternative Fuels Data Center)",
+      "sources": [
+        {
+          "title": "Maintenance and Safety of Electric Vehicles",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/electric-maintenance",
+          "words": "Because PHEVs and HEVs have internal combustion engines, maintenance requirements are similar to those of conventional vehicles."
+        },
+        {
+          "title": "Maintenance and Safety of Electric Vehicles",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/electric-maintenance",
+          "words": "The electrical system (battery, motor, and associated electronics) typically requires minimal scheduled maintenance"
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Pure electric cars still require scheduled servicing of shared components including tyres, brakes, brake fluid, suspension, steering, lights, windscreen wipers, cabin air filters, and air conditioning.",
+      "kind": "fact",
+      "who": "RACV and Australian Government (energy.gov.au)",
+      "sources": [
+        {
+          "title": "Car servicing costs and differences: EV vs Petrol vs Diesel",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/electric-car-servicing-costs.html",
+          "words": "its brakes, suspension, steering, tyres, lights, windscreen wipers, air conditioning, instrument warning lights and gauges, safety systems"
+        },
+        {
+          "title": "Car servicing costs and differences: EV vs Petrol vs Diesel",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/electric-car-servicing-costs.html",
+          "words": "consumables like the cabin filter, brake fluid and driveline fluids may also be required to be replaced."
+        },
+        {
+          "title": "Electric vehicle maintenance and servicing",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/electric-vehicle-maintenance-and-servicing",
+          "words": "Air filters that prevent pollutants from entering your EV need replacing at regular servicing intervals."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Regenerative braking in electric and hybrid vehicles reduces wear on brake pads and discs, but the friction braking system still requires regular inspection, calliper maintenance, and brake fluid replacement.",
+      "kind": "fact",
+      "who": "Australian Government (energy.gov.au) and US Department of Energy (AFDC)",
+      "sources": [
+        {
+          "title": "Electric vehicle maintenance and servicing",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/electric-vehicle-maintenance-and-servicing",
+          "words": "Brake callipers need cleaning and lubricating, and brake fluids need to be replaced. Regenerative braking in EVs reduces wear on brake pads and discs"
+        },
+        {
+          "title": "Maintenance and Safety of Electric Vehicles",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/electric-maintenance",
+          "words": "brake systems generally last longer than those on conventional vehicles because of regenerative braking."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Some electric cars wear out tyres faster than comparable petrol cars because large battery packs make them heavier and electric motors deliver strong torque from a standstill.",
+      "kind": "fact",
+      "who": "RACV and RAC WA",
+      "sources": [
+        {
+          "title": "Car servicing costs and differences: EV vs Petrol vs Diesel",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/electric-car-servicing-costs.html",
+          "words": "wear out tyres quicker because they weigh more (thanks to those big battery packs) and deliver maximum accelerative torque from standstill"
+        },
+        {
+          "title": "Common myths and misconceptions about electric cars",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/electric-car-questions",
+          "words": "large battery packs mean EVs are usually heavier than their ICE counterparts and the near-instant torque delivery puts additional wear on the rubber."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Electric vehicle services also include electronic diagnostic checks of the vehicle's systems and high-voltage battery health, plus inspections of high-voltage cables, connectors, and manufacturer-specified driveline or coolant fluid checks.",
+      "kind": "fact",
+      "who": "RAC WA and RACV",
+      "sources": [
+        {
+          "title": "Servicing an electric car",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/electric-car-service",
+          "words": "An EV service may also include inspections of high voltage cables, connectors, battery cooling systems and insulation resistance checks, depending on the manufacturer requirements."
+        },
+        {
+          "title": "Car servicing costs and differences: EV vs Petrol vs Diesel",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/electric-car-servicing-costs.html",
+          "words": "Depending on vehicle and kilometres travelled, consumables like the cabin filter, brake fluid and driveline fluids may also be required to be replaced."
+        },
+        {
+          "title": "Car servicing costs and differences: EV vs Petrol vs Diesel",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/electric-car-servicing-costs.html",
+          "words": "The big EV battery is checked through a diagnostic machine because you can't just lift it up to check all the different cells"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Electric and hybrid vehicles operate at much higher electrical voltages than conventional cars, and unsafe work on them can cause serious injury or death from electric shock, arc flash burns, fires, explosions, or toxic battery gases and electrolytes.",
+      "kind": "fact",
+      "who": "WorkSafe Queensland, WorkSafe Victoria, and SafeWork NSW",
+      "sources": [
+        {
+          "title": "Electric vehicle guidance",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/electric-vehicle-guidance",
+          "words": "Working on EVs can expose workers and the community to the risk of serious injury or death through fire, explosion, toxic gases, electric shocks"
+        },
+        {
+          "title": "Electric vehicle guidance",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/electric-vehicle-guidance",
+          "words": "Arc flashes may cause burns directly to the worker or through ignition of other materials."
+        },
+        {
+          "title": "Electric vehicle guidance",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/electric-vehicle-guidance",
+          "words": "Battery electrolytes in liquid form are highly flammable and can lead to fire risks that can cause injury or illness."
+        },
+        {
+          "title": "Working on hybrid and electric vehicles safely",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/working-hybrid-and-electric-vehicles-safely",
+          "words": "Working with hybrid and electric vehicles can cause serious injuries or death."
+        },
+        {
+          "title": "Electric vehicles",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
+          "words": "Electric vehicles (EVs) typically operate at much higher voltages than other battery-powered industrial equipment such as golf carts, forklifts, sweepers and elevating work platforms"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "Work on high-voltage electrical components in electric and hybrid vehicles must only be done by suitably qualified, trained, and competent technicians using specialised equipment, insulated tools, personal protective equipment, and safe depowering and isolation procedures.",
+      "kind": "fact",
+      "who": "WorkSafe Queensland, SafeWork NSW, and RACV",
+      "sources": [
+        {
+          "title": "Electric vehicle guidance",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/electric-vehicle-guidance",
+          "words": "Work on electrical parts of EVs must be performed by suitably qualified persons who are trained and competent in identifying and addressing"
+        },
+        {
+          "title": "Electric vehicles",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
+          "words": "how to isolate, depower and test the electrical system prior to undertaking work"
+        },
+        {
+          "title": "Electric vehicles",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
+          "words": "Personal protective equipment (PPE) should be used to mitigate the risk of electric shock, arc flash and exposure to battery electrolyte."
+        },
+        {
+          "title": "Electric vehicles",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
+          "words": "special service tools such as insulated tools, test equipment and software."
+        },
+        {
+          "title": "What you need to know about car services",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-service-questions-how-long-cost-and-terminology.html",
+          "words": "Mechanics need specialised knowledge and equipment to service electric vehicles (EVs)."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "In Australia, electric and hybrid vehicles built or modified on or after 1 January 2019 are required under national light vehicle standards rules to display a retroreflective blue triangular EV label on front and rear number plates so emergency responders can quickly recognise high-voltage systems.",
+      "kind": "fact",
+      "who": "Australian Government (energy.gov.au) and Transport WA",
+      "sources": [
+        {
+          "title": "Electric vehicle maintenance and servicing",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/electric-vehicle-maintenance-and-servicing",
+          "words": "Electric and hybrid vehicles in Australia are identified by a small blue triangular “EV” label attached to the front and rear number plates."
+        },
+        {
+          "title": "Electric vehicle maintenance and servicing",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/electric-vehicle-maintenance-and-servicing",
+          "words": "a national safety requirement for most vehicles built or modified from 1 January 2019, helping emergency responders quickly recognise vehicles with high voltage battery systems."
+        },
+        {
+          "title": "Electric and hydrogen vehicle labels requirements",
+          "publisher": "Transport WA",
+          "url": "https://www.transport.wa.gov.au/projects-planning/electric-vehicles/electric-vehicle-labels",
+          "words": "built or modified on or after 1 January 2019 must display labels on both the front and rear vehicle licence plates."
+        },
+        {
+          "title": "Electric and hydrogen vehicle labels requirements",
+          "publisher": "Transport WA",
+          "url": "https://www.transport.wa.gov.au/projects-planning/electric-vehicles/electric-vehicle-labels",
+          "words": "The label is retroreflective blue with EV in white capital letters that are at least 8 mm high"
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Typical car service prices in Australia: left out because servicing costs vary widely by make, model, age, service type, and location, and no official government benchmark price for a standard service was found.",
+    "Specific high-voltage range figures (400 to 1,000 volts) for electric and hybrid vehicles: left out because only one opened source (US DOE AFDC) stated that exact range, and numbers require two separate sources.",
+    "The $75 Australian Consumer Law threshold for mandatory receipts: left out because only one opened source (Consumer Protection WA) stated that dollar figure, and numbers require two separate sources.",
+    "Step-by-step DIY servicing instructions, oil capacities, tools, and torque settings: intentionally excluded under the safety rule to explain what a service does rather than how to perform one.",
+    "How batteries, cooling systems, and dashboard warning lights work: intentionally excluded because other Lull stations cover those topics.",
+    "The exact timing belt replacement interval of 100,000 km or five years: left out as a general rule because RAA explicitly notes that replacement schedules vary considerably between vehicles and only one opened source gave that example figure."
+  ]
+}
