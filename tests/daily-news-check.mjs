@@ -1,10 +1,13 @@
 // Checks the daily news script with made-up feeds and made-up Gemini replies.
 // Run with `node tests/daily-news-check.mjs`.
-import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import { mkdtemp, mkdir, readFile, writeFile, rm, copyFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { COMIC_ON, IMAGE_MODEL, MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
 import {
-  FRAMEWORKS, LENS_QUIET, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, formatDate, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
+  FRAMEWORKS, LENS_QUIET, MAX_CALLS, MAX_PAID_LENS_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, formatDate, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -13,7 +16,7 @@ const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
 
 const words = n => Array.from({ length: n }, () => 'plain').join(' ');
-const para = fact => words(28) + ' ' + fact + ' ' + words(4);
+const para = fact => words(64) + ' ' + fact + ' ' + words(8);
 
 function rss(items) {
   const body = items.map(it => `<item><title>${it.title}</title><link>${it.link}</link><description>${it.body}</description><pubDate>${it.date}</pubDate></item>`).join('');
@@ -77,8 +80,14 @@ function frameworks() {
   const out = {};
   for (const lens of FRAMEWORKS) {
     const positions = {};
-    for (const p of lens.positions) positions[p.key] = para('In Canberra the plan still names 12 homes.');
-    out[lens.id] = { summary: 'This lens asks how the 12 homes in Canberra would land for people who rent.', positions };
+    for (const p of lens.positions) {
+      positions[p.key] = p.key + ' starts from who waits for housing. ' + words(52) + ' In Canberra the plan still names 12 homes, and renters are still waiting.';
+    }
+    out[lens.id] = {
+      summary: 'The 12 homes in Canberra can be read as a question of who waits and who pays.',
+      misses: 'Private costs behind the 12 homes in Canberra sit outside the official count.',
+      positions
+    };
   }
   out.prism.focus = 'North';
   out.ethos.weights = { Duties: 0.4, Consequences: 0.4, Virtues: 0.2 };
@@ -167,10 +176,14 @@ function lensReply(id = 'markets') {
   return { frameworks: row.frameworks, spotlight: row.spotlight };
 }
 
+function lensSteps(id = 'markets', reply = lensReply(id)) {
+  return [reply, reply, { claims: [] }];
+}
+
 function dayScript(ids = TOPICS, readings = {}) {
   const script = [fitReply(ids), pickReply(ids), shortReply(ids, readings), { claims: [] }];
   for (const id of ids) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ids) script.push(lensReply(id), { claims: [] });
+  for (const id of ids) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   return script;
 }
@@ -209,13 +222,15 @@ const feeds = TOPICS.map(id => ({ name: 'ABC News Australia', url: 'https://exam
 async function run(root, script, extra = {}) {
   return runDailyNews({
     root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(extra.fetch || {}),
-    gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: extra.skipMarkets !== false,
-    marketSeries: extra.marketSeries
+    gemini: extra.gemini || mockGemini(script), feeds, catalog: extra.catalog || CATALOG, skipMarkets: extra.skipMarkets !== false,
+    marketSeries: extra.marketSeries, imageKey: extra.imageKey ?? '', apiKey: extra.apiKey,
+    drawImage: extra.drawImage, picturesOnly: extra.picturesOnly, look: extra.look, comic: extra.comic
   });
 }
 
 check(wordCount(ARTICLE) >= 120, 'the made-up article is long enough to count as source text');
 check(MAX_CALLS === 40, 'the daily Gemini call cap is 40');
+check(MAX_PAID_LENS_CALLS === 30, 'the daily paid lens call cap is 30');
 
 {
   const item = sourceItem();
@@ -228,8 +243,20 @@ check(MAX_CALLS === 40, 'the daily Gemini call cap is 40');
   check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished under a new housing plan.' }), source: item.source, link: item.link }, item).some(e => e.includes('summary must say when')), 'a summary with no day or date fails');
   const bare = goodReading();
   bare.frameworks.spectrum.summary = 'This lens asks how a building plan would land for people who rent or build.';
+  bare.frameworks.spectrum.misses = 'This lens cannot see the private costs of a building plan.';
   for (const key of Object.keys(bare.frameworks.spectrum.positions)) bare.frameworks.spectrum.positions[key] = words(30);
   check(checkStory({ ...bare, source: item.source, link: item.link }, item).some(e => e.includes('Spectrum needs a specific fact')), 'a lens with no specific fact fails');
+  const shortLens = goodReading();
+  shortLens.frameworks.spectrum.positions['Far left'] = para('In Canberra the plan still names 12 homes.').split(' ').slice(0, 40).join(' ');
+  check(checkStory({ ...shortLens, source: item.source, link: item.link }, item, { lenses: true }).some(e => e.includes('60 to 90')), 'a new lens position under 60 words fails');
+  const longLens = goodReading();
+  longLens.frameworks.spectrum.positions['Far left'] = words(91) + ' Canberra 12 homes.';
+  check(checkStory({ ...longLens, source: item.source, link: item.link }, item, { lenses: true }).some(e => e.includes('60 to 90')), 'a new lens position over 90 words fails');
+  check(checkStory({ ...goodReading(), source: item.source, link: item.link }, item, { lenses: true }).length === 0, 'a full-length lens reading of 60 to 90 words passes');
+  const oldLens = goodReading();
+  for (const key of Object.keys(oldLens.frameworks.spectrum.positions)) oldLens.frameworks.spectrum.positions[key] = words(30) + ' Canberra 12 homes.';
+  delete oldLens.frameworks.spectrum.misses;
+  check(!checkStory({ ...oldLens, source: item.source, link: item.link }, item).some(e => /60 to 90|misses/.test(e)), 'an old day file with shorter lenses and no misses line still passes');
   const stock = goodReading();
   stock.frameworks.spectrum.positions['Far left'] = para('Radical perspectives argue about the 12 homes in Canberra.');
   check(checkStory({ ...stock, source: item.source, link: item.link }, item).some(e => e.includes('stock phrase')), 'a stock phrase fails');
@@ -281,7 +308,7 @@ await withRoot(async root => {
   const script = [fitReply(), pickReply(), broken, broken, broken];
   script.push({ claims: [] });
   for (const id of ['politics', 'tech', 'insurance']) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -364,7 +391,7 @@ await withRoot(async root => {
   const result = await runDailyNews({
     root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
     gemini: { generate: async () => { called++; return pickReply(); }, calls: () => called },
-    feeds, catalog: CATALOG, skipMarkets: true
+    feeds, catalog: CATALOG, skipMarkets: true, imageKey: ''
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(first.status === 'saved' && result.status === 'saved' && saved.stories[0].title === before.stories[0].title && saved.stories.every(story => story.long && story.frameworks), 'a finished day keeps its saved stories');
@@ -377,7 +404,7 @@ await withRoot(async root => {
   const day = JSON.parse(await readFile(path, 'utf8'));
   day.stories[0].frameworks.signal.positions.Transmission = [para('In Canberra the radio network still names 12 homes.')];
   await writeFile(path, JSON.stringify(day));
-  const script = [lensReply('markets'), { claims: [] }, { text: '', date: '', source: '', link: '' }];
+  const script = [...lensSteps('markets'), { text: '', date: '', source: '', link: '' }];
   await run(root, script);
   const saved = JSON.parse(await readFile(path, 'utf8'));
   check(saved.stories[0].frameworks && /radio/i.test(JSON.stringify(saved.stories[0].frameworks)), 'saved lenses stay even if a later check would rewrite them');
@@ -504,7 +531,7 @@ await withRoot(async root => {
   const result = await runDailyNews({
     root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
     gemini: mockGemini(dayScript().concat([{ reasons: [{ id: 'btc', why: '' }] }])),
-    feeds, catalog: CATALOG, skipMarkets: true
+    feeds, catalog: CATALOG, skipMarkets: true, imageKey: ''
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily/markets.json'), 'utf8'));
   const btc = saved.items.find(it => it.id === 'btc');
@@ -559,7 +586,7 @@ check(fitsTopic({ title: 'Canberra minister sets a housing plan', body: 'The gov
 await withRoot(async root => {
   const script = [fitReply(), pickReply(), shortReply(), { claims: [] }];
   for (const id of TOPICS) script.push({ paragraphs: [{ text: 'Canberra will finish 999 homes.' }] }, { paragraphs: [{ text: 'Canberra will finish 999 homes.' }] });
-  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  for (const id of TOPICS) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -590,7 +617,7 @@ await withRoot(async root => {
   const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  for (const id of TOPICS) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -611,7 +638,7 @@ await withRoot(async root => {
   const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const script = [];
   for (const id of ['insurance', 'politics', 'markets', 'tech']) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ['insurance', 'politics', 'markets', 'tech']) script.push(lensReply(id), { claims: [] });
+  for (const id of ['insurance', 'politics', 'markets', 'tech']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -637,7 +664,7 @@ await withRoot(async root => {
 await withRoot(async root => {
   const script = [fitReply(), pickReply(), shortReply(), { claims: [{ paragraph: 'summary', problem: '999 is not in the source' }] }];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  for (const id of TOPICS) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -649,7 +676,7 @@ await withRoot(async root => {
   const broken = { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }, ...shortReply(['politics', 'tech', 'insurance']).stories] };
   const script = [fitReply(), pickReply(), broken, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { claims: [] }];
   for (const id of ['politics', 'tech', 'insurance']) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -663,8 +690,8 @@ await withRoot(async root => {
   bad.spotlight = { ...bad.spotlight, fits: '' };
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  script.push(bad, lensReply('markets'), { claims: [] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push(bad, bad, lensReply('markets'), lensReply('markets'), { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -679,7 +706,7 @@ await withRoot(async root => {
   const fullLong = { paragraphs: [{ heading: 'Canberra', text: ('The minister in Canberra said on Tuesday that 12 homes would be finished this year. ' + 'Builders had already signed the first contracts, and renters in Canberra were still waiting for a clearer timetable. ').repeat(12) }] };
   const script = [fitReply(), pickReply(), shortReply(), { claims: [] }];
   for (const id of TOPICS) script.push(shortLong, shortLong, fullLong, { claims: [] });
-  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  for (const id of TOPICS) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script, { fetch: { pages } });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -707,9 +734,9 @@ await withRoot(async root => {
   };
   const script = [replies.fitNone, pickReply(['politics', 'tech']), shortReply(['politics', 'tech']), { claims: [] }];
   for (const id of ['politics', 'tech']) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ['politics', 'tech']) script.push(lensReply(id), { claims: [] });
+  for (const id of ['politics', 'tech']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
-  await runDailyNews({ root, now: NOW, dateISO: DATE, log: quiet, fetchImpl, gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: true });
+  await runDailyNews({ root, now: NOW, dateISO: DATE, log: quiet, fetchImpl, gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: true, imageKey: '' });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(!saved.stories.some(story => story.link === FIRE || story.id === 'insurance'), 'the bushfire story is refused for insurance');
   check(!saved.stories.some(story => story.link === SAND || story.id === 'markets'), 'the sand mine story is refused for markets');
@@ -723,8 +750,8 @@ await withRoot(async root => {
   const stillWeak = { frameworks: { spectrum: weak.frameworks.spectrum }, spotlight: weak.spotlight };
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  script.push(weak, stillWeak, { claims: [] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push(weak, weak, stillWeak, stillWeak, { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -787,8 +814,8 @@ await withRoot(async root => {
   const rewritten = lensReply('markets');
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  script.push(weak, rewritten, { claims: [{ paragraph: 'Spectrum / Far left: Canberra will finish 999 homes.', problem: '999 is not in the source.' }] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push(weak, rewritten, rewritten, { claims: [{ paragraph: 'Spectrum / Far left: Canberra will finish 999 homes.', problem: '999 is not in the source.' }] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -820,6 +847,693 @@ await withRoot(async root => {
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(!saved.watch, 'an unreadable Coming up date leaves the watch line out');
 });
+
+const REPO_ART = new URL('../data/daily/art/', import.meta.url);
+const COMIC_SHEET = new URL('../data/daily/comic-reference/characters.webp', import.meta.url);
+const LOOK_OK = { ok: true, lettering: false, likeness: false, extraLimbs: false, wrongCharacter: false, seenText: '', alt: 'A wide engraving of houses on a seesaw.' };
+const COMIC_OK = {
+  title: 'The small print',
+  story: 'markets',
+  panels: [
+    { who: 'Gaffer', says: 'The plan is twelve homes. Simple.', scene: 'Medium shot of the kitchen table. The Gaffer, the woman and the greyhound sit together. Gaffer looks sure. Morning light from the window.' },
+    { who: 'Woman', says: 'Simple is the word they used for the timetable.', scene: 'Same kitchen table and light. The woman turns a blank sheet toward the Gaffer, one eyebrow raised. The greyhound watches.' },
+    { who: 'Greyhound', says: 'The keys are still on the hook.', scene: 'Same kitchen table. The greyhound sits calm and looks at the Gaffer. The woman waits. The keys hang by the door.' }
+  ]
+};
+const COMIC_FIVE = { scripts: [COMIC_OK, COMIC_OK, COMIC_OK, COMIC_OK, COMIC_OK] };
+
+function pictureWriter(extra = {}) {
+  let comicChecks = 0;
+  const prompts = [];
+  return {
+    generate: async prompt => {
+      const text = String(prompt || '');
+      prompts.push(text);
+      if (/Picture check/.test(text)) return extra.look || LOOK_OK;
+      if (/Pick the lightest/.test(text)) return { id: extra.light || 'markets' };
+      if (/Write five different three-panel comics/.test(text)) return extra.scripts || COMIC_FIVE;
+      if (/Score these five comic scripts/.test(text)) {
+        comicChecks++;
+        if (extra.checkFail) return { best: 0, funny: false };
+        return extra.check || { best: 1, funny: true };
+      }
+      throw new Error('unexpected picture writing prompt');
+    },
+    comicChecks: () => comicChecks,
+    prompts: () => prompts
+  };
+}
+
+async function withPictureRoot(fn) {
+  return withRoot(async root => {
+    await mkdir(join(root, 'data/daily/comic-reference'), { recursive: true });
+    for (const picture of CATALOG) {
+      await copyFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART), join(root, 'data/daily/art', picture.file));
+    }
+    await copyFile(COMIC_SHEET, join(root, 'data/daily/comic-reference/characters.webp'));
+    return fn(root);
+  });
+}
+
+async function savedDay(root, readings = {}) {
+  await run(root, dayScript(TOPICS, readings));
+  return JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+}
+
+check(IMAGE_MODEL === 'gemini-3.1-flash-image', 'the picture model name is kept in one constant');
+check(MAX_PICTURES_PER_DAY === 10, 'the daily picture cap is 10');
+
+check(COMIC_ON === false, 'the daily comic is switched off');
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const writer = pictureWriter();
+  const draws = [];
+  await run(root, [], {
+    picturesOnly: true, gemini: writer, imageKey: 'test-image',
+    drawImage: async req => { draws.push(req.prompt); return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART)); }
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(!saved.comic, 'with the comic off, no comic is saved');
+  check(!writer.prompts().some(prompt => /comic|Pick the lightest/i.test(prompt.replace(/wrongCharacter[^\n]*/g, ''))), 'with the comic off, no comic script is asked for');
+  check(draws.length === saved.stories.length && draws.every(prompt => !/comic panel/.test(prompt)), 'with the comic off, no comic panel is drawn');
+  check(saved.stories.every(story => story.art.file.endsWith(DATE + '-' + story.id + '.webp')), 'with the comic off, stories still get their drawings');
+});
+
+await withPictureRoot(async root => {
+  const before = await savedDay(root);
+  const artBefore = before.stories.map(story => story.art.file).join('|');
+  await run(root, [], { picturesOnly: true, comic: true, gemini: pictureWriter(), imageKey: '' });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories.map(story => story.art.file).join('|') === artBefore, 'a missing picture key leaves the saved engravings');
+  check(!saved.comic, 'a missing picture key draws no comic');
+  let counted = false;
+  try { await readFile(join(root, 'data/daily/pictures.json')); counted = true; } catch {}
+  check(!counted, 'a missing picture key does not start the picture count');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  await writeFile(join(root, 'data/daily/pictures.json'), JSON.stringify({ dateISO: DATE, count: 10 }, null, 2));
+  let draws = 0;
+  await run(root, [], {
+    picturesOnly: true, comic: true, gemini: pictureWriter(), imageKey: 'test-image',
+    drawImage: async () => { draws++; return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART)); }
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(draws === 0, 'the limit of 10 pictures stops further drawing');
+  check(saved.stories.every(story => !/\/\d{4}-\d{2}-\d{2}-/.test(story.art.file)), 'the picture limit leaves the saved engravings');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  await run(root, [], {
+    picturesOnly: true, comic: true, gemini: pictureWriter(), imageKey: 'test-image',
+    drawImage: async () => { throw new Error('picture failed'); }
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories.every(story => CATALOG.some(picture => story.art.file.endsWith(picture.file))), 'a failed picture keeps the saved engraving');
+  check(!saved.comic, 'a failed picture leaves the comic out');
+});
+
+await withPictureRoot(async root => {
+  const day = await savedDay(root);
+  const insurance = day.stories.find(story => story.id === 'insurance');
+  insurance.title = 'Canberra renters wait after homes were lost';
+  insurance.summary = 'Renters in Canberra lost their homes this year.';
+  insurance.why = 'People who lost their homes in Canberra are still waiting.';
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(day, null, 2));
+  const drawn = [];
+  await run(root, [], {
+    picturesOnly: true, comic: true, gemini: pictureWriter(), imageKey: 'test-image',
+    drawImage: async req => {
+      drawn.push(req.prompt);
+      return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+    }
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const sadStory = saved.stories.find(story => story.id === 'insurance');
+  check(sadStory && !sadStory.art.file.endsWith(DATE + '-insurance.webp'), 'a sad story keeps a calm saved engraving');
+  check(saved.stories.filter(story => story.id !== 'insurance').every(story => story.art.file.endsWith(DATE + '-' + story.id + '.webp')), 'stories that are not sad get a drawn picture');
+  check(drawn.every(prompt => !/lost their homes/i.test(prompt)), 'a sad story is not sent to the picture model');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const writer = pictureWriter({ checkFail: true });
+  await run(root, [], {
+    picturesOnly: true, comic: true, gemini: writer, imageKey: 'test-image',
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(!saved.comic, 'a comic that fails its check is left out');
+  check(writer.comicChecks() === 1, 'five comic scripts are scored once, and none is saved if none is funny');
+  check(saved.stories.every(story => story.art.file.endsWith(DATE + '-' + story.id + '.webp')), 'story pictures still save when the comic is left out');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  let draws = 0;
+  const drawImage = async () => {
+    draws++;
+    return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+  };
+  await run(root, [], { picturesOnly: true, comic: true, gemini: pictureWriter(), imageKey: 'test-image', drawImage });
+  const first = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const firstDraws = draws;
+  await run(root, [], { picturesOnly: true, comic: true, gemini: pictureWriter(), imageKey: 'test-image', drawImage });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(first.stories.every(story => story.art.file.endsWith('.webp') && story.art.width === 900 && story.art.height === 507), 'drawn story pictures are 900 by 507');
+  check(first.comic?.panels?.length === 3 && first.comic.panels.every(panel => panel.says && panel.who), 'a passing comic is saved in the day file');
+  check(draws === firstDraws, 'a later run draws only the missing pictures');
+  check(saved.comic?.title === first.comic.title, 'a later run keeps the saved comic');
+  const count = JSON.parse(await readFile(join(root, 'data/daily/pictures.json'), 'utf8'));
+  check(count.count === firstDraws && count.count <= 10, 'the picture count is saved before each call');
+  let comicBytes = 0;
+  try { comicBytes = (await readFile(join(root, 'data/daily/art', DATE + '-comic-1.webp'))).length; } catch {}
+  check(comicBytes > 0, 'comic panels are saved beside the story pictures');
+});
+
+{
+  const workflow = await readFile(new URL('../.github/workflows/daily-news.yml', import.meta.url), 'utf8');
+  check(/pictures_only:/.test(workflow) && /grok\/daily-pictures/.test(workflow), 'the manual button can run pictures only on grok/daily-pictures');
+  check(!/^\s*push:/m.test(workflow), 'the picture workflow still has no push trigger');
+}
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  let looks = 0;
+  const keys = [];
+  const models = [];
+  const imageBytes = await readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+  const fetchImpl = async (url, init) => {
+    const href = String(url);
+    if (href.includes('flash-lite') && /Picture check/.test(String(init?.body || ''))) {
+      looks++;
+      keys.push(init.headers['x-goog-api-key']);
+      models.push(href);
+      if (looks <= 2) return { ok: false, status: 500, text: async () => 'check failed' };
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(LOOK_OK) }] } }] }) };
+    }
+    if (href.includes('gemini-3.1-flash-image')) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/webp', data: imageBytes.toString('base64') } }] } }] }) };
+    }
+    return mockFetch()(url);
+  };
+  const writerFetch = async (url, init) => {
+    const href = String(url);
+    const body = String(init?.body || '');
+    if (href.includes('flash-lite') && /Picture check/.test(body)) return fetchImpl(url, init);
+    if (href.includes('gemini-3.1-flash-image')) return fetchImpl(url, init);
+    const reply = /Pick the lightest/.test(body) ? { id: 'markets' }
+      : /Write five different three-panel comics/.test(body) ? COMIC_FIVE
+      : /Score these five comic scripts/.test(body) ? { best: 1, funny: true }
+      : null;
+    if (reply) return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
+    return mockFetch()(url);
+  };
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: writerFetch,
+    feeds, catalog: CATALOG, skipMarkets: true,
+    picturesOnly: true, comic: true, imageKey: 'paid-image', apiKey: 'free-key', retryDelayMs: 0
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(looks >= 3 && keys.every(key => key === 'paid-image') && models.every(url => url.includes('gemini-3.5-flash-lite')), 'a picture check uses the paid key and Flash-Lite, and retries a failed check');
+  check(saved.stories.some(story => story.art.file.endsWith(DATE + '-' + story.id + '.webp')), 'a picture is published after a check answers on a retry');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  let draws = 0;
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini: pictureWriter(), feeds, catalog: CATALOG, skipMarkets: true,
+    picturesOnly: true, comic: true, imageKey: 'paid-image', apiKey: 'free-key',
+    look: async () => { throw new Error('check never answered'); },
+    drawImage: async () => { draws++; return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART)); }
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(draws === 1, 'drawing stops for the run when no picture check answers');
+  check(saved.stories.every(story => CATALOG.some(picture => story.art.file.endsWith(picture.file))), 'a picture with no answering check is not published');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  let imageCalls = 0;
+  const imageBytes = await readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+  const fetchImpl = async (url, init) => {
+    const href = String(url);
+    if (href.includes('gemini-3.1-flash-image')) {
+      imageCalls++;
+      if (imageCalls === 1) return { ok: false, status: 429, text: async () => '{}' };
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/webp', data: imageBytes.toString('base64') } }] } }] }) };
+    }
+    if (href.includes('flash-lite')) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(LOOK_OK) }] } }] }) };
+    }
+    return mockFetch()(url);
+  };
+  const writerFetch = async (url, init) => {
+    const href = String(url);
+    const body = String(init?.body || '');
+    if (href.includes('gemini-3.1-flash-image') || href.includes('flash-lite')) return fetchImpl(url, init);
+    const reply = /Pick the lightest/.test(body) ? { id: 'markets' }
+      : /Write five different three-panel comics/.test(body) ? COMIC_FIVE
+      : /Score these five comic scripts/.test(body) ? { best: 1, funny: true }
+      : /Picture check/.test(body) ? LOOK_OK
+      : null;
+    if (reply) return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
+    return mockFetch()(url);
+  };
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: writerFetch,
+    feeds, catalog: CATALOG, skipMarkets: true,
+    picturesOnly: true, comic: true, imageKey: 'paid-image', apiKey: 'free-key', retryDelayMs: 0
+  });
+  const count = JSON.parse(await readFile(join(root, 'data/daily/pictures.json'), 'utf8'));
+  check(imageCalls > count.count && count.count <= 10, 'a 429 picture call gives the daily count back');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const looks = [];
+  await run(root, [], {
+    picturesOnly: true, comic: true, gemini: pictureWriter(), imageKey: 'test-image',
+    look: async ({ prompt, images }) => { looks.push({ prompt, n: images.length }); return LOOK_OK; },
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const comicLooks = looks.filter(row => /comic panel/.test(row.prompt));
+  check(comicLooks.some(row => row.n === 2 && /character sheet/.test(row.prompt) && /panel 1/.test(row.prompt)), 'the comic checker gets the character sheet with panel 1');
+  check(comicLooks.some(row => row.n === 3 && /panel 2/.test(row.prompt) && /panel 1/.test(row.prompt)), 'the comic checker gets panel 1 with panels 2 and 3');
+  check(comicLooks.every(row => /edges and margins/.test(row.prompt) && /seenText/.test(row.prompt)), 'the picture check looks at the edges and copies out any text');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const draws = [];
+  const writer = pictureWriter();
+  await run(root, [], {
+    picturesOnly: true, comic: true, gemini: writer, imageKey: 'test-image',
+    look: async () => LOOK_OK,
+    drawImage: async req => {
+      draws.push(req);
+      return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+    }
+  });
+  const comicDraws = draws.filter(req => /ink and wash/.test(req.prompt));
+  check(comicDraws.length >= 3, 'the comic panels are drawn');
+  check(comicDraws.every(req => !/Panel \d of 3/.test(req.prompt) && !/The small print/.test(req.prompt) && !/twelve homes/.test(req.prompt)), 'the comic drawing prompt leaves out the panel number, the title and the spoken line');
+  check(comicDraws.every(req => /What is seen:/.test(req.prompt)), 'the comic drawing prompt describes only what is seen');
+  check(comicDraws.slice(1).every(req => req.images.length === 2 && /same place, the same moment, and the same light/.test(req.prompt)), 'panels 2 and 3 use panel 1 as the reference for the room and the light');
+  check(writer.prompts().some(prompt => /Write five different three-panel comics/.test(prompt)), 'the comic writer asks for five scripts in one call');
+  check(writer.prompts().some(prompt => /Score these five comic scripts/.test(prompt)), 'a second call scores the five scripts');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  await run(root, [], {
+    picturesOnly: true, comic: true, gemini: pictureWriter(), imageKey: 'test-image',
+    look: async () => ({ ok: true, lettering: false, likeness: false, extraLimbs: false, wrongCharacter: false, seenText: 'Panel 1 of 3', alt: 'A panel with words in the margin.' }),
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(!saved.comic, 'any copied text means the picture check fails');
+  check(saved.stories.every(story => CATALOG.some(picture => story.art.file.endsWith(picture.file))), 'a story picture with copied text is not published');
+});
+
+await withPictureRoot(async root => {
+  const day = await savedDay(root);
+  const notes = [];
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: { log() {}, error(line) { notes.push(String(line)); } },
+    fetchImpl: mockFetch(), gemini: pictureWriter(), feeds, catalog: CATALOG, skipMarkets: true,
+    picturesOnly: true, comic: true, imageKey: 'test-image',
+    look: async () => ({ ok: false, lettering: true, likeness: false, extraLimbs: false, wrongCharacter: false, seenText: 'Score', alt: 'A picture with a word.' }),
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  check(notes.some(line => /picture failed its check twice/.test(line) && /lettering/.test(line)), 'a story picture that fails its check twice logs the story and the reason');
+  check(day.stories.length === 4, 'the failed picture check still leaves the saved stories');
+});
+
+await withPictureRoot(async root => {
+  const day = await savedDay(root);
+  const older = '2026-12-21';
+  day.dateISO = older;
+  await writeFile(join(root, 'data/daily', older + '.json'), JSON.stringify(day, null, 2));
+  await rm(join(root, 'data/daily', DATE + '.json'));
+  await run(root, [], {
+    picturesOnly: true, comic: true, gemini: pictureWriter(), imageKey: 'test-image',
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', older + '.json'), 'utf8'));
+  let todayExists = true;
+  try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { todayExists = false; }
+  check(!todayExists && saved.stories.every(story => story.art.file.endsWith(older + '-' + story.id + '.webp')), 'a pictures-only run uses the newest saved day and saves pictures under that date');
+});
+
+await withRoot(async root => {
+  const result = await run(root, dayScript());
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const positions = Object.values(saved.stories[0].frameworks.spectrum.positions).map(text => wordCount(Array.isArray(text) ? text.join(' ') : text));
+  check(result.status === 'saved' && positions.every(n => n >= 60 && n <= 90), 'saved lens positions stay between 60 and 90 words');
+  check(Boolean(saved.stories[0].frameworks.spectrum.misses), 'a saved lens keeps its misses line');
+});
+
+await withRoot(async root => {
+  await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  const script = [];
+  for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
+  let paidCalls = 0;
+  const lensGemini = {
+    generate: async prompt => {
+      paidCalls++;
+      if (/Check these lens readings/.test(String(prompt))) return { claims: [] };
+      return lensReply('markets');
+    },
+    calls: () => paidCalls,
+    tokens: () => ({ in: 10, out: 20, total: 30 })
+  };
+  await writeFile(join(root, 'data/daily/lens-calls.json'), JSON.stringify({ dateISO: DATE, count: 29 }, null, 2));
+  const result = await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini: mockGemini(script.concat([{ text: '', date: '', source: '', link: '' }])),
+    lensGemini, feeds, catalog: CATALOG, skipMarkets: true, imageKey: 'paid-key', apiKey: 'free-key'
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const count = JSON.parse(await readFile(join(root, 'data/daily/lens-calls.json'), 'utf8'));
+  check(count.count === 30, 'the paid lens count is saved before each call and stops at 30');
+  check(paidCalls === 1, 'a run at the paid limit makes only the calls that remain');
+  check(saved.stories.some(story => story.frameworks) && saved.complete === false, 'a run that stops half way saves the lenses that passed');
+  check(result.status === 'partial', 'a half-way lens stop leaves the day incomplete');
+});
+
+await withRoot(async root => {
+  let freeLens = 0;
+  const gemini = mockGemini(dayScript());
+  const wrapped = {
+    generate: async (prompt, schema) => {
+      if (/Write lens readings|Check these lens readings/.test(String(prompt))) freeLens++;
+      return gemini.generate(prompt, schema);
+    },
+    calls: () => gemini.calls(),
+    prompts: () => gemini.prompts()
+  };
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini: wrapped, feeds, catalog: CATALOG, skipMarkets: true, imageKey: '', apiKey: 'free-key'
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  let counted = false;
+  try { await readFile(join(root, 'data/daily/lens-calls.json')); counted = true; } catch {}
+  check(saved.stories.every(story => story.frameworks?.prism), 'a missing paid key still writes the lenses on the free key');
+  check(freeLens >= 8, 'a missing paid key writes four lenses in a call, twice a story');
+  check(!counted, 'a missing paid key does not start the paid lens count');
+});
+
+await withRoot(async root => {
+  const old = {
+    dateISO: DATE,
+    date: 'Tuesday 22 December',
+    title: 'Canberra housing plan names 12 market homes',
+    summary: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
+    reason: 'Renters in Canberra are still waiting on the 12 homes.',
+    takeaway: 'Renters in Canberra are still waiting on the 12 homes.',
+    source: 'ABC News Australia',
+    link: LINKS.markets,
+    topic: 'markets',
+    complete: true,
+    missing: [],
+    stories: TOPICS.map((id, i) => {
+      const fw = frameworks();
+      for (const lens of FRAMEWORKS) {
+        delete fw[lens.id].misses;
+        for (const key of Object.keys(fw[lens.id].positions)) fw[lens.id].positions[key] = [words(30) + ' In Canberra the plan still names 12 homes.'];
+      }
+      return {
+        id, topic: id, title: TITLES[id], summary: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
+        why: 'Renters in Canberra are still waiting on the 12 homes.',
+        spotlight: { lens: 'spectrum', position: 'Centre', text: 'A Centre reading asks whether the 12 homes in Canberra are a compromise the evidence can support.', fits: 'a public housing choice' },
+        frameworks: fw,
+        art: { file: 'data/daily/art/' + id + '.webp', alt: 'A calm drawing for ' + id + '.', width: 900, height: 500 },
+        source: 'ABC News Australia', link: LINKS[id], lead: i === 0,
+        long: { paragraphs: [{ heading: 'Canberra', text: 'The minister in Canberra said 12 homes would be finished this year after builders signed the first contracts.' }], sources: [{ name: 'ABC News Australia', link: LINKS[id] }], words: 18 }
+      };
+    })
+  };
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(old, null, 2));
+  const result = await run(root, [{ text: '', date: '', source: '', link: '' }]);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories[0].frameworks.spectrum.positions['Far left'], 'an old day file with shorter lenses still opens and keeps its lenses');
+  check(result.status === 'saved' || result.status === 'partial', 'an old day file still saves on a later run');
+});
+
+await withRoot(async root => {
+  await savedDay(root);
+  const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  for (const story of before.stories) {
+    delete story.frameworks;
+    delete story.spotlight;
+  }
+  const tech = before.stories.find(story => story.id === 'tech');
+  tech.long.paragraphs[0].text += ' Anthropic recently found the same fault.';
+  before.complete = false;
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(before, null, 2));
+  const techArticle = ARTICLE + ' Metr found a fault in the Canberra housing software.';
+  const script = [longDraft(), longDraft(), { claims: [] }];
+  for (const id of TOPICS) script.push(...lensSteps(id));
+  script.push({ text: '', date: '', source: '', link: '' });
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: true,
+    fetchImpl: mockFetch({ pages: { [LINKS.tech]: { status: 200, body: articleHtml(techArticle) } } })
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const good = ['markets', 'politics', 'insurance'].map(id => saved.stories.find(story => story.id === id));
+  const savedTech = saved.stories.find(story => story.id === 'tech');
+  check(good.every(story => story?.frameworks?.prism && story?.frameworks?.spectrum), 'one failing old story still saves the good lenses on the other three');
+  check(savedTech?.frameworks?.prism && savedTech?.frameworks?.spectrum, 'a long-read failure keeps the good lenses on that story');
+  check(!JSON.stringify(savedTech?.long || {}).includes('Anthropic recently found the same fault.'), 'a long read that fails the fact check is not left published');
+  check(!savedTech?.long || checkLong(savedTech.long, { summary: savedTech.summary, sourceText: techArticle }).length === 0, 'a rewritten long read still has to pass the same fact checks');
+  check(checkLong({ paragraphs: [{ heading: 'The Canberra count', text: tech.long.paragraphs[0].text }], sources: tech.long.sources, words: wordCount(tech.long.paragraphs[0].text) }, { summary: tech.summary, sourceText: techArticle }).includes('long read names the wrong finder'), 'the finder fact check still fails the old tech long read');
+});
+
+await withRoot(async root => {
+  await savedDay(root);
+  const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  for (const story of before.stories) {
+    delete story.frameworks;
+    delete story.spotlight;
+  }
+  const tech = before.stories.find(story => story.id === 'tech');
+  tech.long.paragraphs.push({ heading: 'The fault', text: 'Anthropic recently found the same fault in the Canberra housing software.' });
+  tech.long.words = wordCount(tech.long.paragraphs.map(paragraph => paragraph.text).join(' '));
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(before, null, 2));
+  const techArticle = ARTICLE + ' Metr found a fault in the Canberra housing software.';
+  const badLong = longDraft('Anthropic recently found the same fault.');
+  const script = [badLong, badLong];
+  for (const id of TOPICS) script.push(...lensSteps(id));
+  script.push({ text: '', date: '', source: '', link: '' });
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: true,
+    fetchImpl: mockFetch({ pages: { [LINKS.tech]: { status: 200, body: articleHtml(techArticle) } } })
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const savedTech = saved.stories.find(story => story.id === 'tech');
+  check(savedTech?.frameworks?.spectrum, 'a failed long-read rewrite still keeps that story and its new lenses');
+  check(!JSON.stringify(saved).includes('Anthropic recently found the same fault.'), 'a paragraph that fails the fact check is not published');
+  check(savedTech?.long?.paragraphs?.some(paragraph => paragraph.text.includes('12 homes')), 'a long-read paragraph that still passes is kept');
+});
+
+await withPictureRoot(async root => {
+  const day = await savedDay(root);
+  const markets = day.stories.find(story => story.id === 'markets');
+  const politics = day.stories.find(story => story.id === 'politics');
+  politics.title = markets.title;
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(day, null, 2));
+  let draws = 0;
+  await run(root, [{ text: '', date: '', source: '', link: '' }], {
+    imageKey: 'test-image',
+    look: async () => LOOK_OK,
+    drawImage: async () => {
+      draws++;
+      return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+    }
+  });
+  check(draws > 0, 'the picture stage still runs after a failed save');
+});
+
+await withRoot(async root => {
+  await savedDay(root);
+  const day = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  for (const story of day.stories) {
+    delete story.frameworks;
+    delete story.spotlight;
+  }
+  const markets = day.stories.find(story => story.id === 'markets');
+  day.stories.find(story => story.id === 'politics').title = markets.title;
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(day, null, 2));
+  let paidCalls = 0;
+  const notes = [];
+  const lensGemini = {
+    generate: async prompt => {
+      paidCalls++;
+      if (/Check these lens readings/.test(String(prompt))) return { claims: [] };
+      return lensReply('markets');
+    },
+    calls: () => paidCalls,
+    tokens: () => ({ in: 10, out: 20, total: 30 })
+  };
+  const result = await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: { log() {}, error(line) { notes.push(String(line)); } },
+    fetchImpl: mockFetch(), gemini: mockGemini([{ text: '', date: '', source: '', link: '' }]),
+    lensGemini, feeds, catalog: CATALOG, skipMarkets: true, imageKey: 'paid-key', apiKey: 'free-key'
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(paidCalls > 0, 'the paid lens run makes paid calls');
+  check(saved.stories.every(story => !story.frameworks), 'paid calls that save nothing leave the day without lenses');
+  check(result.status === 'lens-unsaved', 'paid calls with nothing saved finish red');
+  check(notes.includes('Paid lens calls were made and no lens was saved.'), 'paid calls with nothing saved say why in one line');
+});
+
+{
+  const workflow = await readFile(new URL('../.github/workflows/daily-news.yml', import.meta.url), 'utf8');
+  const commitAt = workflow.indexOf('Commit today\'s files');
+  const keyAt = workflow.indexOf('Stop if GEMINI_API_KEY is missing');
+  const newsAt = workflow.indexOf('Write today\'s stories and market numbers');
+  const commit = workflow.slice(commitAt, workflow.indexOf('Request a Pages build'));
+  const news = workflow.slice(newsAt, commitAt);
+  check(keyAt >= 0 && newsAt > keyAt && commitAt > newsAt, 'the key check still runs before the news step and the commit');
+  check(/id: key/.test(workflow.slice(keyAt, newsAt)) && /id: news/.test(news), 'the key check and the news step are named for the commit rule');
+  check(/if: always\(\) && steps\.key\.outcome == 'success' && \(steps\.news\.outcome == 'success' \|\| steps\.news\.outcome == 'failure'\)/.test(commit), 'the commit step still runs when the news step fails');
+  check(!/continue-on-error:\s*true/.test(news), 'a failed news step still leaves the run red');
+  check(/git add data\/daily/.test(commit) && !/git add (?!data\/daily)/.test(commit), 'the commit step still saves only data/daily');
+  check(/Refusing to commit on \$BRANCH/.test(commit) && /Refusing to save a test push onto main/.test(commit) && /Pictures only saves to grok\/daily-pictures, never to main/.test(commit) && /grok\/daily-pictures saves only from the manual button/.test(commit), 'the commit step keeps every branch rule');
+  check(/steps\.key\.outcome == 'success'/.test(commit), 'a failed key check does not commit');
+}
+
+function runStarter(cwd, env, timeoutMs = 20000) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ['tools/run-daily-news.mjs'], {
+      cwd, env, stdio: ['ignore', 'pipe', 'pipe']
+    });
+    let out = '';
+    const timer = setTimeout(() => {
+      child.kill('SIGKILL');
+      reject(new Error('the daily news command did not finish'));
+    }, timeoutMs);
+    child.stdout.on('data', chunk => { out += chunk; });
+    child.stderr.on('data', chunk => { out += chunk; });
+    child.on('error', err => { clearTimeout(timer); reject(err); });
+    child.on('close', code => { clearTimeout(timer); resolve({ code, out }); });
+  });
+}
+
+async function pictureCommandRoot() {
+  const root = await mkdtemp(join(tmpdir(), 'lull-news-cmd-'));
+  const repo = fileURLToPath(new URL('..', import.meta.url));
+  await mkdir(join(root, 'tools'), { recursive: true });
+  await mkdir(join(root, 'data/daily/art'), { recursive: true });
+  await mkdir(join(root, 'data/daily/comic-reference'), { recursive: true });
+  for (const file of ['daily-news.mjs', 'daily-pictures.mjs', 'daily-numbers.mjs', 'run-daily-news.mjs']) {
+    await copyFile(join(repo, 'tools', file), join(root, 'tools', file));
+  }
+  await copyFile(join(repo, 'data/daily/art/index.json'), join(root, 'data/daily/art/index.json'));
+  await copyFile(join(repo, 'data/daily/art/au-01-mining-truck-red-dirt.webp'), join(root, 'data/daily/art/au-01-mining-truck-red-dirt.webp'));
+  await copyFile(join(repo, 'data/daily/art/au-02-wheat-field-silo.webp'), join(root, 'data/daily/art/au-02-wheat-field-silo.webp'));
+  await copyFile(join(repo, 'data/daily/comic-reference/characters.webp'), join(root, 'data/daily/comic-reference/characters.webp'));
+  const dateISO = sydneyDate();
+  const day = {
+    dateISO,
+    date: formatDate(dateISO),
+    title: 'Canberra housing plan names 12 market homes',
+    summary: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
+    reason: 'Renters in Canberra are still waiting on the 12 homes.',
+    takeaway: 'Renters in Canberra are still waiting on the 12 homes.',
+    source: 'ABC News Australia',
+    link: LINKS.markets,
+    topic: 'markets',
+    complete: false,
+    missing: [],
+    stories: [{
+      id: 'markets',
+      topic: 'markets',
+      title: 'Canberra housing plan names 12 market homes',
+      summary: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
+      why: 'Renters in Canberra are still waiting on the 12 homes.',
+      art: { file: 'data/daily/art/au-01-mining-truck-red-dirt.webp', alt: 'A heavy mining truck drives through a terraced open pit, with dust behind it and bare hills beyond.', width: 900, height: 507 },
+      source: 'ABC News Australia',
+      link: LINKS.markets,
+      lead: true
+    }]
+  };
+  await writeFile(join(root, 'data/daily', dateISO + '.json'), JSON.stringify(day, null, 2));
+  await writeFile(join(root, 'data/daily/index.json'), JSON.stringify({ days: [{ dateISO, title: day.title, topic: 'markets', source: day.source, topics: ['markets'] }] }, null, 2));
+  return { root, dateISO };
+}
+
+function commandEnv(extra = {}) {
+  const env = { ...process.env, PICTURES_ONLY: 'true', ...extra };
+  delete env.GEMINI_API_KEY;
+  delete env.GEMINI_IMAGE_KEY;
+  for (const [key, value] of Object.entries(extra)) {
+    if (value == null) delete env[key];
+    else env[key] = value;
+  }
+  env.PICTURES_ONLY = 'true';
+  return env;
+}
+
+{
+  const { root } = await pictureCommandRoot();
+  try {
+    const result = await runStarter(root, commandEnv());
+    check(result.code !== 13, 'a pictures-only command with no picture key does not exit 13');
+    check(result.code === 0, 'a pictures-only command with no picture key finishes');
+    check(!/unsettled top-level await/i.test(result.out), 'a pictures-only command does not hang on a circular load');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
+
+{
+  const { root, dateISO } = await pictureCommandRoot();
+  try {
+    await writeFile(join(root, 'stand-in.mjs'), `
+      import { readFile } from 'node:fs/promises';
+      const image = (await readFile(new URL('./data/daily/art/au-01-mining-truck-red-dirt.webp', import.meta.url))).toString('base64');
+      const look = { ok: true, lettering: false, likeness: false, extraLimbs: false, wrongCharacter: false, alt: 'A wide engraving of houses on a seesaw.' };
+      const comic = { title: 'The small print', story: 'markets', panels: [
+        { who: 'Gaffer', says: 'The plan is twelve homes. Simple.', scene: 'Medium shot of the kitchen table. The Gaffer, the woman and the greyhound sit together.' },
+        { who: 'Woman', says: 'Simple is the word they used for the timetable.', scene: 'Same kitchen table. The woman turns a blank sheet toward the Gaffer.' },
+        { who: 'Greyhound', says: 'The keys are still on the hook.', scene: 'Same kitchen table. The greyhound sits calm and looks at the Gaffer.' }
+      ] };
+      globalThis.fetch = async (url, init) => {
+        const href = String(url);
+        const body = String(init?.body || '');
+        if (!href.includes('generativelanguage.googleapis.com')) return { ok: false, status: 503, text: async () => '' };
+        let reply;
+        if (href.includes('gemini-3.1-flash-image')) reply = { candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/webp', data: image } }] } }] };
+        else if (/Picture check/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify(look) }] } }] };
+        else if (/Pick the lightest/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ id: 'markets' }) }] } }] };
+        else if (/Write five different three-panel comics/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ scripts: [comic, comic, comic, comic, comic] }) }] } }] };
+        else if (/Score these five comic scripts/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ best: 1, funny: true }) }] } }] };
+        else reply = { candidates: [{ content: { parts: [{ text: '{}' }] } }] };
+        return { ok: true, status: 200, text: async () => JSON.stringify(reply) };
+      };
+    `);
+    const result = await runStarter(root, commandEnv({
+      GEMINI_API_KEY: 'stand-in-writing',
+      GEMINI_IMAGE_KEY: 'stand-in-picture',
+      NODE_OPTIONS: '--import ' + join(root, 'stand-in.mjs')
+    }), 30000);
+    let savedPicture = 0;
+    try { savedPicture = (await readFile(join(root, 'data/daily/art', dateISO + '-markets.webp'))).length; } catch {}
+    check(result.code !== 13, 'a pictures-only command with a stand-in picture service does not exit 13');
+    check(savedPicture > 0, 'a pictures-only command with a stand-in picture service saves a picture file');
+    check(!result.out.includes('stand-in-picture') && !result.out.includes('stand-in-writing'), 'the pictures-only command does not print a key');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
 
 
 if (failures.length) {
