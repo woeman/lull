@@ -1,0 +1,198 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F5": "cannot open",
+    "F6": "ok",
+    "F7": "ok",
+    "F8": "cannot open",
+    "F9": "cannot open",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "wrong",
+    "F15": "cannot open",
+    "F16": "ok",
+    "F17": "wrong",
+    "F18": "cannot open",
+    "F19": "ok",
+    "F20": "ok",
+    "F21": "ok",
+    "F22": "ok",
+    "F23": "cannot open",
+    "F24": "cannot open",
+    "F25": "cannot open",
+    "F26": "ok",
+    "F28": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F34": "ok",
+    "F35": "cannot open",
+    "F36": "ok",
+    "F37": "cannot open",
+    "F38": "wrong",
+    "F39": "ok",
+    "F40": "ok",
+    "F41": "ok",
+    "F42": "ok",
+    "F43": "cannot open",
+    "F44": "cannot open",
+    "F45": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "power-grid-1 step 1 (pack F5)",
+      "problem": "CSIRO returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened. The only opened source (energy.gov.au solar panels page) confirms the photovoltaic effect but does not mention silicon, semiconductors, photons, electrons, or having no spinning turbine (and even the pack's CSIRO quote omits silicon and spinning turbines).",
+      "evidence": "https://www.csiro.au/en/research/technology-space/energy/Decarbonising-Industry-Transport/Photovoltaics",
+      "answer": ""
+    },
+    {
+      "id": "C2",
+      "where": "power-grid-1 step 2",
+      "problem": "Uses 'induces a voltage' without explaining what 'induces' or 'voltage' means for a newcomer in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C3",
+      "where": "power-grid-1 step 6 (pack F8, F9)",
+      "problem": "Has four issues: (1) contains three numbers (2026, 42%, 37%), exceeding the two-number limit; (2) combines two unrelated ideas (rooftop solar live-panel hazard and Q2 2026 NEM renewable share) and introduces 'National Electricity Market' without explaining it; (3) narrows F9's 'whenever light falls on them' to 'in daylight'; (4) AEMO's QED Q2 2026 release (F8) and WorkSafe Queensland (F9) both returned HTTP 403 (Cloudflare anti-bot challenge), leaving F8 (dated statistics, where the opened Clean Energy Regulator page explicitly cites AEMO's QED report) and F9 (electrical safety) without two opened sources.",
+      "evidence": "https://www.aemo.com.au/newsroom/media-release/qed-q2-2026",
+      "answer": ""
+    },
+    {
+      "id": "C4",
+      "where": "power-grid-2 step 1 (pack F13)",
+      "problem": "ElectraNet's cited URL opens (HTTP 200) but does not contain the quoted voltage text or list those transmission voltages at all, and AusNet's page returns a temporary website outage notice, leaving only one opened source (Transgrid, which lists 132 kV, 220 kV, 330 kV or 500 kV without 'extra-high' or '500,000 volts') for a four-number fact. Step 1 also has four numbers (exceeding the two-number limit) and never explains what 'kV' stands for (kilovolts = 1,000 volts).",
+      "evidence": "https://electranet.com.au/safety/transmission-lines/",
+      "answer": ""
+    },
+    {
+      "id": "C5",
+      "where": "power-grid-2 step 4 (pack F17)",
+      "problem": "States 'Insulators of glass, porcelain or composite stop the wires leaking electricity into the tower', but ElectraNet's opened page (HTTP 200) does not contain the quoted text or mention insulators, glass, porcelain or composite anywhere, and Transgrid's opened page mentions insulators without naming those materials.",
+      "evidence": "https://electranet.com.au/safety/transmission-lines/",
+      "answer": ""
+    },
+    {
+      "id": "C6",
+      "where": "power-grid-2 step 5",
+      "problem": "Converts 330 kV to 330,000 and 11 kV to 11,000 without ever defining 'kV' in power-grid-2, and introduces '11 kV' without saying what it is (local distribution voltage is not introduced until power-grid-3).",
+      "evidence": "docs/lesson-rules.md: No lesson relies on another one; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C7",
+      "where": "power-grid-2 step 6 (pack F15, F16, F18)",
+      "problem": "AEMO's 'About the NEM' page (the only source in F15 naming Queensland, NSW including ACT, Victoria, South Australia and Tasmania) and both sources for F18 (Energex and WorkSafe Queensland, an electrical safety fact) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened. Step 6 also omits the ACT from F15's jurisdiction list, combines NEM geography with high-voltage arcing safety in one step, and uses 'arcing' without explaining it in plain English.",
+      "evidence": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/about-the-national-electricity-market-nem",
+      "answer": ""
+    },
+    {
+      "id": "C8",
+      "where": "power-grid-3 step 1 (pack F25)",
+      "problem": "Neither cited source could be opened: AusNet's PDF URL returns a temporary website outage notice and Energex's PDF returned HTTP 403 (Cloudflare anti-bot challenge), leaving pole-mounted and kiosk/pad-mounted details unverified.",
+      "evidence": "https://www.ausnetservices.com.au/-/media/project/ausnet/corporate-website/files/electricity/gridview/understanding-distribution-substation-data-on-gridview.pdf?rev=1423e288b6d1403c97287c1b003585c3",
+      "answer": ""
+    },
+    {
+      "id": "C9",
+      "where": "power-grid-3 step 4",
+      "problem": "Uses 'alternating current', 'direct current', and 'induces' without explaining them in this standalone lesson, and combines two distinct ideas by stating 'When voltage is stepped down, current is stepped up' at the end without explaining why.",
+      "evidence": "docs/lesson-rules.md: One idea per step; no lesson relies on another one; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C10",
+      "where": "power-grid-3 step 5 (pack F23)",
+      "problem": "AusNet's PDF returns a temporary website outage notice and Energex returned HTTP 403 (Cloudflare anti-bot challenge), leaving only one opened source (Powercor PDF) for a numbered fact (11 kV, 22 kV); Powercor also refers to power poles and powerlines rather than 'cables'. In addition, 'kV' is never explained in power-grid-3.",
+      "evidence": "https://www.energex.com.au/about-us/company-reports,-plans-and-charters/network-load-capacity-map/network-load-capacity-map-user-guide",
+      "answer": ""
+    },
+    {
+      "id": "C11",
+      "where": "power-grid-3 step 6 (pack F24, F26)",
+      "problem": "For F24, Energex returned HTTP 403 (Cloudflare anti-bot challenge) and AusNet's PDF returns a temporary website outage notice, leaving only Powercor PDF for a numbered fact (230 V, 400 V), and Powercor does not use the term 'distribution transformer'. Step 6 also leaves 'V' undefined in power-grid-3, and 'routes lines' stretches Transgrid's F26 wording ('provide greater control of the electricity at particular points in the network').",
+      "evidence": "https://media.powercor.com.au/documents/Migrated-Documents/Fact-Sheet-Ballarat-East-Zone-Substation-Nov-2023.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C12",
+      "where": "power-grid-4 step 2",
+      "problem": "Contains four numbers (50, 50, 49.85, 50.15), exceeding the two-number limit, and uses 'nominal' without explaining it.",
+      "evidence": "docs/lesson-rules.md: At most two numbers or dates in a step; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C13",
+      "where": "power-grid-4 step 4",
+      "problem": "Uses 'rotors', 'inertia', and 'inverters' without explaining any of them for a newcomer in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one.",
+      "answer": ""
+    },
+    {
+      "id": "C14",
+      "where": "power-grid-4 step 5",
+      "problem": "Introduces 'National Electricity Market' and 'Frequency Control Ancillary Services' without explaining in plain English what the market is or what those reserve services actually do to correct frequency.",
+      "evidence": "docs/lesson-rules.md: Plain, warm English; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C15",
+      "where": "power-grid-4 step 6 (pack F35)",
+      "problem": "AER's investigation report page returned an Akamai bot challenge ('bm-verify') and could not be opened. The only opened source (AEMC review page) confirms the 28 September 2016 South Australia 'black system' event and mentions loss of transmission lines and major storm systems in passing, but does not confirm that severe weather damaged transmission and distribution infrastructure and triggered the state-wide blackout (and dated events require two separate sources).",
+      "evidence": "https://www.aer.gov.au/publications/reports/compliance/investigation-report-south-australias-2016-state-wide-blackout",
+      "answer": ""
+    },
+    {
+      "id": "C16",
+      "where": "power-grid-4 question 3",
+      "problem": "The right answer uses the technical term 'Synchronous inertia', which never appears or gets explained anywhere in power-grid-4 (similarly, question 4 asks about 'under-frequency load shedding' when step 6 calls it only 'load shedding').",
+      "evidence": "docs/station-rulebook.md: flag anything a newcomer wouldn't follow or a question using terms its lesson didn't give.",
+      "answer": ""
+    },
+    {
+      "id": "C17",
+      "where": "power-grid-5 step 1",
+      "problem": "Contains three numbers (230, 400, 50), exceeding the two-number limit, and uses 'alternating current', 'nominal', 'V', 'Hz', and 'three-phase supply' without explaining any of them in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: At most two numbers or dates in a step; explain any special term in the same step; no lesson relies on another one.",
+      "answer": ""
+    },
+    {
+      "id": "C18",
+      "where": "power-grid-5 step 2 (pack F44)",
+      "problem": "The ABS glossary URL returned HTTP 503 and could not be opened, leaving only energy.gov.au's solar panels page for this numbered definition — and energy.gov.au describes 1 kW of solar panels generating 1 kWh in 1 hour without stating that 1 kilowatt equals 1,000 watts or covering energy used. Step 2 also defines a kilowatt-hour in terms of '1 kilowatt' without explaining what a kilowatt or watt is in this standalone lesson.",
+      "evidence": "https://www.abs.gov.au/ausstats/abs@.nsf/7d12b0f6763c78caca257061001cc588/31ea8d6abaf22fdaca257bef0013d8e4!OpenDocument",
+      "answer": ""
+    },
+    {
+      "id": "C19",
+      "where": "power-grid-5 step 3 (pack F43)",
+      "problem": "Victorian Government's smart meters page (the only source cited for notifying the distributor of an outage in real time) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened; neither the AER fact sheet nor energy.gov.au confirms real-time outage notifications.",
+      "evidence": "https://www.energy.vic.gov.au/households/save-energy-and-money/smart-meters",
+      "answer": ""
+    },
+    {
+      "id": "C20",
+      "where": "power-grid-5 step 4 (pack F37, F38)",
+      "problem": "Three issues: (1) neither opened F38 source (Energy Safe Victoria or SA.GOV.AU) states that plug-pin sheathing is for 'reducing the chance of touching live metal' when plugging or unplugging a cord; (2) Department of Justice Tasmania's PDF (F37) returned HTTP 403 (Cloudflare anti-bot challenge), leaving only OpenStax (a US textbook) for the active/neutral/earth safety mechanism since energy.gov.au only names the three wires; (3) 'single-phase' is never explained in power-grid-5.",
+      "evidence": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/using-electricity-safely",
+      "answer": ""
+    },
+    {
+      "id": "C21",
+      "where": "power-grid-5 step 5",
+      "problem": "Ends with 'cuts power in a fraction of a second, with a test button and 30 mA.' Neither 'mA' (milliamps) nor what 30 mA refers to (maximum rated trip current / switchboard marking) is explained anywhere in power-grid, and the syntax reads as though the switch cuts power using a test button and 30 mA.",
+      "evidence": "docs/station-rulebook.md: flag anything a newcomer wouldn't follow; docs/lesson-rules.md: explain any special term in the same step.",
+      "answer": ""
+    }
+  ]
+}

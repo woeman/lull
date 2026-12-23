@@ -1,0 +1,211 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F5": "ok",
+    "F6": "cannot open",
+    "F7": "cannot open",
+    "F8": "cannot open",
+    "F9": "cannot open",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F14": "ok",
+    "F15": "ok",
+    "F17": "ok",
+    "F18": "ok",
+    "F19": "cannot open",
+    "F20": "cannot open",
+    "F21": "ok",
+    "F22": "cannot open",
+    "F23": "ok",
+    "F24": "cannot open",
+    "F25": "ok",
+    "F26": "ok",
+    "F27": "ok",
+    "F28": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F34": "ok",
+    "F36": "ok",
+    "F37": "cannot open",
+    "F38": "cannot open",
+    "F39": "wrong",
+    "F40": "cannot open",
+    "F41": "wrong",
+    "F44": "cannot open",
+    "F45": "cannot open",
+    "F46": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "sending-information-1 step 3",
+      "problem": "Packs two distinct microphone designs into one step, shortens 'condenser microphone' to 'A condenser' (confusing for a newcomer), and uses 'inducing' without explaining it.",
+      "evidence": "docs/lesson-rules.md: One idea per step; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C2",
+      "where": "sending-information-1 step 5 (pack F6, F7)",
+      "problem": "The sole cited source for both F6 and F7 (U.S. Congress OTA PDF hosted at Princeton) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened.",
+      "evidence": "https://www.princeton.edu/~ota/disk2/1990/9007/900705.PDF",
+      "answer": ""
+    },
+    {
+      "id": "C3",
+      "where": "sending-information-1 step 6 (pack F8, F9)",
+      "problem": "Four issues: (1) contains four numbers (20, 20,000, 300, 3,400), exceeding the two-number limit; (2) 'Hz' is never explained as hertz (vibrations per second) in lesson 1; (3) NCBI Bookshelf (F8, the only source for 'Healthy young' and required second source for 20–20,000 Hz) returned a Google reCAPTCHA challenge, and ITU-T P.310 (F9) returned a WAF 'Request Rejected' page; (4) the opened F9 paper (PMC2677362) focuses on telephone speech recognition difficulties caused by cutting off frequencies above 3,400 Hz rather than stating 300–3,400 Hz keeps speech understandable.",
+      "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2677362/",
+      "answer": ""
+    },
+    {
+      "id": "C4",
+      "where": "sending-information-1 questions 1, 2 and 3",
+      "problem": "In question 3 ('Why is noise hard to remove from an analogue signal?'), the first wrong answer ('Digital bits can be checked and resent') is a true statement about digital signals rather than a plausible wrong answer to the question. Questions 1–3 also use concepts never taught in lesson 1 ('bits', 'addressed packets', 'twists copper pairs').",
+      "evidence": "docs/lesson-rules.md: No lesson relies on another one; wrong answers must be believable mix-ups from the same topic.",
+      "answer": ""
+    },
+    {
+      "id": "C5",
+      "where": "sending-information-2 step 4",
+      "problem": "Combines PCM sampling/quantisation with the Nyquist sampling rule in one step, uses 'Hz' without explaining it in this standalone lesson, and cites '20,000 Hz' without explaining why that figure matters (human hearing range was only mentioned in lesson 1).",
+      "evidence": "docs/lesson-rules.md: One idea per step; no lesson relies on another one; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C6",
+      "where": "sending-information-2 step 5 (pack F16)",
+      "problem": "Omits showing the '× 60' working that turns 176,400 bytes a second into 10,584,000 bytes a minute (and omits 'times' between 44,100, 16 and 2), and uses 'Uncompressed' before compression is explained in step 6.",
+      "evidence": "docs/station-rulebook.md: worked facts must show the working.",
+      "answer": ""
+    },
+    {
+      "id": "C7",
+      "where": "sending-information-2 step 6",
+      "problem": "Combines two separate topics (how pixels and 24-bit RGB colour work, and lossless vs lossy file compression) into one step, and uses 'pixels' without explaining what a pixel is (pack F17 says 'picture dot').",
+      "evidence": "docs/lesson-rules.md: One idea per step; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C8",
+      "where": "sending-information-3 step 1 (pack F19)",
+      "problem": "The sole cited source (OpenLearn Create section 7.1) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened.",
+      "evidence": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129583&section=7.1",
+      "answer": ""
+    },
+    {
+      "id": "C9",
+      "where": "sending-information-3 step 2 (pack F20)",
+      "problem": "The sole cited source (U.S. Congress OTA PDF hosted at Princeton) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened.",
+      "evidence": "https://www.princeton.edu/~ota/disk2/1990/9007/900705.PDF",
+      "answer": ""
+    },
+    {
+      "id": "C10",
+      "where": "sending-information-3 step 3",
+      "problem": "Says more than its fact (F21) and misstates the physics by explaining 'lower refractive index' as 'meaning light bends less there'. Neither F21 nor OpenStax 1.4 defines refractive index that way: a lower refractive index means light travels faster in the cladding, and under total internal reflection light hitting past the critical angle reflects back into the core rather than bending inside the cladding.",
+      "evidence": "https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection",
+      "answer": ""
+    },
+    {
+      "id": "C11",
+      "where": "sending-information-3 step 4 (pack F22)",
+      "problem": "The Princeton OTA PDF (the only source in F22 for twisted-pair/coaxial cable and light covering a wider range of frequencies) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened; OpenStax 1.4 confirms only long-distance transparency and carrying more conversations than a single conductor. Step 4 also uses 'coaxial cable' and 'crosstalk' without explaining either term in plain English (F23 explains crosstalk as signals not leaking into neighbouring fibres).",
+      "evidence": "https://www.princeton.edu/~ota/disk2/1990/9007/900705.PDF",
+      "answer": ""
+    },
+    {
+      "id": "C12",
+      "where": "sending-information-3 step 5 (pack F24)",
+      "problem": "The sole cited source (OpenLearn section 3.5) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened. Step 5 also uses 'wavelengths' without explaining it in this standalone lesson.",
+      "evidence": "https://www.open.edu/openlearn/science-maths-technology/computing-ict/digital-communications/content-section-3.5",
+      "answer": ""
+    },
+    {
+      "id": "C13",
+      "where": "sending-information-3 step 6 and question 4",
+      "problem": "Four issues: (1) contains five numbers (2025, 100, 20, 500, 50), exceeding the two-number limit; (2) uses 'hybrid fibre coaxial', 'Home Fast wholesale', '100/20', '500/50' (download/upload), and 'Mbps' without explaining any of them; (3) combines NBN wholesale speeds with Australian cabling regulation in one step; (4) says only 'cabling' rather than 'fixed telecommunications cabling', whereas question 4 asks specifically about 'fixed cabling work' and F26 covers fixed telecommunications cabling.",
+      "evidence": "docs/lesson-rules.md: At most two numbers or dates in a step; one idea per step; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C14",
+      "where": "sending-information-4 step 3",
+      "problem": "Uses 'carrier', 'modulation', and 'amplitude' without explaining them, and switches from 'height' in sentence 2 to 'amplitude' in sentence 3 without saying they mean the same thing (question 3 then tests the word 'amplitude').",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C15",
+      "where": "sending-information-4 step 5",
+      "problem": "Contains five numbers (2026, 526.5, 1606.5, 87.5, 108), exceeding the two-number limit, and uses 'kHz', 'MHz', and 'ACMA' without spelling out or explaining them.",
+      "evidence": "docs/lesson-rules.md: At most two numbers or dates in a step; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C16",
+      "where": "sending-information-4 step 6",
+      "problem": "Uses the acronyms 'ARPANSA' and 'ACMA' without spelling out what either agency is for a newcomer.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C17",
+      "where": "sending-information-5 step 1 (pack F37)",
+      "problem": "OpenLearn section 1.2 returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened. The only opened source (OpenStax Appendix A) confirms packets travel independently on different routes, but does not verify reassembly at the destination or the term 'datagrams'.",
+      "evidence": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=48321&section=1.2",
+      "answer": ""
+    },
+    {
+      "id": "C18",
+      "where": "sending-information-5 step 2 (pack F38)",
+      "problem": "Neither cited source (OpenLearn section 1.2 and OpenLearn Create section 8) could be opened; both returned HTTP 403 (Cloudflare anti-bot challenge).",
+      "evidence": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129631&section=8",
+      "answer": ""
+    },
+    {
+      "id": "C19",
+      "where": "sending-information-5 step 3 (pack F39)",
+      "problem": "States 'Australian .au websites overseen by auDA', whereas auDA's opened page states it oversees the management and administration of '.au domains' (domain names), not websites themselves. Step 3 also leaves 'auDA' and 'IP' unexplained for a newcomer (and the second source, OpenLearn section 3.3, returned HTTP 403 Cloudflare challenge).",
+      "evidence": "https://www.auda.org.au/au-domain-names/learn-about-au-domain-names/domain-names-and-the-dns-explained/",
+      "answer": ""
+    },
+    {
+      "id": "C20",
+      "where": "sending-information-5 question 2",
+      "problem": "Two right answers: asks 'What does the Domain Name System translate?' with right answer 'Domain names into numeric IP addresses' and wrong option 'IP addresses back into domain names'. DNS also performs reverse lookups (PTR records) that translate IP addresses back into domain names, so that wrong option is factually true.",
+      "evidence": "docs/station-rulebook.md: flag questions with two right answers.",
+      "answer": ""
+    },
+    {
+      "id": "C21",
+      "where": "sending-information-5 step 4 (pack F40)",
+      "problem": "OpenLearn Create section 12 (the only source stating that routers inspect each packet's destination IP address) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened; OpenStax Appendix A describes routing generally without mentioning destination IP addresses, linking separate networks, or next hops.",
+      "evidence": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129631&section=12",
+      "answer": ""
+    },
+    {
+      "id": "C22",
+      "where": "sending-information-5 step 5 (pack F41)",
+      "problem": "Neither opened source (Stanford Chapter 4 PDF or ARPANSA) mentions 'small cells'. In addition, the phrase 'base stations on towers, rooftops or small cells' is confusing because a small cell is itself a low-power base station rather than a structure a base station sits on.",
+      "evidence": "https://www.arpansa.gov.au/understanding-radiation/radiation-sources/more-radiation-sources/mobile-phone-base-stations",
+      "answer": ""
+    },
+    {
+      "id": "C23",
+      "where": "sending-information-5 step 6 (pack F44, F45)",
+      "problem": "Both OpenLearn Create pages in F44 (TCP numbering/acknowledgements/retransmission and UDP low delay for live voice and video) and OpenLearn Create section 10 in F45 (checksums and Ethernet) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened; the opened sources (RFC 768 and UFL ecc.html) do not verify TCP retransmission, UDP low delay for voice/video, or checksums. Step 6 also packs three distinct ideas into one step and drops 'Checksums', 'bits', 'TCP', 'UDP', and 'Forward error correction' without explaining them or how forward error correction repairs errors.",
+      "evidence": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129631&section=2",
+      "answer": ""
+    }
+  ]
+}
