@@ -37,6 +37,54 @@
   ];
   const mixed = (lists, n) => at(at(lists, n), Math.floor(n / lists.length));
   const WONDERS = globalThis.lullWonders?.wonders || [];
+  const wonderSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // Gouache illustrations live in assets/wonders/<slug>.webp; only today's wonder image is loaded.
+  const WONDER_ART = {
+    'petra': 'Petra’s carved Treasury lit by lanterns at the end of the moonlit blue walls of the Siq gorge under a starry night sky.',
+    'great-pyramid-of-giza': 'The Great Pyramid of Giza rising in weathered limestone blocks at rose-gold first light, with two smaller pyramids across the desert plateau and two camels along a dune.',
+    'hanging-gardens-of-babylon': 'Stepped Babylonian terraces of vaulted brick, cobalt tilework, palms, vines and falling water glowing by torchlight beside the Euphrates under a crescent moon.',
+    'temple-of-artemis-at-ephesus': 'A monumental white marble Ionic temple surrounded by double rows of tall fluted columns and glowing bronze braziers under a deep-blue Anatolian twilight sky.',
+    'statue-of-zeus-at-olympia': 'The colossal seated ivory-and-gold statue of Zeus holding winged Nike and an eagle-topped sceptre inside the shadowed Doric temple at Olympia, reflected in a dark oil basin.',
+    'mausoleum-at-halicarnassus': 'The marble Mausoleum at Halicarnassus catching rose-amber first light above the Aegean hills, with its relief-carved base, Ionic colonnade, stepped pyramid roof and four-horse chariot.',
+    'colossus-of-rhodes': 'The towering bronze Colossus of Rhodes with a spiked sun crown and blazing torch standing on a marble pedestal beside the ancient harbour wall beneath breaking storm clouds.',
+    'lighthouse-of-alexandria': 'The three-tiered limestone Lighthouse of Alexandria rising above foaming moonlit waves on Pharos island, its summit fire casting a bright beam past sailing ships.',
+    'great-wall-of-china': 'The stone Great Wall of China and its square Ming watchtowers winding along steep mountain ridges above mist-filled valleys at silver-gold dawn.',
+    'colosseum': 'Rome’s travertine Colosseum at deep-blue dusk, its intact four-storey outer wall stepping down to the ruined inner arcades with warm golden light inside the arches.',
+    'chichen-itza': 'The nine-tiered stone pyramid of El Castillo at Chichén Itzá ringed by Yucatán jungle, with low amber sunset casting a stepped shadow down its balustrade beneath an indigo sky.',
+    'machu-picchu': 'The stone walls and green terraces of Machu Picchu perched along an Andean ridge at misty first light, with the steep peak of Huayna Picchu rising behind.',
+    'taj-mahal': 'The white marble Taj Mahal with its central onion dome and four corner minarets glowing under a full moon and reflected in the dark Charbagh pool between cypresses.',
+    'christ-the-redeemer': 'The Art Deco statue of Christ the Redeemer with outstretched arms atop rocky Corcovado peak beneath storm-clearing dusk clouds overlooking Guanabara Bay and Sugarloaf Mountain.',
+    'grand-canyon': 'Shafts of golden sunset breaking through purple storm clouds over the layered red and ochre cliffs of the Grand Canyon, with the Colorado River winding far below.',
+    'great-barrier-reef': 'Turquoise coral shoals, a pale sandbar and white breaking swells of the Great Barrier Reef curving through the deep sapphire Coral Sea at golden dawn.',
+    'harbour-of-rio-de-janeiro': 'The granite dome of Sugarloaf Mountain and steep coastal peaks rising from the twilight waters of Guanabara Bay, dotted with tiny sailboats and soft shore lights.',
+    'mount-everest': 'Mount Everest’s dark pyramidal summit and blowing plume of snow glowing in rose-gold alpenglow above the icy shadow of the Khumbu valley and Nuptse.',
+    'northern-lights-aurora': 'Luminous emerald and violet curtains of the northern lights rippling across a starry sky above snowy Norwegian fjord peaks, with one warm cabin window by the water.',
+    'paricutin-volcano': 'The half-buried stone church ruin of San Juan Parangaricutiro rising from dark cooled lava rock beneath the quiet cinder cone of Parícutin volcano at dusk.',
+    'victoria-falls': 'The wide curtain of Victoria Falls plunging into a narrow basalt chasm beneath a full moon, with billowing plumes of mist and a faint lunar rainbow.',
+    'gobekli-tepe': 'The excavated stone ring of Göbekli Tepe in low golden morning light, with two tall carved T-shaped limestone pillars at the centre and shorter T-pillars around the wall.',
+    'stonehenge': 'The weathered ring of standing stones and lintels at Stonehenge catching amber sunrise light through low morning mist on Salisbury Plain.',
+    'abu-simbel': 'The rock-cut facade of Abu Simbel at Nubian desert dawn, with four colossal seated statues of Ramesses II flanking the portal and the second statue’s fallen head resting below.',
+    'parthenon': 'The honey-coloured marble ruins of the Parthenon atop the rocky Acropolis at deep-blue dusk, showing its eight front Doric columns and broken pediment.',
+    'terracotta-army': 'Rows of life-sized grey clay Qin soldiers and horses standing in parallel earthen trenches near Xi’an, lit by a warm raking shaft against deep shadow.',
+    'teotihuacan': 'The broad stone Avenue of the Dead and the colossal five-tiered Pyramid of the Sun at Teotihuacan glowing beneath dramatic amber-and-indigo storm clouds at sunset.',
+    'hagia-sophia': 'Istanbul’s rose-ochre Hagia Sophia at twilight, its massive central dome lit from within around its ring of base windows and framed by four slender minarets.',
+    'borobudur': 'Perforated bell-shaped stone stupas and a seated Buddha atop Borobudur’s volcanic-stone terraces overlooking a misty Javanese palm valley and twin volcanoes at sunrise.',
+    'angkor-wat': 'The five lotus-bud sandstone towers and long galleries of Angkor Wat silhouetted against rose-indigo dawn and reflected in the lotus-leaved pond.',
+    'great-zimbabwe': 'The curving mortarless granite walls and solid Conical Tower of Great Zimbabwe lit by a single shaft of golden sun breaking through dark storm clouds.',
+    'alhambra': 'The terracotta towers and palaces of Granada’s Alhambra glowing at twilight atop the wooded Sabika hill with the snow-capped Sierra Nevada rising behind.',
+    'forbidden-city': 'Beijing’s Hall of Supreme Harmony in the Forbidden City at winter twilight, its snow-dusted imperial yellow roofs and glowing lanterns rising above three tiers of white marble terraces.',
+    'moai-of-easter-island': 'The solemn row of volcanic-stone moai statues standing along the coastal stone platform at Ahu Tongariki on Rapa Nui beneath brooding twilight storm clouds and Pacific surf.',
+    'statue-of-liberty': 'The green copper Statue of Liberty rising from her stone pedestal and star-shaped fort above dark New York Harbor waters at dusk, her raised torch glowing warm gold.',
+    'eiffel-tower': 'The Eiffel Tower glowing warm gold through its iron latticework against a deep-blue Paris evening sky and reflecting across the dark Seine beside a stone bridge.',
+    'panama-canal': 'A cargo ship transiting the twin concrete chambers and steel mitre gates of the Panama Canal’s Miraflores Locks beneath misty rainforest hills at golden dawn.',
+    'golden-gate-bridge': 'San Francisco’s International Orange Golden Gate Bridge stretching from the Marin Headlands cliffs across banks of curling coastal fog at twilight.',
+    'sydney-opera-house': 'The white tiled sail-like shells of the Sydney Opera House on Bennelong Point glowing warmly from within and reflecting across dark blue Sydney Harbour at dusk.',
+    'burj-khalifa': 'Dubai’s Burj Khalifa rising in slender stepped setbacks into a starry midnight-blue sky, towering above surrounding buildings and mirrored in the dark lake below.'
+  };
+  const wantedWonder = (new URLSearchParams(location.search).get('wonder') || '').trim().toLowerCase();
+  const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
+  const wonderArt = w => { const slug = wonderSlug(w[0]), alt = WONDER_ART[slug]; return alt ? { file: 'assets/wonders/' + slug + '.webp', alt } : null; };
+  const pickWonder = (n, offset) => forcedWonder >= 0 ? at(WONDERS, forcedWonder + offset * 11) : at(WONDERS, n * 11);
   const firstSentences = (text, max = 170) => { let out = ''; for (const s of text.match(/[^]*?[.!?]+["”’]?(?=\s|$)\s*/g) || [text]) { if (out && (out + s).length > max) break; out += s; } return out.trim(); };
   const asks = (q, a, wrong, from) => ({ q, a, wrong: H.shuffle([...new Set(wrong.filter(w => w && w !== a))]).slice(0, 3), from });
   const SAY = X.languages || [];
@@ -56,8 +104,8 @@
       quiz: n => { const [kind, list] = at(THINKERS, n), c = at(list, Math.floor(n / 3)); return asks((kind === 'Political idea' ? 'Which idea is this? ' : 'Whose big idea is this? ') + '“' + c.idea + '”', c.name, list.map(x => x.name), 'the thinker or idea'); } },
     { id: 'science', name: 'A bit of science', on: true, more: true,
       view: n => { const c = mixed(SCIENCE, n), el = c.cat === 'elements'; return { title: c.name, tag: el ? c.tag : '', sub: el ? 'Element ' + c.era : c.tag, text: c.idea, go: el || c.tag === 'Chemistry' ? station('chemistry', 'Chemistry') : c.cat === 'body' ? station('anatomy', 'Anatomy') : c.tag === 'Physics' ? station('physics', 'Physics') : c.tag === 'Biology' ? station('biology', 'Biology') : station('mathematics', 'Mathematics') }; } },
-    { id: 'world', name: 'A place to see', on: true, more: true,
-      view: n => { const w = at(WONDERS, n * 11); return { title: w[0], sub: w[4], text: firstSentences(w[14]), atlas: WONDERS.indexOf(w) }; },
+    { id: 'world', name: 'Wonder of the day', on: true, more: true,
+      view: (n, offset = 0) => { const w = pickWonder(n, offset); if (!w) return {}; return { cls: 'is-wonder', art: wonderArt(w), lost: w[10] != null, title: w[0], sub: [w[4], w[6]].filter(Boolean).join(' · '), text: firstSentences(w[14]), atlas: WONDERS.indexOf(w) }; },
       quiz: n => { const w = at(WONDERS, n * 11), where = x => x[4]; if (where(w).includes(';')) return null; return asks('Where is ' + (/^(Great (?!Zimbabwe)|Statue|Temple|Hanging|Colossus|Lighthouse|Mausoleum)/.test(w[0]) ? 'the ' : '') + w[0] + '?', where(w), WONDERS.map(where).filter(x => !x.includes(';')), 'the place to see'); } },
     { id: 'arts', name: 'Art, music and film', on: true, more: true, view: n => mixed(ARTS, n) },
     { id: 'quote', name: 'Quote or poem', on: true, more: true,
@@ -211,7 +259,7 @@
     box.append(h('h3', { text: 'Year of the ' + c.animal }), h('p', { text: c.month + ', day ' + c.day + '. Solar term: ' + cur[1] + ', “' + cur[2] + '”.' }), h('p', { class: 'small', text: 'The lunar month begins at each new Moon.' }));
   }
   function drawCard(card, offset = 0) {
-    const n = dayNum + offset, v = card.id === 'fact' && offset ? (f => ({ title: f[0], cls: 'is-fact', go: station(f[2], f[1]) }))(factAt(dayNum * 7 + offset)) : card.view(n);
+    const n = dayNum + offset, v = card.id === 'fact' && offset ? (f => ({ title: f[0], cls: 'is-fact', go: station(f[2], f[1]) }))(factAt(dayNum * 7 + offset)) : card.view(n, offset);
     const box = h('div', { class: 'card-body' }), foot = h('div', { class: 'card-foot' });
     const node = h('article', { class: 'obs-card read ' + (v.cls || ''), id: 'card-' + card.id }, h('span', { class: 'obs-kicker', text: v.kicker ? card.name + ': ' + v.kicker.toLowerCase() : card.name }), box, foot);
     if (v.walk) walkBody(box, foot, v.walk);
@@ -220,6 +268,12 @@
     else if (v.calendar) calendarBody(box);
     else if (v.mantra || v.faith) reflectionBody(box, v);
     else {
+      if (v.art?.file) {
+        const img = h('img', { src: v.art.file, alt: v.art.alt || '', width: 1200, height: 900, loading: 'lazy', decoding: 'async' });
+        const fig = h('figure', { class: 'wonder-art' }, img, v.lost ? h('figcaption', { class: 'wonder-note', text: 'As it may have looked' }) : null);
+        img.addEventListener('error', () => fig.remove());
+        box.append(fig);
+      }
       if (v.lines) box.append(h('blockquote', null, v.lines.map(l => h('p', { text: l }))));
       if (v.title) box.append(h('h3', null, v.title, v.tag ? h('small', { text: v.tag }) : null));
       if (v.sub) box.append(h('p', { class: 'small', text: v.sub }));
@@ -310,6 +364,7 @@
   }
   H.openers.today = (detail, first) => {
     if (detail) visiting = detail;
+    else if (first && forcedWonder >= 0 && !visiting) visiting = 'world';
     if (first) { drawCards(); drawMarkets(); loadDay((location.hash.match(/^#today\/([\w-]+)/) || [])[1]); }
     else if (detail) drawCards();
     if (detail) requestAnimationFrame(() => document.getElementById('card-' + detail)?.scrollIntoView({ block: 'center' }));
