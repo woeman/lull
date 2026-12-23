@@ -158,6 +158,8 @@
         h('div', { class: 'mk-words' }, m.meaning ? h('p', { text: m.meaning }) : null, m.big && m.why ? h('p', { class: 'news-why', text: m.why }) : null, old ? h('p', { class: 'fine', text: 'As of ' + new Date(asOf + 'T12:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) }) : null));
     })));
     if (items.some(m => yearOf(m).length > 2)) box.append(h('p', { class: 'fine', text: 'Each line is the past year. The dashes are its average.' }));
+    const from = [...new Map(items.filter(m => m.source).map(m => [m.source, m])).values()];
+    if (from.length) box.append(h('p', { class: 'fine mk-from' }, from.map((m, i) => [i ? ' · ' : '', /^https?:/.test(m.link || '') ? ext(m.link, m.source) : m.source]).flat()));
     box.hidden = false;
   }
 

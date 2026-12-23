@@ -72,6 +72,7 @@ html[data-lull-scheme=dark] .plate img{filter:brightness(.87) saturate(.95)}
 .mk-change{font:600 13.5px/1.3 var(--obs-sans);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--obs-peri)}
 .mk-change i{font-size:10px;font-style:normal;vertical-align:1px}
 .mk-change.up{color:var(--obs-good)}.mk-change.down{color:var(--obs-bad)}
+.mk-from{margin-top:4px!important}.mk-from a{color:inherit;text-underline-offset:3px}
 .mk-line svg{display:block;width:100%;height:48px;overflow:visible}
 .mk-line path{fill:none;stroke-linejoin:round;stroke-linecap:round}
 .mk-line .now{stroke:var(--obs-gold);stroke-width:1.6}
