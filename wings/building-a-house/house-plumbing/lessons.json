@@ -1,0 +1,419 @@
+{
+  "id": "house-plumbing",
+  "intro": "A banging tap, sealed drains, hot water that can scald, a running toilet, and rain kept out of the sewer.",
+  "theory": ["physics-7", "physics-3", "biology-6"],
+  "live": false,
+  "lessons": [
+    {
+      "id": "house-plumbing-1",
+      "title": "Turn on the tap",
+      "steps": [
+        {
+          "heading": "Water arrives under pressure",
+          "text": "Turn a tap and water comes out at once. Town drinking water is pushed from public supply mains, the shared pipes in the street, into the house by water pressure.",
+          "facts": ["F1"]
+        },
+        {
+          "heading": "Lower ground often means higher pressure",
+          "text": "Household water pressure depends on where a home sits on a hill and how far it is from the reservoir. Properties on lower ground generally receive higher pressure.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "The meter marks who looks after the pipes",
+          "text": "A water meter marks the boundary of responsibility. The water authority maintains pipes up to and including the meter, and the owner looks after private pipes beyond it.",
+          "facts": ["F3"]
+        },
+        {
+          "heading": "A bang when the tap shuts",
+          "text": "A pipe that bangs when a tap shuts is showing water hammer, a shock in the water. Fast-closing washing-machine valves can cause the same bang, and arrestors reduce that shock.",
+          "facts": ["F5"]
+        },
+        {
+          "heading": "Backflow can pull dirty water in",
+          "text": "Backflow is water running the wrong way into drinking-water pipes. A hose left in a bucket can let chemicals or bacteria be pulled in if mains pressure drops, and that can cause illness.",
+          "facts": ["F6"]
+        },
+        {
+          "heading": "Plumbing and gasfitting need a licence",
+          "text": "In New South Wales in 2026, all plumbing, drainage and gasfitting needs a licence, whatever the cost. A licensed plumber fits any backflow prevention device.",
+          "facts": ["F7", "F8"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What pushes town drinking water into house pipes?",
+          "right": "Pressure from the public supply mains",
+          "wrong": [
+            "A pump inside every household tap",
+            "Gravity from pipes buried under the floor",
+            "The water meter spinning the water along"
+          ],
+          "why": "Town water is pushed from public supply mains into house pipes by water pressure.",
+          "facts": ["F1"]
+        },
+        {
+          "ask": "What is water hammer?",
+          "right": "A bang when water stops suddenly",
+          "wrong": [
+            "A slow drip from a tap that is fully closed",
+            "A smell of sewer gas from a dry floor drain",
+            "Low pressure because the house sits uphill"
+          ],
+          "why": "Water hammer is the bang or vibration when a tap or valve shuts water off suddenly.",
+          "facts": ["F5"]
+        },
+        {
+          "ask": "What is backflow?",
+          "right": "Water running back into drinking pipes",
+          "wrong": [
+            "Water flowing the usual way toward a tap",
+            "Rain running from the roof into a tank",
+            "Hot water cooling in a storage tank"
+          ],
+          "why": "Backflow is the reverse flow of water into drinking-water pipes.",
+          "facts": ["F6"]
+        },
+        {
+          "ask": "In New South Wales in 2026, who may do household plumbing?",
+          "right": "A licensed plumber, whatever the job costs",
+          "wrong": [
+            "The owner, if the job is small and cheap",
+            "Any builder, without a plumbing licence",
+            "The water authority, for pipes past the meter"
+          ],
+          "why": "In New South Wales in 2026, all plumbing needs a licence regardless of cost.",
+          "facts": ["F8"]
+        }
+      ]
+    },
+    {
+      "id": "house-plumbing-2",
+      "title": "Where it goes",
+      "steps": [
+        {
+          "heading": "A drain carries waste away",
+          "text": "Water leaving a sink does not stay under the house. Household drains carry wastewater from sinks, basins and toilets into sewer pipes that lead to treatment works.",
+          "facts": ["F9"]
+        },
+        {
+          "heading": "A trap holds a plug of water",
+          "text": "Every sink and basin has a trap, a curved bend that holds a standing plug of water. That water seal keeps sewer gases from coming back into the room.",
+          "facts": ["F10"]
+        },
+        {
+          "heading": "A dry trap lets sewer gas in",
+          "text": "If a spare bathroom is rarely used, the water in its trap can evaporate and break the seal. Sewer gas can then escape indoors until water fills the trap again.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "A vent pipe opens through the roof",
+          "text": "A vent pipe is a dry pipe linked to the drains, and it usually rises through the roof. It lets sewer gases escape outside and lets air replace water as it drains.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "Sewage overflow can spread disease",
+          "text": "Raw sewage can spread infectious disease through contact with the sewage or dirty surfaces. Overflows happen when drains block, or when stormwater overloads the sewer.",
+          "facts": ["F14", "F15"]
+        },
+        {
+          "heading": "Keep away and call a licensed plumber",
+          "text": "If sewage overflows, avoid contact and keep children and pets away. Do not clear it yourself. Call a licensed plumber, wash skin with soap and water, and see a doctor if anyone is ill.",
+          "facts": ["F16"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does a trap do?",
+          "right": "It holds water that seals out sewer gases",
+          "wrong": [
+            "It pushes drinking water up to the roof vent",
+            "It stores rainwater for the garden hose",
+            "It heats the wastewater before it leaves"
+          ],
+          "why": "A trap holds a standing plug of water to seal out sewer gases.",
+          "facts": ["F10"]
+        },
+        {
+          "ask": "What can happen if a rarely used drain dries out?",
+          "right": "The trap seal breaks and sewer gas can enter",
+          "wrong": [
+            "The vent pipe fills with clean drinking water",
+            "The sewer pipe starts carrying only rainwater",
+            "The trap holds more water than before"
+          ],
+          "why": "If the water in a trap evaporates, the seal breaks and sewer gas can escape indoors.",
+          "facts": ["F11"]
+        },
+        {
+          "ask": "Why does a vent pipe rise through the roof?",
+          "right": "It lets sewer gases escape safely outside",
+          "wrong": [
+            "It brings drinking water down from the roof",
+            "It stores sewage until the drain is cleared",
+            "It stops rain from entering the gutters"
+          ],
+          "why": "Vent pipes let sewer gases escape outside and let air into the drains.",
+          "facts": ["F12"]
+        },
+        {
+          "ask": "What should you do if sewage overflows at home?",
+          "right": "Keep away, and call a licensed plumber",
+          "wrong": [
+            "Clear the blockage yourself before calling",
+            "Let children stay nearby if the spill is small",
+            "Wash the sewage into the stormwater drain"
+          ],
+          "why": "Avoid contact with sewage, keep children and pets away, and call a licensed plumber.",
+          "facts": ["F16"]
+        }
+      ]
+    },
+    {
+      "id": "house-plumbing-3",
+      "title": "Hot water",
+      "steps": [
+        {
+          "heading": "Stored water is kept hot",
+          "text": "Hot water at the shower is often stored in a tank. To stop Legionella, a bacterium that can cause severe lung infection, the tank must store water at 60 °C or higher.",
+          "facts": ["F17", "F20"]
+        },
+        {
+          "heading": "The tap water is delivered cooler",
+          "text": "Water stored at 60 °C can scald, especially children and older people. A tempering valve, fitted by a licensed plumber, limits household tap water to no more than 50 °C.",
+          "facts": ["F21", "F22"]
+        },
+        {
+          "heading": "A gas leak can cause fire or explosion",
+          "text": "Gas heaters burn flammable gas, so a leak can cause fire or explosion. If you smell gas, put out flames, do not smoke, and do not touch electrical switches.",
+          "facts": ["F23", "F24"]
+        },
+        {
+          "heading": "Ventilate, keep clear, and call for help",
+          "text": "If you smell gas, turn it off at the meter only if that is safe. Open doors and windows, keep people clear, call emergency services in an emergency, and use a licensed gasfitter.",
+          "facts": ["F24"]
+        },
+        {
+          "heading": "Carbon monoxide can kill indoors",
+          "text": "Carbon monoxide is a poisonous gas you cannot see or smell. It stops blood carrying oxygen, and a faulty gas heater can release it indoors.",
+          "facts": ["F25"]
+        },
+        {
+          "heading": "Leave and get urgent medical help",
+          "text": "If carbon monoxide is suspected, turn gas appliances off, open windows and doors, leave immediately, and seek urgent medical help. Never bring outdoor gas appliances indoors.",
+          "facts": ["F26"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why must a storage tank keep water at 60 °C or higher?",
+          "right": "To stop Legionella growing in the tank",
+          "wrong": [
+            "To make the tap water safe to touch at once",
+            "To stop the tempering valve from opening",
+            "To keep the tank from heating on cloudy days"
+          ],
+          "why": "Storage tanks must heat and store water at 60 °C or higher to prevent Legionella growth.",
+          "facts": ["F20"]
+        },
+        {
+          "ask": "What does a tempering valve do in a home?",
+          "right": "It limits tap water to no more than 50 °C",
+          "wrong": [
+            "It heats the stored water above 60 °C",
+            "It turns the hot water system off at night",
+            "It sends scalding water straight to the tap"
+          ],
+          "why": "A tempering valve limits household tap water to no more than 50 °C.",
+          "facts": ["F22"]
+        },
+        {
+          "ask": "What should you not touch if you smell a gas leak?",
+          "right": "Electrical switches, and you should not smoke",
+          "wrong": [
+            "The doors and windows that let air in",
+            "The phone used to call emergency services",
+            "The outdoor path that leads away from the house"
+          ],
+          "why": "If you smell gas, do not smoke or touch electrical switches.",
+          "facts": ["F24"]
+        },
+        {
+          "ask": "What should you do if carbon monoxide exposure is suspected?",
+          "right": "Leave and get urgent medical help",
+          "wrong": [
+            "Stay inside and wait for the smell to clear",
+            "Keep the heater running to dry the room",
+            "Close the windows so the gas cannot spread"
+          ],
+          "why": "Turn appliances off, open windows and doors, leave, and seek urgent medical help.",
+          "facts": ["F26"]
+        }
+      ]
+    },
+    {
+      "id": "house-plumbing-4",
+      "title": "The toilet",
+      "steps": [
+        {
+          "heading": "A flush starts in the cistern",
+          "text": "Pressing the toilet button starts the flush. The cistern is the tank above the bowl, and the flush releases its stored water so waste is carried away.",
+          "facts": ["F27"]
+        },
+        {
+          "heading": "The bowl holds a water seal",
+          "text": "Standing water in the bowl's curved trap seals out sewer smells. During a flush, air enters and breaks the siphon, which makes the gurgle at the end.",
+          "facts": ["F28"]
+        },
+        {
+          "heading": "A float stops the refill",
+          "text": "As the cistern refills, a float rises with the water. When it reaches the set height, it closes the inlet valve so fresh water stops entering.",
+          "facts": ["F29"]
+        },
+        {
+          "heading": "A worn valve can let water trickle",
+          "text": "A running toilet often has a worn rubber valve inside the cistern. Water then trickles into the bowl, often silently, and a licensed plumber should repair the valve.",
+          "facts": ["F30", "F32"]
+        },
+        {
+          "heading": "Older toilets used more water",
+          "text": "Until the early 1980s, Australian toilets were single-flush models using about 11 litres. Caroma developed dual-flush cisterns with a half-flush option.",
+          "facts": ["F33"]
+        },
+        {
+          "heading": "Modern dual-flush toilets use less",
+          "text": "Modern water-efficient dual-flush toilets in Australia use 4.5 litres for a full flush and 3 litres for a half flush. The WELS scheme rates that efficiency.",
+          "facts": ["F34"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does the cistern release when the toilet is flushed?",
+          "right": "Water that carries the waste away",
+          "wrong": [
+            "Hot water that cleans the trapway",
+            "Air that dries the bowl after the flush",
+            "Drinking water that bypasses the bowl"
+          ],
+          "why": "A flush releases stored water from the cistern into the bowl.",
+          "facts": ["F27"]
+        },
+        {
+          "ask": "What seals out sewer smells in the toilet bowl?",
+          "right": "Standing water in the curved trap",
+          "wrong": [
+            "A dry bend that stays empty after flushing",
+            "The float rising inside the cistern",
+            "The button that starts the flush"
+          ],
+          "why": "Standing water in the bowl's curved trap seals out foul sewer smells.",
+          "facts": ["F28"]
+        },
+        {
+          "ask": "What commonly makes a toilet keep running?",
+          "right": "A worn valve that lets water trickle",
+          "wrong": [
+            "A float that closes the inlet too early",
+            "A full cistern that has stopped refilling",
+            "A half flush that uses less water"
+          ],
+          "why": "A deteriorated valve can let water trickle from the cistern into the bowl.",
+          "facts": ["F30"]
+        },
+        {
+          "ask": "How much water does a modern half flush use?",
+          "right": "3 litres for a half flush",
+          "wrong": [
+            "4.5 litres for a half flush",
+            "11 litres for a half flush",
+            "6 litres for a half flush"
+          ],
+          "why": "Modern dual-flush toilets use 3 litres for a half flush.",
+          "facts": ["F34"]
+        }
+      ]
+    },
+    {
+      "id": "house-plumbing-5",
+      "title": "Rain and storms",
+      "steps": [
+        {
+          "heading": "Rain does not go to the sewer",
+          "text": "After heavy rain, water runs along the gutter and into a street drain. In Australia, stormwater and sewage run in separate networks, and stormwater generally flows untreated to waterways.",
+          "facts": ["F35"]
+        },
+        {
+          "heading": "Street pollution can reach a creek",
+          "text": "Because stormwater is not treated, pollutants from streets and yards travel directly into local waterways. Stormwater drains must never be joined to sewer pipes.",
+          "facts": ["F36", "F37"]
+        },
+        {
+          "heading": "A tank can catch roof rain",
+          "text": "A rainwater tank collects roof rainfall. A first-flush diverter catches the first dirty runoff, which can carry dust and bird droppings, before water enters the tank.",
+          "facts": ["F38"]
+        },
+        {
+          "heading": "Tank water is not the first choice for drinking",
+          "text": "Health departments recommend mains water for drinking and cooking where it is available. Tank inlets and overflows need mosquito-proof mesh so mosquitoes cannot breed inside.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "Greywater is not toilet water",
+          "text": "Greywater is wastewater from showers, baths, basins and washing machines. Toilet wastewater is blackwater, and kitchen water is left out of untreated reuse because it carries grease and bacteria.",
+          "facts": ["F41"]
+        },
+        {
+          "heading": "Untreated greywater can turn septic",
+          "text": "Untreated greywater can carry microbes and must not be stored for more than 24 hours. Reuse rules differ by state, including in South Australia in 2025 and Victoria.",
+          "facts": ["F42"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Where does stormwater generally go in Australia?",
+          "right": "Untreated into creeks and rivers",
+          "wrong": [
+            "To the same treatment works as sewage",
+            "Into the household drinking-water mains",
+            "Only into rainwater tanks on each house"
+          ],
+          "why": "Stormwater generally flows untreated straight into creeks, rivers and the sea.",
+          "facts": ["F35"]
+        },
+        {
+          "ask": "Why must stormwater drains never join sewer pipes?",
+          "right": "Heavy rain can overload the sewer",
+          "wrong": [
+            "Rainwater would make the sewage easier to treat",
+            "The sewer would stop carrying any household waste",
+            "Stormwater would become safe to drink after mixing"
+          ],
+          "why": "Rain entering the sewer can overload it and cause raw sewage overflows.",
+          "facts": ["F37"]
+        },
+        {
+          "ask": "What does a first-flush diverter do?",
+          "right": "It catches the first dirty runoff",
+          "wrong": [
+            "It sends roof water straight into the sewer",
+            "It stores greywater for more than a day",
+            "It treats tank water so it is safe to drink"
+          ],
+          "why": "A first-flush diverter intercepts the initial dirty runoff before water enters the tank.",
+          "facts": ["F38"]
+        },
+        {
+          "ask": "How long may untreated greywater be stored?",
+          "right": "No more than 24 hours",
+          "wrong": [
+            "Several days, if it is kept in the shade",
+            "Until the tank is full, with no time limit",
+            "Only while it is sprayed on garden paths"
+          ],
+          "why": "Untreated greywater must not be stored for more than 24 hours.",
+          "facts": ["F42"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}
