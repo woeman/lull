@@ -1,0 +1,74 @@
+{
+  "dateISO": "2026-12-23",
+  "date": "Wednesday 23 December 2026",
+  "title": "WA Minister Matthew Swinbourn Greenlights Cambridge Gulf Sand Mining",
+  "summary": "West Australia's Environment Minister Matthew Swinbourn officially approved Boskalis's marine sand mining project in the Cambridge Gulf on Wednesday, 23 December.",
+  "reason": "Residents and traditional owners like Balanggarra man Ronnie Morgan worry about the lasting environmental damage to Cambridge Gulf waterways.",
+  "takeaway": "Residents and traditional owners like Balanggarra man Ronnie Morgan worry about the lasting environmental damage to Cambridge Gulf waterways.",
+  "source": "ABC business",
+  "link": "https://www.abc.net.au/news/2026-12-23/cambridge-gulf-sand-mining-kimberley-boskalis-australia/107528216",
+  "topic": "markets",
+  "complete": false,
+  "missing": [
+    "markets.long",
+    "markets.lenses",
+    "politics.long",
+    "politics.lenses",
+    "tech.long",
+    "tech.lenses",
+    "insurance"
+  ],
+  "stories": [
+    {
+      "id": "markets",
+      "topic": "markets",
+      "title": "WA Minister Matthew Swinbourn Greenlights Cambridge Gulf Sand Mining",
+      "summary": "West Australia's Environment Minister Matthew Swinbourn officially approved Boskalis's marine sand mining project in the Cambridge Gulf on Wednesday, 23 December.",
+      "why": "Residents and traditional owners like Balanggarra man Ronnie Morgan worry about the lasting environmental damage to Cambridge Gulf waterways.",
+      "art": {
+        "file": "data/daily/art/au-01-mining-truck-red-dirt.webp",
+        "alt": "A heavy mining truck drives through a terraced open pit, with dust behind it and bare hills beyond.",
+        "width": 900,
+        "height": 507
+      },
+      "source": "ABC business",
+      "link": "https://www.abc.net.au/news/2026-12-23/cambridge-gulf-sand-mining-kimberley-boskalis-australia/107528216",
+      "lead": true,
+      "rank": 9
+    },
+    {
+      "id": "politics",
+      "topic": "politics",
+      "title": "Victorian Electoral Commission Reveals Major Party Election Donors",
+      "summary": "The Victorian Electoral Commission released annual donation returns on Wednesday, 23 December, revealing corporate and billionaire backers for the state's recent election.",
+      "why": "Voters can now see which major corporations and billionaires funded political parties ahead of the Victorian election.",
+      "art": {
+        "file": "data/daily/art/au-02-wheat-field-silo.webp",
+        "alt": "A wheat field stretches toward a row of grain silos beside a railway line.",
+        "width": 900,
+        "height": 507
+      },
+      "source": "ABC News Australia",
+      "link": "https://www.abc.net.au/news/2026-12-23/billionaires-unions-business-donate-victoria-political-parties/107530984",
+      "lead": false,
+      "rank": 9
+    },
+    {
+      "id": "tech",
+      "topic": "tech",
+      "title": "Charbel Habib Files Lawsuit Against Sam Altman and OpenAI",
+      "summary": "Charbel Habib filed a wrongful death lawsuit against Sam Altman and OpenAI in April after his son Mathias Habib tragically took his own life.",
+      "why": "Families and legal groups are pushing for strict digital duty of care regulations to protect children from artificial intelligence chatbots.",
+      "art": {
+        "file": "data/daily/art/tech-01-server-cathedral.webp",
+        "alt": "Rows of tall server cabinets line a vaulted hall like a cathedral nave, with one person in the aisle.",
+        "width": 900,
+        "height": 507
+      },
+      "source": "Guardian technology",
+      "link": "https://www.theguardian.com/technology/2026/dec/23/mathias-habib-death-chatgpt-openai",
+      "lead": false,
+      "rank": 9
+    }
+  ]
+}

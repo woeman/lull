@@ -1,3 +1,15 @@
 {
-  "days": []
+  "days": [
+    {
+      "dateISO": "2026-12-23",
+      "title": "WA Minister Matthew Swinbourn Greenlights Cambridge Gulf Sand Mining",
+      "topic": "markets",
+      "source": "ABC business",
+      "topics": [
+        "markets",
+        "politics",
+        "tech"
+      ]
+    }
+  ]
 }
