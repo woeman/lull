@@ -44,7 +44,12 @@
     'great-pyramid-of-giza': 'The Great Pyramid of Giza rising in weathered limestone blocks at rose-gold first light, with two smaller pyramids across the desert plateau and two camels along a dune.',
     'hanging-gardens-of-babylon': 'Stepped Babylonian terraces of vaulted brick, cobalt tilework, palms, vines and falling water glowing by torchlight beside the Euphrates under a crescent moon.',
     'temple-of-artemis-at-ephesus': 'A monumental white marble Ionic temple surrounded by double rows of tall fluted columns and glowing bronze braziers under a deep-blue Anatolian twilight sky.',
-    'statue-of-zeus-at-olympia': 'The colossal seated ivory-and-gold statue of Zeus holding winged Nike and an eagle-topped sceptre inside the shadowed Doric temple at Olympia, reflected in a dark oil basin.'
+    'statue-of-zeus-at-olympia': 'The colossal seated ivory-and-gold statue of Zeus holding winged Nike and an eagle-topped sceptre inside the shadowed Doric temple at Olympia, reflected in a dark oil basin.',
+    'mausoleum-at-halicarnassus': 'The marble Mausoleum at Halicarnassus catching rose-amber first light above the Aegean hills, with its relief-carved base, Ionic colonnade, stepped pyramid roof and four-horse chariot.',
+    'colossus-of-rhodes': 'The towering bronze Colossus of Rhodes with a spiked sun crown and blazing torch standing on a marble pedestal beside the ancient harbour wall beneath breaking storm clouds.',
+    'lighthouse-of-alexandria': 'The three-tiered limestone Lighthouse of Alexandria rising above foaming moonlit waves on Pharos island, its summit fire casting a bright beam past sailing ships.',
+    'great-wall-of-china': 'The stone Great Wall of China and its square Ming watchtowers winding along steep mountain ridges above mist-filled valleys at silver-gold dawn.',
+    'colosseum': 'Rome’s travertine Colosseum at deep-blue dusk, its intact four-storey outer wall stepping down to the ruined inner arcades with warm golden light inside the arches.'
   };
   const wantedWonder = (new URLSearchParams(location.search).get('wonder') || '').trim().toLowerCase();
   const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
