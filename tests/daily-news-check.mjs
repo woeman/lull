@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, createGemini, fitsTopic, keepFactClaim, quickReadWords, weekdayClash,
+  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, keepFactClaim, lastWeekApprovalMissing, quickReadWords, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -362,7 +362,8 @@ await withRoot(async root => {
     feeds, catalog: CATALOG, skipMarkets: true
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
-  check(first.status === 'saved' && result.status === 'saved' && called === 0 && saved.stories[0].title === before.stories[0].title, 'a finished day is left unchanged');
+  check(first.status === 'saved' && result.status === 'saved' && saved.stories[0].title === before.stories[0].title && saved.stories.every(story => story.long && story.frameworks), 'a finished day keeps its saved stories');
+  check(called <= 1, 'a finished day may still ask for a missing watch line');
 });
 
 {
@@ -514,6 +515,11 @@ check(weekdayClash('Works paused on Tuesday 23 December 2026.'), 'a weekday that
 check(!weekdayClash('Works paused on Wednesday 23 December 2026.'), 'a weekday that matches the date passes');
 check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished on Wednesday.' }), source: sourceItem().source, link: sourceItem().link }, sourceItem()).some(e => e.includes('weekday that is not in the source')), 'a summary weekday missing from the source fails');
 check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished on Wednesday.' }), source: sourceItem().source, link: sourceItem().link }, { ...sourceItem(), text: sourceItem().text + ' Posted Wed 23 Dec 2026.' }).some(e => e.includes('weekday that is not in the source')), 'a posted Wed stamp does not support a Wednesday summary');
+check(lastWeekApprovalMissing('The minister granted final approval for 12 homes in December.', 'The minister gave the final go-ahead last week for 12 homes.'), 'a summary that dates a last-week approval as this month fails');
+check(!lastWeekApprovalMissing('The minister gave the final go-ahead last week for 12 homes.', 'The minister gave the final go-ahead last week for 12 homes.'), 'a summary that says last week passes');
+check(australianise('Builders specialize in Canberra homes.') === 'Builders specialise in Canberra homes.', 'specialize is rewritten to Australian spelling');
+check(choosePicture(CATALOG, 'politics.webp', { topic: 'politics', sad: false, usedToday: new Set(), usedRecently: new Set(), storyText: 'A calm harbour note about trade.', exists: () => true }).file === 'spare.webp', 'a picture whose theme is absent gives way to a picture whose theme is in the story');
+check(choosePicture(CATALOG, 'politics.webp', { topic: 'politics', sad: false, usedToday: new Set(), usedRecently: new Set(), storyText: 'A harbour note with no picture theme.', exists: () => true }).file === 'politics.webp', 'a picture whose theme is absent stays if no better picture fits');
 check(!fitsTopic({ title: 'Molly Picklum claims surfing crown', body: 'She won at Pipeline.', topics: ['politics'] }, 'politics'), 'a sport story is not treated as politics');
 check(fitsTopic({ title: 'Canberra minister sets a housing plan', body: 'The government named 12 homes.', topics: ['politics', 'insurance'] }, 'politics'), 'a politics story on a shared feed still fits');
 
@@ -615,6 +621,35 @@ await withRoot(async root => {
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(saved.stories.length === 3 && !saved.stories.some(s => s.id === 'markets'), 'one bad story out of four still saves the other three');
   check(saved.stories.every(s => s.title && s.summary && s.why), 'the three saved stories keep their short parts');
+});
+
+await withRoot(async root => {
+  await run(root, [pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  const bad = lensReply('markets');
+  bad.spotlight = { ...bad.spotlight, fits: '' };
+  const script = [];
+  for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
+  script.push(bad, lensReply('markets'), { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const markets = saved.stories.find(story => story.id === 'markets');
+  check(Boolean(markets?.spotlight?.fits) && Boolean(markets?.frameworks?.prism), 'a lens reply with no spotlight fit is asked again and can then save');
+});
+
+await withRoot(async root => {
+  const longArticle = ARTICLE + ' ' + Array.from({ length: 40 }, () => 'The Canberra housing plan still names 12 homes and the minister said builders had already signed the first contracts.').join(' ');
+  const pages = Object.fromEntries(Object.values(LINKS).map(link => [link, { status: 200, body: articleHtml(longArticle) }]));
+  const shortLong = { paragraphs: [{ heading: 'Canberra', text: 'The minister in Canberra said 12 homes would be finished this year after builders signed the first contracts.' }] };
+  const fullLong = { paragraphs: [{ heading: 'Canberra', text: ('The minister in Canberra said on Tuesday that 12 homes would be finished this year. ' + 'Builders had already signed the first contracts, and renters in Canberra were still waiting for a clearer timetable. ').repeat(12) }] };
+  const script = [pickReply(), shortReply(), { claims: [] }];
+  for (const id of TOPICS) script.push(shortLong, shortLong, fullLong, { claims: [] });
+  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  await run(root, script, { fetch: { pages } });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories.every(story => story.long && story.long.words >= 300), 'a short long read is rewritten when the sources can fill 300 words');
 });
 
 if (failures.length) {

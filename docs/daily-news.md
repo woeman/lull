@@ -25,7 +25,7 @@ The day is written in stages, and each finished stage is saved before the next G
 
 1. One call chooses the stories. One call writes the short part of every story still missing: title, summary, why, picture, source and link. Each story gets at most 6,000 characters of source text and at most 12 fitting pictures. If a draft fails a check, only the failed stories are rewritten. A fact check follows, and each claim names its topic. A claim blocks only that story, which then gets one rewrite and a second check. The day file is saved even if the long reads and lenses are still missing.
 2. The long read is written for each story, lead first, and the file is saved after each one.
-3. The eight lenses are written in one call per story, and the file is saved after each one.
+3. The eight lenses are written in one call per story, and the file is saved after each one. If that reply fails a check, the same story is asked once more.
 
 A story with no long read or no lenses is still valid. Home shows the short story and leaves out the full-story button and the lenses button until those parts exist.
 
@@ -57,7 +57,9 @@ Voice: a witty magazine columnist talking to a smart friend. Dry humour, vivid v
 
 Joke about systems, jargon, money and absurd situations. Never joke about victims, a person's looks, or any group of people, and take no side in politics. If the story involves deaths, injuries or people losing their homes, drop the humour and write plainly and warmly. No "buckle up", "in a world where", "only time will tell", "game changer", rhetorical questions one after another, or exclamation marks.
 
-Make it in two steps: write it, then one strict edit that cuts dull or clichéd lines and anything the sources do not support. Then fact-check. If the long read fails, or has not been written yet, save the story without `long`.
+Make it in two steps: write it, then one strict edit that cuts dull or clichéd lines and anything the sources do not support. If the edit cuts a full draft under 300 words, keep the draft when the draft still passes. If the sources can fill 300 words and the read is still short, ask for a fuller one, and ask once more if it is still short. Then fact-check. If the long read fails, or has not been written yet, save the story without `long`.
+
+If the source says an approval happened last week, the summary must say last week.
 
 ## Pictures
 

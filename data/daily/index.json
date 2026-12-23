@@ -1,16 +1,3 @@
 {
-  "days": [
-    {
-      "dateISO": "2026-12-23",
-      "title": "Harvard economist Jason Furman discusses AI impact on 2026 work",
-      "topic": "tech",
-      "source": "Guardian technology",
-      "topics": [
-        "tech",
-        "insurance",
-        "markets",
-        "politics"
-      ]
-    }
-  ]
+  "days": []
 }
