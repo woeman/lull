@@ -1218,6 +1218,83 @@ await withRoot(async root => {
   check(result.status === 'saved' || result.status === 'partial', 'an old day file still saves on a later run');
 });
 
+await withRoot(async root => {
+  await savedDay(root);
+  const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  for (const story of before.stories) {
+    delete story.frameworks;
+    delete story.spotlight;
+  }
+  const tech = before.stories.find(story => story.id === 'tech');
+  tech.long.paragraphs[0].text += ' Anthropic recently found the same fault.';
+  before.complete = false;
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(before, null, 2));
+  const techArticle = ARTICLE + ' Metr found a fault in the Canberra housing software.';
+  const script = [];
+  for (const id of TOPICS) script.push(...lensSteps(id));
+  script.push({ text: '', date: '', source: '', link: '' });
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: true,
+    fetchImpl: mockFetch({ pages: { [LINKS.tech]: { status: 200, body: articleHtml(techArticle) } } })
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const good = ['markets', 'politics', 'insurance'].map(id => saved.stories.find(story => story.id === id));
+  check(good.every(story => story?.frameworks?.prism && story?.frameworks?.spectrum), 'one failing old story still saves the good lenses on the other three');
+  check(saved.stories.find(story => story.id === 'tech').long.paragraphs[0].text.includes('Anthropic recently found the same fault.'), 'a failed old story keeps its last saved long read');
+  check(checkLong(saved.stories.find(story => story.id === 'tech').long, { summary: saved.stories.find(story => story.id === 'tech').summary, sourceText: techArticle }).includes('long read names the wrong finder'), 'the finder fact check still fails the old tech long read');
+});
+
+await withPictureRoot(async root => {
+  const day = await savedDay(root);
+  const markets = day.stories.find(story => story.id === 'markets');
+  const politics = day.stories.find(story => story.id === 'politics');
+  politics.title = markets.title;
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(day, null, 2));
+  let draws = 0;
+  await run(root, [{ text: '', date: '', source: '', link: '' }], {
+    imageKey: 'test-image',
+    look: async () => LOOK_OK,
+    drawImage: async () => {
+      draws++;
+      return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+    }
+  });
+  check(draws > 0, 'the picture stage still runs after a failed save');
+});
+
+await withRoot(async root => {
+  await savedDay(root);
+  const day = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  for (const story of day.stories) {
+    delete story.frameworks;
+    delete story.spotlight;
+  }
+  const markets = day.stories.find(story => story.id === 'markets');
+  day.stories.find(story => story.id === 'politics').title = markets.title;
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(day, null, 2));
+  let paidCalls = 0;
+  const notes = [];
+  const lensGemini = {
+    generate: async prompt => {
+      paidCalls++;
+      if (/Check these lens readings/.test(String(prompt))) return { claims: [] };
+      return lensReply('markets');
+    },
+    calls: () => paidCalls,
+    tokens: () => ({ in: 10, out: 20, total: 30 })
+  };
+  const result = await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: { log() {}, error(line) { notes.push(String(line)); } },
+    fetchImpl: mockFetch(), gemini: mockGemini([{ text: '', date: '', source: '', link: '' }]),
+    lensGemini, feeds, catalog: CATALOG, skipMarkets: true, imageKey: 'paid-key', apiKey: 'free-key'
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(paidCalls > 0, 'the paid lens run makes paid calls');
+  check(saved.stories.every(story => !story.frameworks), 'paid calls that save nothing leave the day without lenses');
+  check(result.status === 'lens-unsaved', 'paid calls with nothing saved finish red');
+  check(notes.includes('Paid lens calls were made and no lens was saved.'), 'paid calls with nothing saved say why in one line');
+});
+
 function runStarter(cwd, env, timeoutMs = 20000) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ['tools/run-daily-news.mjs'], {

@@ -1546,41 +1546,102 @@ export async function runDailyNews(opts = {}) {
     return day;
   };
 
+  const copyJson = value => value == null ? value : JSON.parse(JSON.stringify(value));
+  const sameJson = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  let lastSavedDay = existing?.stories ? copyJson(existing) : null;
+  const keptLogged = new Set();
+  const storyIdOf = error => TOPICS.map(topic => topic.id).find(id => error === id || error.startsWith(id + ':') || error.startsWith(id + ' ')) || '';
+  const savedStoryOf = id => lastSavedDay?.stories?.find(story => story.id === id) || null;
+  const storyMatchesSaved = (story, prev) => prev && sameJson(
+    { title: story.title, summary: story.summary, why: story.why, source: story.source, link: story.link, art: story.art, long: story.long, frameworks: story.frameworks, spotlight: story.spotlight },
+    { title: prev.title, summary: prev.summary, why: prev.why, source: prev.source, link: prev.link, art: prev.art, long: prev.long, frameworks: prev.frameworks, spotlight: prev.spotlight }
+  );
+  const restoreSavedStory = (story, prev) => {
+    const rank = story.rank;
+    for (const key of Object.keys(story)) delete story[key];
+    Object.assign(story, copyJson(prev));
+    if (rank) story.rank = rank;
+  };
   const persist = async () => {
-    const day = buildDay();
-    if (!day) return null;
-    let words = quickReadWords(day, markets);
-    while (words > QUICK_READ_LIMIT && day.stories.length > 1) {
-      const dropped = day.stories.pop();
-      log.error('Quick read was ' + words + ' words. Dropped ' + dropped.id + ' to stay under 350.');
-      day.stories[0].lead = true;
-      const next = day.stories[0];
-      day.title = next.title;
-      day.summary = next.summary;
-      day.reason = next.why;
-      day.takeaway = next.why;
-      day.source = next.source;
-      day.link = next.link;
-      day.topic = next.topic;
-      if (next.frameworks) day.frameworks = next.frameworks;
-      else delete day.frameworks;
-      words = quickReadWords(day, markets);
-    }
-    if (words > QUICK_READ_LIMIT) {
-      log.error('Quick read is still over 350 words. Not saving that day file.');
-      return null;
-    }
     const files = new Set(catalog.map(p => p.file));
-    for (const story of day.stories) {
-      const file = String(story.art?.file || '').replace(/^.*\//, '');
-      if (/^\d{4}-\d{2}-\d{2}-(markets|politics|tech|insurance)\.webp$/.test(file)) files.add(file);
+    const checkedDay = () => {
+      const day = buildDay();
+      if (!day) return { day: null, errors: ['day file is missing'] };
+      let words = quickReadWords(day, markets);
+      while (words > QUICK_READ_LIMIT && day.stories.length > 1) {
+        const dropped = day.stories.pop();
+        log.error('Quick read was ' + words + ' words. Dropped ' + dropped.id + ' to stay under 350.');
+        day.stories[0].lead = true;
+        const next = day.stories[0];
+        day.title = next.title;
+        day.summary = next.summary;
+        day.reason = next.why;
+        day.takeaway = next.why;
+        day.source = next.source;
+        day.link = next.link;
+        day.topic = next.topic;
+        if (next.frameworks) day.frameworks = next.frameworks;
+        else delete day.frameworks;
+        words = quickReadWords(day, markets);
+      }
+      if (words > QUICK_READ_LIMIT) {
+        log.error('Quick read is still over 350 words. Not saving that day file.');
+        return { day: null, errors: ['quick read is still over 350 words'] };
+      }
+      for (const story of day.stories) {
+        const file = String(story.art?.file || '').replace(/^.*\//, '');
+        if (/^\d{4}-\d{2}-\d{2}-(markets|politics|tech|insurance)\.webp$/.test(file)) files.add(file);
+      }
+      return { day, errors: checkDay(day, { catalog, files, sources, markets }) };
+    };
+
+    let { day, errors: dayErrors } = checkedDay();
+    if (!day) return null;
+    for (let attempt = 0; dayErrors.length && attempt < 8; attempt++) {
+      let changed = false;
+      const byStory = new Map();
+      for (const error of dayErrors) {
+        const id = storyIdOf(error);
+        if (!id) continue;
+        if (!byStory.has(id)) byStory.set(id, []);
+        byStory.get(id).push(error);
+      }
+      for (const [id, reasons] of byStory) {
+        const story = savedStories.find(item => item.id === id);
+        const prev = savedStoryOf(id);
+        if (!story) continue;
+        if (!prev) {
+          log.error(id + ' was left out. ' + reasons.join('; '));
+          const indexAt = savedStories.findIndex(item => item.id === id);
+          if (indexAt >= 0) savedStories.splice(indexAt, 1);
+          changed = true;
+          continue;
+        }
+        if (!keptLogged.has(id)) {
+          log.error(id + ' kept its last saved version. ' + reasons.join('; '));
+          keptLogged.add(id);
+        }
+        if (!storyMatchesSaved(story, prev)) {
+          restoreSavedStory(story, prev);
+          changed = true;
+        }
+      }
+      if (!changed) break;
+      ({ day, errors: dayErrors } = checkedDay());
+      if (!day) return null;
     }
-    const dayErrors = checkDay(day, { catalog, files, sources, markets });
-    if (dayErrors.length) {
+    const keptOnly = dayErrors.length > 0 && dayErrors.every(error => {
+      const id = storyIdOf(error);
+      const story = day.stories.find(item => item.id === id);
+      const prev = savedStoryOf(id);
+      return Boolean(id && story && storyMatchesSaved(story, prev));
+    });
+    if (dayErrors.length && !keptOnly) {
       log.error('Day file failed checks: ' + dayErrors.join('; '));
       return null;
     }
     await saveStory(root, dateISO, day, index);
+    lastSavedDay = copyJson(day);
     log.log('Saved daily stories: ' + day.stories.map(s => s.id).join(', ') + ' (' + dateISO + '). Missing: ' + (day.missing.join(', ') || 'none') + '.');
     return day;
   };
@@ -1939,6 +2000,9 @@ export async function runDailyNews(opts = {}) {
   }
 
   const lensCount = paidLenses ? await loadLensCount(root, dateISO) : { path: '', dateISO, count: 0 };
+  const paidAtStart = lensCount.count;
+  const lensesOn = dayFile => (dayFile?.stories || []).reduce((n, story) => n + FRAMEWORKS.filter(lens => story.frameworks?.[lens.id]).length, 0);
+  const lensesAtStart = lensesOn(existing);
   let lensLimit = false;
   const lensCallsLeft = () => paidLenses ? MAX_PAID_LENS_CALLS - lensCount.count : callsLeft();
   const lensGenerate = async (prompt, schema) => {
@@ -2195,12 +2259,34 @@ export async function runDailyNews(opts = {}) {
   const lensLine = paidLenses
     ? ' Paid lens calls: ' + lensCount.count + ' of ' + MAX_PAID_LENS_CALLS + '. Paid tokens: ' + paidTokens.total + ' (' + paidTokens.in + ' in, ' + paidTokens.out + ' out).'
     : '';
-  if (!day) {
+  let pictured = day;
+  if (day) pictured = await drawPictures(day);
+  else {
     log.error('No story file saved.');
-    log.log(callLine + lensLine);
-    return { status: markets?.items?.length ? 'markets-only' : (quota ? 'quota' : 'check-failed'), dateISO, markets, calls: gemini.calls?.() || 0 };
+    let pictureDay = null;
+    let pictureDate = dateISO;
+    try { pictureDay = JSON.parse(await readFile(path, 'utf8')); } catch {}
+    if (!pictureDay?.stories?.length) {
+      const newest = await newestSavedDay(root, dateISO);
+      if (newest) {
+        pictureDate = newest.dateISO;
+        pictureDay = newest.day;
+      }
+    }
+    if (pictureDay?.stories?.length) pictured = await drawPictures(pictureDay, pictureDate);
   }
-  const pictured = await drawPictures(day);
+  let savedAfter = null;
+  try { savedAfter = JSON.parse(await readFile(path, 'utf8')); } catch {}
+  if (paidLenses && lensCount.count > paidAtStart && lensesOn(savedAfter) <= lensesAtStart) {
+    log.error('Paid lens calls were made and no lens was saved.');
+    log.log(callLine + lensLine);
+    return { status: 'lens-unsaved', dateISO, story: pictured || savedAfter, markets, calls: gemini.calls?.() || 0, lensCalls: lensCount.count };
+  }
+  if (!day) {
+    log.log(callLine + lensLine);
+    const hadStories = Boolean(existing?.stories?.length);
+    return { status: hadStories ? 'check-failed' : (markets?.items?.length ? 'markets-only' : (quota ? 'quota' : 'check-failed')), dateISO, markets, calls: gemini.calls?.() || 0 };
+  }
   log.log(callLine + lensLine + ' Complete: ' + pictured.complete + '.');
   return { status: pictured.complete ? 'saved' : 'partial', dateISO, story: pictured, markets, calls: gemini.calls?.() || 0, quota, lensCalls: lensCount.count };
 }
