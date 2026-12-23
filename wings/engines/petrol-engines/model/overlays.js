@@ -38,6 +38,14 @@ function buildDial({ id, title, subtitle, ticks, dangerStartDeg, initialDeg }) {
     );
   }
 
+  // Draw needle behind numerals so dial numbers always stay crisp even right under the pointer
+  const needleGroup = svgEl('g', { transform: `rotate(${initialDeg} 100 104)` });
+  needleGroup.append(
+    svgEl('polygon', { points: '97.8,112 100,40 102.2,112', fill: '#e8c987' }),
+    svgEl('circle', { cx: 100, cy: 104, r: 7.5, fill: '#d4af6a', stroke: '#0b1324', 'stroke-width': 2 })
+  );
+  svg.append(needleGroup);
+
   for (const tk of ticks) {
     const rad = ((tk.deg - 90) * Math.PI) / 180;
     const rOut = 74;
@@ -51,12 +59,15 @@ function buildDial({ id, title, subtitle, ticks, dangerStartDeg, initialDeg }) {
       'stroke-width': tk.major ? 1.8 : 1
     }));
     if (tk.label != null) {
-      const rTxt = 50;
+      const rTxt = 49;
       const t = svgEl('text', {
         x: (100 + rTxt * Math.cos(rad)).toFixed(1),
         y: (104 + rTxt * Math.sin(rad) + 4).toFixed(1),
         'text-anchor': 'middle',
         fill: tk.danger ? '#e38774' : '#f0ece1',
+        stroke: 'rgba(11,19,36,0.92)',
+        'stroke-width': '3.5',
+        'paint-order': 'stroke',
         'font-size': '11.5',
         'font-family': 'JetBrains Mono, ui-monospace, monospace'
       });
@@ -64,14 +75,6 @@ function buildDial({ id, title, subtitle, ticks, dangerStartDeg, initialDeg }) {
       svg.append(t);
     }
   }
-
-  // Needle group pivoting cleanly around (100, 104)
-  const needleGroup = svgEl('g', { transform: `rotate(${initialDeg} 100 104)` });
-  needleGroup.append(
-    svgEl('polygon', { points: '97.8,112 100,36 102.2,112', fill: '#e8c987' }),
-    svgEl('circle', { cx: 100, cy: 104, r: 7.5, fill: '#d4af6a', stroke: '#0b1324', 'stroke-width': 2 })
-  );
-  svg.append(needleGroup);
 
   const readout = svgEl('text', {
     x: 100,
@@ -177,8 +180,8 @@ export function createViewOverlays(container) {
       '<i class="wheels" style="width:20%"></i>' +
     '</div>' +
     '<div class="eng-energy-keys">' +
-      '<span><b class="dot heat"></b><strong>~80–85%</strong> waste heat &amp; losses (exhaust, radiator, driveline — ~256 MJ)</span>' +
-      '<span><b class="dot wheels"></b><strong>~15–20%</strong> reaches the wheels (~64 MJ)</span>' +
+      '<span><b class="dot heat"></b><strong>~80–85%</strong> waste heat &amp; losses <span class="eng-energy-detail">(exhaust, radiator, driveline) </span>(~256&nbsp;MJ)</span>' +
+      '<span><b class="dot wheels"></b><strong>~15–20%</strong> reaches the wheels (~64&nbsp;MJ)</span>' +
     '</div>';
   layer.append(energy);
 

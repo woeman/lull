@@ -27,7 +27,7 @@ export const VIEWS = {
   },
   starter: {
     label: 'Starter',
-    yaw: -2.72, pitch: 0.14, distance: 3.9, target: [-2.18, -1.06, -0.78],
+    yaw: -2.62, pitch: 0.14, distance: 3.75, target: [-1.96, -1.04, -0.78],
     cutOpen: false, highlight: ['starter', 'flywheel'], loop: null, slow: true,
     starterCrank: true
   },
@@ -264,7 +264,8 @@ export async function mountEngine(container, options = {}) {
     powerPreference: 'high-performance',
     preserveDrawingBuffer: Boolean(options.preserveDrawingBuffer)
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const isCompact = window.innerWidth <= 640;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompact ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.16;
@@ -295,7 +296,6 @@ export async function mountEngine(container, options = {}) {
   const keyLight = new THREE.DirectionalLight(0xfff4e2, 2.35);
   keyLight.position.set(5.5, 9.5, 7.2);
   keyLight.castShadow = true;
-  const isCompact = window.innerWidth <= 640;
   keyLight.shadow.mapSize.set(isCompact ? 1024 : 2048, isCompact ? 1024 : 2048);
   keyLight.shadow.camera.near = 1.5;
   keyLight.shadow.camera.far = 28;
@@ -393,7 +393,7 @@ export async function mountEngine(container, options = {}) {
     const w = container.clientWidth || 800;
     const h = container.clientHeight || 500;
     const aspect = w / Math.max(1, h);
-    return aspect < 1.18 ? 1.24 / Math.max(0.66, aspect) : 1.0;
+    return aspect < 1.56 ? Math.min(1.84, Math.max(1.0, 1.62 / Math.max(0.75, aspect))) : 1.0;
   }
 
   function applyCutawayVisibility() {

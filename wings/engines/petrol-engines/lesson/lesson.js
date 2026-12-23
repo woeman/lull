@@ -22,8 +22,10 @@ const els = {
   hudViewName: $('hud-view-name'),
   hudTelemetry: $('hud-telemetry'),
   hudStroke: $('hud-stroke'),
+  hudSlow: $('hud-slow'),
   hudRpm: $('hud-rpm'),
   tapHint: $('tap-hint'),
+  brandTop: $('brand-top'),
   partSheet: $('part-sheet'),
   partName: $('part-name'),
   partSentence: $('part-sentence'),
@@ -45,10 +47,14 @@ const els = {
   btnResume: $('btn-resume'),
   btnRestart: $('btn-restart'),
   heroToc: $('hero-toc'),
+  heroTocExtra: $('hero-toc-extra'),
   chaptersRoot: $('chapters-root'),
   casesSection: $('cases-section'),
+  casesHeading: $('cases-heading'),
+  casesProgressPill: $('cases-progress-pill'),
   casesRoot: $('cases-root'),
   useSection: $('use-section'),
+  useIntro: $('use-intro'),
   useFilters: $('use-filters'),
   useRoot: $('use-root'),
   btnTop: $('btn-top')
@@ -120,22 +126,26 @@ let paragraphEls = [];
 let sectionTargets = [];
 let activeUseFilter = 'all';
 
+let hasInteractedEngine = false;
 function updateTapHint(viewName) {
-  els.tapHint.hidden = Boolean(currentPart) || OVERLAY_VIEWS.has(viewName);
+  els.tapHint.hidden = hasInteractedEngine || Boolean(currentPart) || OVERLAY_VIEWS.has(viewName);
 }
 
 function syncEngineUI(st) {
   if (!st) return;
   currentView = st.view || currentView;
+  const isSlow = Boolean(st.playing && st.slowMotion);
   els.btnPlay.setAttribute('aria-pressed', String(st.playing && !st.slowMotion));
   els.btnPause.setAttribute('aria-pressed', String(!st.playing));
-  els.btnSlow.setAttribute('aria-pressed', String(st.playing && st.slowMotion));
-  els.btnSlowM.setAttribute('aria-pressed', String(st.playing && st.slowMotion));
+  els.btnSlow.setAttribute('aria-pressed', String(isSlow));
+  els.btnSlowM.setAttribute('aria-pressed', String(isSlow));
   els.btnCut.setAttribute('aria-pressed', String(st.cutOpen));
+  els.btnMore.classList.toggle('has-slow', isSlow);
   els.speedSlider.value = String(st.rpm);
   els.speedOut.textContent = st.rpm + ' RPM';
   els.hudViewName.textContent = viewLabel(st.view);
   if (st.stroke) els.hudStroke.textContent = st.stroke.name;
+  els.hudSlow.hidden = !isSlow;
   els.hudRpm.textContent = st.rpm + ' RPM';
   els.stageArea.classList.toggle('is-dashboard', st.view === 'dashboard');
   updateTapHint(st.view);
@@ -143,6 +153,8 @@ function syncEngineUI(st) {
 
 function showPart(part) {
   currentPart = part;
+  if (part) hasInteractedEngine = true;
+  els.stageArea.classList.toggle('has-part-sheet', Boolean(part));
   if (!part) {
     els.partSheet.hidden = true;
     updateTapHint(currentView);
@@ -190,6 +202,14 @@ const cases = Array.isArray(story.cases) ? story.cases : [];
 const useItems = Array.isArray(story.use) ? story.use : [];
 
 // 1. Render Top Nav & Hero TOC
+function jumpToSection(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  smoothScrollTo(target, 'top');
+  const firstP = target.querySelector('.story-p');
+  if (firstP) setActiveParagraph(firstP, { forceView: true });
+}
+
 function addNavPill(id, shortLabel, fullTitle) {
   const a = document.createElement('a');
   a.className = 'nav-pill';
@@ -200,8 +220,7 @@ function addNavPill(id, shortLabel, fullTitle) {
   a.append(document.createTextNode(shortLabel));
   a.addEventListener('click', e => {
     e.preventDefault();
-    const target = document.getElementById(id);
-    if (target) smoothScrollTo(target, 'top');
+    jumpToSection(id);
   });
   els.chapterNav.append(a);
   return a;
@@ -222,8 +241,7 @@ chapters.forEach((ch, idx) => {
   a.append(num, titleSpan);
   a.addEventListener('click', e => {
     e.preventDefault();
-    const target = document.getElementById(secId);
-    if (target) smoothScrollTo(target, 'top');
+    jumpToSection(secId);
   });
   li.append(a);
   els.heroToc.append(li);
@@ -234,6 +252,23 @@ if (cases.length) {
 }
 if (useItems.length) {
   addNavPill('use-section', 'Use it', `Use it (${useItems.length})`);
+}
+if (cases.length || useItems.length) {
+  els.heroTocExtra.hidden = false;
+  if (cases.length) {
+    const a = document.createElement('a');
+    a.href = '#cases-section';
+    a.innerHTML = '<strong>Cases</strong><span>' + cases.length + ' to solve</span>';
+    a.addEventListener('click', e => { e.preventDefault(); smoothScrollTo(els.casesSection, 'top'); });
+    els.heroTocExtra.append(a);
+  }
+  if (useItems.length) {
+    const a = document.createElement('a');
+    a.href = '#use-section';
+    a.innerHTML = '<strong>Use it</strong><span>' + useItems.length + ' signs</span>';
+    a.addEventListener('click', e => { e.preventDefault(); smoothScrollTo(els.useSection, 'top'); });
+    els.heroTocExtra.append(a);
+  }
 }
 
 // 2. Render Chapters & Paragraphs
@@ -310,10 +345,19 @@ chapters.forEach((ch, cIdx) => {
 });
 
 // 3. Render Cases (opening, 6 checks in any order, 4 causes, explanation)
+function updateCasesProgress() {
+  if (!cases.length) return;
+  const solvedCount = cases.filter((c, i) => saved.cases[c.id || ('case-' + (i + 1))]?.solved).length;
+  els.casesProgressPill.textContent = `${solvedCount} of ${cases.length} solved`;
+  els.casesProgressPill.classList.toggle('all-solved', solvedCount === cases.length);
+}
+
 if (cases.length) {
   els.casesSection.hidden = false;
   els.casesSection.dataset.sectionLabel = 'Cases';
+  els.casesHeading.textContent = cases.length === 1 ? 'A case to solve' : `${cases.length} cases`;
   sectionTargets.push(els.casesSection);
+  updateCasesProgress();
 
   cases.forEach((cData, cIdx) => {
     const caseId = cData.id || ('case-' + (cIdx + 1));
@@ -487,6 +531,15 @@ if (cases.length) {
           badge.hidden = false;
           explainBox.hidden = false;
           revealBtn.hidden = true;
+          updateCasesProgress();
+          // Gently bring the newly unlocked explanation into view if it fell below the fold
+          requestAnimationFrame(() => {
+            const er = explainBox.getBoundingClientRect();
+            if (er.bottom > window.innerHeight - 16) {
+              const delta = Math.min(er.bottom - window.innerHeight + 32, er.top - (window.innerWidth < 960 ? 340 : 80));
+              if (delta > 0) window.scrollBy({ top: delta, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+            }
+          });
         } else if (!state.solved && explainBox.hidden) {
           revealBtn.hidden = false;
         }
@@ -507,6 +560,7 @@ if (cases.length) {
 if (useItems.length) {
   els.useSection.hidden = false;
   els.useSection.dataset.sectionLabel = 'Use it';
+  els.useIntro.textContent = `${useItems.length} real-world signs, what they mean, whether to keep driving or stop, and what to tell a mechanic.`;
   sectionTargets.push(els.useSection);
 
   const counts = { all: useItems.length, 'stop now': 0, 'stop soon': 0, 'keep driving': 0 };
@@ -585,10 +639,10 @@ if (useItems.length) {
 // ---------- Remembered Place Banner ----------
 function showResumeBannerIfNeeded() {
   if (saved.sectionId === 'cases-section' && cases.length) {
-    els.resumeLabel.textContent = 'Three cases';
+    els.resumeLabel.textContent = `${cases.length} cases`;
     els.resumeBanner.hidden = false;
   } else if (saved.sectionId === 'use-section' && useItems.length) {
-    els.resumeLabel.textContent = 'Use it · Ten signs';
+    els.resumeLabel.textContent = `Use it · ${useItems.length} signs`;
     els.resumeBanner.hidden = false;
   } else if (saved.pIndex > 0 && paragraphEls[saved.pIndex]) {
     const meta = chapterMetaByPIndex[saved.pIndex];
@@ -634,11 +688,17 @@ function scheduleSave() {
 
 function setActiveParagraph(pEl, { forceView = false } = {}) {
   if (activeParagraphEl === pEl && !forceView) return;
-  if (activeParagraphEl) activeParagraphEl.classList.remove('is-active');
+  if (activeParagraphEl) {
+    activeParagraphEl.classList.remove('is-active');
+    const oldTag = activeParagraphEl.querySelector('.p-view-tag');
+    if (oldTag && activeParagraphEl.dataset.view) oldTag.textContent = viewLabel(activeParagraphEl.dataset.view);
+  }
   activeParagraphEl = pEl;
   if (!pEl) return;
 
   pEl.classList.add('is-active');
+  const tag = pEl.querySelector('.p-view-tag');
+  if (tag && pEl.dataset.view) tag.textContent = 'Showing · ' + viewLabel(pEl.dataset.view);
   const pIdx = Number(pEl.dataset.pIndex);
   if (Number.isInteger(pIdx)) {
     saved.pIndex = pIdx;
@@ -674,6 +734,7 @@ function updateNavHighlight(activeSectionId) {
   }
 }
 
+let enteredUseSection = false;
 let scrollRaf = 0;
 function evaluateScroll() {
   scrollRaf = 0;
@@ -697,14 +758,14 @@ function evaluateScroll() {
   if (activeSec) {
     updateNavHighlight(activeSec.id);
     if (activeSec.id === 'cases-section') {
+      enteredUseSection = false;
       els.placeReadout.textContent = 'Cases';
       if (saved.sectionId !== 'cases-section') {
         saved.sectionId = 'cases-section';
         scheduleSave();
       }
       if (activeParagraphEl) {
-        activeParagraphEl.classList.remove('is-active');
-        activeParagraphEl = null;
+        setActiveParagraph(null);
       }
       return;
     }
@@ -715,15 +776,24 @@ function evaluateScroll() {
         scheduleSave();
       }
       if (activeParagraphEl) {
-        activeParagraphEl.classList.remove('is-active');
-        activeParagraphEl = null;
+        setActiveParagraph(null);
+      }
+      // Return engine gently from any zoomed case check back to calm full cutaway
+      if (!enteredUseSection) {
+        enteredUseSection = true;
+        if (currentView !== 'cut-open') {
+          lastAutoView = 'cut-open';
+          triggerView('cut-open');
+        }
       }
       return;
     }
   } else {
+    enteredUseSection = false;
     updateNavHighlight(null);
     els.placeReadout.textContent = `${Math.round(pct * 100)}%`;
   }
+  enteredUseSection = false;
 
   // Find the paragraph spanning focalY (or closest within reading band)
   let bestP = null;
@@ -781,6 +851,26 @@ els.btnSync.addEventListener('click', () => {
 
 els.btnTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+});
+els.brandTop.addEventListener('click', e => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+});
+els.viewport.addEventListener('pointerdown', () => {
+  if (!hasInteractedEngine) {
+    hasInteractedEngine = true;
+    els.tapHint.hidden = true;
+  }
+});
+window.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (currentPart) {
+    engine.selectPart(null);
+  } else if (els.engineControls.classList.contains('is-expanded')) {
+    els.engineControls.classList.remove('is-expanded');
+    els.btnMore.setAttribute('aria-expanded', 'false');
+    els.btnMore.textContent = 'More';
+  }
 });
 
 // Support optional ?view=<name> query parameter for direct debugging/screenshots

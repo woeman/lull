@@ -372,13 +372,31 @@ a:hover { color: #fff1cc; }
   font: 500 11.5px/1 var(--mono);
   color: var(--gold-2);
 }
+.hud-cyl-lbl {
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--peri);
+}
 .hud-stroke {
   color: var(--text-2);
   font-family: var(--sans);
   font-weight: 500;
 }
+.hud-slow {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(212, 175, 106, 0.22);
+  border: 1px solid rgba(212, 175, 106, 0.5);
+  color: var(--gold-2);
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 
+/* On desktop, keys-line below the controls dock already explains drag/orbit/tap cleanly */
 .tap-hint {
+  display: none;
   position: absolute;
   left: 12px;
   bottom: 12px;
@@ -508,6 +526,10 @@ a:hover { color: #fff1cc; }
 .c-switch[aria-pressed="true"] .track i { transform: translateX(13px); background: var(--on-gold); }
 
 .c-more-btn, .mobile-only { display: none; }
+.c-more-btn.has-slow {
+  border-color: rgba(212, 175, 106, 0.72);
+  color: var(--gold-2);
+}
 
 .ctrl-drawer {
   display: flex;
@@ -573,6 +595,10 @@ a:hover { color: #fff1cc; }
   align-items: center;
   padding: 12px;
   z-index: 4;
+  transition: opacity 0.18s ease;
+}
+.engine-stage-area.has-part-sheet .eng-overlays {
+  opacity: 0.08;
 }
 .eng-dash {
   margin: auto 0 2px;
@@ -795,26 +821,26 @@ a:hover { color: #fff1cc; }
 }
 .r-btn-primary:hover { background: var(--gold-2); color: var(--on-gold); }
 
-/* Hero Table of Contents */
+/* Hero Table of Contents — clean single-column editorial list + 2-up Cases & Use-it row */
 .hero-toc {
   margin: 22px 0 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 .hero-toc a {
   display: flex;
   align-items: baseline;
-  gap: 9px;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
+  gap: 12px;
+  padding: 9px 14px;
+  border: 1px solid rgba(36, 52, 86, 0.85);
   border-radius: 11px;
-  background: rgba(20, 31, 56, 0.55);
+  background: rgba(20, 31, 56, 0.5);
   text-decoration: none;
   color: var(--text-2);
-  font: 500 13.5px/1.3 var(--sans);
+  font: 500 14.5px/1.3 var(--sans);
   transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 .hero-toc a:hover {
@@ -823,9 +849,37 @@ a:hover { color: #fff1cc; }
   color: var(--ivory);
 }
 .hero-toc .toc-num {
-  font: 500 11.5px/1 var(--mono);
+  font: 500 12px/1 var(--mono);
   color: var(--gold);
   flex: none;
+}
+.hero-toc-extra {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.hero-toc-extra a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(212, 175, 106, 0.34);
+  border-radius: 11px;
+  background: rgba(26, 39, 69, 0.58);
+  text-decoration: none;
+  color: var(--ivory);
+  font: 500 14px/1.2 var(--sans);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.hero-toc-extra a:hover {
+  border-color: var(--gold);
+  background: rgba(33, 50, 87, 0.85);
+}
+.hero-toc-extra span {
+  font: 500 11.5px/1 var(--mono);
+  color: var(--gold-2);
 }
 
 /* ---------- Chapters & Reading Paragraphs ---------- */
@@ -860,11 +914,11 @@ a:hover { color: #fff1cc; }
   position: relative;
   margin: 0 0 22px;
   padding: 12px 16px 12px 20px;
-  border-left: 2px solid rgba(52, 71, 110, 0.45);
+  border-left: 2px solid rgba(52, 71, 110, 0.42);
   border-radius: 0 12px 12px 0;
   background: transparent;
   font: 400 18.5px/1.74 var(--reading);
-  color: #c5cedb;
+  color: #b5c0cf;
   cursor: pointer;
   transition:
     color 0.25s ease,
@@ -878,10 +932,10 @@ a:hover { color: #fff1cc; }
   background: rgba(20, 31, 56, 0.36);
 }
 .story-p.is-active {
-  color: var(--ivory-hi);
+  color: #faf7ef;
   border-left-color: var(--gold);
-  background: linear-gradient(90deg, rgba(212, 175, 106, 0.11), rgba(20, 31, 56, 0.34) 55%, transparent);
-  box-shadow: inset 3px 0 12px -8px rgba(212, 175, 106, 0.7);
+  background: linear-gradient(90deg, rgba(212, 175, 106, 0.12), rgba(20, 31, 56, 0.38) 58%, transparent);
+  box-shadow: inset 3px 0 14px -8px rgba(212, 175, 106, 0.78);
 }
 .story-p:focus-visible {
   outline: 2px solid var(--gold-2);
@@ -923,6 +977,25 @@ a:hover { color: #fff1cc; }
 }
 .section-banner {
   margin-bottom: 26px;
+}
+.section-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cases-progress-pill {
+  font: 500 11.5px/1 var(--mono);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: rgba(20, 31, 56, 0.75);
+  color: var(--peri);
+}
+.cases-progress-pill.all-solved {
+  border-color: rgba(127, 199, 166, 0.55);
+  background: var(--good-bg);
+  color: var(--good);
 }
 .section-kicker {
   display: block;
@@ -1336,11 +1409,17 @@ a:hover { color: #fff1cc; }
 
   html { scroll-padding-top: 326px; }
 
-  .bar-inner { gap: 8px; padding: 0 10px; }
+  .bar-inner { gap: 6px; padding: 0 8px 0 12px; }
   .lull-word { font-size: 15px; letter-spacing: 0.22em; margin-right: -0.22em; }
   .lull-sep, .lull-wing { display: none; }
-  .nav-pill { min-height: 28px; padding: 0 8px; font-size: 11.5px; }
-  .place-readout { font-size: 11px; }
+  .chapter-nav {
+    flex: 1;
+    padding: 0 10px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  }
+  .nav-pill { min-height: 28px; padding: 0 9px; font-size: 11.5px; }
+  .bar-status { display: none; }
 
   .lesson-shell {
     display: block;
@@ -1369,11 +1448,12 @@ a:hover { color: #fff1cc; }
 
   .hud-top { top: 7px; left: 8px; right: 8px; }
   .hud-pill { padding: 4px 8px; border-radius: 9px; }
-  .hud-view-kicker { display: none; }
+  .hud-view-kicker, .hud-cyl-lbl { display: none; }
   .hud-view-name { font-size: 13px; }
   .hud-telemetry { font-size: 10.5px; gap: 6px; }
 
   .tap-hint {
+    display: block;
     left: 8px;
     bottom: 7px;
     padding: 3px 8px;
@@ -1424,7 +1504,7 @@ a:hover { color: #fff1cc; }
   /* Compact overlays inside sticky phone viewport */
   .eng-overlays { padding: 6px 8px; }
   .eng-dash {
-    margin: auto 0 2px;
+    margin: auto 0 6px;
     padding: 6px 8px;
     border-radius: 12px;
     max-width: 288px;
@@ -1440,6 +1520,7 @@ a:hover { color: #fff1cc; }
   .eng-energy-head span { font-size: 10px; }
   .eng-energy-bar { height: 6px; margin: 5px 0; }
   .eng-energy-keys { font-size: 10.5px; gap: 2px 10px; }
+  .eng-energy-detail { display: none; }
 
   .eng-fire-strip { padding: 4px 10px; gap: 5px; font-size: 11px; }
   .eng-fire-step { width: 20px; height: 20px; font-size: 10.5px; }
@@ -1447,17 +1528,21 @@ a:hover { color: #fff1cc; }
   /* Hide top-right telemetry during dashboard on compact phone so dials stay uncluttered */
   .engine-stage-area.is-dashboard .hud-telemetry { display: none; }
 
-  /* Reading column tuned for 390px phone */
+  /* Reading column tuned for 390px phone so Chapter 1 peeks cleanly into view */
   .reading-column {
-    padding: 24px 16px 120px;
+    padding: 16px 16px 110px;
   }
   .lesson-hero {
-    padding-bottom: 24px;
-    margin-bottom: 30px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
   }
-  .hero-title { font-size: 30px; }
-  .hero-lead { font-size: 16px; }
-  .hero-toc { grid-template-columns: 1fr; }
+  .hero-title { font-size: 28px; }
+  .hero-rule { margin: 12px 0 11px; }
+  .hero-lead { font-size: 15.5px; line-height: 1.55; }
+  .hero-toc { margin-top: 14px; gap: 5px; }
+  .hero-toc a { padding: 7px 11px; font-size: 13.5px; }
+  .hero-toc-extra { margin-top: 8px; gap: 6px; }
+  .hero-toc-extra a { padding: 8px 11px; font-size: 13px; }
 
   .chapter { margin-bottom: 46px; }
   .chapter-title { font-size: 25px; }

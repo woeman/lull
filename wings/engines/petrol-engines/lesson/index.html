@@ -14,7 +14,7 @@
 <header class="lesson-bar" id="lesson-bar">
   <div class="bar-inner">
     <div class="bar-brand">
-      <a class="lull-mark" href="../model/index.html" title="Open standalone 3D engine explorer">
+      <a class="lull-mark" href="#lesson-hero" id="brand-top" title="Back to the top of this lesson">
         <span class="lull-word">LULL</span>
         <span class="lull-sep" aria-hidden="true">·</span>
         <span class="lull-wing">Petrol engine</span>
@@ -46,7 +46,9 @@
           </div>
 
           <div class="hud-pill hud-telemetry" id="hud-telemetry">
+            <span class="hud-cyl-lbl">Cyl 1</span>
             <span class="hud-stroke" id="hud-stroke">Power</span>
+            <span class="hud-slow" id="hud-slow" hidden>Slow</span>
             <span class="hud-rpm" id="hud-rpm">750 RPM</span>
           </div>
         </div>
@@ -115,15 +117,19 @@
         </div>
 
         <ol class="hero-toc" id="hero-toc" aria-label="Chapters in this lesson"></ol>
+        <div class="hero-toc-extra" id="hero-toc-extra" hidden></div>
       </header>
 
       <div id="chapters-root"></div>
 
       <section class="cases-section" id="cases-section" aria-labelledby="cases-heading" hidden>
         <header class="section-banner">
-          <span class="section-kicker">Put it together</span>
-          <h2 id="cases-heading">Three cases</h2>
-          <p class="section-intro">Read the opening, tap the checks in any order to inspect the clues on the engine, then choose the cause that fits.</p>
+          <div class="section-banner-row">
+            <span class="section-kicker">Put it together</span>
+            <span class="cases-progress-pill" id="cases-progress-pill"></span>
+          </div>
+          <h2 id="cases-heading">Cases</h2>
+          <p class="section-intro" id="cases-intro">Read the opening, tap the checks in any order to inspect the clues on the engine, then choose the cause that fits.</p>
         </header>
         <div id="cases-root"></div>
       </section>
@@ -132,7 +138,7 @@
         <header class="section-banner">
           <span class="section-kicker">On the road</span>
           <h2 id="use-heading">Use it</h2>
-          <p class="section-intro">Ten real-world signs, what they mean, whether to keep driving or stop, and what to tell a mechanic.</p>
+          <p class="section-intro" id="use-intro">Real-world signs, what they mean, whether to keep driving or stop, and what to tell a mechanic.</p>
           <div class="use-filters" id="use-filters" role="group" aria-label="Filter signs by urgency"></div>
         </header>
         <div class="use-grid" id="use-root"></div>
