@@ -1,0 +1,419 @@
+{
+  "id": "frame",
+  "intro": "A hollow knock on a wall, hidden studs, load paths, wind bracing, timber or steel, and brick veneer with a drained cavity.",
+  "theory": ["physics-1", "physics-7", "geography-1"],
+  "live": false,
+  "lessons": [
+    {
+      "id": "frame-1",
+      "title": "Knock on the wall",
+      "steps": [
+        {
+          "heading": "A knock that sounds hollow",
+          "text": "Knock on a plasterboard wall and part of it sounds hollow. Your Home says the wall is a thin lining fixed over a hidden timber or steel frame, with open spaces between the supports.",
+          "facts": ["F1", "F2"]
+        },
+        {
+          "heading": "Studs, plates and noggings",
+          "text": "A stud is an upright timber or steel member inside the wall. RMIT University says a stud wall also has a bottom plate, a top plate, and noggings, which are short pieces between the studs.",
+          "facts": ["F3"]
+        },
+        {
+          "heading": "Studs carry weight down",
+          "text": "Common studs carry vertical loads down to the bottom plate. RMIT University says they also give a solid backing for fixing the internal lining and the outside cladding.",
+          "facts": ["F4"]
+        },
+        {
+          "heading": "A lintel carries the opening",
+          "text": "A door or window breaks the line of studs. WoodSolutions says each opening is framed with a lintel, a beam over the gap, so the load can pass around the opening.",
+          "facts": ["F7"]
+        },
+        {
+          "heading": "Older homes may hide asbestos",
+          "text": "Homes built or renovated before 1990 are likely to contain asbestos, and it cannot be identified just by looking. The national asbestos agency says asbestos was banned nationwide from 2003.",
+          "facts": ["F8"]
+        },
+        {
+          "heading": "Do not disturb suspect asbestos",
+          "text": "Breathing asbestos fibres can cause fatal lung disease. Asbestos NSW says do not sand, cut or drill anything you suspect is asbestos, and use a licensed assessor and removalist.",
+          "facts": ["F9"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What sits behind the plasterboard on a framed wall?",
+          "right": "A hidden frame with open spaces",
+          "wrong": [
+            "A solid brick wall with no frame behind it",
+            "A single sheet of steel with no lining",
+            "Loose fill with no studs inside the wall"
+          ],
+          "why": "A framed wall is lining fixed over spaced members, with cavities between them.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "What is a stud in a wall frame?",
+          "right": "An upright member that carries load",
+          "wrong": [
+            "A horizontal plate fixed along the floor",
+            "A short nogging fitted between two plates",
+            "A beam placed only above a window"
+          ],
+          "why": "Common studs are the upright members that transfer vertical loads to the bottom plate.",
+          "facts": ["F4"]
+        },
+        {
+          "ask": "What carries the load over a door opening?",
+          "right": "A lintel, which is a beam over the opening",
+          "wrong": [
+            "The plasterboard sheet above the doorway",
+            "The bottom plate, which runs through the door",
+            "The hollow cavity beside the door frame"
+          ],
+          "why": "Each opening is framed with a lintel, a beam over the gap.",
+          "facts": ["F7"]
+        },
+        {
+          "ask": "What does Asbestos NSW say about material you suspect is asbestos?",
+          "right": "Do not sand, cut or drill it",
+          "wrong": [
+            "Sand it lightly so the surface looks even",
+            "Drill a small hole to check what is inside",
+            "Wash it down before any other work starts"
+          ],
+          "why": "Asbestos NSW says do not sand, cut or drill anything you suspect is asbestos.",
+          "facts": ["F9"]
+        }
+      ]
+    },
+    {
+      "id": "frame-2",
+      "title": "Holding up the roof",
+      "steps": [
+        {
+          "heading": "Weight has a path to the ground",
+          "text": "The roof does not float above the rooms. A load path is the connected route that carries weight from the roof, through walls and beams, down into the footings.",
+          "facts": ["F10"]
+        },
+        {
+          "heading": "Some loads stay, and some come and go",
+          "text": "A frame carries dead loads, the permanent weight of the building. It also carries live loads, which come and go, such as people and stored belongings.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "A truss is a frame of triangles",
+          "text": "A roof truss is a factory-built frame of connected triangles. WoodSolutions says modern Australian homes usually use trusses because triangles can span a wide room.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "Many inside walls carry no roof weight",
+          "text": "Most roof trusses are made to span between the outer walls, with a small gap above inside walls. RMIT University says many internal walls therefore carry no roof weight.",
+          "facts": ["F13"]
+        },
+        {
+          "heading": "A light wall can still brace the house",
+          "text": "A load-bearing wall carries roof or floor weight down to the footings. A wall that carries little weight can still brace the house against sideways wind.",
+          "facts": ["F14"]
+        },
+        {
+          "heading": "Do not alter a wall without a check",
+          "text": "Removing a wall can weaken the house, even if it looks like a plain divider. Have a structural engineer or registered builder check it first. In Victoria, changing a supporting part needs a building permit.",
+          "facts": ["F18"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is a load path?",
+          "right": "The route that carries weight downward",
+          "wrong": [
+            "The hollow space between two wall studs",
+            "The plasterboard fixed across the wall frame",
+            "The gap left above an internal room divider"
+          ],
+          "why": "A load path carries forces from the roof and floors down into the footings.",
+          "facts": ["F10"]
+        },
+        {
+          "ask": "What is a roof truss?",
+          "right": "Connected triangles that span a room",
+          "wrong": [
+            "A single beam laid flat across the ceiling",
+            "A plasterboard sheet fixed under the roof",
+            "A brick wall that carries no roof weight"
+          ],
+          "why": "A truss is built from connected triangles that can span a wide space.",
+          "facts": ["F12"]
+        },
+        {
+          "ask": "Why do many internal walls carry no roof weight?",
+          "right": "Trusses usually span between the outer walls",
+          "wrong": [
+            "Every internal wall is built to hold the roof",
+            "The roof rests only on the plasterboard lining",
+            "Internal walls carry the roof and the outer walls do not"
+          ],
+          "why": "Most trusses span between the external walls, so many internal walls carry no roof weight.",
+          "facts": ["F13"]
+        },
+        {
+          "ask": "What should happen before a wall is removed or altered?",
+          "right": "A structural engineer or builder should check it",
+          "wrong": [
+            "The owner can remove it if it looks like a divider",
+            "The plasterboard can be cut away without a check",
+            "A wall can come out if the roof trusses stay in place"
+          ],
+          "why": "Nobody should alter a wall without a professional structural check.",
+          "facts": ["F18"]
+        }
+      ]
+    },
+    {
+      "id": "frame-3",
+      "title": "Standing up to wind",
+      "steps": [
+        {
+          "heading": "Wind pushes a house sideways",
+          "text": "A strong wind pushes against the walls of a house. RMIT University says those sideways forces travel into the ceiling, across to bracing walls, and down into the footings.",
+          "facts": ["F19"]
+        },
+        {
+          "heading": "Triangles stop a frame folding",
+          "text": "A rectangular frame with nailed corners can be pushed out of shape. RMIT University says dividing the frame into triangles gives trusses and braced walls built-in stability.",
+          "facts": ["F20"]
+        },
+        {
+          "heading": "Bracing resists the sideways push",
+          "text": "Bracing is the part of the frame that resists sideways force. RMIT University says walls can use diagonal straps, paired in opposite directions, or structural sheet bracing.",
+          "facts": ["F21"]
+        },
+        {
+          "heading": "Wind can lift a light roof",
+          "text": "Wind blowing over a roof pulls it upwards, which is called uplift. Timber Queensland says light metal roofs need tying down, even where the wind rating is low.",
+          "facts": ["F22"]
+        },
+        {
+          "heading": "Tie-downs make one chain to the footings",
+          "text": "A tie-down is a metal connector that holds the roof to the walls and footings. Timber Queensland says one weak link in that chain can let a whole roof fail in high wind.",
+          "facts": ["F23"]
+        },
+        {
+          "heading": "Cyclone Tracy and the rules that followed",
+          "text": "Cyclone Tracy hit Darwin on Christmas Day 1974 and killed 66 people. After the cyclone, new rules required roofs to be tied down to the foundations.",
+          "facts": ["F24", "F26"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Where do sideways wind forces travel in a framed house?",
+          "right": "Through bracing walls into the footings",
+          "wrong": [
+            "Only into the plasterboard on the inside walls",
+            "Only into the roof sheets, which hold the walls",
+            "Only into the hollow cavities between the studs"
+          ],
+          "why": "Wind forces travel to bracing walls and down through the footings into the ground.",
+          "facts": ["F19"]
+        },
+        {
+          "ask": "Why are triangles used in trusses and braced walls?",
+          "right": "They give the frame built-in stability",
+          "wrong": [
+            "They let a nailed rectangle fold more easily",
+            "They replace the need for any roof tie-downs",
+            "They stop wind from reaching the outside walls"
+          ],
+          "why": "Dividing frames into triangles gives built-in geometric stability.",
+          "facts": ["F20"]
+        },
+        {
+          "ask": "What is roof uplift?",
+          "right": "Wind pulling the roof upwards as it blows over",
+          "wrong": [
+            "Wind pushing the walls down onto the footings",
+            "Rain soaking the ceiling from inside the rooms",
+            "The roof settling once the trusses are loaded"
+          ],
+          "why": "Wind blowing over a roof pulls it upwards, which is called uplift.",
+          "facts": ["F22"]
+        },
+        {
+          "ask": "How many people died when Cyclone Tracy hit Darwin in 1974?",
+          "right": "66 people died in the cyclone",
+          "wrong": [
+            "No deaths were recorded in Darwin",
+            "The cyclone damaged roofs but killed nobody",
+            "Only people outside Darwin were killed"
+          ],
+          "why": "Cyclone Tracy killed 66 people when it hit Darwin in 1974.",
+          "facts": ["F24"]
+        }
+      ]
+    },
+    {
+      "id": "frame-4",
+      "title": "Timber or steel",
+      "steps": [
+        {
+          "heading": "Most timber frames are plantation pine",
+          "text": "A timber frame often feels warmer to the touch than a steel one. WoodSolutions says most Australian timber house frames are made from plantation softwood, typically radiata pine.",
+          "facts": ["F28"]
+        },
+        {
+          "heading": "Steel frames need coatings against rust",
+          "text": "Light-gauge steel framing can span further than timber. Your Home says steel uses coatings to resist rust, and it can corrode if those coatings are damaged.",
+          "facts": ["F29"]
+        },
+        {
+          "heading": "Steel can carry heat through a wall",
+          "text": "Timber is a poor thermal bridge, meaning it does not carry heat easily. Your Home says steel conducts heat readily and needs a thermal break so heat does not bypass the insulation.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "A steel frame still needs termite protection",
+          "text": "Termites can still enter a steel-framed home. Victorian health authorities, citing CSIRO, say termites eat plasterboard paper, wooden trim and household contents.",
+          "facts": ["F33"]
+        },
+        {
+          "heading": "Queensland asks for yearly termite checks",
+          "text": "The Queensland Building and Construction Commission says new houses there need termite protection for a 50-year design life. It recommends an inspection at least once a year.",
+          "facts": ["F32"]
+        },
+        {
+          "heading": "Never burn treated timber",
+          "text": "Never burn copper chrome arsenate treated timber. HealthyWA says the smoke and ash are toxic and hold copper, chromium and arsenic. Ask your council how to dispose of it.",
+          "facts": ["F35"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What timber is used for most Australian house frames?",
+          "right": "Plantation pine, such as radiata pine",
+          "wrong": [
+            "Uncoated steel with no protective finish",
+            "Only native hardwood from old forests",
+            "Treated timber meant only for garden beds"
+          ],
+          "why": "Most Australian timber frames are plantation softwood, typically radiata pine.",
+          "facts": ["F28"]
+        },
+        {
+          "ask": "Why does a steel frame need a thermal break?",
+          "right": "Steel conducts heat and can bypass the insulation",
+          "wrong": [
+            "Steel stops heat from moving through the wall",
+            "Steel needs a break so termites cannot enter",
+            "Steel coatings fail only when the wall stays cool"
+          ],
+          "why": "Steel conducts heat readily and needs a thermal break to protect the insulation.",
+          "facts": ["F30"]
+        },
+        {
+          "ask": "Why does a steel-framed home still need termite protection?",
+          "right": "Termites still eat linings and timber trim",
+          "wrong": [
+            "Termites eat the steel studs inside the walls",
+            "Steel frames cannot be damaged by any moisture",
+            "Termites avoid steel homes and never enter them"
+          ],
+          "why": "Termites still infest steel-framed homes to eat linings, trim and contents.",
+          "facts": ["F33"]
+        },
+        {
+          "ask": "What does HealthyWA say about burning treated timber?",
+          "right": "Never burn it, because the smoke is toxic",
+          "wrong": [
+            "Burn small offcuts, because the ash is harmless",
+            "Burn it only outdoors, away from the house",
+            "Burn it after the timber has dried in the sun"
+          ],
+          "why": "HealthyWA says never burn treated timber, because the smoke and ash are toxic.",
+          "facts": ["F35"]
+        }
+      ]
+    },
+    {
+      "id": "frame-5",
+      "title": "Brick on the outside",
+      "steps": [
+        {
+          "heading": "A brick look is often only a skin",
+          "text": "A brick house may not be solid brick all the way through. Your Home calls brick veneer the system of choice for most home builders, with a frame inside and one brick skin outside.",
+          "facts": ["F37"]
+        },
+        {
+          "heading": "The frame carries the roof",
+          "text": "In brick veneer, the timber or steel frame carries the roof. Your Home says the outer brick skin is a weather barrier and carries no roof load.",
+          "facts": ["F37"]
+        },
+        {
+          "heading": "A cavity lets the wall drain",
+          "text": "Bricks and mortar are porous, so rain can soak in. A cavity, an air gap behind the brick, lets that moisture drain and dry instead of soaking the frame.",
+          "facts": ["F40"]
+        },
+        {
+          "heading": "Weep holes let the water out",
+          "text": "Weep holes are open joints near the base of the wall that let cavity water escape. Building Commission NSW says they must be kept clear of soil, garden beds and paving.",
+          "facts": ["F42"]
+        },
+        {
+          "heading": "Wall ties hold the brick to the frame",
+          "text": "Metal wall ties connect the outer brick across the cavity to the frame. RMIT University says the ties keep the brick skin stable and pass wind loads into the frame.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "The frame is inspected before it is covered",
+          "text": "In Victoria, a building surveyor must inspect the frame where the permit lists it. The builder must not cover the work until it has been inspected and approved.",
+          "facts": ["F43"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "In brick veneer, what carries the roof?",
+          "right": "The frame inside the brick wall",
+          "wrong": [
+            "The single outer skin of brick",
+            "The cavity gap behind the brickwork",
+            "The weep holes at the base of the wall"
+          ],
+          "why": "In brick veneer the frame carries the roof, and the brick skin carries no roof load.",
+          "facts": ["F37"]
+        },
+        {
+          "ask": "What is the cavity in a brick veneer wall?",
+          "right": "An air gap that lets moisture drain",
+          "wrong": [
+            "A solid layer of mortar behind the bricks",
+            "The space inside a hollow steel roof truss",
+            "A garden bed built against the brick wall"
+          ],
+          "why": "The cavity is an air gap that lets moisture drain and evaporate.",
+          "facts": ["F40"]
+        },
+        {
+          "ask": "What must be kept clear around weep holes?",
+          "right": "Soil, garden beds and paving",
+          "wrong": [
+            "The wall ties that cross the cavity",
+            "The roof trusses above the ceiling",
+            "The plasterboard on the inside wall"
+          ],
+          "why": "Weep holes must be kept clear of soil, garden beds and paving.",
+          "facts": ["F42"]
+        },
+        {
+          "ask": "In Victoria, when may the frame be covered?",
+          "right": "After it has been inspected and approved",
+          "wrong": [
+            "As soon as the brick skin is finished",
+            "Before the building surveyor has visited",
+            "After the plasterboard has already gone on"
+          ],
+          "why": "In Victoria the builder must not cover the frame until it has been inspected and approved.",
+          "facts": ["F43"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}
