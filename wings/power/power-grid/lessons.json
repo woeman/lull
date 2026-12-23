@@ -2,7 +2,7 @@
   "id": "power-grid",
   "intro": "Follow electricity from spinning generators and solar panels, along high-voltage lines, down to the meter at your home.",
   "theory": ["physics-3", "physics-5"],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "power-grid-1",
@@ -271,8 +271,8 @@
         },
         {
           "heading": "Spinning mass, and inverters",
-          "text": "Heavy spinning rotors give inertia, which slows frequency shifts. An inverter changes current. Solar plants use inverters and do not inherently supply that inertia.",
-          "facts": ["F31", "F32"]
+          "text": "Heavy spinning rotors give inertia, which slows frequency shifts. A solar plant uses an inverter, which turns its direct current into alternating current. It does not inherently supply that inertia.",
+          "facts": ["F7", "F31", "F32"]
         },
         {
           "heading": "If frequency falls too far",

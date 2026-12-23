@@ -2,7 +2,7 @@
   "id": "circuits",
   "intro": "How a household torch, a wall socket and a powerboard depend on a closed path for electric current.",
   "theory": ["physics-3"],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "circuits-1",
@@ -350,8 +350,8 @@
         },
         {
           "heading": "A worked sum for the socket",
-          "text": "For example, 230 volts times ten amps gives 2,300 watts. That sum sits below the usual limit, because the limit is the stated cap and the sum is the socket calculation.",
-          "facts": ["F15", "F40"]
+          "text": "For example, 230 volts times ten amps gives 2,300 watts. That comes in just under the usual limit for a powerpoint or powerboard.",
+          "facts": ["F15", "F39", "F40"]
         },
         {
           "heading": "Boards plugged into boards",

@@ -2,7 +2,7 @@
   "id": "sending-information",
   "intro": "How phones, radios and home internet turn voices, music and messages into signals that can travel.",
   "theory": ["physics-2"],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "sending-information-1",
