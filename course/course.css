@@ -711,9 +711,21 @@ html:has(.course-recall[open]) {
   text-wrap: balance;
 }
 .recall-hint {
+  display: block;
   margin: 10px 0 0;
   font-size: 14.5px;
   color: var(--obs-peri);
+}
+.course-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 .recall-input {
   width: 100%;

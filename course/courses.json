@@ -18,7 +18,138 @@
           "title": "One second inside an engine",
           "href": "wings/engines/petrol-engines/lesson/index.html",
           "storySrc": "course/sample-story.json",
-          "checks": {}
+          "checks": {
+            "the-key": [
+              {
+                "id": "the-key-1",
+                "kind": "explain",
+                "prompt": "You turn the key and hear a click, and the engine does not turn. What is making that click, and why did the engine not turn?",
+                "answer": "The key sent a small current to the starter relay, whose coil turned magnetic to close the heavy circuit the starter needs. The click is the starter being asked to work, and the engine did not turn because the battery could not supply enough voltage and current to answer."
+              },
+              {
+                "id": "the-key-2",
+                "kind": "explain",
+                "prompt": "A car started easily on a warm evening, then struggles on a cold morning after a week of short trips. What are the two things the cold does, and why did short trips matter?",
+                "answer": "Cold slows the chemical reactions inside the battery so it supplies less power, and cold thickens the engine oil so the engine is harder to turn over. Short trips left the alternator too little time to push current back into the battery to replace what earlier starts used."
+              },
+              {
+                "id": "the-key-3",
+                "kind": "order",
+                "prompt": "Put the steps from turning the key to recharging the battery in order.",
+                "steps": [
+                  "The key sends a small current to the starter relay.",
+                  "The relay coil turns magnetic and closes the heavy circuit.",
+                  "The battery gives a large, brief burst of current to the starter motor, which turns the engine over.",
+                  "Once the engine catches, it drives the alternator, which pushes current back into the battery."
+                ],
+                "answer": "The key triggers the relay, the relay closes the heavy circuit for the battery's burst to the starter, and only the running engine drives the alternator to recharge the battery."
+              }
+            ],
+            "one-cylinder": [
+              {
+                "id": "one-cylinder-1",
+                "kind": "explain",
+                "prompt": "A valve stays open as the piston rises to compress the mixture. What happens to the mixture, and why can the burn no longer push properly?",
+                "answer": "The rising piston shoves the mixture back out through the open valve, and the burn has nothing sealed in to press against because an open chamber cannot hold the push."
+              },
+              {
+                "id": "one-cylinder-2",
+                "kind": "explain",
+                "prompt": "Instead of burning steadily across the cylinder from the spark, the fuel lights on its own ahead of the flame. What is this called, and what does it risk?",
+                "answer": "It is called knock. Lighting ahead of the travelling flame creates a pressure spike that can damage engine parts."
+              },
+              {
+                "id": "one-cylinder-3",
+                "kind": "order",
+                "prompt": "Put the four strokes of one cylinder in order, starting with a fresh breath.",
+                "steps": [
+                  "The piston moves down and pulls fuel mist and air into the cylinder.",
+                  "The valves shut and the rising piston compresses the trapped mixture.",
+                  "A spark lights a steady flame and expanding gas drives the piston down.",
+                  "The piston rises and pushes the burned gas out through an open valve."
+                ],
+                "answer": "Intake draws mixture in, compression seals and squeezes it, power turns the burn into a downward shove, and exhaust clears the cylinder before the cycle repeats."
+              }
+            ],
+            "cylinders-and-flywheel": [
+              {
+                "id": "cylinders-and-flywheel-1",
+                "kind": "explain",
+                "prompt": "Why do a multi-cylinder engine's cylinders fire one at a time in a set order rather than all together for one huge shove?",
+                "answer": "Firing all together would hit the crankshaft once and then leave it waiting through the same empty strokes. Firing in order spaces the power strokes out so another cylinder is pushing while the first fills, squeezes and clears, shortening the waits and making the spin less ragged."
+              },
+              {
+                "id": "cylinders-and-flywheel-2",
+                "kind": "explain",
+                "prompt": "A worn spark plug stops one cylinder from burning properly. Why does the engine run roughly even with a heavy flywheel on the crankshaft?",
+                "answer": "That cylinder misfires and misses its push. A flywheel only stores rotational energy from real firings and gives it back between pulses; it does not make extra power and cannot invent a push that never happened, so the missing shove leaves a gap you feel as roughness."
+              },
+              {
+                "id": "cylinders-and-flywheel-3",
+                "kind": "order",
+                "prompt": "Put the chain from pressing the accelerator to a higher reading on the rev counter in order.",
+                "steps": [
+                  "Pressing the accelerator opens the throttle, letting more air and fuel enter the cylinders.",
+                  "More mixture burns in the same way, pushing the pistons up and down more often.",
+                  "The crankshaft converts those straight pushes into faster rotary spin, smoothed by the flywheel.",
+                  "The rev counter needle rises to show the crankshaft turning more revolutions per minute."
+                ],
+                "answer": "The throttle feeds more mixture, the cycle repeats faster, the crankshaft turns faster with the flywheel smoothing the pulses, and the rev counter counts crankshaft revolutions per minute."
+              }
+            ],
+            "where-energy-goes": [
+              {
+                "id": "where-energy-goes-1",
+                "kind": "explain",
+                "prompt": "After a coolant leak, the temperature gauge no longer looks high. Why can that reading mislead you?",
+                "answer": "The temperature gauge measures how hot the coolant is. After a leak, the sensor may no longer be sitting in liquid, so it can give a misleading reading."
+              },
+              {
+                "id": "where-energy-goes-2",
+                "kind": "explain",
+                "prompt": "You switch off a hot engine and think about loosening the radiator cap to check the level. What happens if you open it, and why?",
+                "answer": "Boiling coolant and steam can spray out and cause severe scalds. The cooling system stays under high pressure and temperature can rise after switching off; that pressure keeps very hot coolant liquid, so releasing it makes the coolant boil violently into steam."
+              },
+              {
+                "id": "where-energy-goes-3",
+                "kind": "order",
+                "prompt": "Put the path that carries waste heat from the burning cylinders out to the outside air in order.",
+                "steps": [
+                  "Most of the petrol's energy becomes waste heat around the chambers where fuel burns.",
+                  "The water pump pushes coolant through passages around those chambers to carry the heat away.",
+                  "Once the engine is warm, the thermostat lets hot coolant enter the radiator.",
+                  "Passing air, or the cooling fan when the car crawls, takes the heat out through the radiator fins."
+                ],
+                "answer": "The water pump circulates coolant around the hot chambers, the thermostat opens once warm, and the radiator fins pass that heat into moving air."
+              }
+            ],
+            "wheels-and-tailpipe": [
+              {
+                "id": "wheels-and-tailpipe-1",
+                "kind": "explain",
+                "prompt": "A petrol car has a catalytic converter and the garage door is open. Why is it still deadly to leave the engine running inside?",
+                "answer": "Incomplete burning makes carbon monoxide, which you cannot see, smell or taste, and which binds to haemoglobin at least 200 times as strongly as oxygen so the blood carries less oxygen. The catalytic converter does little while cold and cannot make a running car safe indoors, where carbon monoxide can build up and kill within minutes."
+              },
+              {
+                "id": "wheels-and-tailpipe-2",
+                "kind": "explain",
+                "prompt": "Why is a flashing check engine light treated as urgent compared with a steady one?",
+                "answer": "A steady check engine light usually allows limited careful driving before a mechanic is booked. A flashing light can mean a misfire, and unburned fuel can damage the catalytic converter."
+              },
+              {
+                "id": "wheels-and-tailpipe-3",
+                "kind": "order",
+                "prompt": "Put the path that carries spin from the crankshaft out to two cornering wheels in order.",
+                "steps": [
+                  "The crankshaft spins smoothly, faster than the wheels need at a slow start.",
+                  "A clutch (manual) or torque converter (automatic) handles the flow of turning force during changes or stops.",
+                  "The gearbox changes the speed ratio and torque: low gear for starting or climbing, high gear for cruising.",
+                  "A differential between the drive axles lets the two driven wheels turn at different speeds on a corner."
+                ],
+                "answer": "The clutch or torque converter links the spinning crankshaft to the gearbox, the gearbox sets speed and torque, and the differential lets the driven wheels turn at different speeds around corners."
+              }
+            ]
+          }
         }
       ]
     }

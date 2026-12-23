@@ -1,9 +1,7 @@
-// Lull Course page (course.html) — Stage 2 (progress + deep links + sample reader).
-// Loads course/courses.json and course/sample-story.json, registers the outline with
-// globalThis.lullCourse (course/progress.js), handles deep links of the form
-// course.html?course=engines&lesson=petrol-engine&chapter=<id>, and falls back cleanly
-// to the course page on unknown ids or to the simple reader when the external lesson
-// file (wings/engines/petrol-engines/lesson/index.html) is missing or offline.
+// Lull Course page (course.html) — Stages 1–3:
+// Course shell, device progress & deep links (course/progress.js), plain-text fallback
+// reader when wings/engines/petrol-engines/lesson/index.html is absent or offline,
+// and 2 / 7 / 21-day recall checks with explain/predict and chain-of-events ordering.
 (() => {
   'use strict';
 
@@ -41,6 +39,13 @@
     return mins + ' min read';
   }
 
+  function formatDateNice(isoStr) {
+    if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr || '';
+    const [y, m, d] = isoStr.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  }
+
   function hookFrom(text, maxChars = 155) {
     const clean = String(text || '').replace(/\s+/g, ' ').trim();
     if (!clean) return '';
@@ -72,6 +77,34 @@
     if (st === 'finished') return 'Finished';
     if (st === 'started') return 'Started';
     return 'New';
+  }
+
+  // Deterministic non-identity shuffle for ordering exercises.
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function scrambledIndices(len, seedStr) {
+    const arr = Array.from({ length: len }, (_, i) => i);
+    if (len < 2) return arr;
+    let x = hashSeed(seedStr) || 1;
+    for (let i = len - 1; i > 0; i--) {
+      x ^= x << 13;
+      x ^= x >>> 17;
+      x ^= x << 5;
+      const j = (x >>> 0) % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    // Guarantee the starting order is never already solved.
+    if (arr.every((v, i) => v === i)) {
+      arr.push(arr.shift());
+    }
+    return arr;
   }
 
   function buildItems(story, wpm) {
@@ -123,8 +156,12 @@
     return lesson.href + '?' + param + '=' + encodeURIComponent(item.id);
   }
 
+  function queryParam(name) {
+    try { return new URLSearchParams(location.search).get(name); } catch { return null; }
+  }
+
   function forceReaderMode() {
-    try { return new URLSearchParams(location.search).get('reader') === '1'; } catch { return false; }
+    return queryParam('reader') === '1';
   }
 
   async function probeLesson(url) {
@@ -171,6 +208,13 @@
   function markFinish(itemId) {
     const c = api();
     if (c && state.course && state.lesson) c.finish(state.course.id, state.lesson.id, itemId);
+  }
+
+  function dueChecksForCourse() {
+    const c = api();
+    if (!c || !state.course || !state.lesson) return [];
+    const checksMap = state.lesson.checks || {};
+    return c.due().filter(d => d.course === state.course.id && Array.isArray(checksMap[d.chapter]) && checksMap[d.chapter].length > 0);
   }
 
   function showNotice(message, buttonLabel, onAction) {
@@ -229,7 +273,7 @@
   function openItem(item, triggerEl, opts = {}) {
     state.lastFocused = triggerEl || document.activeElement;
     markOpen(item.id);
-    renderLists();
+    renderAll();
 
     if (item.kind === 'chapter' && state.lessonAvailable && !opts.forceReader) {
       location.href = lessonHref(state.lesson, item);
@@ -377,7 +421,7 @@
       text: status === 'finished' ? 'Finished' : 'Mark finished',
       onclick: () => {
         markFinish(item.id);
-        renderLists();
+        renderAll();
         finishBtn.textContent = 'Finished';
         statusMsg.textContent = item.kind === 'chapter'
           ? 'Finished. A brief recall check will wait for you in 2 days.'
@@ -396,7 +440,7 @@
         text: 'Next: ' + nextItem.title,
         onclick: () => {
           markOpen(nextItem.id);
-          renderLists();
+          renderAll();
           syncUrl(nextItem.id, true);
           openReader(nextItem);
         }
@@ -415,6 +459,320 @@
     dlg.scrollTop = 0;
     if (!dlg.open) dlg.showModal();
     closeBtn.focus({ preventScroll: true });
+  }
+
+  /* ---------- Stage 3: Recall checks ---------- */
+  function closeRecall() {
+    const dlg = $('#course-recall');
+    if (dlg && dlg.open) dlg.close();
+    renderAll();
+    if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
+      state.lastFocused.focus({ preventScroll: true });
+    }
+  }
+
+  function openRecallCheck(dueItem, triggerEl) {
+    const dlg = $('#course-recall');
+    const checks = state.lesson?.checks?.[dueItem.chapter];
+    if (!dlg || !Array.isArray(checks) || !checks.length) return;
+    if (triggerEl) state.lastFocused = triggerEl;
+
+    const chapterObj = state.items.chapters.find(x => x.id === dueItem.chapter);
+    const chapterTitle = chapterObj?.title || dueItem.title || dueItem.chapter;
+    const ratings = [];
+    let partIdx = 0;
+
+    function renderPart() {
+      const part = checks[partIdx];
+      const total = checks.length;
+      const barClose = el('button', {
+        type: 'button',
+        class: 'reader-btn quiet',
+        text: 'Back to course',
+        onclick: () => closeRecall()
+      });
+      const bar = el('div', { class: 'reader-bar' },
+        barClose,
+        el('p', {
+          class: 'reader-bar-title',
+          text: 'Recall check · ' + chapterTitle + ' · Part ' + (partIdx + 1) + ' of ' + total
+        })
+      );
+
+      const page = el('div', { class: 'recall-page' });
+      const kindLabel = part.kind === 'order' ? 'Put in order' : 'Explain or predict';
+      page.append(
+        el('p', { class: 'recall-part-meta', text: 'Part ' + (partIdx + 1) + ' of ' + total + ' · ' + kindLabel }),
+        el('h2', { id: 'recall-title', class: 'recall-prompt', text: part.prompt })
+      );
+
+      const gradeWrap = el('div', { hidden: true });
+      function renderGradeControls() {
+        const label = part.kind === 'order' ? 'How close was your order?' : 'How close was your answer?';
+        const pick = rating => {
+          ratings.push({ id: part.id, kind: part.kind, rating });
+          partIdx += 1;
+          if (partIdx < total) renderPart();
+          else renderSummary();
+        };
+        gradeWrap.replaceChildren(
+          el('p', { class: 'recall-hint', text: label }),
+          el('div', { class: 'recall-grade-row', role: 'group', 'aria-label': 'Mark how well you recalled this' },
+            el('button', { type: 'button', class: 'recall-btn is-primary', 'data-grade': 'got-it', text: 'Got it', onclick: () => pick('got-it') }),
+            el('button', { type: 'button', class: 'recall-btn', 'data-grade': 'nearly', text: 'Nearly', onclick: () => pick('nearly') }),
+            el('button', { type: 'button', class: 'recall-btn', 'data-grade': 'not-yet', text: 'Not yet', onclick: () => pick('not-yet') })
+          )
+        );
+        gradeWrap.hidden = false;
+      }
+
+      if (part.kind === 'order') {
+        const steps = part.steps || [];
+        const liveMsg = el('p', { class: 'course-sr-only', role: 'status', 'aria-live': 'polite' });
+        const c = api();
+        let order = scrambledIndices(steps.length, part.id + ':' + (c ? c.today() : ''));
+        let checked = false;
+
+        page.append(
+          el('p', { class: 'recall-hint', text: 'Use Up and Down to arrange the steps from first to last, then check your order.' }),
+          liveMsg
+        );
+
+        const list = el('ol', { class: 'order-list' });
+        const revealBox = el('div', { class: 'recall-reveal-box', hidden: true });
+        const checkBtn = el('button', {
+          type: 'button',
+          class: 'reader-btn primary',
+          text: 'Check order',
+          onclick: () => {
+            checked = true;
+            checkBtn.hidden = true;
+            drawOrderList();
+            const exact = order.every((stepIdx, pos) => stepIdx === pos);
+            revealBox.hidden = false;
+            revealBox.replaceChildren(
+              el('p', { class: 'recall-reveal-label', text: exact ? 'Every step in order' : 'Correct order' }),
+              el('ol', { class: 'recall-correct-chain' }, steps.map(s => el('li', { text: s }))),
+              part.answer ? el('p', { class: 'recall-hint', text: part.answer }) : null
+            );
+            renderGradeControls();
+            const firstGrade = gradeWrap.querySelector('button');
+            if (firstGrade) firstGrade.focus({ preventScroll: true });
+          }
+        });
+
+        function drawOrderList(focusMove) {
+          list.replaceChildren(...order.map((stepIdx, pos) => {
+            const upBtn = el('button', {
+              type: 'button',
+              class: 'order-move',
+              disabled: checked || pos === 0,
+              'aria-label': 'Move step ' + (pos + 1) + ' up',
+              text: 'Up',
+              onclick: () => {
+                if (checked || pos === 0) return;
+                [order[pos - 1], order[pos]] = [order[pos], order[pos - 1]];
+                liveMsg.textContent = 'Moved to position ' + pos + ' of ' + order.length + '.';
+                drawOrderList({ pos: pos - 1, dir: 'up' });
+              }
+            });
+            const downBtn = el('button', {
+              type: 'button',
+              class: 'order-move',
+              disabled: checked || pos === order.length - 1,
+              'aria-label': 'Move step ' + (pos + 1) + ' down',
+              text: 'Down',
+              onclick: () => {
+                if (checked || pos === order.length - 1) return;
+                [order[pos + 1], order[pos]] = [order[pos], order[pos + 1]];
+                liveMsg.textContent = 'Moved to position ' + (pos + 2) + ' of ' + order.length + '.';
+                drawOrderList({ pos: pos + 1, dir: 'down' });
+              }
+            });
+
+            const rightControl = checked
+              ? el('span', {
+                  class: 'order-result-tag' + (stepIdx === pos ? '' : ' is-moved'),
+                  text: stepIdx === pos ? 'In place' : 'Step ' + (stepIdx + 1)
+                })
+              : el('span', { class: 'order-controls' }, upBtn, downBtn);
+
+            return el('li', { class: 'order-item', 'data-step-index': String(stepIdx) },
+              el('span', { class: 'order-num', text: String(pos + 1) }),
+              el('span', { class: 'order-text', text: steps[stepIdx] }),
+              rightControl
+            );
+          }));
+
+          if (focusMove) {
+            const rows = list.querySelectorAll('.order-item');
+            const targetRow = rows[focusMove.pos];
+            if (targetRow) {
+              const buttons = targetRow.querySelectorAll('button.order-move');
+              const preferred = focusMove.dir === 'up' ? buttons[0] : buttons[1];
+              const fallback = focusMove.dir === 'up' ? buttons[1] : buttons[0];
+              (preferred && !preferred.disabled ? preferred : fallback)?.focus({ preventScroll: true });
+            }
+          }
+        }
+
+        drawOrderList();
+        page.append(list, el('div', { class: 'reader-actions' }, checkBtn), revealBox, gradeWrap);
+      } else {
+        const inputId = 'recall-note-' + part.id;
+        const input = el('textarea', {
+          id: inputId,
+          class: 'recall-input',
+          rows: '3',
+          placeholder: 'Optional: jot a few words before revealing…'
+        });
+        const revealBox = el('div', { class: 'recall-reveal-box', hidden: true },
+          el('p', { class: 'recall-reveal-label', text: 'From ' + chapterTitle }),
+          el('p', { class: 'recall-answer-text', text: part.answer })
+        );
+        const revealBtn = el('button', {
+          type: 'button',
+          class: 'reader-btn primary',
+          text: 'Reveal answer',
+          onclick: () => {
+            revealBtn.hidden = true;
+            revealBox.hidden = false;
+            renderGradeControls();
+            const firstGrade = gradeWrap.querySelector('button');
+            if (firstGrade) firstGrade.focus({ preventScroll: true });
+          }
+        });
+
+        page.append(
+          el('label', { class: 'recall-hint', for: inputId, text: 'Think through your answer, or jot a few words below, then reveal.' }),
+          input,
+          el('div', { class: 'reader-actions' }, revealBtn),
+          revealBox,
+          gradeWrap
+        );
+      }
+
+      dlg.replaceChildren(bar, page);
+      dlg.scrollTop = 0;
+      if (!dlg.open) dlg.showModal();
+      barClose.focus({ preventScroll: true });
+    }
+
+    function renderSummary() {
+      const c = api();
+      const partScores = ratings.map(r => r.rating);
+      const outcome = c
+        ? c.recordCheck(dueItem.course, dueItem.lesson, dueItem.chapter, partScores, { parts: ratings })
+        : { rating: 'got-it', days: 7, due: '', completed: false, chapterLink: '' };
+
+      renderAll();
+      const remainingDue = dueChecksForCourse();
+      const nextDue = remainingDue[0] || null;
+
+      const barClose = el('button', {
+        type: 'button',
+        class: 'reader-btn quiet',
+        text: 'Back to course',
+        onclick: () => closeRecall()
+      });
+      const bar = el('div', { class: 'reader-bar' },
+        barClose,
+        el('p', { class: 'reader-bar-title', text: 'Recall check · ' + chapterTitle })
+      );
+
+      let heading = 'Saved for later';
+      let body = '';
+      if (outcome.rating === 'not-yet') {
+        heading = 'Back in 2 days';
+        body = 'This check will return in 2 days (' + formatDateNice(outcome.due) + '). Re-reading "' + chapterTitle + '" now is the quickest way to settle it.';
+      } else if (outcome.rating === 'nearly') {
+        heading = 'Nearly there';
+        body = 'This check will return in ' + outcome.days + ' days (' + formatDateNice(outcome.due) + ') so you can try it once more.';
+      } else if (outcome.completed) {
+        heading = 'Check finished';
+        body = 'You have recalled "' + chapterTitle + '" across the 2, 7 and 21 day intervals. It leaves the due list, and the chapter stays open on the course page whenever you want it.';
+      } else {
+        heading = 'Good for now';
+        body = 'This check will rest for ' + outcome.days + ' days and return on ' + formatDateNice(outcome.due) + '.';
+      }
+
+      const actions = el('div', { class: 'recall-summary-actions' });
+      if (chapterObj && (outcome.rating === 'not-yet' || outcome.rating === 'nearly')) {
+        const chHref = c ? c.buildLink(dueItem.course, dueItem.lesson, dueItem.chapter) : lessonHref(state.lesson, chapterObj);
+        const chapterLink = el('a', {
+          class: 'reader-btn' + (outcome.rating === 'not-yet' ? ' primary' : ''),
+          href: chHref,
+          'data-revisit-chapter': chapterObj.id,
+          text: 'Open Chapter ' + chapterObj.index + ': ' + chapterObj.title,
+          onclick: e => {
+            e.preventDefault();
+            dlg.close();
+            openItem(chapterObj, null);
+          }
+        });
+        actions.append(chapterLink);
+      }
+
+      if (nextDue) {
+        actions.append(el('button', {
+          type: 'button',
+          class: 'reader-btn' + (outcome.rating === 'got-it' ? ' primary' : ''),
+          text: 'Next check: ' + nextDue.title,
+          onclick: () => openRecallCheck(nextDue)
+        }));
+      }
+
+      actions.append(el('button', {
+        type: 'button',
+        class: 'reader-btn' + (!nextDue && outcome.rating === 'got-it' ? ' primary' : ' quiet'),
+        text: 'Back to course',
+        onclick: () => closeRecall()
+      }));
+
+      const page = el('div', { class: 'recall-page' },
+        el('p', { class: 'recall-part-meta', text: 'Recall check · ' + chapterTitle }),
+        el('h2', { id: 'recall-title', class: 'recall-prompt', text: heading }),
+        el('div', { class: 'recall-summary-box' },
+          el('p', { text: body }),
+          actions
+        )
+      );
+
+      dlg.replaceChildren(bar, page);
+      dlg.scrollTop = 0;
+      const firstAction = actions.querySelector('a, button');
+      (firstAction || barClose).focus({ preventScroll: true });
+    }
+
+    renderPart();
+  }
+
+  function renderDueLine() {
+    const box = $('#course-due');
+    if (!box) return;
+    const due = dueChecksForCourse();
+    if (!due.length) {
+      box.hidden = true;
+      box.replaceChildren();
+      return;
+    }
+
+    const first = due[0];
+    const extra = due.length - 1;
+    const text = el('p', { class: 'course-due-text' },
+      due.length === 1 ? 'Recall check ready: ' : due.length + ' recall checks ready: ',
+      el('strong', { text: first.title }),
+      extra > 0 ? ' and ' + extra + ' more (about 1 min each)' : ' (about 1 min)'
+    );
+    const btn = el('button', {
+      type: 'button',
+      class: 'course-due-btn',
+      text: 'Begin check',
+      onclick: () => openRecallCheck(first, btn)
+    });
+
+    box.hidden = false;
+    box.replaceChildren(text, btn);
   }
 
   function renderHero() {
@@ -467,8 +825,9 @@
     wrap.replaceChildren(link);
   }
 
-  function renderLists() {
+  function renderAll() {
     renderContinue();
+    renderDueLine();
     const target = pickContinueTarget();
     const { chapters, cases, use } = state.items;
 
@@ -574,7 +933,10 @@
       return el('li', { class: 'entry-row', 'data-status': st }, btn);
     }));
 
-    $('#course-foot').textContent = 'Nothing is locked. Every chapter, case and note stays open to read or revisit in any order. Progress stays on this device.';
+    const c = api();
+    const forcedToday = queryParam('today');
+    const dateNote = c && c.isValidIso(forcedToday) ? ' Viewing date ' + forcedToday + '.' : '';
+    $('#course-foot').textContent = 'Nothing is locked. Every chapter, case and note stays open to read or revisit in any order. Progress stays on this device.' + dateNote;
   }
 
   function applyRoute(search, opts = {}) {
@@ -613,9 +975,9 @@
 
   async function init() {
     highlightLearnNav();
-    const dlg = $('#course-reader');
-    if (dlg) {
-      dlg.addEventListener('cancel', () => {
+    const readerDlg = $('#course-reader');
+    if (readerDlg) {
+      readerDlg.addEventListener('cancel', () => {
         state.activeReaderId = null;
         syncUrl(null, true);
         if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
@@ -623,9 +985,18 @@
         }
       });
     }
+    const recallDlg = $('#course-recall');
+    if (recallDlg) {
+      recallDlg.addEventListener('cancel', () => {
+        renderAll();
+        if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
+          setTimeout(() => state.lastFocused.focus({ preventScroll: true }), 0);
+        }
+      });
+    }
 
     addEventListener('popstate', () => applyRoute(location.search));
-    addEventListener('lull-course', () => { if (state.items) renderLists(); });
+    addEventListener('lull-course', () => { if (state.items) renderAll(); });
 
     const c = api();
     const brokenSave = c ? c.wasCorrupted() : false;
@@ -664,18 +1035,18 @@
       }
 
       renderHero();
-      renderLists();
+      renderAll();
 
       if (brokenSave) {
         showNotice(
           'Saved course progress on this device could not be read, so the page started fresh.',
           'Start fresh',
-          () => { c?.repairCorrupted(); renderLists(); }
+          () => { c?.repairCorrupted(); renderAll(); }
         );
       }
 
       state.lessonAvailable = await probeLesson(state.lesson.href);
-      renderLists();
+      renderAll();
       applyRoute(location.search);
     } catch (err) {
       showNotice('Could not load the course files: ' + err.message, 'Dismiss');
