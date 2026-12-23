@@ -173,9 +173,9 @@
       "title": "What goes wrong",
       "steps": [
         {
-          "heading": "A leak is the usual starting point",
-          "text": "RAA says a leak in the cooling system is the number one reason for an overheating engine. Worn or burst hoses, a poorly performing radiator and loose or broken belts follow.",
-          "facts": ["F19"]
+          "heading": "A leak is a common starting point",
+          "text": "A coloured puddle under a parked car can mean coolant is leaking. External leaks commonly come from hoses that harden and crack, or from a damaged or rusted radiator.",
+          "facts": ["F20"]
         },
         {
           "heading": "Where coolant commonly escapes",
@@ -205,15 +205,15 @@
       ],
       "check": [
         {
-          "ask": "According to RAA, what is the number one reason for an overheating engine?",
-          "right": "A leak in the cooling system",
+          "ask": "Where do external coolant leaks commonly come from?",
+          "right": "Hoses that harden and crack, or a damaged radiator",
           "wrong": [
-            "A fuel tank that is nearly empty",
-            "A battery that is more than three years old",
-            "A cabin heater left on full blast"
+            "The fuel tank when it is nearly empty",
+            "The cabin heater when it is switched off",
+            "The battery once the engine is running"
           ],
-          "why": "RAA says a leak in the cooling system is the number one reason for an overheating engine.",
-          "facts": ["F19"]
+          "why": "External coolant leaks commonly come from cracked hoses, a damaged radiator or similar cooling parts.",
+          "facts": ["F20"]
         },
         {
           "ask": "Can coolant leak without leaving a puddle under the car?",
