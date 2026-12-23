@@ -1,0 +1,108 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F5": "ok",
+    "F6": "ok",
+    "F7": "ok",
+    "F8": "ok",
+    "F9": "ok",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F14": "ok",
+    "F15": "ok",
+    "F16": "ok",
+    "F17": "ok",
+    "F18": "ok",
+    "F19": "ok",
+    "F20": "ok",
+    "F21": "ok",
+    "F22": "ok",
+    "F23": "ok",
+    "F24": "ok",
+    "F25": "ok",
+    "F26": "ok",
+    "F27": "ok",
+    "F28": "ok",
+    "F29": "wrong",
+    "F30": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F34": "ok",
+    "F35": "ok",
+    "F36": "ok",
+    "F38": "ok",
+    "F39": "ok",
+    "F40": "ok",
+    "F41": "ok",
+    "F42": "ok",
+    "F43": "ok",
+    "F44": "ok",
+    "F45": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "brake-noises-1 step 1 and step 3",
+      "problem": "Step 1 names AAA Club Alliance and AAA Mountain West Group together and says brakes can squeal briefly on first use, often in the morning. The opened Club Alliance page says brakes can squeak or squeal when first used, especially after moisture, and does not say morning. Only the Mountain West Group page says particularly in the morning. Step 3 says many brake pads have wear indicator tabs, and that the squeal is the tab touching the disc. RAC WA says some brake pads have small metal tabs that squeal when the pads are nearly worn out. AAA Mountain West Group says metallic wear indicators cause squeaking as the pads get thinner. Neither opened page says the tab touches the disc.",
+      "evidence": "https://cluballiance.aaa.com/the-extra-mile/advice/car/the-most-common-reasons-for-squeaky-brakes ; https://mwg.aaa.com/via/car/brake-check-service-tips ; https://rac.com.au/horizons/drive/7-signs-of-car-trouble",
+      "answer": "fixed: Step 1 now credits AAA Club Alliance for a squeal on first use after moisture, and credits AAA Mountain West Group for the morning. Step 3 no longer says the tab touches the disc; it says the tabs squeal as the pads wear thin."
+    },
+    {
+      "id": "C2",
+      "where": "brake-noises-1 step 6 and question 4",
+      "problem": "The brake-failure advice is clipped and gives one order as if South Australia, NZ Transport Agency Waka Kotahi and RACV all advise it. The step says: Failed footbrake may not slow the car. Pump, handbrake gradually, lower gear. Handbrake means parking control. South Australia, NZ Transport Agency and RACV advise that. Stop, do not drive on, and tow to a mechanic. Word by word against the opened pages: South Australia says the pedal sinks to the floor, pump several times, then if that does not help put the handbrake on gradually because sudden pressure can lock the back wheels and cause a skid, then change to a lower gear, do not continue driving, and arrange a tow. NZ Transport Agency says change to a lower gear first, automatics included, then pump the brakes hard and quickly, then gradually pull up on the handbrake and do not pull too hard or the rear wheels may lock. RACV says stay calm, switch on hazard lights if safe, pump the pedal several times, then gradually downshift, then gently pull the handbrake rather than yank it, and do not continue driving even if the brakes appear to work again. The step drops the skid reason for a gradual handbrake, drops RACV's do-not-continue-even-if-brakes-return point, and never says footbrake in plain words. Question 4 asks what order those three advise, marks Pump, handbrake gradually, lower gear, stop as the only right answer, and marks NZ Transport Agency's own order, Lower gear first, then pump, then handbrake, as wrong. That order is also a right answer on the NZ Transport Agency page.",
+      "evidence": "https://dit.sa.gov.au/ontherighttrack/driving_safely/be_ready_for_emergencies/footbrake_failure ; https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/hazards-and-emergencies/tips-for-handling-driving-emergencies ; https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html",
+      "answer": "fixed: Step 6 now gives South Australia's order in whole sentences: pump, apply the parking handbrake gradually because a sudden pull can lock the back wheels and cause a skid, then a lower gear, stop, and tow. Question 4 asks only what South Australia advises, and no wrong answer is another authority's order."
+    },
+    {
+      "id": "C3",
+      "where": "brake-noises pack F13",
+      "problem": "The HowStuffWorks page cited for the vacuum brake booster would not open. The fetch returned 403. Britannica opened and does support the booster claim, so F13 is marked ok, but the cited HowStuffWorks page itself could not be checked.",
+      "evidence": "https://auto.howstuffworks.com/auto-parts/brakes/brake-types/power-brake2.htm ; https://www.britannica.com/technology/automobile/Brakes",
+      "answer": "kept: F13 is marked ok because Britannica supports the vacuum booster. The lesson uses that fact and does not depend on the HowStuffWorks page that would not open."
+    },
+    {
+      "id": "C4",
+      "where": "brake-noises-2 step 6 and question 4",
+      "problem": "Step 6 says boiling brake fluid is dangerous because gas bubbles squeeze and braking can fail, then Do not drive. Have it towed to a mechanic. F19 and F20 say moisture lowers the boiling point and that boiling can cause sudden brake failure. Neither cited page says to stop driving or arrange a tow. Gas bubbles squeeze is clumsy for a newcomer: the sources say the bubbles are more compressible than fluid, so the pedal can go spongy and braking can fail. Question 4's right answer repeats Gas bubbles squeeze instead of pushing.",
+      "evidence": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/understanding-brake-fluid ; https://www.racq.com.au/articles/car-maintenance/what-is-brake-fluid",
+      "answer": "fixed: Step 6 now says boiling bubbles squash, so the pedal goes spongy and the brakes can fail. A spongy pedal means do not drive and have it towed. Question 4 now uses that wording."
+    },
+    {
+      "id": "C5",
+      "where": "brake-noises-3 step 4, step 5, step 6, question 3 and question 4",
+      "problem": "Step 4 treats a soft pedal and a sinking pedal as the same emergency: the brakes may fail, do not drive, have it towed. F24 says a spongy pedal can mean air or a leak. F25 says a pedal that sinks to the floor is a sign the brakes are weak or failing. F28 says if the brakes feel unsafe, do not drive and arrange a tow. The step does not keep those apart, and question 3 asks what to do if the pedal feels soft or sinks, with the right answer Do not drive; have it towed. Step 5 says a brake light still on after the handbrake is released needs a check. RACV says have the braking system checked immediately, even if the brakes seem to be working fine. Question 4 asks for an immediate check, which the step does not give. Step 6 says NSW and RAC WA say faulty brakes are also illegal. The opened NSW roadworthiness page says a registered vehicle must be suitable for safe use and meet the standards required by law. It does not say faulty brakes are illegal. RAC WA does say driving with faulty brakes is illegal.",
+      "evidence": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-checks-before-road-trip ; https://dit.sa.gov.au/ontherighttrack/driving_safely/be_ready_for_emergencies/footbrake_failure ; https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html ; https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/roadworthiness ; https://rac.com.au/horizons/drive/7-signs-of-car-trouble",
+      "answer": "fixed: Step 4 now separates a soft pedal, which can mean air or a leak, from a sinking pedal, which can mean weak or failing brakes, and says either means do not drive and have it towed. Step 5 now says the brake light needs an immediate check. Step 6 credits only RAC WA for faulty brakes being illegal."
+    },
+    {
+      "id": "C6",
+      "where": "brake-noises pack F29, brake-noises-4 step 1, step 3, question 1 and question 2",
+      "problem": "F29 says ABS stops the wheels locking and reduces skidding so the driver can keep steering. The opened South Australia THINK! page says ABS prevent a car's brakes from locking and reduce skidding, and help drivers avoid a crash. It does not say the driver can keep steering. The opened NSW safety-features page says ABS controls braking force to prevent tyres from skidding, and does not say keep steering. The AAA Hoosier page cited for steering would not open: the fetch returned 404. F29 is marked wrong because the opened cited pages do not say the driver can keep steering, and the page that the pack quotes for that point could not be opened. Lesson 4 step 1 repeats that ABS stops the wheels locking, so you can keep steering, and names AAA Hoosier. Step 3 says hold the pedal and steer, and do not pump. NZ Transport Agency says never pump the brakes in an emergency, keep the pedal pressed down hard and steer out of trouble. AAA Oregon/Idaho says do not remove your foot from the brake or pump the brakes. The step drops hard or firmly. Question 2's right answer is Hold the pedal down firmly and steer, which the step does not say. The Hoosier page cited on step 3 also would not open.",
+      "evidence": "https://thinkroadsafety.sa.gov.au/staying-safe/safe-cars/adas ; https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/safety-features ; https://www.hoosier.aaa.com/insurance/get-grip-guide-wet-weather-driving ; https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/hazards-and-emergencies/tips-for-handling-driving-emergencies ; https://info.oregon.aaa.com/re-train-your-brain-for-snow-ice-and-rain/",
+      "answer": "needs pack: The lesson keeps 'so you can keep steering' and no longer names AAA Hoosier, because that page did not open and the opened pages do not say the driver can keep steering. Step 3 now says press the pedal down hard and keep it there, and question 2 matches that."
+    },
+    {
+      "id": "C7",
+      "where": "brake-noises-4 step 4 and step 6",
+      "problem": "Step 4 says ANCAP says new car models were covered from March 2023, and all models on sale from March 2025. The opened ANCAP release says the rule applies to passenger cars, off-road passenger cars and light goods vehicles, and that AEB must be fitted on newly-introduced vehicle models from March 2023. Step 6 gives only the 29 metre reaction distance at 70 km/h on a dry road, then says a wet road needs a longer stop. F34 also holds the 27 metre braking distance and 56 metre total. F35 holds the wet figures: 40 metres of braking and 69 metres in total, an extra 13 metres. The step cites those facts and does not give those numbers.",
+      "evidence": "https://www.ancap.com.au/media-and-gallery/media-releases/dbf7f0 ; https://www.qld.gov.au/transport/safety/road-safety/driving-safely/stopping-distances/graph ; https://www.wa.gov.au/organisation/road-safety-commission/safe-speeds",
+      "answer": "fixed: Step 4 now says ANCAP's rule covers newly introduced cars and light goods vehicles from March 2023, then all models on sale from March 2025. kept: Step 6 still teaches the 29 metre reaction distance and that a wet road needs longer; the other metre figures are left out so the step stays within two numbers."
+    },
+    {
+      "id": "C8",
+      "where": "brake-noises-5 step 1 and step 6",
+      "problem": "Step 1 says lifting off the accelerator can slow the car quietly. F38 and the opened US Department of Energy page say regenerative braking runs the motor in reverse, the wheels turn the motor, and that slows the vehicle. They do not say lifting off the accelerator, and they do not say quietly. Step 6 says corrosion can weaken braking. F45 and the opened RACV and RAC WA pages say metal brake parts can corrode from lack of regular use, so the brakes still need inspection. They do not say corrosion weakens braking.",
+      "evidence": "https://afdc.energy.gov/fueleconomy/animations/hybrids/fullhybrid/fullhybridbraking.html ; https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html ; https://rac.com.au/horizons/drive/evs-more-durable-at-high-mileages-says-new-research",
+      "answer": "fixed: Step 1 no longer says the car slows quietly or that slowing comes from lifting off. Step 6 no longer says corrosion can weaken braking; it says the brakes still need inspection because metal parts can corrode."
+    }
+  ]
+}
