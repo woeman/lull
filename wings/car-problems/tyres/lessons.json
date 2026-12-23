@@ -6,7 +6,7 @@
     "physics-7",
     "chemistry-7"
   ],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "tyres-1",
@@ -435,7 +435,7 @@
       "title": "A flat",
       "steps": [
         {
-          "heading": "A slow leak is not a repair you finish yourself",
+          "heading": "A slow leak needs a tyre shop",
           "text": "A small puncture can leak slowly over days or weeks. A lasting tread repair needs a tyre technician to remove the tyre and inspect the inside. Sidewall damage still needs replacement.",
           "facts": [
             "F38",

@@ -6,7 +6,7 @@
     "physics-3",
     "physics-7"
   ],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "brake-noises-1",
@@ -14,14 +14,14 @@
       "steps": [
         {
           "heading": "A squeal on the first stop",
-          "text": "AAA Club Alliance says brakes can squeal when first used, especially after moisture. AAA Mountain West Group says this can happen particularly in the morning. Pads are the gripping blocks.",
+          "text": "Brakes can squeal when first used. AAA Club Alliance says moisture can leave a thin layer of rust on them. AAA Mountain West Group says damp brakes squeak for a short time, particularly in the morning.",
           "facts": [
             "F1"
           ]
         },
         {
           "heading": "Grit trapped at the wheel",
-          "text": "AAA Club Alliance says dirt, sand or road debris can lodge between the brake pads and discs. Discs are the spinning metal plates at the wheels. That grit can cause a squeak.",
+          "text": "AAA Club Alliance says dirt, sand or road debris can lodge between the brake pads, the gripping blocks, and the discs, the spinning metal plates at the wheels. That grit can cause a squeak.",
           "facts": [
             "F2"
           ]
@@ -50,7 +50,7 @@
         },
         {
           "heading": "If the footbrake fails while driving",
-          "text": "South Australia says pump if the footbrake fails. Apply the parking handbrake gradually, because a sudden pull can lock the back wheels and cause a skid. Use a lower gear, stop, and have it towed.",
+          "text": "If the footbrake fails, South Australia says pump the pedal several times. If that doesn't help, put the handbrake on gradually, so the back wheels don't lock and skid. Change to a lower gear, stop, and have it towed.",
           "facts": [
             "F8",
             "F9",
@@ -159,7 +159,7 @@
         },
         {
           "heading": "Moisture can make the fluid boil",
-          "text": "When brake fluid boils, bubbles form and squash. The pedal goes spongy and the brakes can fail. If the pedal is spongy, do not drive. Have it towed to a mechanic.",
+          "text": "Brake fluid takes on moisture over time, so it boils more easily. Boiling makes bubbles that squash, so the pedal goes spongy and the brakes can fail. Don't drive with a spongy pedal. Have it towed to a mechanic.",
           "facts": [
             "F19",
             "F20"
@@ -227,9 +227,11 @@
       "steps": [
         {
           "heading": "A grind when you brake",
-          "text": "NRMA and AAA Mountain West Group say grinding when braking can mean the pads have worn away. The metal backing then scrapes the discs. Book it in with a mechanic.",
+          "text": "NRMA and AAA Mountain West Group say grinding when braking can mean the pads have worn away, so their metal backing scrapes the discs. Worn pads make stopping harder, so have a mechanic check it promptly.",
           "facts": [
-            "F21"
+            "F21",
+            "F5",
+            "F6"
           ]
         },
         {
@@ -335,7 +337,7 @@
       "steps": [
         {
           "heading": "A hard stop that still steers",
-          "text": "ABS, an anti-lock braking system, stops the wheels locking and reduces skidding, so you can keep steering in a hard stop. South Australia and the NSW Government describe that protection.",
+          "text": "ABS, an anti-lock braking system, stops the wheels locking when you brake hard. The US road safety agency, NHTSA, says that keeps the car steerable, so turning the wheel still changes where it goes.",
           "facts": [
             "F29"
           ]
@@ -349,14 +351,14 @@
         },
         {
           "heading": "Hold the pedal and steer",
-          "text": "With working ABS, press the pedal down hard and keep it there, and steer. Do not pump. NZ Transport Agency Waka Kotahi says pumping is for a pedal that has failed, not for ABS.",
+          "text": "If your car has ABS, NZ Transport Agency Waka Kotahi says never pump the brakes in an emergency. Keep the pedal pressed down hard and steer. Its advice to pump is for brakes that have failed.",
           "facts": [
             "F31"
           ]
         },
         {
           "heading": "When the car brakes by itself",
-          "text": "ANCAP says newly introduced cars and light goods vehicles needed emergency braking from March 2023, and all models on sale from March 2025. The system brakes if the driver does not.",
+          "text": "ANCAP says newly introduced cars and light goods vehicles had to have automatic emergency braking from March 2023, and all models on sale from March 2025. It brakes by itself if the driver does not.",
           "facts": [
             "F32"
           ]
@@ -413,7 +415,7 @@
             "When the road is wet at any speed",
             "When the car brakes by itself"
           ],
-          "why": "Pumping is the advice for a failed pedal, not for a hard stop with working ABS.",
+          "why": "NZ Transport Agency's advice to pump is for brakes that have failed. With working ABS, it says never pump in an emergency.",
           "facts": [
             "F31"
           ]
@@ -445,10 +447,11 @@
           ]
         },
         {
-          "heading": "The wheels turn the motor",
-          "text": "The US Department of Energy says the spinning wheels turn that motor, slowing the car and sending electricity back to the battery. Regenerative braking recovers energy instead of only using friction.",
+          "heading": "Some of the energy is used again",
+          "text": "The motor makes electricity as the wheels turn it, and that electricity goes back to the battery. The car can use it again later, instead of losing it all as heat in the brakes.",
           "facts": [
-            "F38"
+            "F38",
+            "F16"
           ]
         },
         {

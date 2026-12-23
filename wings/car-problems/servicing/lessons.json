@@ -6,7 +6,7 @@
     "chemistry-3",
     "physics-3"
   ],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "servicing-1",
@@ -49,8 +49,8 @@
           ]
         },
         {
-          "heading": "The logbook keeps the history",
-          "text": "Toyota Australia says the HiLux Double-Cab is serviced every six months or 10,000 kilometres. NRMA says the logbook lists the work due.",
+          "heading": "Another carmaker, another interval",
+          "text": "Toyota Australia says the HiLux Double-Cab needs a service every six months or 10,000 kilometres, whichever comes first. NRMA says a car's logbook shows what work is coming up, so check your own.",
           "facts": [
             "F6",
             "F8"
@@ -118,7 +118,7 @@
       "steps": [
         {
           "heading": "A film between moving metal",
-          "text": "Engine oil films moving parts to cut friction and wear. It carries heat away and takes dirt to the oil filter, and it helps protect metal from rust.",
+          "text": "Engine oil leaves a thin film between moving metal parts, which cuts friction and wear. It carries heat away, takes dirt to the oil filter, and helps protect the metal from rust.",
           "facts": [
             "F9",
             "F10",
@@ -342,7 +342,7 @@
         },
         {
           "heading": "An independent mechanic and the warranty",
-          "text": "The ACCC and NSW Fair Trading say an independent service need not affect the warranty if the work meets the carmaker's standards. Victoria treats genuine parts as warranty advice only.",
+          "text": "The ACCC and NSW Fair Trading say an independent mechanic can usually do the service under warranty, if the work meets the carmaker's standards. Consumer Affairs Victoria adds that genuine parts and lubricants must be used.",
           "facts": [
             "F28"
           ]
@@ -363,7 +363,7 @@
         },
         {
           "heading": "The bill, and where a dispute goes",
-          "text": "Victoria and Western Australia say ask for an itemised bill. A lien lets a repairer hold the car until an agreed bill is paid. Take a dispute to your state or territory consumer protection agency.",
+          "text": "In Victoria and Western Australia you can ask for an itemised bill. NSW says a repairer can keep the car until you pay, called a lien. Disputes go to your state or territory consumer agency.",
           "facts": [
             "F33",
             "F35"
@@ -385,14 +385,14 @@
           ]
         },
         {
-          "ask": "What does Consumer Affairs Victoria say about genuine parts and a warranty?",
-          "right": "Genuine parts are Victoria's advice for keeping a warranty",
+          "ask": "If an independent mechanic does the service, what does Consumer Affairs Victoria say keeps the warranty?",
+          "right": "Using genuine parts and lubricants",
           "wrong": [
-            "Every Australian service must use genuine parts",
-            "Genuine parts are required only on diesel cars",
-            "A warranty stays valid even when the wrong parts are fitted"
+            "Having the dealer repeat the service",
+            "Asking the carmaker to approve the quote",
+            "Paying the bill before the work starts"
           ],
-          "why": "Consumer Affairs Victoria links genuine parts to keeping a warranty, not to every service.",
+          "why": "Consumer Affairs Victoria says genuine parts and lubricants must be used for the warranty to stay valid.",
           "facts": [
             "F28"
           ]
@@ -467,7 +467,7 @@
         },
         {
           "heading": "High voltage is not a home job",
-          "text": "High voltage can cause shock, burns, fire or toxic battery gas. Only suitably qualified, trained and competent technicians may work on those parts. Transport WA says cars from 2019 need blue EV labels.",
+          "text": "High voltage can cause shock, burns, fire or toxic battery gas. Only suitably qualified, trained and competent technicians may work on those parts. Transport WA says electric and hybrid cars built from 2019 need blue EV labels.",
           "facts": [
             "F42",
             "F43",
