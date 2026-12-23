@@ -1,0 +1,955 @@
+{
+  "station": "finishing",
+  "wing": "building-a-house",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "The smooth white wall",
+      "idea": "Plasterboard sheets with recessed edges, taped joints and cornices hide the structure behind a seamless painted wall—and working up high on ladders carries Australia's highest home-product injury risk.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"]
+    },
+    {
+      "n": 2,
+      "title": "The bathroom that must not leak",
+      "idea": "Tiles and grout do not stop water by themselves: hidden membranes, sloped floors and waterstops keep moisture out of the structure, licensing rules vary by state, and older wet areas and tile cutting bring asbestos and silica hazards.",
+      "facts": ["F9", "F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17"]
+    },
+    {
+      "n": 3,
+      "title": "Paint",
+      "idea": "Paint bonds pigment to a surface with a drying binder, primers and sheen levels control adhesion and durability, and painting brings three serious hazards: old lead paint, solvent fumes in closed rooms and self-heating oily rags.",
+      "facts": ["F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26"]
+    },
+    {
+      "n": 4,
+      "title": "Underfoot",
+      "idea": "Floor coverings balance cleaning, sound and water resistance, timber needs edge gaps because humidity makes boards move, tiles feel cold because they pull heat from bare feet faster than carpet, and older vinyl floors can hide asbestos.",
+      "facts": ["F27", "F28", "F29", "F30", "F31", "F32", "F33", "F34"]
+    },
+    {
+      "n": 5,
+      "title": "Handing over the keys",
+      "idea": "Trim and doors finish the openings, practical completion and the final inspection create a written defects list, state guides set viewing benchmarks for workmanship, and state laws oblige builders to fix defects after handover.",
+      "facts": ["F35", "F36", "F37", "F38", "F39", "F40", "F41", "F42", "F43"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Plasterboard sheets are made by casting wet gypsum plaster between paper facings, forming flat wall and ceiling panels that also provide fire resistance.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Construction - Interior finishes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/construction/Interior-finishes",
+          "words": "Wet gypsum plaster is cast between paper facings to form large panels that are nailed to light timber or metal frameworks."
+        },
+        {
+          "title": "Numbers – Glossary",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/dlsweb/Toolbox/Measurement/content/glossary.htm",
+          "words": "Plasterboard – Flat board with a plaster core and outer paper coating."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Plasterboard sheets are commonly manufactured with recessed side edges so that tape and jointing compounds sit flush with the surrounding board surface.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "BRANZ Appraisal No. 1312 (2026): Proroc NZ Plasterboard Wall Partitions",
+          "publisher": "BRANZ",
+          "url": "https://www.branz.co.nz/assets/certified-products/1312-Proroc-NZ-Plasterboard-Wall-Partitions.pdf",
+          "words": "The boards are available with square edges on both sides or with both edges recessed for the application of stopping compounds."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "The joins and fastener holes between plasterboard sheets disappear because a plasterer reinforces the seams with joint tape, fills them with setting compound and sands them flush into a seamless surface.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "362231 Plasterer (Wall and Ceiling) — OSCA 2024 v1.0",
+          "publisher": "Australian Bureau of Statistics",
+          "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/3/36/362/3622/362231",
+          "words": "Covers joins and nail holes with wet plaster, joint tape and sealing compound, then smooths them using wet brush and sandpaper"
+        },
+        {
+          "title": "Construction - Interior finishes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/construction/Interior-finishes",
+          "words": "The joints between the panels are filled with a hard-setting resin compound, giving a smooth seamless surface that has considerable fire resistance."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "A cornice (or coving) is a shaped moulding fitted along the wall-and-ceiling junction, bridging the corner with a neat transition whose mitred joints are filled and smoothed.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "CPCCPB3012 Cut and fix paper-faced cornices",
+          "publisher": "National Training Register (training.gov.au)",
+          "url": "https://training.gov.au/training/details/CPCCPB3012",
+          "words": "Fit cornice using methods of temporary or permanent fixing to hold the cornice in place at the wall and ceiling junction."
+        },
+        {
+          "title": "Coving",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/coving",
+          "words": "Coving, in architecture, concave molding or arched section of wall surface."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Water-resistant plasterboard is used in wet areas such as bathrooms and kitchens, but behind tiles in a shower or splash zone it still needs a waterproofing system rather than relying on the board alone.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Wet area wall and ceiling linings and finishes",
+          "publisher": "BRANZ Level",
+          "url": "https://www.level.org.nz/wet-areas/wet-area-wall-and-ceiling-linings-and-finishes/",
+          "words": "Water-resistant plasterboard must be protected by a waterproofing system when used as a substrate for tiling in a shower"
+        },
+        {
+          "title": "Construction - Interior finishes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/construction/Interior-finishes",
+          "words": "In wet areas such as kitchens and bathrooms, water-resistant gypsum board is used, sometimes with the addition of adhesive-applied ceramic tile."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Gypsum plasterboard ceilings can become unstable and fail because of water penetration, poor installation, inappropriate loads or misuse of the roof space, often showing warning signs such as sagging sheets or a dropping cornice.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Is your ceiling stressed? Be aware of warning signs before collapse",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/announcements/your-ceiling-stressed-be-aware-of-warning-signs-collapse",
+          "words": "Causes of ceiling failure can include inappropriate materials or loads, incorrect use of the roof space, poor installation or water penetration."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Around the home, falls from ladders are linked to more deaths and serious injuries in Australia than any other product—causing broken limbs, spinal cord damage, severe brain injury or death—when a ladder is in poor condition, unstable or used unsafely.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Steps to Home Ladder Safety",
+          "publisher": "NSW Agency for Clinical Innovation",
+          "url": "https://aci.health.nsw.gov.au/home-ladder-safety",
+          "words": "Around the home, ladders are linked to more deaths and serious injuries than any other product."
+        },
+        {
+          "title": "Ladders guide",
+          "publisher": "Australian Competition and Consumer Commission (Product Safety Australia)",
+          "url": "https://www.productsafety.gov.au/consumers/be-safe-around-the-home/use-garden-and-outdoor-products-safely/ladders-guide",
+          "words": "falls can occur and cause fractured limbs, spinal cord damage, severe brain injury or death."
+        },
+        {
+          "title": "DIY injuries, Summary",
+          "publisher": "Australian Institute of Health and Welfare",
+          "url": "https://www.aihw.gov.au/reports/injury/diy-injuries/summary",
+          "words": "Falling from a ladder was the most common cause of DIY injury in 2013–14"
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "To prevent ladder falls, set the ladder on a firm, flat surface with spreaders locked, maintain three points of contact while climbing, keep your waist centred between the side rails rather than reaching sideways, and stay off the top steps or rungs.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Steps to Home Ladder Safety",
+          "publisher": "NSW Agency for Clinical Innovation",
+          "url": "https://aci.health.nsw.gov.au/home-ladder-safety",
+          "words": "Maintain three points of contact at all times – hold the ladder with both hands as you climb and carry tools in a tool belt."
+        },
+        {
+          "title": "Ladders guide",
+          "publisher": "Australian Competition and Consumer Commission (Product Safety Australia)",
+          "url": "https://www.productsafety.gov.au/consumers/be-safe-around-the-home/use-garden-and-outdoor-products-safely/ladders-guide",
+          "words": "Take time to set up your ladder on a firm, flat surface and lock the spreaders."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Even when bathroom tiles resist water, cement-based grout is not waterproof, so a compliant waterproofing membrane beneath the tiles is essential to prevent mould growth, structural damage and water spreading into dry rooms.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Wet area liquid membrane thickness",
+          "publisher": "BRANZ",
+          "url": "https://www.branz.co.nz/design-build/articles/wet-area-liquid-membrane-thickness-2",
+          "words": "While tiles may be impervious to water, cement-based grout is not, so applying the waterproofing membrane properly is crucial."
+        },
+        {
+          "title": "Waterproofing of wet areas",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/industry-updates/waterproofing-of-wet-areas",
+          "words": "Compliant waterproofing in wet areas, such as bathrooms and showers, is crucial to preventing moisture-related issues like mould growth, structural damage and water infiltration"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Wet-area waterproofing uses solid sheet or liquid-applied membranes with fillets or bond breakers at corners and movement joints so the membrane can flex without tearing, while avoiding overly thick single liquid coats that cure unevenly and form pinholes.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Waterproofing work",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/business-and-economy/licences-and-credentials/building-and-trade-licences-and-registrations/waterproofing-work",
+          "words": "The protective treatment used is solid membranes or membranes applied by brush, roller or any other method."
+        },
+        {
+          "title": "Waterproofing of wet areas",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/industry-updates/waterproofing-of-wet-areas",
+          "words": "Applying the waterproofing membrane too thickly in a single coat can result in surface curing faster than the layers underneath."
+        },
+        {
+          "title": "Building Defects Library (v1.1, June 2025)",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2025-06/building-defects-library.pdf.pdf",
+          "words": "At any change of plane or materials, and at movement joints, fillets or bond breakers shall be used where the membrane is bonded"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Shower floors need a floor waste and a sloped surface so water drains away instead of ponding; under the National Construction Code 2022, a wet-area floor sloping to a floor waste must have a minimum fall of 1:80 and a maximum fall of 1:50.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Waterproofing of wet areas",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/industry-updates/waterproofing-of-wet-areas",
+          "words": "The minimum fall to the waste must be 1:80 and the maximum fall to the waste must be 1:50"
+        },
+        {
+          "title": "Building Defects Library (v1.1, June 2025)",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2025-06/building-defects-library.pdf.pdf",
+          "words": "floor plane to the waste must be 1:80; and b. the maximum continuous fall of a floor plane to the waste must be 1:50."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Waterstops and perimeter flashings—strips of impervious material such as metal or aluminium bonded to the waterproofing membrane—are fitted at shower boundaries and wet-area doorways so moisture cannot track out into dry rooms.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Waterproofing of wet areas",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/industry-updates/waterproofing-of-wet-areas",
+          "words": "These are strips of impervious material like metal or aluminium that are fitted to divert moisture movement away from dry areas."
+        },
+        {
+          "title": "Building Defects Library (v1.1, June 2025)",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2025-06/building-defects-library.pdf.pdf",
+          "words": "a waterstop that has a vertical leg finishing flush with the top of the finished floor level shall be installed at floor level openings"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Bathroom waterproofing is licensed trade work above set job values in several Australian states: as of 2025–2026, New South Wales requires a contractor licence for residential waterproofing worth more than $5,000 in labour and materials (including GST), while Queensland requires a licensed contractor and waterproofing certificate for work exceeding $3,300.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Waterproofing work",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/business-and-economy/licences-and-credentials/building-and-trade-licences-and-registrations/waterproofing-work",
+          "words": "a contractor licence to do any residential building or trade work, including waterproofing, which is valued at more than $5000"
+        },
+        {
+          "title": "Apply for an individual contractor licence",
+          "publisher": "Service NSW",
+          "url": "https://www.service.nsw.gov.au/transaction/apply-individual-contractor-licence",
+          "words": "Builders and tradespeople in NSW need to be licensed to do building work where the total cost of labour and materials is more than $5,000."
+        },
+        {
+          "title": "Handover and final documentation",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/build-renovate/finalising-work/handover-final-documentation",
+          "words": "Waterproofing certificate (Form 43 or Form 12 depending on the circumstance) is required when waterproofing work exceeds $3,300."
+        },
+        {
+          "title": "Submission IR-023: Queensland Productivity Commission Construction Productivity Interim Report",
+          "publisher": "Ipswich City Council (published by Queensland Productivity Commission)",
+          "url": "https://qpc.qld.gov.au/wp-content/uploads/IR-023-Ipswich-City-Council.pdf",
+          "words": "issues already arise with works undertaken below the $3,300 unlicenced works threshold. This can include works involving the waterproofing of wet areas"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "In Victoria, waterproofing is not yet a separately licensed trade and is not a mandatory building-surveyor inspection stage as of 2024–2026; generally only the builder needs registration and holds responsibility for compliance, though the Victorian Government has named waterproofing a priority for future licensing.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Registration and licensing of carpenters",
+          "publisher": "Department of Transport and Planning, Victorian Government (Engage Victoria)",
+          "url": "https://engage.vic.gov.au/registration-and-licensing-of-carpenters",
+          "words": "In addition to carpentry, the Government has identified waterproofing and welding as priorities for registration and licensing in a future stage."
+        },
+        {
+          "title": "Fact sheet: Building PIP (Proactive Inspections Program) Update and Common Non-compliances",
+          "publisher": "Building and Plumbing Commission (Victorian Building Authority)",
+          "url": "https://www.bpc.vic.gov.au/__data/assets/pdf_file/0013/25015/VBA-Fact-Sheet-Building-PIP-Proactive-Inspections-Program-Update-and-Common-Non-compliances.pdf",
+          "words": "While stages such as pre-plastering and waterproofing are crucial for the quality and longevity of the build, they are not included as mandatory notification stages"
+        },
+        {
+          "title": "Fact sheet: Water ingress in buildings: Balconies, roofs and drainage",
+          "publisher": "Building and Plumbing Commission (Victorian Building Authority)",
+          "url": "https://www.bpc.vic.gov.au/__data/assets/pdf_file/0017/25019/VBA-Fact-Sheet-PES-24-October-2024-Water-ingress-in-buildings-Balconies,-roofs-and-drainage-Research-insights.pdf",
+          "words": "Under the current legislative framework, the builder is responsible for ensuring the building works and completed comply with the Building Act, Regulations"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Australian homes built or renovated before 1990 may contain asbestos cement sheeting (such as Tilux or early tile backing boards) in bathroom, toilet, kitchen and laundry walls and ceilings; cutting, sanding or drilling it releases fibres that cause fatal lung cancer, mesothelioma and asbestosis, so leave intact sheeting undisturbed and hire a licensed asbestos removalist if work is needed.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Householders and home renovators",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency",
+          "url": "https://www.asbestossafety.gov.au/about-asbestos/practical-guidance/householders-and-home-renovators",
+          "words": "wall and ceiling panels & sheeting, particularly in wet areas such as the kitchen, bathroom, toilet & laundry"
+        },
+        {
+          "title": "What is asbestos and why is it dangerous?",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency",
+          "url": "https://www.asbestossafety.gov.au/about-asbestos/understanding-asbestos/what-asbestos-and-why-it-dangerous",
+          "words": "The fibres can become trapped in the lungs, causing life-threatening diseases such as lung cancer, mesothelioma and asbestosis."
+        },
+        {
+          "title": "Cement sheeting and asbestos",
+          "publisher": "NSW Environment Protection Authority (Asbestos in NSW)",
+          "url": "https://www.asbestos.nsw.gov.au/cement-sheeting-and-asbestos",
+          "words": "Tilux - coloured, patterned and waterproof, this sheeting was used in wet areas like kitchens, bathrooms and laundries."
+        },
+        {
+          "title": "Asbestos safety",
+          "publisher": "NSW Environment Protection Authority (Asbestos in NSW)",
+          "url": "https://www.asbestos.nsw.gov.au/asbestos-safety",
+          "words": "Exposure to asbestos fibres can cause serious health conditions like lung cancer and mesothelioma."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Ceramic and porcelain tiles contain crystalline silica, and dry cutting, grinding or drilling them releases fine dust that scars the lungs and causes incurable silicosis and lung cancer; since 1 September 2024 stronger national WHS rules cover materials with at least 1% crystalline silica, requiring controls such as wet cutting, on-tool dust extraction and a fit-for-purpose respirator.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Crystalline silica: Safety basics",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/crystalline-silica-safety-basics",
+          "words": "Silicosis occurs when crystalline silica dust scars the lungs. It's a serious and incurable disease"
+        },
+        {
+          "title": "Respirable crystalline silica",
+          "publisher": "SafeWork SA",
+          "url": "https://www.safework.sa.gov.au/industry/construction/silica",
+          "words": "Effective 1 September 2024, Work Health and Safety ministers agreed to stronger regulation of processing of materials containing crystalline silica substances across all industries"
+        },
+        {
+          "title": "Engineered stone ban",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/silica/engineered-stone-ban",
+          "words": "1 September 2024, amendments to the model WHS Regulations provide for the stronger regulation of work with all materials containing at least 1% crystalline silica"
+        },
+        {
+          "title": "Prohibited goods: Engineered stone",
+          "publisher": "Australian Border Force",
+          "url": "https://www.abf.gov.au/prohibited-goods-subsite/Pages/engineered-stone.aspx",
+          "words": "contains at least 1% crystalline silica substance as a weight/weight concentration, and are manufactured by mixing natural stone"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Because cutting engineered stone generated hazardous levels of silica dust linked to severe lung disease, Australia banned the manufacture, supply, processing and installation of engineered stone benchtops, panels and slabs from 1 July 2024 and banned importing them from 1 January 2025; installed legacy benchtops do not need removal, but any repair, modification or removal requires a qualified tradesperson using dust controls and notifying the WHS regulator.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Engineered stone ban",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/silica/engineered-stone-ban",
+          "words": "The manufacture, supply, processing and installation of engineered stone benchtops, panels and slabs is banned in Australia."
+        },
+        {
+          "title": "Engineered stone prohibition",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency",
+          "url": "https://www.asbestossafety.gov.au/silicasafety/about-silica/working-silica/engineered-stone-prohibition",
+          "words": "A ban on the importation of engineered stone benchtops, panels or slabs took effect on 1 January 2025."
+        },
+        {
+          "title": "Prohibited goods: Engineered stone",
+          "publisher": "Australian Border Force",
+          "url": "https://www.abf.gov.au/prohibited-goods-subsite/Pages/engineered-stone.aspx",
+          "words": "The domestic ban took effect on 1 July 2024 under the model Work, Health and Safety (WHS) Regulations (Engineered Stone)."
+        },
+        {
+          "title": "Crystalline silica: Safety basics",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/crystalline-silica-safety-basics",
+          "words": "From 1 July 2024, the manufacture, supply, processing or installation of engineered stone benchtops, panels or slabs is banned in Victoria."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "The two essential ingredients in paint are fine pigment particles for colour and a liquid binding medium that dries into a solid film to hold the pigment onto the surface.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Materials of Art",
+          "publisher": "National Gallery of Australia",
+          "url": "https://nga.gov.au/exhibitions/materials-of-art/",
+          "words": "Fine particles of pigment are suspended in a fluid medium which binds them to the surface of the support when the paint dries."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Water-based (latex) paints carry synthetic resins—most commonly acrylic—in water, whereas modern solvent-borne (oil-based) paints use linseed oil or synthetic alkyd resins as their binder.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Technical note: Painting Maintenance",
+          "publisher": "Department of Environment and Heritage Protection, Queensland Government",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0022/67153/tn-painting-maintenance.pdf",
+          "words": "Latex paints are synthetic resins carried in water. Most quality latex paints contain acrylic resins."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "A primer or sealer is applied before finish coats to even out the absorbency and texture of the bare surface so topcoats bond evenly and do not peel over porous plasterboard or jointing compound.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Materials of Art",
+          "publisher": "National Gallery of Australia",
+          "url": "https://nga.gov.au/exhibitions/materials-of-art/",
+          "words": "Priming modifies the absorbency and texture of the support as well as the colour of the overlaid paint."
+        },
+        {
+          "title": "Information and obligations for registered painters and decorators",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/multi-step-guides/Information%20and%20obligations%20for%20registered%20building%20services%20providers/information-and-obligations-registered-painters-and-decorators",
+          "words": "In such cases, it is often found that no sealer had been applied and excessive jointing material existed beneath the peeling paint"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Paint peels, blisters or chalks when surface grime or incompatible coatings block adhesion, when moisture or evaporating solvent pushes through the film, or when the binder gradually breaks down into powder.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Technical note: Painting Maintenance",
+          "publisher": "Department of Environment and Heritage Protection, Queensland Government",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0022/67153/tn-painting-maintenance.pdf",
+          "words": "Environmental grime or organic matter can be a barrier to the proper adhesion of paint layers and can cause peeling if it is not removed"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Sheen level describes how much light a dried paint surface reflects, from matt (flat) to high gloss: glossier paints are more durable, easier to clean and more resistant to mould but highlight surface flaws, whereas matt paints hide flaws better yet mark more easily and belong in dry rooms.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "House painting tips from a professional painter",
+          "publisher": "BRANZ",
+          "url": "https://www.branz.co.nz/design-build/articles/house-painting-tips-from-a-professional-painter",
+          "words": "Higher-gloss paint can highlight imperfections and defects in the surface, while lower-sheen paint may collect grime more easily and be more difficult to keep clean."
+        },
+        {
+          "title": "Wet area wall and ceiling linings and finishes",
+          "publisher": "BRANZ Level",
+          "url": "https://www.level.org.nz/wet-areas/wet-area-wall-and-ceiling-linings-and-finishes/",
+          "words": "Matt finish coatings should only be used in dry areas."
+        },
+        {
+          "title": "Information and obligations for registered painters and decorators",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/multi-step-guides/Information%20and%20obligations%20for%20registered%20building%20services%20providers/information-and-obligations-registered-painters-and-decorators",
+          "words": "The use of gloss and semi-gloss paints highlights imperfections in the surface being painted."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Australian homes built before 1970 often contain lead-based paint, and disturbing it creates toxic dust that can be breathed in or swallowed; young children and pregnant women face the greatest risk because lead harms developing brains—causing behavioural and learning difficulties—and passes to an unborn baby, damaging its brain, kidneys and nervous system.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Lead exposure and poisoning factsheet",
+          "publisher": "Sydney Children's Hospitals Network (NSW Health)",
+          "url": "https://www.schn.health.nsw.gov.au/factsheets/lead-exposure-and-poisoning",
+          "words": "Lead-based paint used in homes built before 1970 can create dangerous dust when disturbed, especially during renovations."
+        },
+        {
+          "title": "Elevated blood-lead",
+          "publisher": "Metro North Hospital and Health Service (Queensland Health)",
+          "url": "https://metronorth.health.qld.gov.au/hospitals-services/phu/blood-lead",
+          "words": "This can result in serious health issues in the developing foetus and infant, including damaging the baby's brain, kidneys and nervous system."
+        },
+        {
+          "title": "Indoor air quality",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/live-adapt/indoor-air-quality",
+          "words": "Lead paint is most likely to be found in homes built before 1970."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Before repainting or renovating any pre-1970 surface, test the paint for lead, avoid dry sanding, abrasive blasting or burning lead paint, and contact a professional for lead paint removal if needed.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Lead exposure and poisoning factsheet",
+          "publisher": "Sydney Children's Hospitals Network (NSW Health)",
+          "url": "https://www.schn.health.nsw.gov.au/factsheets/lead-exposure-and-poisoning",
+          "words": "test for lead in any pre-1970 paint in your home and contact a professional for lead paint removal if needed"
+        },
+        {
+          "title": "Indoor air quality",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/live-adapt/indoor-air-quality",
+          "words": "Avoid sanding, abrasive blasting or burning paint containing lead, for example on window frames."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "Solvent vapours and volatile organic compounds from paints and varnishes cannot escape easily in closed rooms, rapidly building up to levels that can cause irritation, headaches, dizziness, liver damage, unconsciousness, asphyxiation, fire or explosion; choose water-based or low-VOC paints, avoid solvents in enclosed spaces, ventilate with open doors, windows and fans, and remember disposable dust masks do not stop solvent vapours.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Managing risks of exposure to solvents in the workplace",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/system/files/documents/1702/managing-risk-exposure-solvents.pdf",
+          "words": "Solvent vapours cannot escape easily in an enclosed or partially enclosed space like a pit, small room or inside a vehicle."
+        },
+        {
+          "title": "Painting module (safe@work)",
+          "publisher": "Victorian Government",
+          "url": "https://www.vic.gov.au/safework/safework-industry-modules/painting-module",
+          "words": "Exposure to high levels of some solvents can cause liver damage, unconsciousness and death."
+        },
+        {
+          "title": "Indoor air quality",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/live-adapt/indoor-air-quality",
+          "words": "Use surface-coating products that are water based or classed as containing zero or low levels of VOCs."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Rags soaked in drying oils such as linseed oil, oil-based paints or timber stains can self-heat and catch fire spontaneously without a flame because the oil oxidises in air and releases heat that gets trapped when rags are bunched or piled; immediately immerse them in water or spread them flat in a safe place to dry, and carry them only in sealed metal containers.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Self-Heating and Spontaneous Combustion",
+          "publisher": "South Australian Metropolitan Fire Service",
+          "url": "https://mfs.sa.gov.au/community-safety/safety-and-education/fact-sheets/self-heating-and-spontaneous-ignition",
+          "words": "Spontaneous combustion occurs when a combustible material is heated to its ignition temperature by a chemical reaction involving the oxygen in the air (oxidation)."
+        },
+        {
+          "title": "Hazardous Materials",
+          "publisher": "South Australian Metropolitan Fire Service",
+          "url": "https://mfs.sa.gov.au/community-safety/safety-and-education/fact-sheets/hazardous-materials",
+          "words": "Rags used with oil-based paints or glazes, linseed oil or other drying oils should be either immersed in water or spread out flat"
+        },
+        {
+          "title": "Fire safety around your property",
+          "publisher": "Queensland Fire Department",
+          "url": "https://www.fire.qld.gov.au/safety-education/using-fire-indoors/property",
+          "words": "should either be immersed in water or spread out in a safe place to dry immediately after use."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Residential floor finishes involve practical trade-offs: carpet is widespread but old, poorly cleaned carpet traps dust and pollutants, whereas ceramic tiles, vinyl and polished timber are easier to clean, suit hard-use or wet zones, and freely transmit impact sound.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Indoor air quality",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/live-adapt/indoor-air-quality",
+          "words": "Poorly cleaned and old carpets with flattened fibres become reservoirs for dust and microbiological pollutants."
+        },
+        {
+          "title": "Flooring",
+          "publisher": "WoodSolutions (Forest and Wood Products Australia)",
+          "url": "https://www.woodsolutions.com.au/applications-products/interior/flooring",
+          "words": "With respect to sound transmission timber flooring is no different to other hard flooring surfaces and will freely transfer impact sounds."
+        },
+        {
+          "title": "Construction - Interior finishes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/construction/Interior-finishes",
+          "words": "In wet or hard-use areas vinyl-composition tiles or ceramic tiles are used."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Water-resistant flexible sheet vinyl with sealed joints is accepted as a wet-area flooring finish under Australia's National Construction Code Deemed-to-Satisfy rules, whereas individual vinyl planks and tiles are not and may require a performance solution.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Fact sheet: Water ingress in buildings: Balconies, roofs and drainage",
+          "publisher": "Building and Plumbing Commission (Victorian Building Authority)",
+          "url": "https://www.bpc.vic.gov.au/__data/assets/pdf_file/0017/25019/VBA-Fact-Sheet-PES-24-October-2024-Water-ingress-in-buildings-Balconies,-roofs-and-drainage-Research-insights.pdf",
+          "words": "While water resistant flexible sheet flooring material with sealed joints (e.g. sheet vinyl) are included in the accepted list of waterproof or water-resistant materials"
+        },
+        {
+          "title": "Wet area wall and ceiling linings and finishes",
+          "publisher": "BRANZ Level",
+          "url": "https://www.level.org.nz/wet-areas/wet-area-wall-and-ceiling-linings-and-finishes/",
+          "words": "Sheet vinyl has excellent resistance to water and is suitable for use in showers (open showers)."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Timber floors move with the seasons because wood absorbs and releases moisture as humidity and temperature change—shrinking to open slight gaps in dry weather and expanding across the board width in humid weather.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Laying Timber Flooring",
+          "publisher": "WoodSolutions (Forest and Wood Products Australia)",
+          "url": "https://www.woodsolutions.com.au/campus/course/laying-timber-flooring",
+          "words": "Floors move because timber expands and contracts, in response to seasonal variations in humidity and temperature."
+        },
+        {
+          "title": "Flooring",
+          "publisher": "WoodSolutions (Forest and Wood Products Australia)",
+          "url": "https://www.woodsolutions.com.au/applications-products/interior/flooring",
+          "words": "During dry, less humid weather, gaps will appear between floorboards where the floor has shrunk."
+        },
+        {
+          "title": "Ventilation Under Timber Floors (Technical Publication Series No. 11)",
+          "publisher": "State Forests of New South Wales (NSW DPIRD)",
+          "url": "https://www.dpird.nsw.gov.au/__data/assets/pdf_file/0016/390301/TPS-11-Ventilation-Under-Timber-Floors.pdf",
+          "words": "the relative movement in the width of floor boards is usually critical and the wider the board the greater the potential for movement will be."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Fitted timber floors require a minimum 10 mm perimeter expansion gap along walls—alongside good subfloor ventilation—because boards that absorb moisture with nowhere to expand can cup, lift or buckle.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Flooring",
+          "publisher": "WoodSolutions (Forest and Wood Products Australia)",
+          "url": "https://www.woodsolutions.com.au/applications-products/interior/flooring",
+          "words": "Fitted floors require a minimum 10mm expansion gap between floor boards and any internal or external wall structures"
+        },
+        {
+          "title": "Laying floors - End-matched flooring",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/10_floor_systems/13_fitted_floors/page_003.htm",
+          "words": "Fitted flooring must be kept 10 mm clear of walls or wall plates that are parallel to the length of the boards."
+        },
+        {
+          "title": "Ventilation Under Timber Floors (Technical Publication Series No. 11)",
+          "publisher": "State Forests of New South Wales (NSW DPIRD)",
+          "url": "https://www.dpird.nsw.gov.au/__data/assets/pdf_file/0016/390301/TPS-11-Ventilation-Under-Timber-Floors.pdf",
+          "words": "Alternatively, the floor may react to excess moisture by lifting in a continuous curve, known as doming"
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "A tiled floor feels colder underfoot than carpet at the exact same room temperature because tile conducts thermal energy away from bare skin faster than poor conductors like carpet or wood.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "11.2 Heat, Specific Heat, and Heat Transfer",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer",
+          "words": "The tile material removes heat from your skin at a greater rate than the carpeting, which makes it feel colder."
+        },
+        {
+          "title": "Thermal mass",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/thermal-mass",
+          "words": "Most common building materials with high VHC also tend to be quite conductive, making them poor insulators."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Heavy floor materials such as concrete and ceramic tiles have high thermal mass—absorbing and storing heat readily—whereas lighter materials like timber and cloth have low thermal mass and do not store much heat.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Thermal mass",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/thermal-mass",
+          "words": "Materials such as concrete, bricks and tiles absorb and store heat. They are therefore said to have high thermal mass."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "New floor finishes, adhesives and synthetic carpets can emit volatile organic compounds (VOCs) that cause headaches and eye, nose or throat irritation, so resurfaced rooms should be thoroughly ventilated until odours fade.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Indoor air quality",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/live-adapt/indoor-air-quality",
+          "words": "When adding new furnishings or resurfacing walls and floors, ensure rooms are fully ventilated until the odour reduces considerably or disappears."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Australian homes built or renovated before 1990 may contain asbestos in vinyl floor tiles, the felt backing under sheet vinyl or linoleum, and black floor adhesives; sanding, grinding or tearing them up releases airborne fibres that cause lung cancer, mesothelioma and asbestosis, so leave intact floors undisturbed and engage a licensed asbestos removalist if removal is needed.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Householders and home renovators",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency",
+          "url": "https://www.asbestossafety.gov.au/about-asbestos/practical-guidance/householders-and-home-renovators",
+          "words": "vinyl floor tiles, felt backing for vinyl and linoleum flooring"
+        },
+        {
+          "title": "Asbestos Product Guide: Floors",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency",
+          "url": "https://products.asbestossafety.gov.au/products/building-structures/floors/",
+          "words": "Paint-on adhesives for attachment to floorboards/slabs may also contain asbestos. Particularly if black in colour."
+        },
+        {
+          "title": "Indoor air quality",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/live-adapt/indoor-air-quality",
+          "words": "Non-friable asbestos-containing products include asbestos cement sheeting and vinyl floor tiles."
+        },
+        {
+          "title": "What is asbestos and why is it dangerous?",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency",
+          "url": "https://www.asbestossafety.gov.au/about-asbestos/understanding-asbestos/what-asbestos-and-why-it-dangerous",
+          "words": "Asbestos becomes dangerous to health when the fibres are released into the air and inhaled."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Skirting boards run along the base of internal walls and architraves frame openings such as doorways, concealing the raw edges and gaps where adjoining finishes meet.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Building Design Fieldbook, Chapter 15: Interiors, Finishes and Everyday Use",
+          "publisher": "OnShift Education",
+          "url": "https://onshift.edu.au/training/cert-iv-residential-drafting/fieldbook/chapter-15",
+          "words": "A skirting runs along the foot of an internal wall. An architrave frames an opening such as a doorway."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Most internal doors in houses are hollow-core—made of thin wood veneers glued over a honeycomb paper core with solid timber edge strips—and door manufacturers recommend sealing all exposed edges to prevent moisture damage.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Construction - Interior finishes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/construction/Interior-finishes",
+          "words": "Doors in residential buildings are usually of the hollow-core type, with thin veneers of wood glued over a honeycomb paper core"
+        },
+        {
+          "title": "Information and obligations for registered painters and decorators",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/multi-step-guides/Information%20and%20obligations%20for%20registered%20building%20services%20providers/information-and-obligations-registered-painters-and-decorators",
+          "words": "Door manufacturers recommend that exposed edges of all doors be sealed in such a manner so as to avoid potential moisture damage."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Handover normally takes place after practical completion—when the contracted work is finished—following an inspection where any defects, incomplete items or departures from the specification are recorded in a written defects list with a plan to fix them.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Handover and final documentation",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/build-renovate/finalising-work/handover-final-documentation",
+          "words": "Handover usually happens after practical completion, once the major work is done and any agreed minor defects have been listed"
+        },
+        {
+          "title": "Practical completion inspection",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/build-renovate/finalising-work/practical-completion-inspection",
+          "words": "All defects, incomplete work or items not built to specification are documented in a 'defects list'"
+        },
+        {
+          "title": "Western Australia Guide to Standards and Tolerances 2019",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2024-11/guide_to_standards_and_tolerances_2019_wa_17521.pdf",
+          "words": "Generally, the date of practical completion is the day when the work carried out under the contract is completed"
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Final handover also requires official compliance paperwork from a building certifier: in Queensland (as of 2026), a Form 21 Final Inspection Certificate certifies upon final inspection that a completed detached house complies with its building approval.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Handover and final documentation",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/build-renovate/finalising-work/handover-final-documentation",
+          "words": "Final inspection certificate (Form 21) is relevant for detached houses and smaller structures, indicating satisfactory completion of building work and compliance"
+        },
+        {
+          "title": "Building and Plumbing Newsflash 642: Forms for finalising building work (13 October 2026)",
+          "publisher": "Department of Housing and Public Works, Queensland Government",
+          "url": "https://www.housing.qld.gov.au/__data/assets/pdf_file/0016/93301/building-and-plumbing-newsflash-642.pdf",
+          "words": "Section 99 states that the building certifier must ensure the owner of the building is given a Final Inspection Certificate (Form 21 or 17)"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "State Guides to Standards and Tolerances—published by building regulators in Victoria, Queensland and Western Australia—provide recognised advisory benchmarks for acceptable workmanship, while legislation, the National Construction Code, Australian Standards and the contract always take precedence.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Guide to Standards and Tolerances 2026",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/resource-hub/guides/guide-to-standards-and-tolerances-2026",
+          "words": "The Guide to Standards and Tolerances provides recognised benchmarks for assessing the quality of domestic building work."
+        },
+        {
+          "title": "Standards and Tolerances Guide (Queensland, December 2023)",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/documents/guide-standards-tolerances.pdf",
+          "words": "between the Guide and an Act, Regulations, the NCC, Australian Standards, manufacturer's installation requirements; all of these take precedence over the Guide."
+        },
+        {
+          "title": "Western Australia Guide to Standards and Tolerances 2019",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2024-11/guide_to_standards_and_tolerances_2019_wa_17521.pdf",
+          "words": "The Guide is intended to inform parties as to what is an acceptable standard of workmanship in home building work."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Under the Queensland and Western Australian Standards and Tolerances guides, painted walls, ceilings and floors are inspected from a normal viewing distance of 1.5 metres or greater under diffused (non-critical) light, and builders do not have to fix damage caused by the homeowner's own actions.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Standards and Tolerances Guide (Queensland, December 2023)",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/documents/guide-standards-tolerances.pdf",
+          "words": "A normal viewing position is looking from a distance of 1.5m or greater"
+        },
+        {
+          "title": "Western Australia Guide to Standards and Tolerances 2019",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2024-11/guide_to_standards_and_tolerances_2019_wa_17521.pdf",
+          "words": "Builders do not have to rectify damage caused by the owner's actions or those of other people engaged by the owner."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "A builder's obligation to fix defects continues after handover under state rules: in Queensland, a contractor must repair non-structural defects noticed at handover or within 12 months of completion (per QBCC guidance current in 2025).",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Practical completion inspection",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/build-renovate/finalising-work/practical-completion-inspection",
+          "words": "A contractor must repair any defects noticed at handover or within 12 months of when the work is finished."
+        },
+        {
+          "title": "Standards and Tolerances Guide (Queensland, December 2023)",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/documents/guide-standards-tolerances.pdf",
+          "words": "Generally the 12 month time frame applies to non-structural building work and the 6 years and 6 month time frame to structural building work."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "In Western Australia, homeowners have up to 6 years after practical completion of a regulated building service to lodge a workmanship complaint with Building and Energy (current as of 2025).",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Western Australia Guide to Standards and Tolerances 2019",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2024-11/guide_to_standards_and_tolerances_2019_wa_17521.pdf",
+          "words": "The BSCRA Act requires that the complaint be made within six years after the completion of the regulated building service."
+        },
+        {
+          "title": "WA polybutylene plumbing failures",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/organisation/building-and-energy/wa-polybutylene-plumbing-failures",
+          "words": "remain eligible to lodge a building services complaint with Building and Energy within 6 years of practical completion."
+        },
+        {
+          "title": "Information and obligations for registered painters and decorators",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/multi-step-guides/Information%20and%20obligations%20for%20registered%20building%20services%20providers/information-and-obligations-registered-painters-and-decorators",
+          "words": "A consumer can lodge a complaint against a painter's workmanship for a period of up to six years after practical completion"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "In Victoria, from 1 July 2026, the Building and Plumbing Commission introduced a First Resort Home Warranty scheme for new eligible domestic building projects up to 3 storeys—replacing Domestic Building Insurance—alongside a new rectification order power to direct builders to fix defective work after homeowners move in.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Better protections for homeowners start today",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/news/2026/better-protections-for-homeowners-start-today",
+          "words": "the BPC now has a new rectification order power that allows it to act against a builder after the homeowner has moved in"
+        },
+        {
+          "title": "Security for Victorians building or buying a home",
+          "publisher": "Department of Transport and Planning, Victorian Government (Engage Victoria)",
+          "url": "https://engage.vic.gov.au/security-buying-building-a-home",
+          "words": "the Building and Plumbing Commission will have stronger powers to protect Victorians and their homes through the introduction of First Resort Home Warranty Scheme"
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "New South Wales statutory warranty timeframes (6 years for major defects and 2 years for other defects) and NSW pre-handover / occupation certificate guidance: the nsw.gov.au, planningportal.nsw.gov.au, legislation.nsw.gov.au and parliament.nsw.gov.au pages could not be opened directly by the browser tool, so those figures were left out rather than cited from search snippets.",
+    "Queensland Home Warranty Scheme 6-year-and-6-month structural defect period and 6-month non-structural claim window: only one opened source (QBCC Standards and Tolerances Guide 2023) could be opened directly for the 6-year-and-6-month figure; the separate QBCC Home Warranty factsheet and product disclosure PDFs could not be opened to provide a second source.",
+    "Western Australia's 4-month defects liability period for general builders and Victoria's $20,000 threshold / $400,000 cover limit for the 1 July 2026 First Resort Home Warranty scheme: each figure was confirmed in only one opened official page because the second official pages (wa.gov.au Home Building Contracts Act guide, legislation.wa.gov.au, vic.gov.au and consumer.vic.gov.au) could not be opened directly.",
+    "Exact crystalline silica percentage ranges for ceramic (5% to 45%) and porcelain (14% to 18%) tiles, engineered stone exceeding 90% silica, and annual Australian ladder death and hospitalisation totals (more than 30 deaths and 6,200 hospitalisations in 2021–22): each exact figure appeared in only one opened official page rather than two separate opened sources.",
+    "Waterproofing licensing rules for South Australia, Western Australia, Tasmania, the ACT and the Northern Territory: only New South Wales, Queensland and Victoria were confirmed from opened official state regulator pages.",
+    "Exact dates when the Victoria 2026 (1 August 2026), Queensland 2023 and Western Australia 2019 Guides to Standards and Tolerances took effect: each state commencement date appeared only in that state's own single opened guide."
+  ]
+}
