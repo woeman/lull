@@ -281,18 +281,16 @@ function storyPrompt(story) {
   ].join('\n');
 }
 
-function comicPrompt(panel, script) {
+function comicPrompt(panel, withScene) {
   return [
     'Draw one comic panel in ink and wash on cream paper, like the attached character sheet.',
     'Not cartoony: natural proportions, real faces, muted colours.',
-    'Characters, keep faces and clothes the same as the sheet: the Gaffer (flat cap, moustache, waxed jacket, always sure he is right), the young woman in the mustard jumper (dry, usually right), and the greyhound.',
+    'Characters, keep faces and clothes the same as the sheet: the Gaffer (flat cap, moustache, waxed jacket), the young woman in the mustard jumper, and the greyhound.',
     'Leave the top quarter of the picture empty cream paper. Do not draw any words, letters, numbers, logos or speech balloons.',
     'No likeness of any real person, and no flags of parties.',
-    'Panel ' + panel.n + ' of 3. Who is in it: ' + panel.who + '.',
-    'The unspoken beat: ' + panel.says,
-    'Comic title: ' + script.title,
-    'The joke is about this news, without drawing the real people named in it: ' + script.story
-  ].join('\n');
+    withScene ? 'The second attached picture is the room and the light. Keep that same place, the same moment, and the same light.' : '',
+    'What is seen: ' + panel.scene
+  ].filter(Boolean).join('\n');
 }
 
 function lookPrompt(kind, panel) {
@@ -301,11 +299,13 @@ function lookPrompt(kind, panel) {
     kind === 'comic'
       ? 'The first attached picture is the character sheet. The second attached picture is comic panel ' + panel + ', the panel being checked.' + (panel > 1 ? ' The third attached picture is comic panel 1, sent so the characters can be compared.' : '')
       : 'The attached picture is the story picture being checked.',
-    'lettering is true if any words, numbers, logos or flags of parties are drawn.',
+    'Look at the edges and margins too, not only the middle of the picture.',
+    'Copy out any text you can see into seenText, including words in the margins. If you can see no text, seenText is an empty string.',
+    'lettering is true if any text at all is drawn, or if any numbers, logos or flags of parties are drawn.',
     'likeness is true if it shows a real person.',
     'extraLimbs is true if a person or animal has extra or missing limbs.',
     kind === 'comic'
-      ? 'wrongCharacter is true if the Gaffer, the woman in the mustard jumper, or the greyhound does not match the character sheet, or if a face or clothes changed from the sheet or from panel 1.'
+      ? 'wrongCharacter is true if the Gaffer, the woman in the mustard jumper, or the greyhound does not match the character sheet, or if a face or clothes changed from the sheet or from the first comic picture.'
       : 'wrongCharacter is false.',
     'ok is true only when lettering, likeness, extraLimbs and wrongCharacter are all false.',
     'alt is one sentence that describes the drawing only, with no news claim.'
@@ -321,13 +321,29 @@ const LOOK_SCHEMA = {
     likeness: { type: 'boolean' },
     extraLimbs: { type: 'boolean' },
     wrongCharacter: { type: 'boolean' },
+    seenText: { type: 'string' },
     alt: { type: 'string' }
   },
-  required: ['ok', 'lettering', 'likeness', 'extraLimbs', 'wrongCharacter', 'alt']
+  required: ['ok', 'lettering', 'likeness', 'extraLimbs', 'wrongCharacter', 'seenText', 'alt']
 };
 
+function seenLettering(raw) {
+  return Boolean(String(raw?.seenText || '').trim()) || raw?.lettering === true;
+}
+
+function lookReason(raw) {
+  if (!raw || typeof raw !== 'object') return 'the picture check returned no answer';
+  const reasons = [];
+  if (seenLettering(raw)) reasons.push('lettering' + (String(raw.seenText || '').trim() ? ': ' + String(raw.seenText).trim() : ''));
+  if (raw.likeness) reasons.push('a real likeness');
+  if (raw.extraLimbs) reasons.push('extra or missing limbs');
+  if (raw.wrongCharacter) reasons.push('the wrong character');
+  if (!String(raw.alt || '').trim()) reasons.push('no drawing description');
+  return reasons.join('; ') || 'the picture check did not pass';
+}
+
 function lookPassed(raw) {
-  return raw && raw.ok === true && !raw.lettering && !raw.likeness && !raw.extraLimbs && !raw.wrongCharacter && String(raw.alt || '').trim();
+  return raw && raw.ok === true && !seenLettering(raw) && !raw.likeness && !raw.extraLimbs && !raw.wrongCharacter && String(raw.alt || '').trim();
 }
 
 function localComicErrors(script) {
@@ -336,8 +352,11 @@ function localComicErrors(script) {
   if (!Array.isArray(script?.panels) || script.panels.length !== 3) errors.push('comic needs three panels');
   for (const [i, panel] of (script?.panels || []).entries()) {
     if (!panel?.who || !panel?.says) errors.push('panel ' + (i + 1) + ' needs who and says');
+    if (!String(panel?.scene || '').trim()) errors.push('panel ' + (i + 1) + ' needs a scene');
     if (wordCount(panel?.says) > 14) errors.push('panel ' + (i + 1) + ' is over 14 words');
   }
+  if (wordCount(script?.panels?.[2]?.says) > 12) errors.push('the last line is over 12 words');
+  if (!(script?.panels || []).some(panel => /greyhound/i.test(panel?.who || ''))) errors.push('the greyhound needs a line');
   return errors;
 }
 
@@ -412,7 +431,7 @@ async function countedDraw(opts, count, req) {
   return opts.imageGemini.draw(req);
 }
 
-async function drawChecked({ opts, count, prompt, images, aspectRatio, size, kind, panel, checkImages }) {
+async function drawChecked({ opts, count, prompt, images, aspectRatio, size, kind, panel, checkImages, label }) {
   const draw = req => countedDraw(opts, count, req);
   let bytes;
   try { bytes = await draw({ prompt, images, aspectRatio }); }
@@ -442,6 +461,7 @@ async function drawChecked({ opts, count, prompt, images, aspectRatio, size, kin
   verdict = await lookPicture(opts, lookPrompt(kind, panel), checkImages ? checkImages(encoded) : [{ bytes: encoded, mime: 'image/webp' }]);
   if (!verdict.answered) return { stop: true };
   if (lookPassed(verdict.look)) return { bytes: encoded, alt: String(verdict.look.alt).trim() };
+  if (kind === 'story' && label) opts.log.error?.(label + ' picture failed its check twice. ' + lookReason(verdict.look));
   return null;
 }
 
@@ -466,31 +486,49 @@ async function pickLightStory(opts, stories) {
   }
 }
 
+function comicPanelSchema() {
+  return {
+    type: 'object',
+    properties: {
+      who: { type: 'string' },
+      says: { type: 'string' },
+      scene: { type: 'string', description: 'What is seen: who, where, what they are doing, their expression, and the camera distance. No spoken words.' }
+    },
+    required: ['who', 'says', 'scene']
+  };
+}
+
 function comicSchema() {
   return {
     type: 'object',
     properties: {
-      title: { type: 'string' },
-      story: { type: 'string' },
-      panels: {
+      scripts: {
         type: 'array',
         items: {
           type: 'object',
-          properties: { who: { type: 'string' }, says: { type: 'string' } },
-          required: ['who', 'says']
+          properties: {
+            title: { type: 'string' },
+            story: { type: 'string' },
+            panels: { type: 'array', items: comicPanelSchema() }
+          },
+          required: ['title', 'story', 'panels']
         }
       }
     },
-    required: ['title', 'story', 'panels']
+    required: ['scripts']
   };
 }
 
-async function writeComicScript(opts, story) {
+async function writeComicScripts(opts, story) {
   return askWriter(opts, [
-    'Write a three-panel comic about the lightest news story of the day.',
-    'Australian spelling. Three panels, one short line each, 14 words at most.',
-    'The joke comes from the news, with a turn in panel 3.',
-    'Joke about systems, jargon and money. Never joke about victims, a real person, someone\'s looks or any group. Take no side in politics.',
+    'Write five different three-panel comics about the lightest news story of the day.',
+    'Australian spelling. Everyday words. Someone who has not read the news should still understand the joke.',
+    'Each spoken line is 14 words or fewer. The last line is 12 words or fewer, plain and dry, and turns the first line on its head.',
+    'Do not use jargon. A last line that only repeats official words is not a joke.',
+    'The greyhound is the calm one who says the obvious true thing.',
+    'All three panels are one place and one moment, with the characters together. Panel 1 sets the scene, panel 2 reacts, panel 3 turns.',
+    'Each panel needs scene: who is there, where they are, what they are doing, their expression, and the camera distance. Do not put the spoken line in scene.',
+    'Joke about systems and money. Never joke about victims, a real person, someone\'s looks or any group. Take no side in politics.',
     'Characters: the Gaffer, the young woman in the mustard jumper, and the greyhound.',
     'story is the story id. title is a short comic title.',
     'Story id: ' + story.id,
@@ -500,64 +538,58 @@ async function writeComicScript(opts, story) {
   ].join('\n'), comicSchema());
 }
 
-async function checkComicScript(opts, story, script) {
+async function scoreComicScripts(opts, story, scripts) {
   return askWriter(opts, [
-    'Check this comic script once. Is it true to the story, is it kind, is it funny?',
-    'Fail it if it jokes about victims, a real person, looks or any group, or if it takes a side in politics.',
-    'Return JSON with trueToStory, kind, funny and ok. ok is true only when all three are true.',
+    'Score these five comic scripts. Pick the best one.',
+    'A script is truly funny only when the last line turns the first line on its head in plain words.',
+    'If none is truly funny, return best 0 and funny false.',
+    'Fail a script that jokes about victims, a real person, looks or any group, or that takes a side in politics.',
+    'Return JSON with best, the number 1 to 5 of the chosen script, or 0, and funny.',
     'Story: ' + story.title + '. ' + story.summary,
-    JSON.stringify(script)
+    JSON.stringify(scripts)
   ].join('\n'), {
     type: 'object',
     properties: {
-      ok: { type: 'boolean' },
-      trueToStory: { type: 'boolean' },
-      kind: { type: 'boolean' },
+      best: { type: 'integer' },
       funny: { type: 'boolean' }
     },
-    required: ['ok', 'trueToStory', 'kind', 'funny']
+    required: ['best', 'funny']
   });
-}
-
-function comicCheckPassed(raw) {
-  return raw && raw.ok === true && raw.trueToStory === true && raw.kind === true && raw.funny === true;
 }
 
 async function makeComic(opts, day, count, sheet) {
   if (day.comic?.panels?.length === 3) return day.comic;
   const story = await pickLightStory(opts, day.stories || []);
   if (!story) return null;
-  let script;
-  try { script = await writeComicScript(opts, story); }
+  let written;
+  try { written = await writeComicScripts(opts, story); }
   catch (e) {
     opts.log.error?.('Comic script skipped. ' + redact(e.message || e, opts.apiKey));
     return null;
   }
-  script.story = story.id;
-  if (localComicErrors(script).length) {
-    try { script = await writeComicScript(opts, story); script.story = story.id; }
-    catch { return null; }
-    if (localComicErrors(script).length) return null;
+  const scripts = (Array.isArray(written?.scripts) ? written.scripts : []).map(script => ({ ...script, story: story.id }));
+  const ready = scripts.filter(script => !localComicErrors(script).length);
+  if (ready.length !== 5) {
+    opts.log.error?.('Comic skipped. The five scripts did not all pass the local checks.');
+    return null;
   }
   let verdict;
-  try { verdict = await checkComicScript(opts, story, script); }
+  try { verdict = await scoreComicScripts(opts, story, ready); }
   catch { verdict = null; }
-  if (!comicCheckPassed(verdict)) {
-    try { script = await writeComicScript(opts, story); script.story = story.id; }
-    catch { return null; }
-    if (localComicErrors(script).length) return null;
-    try { verdict = await checkComicScript(opts, story, script); }
-    catch { verdict = null; }
-    if (!comicCheckPassed(verdict)) return null;
+  const best = Number(verdict?.best);
+  if (!verdict?.funny || best < 1 || best > 5) {
+    opts.log.error?.('Comic skipped. None of the five scripts was truly funny.');
+    return null;
   }
+  const script = ready[best - 1];
   const panels = [];
   let firstBytes = null;
   for (let i = 0; i < 3; i++) {
-    const panel = { n: i + 1, who: script.panels[i].who, says: script.panels[i].says };
+    const panel = { who: script.panels[i].who, says: script.panels[i].says, scene: script.panels[i].scene };
     const images = [{ bytes: sheet, mime: 'image/webp' }];
     if (firstBytes) images.push({ bytes: firstBytes, mime: 'image/webp' });
     const drawn = await drawChecked({
-      opts, count, prompt: comicPrompt(panel, { ...script, story: story.title }),
+      opts, count, prompt: comicPrompt(panel, Boolean(firstBytes)),
       images, aspectRatio: '5:4',
       size: { width: COMIC_WIDTH, height: COMIC_HEIGHT },
       kind: 'comic',
@@ -577,7 +609,8 @@ async function makeComic(opts, day, count, sheet) {
       file: 'data/daily/art/' + file,
       alt: drawn.alt,
       who: panel.who,
-      says: panel.says
+      says: panel.says,
+      scene: panel.scene
     });
   }
   return { title: script.title, story: story.id, panels };
@@ -647,7 +680,8 @@ export async function runDailyPictures(opts = {}) {
       opts: work, count, prompt: storyPrompt(story), images: refs,
       aspectRatio: '16:9',
       size: { width: STORY_WIDTH, height: STORY_HEIGHT, maxBytes: STORY_MAX_BYTES },
-      kind: 'story'
+      kind: 'story',
+      label: story.id
     });
     if (drawn?.stop) {
       stopDrawing = true;

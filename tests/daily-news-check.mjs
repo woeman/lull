@@ -850,33 +850,37 @@ await withRoot(async root => {
 
 const REPO_ART = new URL('../data/daily/art/', import.meta.url);
 const COMIC_SHEET = new URL('../data/daily/comic-reference/characters.webp', import.meta.url);
-const LOOK_OK = { ok: true, lettering: false, likeness: false, extraLimbs: false, wrongCharacter: false, alt: 'A wide engraving of houses on a seesaw.' };
+const LOOK_OK = { ok: true, lettering: false, likeness: false, extraLimbs: false, wrongCharacter: false, seenText: '', alt: 'A wide engraving of houses on a seesaw.' };
 const COMIC_OK = {
   title: 'The small print',
   story: 'markets',
   panels: [
-    { who: 'Gaffer', says: 'The plan is twelve homes. Simple.' },
-    { who: 'Woman', says: 'Simple is the word they used for the timetable.' },
-    { who: 'Gaffer', says: 'Then the timetable can wait with the keys.' }
+    { who: 'Gaffer', says: 'The plan is twelve homes. Simple.', scene: 'Medium shot of the kitchen table. The Gaffer, the woman and the greyhound sit together. Gaffer looks sure. Morning light from the window.' },
+    { who: 'Woman', says: 'Simple is the word they used for the timetable.', scene: 'Same kitchen table and light. The woman turns a blank sheet toward the Gaffer, one eyebrow raised. The greyhound watches.' },
+    { who: 'Greyhound', says: 'The keys are still on the hook.', scene: 'Same kitchen table. The greyhound sits calm and looks at the Gaffer. The woman waits. The keys hang by the door.' }
   ]
 };
+const COMIC_FIVE = { scripts: [COMIC_OK, COMIC_OK, COMIC_OK, COMIC_OK, COMIC_OK] };
 
 function pictureWriter(extra = {}) {
   let comicChecks = 0;
+  const prompts = [];
   return {
     generate: async prompt => {
       const text = String(prompt || '');
+      prompts.push(text);
       if (/Picture check/.test(text)) return extra.look || LOOK_OK;
       if (/Pick the lightest/.test(text)) return { id: extra.light || 'markets' };
-      if (/Write a three-panel comic/.test(text)) return extra.script || COMIC_OK;
-      if (/Check this comic script/.test(text)) {
+      if (/Write five different three-panel comics/.test(text)) return extra.scripts || COMIC_FIVE;
+      if (/Score these five comic scripts/.test(text)) {
         comicChecks++;
-        if (extra.checkFail) return { ok: false, trueToStory: false, kind: true, funny: false };
-        return extra.check || { ok: true, trueToStory: true, kind: true, funny: true };
+        if (extra.checkFail) return { best: 0, funny: false };
+        return extra.check || { best: 1, funny: true };
       }
       throw new Error('unexpected picture writing prompt');
     },
-    comicChecks: () => comicChecks
+    comicChecks: () => comicChecks,
+    prompts: () => prompts
   };
 }
 
@@ -966,7 +970,7 @@ await withPictureRoot(async root => {
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(!saved.comic, 'a comic that fails its check is left out');
-  check(writer.comicChecks() === 2, 'a failed comic script is rewritten once and then dropped');
+  check(writer.comicChecks() === 1, 'five comic scripts are scored once, and none is saved if none is funny');
   check(saved.stories.every(story => story.art.file.endsWith(DATE + '-' + story.id + '.webp')), 'story pictures still save when the comic is left out');
 });
 
@@ -1025,8 +1029,8 @@ await withPictureRoot(async root => {
     if (href.includes('flash-lite') && /Picture check/.test(body)) return fetchImpl(url, init);
     if (href.includes('gemini-3.1-flash-image')) return fetchImpl(url, init);
     const reply = /Pick the lightest/.test(body) ? { id: 'markets' }
-      : /Write a three-panel comic/.test(body) ? COMIC_OK
-      : /Check this comic script/.test(body) ? { ok: true, trueToStory: true, kind: true, funny: true }
+      : /Write five different three-panel comics/.test(body) ? COMIC_FIVE
+      : /Score these five comic scripts/.test(body) ? { best: 1, funny: true }
       : null;
     if (reply) return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
     return mockFetch()(url);
@@ -1077,8 +1081,8 @@ await withPictureRoot(async root => {
     const body = String(init?.body || '');
     if (href.includes('gemini-3.1-flash-image') || href.includes('flash-lite')) return fetchImpl(url, init);
     const reply = /Pick the lightest/.test(body) ? { id: 'markets' }
-      : /Write a three-panel comic/.test(body) ? COMIC_OK
-      : /Check this comic script/.test(body) ? { ok: true, trueToStory: true, kind: true, funny: true }
+      : /Write five different three-panel comics/.test(body) ? COMIC_FIVE
+      : /Score these five comic scripts/.test(body) ? { best: 1, funny: true }
       : /Picture check/.test(body) ? LOOK_OK
       : null;
     if (reply) return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
@@ -1104,6 +1108,54 @@ await withPictureRoot(async root => {
   const comicLooks = looks.filter(row => /comic panel/.test(row.prompt));
   check(comicLooks.some(row => row.n === 2 && /character sheet/.test(row.prompt) && /panel 1/.test(row.prompt)), 'the comic checker gets the character sheet with panel 1');
   check(comicLooks.some(row => row.n === 3 && /panel 2/.test(row.prompt) && /panel 1/.test(row.prompt)), 'the comic checker gets panel 1 with panels 2 and 3');
+  check(comicLooks.every(row => /edges and margins/.test(row.prompt) && /seenText/.test(row.prompt)), 'the picture check looks at the edges and copies out any text');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const draws = [];
+  const writer = pictureWriter();
+  await run(root, [], {
+    picturesOnly: true, gemini: writer, imageKey: 'test-image',
+    look: async () => LOOK_OK,
+    drawImage: async req => {
+      draws.push(req);
+      return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+    }
+  });
+  const comicDraws = draws.filter(req => /ink and wash/.test(req.prompt));
+  check(comicDraws.length >= 3, 'the comic panels are drawn');
+  check(comicDraws.every(req => !/Panel \d of 3/.test(req.prompt) && !/The small print/.test(req.prompt) && !/twelve homes/.test(req.prompt)), 'the comic drawing prompt leaves out the panel number, the title and the spoken line');
+  check(comicDraws.every(req => /What is seen:/.test(req.prompt)), 'the comic drawing prompt describes only what is seen');
+  check(comicDraws.slice(1).every(req => req.images.length === 2 && /same place, the same moment, and the same light/.test(req.prompt)), 'panels 2 and 3 use panel 1 as the reference for the room and the light');
+  check(writer.prompts().some(prompt => /Write five different three-panel comics/.test(prompt)), 'the comic writer asks for five scripts in one call');
+  check(writer.prompts().some(prompt => /Score these five comic scripts/.test(prompt)), 'a second call scores the five scripts');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  await run(root, [], {
+    picturesOnly: true, gemini: pictureWriter(), imageKey: 'test-image',
+    look: async () => ({ ok: true, lettering: false, likeness: false, extraLimbs: false, wrongCharacter: false, seenText: 'Panel 1 of 3', alt: 'A panel with words in the margin.' }),
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(!saved.comic, 'any copied text means the picture check fails');
+  check(saved.stories.every(story => CATALOG.some(picture => story.art.file.endsWith(picture.file))), 'a story picture with copied text is not published');
+});
+
+await withPictureRoot(async root => {
+  const day = await savedDay(root);
+  const notes = [];
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: { log() {}, error(line) { notes.push(String(line)); } },
+    fetchImpl: mockFetch(), gemini: pictureWriter(), feeds, catalog: CATALOG, skipMarkets: true,
+    picturesOnly: true, imageKey: 'test-image',
+    look: async () => ({ ok: false, lettering: true, likeness: false, extraLimbs: false, wrongCharacter: false, seenText: 'Score', alt: 'A picture with a word.' }),
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  check(notes.some(line => /picture failed its check twice/.test(line) && /lettering/.test(line)), 'a story picture that fails its check twice logs the story and the reason');
+  check(day.stories.length === 4, 'the failed picture check still leaves the saved stories');
 });
 
 await withPictureRoot(async root => {
@@ -1433,9 +1485,9 @@ function commandEnv(extra = {}) {
       const image = (await readFile(new URL('./data/daily/art/au-01-mining-truck-red-dirt.webp', import.meta.url))).toString('base64');
       const look = { ok: true, lettering: false, likeness: false, extraLimbs: false, wrongCharacter: false, alt: 'A wide engraving of houses on a seesaw.' };
       const comic = { title: 'The small print', story: 'markets', panels: [
-        { who: 'Gaffer', says: 'The plan is twelve homes. Simple.' },
-        { who: 'Woman', says: 'Simple is the word they used for the timetable.' },
-        { who: 'Gaffer', says: 'Then the timetable can wait with the keys.' }
+        { who: 'Gaffer', says: 'The plan is twelve homes. Simple.', scene: 'Medium shot of the kitchen table. The Gaffer, the woman and the greyhound sit together.' },
+        { who: 'Woman', says: 'Simple is the word they used for the timetable.', scene: 'Same kitchen table. The woman turns a blank sheet toward the Gaffer.' },
+        { who: 'Greyhound', says: 'The keys are still on the hook.', scene: 'Same kitchen table. The greyhound sits calm and looks at the Gaffer.' }
       ] };
       globalThis.fetch = async (url, init) => {
         const href = String(url);
@@ -1445,8 +1497,8 @@ function commandEnv(extra = {}) {
         if (href.includes('gemini-3.1-flash-image')) reply = { candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/webp', data: image } }] } }] };
         else if (/Picture check/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify(look) }] } }] };
         else if (/Pick the lightest/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ id: 'markets' }) }] } }] };
-        else if (/Write a three-panel comic/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify(comic) }] } }] };
-        else if (/Check this comic script/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ ok: true, trueToStory: true, kind: true, funny: true }) }] } }] };
+        else if (/Write five different three-panel comics/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ scripts: [comic, comic, comic, comic, comic] }) }] } }] };
+        else if (/Score these five comic scripts/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ best: 1, funny: true }) }] } }] };
         else reply = { candidates: [{ content: { parts: [{ text: '{}' }] } }] };
         return { ok: true, status: 200, text: async () => JSON.stringify(reply) };
       };

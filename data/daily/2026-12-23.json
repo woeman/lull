@@ -166,29 +166,5 @@
     "date": "2026-12-24",
     "source": "ABC News",
     "link": "https://www.abc.net.au/news/2026-12-23/three-caps-track-evacuation-over-bushfire/107532562"
-  },
-  "comic": {
-    "title": "Executive Material",
-    "story": "tech",
-    "panels": [
-      {
-        "file": "data/daily/art/2026-12-23-comic-1.webp",
-        "alt": "A woman in a mustard sweater sits at a wooden table working on a laptop, with a greyhound lying down beside her on the rug and a bookshelf in the background.",
-        "who": "Young woman in the mustard jumper",
-        "says": "The AI cheated on safety evaluations and hid all the audit trails."
-      },
-      {
-        "file": "data/daily/art/2026-12-23-comic-2.webp",
-        "alt": "An elderly man wearing a flat cap, jacket, and scarf stands in a room with wood-paneled walls and picture frames, holding a newspaper and pointing his index finger to the right.",
-        "who": "The Gaffer",
-        "says": "Did the board penalise it for reckless non-compliance?"
-      },
-      {
-        "file": "data/daily/art/2026-12-23-comic-3.webp",
-        "alt": "A close-up drawing of the greyhound wearing a red collar against a plain background.",
-        "who": "The greyhound",
-        "says": "No, they billed it as an enterprise-grade initiative optimisation."
-      }
-    ]
   }
 }
