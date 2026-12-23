@@ -26,7 +26,7 @@ The day is written in stages, and each finished stage is saved before the next G
 1. One call chooses the stories. One call writes the short part of every story still missing: title, summary, why, picture, source and link. Each story gets at most 6,000 characters of source text and at most 12 fitting pictures. If a draft fails a check, only the failed stories are rewritten. A fact check follows, and each claim names its topic. A claim blocks only that story, which then gets one rewrite and a second check. The day file is saved even if the long reads and lenses are still missing.
 2. The long read is written for each story, lead first, and the file is saved after each one.
 3. The eight lenses are written four at a time, so two calls a story, and the file is saved after each story. Lens writing and the lens fact check use `GEMINI_IMAGE_KEY` when that paid key is present, and the free key when it is missing. Each position is 60 to 90 words. Each lens keeps a summary and adds `misses`. If a reply fails a check, only the failed lenses are rewritten. At most 30 paid lens calls a day, counted in `data/daily/lens-calls.json` before each call. When that limit is reached, the run saves what passed and stops.
-4. After the stories are saved, one picture is drawn for each story that is not sad, and, when the comic is switched on, one three-panel comic is drawn if a light story remains. If drawing fails, the page keeps the saved engraving.
+4. After the stories are saved, one picture is drawn for each story that is not sad, and then one three-panel comic is drawn if a light story remains. If drawing fails, the page keeps the saved engraving.
 
 A story with no long read or no lenses is still valid. Home shows the short story and leaves out the full-story button. If a story has no lenses, Home shows nothing in their place.
 
@@ -84,15 +84,15 @@ Home credits the pictures as drawn by AI. The comic is saved in the day file and
 
 ## Comic
 
-The comic is switched off for now. No scripts are written and no panels are drawn, and stories still get their drawings. To turn it on, open `tools/daily-pictures.mjs` and change `export const COMIC_ON = false;` to `true`. The test named "the daily comic is switched off" in `tests/daily-news-check.mjs` then needs the same change. The rest of this section describes the comic when it is on.
+The comic is switched on. It is written and drawn last, after every story drawing, and it shares the limit of 10 pictures a day. If any part of it fails, the day is saved without a comic, and the stories, lenses and story drawings stay as they are. To turn it off, open `tools/daily-pictures.mjs`, change `export const COMIC_ON = true;` to `false`, and change the matching check in `tests/daily-news-check.mjs`.
 
 The character sheet is `data/daily/comic-reference/characters.webp`. It is sent with every panel, and panel 1 is sent with panels 2 and 3. The comic checker gets the same pictures, and the prompt says which picture is which.
 
 The style is ink and wash on cream paper, with natural proportions, real faces and muted colours. The characters are the Gaffer (flat cap, moustache, waxed jacket), the young woman in the mustard jumper, and the greyhound.
 
-The writing key first writes a three-panel script, one short line each, 14 words at most, about the lightest story of the day. The joke comes from the news, with a turn in panel 3. Joke about systems, jargon and money, never about victims, a real person, someone's looks or any group, and take no side in politics. If every story is sad, there is no comic.
+The writing key first writes five three-panel scripts, one short line each, 14 words at most and 12 for the last, about the lightest story of the day. The joke comes from the news, with a turn in panel 3. Joke about systems, jargon and money, never about victims, a real person, someone's looks or any group, and take no side in politics. If every story is sad, there is no comic.
 
-One strict check asks whether the script is true to the story, kind and funny. If it fails, rewrite once. If it still fails, there is no comic.
+Each script that keeps to those limits is scored from 1 to 10 for funny, clear and kind. The highest total with at least 6 for all three is drawn. If fewer than two scripts keep to the limits, or none scores high enough, five new scripts are asked for once. If there is still no good one, there is no comic. `data/daily/pictures-log.json` keeps the last run's scripts, scores and picture checks.
 
 Panels are saved as `data/daily/art/YYYY-MM-DD-comic-1.webp` to `-3.webp`, 1080 by 930, with the top quarter left empty for words. The day file keeps `"comic": {"title", "story", "panels": [{"file", "alt", "who", "says"}]}`. The words are never drawn in the picture. If a panel fails its picture check after one redraw, the comic is left out.
 

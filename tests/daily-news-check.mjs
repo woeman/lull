@@ -861,9 +861,26 @@ const COMIC_OK = {
   ]
 };
 const COMIC_FIVE = { scripts: [COMIC_OK, COMIC_OK, COMIC_OK, COMIC_OK, COMIC_OK] };
+const SCORE_OK = { scores: [8, 7, 7, 6, 6].map(n => ({ funny: n, clear: n, kind: n })) };
+const SCORE_LOW = { scores: Array.from({ length: 5 }, () => ({ funny: 4, clear: 4, kind: 4 })) };
+
+function comicWithTitle(title, lastLine = COMIC_OK.panels[2].says) {
+  return {
+    title,
+    story: 'markets',
+    panels: COMIC_OK.panels.map((panel, i) => ({ ...panel, says: i === 2 ? lastLine : panel.says }))
+  };
+}
+
+function longComic(title) {
+  const comic = comicWithTitle(title);
+  comic.panels[0] = { ...comic.panels[0], says: 'This spoken line is clearly more than one word longer than the fourteen word limit allows.' };
+  return comic;
+}
 
 function pictureWriter(extra = {}) {
   let comicChecks = 0;
+  let comicWrites = 0;
   const prompts = [];
   return {
     generate: async prompt => {
@@ -871,15 +888,21 @@ function pictureWriter(extra = {}) {
       prompts.push(text);
       if (/Picture check/.test(text)) return extra.look || LOOK_OK;
       if (/Pick the lightest/.test(text)) return { id: extra.light || 'markets' };
-      if (/Write five different three-panel comics/.test(text)) return extra.scripts || COMIC_FIVE;
-      if (/Score these five comic scripts/.test(text)) {
+      if (/Write five different three-panel comics/.test(text)) {
+        comicWrites++;
+        if (typeof extra.scripts === 'function') return extra.scripts(comicWrites, text);
+        return extra.scripts || COMIC_FIVE;
+      }
+      if (/Score each comic script/.test(text)) {
         comicChecks++;
-        if (extra.checkFail) return { best: 0, funny: false };
-        return extra.check || { best: 1, funny: true };
+        if (typeof extra.check === 'function') return extra.check(comicChecks, text);
+        if (extra.checkFail) return SCORE_LOW;
+        return extra.check || SCORE_OK;
       }
       throw new Error('unexpected picture writing prompt');
     },
     comicChecks: () => comicChecks,
+    comicWrites: () => comicWrites,
     prompts: () => prompts
   };
 }
@@ -903,14 +926,14 @@ async function savedDay(root, readings = {}) {
 check(IMAGE_MODEL === 'gemini-3.1-flash-image', 'the picture model name is kept in one constant');
 check(MAX_PICTURES_PER_DAY === 10, 'the daily picture cap is 10');
 
-check(COMIC_ON === false, 'the daily comic is switched off');
+check(COMIC_ON === true, 'the daily comic is switched on');
 
 await withPictureRoot(async root => {
   await savedDay(root);
   const writer = pictureWriter();
   const draws = [];
   await run(root, [], {
-    picturesOnly: true, gemini: writer, imageKey: 'test-image',
+    picturesOnly: true, comic: false, gemini: writer, imageKey: 'test-image',
     drawImage: async req => { draws.push(req.prompt); return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART)); }
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -987,7 +1010,8 @@ await withPictureRoot(async root => {
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(!saved.comic, 'a comic that fails its check is left out');
-  check(writer.comicChecks() === 1, 'five comic scripts are scored once, and none is saved if none is funny');
+  check(writer.comicChecks() === 2 && writer.comicWrites() === 2, 'none funny asks once for five new scripts and scores them again');
+  check(writer.prompts().some(prompt => /below 6/.test(prompt) && /Write five new scripts/.test(prompt)), 'the second comic ask says why the first scripts failed');
   check(saved.stories.every(story => story.art.file.endsWith(DATE + '-' + story.id + '.webp')), 'story pictures still save when the comic is left out');
 });
 
@@ -1047,7 +1071,7 @@ await withPictureRoot(async root => {
     if (href.includes('gemini-3.1-flash-image')) return fetchImpl(url, init);
     const reply = /Pick the lightest/.test(body) ? { id: 'markets' }
       : /Write five different three-panel comics/.test(body) ? COMIC_FIVE
-      : /Score these five comic scripts/.test(body) ? { best: 1, funny: true }
+      : /Score each comic script/.test(body) ? SCORE_OK
       : null;
     if (reply) return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
     return mockFetch()(url);
@@ -1099,7 +1123,7 @@ await withPictureRoot(async root => {
     if (href.includes('gemini-3.1-flash-image') || href.includes('flash-lite')) return fetchImpl(url, init);
     const reply = /Pick the lightest/.test(body) ? { id: 'markets' }
       : /Write five different three-panel comics/.test(body) ? COMIC_FIVE
-      : /Score these five comic scripts/.test(body) ? { best: 1, funny: true }
+      : /Score each comic script/.test(body) ? SCORE_OK
       : /Picture check/.test(body) ? LOOK_OK
       : null;
     if (reply) return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) };
@@ -1126,6 +1150,7 @@ await withPictureRoot(async root => {
   check(comicLooks.some(row => row.n === 2 && /character sheet/.test(row.prompt) && /panel 1/.test(row.prompt)), 'the comic checker gets the character sheet with panel 1');
   check(comicLooks.some(row => row.n === 3 && /panel 2/.test(row.prompt) && /panel 1/.test(row.prompt)), 'the comic checker gets panel 1 with panels 2 and 3');
   check(comicLooks.every(row => /edges and margins/.test(row.prompt) && /seenText/.test(row.prompt)), 'the picture check looks at the edges and copies out any text');
+  check(comicLooks.some(row => /panel 2/.test(row.prompt) && /new angle or a new expression is not wrongCharacter/.test(row.prompt)), 'panels 2 and 3 fail wrongCharacter only when a face, clothes or the dog clearly differ');
 });
 
 await withPictureRoot(async root => {
@@ -1146,7 +1171,7 @@ await withPictureRoot(async root => {
   check(comicDraws.every(req => /What is seen:/.test(req.prompt)), 'the comic drawing prompt describes only what is seen');
   check(comicDraws.slice(1).every(req => req.images.length === 2 && /same place, the same moment, and the same light/.test(req.prompt)), 'panels 2 and 3 use panel 1 as the reference for the room and the light');
   check(writer.prompts().some(prompt => /Write five different three-panel comics/.test(prompt)), 'the comic writer asks for five scripts in one call');
-  check(writer.prompts().some(prompt => /Score these five comic scripts/.test(prompt)), 'a second call scores the five scripts');
+  check(writer.prompts().some(prompt => /Score each comic script/.test(prompt) && /funny, clear and kind/.test(prompt)), 'a second call scores each script from 1 to 10 for funny, clear and kind');
 });
 
 await withPictureRoot(async root => {
@@ -1173,6 +1198,135 @@ await withPictureRoot(async root => {
   });
   check(notes.some(line => /picture failed its check twice/.test(line) && /lettering/.test(line)), 'a story picture that fails its check twice logs the story and the reason');
   check(day.stories.length === 4, 'the failed picture check still leaves the saved stories');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const writer = pictureWriter({
+    scripts: { scripts: [comicWithTitle('Kept one'), longComic('Too long'), comicWithTitle('Kept two'), comicWithTitle('Kept three'), comicWithTitle('Kept four')] },
+    check: (_n, text) => {
+      const count = (text.match(/"title"/g) || []).length;
+      return { scores: Array.from({ length: count }, (_, i) => ({ funny: /Too long/.test(text) && i === 1 ? 10 : i === 0 ? 9 : 7, clear: 8, kind: 8 })) };
+    }
+  });
+  await run(root, [], {
+    picturesOnly: true, gemini: writer, imageKey: 'test-image',
+    look: async () => LOOK_OK,
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(writer.comicWrites() === 1, 'one script over the word limit does not ask for five new scripts when two or more pass');
+  check(saved.comic?.title === 'Kept one', 'the comic uses a script that passed even when another script failed the local checks');
+  check(!writer.prompts().some(prompt => /Score each comic script/.test(prompt) && /Too long/.test(prompt)), 'a script that failed the local checks is not sent to the scorer');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const writer = pictureWriter({
+    scripts: (n, text) => n === 1
+      ? { scripts: [comicWithTitle('Only one'), longComic('Long A'), longComic('Long B'), longComic('Long C'), longComic('Long D')] }
+      : { scripts: [comicWithTitle('Second try'), comicWithTitle('Second two'), comicWithTitle('Second three'), comicWithTitle('Second four'), comicWithTitle('Second five')] }
+  });
+  await run(root, [], {
+    picturesOnly: true, gemini: writer, imageKey: 'test-image',
+    look: async () => LOOK_OK,
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(writer.comicWrites() === 2, 'fewer than two passing scripts asks once more for five scripts');
+  check(writer.prompts().some(prompt => /over 14 words/.test(prompt) && /Long A/.test(prompt)), 'the second comic ask names what failed');
+  check(Boolean(saved.comic), 'a comic is saved after the second set of scripts passes');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const writer = pictureWriter({
+    scripts: { scripts: [
+      comicWithTitle('High but unkind'),
+      comicWithTitle('Clear and kind'),
+      comicWithTitle('Just enough'),
+      comicWithTitle('Also enough'),
+      comicWithTitle('Last enough')
+    ] },
+    check: {
+      scores: [
+        { funny: 10, clear: 10, kind: 5 },
+        { funny: 8, clear: 8, kind: 8 },
+        { funny: 7, clear: 7, kind: 7 },
+        { funny: 6, clear: 6, kind: 6 },
+        { funny: 6, clear: 6, kind: 6 }
+      ]
+    }
+  });
+  await run(root, [], {
+    picturesOnly: true, gemini: writer, imageKey: 'test-image',
+    look: async () => LOOK_OK,
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.comic?.title === 'Clear and kind', 'the comic chooses the highest total with at least 6 for funny, clear and kind');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const writer = pictureWriter({
+    check: n => n === 1 ? SCORE_LOW : { scores: [
+      { funny: 6, clear: 6, kind: 6 },
+      { funny: 9, clear: 8, kind: 8 },
+      { funny: 7, clear: 7, kind: 7 },
+      { funny: 6, clear: 6, kind: 6 },
+      { funny: 6, clear: 6, kind: 6 }
+    ] },
+    scripts: n => n === 1 ? COMIC_FIVE : { scripts: [
+      comicWithTitle('Retry low'),
+      comicWithTitle('Retry best'),
+      comicWithTitle('Retry mid'),
+      comicWithTitle('Retry four'),
+      comicWithTitle('Retry five')
+    ] }
+  });
+  await run(root, [], {
+    picturesOnly: true, gemini: writer, imageKey: 'test-image',
+    look: async () => LOOK_OK,
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(writer.comicWrites() === 2 && writer.comicChecks() === 2, 'a first score with none funny asks once for five new scripts and scores again');
+  check(saved.comic?.title === 'Retry best', 'the second score can still choose a comic');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const answers = ['none', 'no text', 'N/A', 'no visible text', 'scribbled lines that only suggest print'];
+  let turn = 0;
+  await run(root, [], {
+    picturesOnly: true, gemini: pictureWriter(), imageKey: 'test-image',
+    look: async () => ({ ok: false, lettering: true, likeness: false, extraLimbs: false, wrongCharacter: false, seenText: answers[turn++ % answers.length], alt: 'A wide engraving with no readable words.' }),
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories.every(story => story.art.file.endsWith(DATE + '-' + story.id + '.webp')), 'seenText answers such as none, no text, N/A, no visible text and scribbled print are treated as empty');
+  check(saved.comic?.panels?.length === 3, 'a comic still saves when the checker answers that there is no visible text');
+});
+
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const notes = [];
+  const looks = [];
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: { log() {}, error(line) { notes.push(String(line)); } },
+    fetchImpl: mockFetch(), gemini: pictureWriter(), feeds, catalog: CATALOG, skipMarkets: true,
+    picturesOnly: true, imageKey: 'test-image',
+    look: async ({ prompt }) => {
+      looks.push(prompt);
+      if (/comic panel/.test(prompt)) return { ok: false, lettering: true, likeness: false, extraLimbs: false, wrongCharacter: false, seenText: 'Panel 1 of 3', alt: 'A panel with words.' };
+      return LOOK_OK;
+    },
+    drawImage: async () => readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART))
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(!saved.comic, 'a comic panel that fails twice leaves the comic out');
+  check(notes.some(line => /comic panel 1 picture failed its check twice/.test(line) && /lettering/.test(line)), 'a comic panel that fails its check twice logs the reason');
 });
 
 await withPictureRoot(async root => {
@@ -1427,6 +1581,48 @@ function runStarter(cwd, env, timeoutMs = 20000) {
   });
 }
 
+await withPictureRoot(async root => {
+  await savedDay(root);
+  const draws = [];
+  await run(root, [], {
+    picturesOnly: true, gemini: pictureWriter(), imageKey: 'test-image',
+    drawImage: async req => { draws.push(/comic panel/.test(req.prompt) ? 'comic' : 'story'); return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART)); }
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.comic?.panels?.length === 3, 'a comic is drawn by default');
+  check(draws.lastIndexOf('story') < draws.indexOf('comic') && draws.filter(kind => kind === 'story').length === saved.stories.length, 'every story is drawn before the first comic panel');
+});
+
+for (const [what, broken] of [
+  ['the comic writer fails', { gemini: () => { const writer = pictureWriter(); return { generate: async prompt => { if (/three-panel comics/.test(prompt)) throw new Error('writer failed'); return writer.generate(prompt); } }; } }],
+  ['the comic scripts are nonsense', { gemini: () => pictureWriter({ scripts: { scripts: [null, 'words', { panels: 'none' }] } }) }],
+  ['the second comic panel cannot be drawn', { failPanel: 2 }]
+]) {
+  await withPictureRoot(async root => {
+    await savedDay(root);
+    const path = join(root, 'data/daily', DATE + '.json');
+    const before = JSON.parse(await readFile(path, 'utf8'));
+    before.stories[0].frameworks = { game: { summary: 'Two sides share one market.', misses: 'The weather.', positions: { 'Both cooperate': 'They share the count.' } } };
+    await writeFile(path, JSON.stringify(before, null, 2));
+    let panels = 0;
+    await run(root, [], {
+      picturesOnly: true, gemini: broken.gemini ? broken.gemini() : pictureWriter(), imageKey: 'test-image',
+      drawImage: async req => {
+        if (/comic panel/.test(req.prompt) && ++panels >= broken.failPanel) throw new Error('panel failed');
+        return readFile(new URL('au-01-mining-truck-red-dirt.webp', REPO_ART));
+      }
+    });
+    const saved = JSON.parse(await readFile(path, 'utf8'));
+    const words = day => JSON.stringify(day.stories.map(({ art, ...rest }) => rest));
+    check(!saved.comic, 'no comic is saved when ' + what);
+    check(words(saved) === words(before), 'stories, long reads and lenses are untouched when ' + what);
+    check(saved.stories.every(story => story.art.file.endsWith(DATE + '-' + story.id + '.webp')), 'story drawings are kept when ' + what);
+    let left = false;
+    try { await readFile(join(root, 'data/daily/art', DATE + '-comic-1.webp')); left = true; } catch {}
+    check(!left, 'no stray comic panel is left when ' + what);
+  });
+}
+
 async function pictureCommandRoot() {
   const root = await mkdtemp(join(tmpdir(), 'lull-news-cmd-'));
   const repo = fileURLToPath(new URL('..', import.meta.url));
@@ -1515,7 +1711,7 @@ function commandEnv(extra = {}) {
         else if (/Picture check/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify(look) }] } }] };
         else if (/Pick the lightest/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ id: 'markets' }) }] } }] };
         else if (/Write five different three-panel comics/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ scripts: [comic, comic, comic, comic, comic] }) }] } }] };
-        else if (/Score these five comic scripts/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ best: 1, funny: true }) }] } }] };
+        else if (/Score each comic script/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ scores: [1, 2, 3, 4, 5].map(() => ({ funny: 8, clear: 8, kind: 8 })) }) }] } }] };
         else reply = { candidates: [{ content: { parts: [{ text: '{}' }] } }] };
         return { ok: true, status: 200, text: async () => JSON.stringify(reply) };
       };
