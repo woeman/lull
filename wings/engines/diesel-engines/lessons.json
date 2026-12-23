@@ -1,0 +1,529 @@
+{
+  "id": "diesel-engines",
+  "intro": "A diesel ute with no spark plugs, the rattle and the pull, turbochargers and common rail, exhaust smoke, and the wrong fuel at the pump.",
+  "theory": [
+    "physics-3",
+    "physics-7",
+    "chemistry-7"
+  ],
+  "live": true,
+  "lessons": [
+    {
+      "id": "diesel-engines-1",
+      "title": "The ute with no spark plugs",
+      "steps": [
+        {
+          "heading": "A diesel ute starts without a spark",
+          "text": "A diesel ute can start with no spark plugs under the bonnet. A diesel lights its fuel by squeezing air, not with a spark, and that is called compression ignition.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "heading": "Four strokes, the same order",
+          "text": "A four-stroke diesel moves its pistons, the sliding plugs, through intake, compression, power and exhaust. Each slide is a stroke, and a crankshaft turns those slides into spin.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "heading": "Only air is squeezed",
+          "text": "On the compression stroke a diesel squeezes only air, not a fuel-air mixture. The fuel cannot light too early while the piston is still rising in the cylinder, the tube it slides in.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "heading": "Air squeezed into a small space",
+          "text": "Because only air is squeezed, a diesel can compress it harder than a petrol engine. Modern road diesels typically squeeze the air into about one fifteenth of its space.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "heading": "Hot air lights the sprayed fuel",
+          "text": "Squeezing the air heats it above the ignition temperature of diesel fuel. Fuel sprayed into that hot compressed air then ignites by itself, with no spark plug.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "heading": "Fuel amount sets the power",
+          "text": "A diesel changes power by changing how much fuel its injectors, the spray nozzles, deliver. A US Navy manual says a governor, a control that senses speed and load, adjusts that amount.",
+          "facts": [
+            "F6",
+            "F7"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How does a diesel engine light its fuel?",
+          "right": "Hot compressed air lights the fuel",
+          "wrong": [
+            "A spark plug lights a fuel-air mixture",
+            "The fuel lights while the piston is still rising",
+            "Hot exhaust lights the fuel after it leaves"
+          ],
+          "why": "Fuel sprayed into hot compressed air ignites without a spark plug.",
+          "facts": [
+            "F2",
+            "F5"
+          ]
+        },
+        {
+          "ask": "What does a diesel squeeze on the compression stroke?",
+          "right": "Only air, before any fuel is sprayed in",
+          "wrong": [
+            "A fuel-air mixture, as a petrol engine does",
+            "Only diesel fuel, with no air in the cylinder",
+            "Exhaust gas left from the previous stroke"
+          ],
+          "why": "A diesel compresses only air, so the fuel cannot light while the piston is rising.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "ask": "How hard do modern road diesels typically squeeze the air?",
+          "right": "Into about one fifteenth of its space",
+          "wrong": [
+            "Into about half of its starting space",
+            "Into about one third of its space",
+            "Into about twice its starting space"
+          ],
+          "why": "Modern road diesels typically squeeze the air into about one fifteenth of its space.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "ask": "What does the US Navy manual say every diesel engine uses?",
+          "right": "A governor that changes the fuel delivery",
+          "wrong": [
+            "A spark plug that lights the fuel on each stroke",
+            "A throttle that limits the air on every diesel",
+            "A pump that adds petrol to the diesel fuel"
+          ],
+          "why": "The manual says every diesel has a governor that changes how much fuel is delivered.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diesel-engines-2",
+      "title": "The rattle and the pull",
+      "steps": [
+        {
+          "heading": "The rattle of a diesel",
+          "text": "A diesel often rattles or knocks. The sound comes from a short wait after fuel is sprayed in, then sudden burning and a sharp pressure jump in the cylinder, the piston's tube.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "heading": "Built heavier for the squeeze",
+          "text": "Diesel engines need heavier parts than petrol engines, because the squeezed air reaches higher pressure. That raises the cost, and it helps diesel engines last longer.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "heading": "Strong pull at low speed",
+          "text": "Diesels are prized for strong pulling power, called torque, at low engine speeds. They are less likely to stall under load than petrol engines.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "heading": "More of the fuel becomes work",
+          "text": "Diesels can turn more of the fuel's energy into work than petrol engines. Modern large diesel engines can reach 40% to 50% efficiency, the share turned into work.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "heading": "A tank that holds more energy",
+          "text": "Diesel fuel holds more energy in each litre than petrol. A tank of the same size therefore holds more usable energy and can give a greater driving range.",
+          "facts": [
+            "F14"
+          ]
+        },
+        {
+          "heading": "Trucks and ships",
+          "text": "Most heavy trucks, tractors and construction machines use diesels for efficiency and long life. Most ocean-going merchant ships use huge low-speed diesel engines.",
+          "facts": [
+            "F15",
+            "F17"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What causes the usual diesel rattle?",
+          "right": "A delay, then sudden burning in the cylinder",
+          "wrong": [
+            "A spark plug firing later than in a petrol engine",
+            "The fuel burning slowly while the engine is cold",
+            "The exhaust leaving in one long steady breath"
+          ],
+          "why": "The rattle comes from a short wait, then sudden burning and a sharp pressure jump.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "ask": "Why are diesel engines built more heavily than petrol engines?",
+          "right": "They must withstand higher compression pressures",
+          "wrong": [
+            "They carry a second engine for cold starts",
+            "They store spare fuel inside the engine block",
+            "They squeeze the air less hard than petrol engines"
+          ],
+          "why": "Diesels need sturdier construction to withstand high compression pressures.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "ask": "What pulling power are diesels prized for?",
+          "right": "Strong torque at low engine speeds",
+          "wrong": [
+            "Strong torque only at very high speeds",
+            "Strong pull only after the engine is fully warm",
+            "Strong torque only while the engine is idling"
+          ],
+          "why": "Diesels are prized for strong torque at low engine speeds.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "ask": "Why can a diesel tank of the same size give more range?",
+          "right": "Diesel holds more energy in each litre",
+          "wrong": [
+            "Diesel is lighter, so the tank holds more litres",
+            "Diesel gives more range only in a smaller tank",
+            "Diesel engines use no fuel while the truck is loaded"
+          ],
+          "why": "Diesel holds more energy in each litre than petrol, so the same tank can go further.",
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diesel-engines-3",
+      "title": "Squeezing in more air",
+      "steps": [
+        {
+          "heading": "Exhaust that helps fill the cylinder",
+          "text": "A turbocharger uses hot exhaust leaving the cylinders, the tubes the pistons slide in, to spin a turbine. The turbine drives a compressor that squeezes fresh air.",
+          "facts": [
+            "F19"
+          ]
+        },
+        {
+          "heading": "Waste exhaust, not crankshaft power",
+          "text": "A turbocharger recovers energy from waste exhaust. A supercharger instead draws power from the crankshaft, the shaft that turns the pistons' sliding into spin.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "heading": "An intercooler chills the squeezed air",
+          "text": "Compressing intake air heats it up. An intercooler, a heat exchanger, cools that air so more of it packs into each cylinder and the engine can make more power.",
+          "facts": [
+            "F21"
+          ]
+        },
+        {
+          "heading": "Lag before the boost arrives",
+          "text": "A simple turbocharger can lag at low speed, before exhaust flow builds up. Variable-geometry turbos, two-stage systems or electric compressors sharpen that low-speed response.",
+          "facts": [
+            "F22"
+          ]
+        },
+        {
+          "heading": "Fuel sprayed straight into the chamber",
+          "text": "Nearly all modern diesels spray fuel straight into the chamber above the piston. The piston is the sliding plug, and this direct spray burns more efficiently than older designs.",
+          "facts": [
+            "F24"
+          ]
+        },
+        {
+          "heading": "One high-pressure rail for every cylinder",
+          "text": "A common-rail system stores fuel in one high-pressure tube shared by every cylinder. Injectors, the nozzles that spray fuel, can then spray several times in one burn.",
+          "facts": [
+            "F25",
+            "F27"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What spins the turbine in a turbocharger?",
+          "right": "Hot exhaust gases leaving the cylinders",
+          "wrong": [
+            "A belt driven straight from the crankshaft",
+            "Cooling water pumped through the radiator",
+            "Fuel pressure inside the common rail"
+          ],
+          "why": "A turbocharger uses hot exhaust to spin a turbine that drives the compressor.",
+          "facts": [
+            "F19"
+          ]
+        },
+        {
+          "ask": "Why do turbocharged diesels use an intercooler?",
+          "right": "Cooler air packs more air into each cylinder",
+          "wrong": [
+            "Hotter air burns the fuel before it is injected",
+            "The intercooler raises the fuel pressure instead",
+            "Cooling the air switches the turbocharger off"
+          ],
+          "why": "Cooling the compressed air lets more air pack into each cylinder.",
+          "facts": [
+            "F21"
+          ]
+        },
+        {
+          "ask": "Where does direct injection spray the fuel?",
+          "right": "Straight into the chamber above the piston",
+          "wrong": [
+            "Into a small side chamber beside the cylinder",
+            "Into the exhaust pipe after the fuel has burned",
+            "Into the turbocharger before the air is squeezed"
+          ],
+          "why": "Direct injection sprays fuel into the chamber between the piston and cylinder head.",
+          "facts": [
+            "F24"
+          ]
+        },
+        {
+          "ask": "What does splitting the fuel into several squirts do?",
+          "right": "It makes the diesel engine quieter",
+          "wrong": [
+            "It lets the engine burn fuel with less air",
+            "It makes the diesel engine louder at idle",
+            "It stores the fuel in a separate tank"
+          ],
+          "why": "Splitting the fuel into separate squirts makes the engine quieter.",
+          "facts": [
+            "F27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diesel-engines-4",
+      "title": "The black smoke and the blue tank",
+      "steps": [
+        {
+          "heading": "Diesel exhaust can cause cancer",
+          "text": "The International Agency for Research on Cancer classifies diesel exhaust as carcinogenic, meaning it can cause cancer. The exhaust carries soot and harmful gases.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "heading": "Long exposure raises the risk",
+          "text": "WorkSafe Victoria says long-term exposure raises the risk of heart and lung disease and cancer. Exposure is higher in enclosed, poorly ventilated places.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "heading": "A filter that traps soot",
+          "text": "A diesel particulate filter, a soot trap in the exhaust, catches fine particles. It later burns that soot off, and that burn-off normally needs highway-speed driving.",
+          "facts": [
+            "F30"
+          ]
+        },
+        {
+          "heading": "Hot exhaust can start a fire",
+          "text": "While the filter burns off soot, the exhaust gets extremely hot. A recall of some Toyota LandCruisers in Australia warned that dry plants caught underneath could catch fire. Keep the underside clear of plants.",
+          "facts": [
+            "F31"
+          ]
+        },
+        {
+          "heading": "AdBlue cleans the exhaust",
+          "text": "Many diesels carry AdBlue, a urea and water fluid in a separate tank. It is sprayed into the exhaust so nitrogen oxides, harmful exhaust gases, can become nitrogen and water.",
+          "facts": [
+            "F33"
+          ]
+        },
+        {
+          "heading": "AdBlue must never enter the diesel tank",
+          "text": "AdBlue is not a fuel. In the diesel tank it damages the fuel system, so don't drive or even turn on the ignition. Have a technician drain it. Wipe up spills, because AdBlue is corrosive.",
+          "facts": [
+            "F35"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why is diesel exhaust dangerous to breathe over a long time?",
+          "right": "Long-term exposure raises the risk of cancer",
+          "wrong": [
+            "It is harmful only when the exhaust looks black",
+            "It raises the risk only if the engine is cold",
+            "It is harmful only while the vehicle is moving"
+          ],
+          "why": "WorkSafe Victoria says long-term exposure raises the risk of heart and lung disease and cancer.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "ask": "Where is diesel exhaust exposure higher?",
+          "right": "In enclosed, poorly ventilated places",
+          "wrong": [
+            "Only on open roads with a strong wind",
+            "Only in places with plenty of fresh air",
+            "Only while the vehicle is parked outdoors"
+          ],
+          "why": "WorkSafe Victoria says exposure is higher in enclosed, poorly ventilated places.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "ask": "Why can a particulate filter make the underside hot?",
+          "right": "The filter burns off trapped soot",
+          "wrong": [
+            "The filter cools the exhaust into water",
+            "The AdBlue tank sits against the exhaust",
+            "The turbocharger stores heat in the filter"
+          ],
+          "why": "While the filter burns off its soot, the exhaust gets extremely hot.",
+          "facts": [
+            "F31"
+          ]
+        },
+        {
+          "ask": "What does RAC WA say if AdBlue goes into the diesel tank?",
+          "right": "Do not drive or turn on the ignition",
+          "wrong": [
+            "Drive to a workshop with the engine running",
+            "Add plain water to dilute the AdBlue",
+            "Start the engine so the AdBlue can burn off"
+          ],
+          "why": "AdBlue in the diesel tank damages the fuel system, so do not drive or turn on the ignition.",
+          "facts": [
+            "F35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diesel-engines-5",
+      "title": "The wrong pump",
+      "steps": [
+        {
+          "heading": "Diesel feels oilier than petrol",
+          "text": "Diesel is oilier than petrol and evaporates less readily. Diesel pumps and injectors, the nozzles that spray fuel, rely on the diesel itself for lubrication.",
+          "facts": [
+            "F38"
+          ]
+        },
+        {
+          "heading": "Petrol in a diesel can wreck the fuel system",
+          "text": "Petrol in a diesel can damage the fuel pump, because petrol weakens the lubrication the pump needs. Do not turn on the ignition or start the engine. Have it towed to a mechanic.",
+          "facts": [
+            "F41"
+          ]
+        },
+        {
+          "heading": "Do not siphon the tank yourself",
+          "text": "RAC WA says never siphon the fuel out yourself. If you are already driving, stop as soon as it is safe, turn the engine off and call for a tow.",
+          "facts": [
+            "F41"
+          ]
+        },
+        {
+          "heading": "Diesel in a petrol car",
+          "text": "RAA says a diesel nozzle is too wide for a petrol filler. If diesel enters a petrol car, the engine can run roughly and blow white smoke. Do not start it, and have it towed.",
+          "facts": [
+            "F42"
+          ]
+        },
+        {
+          "heading": "Cold fuel can wax and block",
+          "text": "In sub-zero cold, wax in ordinary diesel can crystallise and block filters and lines. For snowfields, Australian advice is to use Alpine Diesel, a winter diesel.",
+          "facts": [
+            "F43",
+            "F44"
+          ]
+        },
+        {
+          "heading": "Two renewable fuels, two different jobs",
+          "text": "Biodiesel is made from plant oils, animal fats or cooking grease. Renewable diesel is made by treating fats and oils with hydrogen, and it can be used on its own.",
+          "facts": [
+            "F45",
+            "F47"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why can petrol damage a diesel fuel system?",
+          "right": "Petrol weakens the diesel's lubrication",
+          "wrong": [
+            "Petrol is heavier and blocks the fuel filter",
+            "Petrol makes the diesel too thick to spray",
+            "Petrol freezes inside the fuel lines"
+          ],
+          "why": "Petrol weakens the lubrication that the diesel fuel pump needs.",
+          "facts": [
+            "F41"
+          ]
+        },
+        {
+          "ask": "What should you do if petrol has gone into a diesel vehicle?",
+          "right": "Do not start it; have it towed to a mechanic",
+          "wrong": [
+            "Start the engine and drive to a workshop",
+            "Siphon the tank yourself before starting",
+            "Turn the ignition on to clear the fuel lines"
+          ],
+          "why": "RAC WA and RAA say do not start the engine, and have the vehicle towed.",
+          "facts": [
+            "F41"
+          ]
+        },
+        {
+          "ask": "What does RAA say if diesel goes into a petrol car?",
+          "right": "Do not start the engine, and have it towed",
+          "wrong": [
+            "Start the engine and watch for white smoke",
+            "Drive slowly until the diesel is used up",
+            "Leave the ignition on so the pump can clear"
+          ],
+          "why": "RAA says do not start the engine, and have the car towed.",
+          "facts": [
+            "F42"
+          ]
+        },
+        {
+          "ask": "How is renewable diesel different from biodiesel?",
+          "right": "It is made with hydrogen and can be used alone",
+          "wrong": [
+            "It is made only by blending cooking grease",
+            "It must never be used on its own in a diesel",
+            "It is mixed into the diesel as a cleaning fluid"
+          ],
+          "why": "Renewable diesel is made by treating fats and oils with hydrogen, and it can be used alone.",
+          "facts": [
+            "F47"
+          ]
+        }
+      ]
+    }
+  ],
+  "more": []
+}

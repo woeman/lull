@@ -121,7 +121,7 @@ Nobody sets a status. `node tools/stations.mjs status` works it out from the fil
 ## The map
 
 <!-- map: built by node tools/stations.mjs build -->
-6 floors, 22 wings, 132 stations. 30 are in the app (✓). **L** means licensed work, **T** means "take it in" (see Safety).
+6 floors, 22 wings, 132 stations. 33 are in the app (✓). **L** means licensed work, **T** means "take it in" (see Safety).
 
 **Science**
 
@@ -136,7 +136,7 @@ Nobody sets a status. `node tools/stations.mjs status` works it out from the fil
 - Electrical (`electrical`): Circuits `circuits` ✓ **L**, Switches and safety `switches-and-safety` **L**, Batteries `batteries`, Motors and generators `motors-and-generators`, Lights and heaters `lights-and-heaters`, Electronics `electronics`
 - Power (`power`): The power grid `power-grid` ✓ **L**, Coal and gas power `coal-and-gas`, Hydro power `hydro`, Wind and solar `wind-and-solar` **L**, Nuclear power `nuclear`, Storing power `storing-power`
 - Signals (`signals`): Sending information `sending-information` ✓ **L**, Radio and TV `radio-and-tv`, Mobile phones `mobile-phones`, The internet `internet`, Satellites and GPS `satellites-and-gps`, Microphones and speakers `sound-gear`
-- Engines (`engines`): Steam engines `steam-engines`, Petrol engines `petrol-engines` ✓, Diesel engines `diesel-engines`, Two-stroke engines `two-stroke-engines`, Jet engines `jet-engines` ✓, Electric drive `electric-drive` ✓
+- Engines (`engines`): Steam engines `steam-engines` ✓, Petrol engines `petrol-engines` ✓, Diesel engines `diesel-engines` ✓, Two-stroke engines `two-stroke-engines` ✓, Jet engines `jet-engines` ✓, Electric drive `electric-drive` ✓
 - Structures (`structures`): Bridges `bridges`, Tall buildings `tall-buildings`, Dams `dams`, Tunnels `tunnels`, Gears and machines `gears-and-machines`, Aircraft wings `aircraft-wings`
 
 **Trades**

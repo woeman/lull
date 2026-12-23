@@ -1,0 +1,526 @@
+{
+  "id": "two-stroke-engines",
+  "intro": "A whipper-snipper that fires every turn, ports instead of valves, oil in the fuel, noise and smoke, and giant two-stroke ship diesels.",
+  "theory": [
+    "physics-1",
+    "physics-3",
+    "chemistry-3"
+  ],
+  "live": true,
+  "lessons": [
+    {
+      "id": "two-stroke-engines-1",
+      "title": "The whipper-snipper next door",
+      "steps": [
+        {
+          "heading": "The tool buzzing next door",
+          "text": "A whipper-snipper, also called a line trimmer, often runs a small two-stroke petrol engine. Chainsaws, rescue saws and small boat outboards commonly use them too.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "heading": "One power stroke every turn",
+          "text": "A two-stroke finishes its cycle in two strokes. A stroke is one slide of the piston, the plug in the cylinder, the tube it slides in. A crankshaft turns that slide into spin.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "heading": "A car engine fires half as often",
+          "text": "A car's four-stroke engine needs four strokes and two crankshaft turns for one power stroke. The crankshaft is the shaft that turns the piston's slide into spin.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "heading": "Lighter, but not twice the power",
+          "text": "A two-stroke does not deliver twice the power of a same-sized four-stroke. Clearing the burnt gas is incomplete, so some of the fresh charge is lost.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "heading": "Something else must refill the cylinder",
+          "text": "A two-stroke has no separate intake and exhaust strokes. A sealed crankcase, the space under the piston, or a blower, a fan that pushes air, must refill the cylinder.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "heading": "Fins instead of a radiator",
+          "text": "Small two-stroke tools are usually air-cooled. Metal fins around the cylinder shed heat, unlike a car engine that circulates coolant through a radiator.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How often does a two-stroke engine deliver a power stroke?",
+          "right": "Once on every turn of the crankshaft",
+          "wrong": [
+            "Once on every second turn of the crankshaft",
+            "Once only after four full piston strokes",
+            "Once only after the engine has fully warmed"
+          ],
+          "why": "A two-stroke delivers a power stroke on every crankshaft turn.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "ask": "How does a four-stroke car engine compare at the same speed?",
+          "right": "Each cylinder fires half as often",
+          "wrong": [
+            "Each cylinder fires twice as often",
+            "Each cylinder fires on every crankshaft turn",
+            "Each cylinder fires only on the first stroke"
+          ],
+          "why": "A four-stroke needs two crankshaft turns for one power stroke, so it fires half as often.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "ask": "Why does a two-stroke not deliver double the power of a same-sized four-stroke?",
+          "right": "Burnt gas is not fully cleared",
+          "wrong": [
+            "The piston never finishes a full power stroke",
+            "The crankshaft turns only half as fast",
+            "The engine fires only on every second turn"
+          ],
+          "why": "Clearing the burnt gas is incomplete, so a two-stroke does not make twice the power.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "ask": "How are small two-stroke tools usually cooled?",
+          "right": "Metal fins around the cylinder shed the heat",
+          "wrong": [
+            "Coolant circulates through a car-style radiator",
+            "The exhaust cools the cylinder as it leaves",
+            "The crankcase fills with cooling water"
+          ],
+          "why": "Small two-stroke tools are typically air-cooled by metal fins around the cylinder.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-stroke-engines-2",
+      "title": "Ports instead of valves",
+      "steps": [
+        {
+          "heading": "The piston opens the way in and out",
+          "text": "A small two-stroke has no camshaft or spring-loaded valves. The piston, a sliding plug, covers and uncovers ports, openings in the wall of the cylinder, the tube it slides in.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "heading": "The rising piston draws in a fresh charge",
+          "text": "As the piston rises it squeezes the mixture above it. Below it, a partial vacuum, a lower pressure, forms in the crankcase, the space under the piston, and draws in fresh mixture.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "heading": "The falling piston squeezes that mixture",
+          "text": "A spark ignites the squeezed mixture and drives the piston down. The underside of the piston then squeezes the fresh mixture trapped in the sealed crankcase.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "heading": "Exhaust first, then the transfer port",
+          "text": "As the piston nears the bottom, it uncovers the exhaust port first, so burnt gas can escape. A little lower, it uncovers the transfer port, and fresh mixture rushes in from the crankcase.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "heading": "Scavenging clears the burnt gas",
+          "text": "Clearing burnt gas while refilling is called scavenging. In a small two-stroke the fresh mixture is steered upwards, so it helps push the burnt gas out of the exhaust port.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "heading": "Some fresh fuel escapes unburnt",
+          "text": "During scavenging the transfer port and exhaust port are open together. Some fresh mixture can flow straight out unburnt, a loss called short-circuiting.",
+          "facts": [
+            "F14"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What opens and closes the ports in a small two-stroke?",
+          "right": "The piston covers and uncovers them",
+          "wrong": [
+            "A camshaft opens spring-loaded valves",
+            "The spark plug opens the ports as it fires",
+            "The rising piston keeps both ports shut"
+          ],
+          "why": "The piston itself covers and uncovers the ports in the cylinder wall.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "ask": "What draws the fresh mixture into the crankcase?",
+          "right": "A partial vacuum as the piston rises",
+          "wrong": [
+            "A partial vacuum as the piston falls",
+            "High pressure left in the exhaust port",
+            "The piston squeezing mixture above it"
+          ],
+          "why": "The rising piston makes a partial vacuum in the crankcase, which draws in the fresh charge.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "ask": "What is scavenging?",
+          "right": "Clearing burnt gas while refilling",
+          "wrong": [
+            "Cooling the cylinder with metal fins",
+            "Mixing oil into the petrol before a start",
+            "Closing both ports while the piston rises"
+          ],
+          "why": "Scavenging means clearing out burnt gas while refilling with fresh mixture.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "ask": "What is short-circuiting in a two-stroke?",
+          "right": "Fresh mixture leaving unburnt",
+          "wrong": [
+            "Burnt gas flowing back into the crankcase",
+            "The spark jumping to the cylinder wall",
+            "Oil blocking the transfer port completely"
+          ],
+          "why": "Some fresh mixture can flow straight out of the exhaust port without burning.",
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-stroke-engines-3",
+      "title": "Oil in the fuel",
+      "steps": [
+        {
+          "heading": "The fuel carries the oil",
+          "text": "A small two-stroke has no separate oil tank. Oil is mixed into the petrol to lubricate moving parts, because the crankcase, the space under the piston, pumps the fuel and air.",
+          "facts": [
+            "F17"
+          ]
+        },
+        {
+          "heading": "The tool can work at any angle",
+          "text": "Because the oil arrives in the fuel, a chainsaw can run tilted. A small four-stroke keeps oil in a sump, a pool at the bottom, so it must stay on a flat surface.",
+          "facts": [
+            "F18"
+          ]
+        },
+        {
+          "heading": "Blue smoke means oil is burning",
+          "text": "Blue smoke in the exhaust shows that lubricating oil is burning in the cylinder, the tube the piston slides in. That burning adds extra unburnt fuel chemicals to the exhaust.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "heading": "Small two-strokes wear faster",
+          "text": "Small two-stroke engines tend to wear faster than comparable four-stroke engines. The four-stroke keeps a separate oil supply that circulates instead of burning away.",
+          "facts": [
+            "F19"
+          ]
+        },
+        {
+          "heading": "A closed space can kill",
+          "text": "Never run a petrol engine indoors or anywhere poorly ventilated. It makes carbon monoxide, a gas you can't see or smell. That gas stops blood carrying oxygen, and it can kill quickly.",
+          "facts": [
+            "F24"
+          ]
+        },
+        {
+          "heading": "Help without becoming the next victim",
+          "text": "Get anyone affected to fresh air without putting yourself at risk, then get medical help. If they're dizzy, faint or unconscious, call Triple Zero (000). If you can't move them, open doors and windows, get out, then call.",
+          "facts": [
+            "F24",
+            "F48"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why is oil mixed into the petrol of a small two-stroke?",
+          "right": "It has no separate oil system",
+          "wrong": [
+            "The oil helps the petrol burn more completely",
+            "The oil cools the cylinder fins as it burns",
+            "The oil keeps the engine running when tilted"
+          ],
+          "why": "Oil is mixed into the petrol to lubricate moving parts.",
+          "facts": [
+            "F17"
+          ]
+        },
+        {
+          "ask": "Why can a two-stroke chainsaw run at an angle?",
+          "right": "The lubricating oil arrives in the fuel",
+          "wrong": [
+            "The oil sits in a sump that stays level",
+            "The engine has no moving parts to lubricate",
+            "The crankcase stays dry while the tool tips"
+          ],
+          "why": "Lubrication arrives in the mixed fuel, so the tool can run tilted.",
+          "facts": [
+            "F18"
+          ]
+        },
+        {
+          "ask": "What does blue smoke usually show?",
+          "right": "Oil is burning in the cylinder",
+          "wrong": [
+            "The engine is burning only clean petrol",
+            "The cooling fins are giving off steam",
+            "The exhaust is carrying unburnt diesel"
+          ],
+          "why": "Blue smoke is the visible sign of lubricating oil burning in the cylinder.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "ask": "What should you do if someone may have breathed carbon monoxide?",
+          "right": "Get them to fresh air safely, then get medical help",
+          "wrong": [
+            "Keep them in the shed until they feel better",
+            "Restart the engine so the gas can blow away",
+            "Wait indoors until the headache has passed"
+          ],
+          "why": "Fresh air comes first, without putting yourself at risk. Call Triple Zero (000) if they are dizzy, faint or unconscious.",
+          "facts": [
+            "F24",
+            "F48"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-stroke-engines-4",
+      "title": "Light and powerful, loud and dirty",
+      "steps": [
+        {
+          "heading": "Why chainsaws kept the two-stroke",
+          "text": "A chainsaw is loud and light in the hands. Chainsaws have long used two-stroke engines because their speed and power for the weight are hard for heavier four-strokes to match.",
+          "facts": [
+            "F25"
+          ]
+        },
+        {
+          "heading": "Light boat engines, and fuel in the water",
+          "text": "Two-stroke boat engines became popular because they are light and powerful. The US Geological Survey says older carburetted ones, which mix fuel in a carburettor, can send unburnt fuel into lakes.",
+          "facts": [
+            "F26"
+          ]
+        },
+        {
+          "heading": "Louder than a comparable four-stroke",
+          "text": "Two-stroke engines are typically louder than comparable four-stroke engines. EPA South Australia says that noise adds to the nuisance these engines cause.",
+          "facts": [
+            "F28"
+          ]
+        },
+        {
+          "heading": "Loud tools can damage hearing for good",
+          "text": "Loud petrol tools such as chainsaws can cause permanent hearing loss, because the noise damages inner-ear nerve cells. Wear properly fitted earmuffs or earplugs for the whole time.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "heading": "Cleaner new engines from 2018",
+          "text": "Australia's standards cover most new outdoor petrol engines. From 1 July 2018, covered engines imported or made here had to be certified and labelled.",
+          "facts": [
+            "F30",
+            "F31"
+          ]
+        },
+        {
+          "heading": "The 2016 forecast, and engines already owned",
+          "text": "A 2016 government analysis expected the standards to make two-stroke motors for small equipment less available. The rules do not apply to engines people already own or to second-hand ones.",
+          "facts": [
+            "F33"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why have chainsaws long used two-stroke engines?",
+          "right": "High speed and power for the weight",
+          "wrong": [
+            "They run quietly enough for indoor use",
+            "They need no oil mixed into the fuel",
+            "They burn every drop of fuel completely"
+          ],
+          "why": "Two-stroke speed and power-to-weight are hard for heavier four-strokes to match in a chainsaw.",
+          "facts": [
+            "F25"
+          ]
+        },
+        {
+          "ask": "What does the US Geological Survey say older two-stroke boat engines can do?",
+          "right": "They can send unburnt fuel into lakes",
+          "wrong": [
+            "They can filter lake water as they run",
+            "They burn every bit of fuel before it leaves",
+            "They can run only on diesel mixed with water"
+          ],
+          "why": "The survey says older two-stroke boat engines can send unburnt fuel into lakes.",
+          "facts": [
+            "F26"
+          ]
+        },
+        {
+          "ask": "Why is chainsaw noise dangerous?",
+          "right": "It can cause permanent hearing loss",
+          "wrong": [
+            "It harms only people who already hear poorly",
+            "It is dangerous only while the tool is cold",
+            "It harms hearing only if no fuel is burning"
+          ],
+          "why": "Loud tools can damage inner-ear nerve cells and cause permanent hearing loss.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "ask": "What did the 2016 government analysis expect the standards to do?",
+          "right": "Make small two-stroke motors less available",
+          "wrong": [
+            "Ban every two-stroke engine people already own",
+            "Require second-hand engines to be certified",
+            "Remove the noise rules for chainsaws"
+          ],
+          "why": "The 2016 analysis expected two-stroke motors for small equipment to become less available.",
+          "facts": [
+            "F33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-stroke-engines-5",
+      "title": "The giants",
+      "steps": [
+        {
+          "heading": "The engine in a big cargo ship",
+          "text": "Most large merchant ships, such as container ships and tankers, are driven by giant low-speed two-stroke diesel engines. These engines are turbocharged, using exhaust to pack in air.",
+          "facts": [
+            "F34"
+          ]
+        },
+        {
+          "heading": "Emma Maersk and a very tall engine",
+          "text": "The container ship Emma Maersk is powered by one two-stroke diesel with 14 cylinders, the tubes the pistons move inside. The engine stands 13.5 metres tall.",
+          "facts": [
+            "F35"
+          ]
+        },
+        {
+          "heading": "No oil mixed through the crankcase",
+          "text": "A big ship diesel does not send air, fuel and oil through its crankcase, the space under the pistons. Its bearings, the supports the shaft turns in, are oiled separately.",
+          "facts": [
+            "F36"
+          ]
+        },
+        {
+          "heading": "Air sweeps straight up the cylinder",
+          "text": "These engines use uniflow scavenging, clearing burnt gas in one direction. Air enters through ports, openings around the bottom of the cylinder, and exhaust leaves at the top.",
+          "facts": [
+            "F37"
+          ]
+        },
+        {
+          "heading": "Slow enough to drive the propeller directly",
+          "text": "Low-speed marine diesels turn slowly. That slow turning matches an efficient propeller speed, so the engine can drive the propeller shaft without a reduction gearbox.",
+          "facts": [
+            "F38"
+          ]
+        },
+        {
+          "heading": "Among the most efficient heat engines",
+          "text": "Modern low-speed two-stroke marine diesels are heat engines, which turn heat into work. They reach about 50 to 55 per cent efficiency, the share of heat turned into work.",
+          "facts": [
+            "F41"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What kind of engine drives most large merchant ships?",
+          "right": "A giant low-speed two-stroke diesel",
+          "wrong": [
+            "A small petrol two-stroke with oil in the fuel",
+            "A four-stroke car engine with a radiator",
+            "A steam piston engine fed by a coal fire"
+          ],
+          "why": "Most large merchant vessels are driven by giant low-speed two-stroke marine diesels.",
+          "facts": [
+            "F34"
+          ]
+        },
+        {
+          "ask": "How does a big two-stroke ship diesel oil its bearings?",
+          "right": "A separate oil supply feeds the bearings",
+          "wrong": [
+            "Oil is mixed into the fuel in the crankcase",
+            "The bearings run dry until the engine warms",
+            "Oil reaches the bearings only from the exhaust"
+          ],
+          "why": "A big ship diesel oils its bearings separately, not by mixing oil into the fuel.",
+          "facts": [
+            "F36"
+          ]
+        },
+        {
+          "ask": "What is uniflow scavenging?",
+          "right": "Air enters low and exhaust leaves high",
+          "wrong": [
+            "Fuel and oil enter through the exhaust opening",
+            "Burnt gas stays in the cylinder for two turns",
+            "Air and exhaust both leave through the bottom"
+          ],
+          "why": "Air enters through bottom ports and sweeps exhaust out of a valve in the cylinder head.",
+          "facts": [
+            "F37"
+          ]
+        },
+        {
+          "ask": "Why can a low-speed marine diesel drive the propeller directly?",
+          "right": "Its speed matches an efficient propeller speed",
+          "wrong": [
+            "Its speed is far above any propeller speed",
+            "It turns slowly only after the ship has stopped",
+            "It needs the propeller to turn the engine"
+          ],
+          "why": "The engine runs slowly enough to match the propeller, so no reduction gearbox is needed.",
+          "facts": [
+            "F38"
+          ]
+        }
+      ]
+    }
+  ],
+  "more": []
+}
