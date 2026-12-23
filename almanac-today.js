@@ -54,7 +54,12 @@
     'machu-picchu': 'The stone walls and green terraces of Machu Picchu perched along an Andean ridge at misty first light, with the steep peak of Huayna Picchu rising behind.',
     'taj-mahal': 'The white marble Taj Mahal with its central onion dome and four corner minarets glowing under a full moon and reflected in the dark Charbagh pool between cypresses.',
     'christ-the-redeemer': 'The Art Deco statue of Christ the Redeemer with outstretched arms atop rocky Corcovado peak beneath storm-clearing dusk clouds overlooking Guanabara Bay and Sugarloaf Mountain.',
-    'grand-canyon': 'Shafts of golden sunset breaking through purple storm clouds over the layered red and ochre cliffs of the Grand Canyon, with the Colorado River winding far below.'
+    'grand-canyon': 'Shafts of golden sunset breaking through purple storm clouds over the layered red and ochre cliffs of the Grand Canyon, with the Colorado River winding far below.',
+    'great-barrier-reef': 'Turquoise coral shoals, a pale sandbar and white breaking swells of the Great Barrier Reef curving through the deep sapphire Coral Sea at golden dawn.',
+    'harbour-of-rio-de-janeiro': 'The granite dome of Sugarloaf Mountain and steep coastal peaks rising from the twilight waters of Guanabara Bay, dotted with tiny sailboats and soft shore lights.',
+    'mount-everest': 'Mount Everest’s dark pyramidal summit and blowing plume of snow glowing in rose-gold alpenglow above the icy shadow of the Khumbu valley and Nuptse.',
+    'northern-lights-aurora': 'Luminous emerald and violet curtains of the northern lights rippling across a starry sky above snowy Norwegian fjord peaks, with one warm cabin window by the water.',
+    'paricutin-volcano': 'The half-buried stone church ruin of San Juan Parangaricutiro rising from dark cooled lava rock beneath the quiet cinder cone of Parícutin volcano at dusk.'
   };
   const wantedWonder = (new URLSearchParams(location.search).get('wonder') || '').trim().toLowerCase();
   const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
