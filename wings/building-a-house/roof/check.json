@@ -1,0 +1,206 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "cannot open",
+    "F2": "ok",
+    "F5": "ok",
+    "F6": "cannot open",
+    "F7": "ok",
+    "F8": "cannot open",
+    "F9": "cannot open",
+    "F10": "ok",
+    "F11": "wrong",
+    "F12": "ok",
+    "F16": "ok",
+    "F18": "ok",
+    "F19": "ok",
+    "F21": "ok",
+    "F23": "cannot open",
+    "F24": "ok",
+    "F25": "ok",
+    "F26": "ok",
+    "F27": "ok",
+    "F28": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F32": "wrong",
+    "F34": "cannot open",
+    "F35": "ok",
+    "F36": "wrong",
+    "F37": "cannot open",
+    "F38": "cannot open",
+    "F39": "cannot open",
+    "F42": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "roof-1 step 1 (pack F1)",
+      "problem": "Heritage Victoria's PDF returned HTTP 403 (Cloudflare challenge) and could not be opened; the only opened source (Heritage Council of Western Australia) confirms that steep pitches shed dirt and water readily, not the general draining/pooling statement or smaller overlaps between roofing pieces.",
+      "evidence": "https://www.heritage.vic.gov.au/__data/assets/pdf_file/0027/505269/Slating-tiling-and-roof-plumbing.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C2",
+      "where": "roof-1 step 2",
+      "problem": "Uses the building term 'ridge' without explaining what a ridge is for a newcomer (unlike 'eaves', which is explained in the same sentence).",
+      "evidence": "docs/lesson-rules.md: explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C3",
+      "where": "roof-1 step 4 (pack F6)",
+      "problem": "Heritage Victoria's PDF — the only source in F6 that mentions box gutters — returned HTTP 403 (Cloudflare challenge) and could not be opened. Opened NEMA covers eaves gutters and overflow holes only.",
+      "evidence": "https://www.heritage.vic.gov.au/__data/assets/pdf_file/0027/505269/Slating-tiling-and-roof-plumbing.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C4",
+      "where": "roof-1 step 5 (pack F7)",
+      "problem": "Two issues: (1) Step 5's heading 'Tiles need a steeper slope than some sheets' says more than F7, which gives tile slopes and says each shape of metal sheet has its own range of slopes without comparing tiles against metal sheets (pack.json left_out notes near-flat roofs were cut from F7); (2) the 15-degree and 25-degree numbers come from only one source (RMIT's Tile materials page — neither RMIT's metal-sheeting page nor Queensland's Technical Note gives tile pitch degrees), breaching the two-source rule for numbers.",
+      "evidence": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/10_roof_cladding_tiles/page_001.htm",
+      "answer": ""
+    },
+    {
+      "id": "C5",
+      "where": "roof-1 step 6 and question 4 (pack F8)",
+      "problem": "Three issues: (1) Building and Plumbing Commission Victoria returned HTTP 403 (Cloudflare challenge) and could not be opened, leaving Victoria's stormwater roofing rule, the July 2026 date, and the $750 threshold unverified; (2) step 6 drops F8's mention of New South Wales and 'regulated by each state', leaving out NSW and every other state and territory while pairing NSW's definition of 'roof plumbing' with Victoria's rule; (3) step 6 uses 'flashings' without explaining what flashings are (not explained until roof-5).",
+      "evidence": "https://www.bpc.vic.gov.au/about-bpc/regulatory-priorities/activities-to-minimise-harms-unregistered-and-unlicensed-practitioners",
+      "answer": ""
+    },
+    {
+      "id": "C6",
+      "where": "roof-1 questions 1, 2 and 3",
+      "problem": "Silly or contradictory wrong answers nobody would pick: Q1 ('So rainwater can pool along the ridge'; 'So the eaves can hold water above the walls'), Q2 ('Upward from the eaves toward the ridge' for where slopes fall), and Q3 ('They send the water back onto the roof sheets'; 'They store the water inside the roof space').",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C7",
+      "where": "roof-2 steps 1 and 2 (pack F9)",
+      "problem": "Unopened source and attribution error: Heritage Victoria's PDF returned HTTP 403 (Cloudflare challenge) and could not be opened, so crediting Heritage Victoria in steps 1 and 2 cannot be verified. In addition, step 1 credits Heritage Victoria with saying 'the tiles lap far enough to stop wind driving rain back up the slope', which comes from the opened Queensland Department of Environment and Heritage Protection PDF rather than Heritage Victoria's quoted words.",
+      "evidence": "https://www.heritage.vic.gov.au/__data/assets/pdf_file/0027/505269/Slating-tiling-and-roof-plumbing.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C8",
+      "where": "roof-2 step 4 and question 3 (pack F11)",
+      "problem": "Three issues: (1) Heritage Council of Western Australia's opened PDF says Zincalume and zinc-coated materials cannot be used where rainwater runs from Zincalume onto small areas of zinc coating such as gutters, and notes corrosion when Zincalume contacts lead flashing — it does not state that 'the galvanised steel would corrode quickly'; (2) step 4 uses 'galvanised steel' without explaining what galvanised means (steel coated in zinc); (3) Q3 asks 'about coated steel' without specifying 'aluminium-zinc coated steel', dropping a key condition since galvanised steel is itself coated steel.",
+      "evidence": "https://www.wa.gov.au/system/files/2023-12/her-corrugated-roofing-2019-web.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C9",
+      "where": "roof-2 step 5",
+      "problem": "Uses two building terms — 'wind uplift' and 'tie-downs' — without explaining either term in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: no lesson relies on another one; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C10",
+      "where": "roof-2 step 6 and question 4 (pack F16)",
+      "problem": "Asbestos cement roofs — word-by-word safety check and untaught right answer: (1) Q4's right answer is 'The roof can be brittle and give way' (and 'why' adds 'asbestos cement' and 'fall through it'), but roof-2 step 6 never teaches that asbestos roofs become brittle or let a person fall through; (2) step 6 leaves out when a roof may be suspect (homes built before 1990), why it gives way (asbestos cement becomes brittle with age and weather), and the full danger (inhaled fibres cause fatal diseases including asbestosis, lung cancer and mesothelioma, not just 'lung disease'); (3) step 6 omits key what-to-do warnings from F16 and ASSEA: never cut, drill, disturb, or high-pressure water wash (illegal in every Australian state) a suspected asbestos roof.",
+      "evidence": "https://www.asbestossafety.gov.au/about-asbestos/understanding-asbestos/dangers-asbestos-cement-roofs",
+      "answer": ""
+    },
+    {
+      "id": "C11",
+      "where": "roof-2 questions 1 and 4",
+      "problem": "Silly wrong answers nobody would pick: Q1 ('The tiles drain onto the galvanised gutter'; 'The tiles are lighter than the metal sheets' for how a tiled roof stops wind-driven rain) and Q4 ('Walking on it seals any cracks in the sheets').",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C12",
+      "where": "roof-3 step 3 (pack F21)",
+      "problem": "Drops a key condition from F21 and CBS SA's roof truss guide: says 'without written approval' without saying who must approve (the truss manufacturer or a structural engineer / approving authority). Step 3 also uses 'bracing' without explaining what roof bracing is in this standalone lesson.",
+      "evidence": "https://www.cbs.sa.gov.au/documents/roof-truss-safety-guide9156.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C13",
+      "where": "roof-3 step 4 and question 3 (pack F23)",
+      "problem": "Falls — word-by-word safety check, unopened source and untaught/garbled right answer: (1) WorkSafe Queensland (roof-falls) returned HTTP 403 (Cloudflare challenge), leaving this safety fact without two opened sources (opened Safe Work Australia does not mention roofs, open edges, skylights, old sheets or ceilings giving way); (2) Q3's right answer 'Edges, skylights and old sheets can give way' introduces 'old sheets' (never taught in step 4) and garbles 'open edges' into 'Edges... can give way' (edges are drop-offs, not surfaces that give way), while distractor 3 mentions 'Fall protection' which step 4 omits; (3) step 4 leaves out 'serious injury', 'old roof sheets', 'without warning', 'stay out of roof spaces', and 'with proper fall protection' from F23.",
+      "evidence": "https://www.worksafe.qld.gov.au/news-and-events/alerts/incident-alerts/2020/roof-falls",
+      "answer": ""
+    },
+    {
+      "id": "C14",
+      "where": "roof-3 step 5 (pack F24)",
+      "problem": "Powerlines — word-by-word safety check: Leaves out a critical what-to-do step from F24 and SafeWork NSW — calling the electricity distributor to isolate the supply before any trade works nearby — and drops that electricity can jump/arc 'across an air gap' without direct contact, as well as why service lines at the roofline are deceptive (ESO Queensland warns insulation can become brittle with age and break away from a simple knock to expose live wires). Also 'the line that brings power to the roof' is imprecise (the service line brings power to the house at the roofline).",
+      "evidence": "https://www.safework.nsw.gov.au/compliance-and-prosecutions/incident-information-releases/construction/working-near-overhead-electrical-service-lines-5-february-2024",
+      "answer": ""
+    },
+    {
+      "id": "C15",
+      "where": "roof-3 step 6 and question 4 (pack F25)",
+      "problem": "Solar cables — word-by-word safety check and clipped phrasing: (1) Drops the critical condition from F25 and both opened sources (WA Building and Energy and ESO Queensland) that solar panels keep generating voltage in daylight even if 'the system is shut down' (saying only 'even if the main switch is off' can mislead a reader into thinking switching off the solar system makes ceiling cables dead); (2) omits 'never touch solar components or ceiling wiring yourself' and never trying to turn off a damaged solar system, and omits that the street-to-switchboard supply cable in the ceiling also stays live; (3) 'keep generating in daylight' is clipped (never says generating electricity or voltage); (4) Q4 uses silly wrong answers ('Only at night, after the panels stop working'; 'Only after a licensed electrician disconnects them').",
+      "evidence": "https://www.wa.gov.au/government/multi-step-guides/Electrical%20safety%20at%20home%20/solar-pv-systems",
+      "answer": ""
+    },
+    {
+      "id": "C16",
+      "where": "roof-4 step 4 (pack F30)",
+      "problem": "Clipped and misleading phrasing: 'A dark roof absorbs and holds heat, which increases summer cooling and warms the air around the house.' Dropping 'demand' or 'need' (from F30's 'increasing summer cooling demand') makes 'increases summer cooling' read backwards, as if a dark roof makes the house cooler in summer.",
+      "evidence": "https://ahd.csiro.au/if-youve-got-a-dark-roof-youre-spending-almost-700-extra-a-year-to-keep-your-house-cool/",
+      "answer": ""
+    },
+    {
+      "id": "C17",
+      "where": "roof-4 step 5 (pack F32)",
+      "problem": "Unsupported claim, dropped conditions and unexplained term: Neither opened source for F32 (NEMA or YourHome condensation) states that foil-faced sarking 'reflects radiant heat' (NEMA mentions a reflective foil layer without mentioning radiant heat, and YourHome condensation mentions vapour-permeable membranes and foil-faced blankets without sarking or radiant heat). NEMA also limits dust protection to during the construction phase and wind-driven rain sealing to water-resistant sarking. Step 5 also uses 'membrane' without explaining it as a thin sheet or layer.",
+      "evidence": "https://www.nema.gov.au/our-work/resilience/national-resilience-action-library/reduce-rain-driven-wind-entering-your-house",
+      "answer": ""
+    },
+    {
+      "id": "C18",
+      "where": "roof-4 step 6 (pack F34)",
+      "problem": "Insulation over downlights — word-by-word safety check, unopened sources and how-to risk: (1) Fire and Rescue NSW and Energy Victoria both returned HTTP 403 (Cloudflare challenge), leaving this ceiling-fire safety fact with only one opened source (YourHome insulation); (2) step 6 names only 'Halogen downlights', leaving out other non-IC recessed downlights (incandescent and some LEDs) and completely omitting F34's and YourHome's warning that surrounding electrical cables with insulation can also cause overheating and fire; (3) step 6 says 'Only fittings marked IC' without explaining what IC stands for (insulation contact) and drops IC-4 (Energy Victoria's quoted warning in F34 says downlights without an IC-4 marking are not safe to cover, and YourHome recommends IC-4 rated LEDs); (4) 'a licensed electrician should check first' is clipped (omits inspecting wiring and replacing unsafe fittings before any insulation is installed) and could be read as permission to lay insulation yourself once checked.",
+      "evidence": "https://www.yourhome.gov.au/passive-design/insulation",
+      "answer": ""
+    },
+    {
+      "id": "C19",
+      "where": "roof-4 questions 1, 2 and 4",
+      "problem": "Silly wrong answers nobody would pick: all three distractors in Q1 ('Only by rain soaking through the sheets'; 'Only by the gutters warming the eaves'; 'Only by the ceiling paint holding the heat'), Q2 ('The roof is darker and holds more heat'; 'The insulation has been squashed flat'), and Q4 ('The downlight stops working if it stays uncovered'; 'Covered downlights use less power in summer').",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C20",
+      "where": "roof-5 step 2 and question 2 (pack F36)",
+      "problem": "Unsupported detail and single-sourced/shifted date: (1) Neither opened source (QBCC roof-flashings or NEMA) mentions 'chimney', yet F36, step 2, and Q2 all state flashings seal around a chimney; (2) QBCC's 2021 date appears only in the page's 'Last reviewed: 11 Jan 2021' footer on a single source (NEMA has no 2021 date), and step 2 shifts F36's 'in a page last reviewed in 2021' into 'listed roof flashing among its top ten defects in 2021'.",
+      "evidence": "https://www.qbcc.qld.gov.au/news/roof-flashings",
+      "answer": ""
+    },
+    {
+      "id": "C21",
+      "where": "roof-5 step 3 (pack F37)",
+      "problem": "Heritage Victoria's PDF returned HTTP 403 (Cloudflare challenge) and could not be opened. Opened NEMA covers blocked gutters overflowing into eaves and walls during a cyclone, not acids or gutter corrosion (and even Heritage Victoria's pack quote does not mention acids).",
+      "evidence": "https://www.heritage.vic.gov.au/__data/assets/pdf_file/0027/505269/Slating-tiling-and-roof-plumbing.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C22",
+      "where": "roof-5 step 4 and question 3 (pack F38)",
+      "problem": "Storm damage — word-by-word safety check and unopened source: (1) Queensland SES returned an Incapsula anti-bot challenge and could not be opened, leaving the Triple Zero (000) emergency number in this safety fact with only one opened source (NSW SES; QRA does not list 000 and Tasmania Police/SES only has a footer link); (2) step 4 completely omits F38's and QRA's electrical safety warning that if water came through light fittings or into the roof space, a licensed electrician must check the wiring; (3) 'Call 132 500 for help' fails to say 132 500 is the State Emergency Service (SES) for temporary emergency help and omits that permanent repairs are for an insurer or a licensed trade (and omits the digits 000 beside Triple Zero); (4) step 4 omits fallen trees and weakened branches (which Q3's 'why' adds even though step 4 never mentions them), sharp storm debris or damaged asbestos, and why fallen powerlines are deadly (may still be live).",
+      "evidence": "https://www.ses.qld.gov.au/ses-assistance-faq",
+      "answer": ""
+    },
+    {
+      "id": "C23",
+      "where": "roof-5 step 5 and question 4 (pack F39)",
+      "problem": "CFA Victoria returned HTTP 403 (Cloudflare challenge) and could not be opened, leaving this bushfire-safety fact with only one opened source (YourHome bushfire-protection). Opened YourHome does not define embers as 'burning twigs, leaves and debris', yet Q4's 'why' adds 'twigs, leaves', which roof-5 step 5 never teaches and which came only from unopened CFA Victoria.",
+      "evidence": "https://www.cfa.vic.gov.au/fire-safety/outside-your-home/fire-resistant-home-improvements",
+      "answer": ""
+    },
+    {
+      "id": "C24",
+      "where": "roof-5 step 6 and questions 1 and 2",
+      "problem": "Step 6 uses three building terms — 'battens', 'trusses', and 'footings' — without explaining any of them in standalone lesson roof-5. Also Q1 ('Water always falls straight down onto the stain'; 'A stain appears only where the roof sheets are new') and Q2 ('The joints in the floor slab under the house') contain silly or contradictory wrong answers.",
+      "evidence": "docs/lesson-rules.md: no lesson relies on another one; explain any special term in the same step; wrong answers must be believable.",
+      "answer": ""
+    }
+  ]
+}

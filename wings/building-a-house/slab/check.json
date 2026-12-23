@@ -1,0 +1,218 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "cannot open",
+    "F2": "cannot open",
+    "F3": "cannot open",
+    "F4": "ok",
+    "F5": "cannot open",
+    "F6": "cannot open",
+    "F7": "cannot open",
+    "F9": "cannot open",
+    "F11": "ok",
+    "F12": "wrong",
+    "F13": "cannot open",
+    "F15": "cannot open",
+    "F16": "cannot open",
+    "F18": "wrong",
+    "F19": "cannot open",
+    "F20": "cannot open",
+    "F22": "cannot open",
+    "F23": "cannot open",
+    "F24": "cannot open",
+    "F25": "cannot open",
+    "F26": "ok",
+    "F27": "wrong",
+    "F28": "ok",
+    "F30": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F34": "ok",
+    "F35": "ok",
+    "F36": "ok",
+    "F37": "ok",
+    "F38": "ok",
+    "F39": "ok",
+    "F40": "cannot open",
+    "F41": "cannot open",
+    "F44": "cannot open"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "slab-1 step 1 (pack F3)",
+      "problem": "Credits the Queensland Building and Construction Commission with saying 'cracks often appear at door and window openings', but QBCC's opened page (protect-against-subsidence) never mentions door or window openings or weak points. That claim relies solely on CSIRO's PDF, which returned HTTP 403 (Cloudflare) and could not be opened.",
+      "evidence": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+      "answer": ""
+    },
+    {
+      "id": "C2",
+      "where": "slab-1 step 2 (pack F1)",
+      "problem": "Both cited sources for F1 (CSIRO's PDF and City of Monash's Soil Investigation page) returned HTTP 403 and could not be opened.",
+      "evidence": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C3",
+      "where": "slab-1 step 3 (pack F2)",
+      "problem": "Two issues: (1) CSIRO's PDF returned HTTP 403 and could not be opened, while QBCC's opened page mentions 'subsidence or heaving' without stating that swelling pushes footings up or shrinking pulls away and removes support, yet step 3 credits CSIRO; (2) 'Footings are the base that carries the house into the soil' is clumsy (sounds like pulling the house down into the soil rather than transferring the house's weight into the soil).",
+      "evidence": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C4",
+      "where": "slab-1 step 4 (pack F5, F6)",
+      "problem": "CSIRO's PDF returned HTTP 403 and could not be opened, leaving F6 (small plumbing leak soaking clay) completely unverified and leaving F5's CSIRO-attributed claim ('tree roots near footings can dry the clay and make it shrink') unverified (QBCC's opened page only says planting a tree next to the building can take up ground water and cause subsidence when fully grown).",
+      "evidence": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C5",
+      "where": "slab-1 step 5 (pack F7)",
+      "problem": "Both cited sources (CSIRO's PDF and City of Monash) returned HTTP 403 and could not be opened. In addition, step 5 credits CSIRO with saying the report describes 'expected surface movement or reactivity', which is City of Monash's quoted wording in F7 rather than CSIRO's.",
+      "evidence": "https://www.monash.vic.gov.au/Planning-Development/Building/Building-Application-Forms/Soil-Investigation",
+      "answer": ""
+    },
+    {
+      "id": "C6",
+      "where": "slab-1 step 6 (pack F9)",
+      "problem": "The sole cited source (City of Monash's Soil Investigation page) returned HTTP 403 and could not be opened.",
+      "evidence": "https://www.monash.vic.gov.au/Planning-Development/Building/Building-Application-Forms/Soil-Investigation",
+      "answer": ""
+    },
+    {
+      "id": "C7",
+      "where": "slab-1 questions 1, 2, 3 and 4",
+      "problem": "Two question issues: (1) Q3's 'why' introduces the unexplained term 'subsidence', which slab-1's steps never teach or use; (2) several wrong answers are silly or impossible distractors nobody would pick — Q1 ('Only in the roof sheets above the doorway'), Q2 ('The clay dries out and shrinks at once' when wet; 'The clay turns into rock under the house'), and Q4 ('A garden bed built against the slab edge', unrelated to the lesson).",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible; explain any special term.",
+      "answer": ""
+    },
+    {
+      "id": "C8",
+      "where": "slab-2 step 2 and question 2 (pack F12)",
+      "problem": "Three issues: (1) Neither opened source (YourHome concrete-slab-floors or QBCC protect-against-termites) states that 'Pipes that run under a slab go in before the concrete is poured' (both discuss physical termite barriers around pipe penetrations through slabs only), yet F12 states it and Q2 tests it; (2) step 2 drops 'stainless' from 'stainless steel mesh', omitting a condition that matters because both sources specify stainless steel mesh; (3) step 2 uses the building term 'graded stone' without explaining what it is.",
+      "evidence": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+      "answer": ""
+    },
+    {
+      "id": "C9",
+      "where": "slab-2 step 3 (pack F13)",
+      "problem": "The sole cited source (South Australia Department of Planning, Transport and Infrastructure Advisory Notice PDF) returned HTTP 403 (Cloudflare challenge) and could not be opened.",
+      "evidence": "https://plan.sa.gov.au/__data/assets/pdf_file/0012/653997/Advisory_Notice_Building_-_01-20_-_Damp-proofing_membrane_requirements_in_South_Australia.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C10",
+      "where": "slab-2 step 4 (pack F15)",
+      "problem": "Trench collapse safety check and attribution: (1) WorkSafe Queensland returned HTTP 403 (Cloudflare challenge), leaving this safety fact without two opened sources; (2) SafeWork NSW's opened page does not say trench walls give way 'without warning' or state the blanket rule 'nobody should enter an unsupported trench' (it specifies collapse controls for trenches deeper than 1.5 metres and keeping non-involved workers and the public out), so step 4 credits SafeWork NSW with words its page does not say; (3) step 4 understates the danger, saying only 'bury a person' and leaving out crushing, suffocation, internal crush injuries, and death.",
+      "evidence": "https://www.safework.nsw.gov.au/compliance-and-prosecutions/incident-information-releases/construction/excavation-collapse",
+      "answer": ""
+    },
+    {
+      "id": "C11",
+      "where": "slab-2 step 5 (pack F16)",
+      "problem": "Trench collapse safety check and attribution: (1) WorkSafe Queensland returned HTTP 403 (Cloudflare challenge), leaving this safety fact without two opened sources; (2) SafeWork NSW's opened page mentions soil, groundwater and weather events or ground slip, not 'rain or loads near the edge' (or trench boxes), so step 5 credits SafeWork NSW with WorkSafe Queensland's factors; (3) 'Checking buried services and controlling collapse is work for the people doing the excavation' is vague and could be read as telling whoever digs to handle it, instead of stating that non-involved people and the public must stay clear and that competent, experienced excavation workers use collapse controls (such as shoring, benching, battering or trench boxes).",
+      "evidence": "https://www.safework.nsw.gov.au/compliance-and-prosecutions/incident-information-releases/construction/excavation-collapse",
+      "answer": ""
+    },
+    {
+      "id": "C12",
+      "where": "slab-2 step 6 (pack F18)",
+      "problem": "State scope and attribution error: (1) Step 6 drops F18's qualifier 'In states such as Queensland and New South Wales', presenting Queensland and NSW rules as if they covered all of Australia and leaving out the other states and territories; (2) QBCC's opened page (role-qbcc) states the $3,300 contractor licence threshold and says QBCC can investigate plumbing and drainage complaints regardless of value, NOT that plumbing and drainage need a licence whatever the cost — that licensing rule comes only from Building Commission NSW's opened page.",
+      "evidence": "https://www.qbcc.qld.gov.au/home-owner-hub/build-renovate/getting-started/role-qbcc",
+      "answer": ""
+    },
+    {
+      "id": "C13",
+      "where": "slab-2 questions 1, 2, 3 and 4",
+      "problem": "Silly or impossible wrong answers nobody would pick across the check questions: Q1 ('They keep rainwater sitting on top of the slab'; 'They hold the roof sheets onto the wall frames'), Q2 (putting pipes under a slab after it hardened for weeks or after walls and roof are finished), Q3 ('It holds the termite notice inside the meter box', referencing an untaught topic), and all three distractors in Q4 ('The trench fills with concrete before anyone leaves'; 'The membrane under the slab can catch fire'; 'The pipes under the slab stay dry and harmless').",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C14",
+      "where": "slab-3 step 1 (pack F19)",
+      "problem": "QUT's PDF returned HTTP 403 (Cloudflare challenge) and could not be opened. Opened YourHome (concrete-slab-floors) lists stone, sand, cement and water but does not state that 'cement is only the ingredient that binds them' or distinguish cement from concrete, so step 1 credits YourHome with something its opened page does not say.",
+      "evidence": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+      "answer": ""
+    },
+    {
+      "id": "C15",
+      "where": "slab-3 step 2 (pack F20)",
+      "problem": "QUT's PDF returned HTTP 403 (Cloudflare challenge) and could not be opened, yet step 2 explicitly credits QUT with saying concrete does not harden simply by drying out. Opened CCAA (Curing-of-Concrete.pdf) mentions 'cement hydration' without explaining that it is a chemical reaction rather than drying out.",
+      "evidence": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C16",
+      "where": "slab-3 step 3 and question 3 (pack F22, F23)",
+      "problem": "The sole cited source for both F22 and F23 (QUT's Concrete Construction PDF) returned HTTP 403 (Cloudflare challenge) and could not be opened. In addition, Q3's 'why' uses the technical term 'tensile strength', which slab-3's steps never teach or explain.",
+      "evidence": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C17",
+      "where": "slab-3 steps 4 and 5 (pack F24, F25)",
+      "problem": "Wet cement in eyes and on skin — word-by-word safety check and unopened source: (1) QUT's PDF returned HTTP 403, leaving F24's 'pH 12' figure with only one opened source (SafeWork SA, which says 'greater than 12' rather than 'about pH 12') and F25's '15 to 20 minutes' eye-rinsing time with only one opened source (Better Health Channel); (2) steps 4 and 5 completely leave out why wet cement burns (mixed with water it is highly alkaline and releases heat, causing chemical alkali burns); (3) they understate the danger, omitting 'severe chemical burns' and that eye burns can cause vision loss or blindness; (4) they omit key what-to-do steps from F25 and the opened sources: protective clothing (SafeWork SA notes burns soaking through pants), removing all contaminated clothing (not just 'wet clothing') and brushing off dry powder before water is applied, removing contact lenses immediately, and calling Triple Zero (000) in an emergency.",
+      "evidence": "https://www.safework.sa.gov.au/news-and-alerts/safety-alerts/incident-alerts/2025/wet-cement-is-a-burning-issue",
+      "answer": ""
+    },
+    {
+      "id": "C18",
+      "where": "slab-3 step 6 (pack F27)",
+      "problem": "Silica dust — word-by-word safety check, attribution error and how-to risk: (1) Safe Work Australia's opened page (what-crystalline-silica) never mentions controlling dust with water or on-tool dust capture — those controls come only from SafeWork NSW's fact sheet — so step 6 credits Safe Work Australia with SafeWork NSW's advice and F27 has only one source supporting its named safety controls; (2) step 6 understates the danger and omits why it happens, leaving out that cutting or drilling releases tiny invisible airborne particles that are breathed in and cause irreversible lung scarring (silicosis) and lung cancer, and never explains what silica is; (3) saying only that dust 'can be controlled with water or with dust capture on the tool' omits what readers should do (avoid dry cutting or dry sweeping, do not breathe the dust, leave concrete cutting to trained trades with dust controls and respiratory protection) and risks reading like instructions for cutting concrete with water.",
+      "evidence": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/silica/what-crystalline-silica",
+      "answer": ""
+    },
+    {
+      "id": "C19",
+      "where": "slab-3 question 4",
+      "problem": "Wrong answers 1 ('Wet cement cools the skin so no burn can form') and 3 ('Eye protection makes the wet cement harmless') contradict the question's premise ('Why can wet cement burns be missed at first?') and are silly distractors nobody would pick.",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C20",
+      "where": "slab-4 step 2 and questions 1 and 2 (pack F30)",
+      "problem": "Step 2 defines void formers as 'hollow blocks', which neither F30 nor YourHome says (YourHome describes waffle pods as dense closed-cell expanded foam pods/boxes, or water-filled bottles or tyres with compacted fill — not hollow blocks). In addition, Q2's 'why' adds 'reinforced' beams which slab-4's steps never mention, and Q1 and Q2 use silly wrong answers ('On the roof frame above the ceiling', 'On garden beds built around the walls', 'A second slab poured above the first one', 'Garden soil packed against the slab edge').",
+      "evidence": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+      "answer": ""
+    },
+    {
+      "id": "C21",
+      "where": "slab-4 steps 3 and 6 and question 3 (pack F32)",
+      "problem": "Step 3 credits YourHome with saying a raised floor 'lets houses be built on steep or sloping blocks', but YourHome's opened lightweight-framing page mentions only reducing cut-and-fill on 'sloping blocks' and never mentions 'steep' (building on almost any slope is from the State Library of Queensland). Step 3 also uses 'earthworks' without explaining it, step 6 uses 'high-set' without explaining it, and Q3's 'why' introduces 'cut-and-fill earthworks' which slab-4's steps never teach.",
+      "evidence": "https://www.yourhome.gov.au/materials/lightweight-framing",
+      "answer": ""
+    },
+    {
+      "id": "C22",
+      "where": "slab-5 step 1 (pack F36)",
+      "problem": "Attribution error: Step 1 credits YourHome with saying compacting avoids 'holes called honeycombing', but YourHome's opened page (concrete-slab-floors) never mentions honeycombing — that comes only from Cement Concrete & Aggregates Australia's Compaction of Concrete PDF.",
+      "evidence": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+      "answer": ""
+    },
+    {
+      "id": "C23",
+      "where": "slab-5 step 4 (pack F39)",
+      "problem": "Drops two conditions from F39 and CCAA's opened PDF: omits 'dry air' / low humidity (CCAA specifically stresses plastic shrinkage cracking is not just a hot-weather phenomenon and can be worst in cool weather with low humidity and wind) and omits 'before the concrete has set', leaving the building term 'plastic shrinkage cracks' unexplained.",
+      "evidence": "https://ccaa.com.au/wp-content/uploads/2026/08/Plastic-Shrinking-Cracking.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C24",
+      "where": "slab-5 step 5 (pack F40, F41)",
+      "problem": "Unopened source and dropped condition: (1) CSIRO's PDF returned HTTP 403, leaving the 5 mm threshold and AS 2870-2011 date single-sourced (QBCC only) and CSIRO's cited claims unverified; (2) saying 'Wider cracks, or doors that stick, need a professional' drops the condition 'and distort' and contradicts QBCC's opened page (and CSIRO's F40 quote), which explicitly list 'doors and windows that stick slightly' as acceptable minor movement and only 'doors or windows that stick and distort' (F41: distorted frames) as serious.",
+      "evidence": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+      "answer": ""
+    },
+    {
+      "id": "C25",
+      "where": "slab-5 step 6 (pack F44)",
+      "problem": "Four issues: (1) Hornsby Shire Council returned HTTP 403 and could not be opened, and neither opened source (Building Commission NSW FAQ or City of Sydney) explicitly states that a slab must be inspected 'before it is poured', yet step 6 credits Building Commission NSW with saying so; (2) saying 'The principal certifier does that check' drops Building Commission NSW's explicit condition that the principal certifier may agree to another registered certifier carrying out a critical stage inspection (other than the final inspection); (3) step 6 covers New South Wales only without noting that other states also require slab inspections under their own rules; (4) 'principal certifier' and 'occupation certificate' are used without explaining either term for a newcomer.",
+      "evidence": "https://www.nsw.gov.au/housing-and-construction/compliance-and-regulation/building-certifiers/practice-advice/frequently-asked-questions",
+      "answer": ""
+    }
+  ]
+}

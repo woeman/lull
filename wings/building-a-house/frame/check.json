@@ -1,0 +1,221 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F7": "ok",
+    "F8": "ok",
+    "F9": "ok",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F14": "cannot open",
+    "F18": "cannot open",
+    "F19": "ok",
+    "F20": "ok",
+    "F21": "wrong",
+    "F22": "ok",
+    "F23": "ok",
+    "F24": "cannot open",
+    "F26": "cannot open",
+    "F28": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F35": "ok",
+    "F37": "ok",
+    "F39": "ok",
+    "F40": "ok",
+    "F42": "ok",
+    "F43": "cannot open"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "frame-1 step 1 (pack F1, F2)",
+      "problem": "Attribution mismatch: Step 1 credits Your Home with saying the wall is a thin lining fixed over a 'hidden' timber or steel frame with 'open spaces between the supports', but Your Home's opened lightweight-framing page describes the frame as a skeleton with insulation between structural elements without calling it hidden or mentioning open spaces ('hidden beneath cladding... and linings' is from WoodSolutions, and 'cavity' is from WorkSafe Victoria).",
+      "evidence": "https://www.yourhome.gov.au/materials/lightweight-framing",
+      "answer": ""
+    },
+    {
+      "id": "C2",
+      "where": "frame-1 step 2 (pack F3)",
+      "problem": "Attribution mismatch and unexplained building words: (1) Step 2 credits RMIT University with saying a stud wall has a bottom plate, top plate, and noggings 'which are short pieces between the studs', but RMIT's opened page (page_001.htm) only lists member names for a timber stud wall frame without defining noggings or mentioning steel; (2) 'bottom plate' and 'top plate' are used without explaining what plates are (horizontal members fixed along the floor and top of the studs).",
+      "evidence": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/11_wall_systems/01_timber_wall_framing/page_001.htm",
+      "answer": ""
+    },
+    {
+      "id": "C3",
+      "where": "frame-1 step 3 and question 1",
+      "problem": "Step 3 uses 'common studs' without explaining why they are called 'common' (the regular full-height studs) and uses 'cladding' without explaining that it is the outer weatherproof wall covering. Also Q1's 'why' introduces 'cavities', which frame-1's steps never use or explain.",
+      "evidence": "docs/lesson-rules.md: explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C4",
+      "where": "frame-1 steps 5 and 6 (pack F8, F9)",
+      "problem": "Asbestos — word-by-word safety check: (1) Step 5 shortens F8's ban date '31 December 2003' to 'from 2003', dropping a condition that matters because Asbestos NSW specifically warns homes renovated between 1990 and 2004 may contain asbestos; (2) step 6 says only 'fatal lung disease', omitting that Victoria's health department and Asbestos NSW say there is no safe level of exposure, omitting why disturbing asbestos is dangerous (damaging or disturbing it releases airborne fibres into the air, whereas undisturbed material in good condition is low risk), and omitting the specific fatal diseases in F9 (asbestosis, lung cancer and mesothelioma); (3) step 6 drops 'scrub' and 'water-blast' from Asbestos NSW's 'do not sand, scrub, water-blast, cut or drill suspected asbestos' and drops treating suspect material as asbestos and not removing it yourself.",
+      "evidence": "https://www.asbestos.nsw.gov.au/safety/asbestos-safety-in-the-home",
+      "answer": ""
+    },
+    {
+      "id": "C5",
+      "where": "frame-2 step 1 and question 1",
+      "problem": "Step 1 uses the building term 'footings' without explaining what footings are in this standalone lesson (repeated in step 5), and Q1's 'why' adds 'and floors' even though step 1 only mentions weight from the roof.",
+      "evidence": "docs/lesson-rules.md: no lesson relies on another one; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C6",
+      "where": "frame-2 step 3 (pack F12)",
+      "problem": "Attribution error: Step 3 credits WoodSolutions with saying modern Australian homes usually use trusses 'because triangles can span a wide room', but WoodSolutions' opened Lightweight Timber Framing Guide never mentions triangles at all — the triangle explanation comes from RMIT University's Roof Trusses page.",
+      "evidence": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+      "answer": ""
+    },
+    {
+      "id": "C7",
+      "where": "frame-2 step 4 (pack F13)",
+      "problem": "Attribution error: Step 4 credits RMIT University with saying 'many internal walls therefore carry no roof weight', but RMIT's opened page (page_003.htm) contains only one sentence ('Most roof trusses are only designed to be supported on external load bearing walls') and does not mention clearance above internal walls (which is from WA Building and Energy IB 121) or state that conclusion about internal walls.",
+      "evidence": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/08_roof_trusses_on_site_cautions/page_003.htm",
+      "answer": ""
+    },
+    {
+      "id": "C8",
+      "where": "frame-2 step 5 (pack F14)",
+      "problem": "Building and Plumbing Commission Victoria returned HTTP 403 (Cloudflare challenge) and could not be opened, leaving F14's earthquake/seismic bracing claim unverified (opened OnShift Education covers lateral stability and wind, not earthquakes). Step 5 also uses 'brace' without explaining what bracing is in this standalone lesson.",
+      "evidence": "https://www.bpc.vic.gov.au/resource-hub/safety-guides/earthquake-design-and-construction",
+      "answer": ""
+    },
+    {
+      "id": "C9",
+      "where": "frame-2 step 6 and question 4 (pack F18)",
+      "problem": "Altering a wall — word-by-word safety check, unopened source and state scope: (1) Building and Plumbing Commission Victoria returned HTTP 403 (Cloudflare challenge), leaving this structural-alteration safety fact without its regulatory source on bracing removal; (2) neither opened source (City of Boroondara or OnShift Education) advises having a 'registered builder' check a wall; (3) step 6 expands City of Boroondara's page to 'In Victoria, changing a supporting part needs a building permit' and drops F18's 'ask your own council what applies', leaving out every other Australian state and territory; (4) step 6 omits why removing or altering a wall is dangerous (it may hold up roof or floor weight or brace the house sideways, risking structural failure or collapse — 'can weaken the house' understates the danger), drops 'altering' from the body text despite the heading and Q4, and Q4's right answer drops 'registered' from 'registered builder'.",
+      "evidence": "https://www.boroondara.vic.gov.au/services/planning-and-building/building/your-property-improvements/alter-or-extend-your-house",
+      "answer": ""
+    },
+    {
+      "id": "C10",
+      "where": "frame-2 questions 2 and 3",
+      "problem": "Silly or contradictory wrong answers: Q2 ('What is a roof truss?') uses 'A plasterboard sheet fixed under the roof' and 'A brick wall that carries no roof weight'; Q3 asks 'Why do many internal walls carry no roof weight?' and two wrong answers contradict the question's premise ('Every internal wall is built to hold the roof' and 'Internal walls carry the roof and the outer walls do not').",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C11",
+      "where": "frame-3 steps 1 and 5",
+      "problem": "Step 1 uses 'bracing walls' before 'bracing' is explained (not until step 3), and steps 1 and 5 use 'footings' without explaining what footings are in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: no lesson relies on another one; explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C12",
+      "where": "frame-3 step 2 and question 2 (pack F20)",
+      "problem": "Attribution error and unexplained term: Step 2 credits RMIT University with saying dividing a frame into triangles 'gives trusses and braced walls built-in stability', but RMIT's opened Theory of Triangulation page discusses pinned or hinged structures generally and never mentions nailed corners, trusses, or braced walls (trusses are from WoodSolutions). Step 2 also uses 'trusses' without explaining what a truss is in standalone lesson frame-3, and Q2's 'why' introduces unexplained 'geometric stability'.",
+      "evidence": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/04_struct_members/03_wind_bracing/page_005.htm",
+      "answer": ""
+    },
+    {
+      "id": "C13",
+      "where": "frame-3 step 3 (pack F21)",
+      "problem": "Unsupported claim and attribution error: None of the three opened sources for F21 mentions 'diagonal straps' or 'thin tension straps' (RMIT's wind_bracing/page_001.htm discusses cross-bracing cables only), and structural sheet bracing manufactured for the purpose comes from Your Home (lightweight-framing), not RMIT University (RMIT's bracing/page_008.htm covers nominal minimum wall bracing only). Step 3 therefore credits RMIT with two points its cited pages do not state, and F21 adds tension straps without source support.",
+      "evidence": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/04_struct_members/03_wind_bracing/page_001.htm",
+      "answer": ""
+    },
+    {
+      "id": "C14",
+      "where": "frame-3 step 6 (pack F24, F26)",
+      "problem": "National Museum of Australia and CSIRO Darwin Living Lab both returned HTTP 403 (Cloudflare) and could not be opened. This leaves F26 (post-Cyclone Tracy tie-down rules) completely unverified and leaves F24's date and numbers (Christmas Day 1974, 66 people, 217 km/h) with only one opened source (Bureau of Meteorology), where the rulebook requires two separate sources for numbers and dates.",
+      "evidence": "https://www.nma.gov.au/defining-moments/resources/cyclone-tracy",
+      "answer": ""
+    },
+    {
+      "id": "C15",
+      "where": "frame-3 questions 2, 3 and 4",
+      "problem": "Silly wrong answers nobody would pick, especially Q4 ('How many people died when Cyclone Tracy hit Darwin in 1974?'), where '66 people died in the cyclone' is the only answer with a number while two wrong answers repeat the same zero-death claim ('No deaths were recorded in Darwin' and 'The cyclone damaged roofs but killed nobody') and the third ('Only people outside Darwin were killed') gives no number; also Q2 ('They let a nailed rectangle fold more easily') and Q3 ('Rain soaking the ceiling from inside the rooms').",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C16",
+      "where": "frame-4 step 1 (pack F28)",
+      "problem": "Step 1 opens with 'A timber frame often feels warmer to the touch than a steel one', which is not stated in F28 or either opened WoodSolutions source (step says more than its fact).",
+      "evidence": "https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide",
+      "answer": ""
+    },
+    {
+      "id": "C17",
+      "where": "frame-4 steps 2 and 3",
+      "problem": "Unexplained building terms: Step 2 uses 'Light-gauge steel framing' without explaining what 'light-gauge' means (thin cold-formed steel sections); step 3 uses 'thermal break' without explaining what a thermal break actually is (an insulating layer or strip separating the steel frame from cladding or lining).",
+      "evidence": "docs/lesson-rules.md: explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C18",
+      "where": "frame-4 step 4 (pack F33)",
+      "problem": "Attribution error: Step 4 credits 'Victorian health authorities, citing CSIRO' with saying 'termites eat plasterboard paper, wooden trim and household contents', but Victoria's Department of Health opened page (pest-control-termites) never mentions plasterboard, paper linings, trim or contents — it says only that CSIRO showed steel-framed homes are also attacked 'because termites find other food sources inside'. The plasterboard paper, joinery and books details come from Your Home (lightweight-framing), not Victorian health authorities or CSIRO.",
+      "evidence": "https://www.health.vic.gov.au/environmental-health/pest-control-termites",
+      "answer": ""
+    },
+    {
+      "id": "C19",
+      "where": "frame-4 step 5 (pack F32)",
+      "problem": "Three issues: (1) F32 includes a number ('50-year design life') backed by only one source (QBCC PDF), where the rulebook requires two separate sources for numbers; (2) step 5 leaves out every other Australian state and territory; (3) 'new houses there' leans clumsily on the heading for 'Queensland' and drops F32's condition that Queensland requires protection for 'primary building elements' ('the main parts' of a new house), as well as QBCC's advice that inspections be done by a licensed termite contractor and may be needed more often in high-risk areas.",
+      "evidence": "https://www.qbcc.qld.gov.au/sites/default/files/documents/publication-termite-management-systems-homeowners-builders.pdf",
+      "answer": ""
+    },
+    {
+      "id": "C20",
+      "where": "frame-4 step 6 and question 4 (pack F35)",
+      "problem": "CCA treated timber — word-by-word safety check: (1) Step 6 introduces 'copper chrome arsenate treated timber' without explaining what treated timber is or where a reader would encounter it (preservative-treated outdoor/structural timber, no longer used for new home decking or play equipment); (2) step 6 drops key what-to-do warnings from F35 and the opened sources: it cannot be mulched, must not be used for firewood (even offcuts and shavings must go to appropriate landfill disposal), and HealthyWA warns to wear a dust mask and work outdoors if sawing or machining treated wood; (3) Q4 asks broadly about 'burning treated timber' without 'CCA' or 'copper chrome arsenate', whereas step 6 only taught CCA-treated timber (and YourHome's opened page notes some alternative non-arsenic treated timbers can be burnt).",
+      "evidence": "https://www.healthywa.wa.gov.au/Articles/S_T/Stay-safe-around-copper-chrome-arsenate-treated-wood",
+      "answer": ""
+    },
+    {
+      "id": "C21",
+      "where": "frame-4 questions 1 and 3",
+      "problem": "Silly or contradictory wrong answers: Q1 asks 'What timber is used for most Australian house frames?' and lists 'Uncoated steel with no protective finish' (not a timber); Q3 asks 'Why does a steel-framed home still need termite protection?' and lists 'Termites avoid steel homes and never enter them' (contradicts the question's premise) and 'Steel frames cannot be damaged by any moisture' (unrelated to termites).",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C22",
+      "where": "frame-5 step 2 (pack F37)",
+      "problem": "Attribution error: Step 2 credits Your Home with saying 'the outer brick skin is a weather barrier and carries no roof load', but Your Home's opened page (brickwork-and-blockwork) never says that — 'a single skin of brickwork is laid on the outside of a building to form a barrier against the weather. This single skin of brickwork is not load bearing, that is, it does not support any roof loads' comes from RMIT University (masonry_cladding/page_001.htm).",
+      "evidence": "https://www.yourhome.gov.au/materials/brickwork-and-blockwork",
+      "answer": ""
+    },
+    {
+      "id": "C23",
+      "where": "frame-5 step 4 (pack F42)",
+      "problem": "Attribution error: Step 4 credits Building Commission NSW with saying weep holes 'must be kept clear of soil, garden beds and paving', but Building Commission NSW's opened page (damp-proof-courses-and-flashing-installation-masonry-construction) never mentions soil, garden beds, paving, or keeping weep holes clear — that advice comes from the Queensland Building and Construction Commission's Termite Management Systems PDF.",
+      "evidence": "https://www.nsw.gov.au/departments-and-agencies/building-commission/tradespeople-and-certifiers/damp-proof-courses-and-flashing-installation-masonry-construction",
+      "answer": ""
+    },
+    {
+      "id": "C24",
+      "where": "frame-5 step 5 (pack F39)",
+      "problem": "Attribution mismatch: Step 5 credits RMIT University with saying wall ties 'keep the brick skin stable and pass wind loads into the frame', whereas RMIT's opened page (page_002.htm) says only that brick ties attach the brick veneer to the timber frame and 'provide sufficient support against wind loads' (transferring horizontal loads into the inner load-bearing elements comes from the James Cook University paper).",
+      "evidence": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/13_cladding_systems/04_masonry_cladding/page_002.htm",
+      "answer": ""
+    },
+    {
+      "id": "C25",
+      "where": "frame-5 step 6 (pack F43)",
+      "problem": "Unopened sources, state scope and unexplained term: (1) Building and Plumbing Commission Victoria and Corangamite Shire Council both returned HTTP 403 and could not be opened, and the only opened source (City of Greater Geelong) does not say 'the builder must not cover the work' or that a 'building surveyor' does the site inspection (Geelong refers to the Building Inspector inspecting on site); (2) step 6 drops 'or inspector' from F43; (3) step 6 covers Victoria only without noting that other Australian states and territories also require mandatory frame inspections; (4) 'building surveyor' is used without explaining what a building surveyor does for a newcomer.",
+      "evidence": "https://www.bpc.vic.gov.au/resource-hub/practice-notes/mi-01-mandatory-notifications-and-inspections-of-building-work",
+      "answer": ""
+    },
+    {
+      "id": "C26",
+      "where": "frame-5 questions 1, 2, 3 and 4",
+      "problem": "Silly wrong answers nobody would pick across all four questions: Q1 ('The cavity gap behind the brickwork' and 'The weep holes at the base of the wall' carrying a roof), Q2 ('A garden bed built against the brick wall' as the cavity), Q3 (all three distractors — wall ties, roof trusses above the ceiling, inside plasterboard — for what must be kept clear around weep holes), and Q4 ('After the plasterboard has already gone on' for when the frame may be covered).",
+      "evidence": "docs/lesson-rules.md: wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": ""
+    }
+  ]
+}
