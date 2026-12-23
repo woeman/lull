@@ -1,0 +1,1164 @@
+{
+  "station": "tyres",
+  "wing": "car-problems",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Four patches of rubber",
+      "idea": "Everything a car does—stopping, steering and accelerating—passes through four small flattened patches of rubber gripping the road by friction.",
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "The numbers on the sidewall",
+      "idea": "The letters and numbers moulded into a tyre's sidewall identify its size, construction, load and speed ratings, and manufacture date.",
+      "facts": [
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Pressure",
+      "idea": "Keeping cold tyres at the pressure on the car's placard preserves the intended contact patch, handling, fuel economy and tyre life.",
+      "facts": [
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Tread and wear",
+      "idea": "Tread grooves clear water to prevent aquaplaning, wear bars and uneven patterns reveal when tyres or suspension need attention, and structural damage means replacement.",
+      "facts": [
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "A flat",
+      "idea": "Knowing how to stay in control during a blowout, stop safely off the road, understand temporary spare options and recycle worn tyres keeps drivers safe and reduces waste.",
+      "facts": [
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Tyres are the only part of a car that makes contact with the road.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI 16: Tyre maintenance and repair",
+          "publisher": "Transport Victoria",
+          "url": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair",
+          "words": "Tyres are the only contact points of a vehicle with the roadway"
+        },
+        {
+          "title": "Tips for driving in stormy weather",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/drive-storm",
+          "words": "As the only contact between you and the road, it's important your tyres are in good condition before driving on wet roads."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "A tyre is designed to flatten slightly where it meets the road, creating a flat area called the contact patch.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Four Most Important Parts Of Your Car",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/the-four-most-important-parts-of-your-car/",
+          "words": "Tires are intended to slightly deform and not remain perfectly round. This deformation creates a flat spot called the contact patch at the road surface."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "Each car tyre's contact patch with the road is roughly the size of a human palm.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tire Modeling and Data Analysis in the FSAE Context",
+          "publisher": "Washington University in St. Louis (McKelvey School of Engineering)",
+          "url": "https://repository.library.washu.edu/cgi/viewcontent.cgi?article=1311&context=mems500",
+          "words": "Refers to the roughly palm-sized area at which the tire meets a road surface."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Tyres grip the road by generating friction between the rubber tread and the road surface.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Four Most Important Parts Of Your Car",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/the-four-most-important-parts-of-your-car/",
+          "words": "Tires work by creating friction between the rubber of the treads and the road surface."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "On dry roads, most tyre friction comes from adhesion between the rubber and the surface, which drops sharply when the road is wet.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tire Modeling and Data Analysis in the FSAE Context",
+          "publisher": "Washington University in St. Louis (McKelvey School of Engineering)",
+          "url": "https://repository.library.washu.edu/cgi/viewcontent.cgi?article=1311&context=mems500",
+          "words": "Such adhesive forces are responsible for the majority of tire friction under dry conditions but are significantly diminished under wet conditions"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "A second source of tyre grip, called hysteresis, comes from the rubber compressing and rebounding over tiny surface bumps in the road.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tire Modeling and Data Analysis in the FSAE Context",
+          "publisher": "Washington University in St. Louis (McKelvey School of Engineering)",
+          "url": "https://repository.library.washu.edu/cgi/viewcontent.cgi?article=1311&context=mems500",
+          "words": "The second mechanism of tire friction is a result of hysteresis as the tire compound compresses and rebounds over surface imperfections"
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Lateral grip acts sideways to the car's motion, keeping the vehicle travelling in the direction the wheels are pointed.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Four Most Important Parts Of Your Car",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/the-four-most-important-parts-of-your-car/",
+          "words": "Lateral grip acts perpendicular to the motion of the vehicle. It keeps the car moving in the same direction that the wheels are pointed"
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "A tyre cannot deliver its maximum cornering force and its maximum braking or accelerating force at the same time.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tire Modeling and Data Analysis in the FSAE Context",
+          "publisher": "Washington University in St. Louis (McKelvey School of Engineering)",
+          "url": "https://repository.library.washu.edu/cgi/viewcontent.cgi?article=1311&context=mems500",
+          "words": "In short, maximum lateral and longitudinal forces cannot be achieved simultaneously"
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "As a tyre rolls, internal resistance called rolling resistance opposes rotation and makes the engine work harder.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Four Most Important Parts Of Your Car",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/the-four-most-important-parts-of-your-car/",
+          "words": "rolling friction, or rolling resistance. It is an internal characteristic of the tire that tends to oppose rotation."
+        },
+        {
+          "title": "How to check your car tyre pressure",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/how-to-check-your-car-tyre-pressure",
+          "words": "Under-inflated tyres create more rolling resistance, which means your engine has to work harder and burn more fuel to move the vehicle."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "In a standard metric tyre size marking on the sidewall, the first three-digit number is the tyre's width in millimetres from sidewall to sidewall.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to decode your tyres' numbers",
+          "publisher": "RAA (SA Move)",
+          "url": "https://samove.raa.com.au/how-to-decode-your-tyres-numbers/",
+          "words": "The first three numbers represent the tyre's width in millimetres (245mm), measured from sidewall to sidewall."
+        },
+        {
+          "title": "VSI.09 Rev 5: Guidelines for alternative wheels and tyres",
+          "publisher": "Transport for NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2021-02/RMS-Guideline-for-alternative-wheels-and-tyres-Vehicle-Standards-Information-No-9-November-2003.pdf",
+          "words": "205/55 R16, refers to tyre width of 205mm, tyre height to width ratio, or aspect ratio of 55%, and rim outer diameter of 16 inches."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "The two-digit number after the slash is the aspect ratio, which shows the sidewall height as a percentage of the tyre's width.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to decode your tyres' numbers",
+          "publisher": "RAA (SA Move)",
+          "url": "https://samove.raa.com.au/how-to-decode-your-tyres-numbers/",
+          "words": "The following two numbers (45) show the height of the tyre's sidewall as a percentage of the tyre's width."
+        },
+        {
+          "title": "Tyre information",
+          "publisher": "Queensland Department of Transport and Main Roads",
+          "url": "https://www.tmr.qld.gov.au/business-industry/accreditations/heavy-vehicle-registration-assessment-scheme/information-sheets/tyre-information",
+          "words": "relationship between the height of the sidewall and the width of the tread area or cross section width of the tyre"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "The letter R in a tyre size marking stands for radial-ply construction, where internal reinforcing cords run radially across the tyre from the bead.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI.09 Rev 5: Guidelines for alternative wheels and tyres",
+          "publisher": "Transport for NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2021-02/RMS-Guideline-for-alternative-wheels-and-tyres-Vehicle-Standards-Information-No-9-November-2003.pdf",
+          "words": "Tyre construction information, for example “R” for radial-ply tyres"
+        },
+        {
+          "title": "Tyre information",
+          "publisher": "Queensland Department of Transport and Main Roads",
+          "url": "https://www.tmr.qld.gov.au/business-industry/accreditations/heavy-vehicle-registration-assessment-scheme/information-sheets/tyre-information",
+          "words": "A tyre with cords running radially from the bead at 90° to the centre of the tyre"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "The number after the construction letter gives the diameter of the wheel rim in inches rather than millimetres.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to decode your tyres' numbers",
+          "publisher": "RAA (SA Move)",
+          "url": "https://samove.raa.com.au/how-to-decode-your-tyres-numbers/",
+          "words": "The next number is the rim diameter, which is shown in inches rather than millimetres."
+        },
+        {
+          "title": "VSI.09 Rev 5: Guidelines for alternative wheels and tyres",
+          "publisher": "Transport for NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2021-02/RMS-Guideline-for-alternative-wheels-and-tyres-Vehicle-Standards-Information-No-9-November-2003.pdf",
+          "words": "and rim outer diameter of 16 inches."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "The load index is a code checked against a reference chart to find the maximum weight each tyre can safely carry at its rated pressure and speed.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to decode your tyres' numbers",
+          "publisher": "RAA (SA Move)",
+          "url": "https://samove.raa.com.au/how-to-decode-your-tyres-numbers/",
+          "words": "This number is checked against a chart to identify the maximum load the tyre can carry at the speed indicated"
+        },
+        {
+          "title": "Tyre information",
+          "publisher": "Queensland Department of Transport and Main Roads",
+          "url": "https://www.tmr.qld.gov.au/business-industry/accreditations/heavy-vehicle-registration-assessment-scheme/information-sheets/tyre-information",
+          "words": "Relates to the maximum weight permitted for each tyre at a set inflation pressure when driven at maximum speed."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "The speed rating is a single letter on the sidewall that indicates the maximum speed the tyre is built to handle under load.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to decode your tyres' numbers",
+          "publisher": "RAA (SA Move)",
+          "url": "https://samove.raa.com.au/how-to-decode-your-tyres-numbers/",
+          "words": "speed ratings or speed index is represented by a single letter and shows the maximum speed the tyre can go while carrying its maximum load."
+        },
+        {
+          "title": "VSI.09 Rev 5: Guidelines for alternative wheels and tyres",
+          "publisher": "Transport for NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2021-02/RMS-Guideline-for-alternative-wheels-and-tyres-Vehicle-Standards-Information-No-9-November-2003.pdf",
+          "words": "Tyre speed rating symbol, for example “V” for a maximum speed up to 240km/h"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "A tyre's manufacturing date is shown by the last four digits of the DOT identification code on the sidewall, indicating the week and year it was made.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to decode your tyres' numbers",
+          "publisher": "RAA (SA Move)",
+          "url": "https://samove.raa.com.au/how-to-decode-your-tyres-numbers/",
+          "words": "serial number usually starts with the letters DOT, and the last four digits will show the week and year it was manufactured."
+        },
+        {
+          "title": "Tyre maintenance, roadworthy checks and when to replace them",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tyre-safety-tips.html",
+          "words": "There should be identification markings known as the DOT code, which includes four digits that show the week and year of manufacture"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "All tyres, including spares, deteriorate as the rubber ages over time, even if the car travels few kilometres.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tyre maintenance, roadworthy checks and when to replace them",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tyre-safety-tips.html",
+          "words": "All tyres degrade over time, even if you don't travel many kilometres each year"
+        },
+        {
+          "title": "6 common mistakes made when changing a flat tyre",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/flat-tyre-mistakes",
+          "words": "All tyres deteriorate due to age, even the spare, so it's worth checking both its air pressure and also general condition from time to time."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Tyre makers Michelin Australia, Bridgestone Australia and Continental Tyres Australia each recommend replacing tyres once they reach 10 years from their date of manufacture.",
+      "kind": "claim",
+      "who": "Michelin Australia, Bridgestone Australia and Continental Tyres Australia",
+      "from": [],
+      "sources": [
+        {
+          "title": "How long do tyres last?",
+          "publisher": "Michelin Australia",
+          "url": "https://www.michelin.com.au/auto/advice/change-tyres/how-long-do-tyres-last",
+          "words": "If the tyres have not been replaced 10 years after their date of manufacture, Michelin recommends replacing them with new tyres as a precaution."
+        },
+        {
+          "title": "Age of Tyres - Tyre Expiry Date Explained",
+          "publisher": "Bridgestone Australia",
+          "url": "https://www.bridgestone.com.au/learn/maintenance/age-of-a-tyre",
+          "words": "Tyres should be removed once they reach ten years of age, regardless of appearance, mileage or actual wear."
+        },
+        {
+          "title": "Tyre Age",
+          "publisher": "Continental Tyres Australia",
+          "url": "https://www.continental-tires.com/au/en/tyre-knowledge/tyre-age/",
+          "words": "Continental recommends that all tyres that are over 10 years old (as shown on the tyre's date stamp) should be replaced with new tyres."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Age advice differs across Australian motoring clubs—none of which is a legal limit: RAA advises inspecting and potentially replacing tyres past 6 years, RACV advises seeking professional advice past 5 or 6 years, and RAC WA advises changing tyres roughly every 5 to 7 years.",
+      "kind": "claim",
+      "who": "RAA, RACV and RAC WA",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to decode your tyres' numbers",
+          "publisher": "RAA (SA Move)",
+          "url": "https://samove.raa.com.au/how-to-decode-your-tyres-numbers/",
+          "words": "It's an industry recommendation, but not law, that tyres more than six years old should be inspected and potentially replaced."
+        },
+        {
+          "title": "Tyre maintenance, roadworthy checks and when to replace them",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tyre-safety-tips.html",
+          "words": "seek professional advice on whether it's time for a replacement set if they're more than five or six years old"
+        },
+        {
+          "title": "7 unexpected car emergencies and how to deal with them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/unexpected-car-emergencies",
+          "words": "should be changed approximately every five to seven years, even where there is still a good amount of tread left."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "A vehicle's recommended tyre sizes, load and speed ratings, and inflation pressures are listed on a tyre placard—usually inside the driver's door jamb, glove box or fuel filler flap—and in the owner's manual.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI.09 Rev 5: Guidelines for alternative wheels and tyres",
+          "publisher": "Transport for NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2021-02/RMS-Guideline-for-alternative-wheels-and-tyres-Vehicle-Standards-Information-No-9-November-2003.pdf",
+          "words": "It specifies the wheel and tyre combinations recommended by the manufacturer, and the tyre's load capacity, speed rating and recommended inflation air pressure."
+        },
+        {
+          "title": "How to check your car tyre pressure",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/how-to-check-your-car-tyre-pressure",
+          "words": "recommended tyre pressure is found in your vehicle's owner's manual or on a tyre placard, which is usually located inside the driver's side door jamb"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Tyre pressure is measured in pounds per square inch (PSI) or kilopascals (kPa).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to check your tyre pressure and recommended inflation",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/how-to-check-your-car-tyre-pressure-and-recommended-pressure.html",
+          "words": "Tyre pressure is typically measured in pounds per square inch (PSI) or kilopascals (kPa)."
+        },
+        {
+          "title": "How to calculate caravan tyre pressure",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/calculate-caravan-tyre-pressure",
+          "words": "specify the recommended tyre pressure with no load and maximum load in kPa (kilopascals, the metric equivalent of PSI - pounds per square inch)."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "The recommended tyre pressure can vary with the vehicle's load and may differ between front and rear tyres.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to check your tyre pressure and recommended inflation",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/how-to-check-your-car-tyre-pressure-and-recommended-pressure.html",
+          "words": "ideal pressure might vary based on factors like vehicle load, driving conditions, and tyre type. It might even vary between front tyres and rear tyres."
+        },
+        {
+          "title": "How to calculate caravan tyre pressure",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/calculate-caravan-tyre-pressure",
+          "words": "specify the recommended tyre pressure with no load and maximum load in kPa (kilopascals, the metric equivalent of PSI - pounds per square inch)."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Tyre pressure should be checked when the tyres are cold, because flexing while driving heats the tyre and temporarily raises the pressure inside.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to check your car tyre pressure",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/how-to-check-your-car-tyre-pressure",
+          "words": "as a vehicle is driven, the tyre sidewall flexes, creating heat that raises the tyre pressure."
+        },
+        {
+          "title": "How to check your tyre pressure and recommended inflation",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/how-to-check-your-car-tyre-pressure-and-recommended-pressure.html",
+          "words": "Always check the pressure when the tyres are cold, as heat can cause a temporary rise in pressure resulting in an inaccurate reading."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Because tyres naturally lose air over time, Australian motoring clubs recommend checking pressures—including the spare—at least once a month and before long trips.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How far can I drive on a space saver tyre?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/space-saver-tyres",
+          "words": "If you are carrying a spare, you should check its tyre pressure monthly; all tyres naturally leak air through the walls"
+        },
+        {
+          "title": "How to check your car tyre pressure",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/how-to-check-your-car-tyre-pressure",
+          "words": "You should check your tyre pressure at least once a month and before long trips."
+        },
+        {
+          "title": "How to check your tyre pressure and recommended inflation",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/how-to-check-your-car-tyre-pressure-and-recommended-pressure.html",
+          "words": "It is recommended that you check your vehicle's tyre pressure at least once a month and before long trips."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "Under-inflated tyres wear faster along the outer edges (shoulders) of the tread and create higher rolling resistance, increasing fuel use.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to calculate caravan tyre pressure",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/calculate-caravan-tyre-pressure",
+          "words": "Underinflated tyres tend to wear out the sides of the tread faster and create more rolling resistance and therefore worsen fuel economy."
+        },
+        {
+          "title": "The Four Most Important Parts Of Your Car",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/the-four-most-important-parts-of-your-car/",
+          "words": "Under-inflated tires wear faster at the tire shoulders—the curved transition between sidewall and tread."
+        },
+        {
+          "title": "How to check your tyre pressure and recommended inflation",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/how-to-check-your-car-tyre-pressure-and-recommended-pressure.html",
+          "words": "Under-inflated tyres create more rolling resistance, making the engine work harder and consume more fuel."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Heavily under-inflated tyres flex excessively in the sidewalls, building up heat that weakens the tyre and increases the risk of a blowout.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to calculate caravan tyre pressure",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/calculate-caravan-tyre-pressure",
+          "words": "Heavily underinflated tyres can damage the sidewalls which are forced to flex more. That increased flex can cause them to overheat and blowout or rupture."
+        },
+        {
+          "title": "How to check your tyre pressure and recommended inflation",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/how-to-check-your-car-tyre-pressure-and-recommended-pressure.html",
+          "words": "Under-inflated tyres can affect handling and braking, increase stopping distances, and decrease vehicle control. They can also increase the risk of a blowout"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Over-inflated tyres balloon in the middle, shrinking the contact patch, wearing the centre of the tread faster and reducing road grip.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to calculate caravan tyre pressure",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/calculate-caravan-tyre-pressure",
+          "words": "the tread can balloon out, reducing the tyre's contact patch on the road. That often leads to increased wear in the centre of the tyre"
+        },
+        {
+          "title": "How to check your tyre pressure and recommended inflation",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/how-to-check-your-car-tyre-pressure-and-recommended-pressure.html",
+          "words": "Over-inflated tyres, on the other hand, have reduced road contact, affecting traction and stability, particularly in wet or slippery conditions."
+        },
+        {
+          "title": "The Four Most Important Parts Of Your Car",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/the-four-most-important-parts-of-your-car/",
+          "words": "Over inflation results in the center of the tread wearing faster than the shoulders."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Many modern cars include a tyre pressure monitoring system (TPMS) that alerts the driver when pressure drops, though checking with a tyre gauge is still recommended.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if you get a nail in your tyre?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/nail-in-tyre",
+          "words": "modern cars come fitted with tyre pressure monitoring systems, and these can range in intricacy from a simple warning that a tyre's pressure is low"
+        },
+        {
+          "title": "Tyre maintenance, roadworthy checks and when to replace them",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tyre-safety-tips.html",
+          "words": "Even if you have a tyre pressure monitoring system (TPMS) in your car, having an accurate tyre gauge on hand is recommended."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Tyre tread grooves channel water away from the contact patch on wet roads so the rubber can maintain grip.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI.09 Rev 5: Guidelines for alternative wheels and tyres",
+          "publisher": "Transport for NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2021-02/RMS-Guideline-for-alternative-wheels-and-tyres-Vehicle-Standards-Information-No-9-November-2003.pdf",
+          "words": "road tyres must have tread patterns to assist with expelling moisture on the road surface so that adhesion and traction are maintained in wet conditions."
+        },
+        {
+          "title": "How to make car tyres last longer and know when to replace them",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/car-tyres-maintenance-and-replacement-guide",
+          "words": "Tread is designed to channel water away from the tyre's contact patch, helping maintain grip in wet conditions."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Aquaplaning occurs when water builds up beneath a tyre faster than the tread grooves can clear it, lifting the tyre off the road surface.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Road safety during wet weather",
+          "publisher": "Queensland Government",
+          "url": "https://www.qld.gov.au/transport/safety/road-safety/wet-weather",
+          "words": "Aquaplaning is where there is a build-up of water between the road surface and your tyres, causing them to lose contact with the road surface"
+        },
+        {
+          "title": "Tips for driving in stormy weather",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/drive-storm",
+          "words": "Aquaplaning occurs when water builds up under your tyres faster than the tyre tread can push it away through the grooves."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Slowing down in wet weather and keeping good tread depth are key ways to reduce the risk of aquaplaning.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Road safety during wet weather",
+          "publisher": "Queensland Government",
+          "url": "https://www.qld.gov.au/transport/safety/road-safety/wet-weather",
+          "words": "To reduce your chances of aquaplaning in wet weather, slow down and do not use cruise control."
+        },
+        {
+          "title": "7 unexpected car emergencies and how to deal with them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/unexpected-car-emergencies",
+          "words": "keep your speed down in the wet and make sure your tyres have enough tread."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "In Victoria and Western Australia, the legal minimum tyre tread depth is 1.5 millimetres in all principal (wide main) grooves.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI 16: Tyre maintenance and repair",
+          "publisher": "Transport Victoria",
+          "url": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair",
+          "words": "Except at the tread wear indicators, tyres must have a minimum tread depth of 1.5mm in all principal grooves."
+        },
+        {
+          "title": "Are you regularly checking your vehicle? (Fact Sheet)",
+          "publisher": "Department of Transport (Western Australia)",
+          "url": "https://www.transport.wa.gov.au/getmedia/88fda9d0-e83c-4589-afb1-9e5248dddd91/DVS_P_RegularVehicleChecks.pdf",
+          "words": "All tyres must have at least 1.5 mm tread depth in all principal grooves of the tyre."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "State guidance words the 1.5 millimetre minimum differently. New South Wales says tread must be at least 1.5 millimetres deep. Queensland's and Tasmania's guides for driving-test cars ask for it on every part of the tyre that touches the road, or across the whole tread width. Victoria measures the main grooves only, so shallower secondary grooves may be below 1.5 millimetres.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Test vehicle requirements",
+          "publisher": "Queensland Government",
+          "url": "https://www.qld.gov.au/transport/licensing/getting/vehicles",
+          "words": "All tyres must have a tread pattern of a depth of at least 1.5mm on every part of the tyre that touches the road."
+        },
+        {
+          "title": "Suitable vehicle guidelines",
+          "publisher": "Transport Tasmania",
+          "url": "https://www.transport.tas.gov.au/licensing/getting_your_car_licence/suitable_vehicle_guidelines",
+          "words": "Minimum tyre tread depth of 1.5mm over the entire tread width of the tyre and the tyre must not be flat."
+        },
+        {
+          "title": "VSI 16: Tyre maintenance and repair",
+          "publisher": "Transport Victoria",
+          "url": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair",
+          "words": "A tyre isn't unroadworthy if there is less than 1.5mm of tread in the secondary grooves, which are typically shallower than the principal grooves."
+        },
+        {
+          "title": "Roadworthiness",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/roadworthiness",
+          "words": "at least 1.5mm deep"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "The legal minimum is 1.5 millimetres, but RAC WA says tread ideally shouldn't get lower than 3 millimetres, and RACV says some tyre companies recommend replacing tyres at 3 millimetres to keep their grip in the wet.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tips for driving in stormy weather",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/drive-storm",
+          "words": "Also make sure your tyre tread depth meets the minimum legal limit of 1.5mm. Ideally you shouldn't let it get any lower than 3mm."
+        },
+        {
+          "title": "Tyre maintenance, roadworthy checks and when to replace them",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tyre-safety-tips.html",
+          "words": "Some tyre companies recommend replacing tyres once the depth reaches 3mm, which helps ensure optimal grip in wet weather and other slippery conditions."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Tyres have small raised rubber blocks called tread wear indicators inside the main grooves. Transport Victoria says a tyre must not be worn so far that any indicator touches the road.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI 16: Tyre maintenance and repair",
+          "publisher": "Transport Victoria",
+          "url": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair",
+          "words": "Where tread wear indicators are provided, the tread must not be worn to the extent that any tread wear indicator contacts the road surface."
+        },
+        {
+          "title": "Tyre maintenance, roadworthy checks and when to replace them",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tyre-safety-tips.html",
+          "words": "Tread wear indicators are little rubber blocks that protrude from the low point in the primary tyre grooves."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Uneven tread wear often indicates poor wheel alignment, incorrect inflation or worn steering and suspension parts such as shock absorbers, and should be checked by a qualified mechanic.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tyre maintenance, roadworthy checks and when to replace them",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tyre-safety-tips.html",
+          "words": "check if there's any uneven wear on your tyres, which could indicate issues with wheel alignment, the car's suspension or tyre inflation."
+        },
+        {
+          "title": "Are you regularly checking your vehicle? (Fact Sheet)",
+          "publisher": "Department of Transport (Western Australia)",
+          "url": "https://www.transport.wa.gov.au/getmedia/88fda9d0-e83c-4589-afb1-9e5248dddd91/DVS_P_RegularVehicleChecks.pdf",
+          "words": "Worn shock absorbers reduce vehicle control and excessive tyre wear."
+        },
+        {
+          "title": "How to make car tyres last longer and know when to replace them",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/car-tyres-maintenance-and-replacement-guide",
+          "words": "If your wheels are not properly aligned, tyres can wear unevenly and may need replacing sooner than expected. Steering and suspension issues can also contribute"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Any tyre with bulges, blisters, deep cuts, cracks or exposed internal cords is unroadworthy and risks a sudden blowout, so it must be removed and replaced at a tyre shop.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI 16: Tyre maintenance and repair",
+          "publisher": "Transport Victoria",
+          "url": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair",
+          "words": "free from any deep cuts, cracks, bulges or any other damage or defects likely to cause failure of the tyre."
+        },
+        {
+          "title": "How to buy the best tyres for your car: a guide to size, type, cost and care",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-tyre-buying-guide.html",
+          "words": "Remember that any bulges, deep cuts, exposed cords or other damage on your tyres also make the tyre unroadworthy."
+        },
+        {
+          "title": "How to make car tyres last longer and know when to replace them",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/car-tyres-maintenance-and-replacement-guide",
+          "words": "A bulge or blister on the side of a tyre can be a warning sign that the tyre's internal structure has weakened."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Damage or punctures in a tyre's sidewall or shoulder cannot be repaired and always require taking the tyre to a tyre shop for replacement.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI 16: Tyre maintenance and repair",
+          "publisher": "Transport Victoria",
+          "url": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair",
+          "words": "Repairs aren't permitted in the bead, sidewall or shoulder area of the tyre."
+        },
+        {
+          "title": "What to do if you get a nail in your tyre?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/nail-in-tyre",
+          "words": "Due to its design, repair should absolutely not be attempted on a tyre's shoulder or sidewall sections."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "A minor puncture can cause a slow leak over days or weeks, and a permanent tread repair requires a tyre technician to remove the tyre from the rim and inspect the inside.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if you get a nail in your tyre?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/nail-in-tyre",
+          "words": "sometimes take many days or even weeks to show signs of deflation due to a minor leak."
+        },
+        {
+          "title": "Nailed it? What to do about a punctured car tyre",
+          "publisher": "RAA (SA Move)",
+          "url": "https://samove.raa.com.au/nailed-it-what-to-do-about-a-punctured-car-tyre/",
+          "words": "The only way to permanently repair a puncture is to take the tyre off the rim and inspect it for internal damage"
+        },
+        {
+          "title": "VSI 16: Tyre maintenance and repair",
+          "publisher": "Transport Victoria",
+          "url": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair",
+          "words": "the tyre must be removed from the rim as this is the only way to adequately assess the condition of the tyre."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "In a tyre blowout, road authorities advise keeping a firm grip on the steering wheel without over-reacting, avoiding sudden braking, easing off the accelerator and letting the car slow down gradually.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Driver's Handbook: Hazardous driving situations",
+          "publisher": "Department for Infrastructure and Transport (South Australia)",
+          "url": "https://mylicence.sa.gov.au/road-rules/the-drivers-handbook/hazardous-driving",
+          "words": "Do NOT brake suddenly. Try not to over-react with the steering. Ease off the accelerator, keep a firm grip on the steering wheel"
+        },
+        {
+          "title": "Road safety and vehicle maintenance for long trips",
+          "publisher": "Queensland Government",
+          "url": "https://www.qld.gov.au/transport/safety/holiday-travel/long-trips",
+          "words": "grip the steering wheel firmly and compensate for any pull to 1 side"
+        },
+        {
+          "title": "7 unexpected car emergencies and how to deal with them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/unexpected-car-emergencies",
+          "words": "Braking suddenly with a blown-out tyre will cause you to lose control of your car."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "If a tyre fails or a vehicle breaks down, state road authorities advise pulling over into a safe spot as far to the left and away from traffic as possible and switching on hazard lights.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to handle vehicle breakdowns on NSW roads",
+          "publisher": "NSW Government (Transport for NSW)",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/warnings-and-hazards/breakdowns",
+          "words": "park your vehicle as far to the left and away from other traffic as possible"
+        },
+        {
+          "title": "Breakdown Safety",
+          "publisher": "Department for Infrastructure and Transport (South Australia)",
+          "url": "https://mylicence.sa.gov.au/safe-driving-tips/breakdown-safety",
+          "words": "Find a safe spot to pull over. Park the car as far left as possible."
+        },
+        {
+          "title": "7 unexpected car emergencies and how to deal with them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/unexpected-car-emergencies",
+          "words": "When you've reached a low speed, switch on your hazard lights and look for somewhere safe to pull over."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Cars with a spare wheel rely on vehicle-specific reinforced jacking points and wheel tools described in the owner's manual, and drivers who are unsure or stopped near traffic should call roadside assistance.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "6 common mistakes made when changing a flat tyre",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/flat-tyre-mistakes",
+          "words": "If you're unsure where the jacking points are, check your owner's manual."
+        },
+        {
+          "title": "How to check your tyre pressure and recommended inflation",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/how-to-check-your-car-tyre-pressure-and-recommended-pressure.html",
+          "words": "Emergency roadside assistance offers such services as swapping your flat or damaged tyre with your roadworthy spare."
+        },
+        {
+          "title": "How to handle vehicle breakdowns on NSW roads",
+          "publisher": "NSW Government (Transport for NSW)",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/warnings-and-hazards/breakdowns",
+          "words": "stay in your vehicle with your seatbelt on and call roadside assistance"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "Space-saver spare tyres are smaller temporary wheels meant only for short emergency trips—typically limited to a maximum speed of 80 km/h—and provide less grip, steering and stopping ability than normal tyres.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI.09 Rev 5: Guidelines for alternative wheels and tyres",
+          "publisher": "Transport for NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2021-02/RMS-Guideline-for-alternative-wheels-and-tyres-Vehicle-Standards-Information-No-9-November-2003.pdf",
+          "words": "should only be used in emergency situations and for as short a distance as possible. Typically, they are rated at a maximum speed of 80km/h."
+        },
+        {
+          "title": "Nailed it? What to do about a punctured car tyre",
+          "publisher": "RAA (SA Move)",
+          "url": "https://samove.raa.com.au/nailed-it-what-to-do-about-a-punctured-car-tyre/",
+          "words": "If it's a space saver spare, remember they're typically speed limited to 80 km/h so don't travel too fast or too far"
+        },
+        {
+          "title": "How far can I drive on a space saver tyre?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/space-saver-tyres",
+          "words": "Space saver tyres don't grip the road as well as normal tyres, which reduces steering and stopping ability."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "Puncture repair kits—often supplied instead of a spare wheel—use liquid sealant and a small compressor for temporary emergency sealing of small tread punctures only, and cannot fix blowouts or severe damage.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Flat tyre with no spare? Here's what to do",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/flat-tyre-no-spare-what-to-do.html",
+          "words": "Tyre repair kits are generally only suitable for small punctures in the tyre tread, such as those caused by nails or screws."
+        },
+        {
+          "title": "Not all spare tyres are equal",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/spare-tyres-guide",
+          "words": "only effective in the case of relatively small punctures and does little to assist in the event of severe damage or a complete blow out."
+        },
+        {
+          "title": "VSI 16: Tyre maintenance and repair",
+          "publisher": "Transport Victoria",
+          "url": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair",
+          "words": "These kits use a sealant to patch a leaking tyre and are typically for emergency use only."
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "Run-flat tyres have strengthened sidewalls that can support the car for a limited distance after a puncture, usually at no more than 80 km/h. They must only be fitted to cars with a working tyre pressure monitoring system.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "VSI 16: Tyre maintenance and repair",
+          "publisher": "Transport Victoria",
+          "url": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair",
+          "words": "Run flat tyres must only be fitted to vehicles fitted with a functioning tyre pressure monitoring system, or similar warning system"
+        },
+        {
+          "title": "VSI.09 Rev 5: Guidelines for alternative wheels and tyres",
+          "publisher": "Transport for NSW",
+          "url": "https://www.nsw.gov.au/sites/default/files/2021-02/RMS-Guideline-for-alternative-wheels-and-tyres-Vehicle-Standards-Information-No-9-November-2003.pdf",
+          "words": "if punctured it is claimed to be able to adequately support the vehicle for a short distance, usually to a maximum speed of 80km/h."
+        },
+        {
+          "title": "Flat tyre with no spare? Here's what to do",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/flat-tyre-no-spare-what-to-do.html",
+          "words": "Many run-flat tyres allow drivers to travel up to 80km at a maximum speed of 80km/h following a puncture."
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "says": "Tyre Stewardship Australia runs a voluntary national scheme to get more old tyres recycled, paid for by a levy on the tyre importers and retailers that take part.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Product stewardship schemes and priorities",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.dcceew.gov.au/environment/protection/waste/product-stewardship/products-schemes",
+          "words": "Tyre Stewardship Australia administers the Tyre Product Stewardship Scheme. It aims to increase resource recovery and recycling of end-of-life tyres."
+        },
+        {
+          "title": "ACCC reauthorises Tyre Product Stewardship Scheme",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/about-us/news/media-updates/accc-reauthorises-tyre-product-stewardship-scheme",
+          "words": "Since the ACCC first authorised the scheme in 2013, TSA has collected a levy from participating tyre importers and retailers"
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "says": "Old tyres can burn, so stockpiles are a fire risk, and states such as Victoria and New South Wales have fire-safety rules or guidelines for storing them.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Manage waste tyres",
+          "publisher": "Environment Protection Authority Victoria",
+          "url": "https://www.epa.vic.gov.au/manage-waste-tyres",
+          "words": "Waste tyres are combustible waste. You must store waste tyres in a way that prevents fire."
+        },
+        {
+          "title": "Key facts and figures – July 2024",
+          "publisher": "Tyre Stewardship Australia (NSW Parliament submission)",
+          "url": "https://files.parliament.nsw.gov.au/fileapi/ParlFiles/GetArtifact?serverRelativeUrl=%2Flcdocs%2Fother%2F19968%2FAdditional_Info_-_Tyre_Stewardship_Australia%5B1%5D.pdf",
+          "words": "NSW Fire and Rescue's guideline outlines requirements for open and indoor storage of waste tyres to manage fire risks."
+        }
+      ]
+    },
+    {
+      "id": "F48",
+      "says": "Old tyres in Australia can be processed into crumb rubber, used in road asphalt, playgrounds, sports mats and insulation. Austroads says the rubber in asphalt has mostly come from truck tyres, with car tyres still being tried out.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "A step forward for the use of non-truck derived crumb rubber in asphalt mixes",
+          "publisher": "Austroads",
+          "url": "https://austroads.gov.au/latest-news/a-step-forward-for-the-use-of-non-truck-derived-crumb-rubber-in-asphalt-mixes",
+          "words": "Using crumb rubber from end-of-life truck tyres to produce asphalt mixes has become common in the pavement industry."
+        },
+        {
+          "title": "Upcycled rubber creates a new Aussie building material",
+          "publisher": "Queensland Department of Primary Industries",
+          "url": "https://www.dpi.qld.gov.au/initiatives/agtech/action/upcycled-rubber",
+          "words": "Crumb rubber is a high-quality material used for a diverse range of applications, from building playgrounds and roads to making sports mats and insulation."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact contact-patch area in square centimetres: university sources describe a car tyre's contact patch qualitatively as roughly palm-sized, because the actual area changes with tyre size, load and inflation pressure.",
+    "A single universal definition of a 'cold' tyre: sources differ on the threshold (RACQ defines cold as driven less than 1.5 kilometres, whereas USC Viterbi defines it as not driven within three hours), so no single distance or wait time was stated as standard.",
+    "A single legal tyre age limit in Australia: no Australian state or federal law sets a fixed maximum age in years for passenger car tyres, and non-legal advice varies between tyre makers and motoring clubs.",
+    "Full statutory tread-depth wording for New South Wales, South Australia, the Northern Territory and the ACT: official tread-depth wording was confirmed for Victoria, Western Australia, Queensland and Tasmania, whereas full state legislation pages for NSW and SA were too large to verify individual tread clauses completely and primary NT and ACT light-vehicle tread-clause text was not verified.",
+    "A single headline annual count of Australian waste tyres: published figures vary across years and units (for example, Tyre Stewardship Australia reported 545,000 tonnes or 68 million equivalent passenger units in 2022–23, RACV cited 56 million tyres a year, and Queensland DPI cited 537,000), so no single figure was reported as an established fact.",
+    "Step-by-step instructions for jacking up a car or changing a wheel: omitted intentionally for safety; the pack explains what the spare equipment is for and directs readers to the vehicle's owner's manual or roadside assistance.",
+    "Changed in Claude's source check: F33 no longer says the 1.5 mm rule applies across all Australian states, and names only the ones confirmed (NSW, Queensland, Tasmania and Victoria, with Western Australia in F32). South Australia, the Northern Territory and the ACT are still unconfirmed. \"Government-accredited\" was taken out of F46 because the government page could not be opened, and F48 now says road asphalt has mostly used truck tyres."
+  ]
+}

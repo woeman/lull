@@ -1,0 +1,419 @@
+{
+  "id": "wont-start",
+  "intro": "Dashboard lights, a flat battery, fuel and spark, jump-start dangers, and the small 12-volt battery in hybrids and electric cars.",
+  "theory": ["physics-3", "physics-5", "chemistry-3"],
+  "live": true,
+  "lessons": [
+    {
+      "id": "wont-start-1",
+      "title": "Turn the key and nothing: what each dash light and sound tells you",
+      "steps": [
+        {
+          "heading": "Lights that come on, then go out",
+          "text": "Turn the ignition on and most warning symbols on the instrument cluster, the panel of gauges and lights behind the steering wheel, light briefly. They usually go out a few seconds later.",
+          "facts": ["F1"]
+        },
+        {
+          "heading": "Red, amber, green or blue",
+          "text": "RACV says dashboard lights generally follow a colour code, and meanings vary between cars. Red or flashing lights usually warn of an urgent problem. Amber or orange usually means a fault needs checking soon.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "A healthy car can stay silent",
+          "text": "A healthy car can stay silent because safety switches block the starter motor, the electric motor that turns the engine. Mazda's manuals say an automatic needs Park or Neutral, with the brake pressed.",
+          "facts": ["F3"]
+        },
+        {
+          "heading": "When the steering wheel stays locked",
+          "text": "A steering wheel lock is an anti-theft lock that holds the wheel when the ignition is off. In a push-button Mazda, a flashing green start-button light and a beep mean the wheel is still locked.",
+          "facts": ["F4"]
+        },
+        {
+          "heading": "What the start-up sound tells you",
+          "text": "Silence, dim lights and a weak horn usually point to a flat battery. Rapid clicking points to a weak battery. Strong cranking, the starter spinning the engine, without the engine firing means those parts work.",
+          "facts": ["F5"]
+        },
+        {
+          "heading": "A brake light that stays on",
+          "text": "If the red brake light stays on, do not drive: the brakes could fail, so have it towed. If the airbag light stays on, airbags may fail in a crash. Have a mechanic check it, and never tamper.",
+          "facts": ["F7", "F8"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What should most dashboard warning symbols do after you turn the ignition on?",
+          "right": "Light briefly as a self-check, then turn off",
+          "wrong": [
+            "Stay lit for the whole journey as a reminder",
+            "Light only after the engine has been running",
+            "Flash red until you press the brake pedal"
+          ],
+          "why": "Most warning symbols light briefly as a self-check and usually turn off a few seconds later.",
+          "facts": ["F1"]
+        },
+        {
+          "ask": "What does a red or flashing dashboard light generally mean?",
+          "right": "An urgent or serious problem",
+          "wrong": [
+            "A system that is operating normally",
+            "A fault that can wait until the next service",
+            "That the headlights are on high beam"
+          ],
+          "why": "Red or flashing lights usually warn of an urgent or serious problem.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "Why might a healthy Mazda automatic stay silent when you try to start it?",
+          "right": "Mazda says the starter stays blocked outside Park or Neutral",
+          "wrong": [
+            "The starter only turns after the engine is already warm",
+            "A silent start always means the battery is flat",
+            "The car starts only after the handbrake is released"
+          ],
+          "why": "Mazda's manuals say an automatic will not operate the starter unless the selector is in Park or Neutral with the brake pressed.",
+          "facts": ["F3"]
+        },
+        {
+          "ask": "If the red brake warning light stays on after the handbrake is fully released, what should you do?",
+          "right": "Do not drive, because the brakes could fail, and have the car towed",
+          "wrong": [
+            "Keep driving if the brakes still feel normal",
+            "Pump the brake pedal until the light goes out",
+            "Wait for the light to go out by itself"
+          ],
+          "why": "A red brake light that stays on can mean the brakes could fail, so do not drive and have the car towed to a mechanic.",
+          "facts": ["F7"]
+        }
+      ]
+    },
+    {
+      "id": "wont-start-2",
+      "title": "Click, click, click: a flat battery, what a battery does, and why cold and age kill it",
+      "steps": [
+        {
+          "heading": "Six cells that add up",
+          "text": "A conventional car battery is a lead-acid battery, using lead plates in acid. It has six cells, each a 2-volt unit, linked end to end so their voltages add up to 12 volts.",
+          "facts": ["F10"]
+        },
+        {
+          "heading": "A short, heavy burst",
+          "text": "RAC WA says a starting battery is built to deliver a large, brief burst of current to crank, or turn, the engine. It is not built to be run completely flat again and again.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "Why a weak battery clicks",
+          "text": "Turning the key sends a small current to a starter relay, an electrically operated switch. If the battery is too weak to crank the engine, you often hear clicking instead.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "The alternator takes over",
+          "text": "Once the engine starts, the alternator, a generator the engine turns, charges the battery and powers the car. OpenStax says charging pushes current back through the battery.",
+          "facts": ["F13"]
+        },
+        {
+          "heading": "Cold hits a weak battery twice",
+          "text": "On a cold morning, chemical reactions inside the battery slow down, so it supplies less power. Cold also thickens the engine oil, so the engine is harder to turn over.",
+          "facts": ["F15"]
+        },
+        {
+          "heading": "Summer wear, a cold morning",
+          "text": "NRMA says most car batteries last three to five years, often closer to three in warmer parts of Australia. Summer heat wears a battery down, and a cold morning often exposes the damage.",
+          "facts": ["F17"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How does a conventional car battery reach 12 volts?",
+          "right": "Six 2-volt cells are linked end to end so their voltages add up",
+          "wrong": [
+            "One large cell produces 12 volts on its own",
+            "The alternator raises a 2-volt cell to 12 volts",
+            "Six cells are linked side by side so the current adds up"
+          ],
+          "why": "A 12-volt lead-acid battery is made of six 2-volt cells connected in series.",
+          "facts": ["F10"]
+        },
+        {
+          "ask": "What is a car starting battery designed to do?",
+          "right": "Deliver a large, brief burst of current to crank the engine",
+          "wrong": [
+            "Give a small amount of power steadily for a long time",
+            "Keep supplying full power after it has been run flat",
+            "Replace the alternator once the engine is running"
+          ],
+          "why": "A starting battery is built for a large, brief burst of current, not for being run completely flat repeatedly.",
+          "facts": ["F11"]
+        },
+        {
+          "ask": "What do you often hear when a flat battery is too weak to crank the engine?",
+          "right": "A distinctive clicking sound, and the engine does not turn",
+          "wrong": [
+            "A steady hum, while the engine turns over slowly",
+            "A loud bang from the starter, then silence",
+            "No sound at all, because a weak battery stays quiet"
+          ],
+          "why": "When a flat battery cannot supply enough voltage to crank the engine, you often hear a distinctive clicking sound.",
+          "facts": ["F12"]
+        },
+        {
+          "ask": "Why can a cold morning stop a weak battery from starting the car?",
+          "right": "The battery supplies less power, and thicker oil makes the engine harder to turn",
+          "wrong": [
+            "Cold weather charges the battery too quickly",
+            "The alternator stops working below freezing",
+            "Cold oil becomes thinner, so the starter spins too fast"
+          ],
+          "why": "Cold slows the battery's chemical reactions and thickens the engine oil, so starting needs more effort.",
+          "facts": ["F15"]
+        }
+      ]
+    },
+    {
+      "id": "wont-start-3",
+      "title": "It cranks but won't fire: fuel, spark and the immobiliser",
+      "steps": [
+        {
+          "heading": "The engine turns, but will not start",
+          "text": "The starter, the motor that turns the engine, spins strongly and the lights look normal, yet the car will not fire, meaning start. RAC WA says the battery and starter are working.",
+          "facts": ["F19"]
+        },
+        {
+          "heading": "Fuel from the tank to the engine",
+          "text": "An electric fuel pump moves fuel to the fuel injection system, which meters fuel into the engine. Mazda's manual says you may hear the pump near the tank when the ignition goes on.",
+          "facts": ["F21"]
+        },
+        {
+          "heading": "When petrol stays liquid",
+          "text": "In cold weather, a petrol car can crank without starting because of engine flooding. RACV says petrol fails to turn into vapour and sits as liquid in the cylinders, the closed chambers where fuel burns.",
+          "facts": ["F22"]
+        },
+        {
+          "heading": "A spark from 12 volts",
+          "text": "A petrol engine lights squeezed fuel and air with a spark at a spark plug. An ignition coil, a step-up transformer, boosts 12 volts so the spark can jump the small gap at the plug.",
+          "facts": ["F20", "F23"]
+        },
+        {
+          "heading": "Diesel waits for heat, not a spark",
+          "text": "Diesel engines do not use spark plugs. They compress air until it is hot enough to ignite sprayed fuel. Mazda's diesel manuals say glow plugs, small electric heaters, warm up before the starter turns.",
+          "facts": ["F24"]
+        },
+        {
+          "heading": "The key the car must recognise",
+          "text": "An immobiliser stops the car starting unless it recognises the key's chip. Mazda's manual says if the right key fails and the security light stays on or flashes, a dealer may need to look.",
+          "facts": ["F25"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "If the engine cranks strongly and the dashboard lights look normal, what does that usually mean?",
+          "right": "The battery and starter are doing their job",
+          "wrong": [
+            "The engine is turning, but the starter is only half working",
+            "The battery is strong, yet the starter cannot spin the engine",
+            "Normal lights mean the fuel tank must be empty"
+          ],
+          "why": "Strong cranking with normal dashboard lights usually means the battery and starter are working.",
+          "facts": ["F19"]
+        },
+        {
+          "ask": "What does an electric fuel pump do?",
+          "right": "It moves fuel from the tank to the fuel injection system",
+          "wrong": [
+            "It squeezes air until diesel fuel ignites",
+            "It boosts 12 volts so a spark can jump the plug gap",
+            "It stores fuel pressure only after the engine has started"
+          ],
+          "why": "The fuel pump moves fuel from the tank along a fuel line to the fuel injection system.",
+          "facts": ["F21"]
+        },
+        {
+          "ask": "How does a diesel engine ignite its fuel?",
+          "right": "It compresses air until the air is hot enough to ignite sprayed fuel",
+          "wrong": [
+            "A spark plug lights the diesel once the air is squeezed",
+            "Glow plugs make the spark that lights the diesel fuel",
+            "The fuel pump heats the diesel until it catches fire"
+          ],
+          "why": "Diesel engines compress air until it is hot enough to ignite sprayed diesel fuel, without spark plugs.",
+          "facts": ["F24"]
+        },
+        {
+          "ask": "What does an engine immobiliser do?",
+          "right": "It stops the car starting unless it recognises the matching key's chip",
+          "wrong": [
+            "It locks the steering wheel whenever the key is missing",
+            "It cuts the fuel pump if the engine has run too long",
+            "It warns the dealer only after the car has already started"
+          ],
+          "why": "The immobiliser lets the engine start only when it recognises the unique chip in the matching key.",
+          "facts": ["F25"]
+        }
+      ]
+    },
+    {
+      "id": "wont-start-4",
+      "title": "Jump starting: what it does, and why it can be dangerous",
+      "steps": [
+        {
+          "heading": "Two batteries sharing the load",
+          "text": "Jump starting links a second 12-volt battery in parallel, side by side, with the flat one. Voltage, the electrical pressure, stays at 12 volts, while more current can flow.",
+          "facts": ["F27"]
+        },
+        {
+          "heading": "Why a jump start can hurt someone",
+          "text": "RACV says both cars stay switched off, apart, in Park or Neutral, with handbrakes on. Mazda's manual says a lead caught by a fan or belt can cause serious injury when an engine starts.",
+          "facts": ["F28"]
+        },
+        {
+          "heading": "Battery acid can blind",
+          "text": "Lead-acid batteries hold sulphuric acid, which can burn skin and eyes and can blind. If it splashes, flush at once with large amounts of clean water, keep children away, and get urgent medical help.",
+          "facts": ["F29"]
+        },
+        {
+          "heading": "Battery gas can explode",
+          "text": "Lead-acid batteries give off flammable hydrogen gas, especially while charging. A spark, a flame, a burning cigarette or a metal tool across the terminals can ignite that gas and make the battery explode.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "Never jump-start a damaged battery",
+          "text": "NRMA says never jump-start a battery that is cracked, leaking, damaged or smells like rotten eggs. Mazda's manual says a frozen battery, or one with low fluid, may rupture or explode.",
+          "facts": ["F32"]
+        },
+        {
+          "heading": "The manual, or roadside help",
+          "text": "NRMA says modern car computers can be damaged by a voltage spike, a sudden surge, in a bad jump start. Check the owner's manual first, and call roadside assistance if you are unsure.",
+          "facts": ["F33"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What happens to the voltage when two 12-volt batteries are linked in parallel for a jump start?",
+          "right": "The voltage stays at 12 volts, while more current can flow",
+          "wrong": [
+            "The voltage doubles to 24 volts",
+            "The voltage falls to 6 volts",
+            "The voltage stays the same and the current also stays the same"
+          ],
+          "why": "Batteries linked side by side keep the same voltage, while more current can flow to the starter.",
+          "facts": ["F27"]
+        },
+        {
+          "ask": "Why does Mazda's manual say jumper leads must stay clear of fans and belts?",
+          "right": "A cable caught by a moving part can cause serious injury",
+          "wrong": [
+            "The leads would stop the battery from taking any charge",
+            "A loose lead can drain the helping car in a few seconds",
+            "Fans need the leads resting on them to start safely"
+          ],
+          "why": "Mazda's manual says a jumper cable caught by a fan or belt is dangerous when the engine starts.",
+          "facts": ["F28"]
+        },
+        {
+          "ask": "Why is hydrogen gas around a lead-acid battery a hazard?",
+          "right": "A spark, flame or cigarette can ignite the gas and make the battery explode",
+          "wrong": [
+            "The gas makes the battery too cold to turn the starter",
+            "The gas is only a smell and cannot catch fire",
+            "The gas appears only after the battery is fully charged"
+          ],
+          "why": "Lead-acid batteries give off flammable hydrogen, and a spark or cigarette can ignite it.",
+          "facts": ["F30"]
+        },
+        {
+          "ask": "What should you do if the battery is cracked, leaking or smells like rotten eggs?",
+          "right": "Never jump-start it, because it can rupture or explode",
+          "wrong": [
+            "Jump-start it quickly before the leak gets worse",
+            "Jump-start it only if the helping battery is also 12 volts",
+            "Charge it slowly, because a damaged battery cannot explode"
+          ],
+          "why": "NRMA says do not jump-start a battery that is cracked or leaking, because it can rupture or explode.",
+          "facts": ["F32"]
+        }
+      ]
+    },
+    {
+      "id": "wont-start-5",
+      "title": "Hybrids and electric cars: the small 12-volt battery, and when to call for roadside help",
+      "steps": [
+        {
+          "heading": "Two batteries, two jobs",
+          "text": "RACV says an electric car has two systems: a small 12-volt battery for basic electronics, and a large high-voltage pack that runs the electric motor. Hybrids also pair a fuel engine with a motor.",
+          "facts": ["F35"]
+        },
+        {
+          "heading": "A flat 12-volt battery can stop a charged car",
+          "text": "The small 12-volt battery, called the auxiliary battery, starts the car's systems before the high-voltage pack engages. A flat 12-volt battery can stop the car starting even when the main pack is charged.",
+          "facts": ["F36"]
+        },
+        {
+          "heading": "No ordinary alternator",
+          "text": "Fully electric cars and many hybrids do not use a conventional alternator, a generator the engine turns. A DC-to-DC converter steps high-voltage current down to recharge the auxiliary battery.",
+          "facts": ["F37"]
+        },
+        {
+          "heading": "The high-voltage pack is never jump-started",
+          "text": "The high-voltage traction battery, the pack that drives the motor, can never be jump-started. Only the 12-volt battery can be boosted, where the owner's manual allows.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "Orange cables can kill",
+          "text": "Orange cables carry high voltage, and a shock can kill even with the car off. Never touch them, the big battery or its service plug, a technician's disconnect plug. Leave any fault to a trained electric-car technician.",
+          "facts": ["F40", "F41"]
+        },
+        {
+          "heading": "When the car needs a flatbed",
+          "text": "Do not tow an electric or hybrid car with its driven wheels rolling. The spinning motor can make current that causes heat and fire. Call roadside help for a flatbed, a truck that carries the whole car.",
+          "facts": ["F43"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does the small 12-volt battery do in a hybrid or electric car?",
+          "right": "It starts the car's systems before the high-voltage pack engages",
+          "wrong": [
+            "It is the only battery that drives the electric motor",
+            "It replaces the high-voltage pack on long trips",
+            "It jump-starts the traction battery when that pack is flat"
+          ],
+          "why": "The 12-volt auxiliary battery starts the vehicle's systems before the traction battery engages.",
+          "facts": ["F36"]
+        },
+        {
+          "ask": "How do fully electric cars and many hybrids recharge the auxiliary battery?",
+          "right": "A DC-to-DC converter steps high-voltage current down",
+          "wrong": [
+            "A conventional belt-driven alternator charges it",
+            "The orange high-voltage cables charge it directly",
+            "The auxiliary battery slowly refills itself while parked"
+          ],
+          "why": "These cars use a DC-to-DC converter instead of a conventional alternator to recharge the auxiliary battery.",
+          "facts": ["F37"]
+        },
+        {
+          "ask": "Can the high-voltage traction battery in an electric or hybrid car be jump-started?",
+          "right": "No. Only the smaller battery can be boosted, if the manual allows",
+          "wrong": [
+            "Yes, using the same jumper leads as a petrol car",
+            "Yes, if the orange high-voltage cables are joined first",
+            "Yes, but only when another electric car is the booster"
+          ],
+          "why": "The high-voltage battery cannot be jumped; only the 12-volt battery can be boosted where the manual allows.",
+          "facts": ["F39"]
+        },
+        {
+          "ask": "What should a driver do with orange high-voltage cables?",
+          "right": "Never touch them, because a shock can kill even with the car off",
+          "wrong": [
+            "Check them by hand if the 12-volt battery is flat",
+            "Disconnect them before calling roadside help",
+            "Use them to jump-start the traction battery"
+          ],
+          "why": "Orange high-voltage cables can give a fatal shock, even when the car is switched off.",
+          "facts": ["F40"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}
