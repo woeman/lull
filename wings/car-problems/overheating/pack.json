@@ -1,0 +1,1118 @@
+{
+  "station": "overheating",
+  "wing": "car-problems",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "The needle climbs",
+      "idea": "The dashboard temperature gauge tracks engine coolant rather than metal directly, and rising needles, red thermometer lights, steam, sweet smells, coloured puddles or power loss warn that an engine is too hot.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"]
+    },
+    {
+      "n": 2,
+      "title": "How an engine stays cool",
+      "idea": "Burning fuel makes far more waste heat than motion, so a closed, pressurised loop uses coolant, a water pump, a thermostat, a radiator and a cooling fan—one job each—while coolant itself is poisonous to people and pets.",
+      "facts": ["F9", "F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18"]
+    },
+    {
+      "n": 3,
+      "title": "What goes wrong",
+      "idea": "Overheating stems from lost coolant, blocked circulation, a dead fan or heavy workload—which is why hidden cooling faults show up first in slow traffic or climbing a hill.",
+      "facts": ["F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26"]
+    },
+    {
+      "n": 4,
+      "title": "Pull over",
+      "idea": "Official road and motoring advice is to pull over safely, switch off the engine, never open a hot radiator cap or touch a hot engine bay, wait for it to cool, and call roadside assistance or take the car to a mechanic.",
+      "facts": ["F27", "F28", "F29", "F30", "F31", "F32", "F33", "F34"]
+    },
+    {
+      "n": 5,
+      "title": "What the heat ruins",
+      "idea": "Extreme heat expands and bends clamped engine metal, blows the head gasket seal, ruins lubrication and can seize the engine, turning a minor fault into a huge repair bill if you keep driving.",
+      "facts": ["F35", "F36", "F37", "F38", "F39", "F40", "F41", "F42"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "The temperature gauge on a car's dashboard is a dial or display showing how hot the engine coolant—the liquid circulating through the engine to carry away excess heat—has become.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2017 CX-5 Owner's Manual: Engine Coolant Temperature Gauge",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2017/cx5/contents/05020314.html",
+          "words": "Displays the engine coolant temperature."
+        },
+        {
+          "title": "What to do if your car is overheating",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-to-do-if-car-overheats",
+          "words": "Engine coolant is designed to draw excess heat from an engine to keep it at an optimum temperature."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "The first sign of overheating is usually the temperature gauge needle climbing towards the red zone, or—on modern cars fitted without a needle gauge—a dashboard temperature warning light switching on.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if your car is overheating",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-to-do-if-car-overheats",
+          "words": "The first sign your car’s engine is overheating is usually the needle on the temperature gauge rising towards the red zone"
+        },
+        {
+          "title": "Why isn't my radiator fan working?",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/breakdown-cover/advice/how-to-check-your-cars-cooling-fan",
+          "words": "Many modern cars don't have a temperature gauge, but there'll be a light to tell you if the engine's overheating."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "On many newer cars, a blue thermometer symbol or gauge range means the engine coolant is still cold, while a red thermometer symbol warns that the engine is too hot and may be overheating.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "a blue thermometer symbol to indicate the engine is too cold, and a red thermometer symbol to indicate it's too hot."
+        },
+        {
+          "title": "2017 CX-5 Owner's Manual: Engine Coolant Temperature Gauge",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2017/cx5/contents/05020314.html",
+          "words": "The blue gauge indicates that the engine coolant temperature is low, and the red gauge indicates that the engine coolant temperature is high and overheating."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "A coolant temperature sensor—an electronic probe fitted inside the cooling system—reads the coolant's heat and sends that signal to the car's onboard computer (Engine Control Unit, or ECU) and dashboard.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car cooling system: why engine coolant is so important",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care",
+          "words": "Sensors are also fitted to this system so the onboard computers can monitor temperatures."
+        },
+        {
+          "title": "Why isn't my radiator fan working?",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/breakdown-cover/advice/how-to-check-your-cars-cooling-fan",
+          "words": "the Engine Control Unit (ECU) which gets a signal from the coolant temperature sensor."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "NRMA patrol Terry Smith warns that a temperature gauge can mislead drivers when coolant leaks away, because if the sensor is no longer sitting in liquid it can make the car appear to have cooled down.",
+      "kind": "claim",
+      "who": "NRMA patrol Terry Smith",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tips from an NRMA patrol: How to keep your car cool this summer",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/tips-from-a-patrol-car-cool-in-summer",
+          "words": "a lot of people think the car has cooled down, but it’s just the sensor is no longer sitting in water"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Visible steam billowing from under the bonnet (the hinged cover over the engine bay) or a bonnet that feels unusually hot to the touch are clear physical signs of an overheating engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to maintain your car during hot weather",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tips-for-driving-in-extreme-heat.html",
+          "words": "the presence of smoke or steam coming out from under your bonnet, a bonnet that is hot to the touch"
+        },
+        {
+          "title": "How to deal with an overheating engine",
+          "publisher": "RAA (samotor)",
+          "url": "https://samove.raa.com.au/how-to-deal-with-an-overheating-engine/",
+          "words": "If you see smoke or steam billowing from your bonnet, or your temperature gauge reading is abnormal"
+        },
+        {
+          "title": "How to check your car's coolant levels",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant",
+          "words": "Steam coming from beneath the bonnet."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "A persistent sweet smell around the car or puddles of brightly coloured watery liquid—often green, orange, pink, red or blue—under a parked car signal that engine coolant is leaking or boiling off.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to check your car's coolant levels",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant",
+          "words": "Coolant comes in different colours, including green, red, pink, orange and blue."
+        },
+        {
+          "title": "Identifying common leaks",
+          "publisher": "New Zealand Automobile Association (AA)",
+          "url": "https://www.aa.co.nz/cars/motoring-blog/identifying-common-leaks/",
+          "words": "manufacturers use these bright colours so that coolant leaks are easily identifiable. Coolant has a watery consistency and also a sweet smell"
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "An overheating engine can also lose power—some modern cars deliberately reduce engine output to protect themselves—and make loud ticking, knocking or pinging noises.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2021 CX-5 Owner's Manual: Overheating",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2021/cx-5/contents/08050100.html",
+          "words": "the vehicle loses power, or you hear a loud knocking or pinging noise, the engine is probably too hot."
+        },
+        {
+          "title": "Mazda3 Owner's Manual: Engine Coolant Temperature Gauge",
+          "publisher": "Mazda",
+          "url": "https://owners-manual.mazda.com/gen/en/mazda3/mazda3_8hc8ee19b/contents/05020805.html",
+          "words": "If the engine or engine coolant temperature is high or low, the engine output may be restricted to protect the engine."
+        },
+        {
+          "title": "How to maintain your car during hot weather",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tips-for-driving-in-extreme-heat.html",
+          "words": "a loud ticking noise and coolant leaking on the ground."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Burning fuel inside a petrol engine turns most of its energy into waste heat rather than motion, so the exhaust and cooling systems must constantly carry excess heat away to keep engine metal within safe limits.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car cooling system: why engine coolant is so important",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care",
+          "words": "only around a third of the heat produced during combustion is converted into mechanical energy to drive the car."
+        },
+        {
+          "title": "Cooling System: Automotive Mechanics Instructional Program, Block VI",
+          "publisher": "University of Kentucky / Kentucky State Department of Education (ERIC ED098406)",
+          "url": "https://files.eric.ed.gov/fulltext/ED098406.pdf",
+          "words": "To control metal temperature within safe limits by removing excess heat"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Engine coolant is not plain water: it is a mixture of water and chemical additives, including antifreeze (commonly ethylene glycol) and corrosion inhibitors (chemicals that stop rust and protect different metals inside the engine from reacting).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to check your car's coolant levels",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant",
+          "words": "It typically contains a mixture of water and additives, including antifreeze and corrosion inhibitors, to help prevent overheating, freezing and internal corrosion."
+        },
+        {
+          "title": "Tips from an NRMA patrol: How to keep your car cool this summer",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/tips-from-a-patrol-car-cool-in-summer",
+          "words": "You might have a cast iron block and an alloy head, so the coolant is there to stop them reacting and causing corrosion."
+        },
+        {
+          "title": "Medical Management Guidelines for Ethylene Glycol",
+          "publisher": "US Centers for Disease Control and Prevention (ATSDR)",
+          "url": "https://wwwn.cdc.gov/Tsp/MMG/MMGDetails.aspx?mmgid=82&toxid=21",
+          "words": "Ethylene glycol is sold under a variety of brand names as automobile radiator antifreeze."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Mixing antifreeze such as ethylene glycol with water both lowers its freezing point in cold weather and raises its boiling point above that of pure water, helping coolant stay liquid in a hot engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "13.5: Colligative Properties",
+          "publisher": "Chemistry LibreTexts",
+          "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_-_The_Central_Science_(Brown_et_al.)/13%3A_Properties_of_Solutions/13.05%3A_Colligative_Properties",
+          "words": "Aqueous solutions have both a lower freezing point and a higher boiling point than pure water."
+        },
+        {
+          "title": "Medical Management Guidelines for Ethylene Glycol",
+          "publisher": "US Centers for Disease Control and Prevention (ATSDR)",
+          "url": "https://wwwn.cdc.gov/Tsp/MMG/MMGDetails.aspx?mmgid=82&toxid=21",
+          "words": "Ethylene glycol is a very useful industrial compound because of its low freezing point and high boiling point."
+        },
+        {
+          "title": "Ethylene Glycol (Antifreeze) Poisoning",
+          "publisher": "MSD Veterinary Manual",
+          "url": "https://www.msdvetmanual.com/special-pet-topics/poisoning/ethylene-glycol-antifreeze-poisoning",
+          "words": "antifreeze is used both to decrease the freezing point and to increase the boiling point of radiator fluid."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Engine coolant containing ethylene glycol is a sweet-tasting poison that can be fatal if swallowed by people—so it must be kept away from children and spills not left on the ground—because the body breaks it down into toxic acids and kidney-damaging crystals; in Australia, call the Poisons Information Centre on 13 11 26 immediately, or Triple Zero (000) if someone collapses, has a seizure or stops breathing.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Ethylene Glycol Clinical Toxicology Guideline",
+          "publisher": "Austin Health (Victorian Poisons Information Centre)",
+          "url": "https://www.austin.org.au/Assets/Files/Ethylene%20Glycol%20Guideline_April%202023.pdf",
+          "words": "EG is present in some antifreeze, coolant, brake fluid, and solvent products. Ingestion is potentially lethal."
+        },
+        {
+          "title": "Ethylene glycol poisoning",
+          "publisher": "MedlinePlus (US National Library of Medicine)",
+          "url": "https://medlineplus.gov/ency/article/000774.htm",
+          "words": "Ethylene glycol is a colorless, odorless, sweet-tasting chemical. It is poisonous if swallowed."
+        },
+        {
+          "title": "ToxFAQs for Ethylene Glycol",
+          "publisher": "US Centers for Disease Control and Prevention (ATSDR)",
+          "url": "https://wwwn.cdc.gov/Tsp/ToxFAQs/ToxFAQsDetails.aspx?faqid=85&toxid=21",
+          "words": "When ethylene glycol breaks down in the body it forms chemicals that crystallize, and the crystals can collect in your kidneys"
+        },
+        {
+          "title": "Poisoning",
+          "publisher": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/healthy-living/toxins-and-poisoning/poisoning",
+          "words": "Call triple zero (000) if someone stops breathing, collapses, has a seizure"
+        },
+        {
+          "title": "NSW Poisons Information Centre",
+          "publisher": "NSW Government (Sydney Children's Hospitals Network)",
+          "url": "https://www.poisonsinfo.nsw.gov.au/",
+          "words": "Do not wait for symptoms to occur. Call us on 13 11 26 for advice."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Engine coolant containing ethylene glycol is also deadly to pets—dogs and cats are drawn to its sweet taste, and tiny amounts, even a cat licking its paws after walking through a puddle, can cause fatal kidney failure—so spills must be cleaned up immediately and a vet contacted straight away if a pet may have been exposed.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Antifreeze poisoning in dogs and cats",
+          "publisher": "Washington State University Veterinary Teaching Hospital",
+          "url": "https://hospital.vetmed.wsu.edu/2021/10/29/antifreeze-poisoning-in-dogs-and-cats/",
+          "words": "a cat can ingest a fatal amount of antifreeze by simply licking its paws after walking through a puddle of the chemical."
+        },
+        {
+          "title": "Ethylene Glycol (Antifreeze) Poisoning",
+          "publisher": "MSD Veterinary Manual",
+          "url": "https://www.msdvetmanual.com/special-pet-topics/poisoning/ethylene-glycol-antifreeze-poisoning",
+          "words": "Most ethylene glycol poisonings are associated with ingestion of radiator antifreeze. All animals are susceptible, with dogs and cats being affected most often."
+        },
+        {
+          "title": "Winter safety tips",
+          "publisher": "Cornell University College of Veterinary Medicine",
+          "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/winter-safety-tips",
+          "words": "Antifreeze products containing ethylene glycol can be deadly to pets. Immediately clean up any known spills around a vehicle to prevent accidental ingestion."
+        },
+        {
+          "title": "Cold Weather Care for Cats",
+          "publisher": "RSPCA",
+          "url": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/cats",
+          "words": "The active ingredient in antifreeze, Ethylene glycol, causes kidney failure and death."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "The water pump—a spinning-blade (impeller) pump driven on many cars by an engine belt—has one main job: pushing coolant continuously through internal passages in the engine and out to the radiator.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Cooling System: Automotive Mechanics Instructional Program, Block VI",
+          "publisher": "University of Kentucky / Kentucky State Department of Education (ERIC ED098406)",
+          "url": "https://files.eric.ed.gov/fulltext/ED098406.pdf",
+          "words": "Modern engines utilize either impeller or rotating-vane type pump"
+        },
+        {
+          "title": "The Theoretical and Experimental Investigation of the Heat Transfer Process of an Automobile Radiator",
+          "publisher": "Lamar University (ASEE 2012)",
+          "url": "https://www.lamar.edu/engineering/_files/documents/mechanical/dr.-fan-publications/2012/No%2031%202012%20ASEE%20Radiator%20Final.pdf",
+          "words": "water is pumped through the internal combustion engine and heated by the combustion process."
+        },
+        {
+          "title": "Common Car Issues Our Mechanics Find",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/car-care/advice/repairs/common-car-issues-found-by-our-mechanics",
+          "words": "The auxiliary belt drives components such as the alternator, water pump and air conditioning compressor on many vehicles."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "The thermostat is a temperature-sensitive valve—often moved by a heat-expanding wax pellet—that blocks coolant flow to the radiator while the engine is cold so it warms up quickly, then opens to regulate engine temperature.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car cooling system: why engine coolant is so important",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care",
+          "words": "The thermostat restricts the flow of coolant when the engine is cold, to help it get to this efficient working temperature quickly."
+        },
+        {
+          "title": "Cooling System: Automotive Mechanics Instructional Program, Block VI",
+          "publisher": "University of Kentucky / Kentucky State Department of Education (ERIC ED098406)",
+          "url": "https://files.eric.ed.gov/fulltext/ED098406.pdf",
+          "words": "Wax pellet expands with temperature and activates valve"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "The radiator is a heat exchanger (a device that transfers heat from hot liquid into passing air) made of many small tubes attached to rows of thin metal fins, which greatly increase surface area so air can carry heat away.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Theoretical and Experimental Investigation of the Heat Transfer Process of an Automobile Radiator",
+          "publisher": "Lamar University (ASEE 2012)",
+          "url": "https://www.lamar.edu/engineering/_files/documents/mechanical/dr.-fan-publications/2012/No%2031%202012%20ASEE%20Radiator%20Final.pdf",
+          "words": "The rows of fins greatly increase the surface area to enhance the cooling capacity of the air flowing through the radiator."
+        },
+        {
+          "title": "Car cooling system: why engine coolant is so important",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care",
+          "words": "a heat exchanger (known as a radiator)"
+        },
+        {
+          "title": "Cooling System: Automotive Mechanics Instructional Program, Block VI",
+          "publisher": "University of Kentucky / Kentucky State Department of Education (ERIC ED098406)",
+          "url": "https://files.eric.ed.gov/fulltext/ED098406.pdf",
+          "words": "Device for holding large volume of coolant, designed to transfer engine heat to air"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "The cooling fan sits near the radiator and forces air through its fins when the car is stationary or crawling in traffic, switched on automatically by the engine computer using the coolant temperature sensor.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car cooling system: why engine coolant is so important",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care",
+          "words": "The cooling fan provides air flow through the radiator when the car is not moving, such as when you’re stuck in traffic."
+        },
+        {
+          "title": "Why isn't my radiator fan working?",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/breakdown-cover/advice/how-to-check-your-cars-cooling-fan",
+          "words": "If you stop, like in a traffic jam, an electric cooling fan forces air through the radiator to prevent overheating."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "A pressurised radiator cap seals the cooling system under pressure to raise the coolant's boiling point, while a connected overflow (or expansion) tank—usually a see-through plastic bottle—gives hot coolant room to expand.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car cooling system: why engine coolant is so important",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care",
+          "words": "A pressurised radiator cap raises the boiling point of the coolant"
+        },
+        {
+          "title": "How to check your car's coolant levels",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant",
+          "words": "Find the engine coolant reservoir, which is usually a translucent plastic tank connected to the cooling system."
+        },
+        {
+          "title": "Cooling System: Automotive Mechanics Instructional Program, Block VI",
+          "publisher": "University of Kentucky / Kentucky State Department of Education (ERIC ED098406)",
+          "url": "https://files.eric.ed.gov/fulltext/ED098406.pdf",
+          "words": "Increasing pressure on fluid increases boiling point"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "The Royal Automobile Association of South Australia (RAA) says a leak in the cooling system is the number one reason for an overheating engine, followed by worn or burst hoses, a poorly performing radiator, and loose or broken belts.",
+      "kind": "claim",
+      "who": "RAA",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to deal with an overheating engine",
+          "publisher": "RAA (samotor)",
+          "url": "https://samove.raa.com.au/how-to-deal-with-an-overheating-engine/",
+          "words": "A leak in the cooling system is the number one reason for an overheating engine, followed by worn out or burst hoses"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "External coolant leaks commonly come from flexible hoses that harden and crack, loose hose clamps, a damaged or rusted radiator, a leaking water pump or a failed heater core (the small radiator that warms the cabin); a split hose drops both coolant level and system pressure, creating engine hot spots.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Why is my vehicle engine overheating?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/faq/cm_autoservicing_why-is-my-vehicle-engine-overheating",
+          "words": "The engine may overheat due to water pump failure, leaks in the radiator or hoses, heater core failure"
+        },
+        {
+          "title": "Identifying common leaks",
+          "publisher": "New Zealand Automobile Association (AA)",
+          "url": "https://www.aa.co.nz/cars/motoring-blog/identifying-common-leaks/",
+          "words": "Common potential issues include a loose hose clamp, leaking water pump or radiator failure."
+        },
+        {
+          "title": "Cooling System: Automotive Mechanics Instructional Program, Block VI",
+          "publisher": "University of Kentucky / Kentucky State Department of Education (ERIC ED098406)",
+          "url": "https://files.eric.ed.gov/fulltext/ED098406.pdf",
+          "words": "Pressure loss and coolant loss"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Not every coolant leak leaves a puddle under the car—coolant can leak internally inside the engine, or escape as vapour only when heat builds pressure in the system.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car cooling system: why engine coolant is so important",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care",
+          "words": "If there is no sign of coolant coming out of the engine, it could be leaking inside the engine."
+        },
+        {
+          "title": "A Device to Warn When Coolant is Low in a Car's Radiator",
+          "publisher": "University of California, Berkeley (W. Kahan)",
+          "url": "https://people.eecs.berkeley.edu/~wkahan/ProbeRad.pdf",
+          "words": "the high pressure can open the leak, through which hot coolant then escapes as a vapor noticeable, if at all, only by its smell."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "A faulty thermostat (the temperature-controlled valve between engine and radiator) can jam stuck closed, disrupting coolant circulation and causing the engine to overheat.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Why is my car heater not working?",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/breakdown-cover/advice/car-heater-issues",
+          "words": "they can end up stuck open or stuck closed, which can also create problems with the cooling system in your engine"
+        },
+        {
+          "title": "5 common car repair costs in New Zealand",
+          "publisher": "New Zealand Automobile Association (AA)",
+          "url": "https://www.aa.co.nz/cars/motoring-blog/five-common-repair-costs/",
+          "words": "Overheating is the most common cause of failure — often due to coolant loss, a blocked radiator, or a failed thermostat."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "If the water pump fails or the rubber drive belt that spins it becomes loose or breaks, coolant can no longer circulate properly and the engine overheats.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Section 2.14: Driving in Very Hot Weather",
+          "publisher": "Georgia Department of Driver Services",
+          "url": "https://dds.georgia.gov/section-214",
+          "words": "Loose belts will not turn the water pump and / or fan properly. This will result in overheating."
+        },
+        {
+          "title": "Why is my vehicle engine overheating?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/faq/cm_autoservicing_why-is-my-vehicle-engine-overheating",
+          "words": "water pump failure, leaks in the radiator or hoses, heater core failure, or on rare occasions the engines drive belt has failed."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "An electric cooling fan can stop working because of a blown fuse (an electrical safety link), a faulty relay (the switch sending power to the fan), a bad coolant temperature sensor, damaged wiring, or a failed fan motor.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Why isn't my radiator fan working?",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/breakdown-cover/advice/how-to-check-your-cars-cooling-fan",
+          "words": "Some of the most common causes of a faulty radiator fan include a blown fuse, a faulty temperature sensor or a defective fan relay."
+        },
+        {
+          "title": "2021 CX-5 Owner's Manual: Overheating",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2021/cx-5/contents/08050100.html",
+          "words": "If the cooling fan does not operate while the engine is running, the engine temperature will increase."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "A dead cooling fan or weak cooling system often shows up first in slow or stopped traffic: driving at speed forces air naturally across the radiator, but when the car slows or stops, that natural airflow disappears.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Why isn't my radiator fan working?",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/breakdown-cover/advice/how-to-check-your-cars-cooling-fan",
+          "words": "Your car's temperature gauge is reading much higher than usual, especially when stuck in traffic"
+        },
+        {
+          "title": "The Theoretical and Experimental Investigation of the Heat Transfer Process of an Automobile Radiator",
+          "publisher": "Lamar University (ASEE 2012)",
+          "url": "https://www.lamar.edu/engineering/_files/documents/mechanical/dr.-fan-publications/2012/No%2031%202012%20ASEE%20Radiator%20Final.pdf",
+          "words": "Cool air is then forced across the radiator’s core, by a fan and by using air produced by the motion of the vehicle"
+        },
+        {
+          "title": "Car cooling system: why engine coolant is so important",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care",
+          "words": "The cooling fan provides air flow through the radiator when the car is not moving, such as when you’re stuck in traffic."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Climbing a long or steep hill, carrying heavy passengers and luggage, towing a trailer, or driving in hot weather adds extra engine load and heat stress, pushing coolant temperatures higher and exposing minor leaks or worn cooling parts.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2024 CX-50 Owner's Manual: Climate Control System",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2024/cx-50/contents/06010303.html",
+          "words": "If the air conditioner is used while driving up long hills or in heavy traffic, monitor the high engine coolant temperature warning indication"
+        },
+        {
+          "title": "Owner's Manual: Driving With a Trailer",
+          "publisher": "Hyundai Motor Company",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/LX3/2026/en_US/topic_gjk_czj_x5b.html",
+          "words": "When towing a trailer on steep grades (in excess of 6 %) pay close attention to the engine coolant temperature gauge"
+        },
+        {
+          "title": "What to do if your engine overheats",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/driving-tips/what-to-do-if-youre-engine-overheats",
+          "words": "In hot weather, additional heat stress is put on the engine cooling system in your car."
+        },
+        {
+          "title": "Tips from an NRMA patrol: How to keep your car cool this summer",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/tips-from-a-patrol-car-cool-in-summer",
+          "words": "On holidays, you load up the car with people, luggage and possibly a trailer, which puts additional strain on the engine."
+        },
+        {
+          "title": "The common summer problems leaving motorists stranded",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/about-us/newsroom/common-summer-problems-leaving-motorists-stranded",
+          "words": "high temperatures, long journeys, heavy holiday loads and slow-moving traffic putting extra strain on cooling systems"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "As soon as you notice signs of overheating, Australian motoring clubs advise pulling over somewhere safe away from traffic, switching on your hazard lights (the flashing warning indicators on all corners), and switching off the engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if your engine overheats",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/driving-tips/what-to-do-if-youre-engine-overheats",
+          "words": "pull over in a safe place as soon as any signs of overheating are noted and switch off the engine."
+        },
+        {
+          "title": "What to do if your car is overheating",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-to-do-if-car-overheats",
+          "words": "As soon as you’re aware that the car may be overheating, stop somewhere safe, if possible away from traffic and other road hazards."
+        },
+        {
+          "title": "How to maintain your car during hot weather",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tips-for-driving-in-extreme-heat.html",
+          "words": "pull over into the emergency lane and turn on your hazard lights."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "If your car breaks down on a highway or motorway, official Australian road safety advice is to exit away from traffic via the passenger side and wait well away from traffic if safe, or stay inside with seatbelts fastened if exiting is unsafe—and never attempt repairs beside traffic.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Breakdown safety on motorways and freeways",
+          "publisher": "Queensland Government",
+          "url": "https://www.qld.gov.au/transport/vehicle-safety/crashes-and-breakdowns/breakdown-safety",
+          "words": "the driver and any passengers should exit through the passenger side of the vehicle to keep away from the traffic."
+        },
+        {
+          "title": "How to stay safe while waiting for NRMA Roadside Assistance",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/staying-safe-during-a-car-breakdown",
+          "words": "If you feel safest in the car, stay inside with the seatbelt fastened and call for roadside assistance."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Never remove a radiator cap or coolant reservoir cap while the engine is hot: the cooling system stays under high pressure and can spray boiling coolant and steam with enough force to cause severe scalds (burns caused by hot liquid or steam).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Safety Alert SA06-03: Severe Scald From Radiator Cap Removal",
+          "publisher": "NSW Department of Primary Industries (Resources Regulator)",
+          "url": "https://www.resources.nsw.gov.au/sites/default/files/documents/safety-alert-06-03-radiator-scald.pdf",
+          "words": "The depressurised radiator caused the coolant to boil violently and erupt through the outlet of the radiator top tank, causing severe burns"
+        },
+        {
+          "title": "Federal Motor Vehicle Safety Standards; Radiator and Coolant Reservoir Caps (Proposed Rule, 2001)",
+          "publisher": "US National Highway Traffic Safety Administration (Federal Register)",
+          "url": "https://www.federalregister.gov/documents/2001/06/01/01-13800/federal-motor-vehicle-safety-standards-radiator-and-coolant-reservoir-caps-venting-of-motor-vehicle",
+          "words": "A person close to the radiator may be sprayed with the hot fluid or steam that is ejected, and be scalded, possibly severely."
+        },
+        {
+          "title": "Section 2.14: Driving in Very Hot Weather",
+          "publisher": "Georgia Department of Driver Services",
+          "url": "https://dds.georgia.gov/section-214",
+          "words": "Never remove the radiator cap or any part of the pressurized system until the system has cooled."
+        },
+        {
+          "title": "2021 CX-5 Owner's Manual: Overheating",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2021/cx-5/contents/08050100.html",
+          "words": "When the engine and radiator are hot, scalding coolant and steam may shoot out under pressure and cause serious injury."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Opening a hot radiator cap causes an eruption because a liquid's boiling point depends on pressure: pressure keeps very hot coolant liquid inside the sealed system, so sudden depressurisation (releasing that pressure) makes it boil violently into steam and spray out.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "6.2: Boiling Point",
+          "publisher": "Chemistry LibreTexts",
+          "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/06%3A_Miscellaneous_Techniques/6.02%3A_Boiling_Point",
+          "words": "Boiling points are very sensitive to changes in applied pressure"
+        },
+        {
+          "title": "Safety Alert SA06-03: Severe Scald From Radiator Cap Removal",
+          "publisher": "NSW Department of Primary Industries (Resources Regulator)",
+          "url": "https://www.resources.nsw.gov.au/sites/default/files/documents/safety-alert-06-03-radiator-scald.pdf",
+          "words": "The depressurised radiator caused the coolant to boil violently and erupt through the outlet of the radiator top tank"
+        },
+        {
+          "title": "Car cooling system: why engine coolant is so important",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/engine-cooling-system-care",
+          "words": "A pressurised radiator cap raises the boiling point of the coolant, which is why you should never remove the radiator cap on a hot engine."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Do not open the bonnet while steam is escaping—escaping steam can seriously burn you—and keep hands and clothing clear of the engine cooling fan, which can keep spinning even after the ignition is switched off.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2021 CX-5 Owner's Manual: Overheating",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2021/cx-5/contents/08050100.html",
+          "words": "Steam from an overheated engine is dangerous. The escaping steam could seriously burn you."
+        },
+        {
+          "title": "How to stay safe while waiting for NRMA Roadside Assistance",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/staying-safe-during-a-car-breakdown",
+          "words": "it is safest to turn the engine off and keep the car bonnet closed until professional help arrives."
+        },
+        {
+          "title": "What to do if your car is overheating",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-to-do-if-car-overheats",
+          "words": "Don’t open the bonnet or remove the radiator cap while you’re waiting for a patrol."
+        },
+        {
+          "title": "Owner's Manual: Coolant",
+          "publisher": "Hyundai Motor Company",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/CE1/2025/en_US/idd2ea9e34660.html",
+          "words": "The cooling fan may continue to operate even though the vehicle is turned off and can cause serious injury."
+        },
+        {
+          "title": "2016 CX-3 Owner's Manual: Overheating",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2016/cx3/contents/08050100.html",
+          "words": "The fan could continue running indefinitely even if the engine has stopped and the engine compartment temperature is high."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Letting an overheated engine cool completely can take more than an hour or several hours, partly because cooling system temperatures can actually rise after shutdown once coolant stops circulating through the radiator.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if your car is overheating",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-to-do-if-car-overheats",
+          "words": "Allow the engine to cool, which can take more than an hour."
+        },
+        {
+          "title": "What to do if your engine overheats",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/driving-tips/what-to-do-if-youre-engine-overheats",
+          "words": "let it cool fully. This could take several hours."
+        },
+        {
+          "title": "Safety Alert SA06-03: Severe Scald From Radiator Cap Removal",
+          "publisher": "NSW Department of Primary Industries (Resources Regulator)",
+          "url": "https://www.resources.nsw.gov.au/sites/default/files/documents/safety-alert-06-03-radiator-scald.pdf",
+          "words": "Cooling system temperatures can rise considerably when equipment is shut down as no coolant is being circulated through the radiator"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "If someone is scalded by steam or hot coolant, Australian health authorities advise immediately holding the burn under cool running water for 20 minutes—never apply ice or creams—and calling Triple Zero (000) for severe or deep burns or burns to the face, hands or airway.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Burns and scalds",
+          "publisher": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/accidents-and-injuries/burns-and-scalds",
+          "words": "put the burned area under cool, running water for at least 20 minutes."
+        },
+        {
+          "title": "Burns and scalds",
+          "publisher": "Better Health Channel (Victorian Government)",
+          "url": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/burns-and-scalds",
+          "words": "Hold the burn under cold running water for 20 minutes."
+        },
+        {
+          "title": "Kids Health Info: Burns and scalds – prevention and first aid",
+          "publisher": "The Royal Children's Hospital Melbourne",
+          "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Burns_and_Scalds/",
+          "words": "Hold the burned area under cool, running water as soon as possible for 20 minutes."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Beyond pulling over safely and waiting for the engine to cool, call roadside assistance or arrange a tow and take the car to a mechanic—just adding water will not fix the underlying cause of overheating.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if your engine overheats",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/driving-tips/what-to-do-if-youre-engine-overheats",
+          "words": "The cause of the overheat and any damage must be found and fixed. Just adding water won’t fix the problem."
+        },
+        {
+          "title": "How to deal with an overheating engine",
+          "publisher": "RAA (samotor)",
+          "url": "https://samove.raa.com.au/how-to-deal-with-an-overheating-engine/",
+          "words": "Get your car to a mechanic. They’ll be able to find out what’s wrong."
+        },
+        {
+          "title": "What to do if your car is overheating",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-to-do-if-car-overheats",
+          "words": "the overheating problem cannot be fixed at the roadside, your car will need to be towed to a service centre."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Solid metals grow larger when heated (thermal expansion), and when a heated metal engine part is bolted tightly in place so it cannot expand freely, strong internal forces called thermal stress build up and can damage it.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "University Physics Volume 2: 1.3 Thermal Expansion",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion",
+          "words": "This stress resulting from temperature changes is known as thermal stress. It can be quite large and can cause damage."
+        },
+        {
+          "title": "36.2: Thermal Expansion",
+          "publisher": "Physics LibreTexts (Fresno City College)",
+          "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/36%3A_Temperature_and_Kinetic_Theory_of_Gases/36.02%3A_Thermal_Expansion",
+          "words": "If an object is prevented from expanding, it pushes on whatever holds it."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Different metals expand at different rates when heated—aluminium expands roughly twice as much as iron or steel for the same temperature rise—so heating joined dissimilar metals, such as an alloy cylinder head on a cast-iron block, bends and stresses the joint.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "University Physics Volume 2: 1.3 Thermal Expansion",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion",
+          "words": "this strip bends to the right, because the metal on the left has expanded more than the metal on the right."
+        },
+        {
+          "title": "Thermal Expansion Coefficients",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "https://hyperphysics.gsu.edu/hbase/Tables/thexp.html",
+          "words": "Thermal Expansion Coefficients at 20 C"
+        },
+        {
+          "title": "36.2: Thermal Expansion",
+          "publisher": "Physics LibreTexts (Fresno City College)",
+          "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/36%3A_Temperature_and_Kinetic_Theory_of_Gases/36.02%3A_Thermal_Expansion",
+          "words": "Brass has the larger expansion coefficient, so when heated the brass side becomes longer than the steel side."
+        },
+        {
+          "title": "Tips from an NRMA patrol: How to keep your car cool this summer",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/tips-from-a-patrol-car-cool-in-summer",
+          "words": "You might have a cast iron block and an alloy head"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Extreme heat can bend or warp the cylinder head (the bolted-on metal top sealing the cylinders), ruining the flat mating surface needed to keep the engine sealed.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to maintain your car during hot weather",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/tips-for-driving-in-extreme-heat.html",
+          "words": "the engine temperature rises too high, it can lead to serious damage, such as a blown head gasket, warped cylinder heads"
+        },
+        {
+          "title": "How to tell if your head gasket has failed",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/car-care/advice/repairs/how-to-tell-head-gasket-has-failed",
+          "words": "If the cylinder head has warped but remains repairable, it may be removed, inspected and machined before a new gasket is fitted."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "The head gasket is a tight seal clamped between the engine block (the main body holding the cylinders) and the cylinder head; it seals the combustion chambers (where fuel burns) while keeping oil and coolant separate, and overheating is the most common reason it fails or blows.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to tell if your head gasket has failed",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/car-care/advice/repairs/how-to-tell-head-gasket-has-failed",
+          "words": "Its job is to seal the combustion chambers while keeping engine oil and coolant in their correct passages."
+        },
+        {
+          "title": "5 common car repair costs in New Zealand",
+          "publisher": "New Zealand Automobile Association (AA)",
+          "url": "https://www.aa.co.nz/cars/motoring-blog/five-common-repair-costs/",
+          "words": "The head gasket seals the gap between the cylinder head and engine block. Overheating is the most common cause of failure"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "When a head gasket blows, coolant can leak into the cylinders (producing persistent white exhaust smoke), mix into the engine oil (turning it into a milky residue that ruins lubrication), or let hot exhaust gas force coolant out of the cooling system and worsen overheating.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Head gasket guide",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/breakdown-cover/advice/head-gasket-guide",
+          "words": "evaporating coolant that’s leaked into the combustion chamber may cause visible white exhaust smoke."
+        },
+        {
+          "title": "How to tell if your head gasket has failed",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/car-care/advice/repairs/how-to-tell-head-gasket-has-failed",
+          "words": "A creamy or mayonnaise-like residue beneath the oil filler cap may indicate coolant contamination."
+        },
+        {
+          "title": "A Device to Warn When Coolant is Low in a Car's Radiator",
+          "publisher": "University of California, Berkeley (W. Kahan)",
+          "url": "https://people.eecs.berkeley.edu/~wkahan/ProbeRad.pdf",
+          "words": "Exhaust gas in the coolant accumulates in the cylinder head, driving coolant out through the radiator’s overflow valve"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Without proper cooling, extreme heat causes lubrication failure, ruins piston rings (the metal seals around each piston) and valves, and makes expanding metal parts lock up—a seized engine that can no longer turn.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Cooling System: Automotive Mechanics Instructional Program, Block VI",
+          "publisher": "University of Kentucky / Kentucky State Department of Education (ERIC ED098406)",
+          "url": "https://files.eric.ed.gov/fulltext/ED098406.pdf",
+          "words": "Moving parts would lock up from metal expansion if the cooling system failed."
+        },
+        {
+          "title": "Tips from an NRMA patrol: How to keep your car cool this summer",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/tips-from-a-patrol-car-cool-in-summer",
+          "words": "If a car overheats, it can do head gaskets, the rings can lose their tension because they get too hot."
+        },
+        {
+          "title": "Head gasket guide",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/breakdown-cover/advice/head-gasket-guide",
+          "words": "your motor oil and coolant leak into one another and stop lubricating properly."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Continuing to drive an overheating car—even for a very short distance—greatly increases engine damage and repair costs, and internal heat damage may not appear for days, weeks or months until the engine is taken apart.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if your engine overheats",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/driving-tips/what-to-do-if-youre-engine-overheats",
+          "words": "The extent of engine damage and repair costs can be greatly increased by continuing to drive, even for a very short distance."
+        },
+        {
+          "title": "2016 CX-5 Owner's Manual: High Engine Coolant Temperature Warning Light (Red)",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2016/cx5/contents/05020412.html",
+          "words": "Do not drive the vehicle with the high engine coolant temperature warning light illuminated. Otherwise, it could result in damage to the engine."
+        },
+        {
+          "title": "How to tell if your head gasket has failed",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/car-care/advice/repairs/how-to-tell-head-gasket-has-failed",
+          "words": "If the vehicle continues to be driven after serious overheating or head gasket failure, major engine damage can occur."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Fixing overheating damage is costly mainly because of the heavy workshop labour needed to strip down the engine—replacing a blown head gasket also means replacing bolts, oil, coolant and disturbed seals, machining (shaving flat) a warped cylinder head, or in severe cases rebuilding or replacing the entire engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Head gasket guide",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/breakdown-cover/advice/head-gasket-guide",
+          "words": "Head gaskets themselves are generally inexpensive, but the labour required to replace them is significant"
+        },
+        {
+          "title": "How to tell if your head gasket has failed",
+          "publisher": "The AA",
+          "url": "https://www.theaa.com/car-care/advice/repairs/how-to-tell-head-gasket-has-failed",
+          "words": "In severe cases, replacing or rebuilding the engine may be the only option."
+        },
+        {
+          "title": "What to do if your engine overheats",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/driving-tips/what-to-do-if-youre-engine-overheats",
+          "words": "the full extent of damage may not be clear until the engine is dismantled for inspection."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Several candidate official pages returned HTTP 403 or dropped connections when opened without anti-bot bypass and were omitted: DCCEEW National Pollutant Inventory ethylene glycol sheet (dcceew.gov.au, 403), Queensland RSHQ radiator scald alert (rshq.qld.gov.au, 403), SA Health CALHN adult burns guideline (calhn.sa.gov.au, 403), Australian Department of Infrastructure towing page (infrastructure.gov.au, 403), NRMA blog (nrma.com.au/blog, 403), RAC UK head gasket pages (rac.co.uk, 403), Ford Service Content, Toyota, Honda and Volvo manual pages (403), Animal Poisons Helpline (animalpoisons.com.au, remote end closed connection), US Navy NAVEDTRA PDF on media.defense.gov (403), and AAA overheating page (timed out).",
+    "Specific normal coolant operating temperature (100 °C or less during normal driving): confirmed on Mazda owner's manual pages, but left out as a number because no second independent non-Mazda openable page gave the same Celsius figure.",
+    "Specific pressurised coolant temperatures (118 to 129 °C) and pressure ratings (110 to 117 kPa / 15–17 psi): confirmed in the 2001 US NHTSA Federal Register notice (with 15 psi also in UC Berkeley and ERIC), but the metric temperature and pressure ranges were not double-sourced from a second openable page, so exact pressure and temperature figures were left out.",
+    "Exact lethal doses of ethylene glycol (120 mL for an adult man on MedlinePlus; >1 mL/kg on Austin Health; 3–4 teaspoons for dogs and 1–2 teaspoons for cats on MSD Veterinary Manual; 5 tablespoons for a medium dog on WSU): figures varied by body weight and source, so qualitative 'tiny amounts' wording was kept instead of single-sourced dose numbers.",
+    "Specific monetary repair cost figures (UK AA estimates of £500 to £1,000+ and NZ AA / Autosure 2023–2024 average of NZ$5,900 for head gaskets): omitted because they are non-Australian currency figures from single regional sources and vary widely by vehicle.",
+    "Warning against pouring cold water into a hot engine (thermal shock): confirmed on RACQ's overheating page, but omitted as a standalone fact because no second clean modern automotive source was opened to double-source it.",
+    "NRMA patrolman Terry Smith's comment that mixing different coolants can react and turn into a gel: confirmed on NRMA's summer patrol interview page, but omitted to keep Lesson 3 focused on the main causes of overheating and because no second source was opened for gel formation.",
+    "Temporary driving tricks (such as turning the cabin heater to full blast while driving), idling an overheated engine to inspect the fan under the bonnet, and all DIY coolant top-up, cap-venting or repair procedures (including head gasket sealers): omitted intentionally under the safety rules so no repair steps are given and every action beyond pulling over safely and waiting for the engine to cool ends at calling roadside assistance or taking the car to a mechanic."
+  ]
+}
