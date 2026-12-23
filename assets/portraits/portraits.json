@@ -36,6 +36,30 @@
     "traditional": false
   },
   {
+    "name": "Thomas Hobbes",
+    "file": "hobbes.webp",
+    "alt": "Indigo pen-and-ink portrait of Thomas Hobbes with a high balding brow, shoulder-length grey hair, moustache and small chin tuft in a broad white falling collar and dark buttoned doublet.",
+    "traditional": false
+  },
+  {
+    "name": "John Locke",
+    "file": "locke.webp",
+    "alt": "Indigo pen-and-ink portrait of John Locke with a lean gaunt face and shoulder-length wavy grey hair in an open-necked white shirt and draped dark scholar's robe.",
+    "traditional": false
+  },
+  {
+    "name": "René Descartes",
+    "file": "descartes.webp",
+    "alt": "Indigo pen-and-ink portrait of René Descartes with dark wavy shoulder-length hair, heavy-lidded eyes and a neat moustache in a wide white falling collar with a red-tasselled cord over a dark doublet.",
+    "traditional": false
+  },
+  {
+    "name": "David Hume",
+    "file": "hume.webp",
+    "alt": "Indigo pen-and-ink portrait of David Hume with a full genial face and powdered curled wig in a ruffled cravat and embroidered collarless eighteenth-century coat.",
+    "traditional": false
+  },
+  {
     "name": "Simone de Beauvoir",
     "file": "beauvoir.webp",
     "alt": "Indigo pen-and-ink portrait of Simone de Beauvoir in a coiled cloth hairband and herringbone jacket over an open-collared blouse.",
