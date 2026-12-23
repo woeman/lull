@@ -1,0 +1,985 @@
+{
+  "station": "brake-noises",
+  "wing": "car-problems",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "A squeal in the morning",
+      "idea": "A brief morning squeal can come from surface moisture while other squeals warn of worn pads, and a driver cannot tell safely by ear alone.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"]
+    },
+    {
+      "n": 2,
+      "title": "Foot to wheel",
+      "idea": "Pressing the brake pedal multiplies foot force through a sealed hydraulic system so pads or shoes grip spinning metal and turn motion into heat.",
+      "facts": ["F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20"]
+    },
+    {
+      "n": 3,
+      "title": "Grinding, shaking, pulling to one side, a soft pedal",
+      "idea": "Grinding, shuddering, pulling, a soft pedal or a lit warning light each point to a different brake fault that needs a qualified mechanic.",
+      "facts": ["F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28"]
+    },
+    {
+      "n": 4,
+      "title": "ABS and stopping distance",
+      "idea": "ABS keeps wheels from locking so you can still steer, while speed, wet roads and reaction time stretch how far a car travels before stopping.",
+      "facts": ["F29", "F30", "F31", "F32", "F33", "F34", "F35", "F36", "F37"]
+    },
+    {
+      "n": 5,
+      "title": "Hybrids and electric cars",
+      "idea": "Electric motors recover energy to slow hybrids and electric cars and cut pad wear, yet ordinary hydraulic brakes remain vital for hard stops and still need inspection.",
+      "facts": ["F38", "F39", "F40", "F41", "F42", "F43", "F44", "F45"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Brakes can sometimes squeak or squeal briefly when first used, particularly in the morning, after moisture builds up on the pads and discs and forms a thin layer of surface rust.",
+      "kind": "claim",
+      "who": "AAA Club Alliance and AAA Mountain West Group",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Most Common Reasons For Squeaky Brakes",
+          "publisher": "AAA Club Alliance",
+          "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/the-most-common-reasons-for-squeaky-brakes",
+          "words": "Occasionally, brakes can squeak or squeal when first used, especially if they've been exposed to any moisture. Thin layers of rust can form"
+        },
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "Noisy brakes can sometimes be benign, such as when moisture accumulates on brake pads and rotors, causing them to temporarily squeak, particularly in the morning."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Dirt, sand or other loose road debris can become trapped between the brake pads and discs and cause squeaking noises.",
+      "kind": "claim",
+      "who": "AAA Club Alliance",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Most Common Reasons For Squeaky Brakes",
+          "publisher": "AAA Club Alliance",
+          "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/the-most-common-reasons-for-squeaky-brakes",
+          "words": "If you've driven over dirt, road debris, sand, or other loose surfaces, particles can become stuck between your brake pads and rotors, leading to squeaks"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "Many brake pads have small built-in metal wear indicator tabs that cause squealing or squeaking when the pads wear thin.",
+      "kind": "fact",
+      "who": "RAC WA and AAA Mountain West Group",
+      "from": [],
+      "sources": [
+        {
+          "title": "7 signs of car trouble and how to spot them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/7-signs-of-car-trouble",
+          "words": "Some brake pads also have small metal tabs that cause squealing when the pads are nearly worn out"
+        },
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "But brake pads also have metallic wear indicators that will cause squeaking as the pads get thinner."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Squealing from the wheels when braking is commonly linked to worn brake pads or discs, or to another fault in the braking system.",
+      "kind": "fact",
+      "who": "NRMA and RAC WA",
+      "from": [],
+      "sources": [
+        {
+          "title": "What car noises mean",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/what-car-noises-mean",
+          "words": "If the squealing comes from the wheels when you use the brakes, it could mean you have worn-out brake pads or another brake system problem."
+        },
+        {
+          "title": "Why are my brake pads making a squeaking or grinding noise",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/faq/cm_autoservicing_why-are-my-brake-pads-making-a-squeaking-or-grinding-noise",
+          "words": "The most common reason for noisy brakes is due to worn out brake pads or discs/rotors."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Worn, thin brake pads create less friction, reducing braking power, increasing stopping distance and making a vehicle dangerous to drive.",
+      "kind": "fact",
+      "who": "RAC WA and AAA Mountain West Group",
+      "from": [],
+      "sources": [
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "Worn, thin brake pads create less friction, meaning they will take longer to stop your car. Braking power is reduced"
+        },
+        {
+          "title": "Why are my brake pads making a squeaking or grinding noise",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/faq/cm_autoservicing_why-are-my-brake-pads-making-a-squeaking-or-grinding-noise",
+          "words": "Worn out brakes will affect your vehicle's ability to slow down and can be dangerous to drive."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Drivers should not guess whether a brake noise is serious: any odd brake noise, unusual brake feel or uncertainty about a car sound should be checked promptly by a qualified mechanic.",
+      "kind": "fact",
+      "who": "RACV and NRMA",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if your brakes fail: automatic, manual and EV guide",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html",
+          "words": "If you ever hear odd noises or feel unusual sensations when using your brakes, immediately take your vehicle to a qualified mechanic."
+        },
+        {
+          "title": "What car noises mean",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/what-car-noises-mean",
+          "words": "If you're not sure whether your car's sound is the result of a serious problem, stay safe by asking a reputable mechanic"
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "A registered vehicle must be kept safe and roadworthy as required by law, and driving with faulty brakes is both dangerous and illegal.",
+      "kind": "fact",
+      "who": "NSW Government and RAC WA",
+      "from": [],
+      "sources": [
+        {
+          "title": "Roadworthiness",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/roadworthiness",
+          "words": "To be registered, your vehicle must be suitable for safe use (roadworthy) and meet the standards required by law."
+        },
+        {
+          "title": "7 signs of car trouble and how to spot them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/7-signs-of-car-trouble",
+          "words": "Remember, driving with faulty brakes is illegal, dangerous, and could lead to further mechanical damage."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "If the footbrake fails while driving, road authorities advise pumping the brake pedal quickly several times to try to build any remaining hydraulic pressure.",
+      "kind": "fact",
+      "who": "South Australia Department for Infrastructure and Transport and NZ Transport Agency Waka Kotahi",
+      "from": [],
+      "sources": [
+        {
+          "title": "On The Right Track: Brake failure",
+          "publisher": "South Australia Department for Infrastructure and Transport",
+          "url": "https://dit.sa.gov.au/ontherighttrack/driving_safely/be_ready_for_emergencies/footbrake_failure",
+          "words": "Pump the pedal several times to see if you can raise enough pressure in the brakes' hydraulic system"
+        },
+        {
+          "title": "Tips for handling driving emergencies",
+          "publisher": "NZ Transport Agency Waka Kotahi",
+          "url": "https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/hazards-and-emergencies/tips-for-handling-driving-emergencies",
+          "words": "pump the brakes hard and quickly to make use of any capacity still left in the hydraulic brake system"
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "If pumping the pedal does not restore braking, road authorities advise applying the handbrake gradually, because sudden pressure can lock the rear wheels and cause a skid.",
+      "kind": "fact",
+      "who": "South Australia Department for Infrastructure and Transport and NZ Transport Agency Waka Kotahi",
+      "from": [],
+      "sources": [
+        {
+          "title": "On The Right Track: Brake failure",
+          "publisher": "South Australia Department for Infrastructure and Transport",
+          "url": "https://dit.sa.gov.au/ontherighttrack/driving_safely/be_ready_for_emergencies/footbrake_failure",
+          "words": "If this doesn't help, put the handbrake on, increasing the pressure gradually. Sudden pressure can lock the back wheels and cause a skid."
+        },
+        {
+          "title": "Tips for handling driving emergencies",
+          "publisher": "NZ Transport Agency Waka Kotahi",
+          "url": "https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/hazards-and-emergencies/tips-for-handling-driving-emergencies",
+          "words": "gradually pull up on the handbrake – don't pull too hard or you may cause the rear wheels to lock"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "During brake failure, shifting to a lower gear helps slow the car; once stopped, do not keep driving even if the brakes seem to return, and arrange a tow to a mechanic.",
+      "kind": "fact",
+      "who": "South Australia Department for Infrastructure and Transport, NZ Transport Agency Waka Kotahi and RACV",
+      "from": [],
+      "sources": [
+        {
+          "title": "On The Right Track: Brake failure",
+          "publisher": "South Australia Department for Infrastructure and Transport",
+          "url": "https://dit.sa.gov.au/ontherighttrack/driving_safely/be_ready_for_emergencies/footbrake_failure",
+          "words": "Change to a lower gear. Don't continue to drive if your brakes have failed. Arrange for your car to be towed to a mechanic"
+        },
+        {
+          "title": "Tips for handling driving emergencies",
+          "publisher": "NZ Transport Agency Waka Kotahi",
+          "url": "https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/hazards-and-emergencies/tips-for-handling-driving-emergencies",
+          "words": "change to a lower gear – automatic vehicles included – to help slow the vehicle down"
+        },
+        {
+          "title": "What to do if your brakes fail: automatic, manual and EV guide",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html",
+          "words": "Do not attempt to continue driving, even if the brakes appear to work again."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Modern cars use hydraulic braking systems in which pressing the brake pedal pushes pistons in a master cylinder and sends fluid pressure through tubing to the wheels.",
+      "kind": "fact",
+      "who": "OpenStax University Physics and Encyclopaedia Britannica",
+      "from": [],
+      "sources": [
+        {
+          "title": "University Physics Volume 1: 14.3 Pascal's Principle and Hydraulics",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics",
+          "words": "The driver pushes the brake pedal, exerting a force that is increased by the simple lever and again by the hydraulic system."
+        },
+        {
+          "title": "Automobile: Brakes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Brakes",
+          "words": "Mechanical brakes were replaced by hydraulic systems, in which the brake pedal is connected to pistons in master cylinders and thence by steel tubing"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "A hydraulic braking system can multiply the driver's foot force by applying fluid pressure across a larger piston area at the wheels.",
+      "kind": "fact",
+      "who": "OpenStax University Physics",
+      "from": [],
+      "sources": [
+        {
+          "title": "University Physics Volume 1: 14.3 Pascal's Principle and Hydraulics",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics",
+          "words": "Hydraulic systems can increase or decrease the force applied to them. To make the force larger, the pressure is applied to a larger area."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Power-assisted brakes use a vacuum brake booster in which air pressure pushing against a vacuum moves a piston to assist the driver's foot on the pedal.",
+      "kind": "fact",
+      "who": "Encyclopaedia Britannica",
+      "from": [],
+      "sources": [
+        {
+          "title": "Automobile: Brakes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Brakes",
+          "words": "The pressure exerted by this air against the vacuum pushes a piston, thus assisting the pressure exerted by the driver on the pedal."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "In disc brakes, hydraulic pistons squeeze a caliper that presses brake pads against a spinning metal disc (also called a rotor) to slow the wheel by friction.",
+      "kind": "fact",
+      "who": "Encyclopaedia Britannica and AAA Mountain West Group",
+      "from": [],
+      "sources": [
+        {
+          "title": "Automobile: Brakes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Brakes",
+          "words": "hydraulic pistons squeeze the caliper, pressing the brake pads (shoe and lining assemblies) against the spinning disc (rotor)"
+        },
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "With disk brakes, pads compress on a spinning rotor on the wheel, while brake shoes create similar friction stopping with drum brakes."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "In drum brakes, hydraulic pistons push curved brake shoes outward against the inside surface of a spinning metal brake drum attached to the wheel.",
+      "kind": "fact",
+      "who": "Encyclopaedia Britannica",
+      "from": [],
+      "sources": [
+        {
+          "title": "Automobile: Brakes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Brakes",
+          "words": "As these pistons move outward, they push the brake shoes against the inner surface of the brake drum attached to the wheel."
+        },
+        {
+          "title": "Brake",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/brake",
+          "words": "The friction elements for drum brakes may be bands or shoes (blocks with one concave surface); for disk brakes they are pads or rings."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Friction brakes stop a moving car by turning its kinetic energy into heat between the rotating disc or drum and the stationary pads or shoes.",
+      "kind": "fact",
+      "who": "Encyclopaedia Britannica and NRMA",
+      "from": [],
+      "sources": [
+        {
+          "title": "Brake",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/brake",
+          "words": "they dissipate kinetic energy in the form of heat generated by mechanical friction between a rotating metallic drum or disk and a stationary friction element"
+        },
+        {
+          "title": "Regenerative braking: how it makes EVs more efficient",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/regenerative-braking",
+          "words": "This turns the kinetic energy of the moving vehicle into heat (and a lot of brake dust!)."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Sustained braking, such as on a long downhill drive, can overheat brakes and cause brake fade, where the brakes lose stopping effectiveness.",
+      "kind": "fact",
+      "who": "Encyclopaedia Britannica and RACV",
+      "from": [],
+      "sources": [
+        {
+          "title": "Automobile: Brakes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Brakes",
+          "words": "Overheating of the brake drums and shoes causes the brakes to fade and lose their effectiveness"
+        },
+        {
+          "title": "What to do if your brakes fail: automatic, manual and EV guide",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html",
+          "words": "overheated brakes after prolonged downhill driving (known as brake fade)"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Because brake discs spin in the open airstream, they shed heat rapidly and resist heat-induced brake fade far better than enclosed drum brakes.",
+      "kind": "fact",
+      "who": "Encyclopaedia Britannica",
+      "from": [],
+      "sources": [
+        {
+          "title": "Automobile: Brakes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Brakes",
+          "words": "the ability of the discs to dissipate heat rapidly in the open airstream makes them practically immune to fading."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Most conventional brake fluids absorb moisture from the air over time, which lowers the fluid's boiling point and can corrode brake system components.",
+      "kind": "fact",
+      "who": "NRMA and RACQ",
+      "from": [],
+      "sources": [
+        {
+          "title": "Why you should have your brake fluid checked",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/understanding-brake-fluid",
+          "words": "Most brake fluids such as DOT 3 and DOT 4 are hygroscopic, meaning they will absorb moisture when exposed to air."
+        },
+        {
+          "title": "What is brake fluid?",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/what-is-brake-fluid",
+          "words": "Over time, brake fluid absorbs moisture from the atmosphere. This reduces its boiling point and corrodes brake system components."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "If heat from braking causes moisture-laden brake fluid to boil, compressible gas bubbles form in the lines and can cause sudden brake failure.",
+      "kind": "fact",
+      "who": "NRMA and RACQ",
+      "from": [],
+      "sources": [
+        {
+          "title": "Why you should have your brake fluid checked",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/understanding-brake-fluid",
+          "words": "When the fluid gets too hot, small air bubbles start to form as it begins to boil and because air is more compressible than fluid"
+        },
+        {
+          "title": "What is brake fluid?",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/what-is-brake-fluid",
+          "words": "Heat generated by the brakes can cause water-logged fluid to boil, resulting in sudden and unexpected brake failure"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "A grinding noise when braking can mean the brake pads have worn all the way down so the metal pad backing is scraping directly on the metal brake discs.",
+      "kind": "fact",
+      "who": "NRMA and AAA Mountain West Group",
+      "from": [],
+      "sources": [
+        {
+          "title": "What car noises mean",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/what-car-noises-mean",
+          "words": "Grinding when you use the brakes can suggest worn-out brake pads – the metal backing of the pads is grinding on the brake disc rotors."
+        },
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "Grinding noises likely mean your brake pads are completely worn out, allowing the metal backing of the brake pads to scrape against the metal rotors."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Vibration, wobbling or pulsing through the brake pedal or steering wheel during ordinary braking can point to unevenly worn or warped brake discs.",
+      "kind": "fact",
+      "who": "RAC WA and AAA Automotive",
+      "from": [],
+      "sources": [
+        {
+          "title": "7 signs of car trouble and how to spot them",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/7-signs-of-car-trouble",
+          "words": "Vibrations during braking could also be due to an unevenly worn brake rotor."
+        },
+        {
+          "title": "13 Common Car Problems Explained",
+          "publisher": "AAA Automotive",
+          "url": "https://www.aaa.com/autorepair/articles/13-common-car-problems-explained",
+          "words": "Pulsating or vibrating feeling in the brake pedal or steering wheel when braking: This can indicate warped brake rotors."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "A car pulling to one side while braking can indicate a brake caliper problem or uneven brake wear causing one side to brake harder than the other.",
+      "kind": "claim",
+      "who": "AAA Automotive and AAA Mountain West Group",
+      "from": [],
+      "sources": [
+        {
+          "title": "13 Common Car Problems Explained",
+          "publisher": "AAA Automotive",
+          "url": "https://www.aaa.com/autorepair/articles/13-common-car-problems-explained",
+          "words": "Pulling to one side when braking: This may indicate a problem with a brake caliper or uneven brake wear."
+        },
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "problems that cause the brakes on one side of your car to work more strongly than the other."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "A soft or spongy brake pedal can signal air in the brake lines or a brake fluid leak in the hydraulic system.",
+      "kind": "fact",
+      "who": "NRMA and AAA Automotive",
+      "from": [],
+      "sources": [
+        {
+          "title": "Essential car checks before a road trip",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-checks-before-road-trip",
+          "words": "A spongy brake pedal can indicate a problem with the braking system, including a possible brake fluid leak."
+        },
+        {
+          "title": "13 Common Car Problems Explained",
+          "publisher": "AAA Automotive",
+          "url": "https://www.aaa.com/autorepair/articles/13-common-car-problems-explained",
+          "words": "This could indicate air in the brake lines or a leak in the hydraulic system."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "A brake pedal that sinks to the floor when pressed is a clear sign that the brakes are weak or failing.",
+      "kind": "fact",
+      "who": "South Australia Department for Infrastructure and Transport and AAA Mountain West Group",
+      "from": [],
+      "sources": [
+        {
+          "title": "On The Right Track: Brake failure",
+          "publisher": "South Australia Department for Infrastructure and Transport",
+          "url": "https://dit.sa.gov.au/ontherighttrack/driving_safely/be_ready_for_emergencies/footbrake_failure",
+          "words": "You know your brakes are failing if your pedal sinks to the floor when you brake."
+        },
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "If your brake pedal depresses further than usual—or, worse, goes right to the floor—it's a pretty good sign that your brakes are weak or failing."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "A burning or acrid smell when braking can indicate overheated brakes, which reduce braking effectiveness, or a stuck brake caliper.",
+      "kind": "claim",
+      "who": "AAA Automotive and AAA Mountain West Group",
+      "from": [],
+      "sources": [
+        {
+          "title": "13 Common Car Problems Explained",
+          "publisher": "AAA Automotive",
+          "url": "https://www.aaa.com/autorepair/articles/13-common-car-problems-explained",
+          "words": "Burning smell: This could indicate overheated brakes, which can reduce their effectiveness."
+        },
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "can cause an acrid smell, but so can issues such as a frozen brake caliper."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "A dashboard brake warning light can mean the handbrake is engaged, but if it stays on after releasing the handbrake it can signal a braking system fault and must be checked immediately.",
+      "kind": "fact",
+      "who": "RACV and AAA Mountain West Group",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If the light remains on after releasing the handbrake, have the braking system checked immediately - even if your brakes seem to be working fine."
+        },
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "the light can either mean a problem with the brakes has been detected or that your brakes are due for regular maintenance."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "If the brakes feel weak or unsafe, do not drive the car to a workshop; arrange roadside assistance or a tow to a qualified mechanic.",
+      "kind": "fact",
+      "who": "NRMA, AAA Mountain West Group and South Australia Department for Infrastructure and Transport",
+      "from": [],
+      "sources": [
+        {
+          "title": "Essential car checks before a road trip",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-checks-before-road-trip",
+          "words": "If the brakes feel unsafe, don't drive the vehicle to a workshop; arrange appropriate assistance."
+        },
+        {
+          "title": "Don't Wait Until Your Brakes Squeak to Get Them Checked",
+          "publisher": "AAA Mountain West Group (Via)",
+          "url": "https://mwg.aaa.com/via/car/brake-check-service-tips",
+          "words": "Don't drive a car with weak brakes: Contact AAA Roadside Assistance for a tow to your nearest certified service station."
+        },
+        {
+          "title": "On The Right Track: Brake failure",
+          "publisher": "South Australia Department for Infrastructure and Transport",
+          "url": "https://dit.sa.gov.au/ontherighttrack/driving_safely/be_ready_for_emergencies/footbrake_failure",
+          "words": "Don't continue to drive if your brakes have failed. Arrange for your car to be towed to a mechanic"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "An anti-lock braking system (ABS) controls braking force to stop the wheels from locking and reduce skidding so the driver can keep steering during hard braking.",
+      "kind": "fact",
+      "who": "South Australia THINK! Road Safety, NSW Government and AAA Hoosier",
+      "from": [],
+      "sources": [
+        {
+          "title": "Advanced Driver Assistance Systems (ADAS)",
+          "publisher": "South Australia THINK! Road Safety",
+          "url": "https://thinkroadsafety.sa.gov.au/staying-safe/safe-cars/adas",
+          "words": "ABS prevent a car's brakes from locking and reduce skidding in emergency situations. They help drivers avoid a crash when they need to brake suddenly."
+        },
+        {
+          "title": "Vehicle safety features",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/safety-features",
+          "words": "controls braking force to prevent your tyres from skidding"
+        },
+        {
+          "title": "Get A Grip - A Guide to Wet Weather Driving",
+          "publisher": "AAA Hoosier",
+          "url": "https://www.hoosier.aaa.com/insurance/get-grip-guide-wet-weather-driving",
+          "words": "Anti-lock braking systems (ABS) are designed to prevent wheels from locking and to retain steering control during panic braking."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "When ABS activates during heavy or slippery braking, it is normal to feel the brake pedal pulse or shudder rapidly under your foot.",
+      "kind": "fact",
+      "who": "NSW Government and AAA Oregon/Idaho",
+      "from": [],
+      "sources": [
+        {
+          "title": "Vehicle safety features",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/safety-features",
+          "words": "An ABS may cause the brake pedal to pulse or shudder when in use."
+        },
+        {
+          "title": "Re-train Your Brain for Snow, Ice, and Rain",
+          "publisher": "AAA Oregon/Idaho",
+          "url": "https://info.oregon.aaa.com/re-train-your-brain-for-snow-ice-and-rain/",
+          "words": "It's normal for anti-lock brakes to pulsate rapidly when the wheels start to lock."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "In an emergency stop with ABS, drivers should hold the brake pedal down firmly and steer rather than pumping the pedal, because pumping works against the system.",
+      "kind": "fact",
+      "who": "NZ Transport Agency Waka Kotahi and AAA Hoosier",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tips for handling driving emergencies",
+          "publisher": "NZ Transport Agency Waka Kotahi",
+          "url": "https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/hazards-and-emergencies/tips-for-handling-driving-emergencies",
+          "words": "If your vehicle has ABS brakes, never pump the brakes in an emergency. Keep the pedal pressed down hard and steer out of trouble."
+        },
+        {
+          "title": "Get A Grip - A Guide to Wet Weather Driving",
+          "publisher": "AAA Hoosier",
+          "url": "https://www.hoosier.aaa.com/insurance/get-grip-guide-wet-weather-driving",
+          "words": "Just hold the brake pedal down and steer. Pumping the pedal actually works against the system."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Autonomous emergency braking (AEB) warns of objects in a car's path and automatically brakes if the driver does not respond, and became mandatory for all new vehicle models on sale in Australia from March 2025 under the Australian Design Rules.",
+      "kind": "fact",
+      "who": "NSW Government, ANCAP and NRMA",
+      "from": [],
+      "sources": [
+        {
+          "title": "Vehicle safety features",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/safety-features",
+          "words": "AEB warns you of close objects in your vehicle's path. It automatically reduces the speed of your vehicle if you do not respond"
+        },
+        {
+          "title": "ANCAP welcomes mandatory autonomous emergency braking (AEB) technology from 2023",
+          "publisher": "ANCAP",
+          "url": "https://www.ancap.com.au/media-and-gallery/media-releases/dbf7f0",
+          "words": "AEB systems to be fitted on newly-introduced vehicle models from March 2023, and all models on sale in Australia from March 2025"
+        },
+        {
+          "title": "The cars with the worst ANCAP ratings",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/news/2025/cars-with-worst-ancap-ratings",
+          "words": "mandatory autonomous emergency braking (known as ADR 98/00) was introduced to the Australian Design Rules from March 2025."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Total stopping distance equals reaction distance plus braking distance, and distraction, fatigue, wet roads or worn tyres make stopping take further.",
+      "kind": "fact",
+      "who": "South Australia Department for Infrastructure and Transport, Western Australian Road Safety Commission and Transport for NSW",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Driver's Handbook: Speeding and Inappropriate Travel Speeds",
+          "publisher": "South Australia Department for Infrastructure and Transport (My Licence)",
+          "url": "https://mylicence.sa.gov.au/road-rules/the-drivers-handbook/speeding",
+          "words": "Total Stopping Distance = Reaction Distance + Braking Distance"
+        },
+        {
+          "title": "Safe Speeds",
+          "publisher": "Western Australian Government Road Safety Commission",
+          "url": "https://www.wa.gov.au/organisation/road-safety-commission/safe-speeds",
+          "words": "For example, a distracted or tired driver will take longer to react, and wet road conditions will make a car travel further when braking."
+        },
+        {
+          "title": "Speeding",
+          "publisher": "Transport for NSW",
+          "url": "https://www.transport.nsw.gov.au/roadsafety/topics-tips/speeding",
+          "words": "distraction, fatigue or dim lighting, as drivers take longer to react wet roads or worn tyres, which can lengthen braking distances."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "For an average family car travelling at 70 km/h on a dry road, Queensland and Western Australian road safety figures put reaction distance at 29 metres and braking distance at 27 metres (56 metres in total).",
+      "kind": "fact",
+      "who": "Queensland Government and Western Australian Road Safety Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Stopping distances on wet and dry roads",
+          "publisher": "Queensland Government",
+          "url": "https://www.qld.gov.au/transport/safety/road-safety/driving-safely/stopping-distances/graph",
+          "words": "60km/h 25m 20m 45m 70km/h 29m 27m 56m"
+        },
+        {
+          "title": "Safe Speeds",
+          "publisher": "Western Australian Government Road Safety Commission",
+          "url": "https://www.wa.gov.au/organisation/road-safety-commission/safe-speeds",
+          "words": "an average family car driving at 70km/h will travel 29+ metres before reacting and an additional 27+ meters before coming to a complete stop."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "On a wet road at 70 km/h, the same average family car needs an extra 13 metres to brake, increasing braking distance to 40 metres and total stopping distance to 69 metres.",
+      "kind": "fact",
+      "who": "Western Australian Road Safety Commission and Queensland Government",
+      "from": [],
+      "sources": [
+        {
+          "title": "Safe Speeds",
+          "publisher": "Western Australian Government Road Safety Commission",
+          "url": "https://www.wa.gov.au/organisation/road-safety-commission/safe-speeds",
+          "words": "On a wet road, the same car, at the same speed will travel an extra 13 metres."
+        },
+        {
+          "title": "Stopping distances on wet and dry roads",
+          "publisher": "Queensland Government",
+          "url": "https://www.qld.gov.au/transport/safety/road-safety/driving-safely/stopping-distances/graph",
+          "words": "60km/h 25m 29m 54m 70km/h 29m 40m 69m"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Braking distance increases much faster than speed: doubling a car's speed quadruples its braking distance on the same road surface.",
+      "kind": "fact",
+      "who": "South Australia Department for Infrastructure and Transport and Queensland Government",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Driver's Handbook: Speeding and Inappropriate Travel Speeds",
+          "publisher": "South Australia Department for Infrastructure and Transport (My Licence)",
+          "url": "https://mylicence.sa.gov.au/road-rules/the-drivers-handbook/speeding",
+          "words": "if your speed doubles, your braking distance will increase by four times (2 x 2)"
+        },
+        {
+          "title": "Stopping distances on wet and dry roads",
+          "publisher": "Queensland Government",
+          "url": "https://www.qld.gov.au/transport/safety/road-safety/driving-safely/stopping-distances/graph",
+          "words": "40km/h 17m 9m 26m 50km/h 21m 14m 35m 60km/h 25m 20m 45m 70km/h 29m 27m 56m 80km/h 33m 36m 69m"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "In those 70 km/h figures for an average family car, reaction distance (29 metres) is just over half of the 56-metre dry stopping distance, while a wet road adds 13 metres and extends braking distance from 27 metres to 40 metres — nearly half as far again.",
+      "kind": "worked",
+      "who": "Calculated from Queensland Government and Western Australian Road Safety Commission figures",
+      "from": ["F34", "F35"],
+      "sources": []
+    },
+    {
+      "id": "F38",
+      "says": "In hybrids and electric cars, regenerative braking runs the electric motor in reverse as a generator so the spinning wheels turn the motor, slowing the car and sending electricity back to the battery.",
+      "kind": "fact",
+      "who": "Transport for NSW and US Department of Energy",
+      "from": [],
+      "sources": [
+        {
+          "title": "Battery Electric Vehicles (BEVs)",
+          "publisher": "Transport for NSW",
+          "url": "https://www.transport.nsw.gov.au/operations/freight-hub/towards-net-zero-emissions-freight-policy/knowledge-hub/battery-electric",
+          "words": "Regenerative braking partially recovers a vehicle's kinetic energy during deceleration by using the electric motor in reverse, turning it into a generator to produce electricity"
+        },
+        {
+          "title": "Full Hybrid: Braking",
+          "publisher": "US Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/fueleconomy/animations/hybrids/fullhybrid/fullhybridbraking.html",
+          "words": "the rotating wheels turn the motor and create electricity. Using energy from the wheels to turn the motor slows the vehicle down."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Because regenerative braking relies less on friction for routine slowing, brake pads in hybrids and electric vehicles typically wear much more slowly than in petrol or diesel cars.",
+      "kind": "fact",
+      "who": "Transport for NSW, RAC WA and NRMA",
+      "from": [],
+      "sources": [
+        {
+          "title": "Battery Electric Vehicles (BEVs)",
+          "publisher": "Transport for NSW",
+          "url": "https://www.transport.nsw.gov.au/operations/freight-hub/towards-net-zero-emissions-freight-policy/knowledge-hub/battery-electric",
+          "words": "Regenerative braking also reduces wear on brakes."
+        },
+        {
+          "title": "Common myths and misconceptions about electric cars",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/electric-car-questions",
+          "words": "often using the electric motor to slow the car rather than the brake pads – they typically wear a lot slower"
+        },
+        {
+          "title": "Regenerative braking: how it makes EVs more efficient",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/regenerative-braking",
+          "words": "regenerative braking reduces the reliance on friction, thereby minimizing the wear on brake pads and increasing their lifespan."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Regenerative braking delivers its main efficiency gains in stop-start city and suburban driving rather than steady highway cruising.",
+      "kind": "fact",
+      "who": "Clemson University Vehicular Electronics Laboratory and RAC WA",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regenerative Braking",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/regenerative_braking.html",
+          "words": "significantly improve the fuel economy of vehicles that are driven primarily in city traffic."
+        },
+        {
+          "title": "Common myths and misconceptions about electric cars",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/electric-car-questions",
+          "words": "Most EVs do their best work in the suburbs, where they can utilise regenerative braking"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Regenerative braking is not a replacement for a vehicle's primary braking system, and a control module applies the traditional friction brakes whenever the motor cannot slow the car fast enough.",
+      "kind": "fact",
+      "who": "Clemson University Vehicular Electronics Laboratory and RACV",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regenerative Braking",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/regenerative_braking.html",
+          "words": "In the event that the motor-generator cannot slow the vehicle fast enough, a torque coordinator module will apply traditional friction brakes"
+        },
+        {
+          "title": "What to do if your brakes fail: automatic, manual and EV guide",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html",
+          "words": "However, regenerative braking is not a replacement for your primary braking system."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Regenerative braking loses stopping power and efficiency at lower vehicle speeds.",
+      "kind": "fact",
+      "who": "Clemson University Vehicular Electronics Laboratory",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regenerative Braking",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/regenerative_braking.html",
+          "words": "Regenerative brakes also lose their stopping power and efficiency at lower speeds."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "In some electric cars, the strength of regenerative braking decreases when the battery is cold or close to full.",
+      "kind": "claim",
+      "who": "NRMA",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regenerative braking: how it makes EVs more efficient",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/regenerative-braking",
+          "words": "For example, if the battery is cold or close to full, the level of regenerative braking is decreased."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "Even in electric vehicles with strong regenerative braking or one-pedal driving, traditional friction brakes are still fitted and drivers must remain ready to press the brake pedal at all times, including in emergencies.",
+      "kind": "fact",
+      "who": "NRMA and RACV",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regenerative braking: how it makes EVs more efficient",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/regenerative-braking",
+          "words": "This is why EVs still have traditional brakes, and drivers must be ready to use the traditional brakes at all times."
+        },
+        {
+          "title": "What is one-pedal driving and how EVs use regenerative braking",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/what-is-one-pedal-driving-explained.html",
+          "words": "In some situations – like an emergency stop – you'll still want to hit the brakes."
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "Because electric vehicles use their friction brakes less often, metal brake components can develop corrosion from lack of regular use, so the brakes still need regular inspection.",
+      "kind": "fact",
+      "who": "RACV and RAC WA",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do if your brakes fail: automatic, manual and EV guide",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html",
+          "words": "While this can reduce brake wear, it also means brake components can develop corrosion if they're not inspected and used regularly."
+        },
+        {
+          "title": "EVs more durable at high mileages, says new research",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/evs-more-durable-at-high-mileages-says-new-research",
+          "words": "This was put down to a lack of regular use causing corrosion on brake components"
+        },
+        {
+          "title": "Common myths and misconceptions about electric cars",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/electric-car-questions",
+          "words": "Brakes also need to be checked, although because EVs utilise regenerative braking"
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact current clauses of Australian Design Rule 31 (Brake Systems for Passenger Cars): the federal ADR summary page on infrastructure.gov.au truncated before the ADR 31 section, and the archival 1977 PDF could not be cited as today's active rule.",
+    "Brake pad lifespans in kilometres and typical brake-fluid change intervals (such as every two years): figures vary widely by vehicle and driving style and appeared as single-club estimates rather than two independent official sources.",
+    "Warning not to turn off the vehicle before stopping during brake failure because power steering turns off: stated by RACV, but not confirmed in a second opened official road authority source.",
+    "Exact percentage of extra driving range gained from regenerative braking in electric vehicles: varies by model and driving conditions and was not confirmed across two independent sources.",
+    "Stopping distance numbers at speeds other than 70 km/h (such as 30 to 60 km/h from Transport for NSW): different Australian state road authorities use different reaction-time and surface assumptions (for example, Transport for NSW lists 56 metres at 60 km/h whereas Queensland lists 45 metres dry and 54 metres wet), so only the 70 km/h dry and wet figures confirmed across both Queensland and Western Australia were included."
+  ]
+}
