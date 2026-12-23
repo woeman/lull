@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, keepFactClaim, lastWeekApprovalMissing, quickReadWords, weekdayClash,
+  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -274,7 +274,7 @@ await withRoot(async root => {
 
 await withRoot(async root => {
   const broken = { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }, ...shortReply(['politics', 'tech', 'insurance']).stories] };
-  const script = [pickReply(), broken, broken];
+  const script = [pickReply(), broken, broken, broken];
   script.push({ claims: [] });
   for (const id of ['politics', 'tech', 'insurance']) script.push(longDraft(), longDraft(), { claims: [] });
   for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
@@ -337,6 +337,7 @@ await withRoot(async root => {
     watch: { text: 'A vote is coming.', date: '2026-12-24' }
   };
   check(checkDay(day, { catalog: CATALOG, files: new Set(['markets.webp']) }).some(e => e.includes('watch item needs a source')), 'a watch item with no source fails');
+  check(checkDay({ ...day, watch: { text: 'A vote is coming.', date: '2026-12-24', source: 'ABC News Australia', link: 'https://www.abc.net.au/news/wrong' } }, { catalog: CATALOG, files: new Set(['markets.webp']) }).some(e => e.includes('watch link')), 'a watch link that is not one of today\'s sources fails');
 }
 
 {
@@ -364,6 +365,18 @@ await withRoot(async root => {
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(first.status === 'saved' && result.status === 'saved' && saved.stories[0].title === before.stories[0].title && saved.stories.every(story => story.long && story.frameworks), 'a finished day keeps its saved stories');
   check(called <= 1, 'a finished day may still ask for a missing watch line');
+});
+
+await withRoot(async root => {
+  await run(root, dayScript());
+  const path = join(root, 'data/daily', DATE + '.json');
+  const day = JSON.parse(await readFile(path, 'utf8'));
+  day.stories[0].frameworks.signal.positions.Transmission = [para('In Canberra the radio network still names 12 homes.')];
+  await writeFile(path, JSON.stringify(day));
+  const script = [lensReply('markets'), { claims: [] }, { text: '', date: '', source: '', link: '' }];
+  await run(root, script);
+  const saved = JSON.parse(await readFile(path, 'utf8'));
+  check(saved.stories[0].frameworks && !/radio/i.test(JSON.stringify(saved.stories[0].frameworks)), 'saved lenses that invent a radio network are dropped and written again');
 });
 
 {
@@ -511,12 +524,19 @@ await withRoot(async root => {
 
 check(!keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask who pays.', problem: 'Karl Marx is not mentioned in the source text.' }, ARTICLE), 'a fact check that only rejects a lens opinion is ignored');
 check(keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask about 999 homes.', problem: '999 is not in the source.' }, ARTICLE), 'a lens paragraph with a figure the source does not contain still fails');
+check(keepFactClaim({ paragraph: 'Signal / Transmission: Rescue travelled through emergency radio networks.', problem: 'Emergency radio networks are not in the source.' }, ARTICLE), 'a lens claim about a news detail the source does not report is kept');
+check(lensNewsMissing('Rescue travelled through emergency radio networks.', ARTICLE), 'a lens that names a radio network the source does not report fails');
+check(!lensNewsMissing('Builders had already signed the first contracts in Canberra.', ARTICLE), 'a lens detail that is in the source passes');
 check(weekdayClash('Works paused on Tuesday 23 December 2026.'), 'a weekday that does not match the date fails');
 check(!weekdayClash('Works paused on Wednesday 23 December 2026.'), 'a weekday that matches the date passes');
 check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished on Wednesday.' }), source: sourceItem().source, link: sourceItem().link }, sourceItem()).some(e => e.includes('weekday that is not in the source')), 'a summary weekday missing from the source fails');
 check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished on Wednesday.' }), source: sourceItem().source, link: sourceItem().link }, { ...sourceItem(), text: sourceItem().text + ' Posted Wed 23 Dec 2026.' }).some(e => e.includes('weekday that is not in the source')), 'a posted Wed stamp does not support a Wednesday summary');
 check(lastWeekApprovalMissing('The minister granted final approval for 12 homes in December.', 'The minister gave the final go-ahead last week for 12 homes.'), 'a summary that dates a last-week approval as this month fails');
 check(!lastWeekApprovalMissing('The minister gave the final go-ahead last week for 12 homes.', 'The minister gave the final go-ahead last week for 12 homes.'), 'a summary that says last week passes');
+check(repairSummary('The commission released the list on Wednesday.', 'The commission released the list today.') === 'The commission released the list today.', 'a weekday missing from the source is repaired to today');
+check(repairSummary('The minister granted final approval today.', 'The minister gave the final go-ahead last week.').includes('last week'), 'a last-week approval is repaired to say last week');
+check(!watchLinkAllowed('https://www.abc.net.au/news/2026-12-23/wrong-link/1', [{ link: LINKS.insurance }]), 'a watch link that is not one of today\'s sources is refused');
+check(watchLinkAllowed(LINKS.insurance, [{ link: LINKS.insurance }]), 'a watch link from today\'s story is allowed');
 check(australianise('Builders specialize in Canberra homes.') === 'Builders specialise in Canberra homes.', 'specialize is rewritten to Australian spelling');
 check(choosePicture(CATALOG, 'politics.webp', { topic: 'politics', sad: false, usedToday: new Set(), usedRecently: new Set(), storyText: 'A calm harbour note about trade.', exists: () => true }).file === 'spare.webp', 'a picture whose theme is absent gives way to a picture whose theme is in the story');
 check(choosePicture(CATALOG, 'politics.webp', { topic: 'politics', sad: false, usedToday: new Set(), usedRecently: new Set(), storyText: 'A harbour note with no picture theme.', exists: () => true }).file === 'politics.webp', 'a picture whose theme is absent stays if no better picture fits');
@@ -613,7 +633,7 @@ await withRoot(async root => {
 
 await withRoot(async root => {
   const broken = { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }, ...shortReply(['politics', 'tech', 'insurance']).stories] };
-  const script = [pickReply(), broken, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { claims: [] }];
+  const script = [pickReply(), broken, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { claims: [] }];
   for (const id of ['politics', 'tech', 'insurance']) script.push(longDraft(), longDraft(), { claims: [] });
   for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
   script.push({ text: '', date: '', source: '', link: '' });

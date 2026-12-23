@@ -100,6 +100,30 @@ export function lastWeekApprovalMissing(text, source) {
   if (!/\b(approv\w*|go-ahead|sign-off|greenlight\w*)\b/i.test(text || '')) return false;
   return !/\blast week\b/i.test(text || '');
 }
+export function repairSummary(summary, source) {
+  let text = String(summary || '').replace(/\s+/g, ' ').trim();
+  for (const [full] of SOURCE_WEEKDAYS) {
+    const named = new RegExp('\\b' + full + '\\b', 'i');
+    if (named.test(text) && !named.test(source || '')) text = text.replace(new RegExp('\\s*\\b(?:on\\s+)?' + full + '\\b', 'ig'), '');
+  }
+  text = text.replace(/\s+,/g, ',').replace(/\s+\./g, '.').replace(/\s{2,}/g, ' ').trim();
+  if (lastWeekApprovalMissing(text, source)) {
+    if (/\b(today|yesterday|this week)\b/i.test(text)) text = text.replace(/\b(today|yesterday|this week)\b/ig, 'last week');
+    else text = text.replace(/[.!?]?$/, '') + ' last week.';
+  }
+  if (!WHEN.test(text) && !/\blast week\b/i.test(text)) {
+    if (/\btoday\b/i.test(source || '')) text = text.replace(/[.!?]?$/, '') + ' today.';
+    else if (/\blast week\b/i.test(source || '')) text = text.replace(/[.!?]?$/, '') + ' last week.';
+  }
+  return text.replace(/\s{2,}/g, ' ').trim();
+}
+const WATCH_LINKS = new Set([
+  'https://www.rba.gov.au/schedules-events/board-meeting-schedules.html',
+  'https://www.abs.gov.au/release-calendar/future-releases'
+]);
+export function watchLinkAllowed(link, stories) {
+  return Boolean(link) && (WATCH_LINKS.has(link) || (stories || []).some(story => story.link === link));
+}
 const SAD = /\b(died|dies|dead|death|deaths|killed|killing|fatal|fatality|injured|injury|injuries|lost their homes?|homes? destroyed|homeless)\b/i;
 const UA = 'LullDailyNews/1.0 (+https://woeman.github.io/lull/)';
 const LENS_BY_NAME = Object.fromEntries(FRAMEWORKS.flatMap(f => [[f.id, f], [f.name.toLowerCase(), f], [f.name, f]]));
@@ -256,7 +280,9 @@ const US_TO_AU = {
   behavioral: 'behavioural', analyzes: 'analyses',
   commercialized: 'commercialised', commercialization: 'commercialisation',
   specialize: 'specialise', specializes: 'specialises', specialized: 'specialised', specializing: 'specialising',
-  specialization: 'specialisation'
+  specialization: 'specialisation',
+  utilize: 'utilise', utilizes: 'utilises', utilizing: 'utilising', utilized: 'utilised', utilization: 'utilisation',
+  authorize: 'authorise', authorizes: 'authorises', authorizing: 'authorising', authorized: 'authorised'
 };
 const US_SPELLING = new RegExp('\\b(' + Object.keys(US_TO_AU).join('|') + ')\\b', 'i');
 
@@ -307,7 +333,7 @@ function australianiseStory(story, sourceText) {
   return story;
 }
 
-const WHEN = /\b(today|yesterday|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|20\d\d|this week|this month|this year)\b/i;
+const WHEN = /\b(today|yesterday|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|20\d\d|this week|last week|this month|this year)\b/i;
 const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const MONTHS = { january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11 };
 
@@ -361,9 +387,27 @@ export function keepFactClaim(claim, sourceText) {
   const problem = String(claim?.problem || '');
   const lensLine = /^(Spectrum|Prism|Ethos|Signal|Macro|Geopol|Game|Behav)\b/i.test(paragraph);
   const frameworkOnly = /not mentioned|not in the source|not referenced|absent|made up|not present|do not appear|does not appear|not found|outside of the facts|speculative|not part of the source|not stated|not derived|commentary|framework|lens|thinker|viewpoint/i.test(problem);
+  const thinkerComplaint = /\b(marx|smith|keynes|hayek|friedman|north|buchanan|spectrum|prism|ethos|signal|macro|geopol|game|behav|lens|framework|thinker|viewpoint|opinion|reading|duty|duties|bias)\b/i.test(problem);
+  const newsComplaint = /\b(cost|costs|radio|contract|contracts|cancel|cancelled|cancellation|budget|budgets|levy|levies|insurance|network|networks|transport|phone|coverage|figure|name|place|date|quote|detail|details)\b/i.test(problem);
   const sourceNums = numbersIn(sourceText);
   const inventedNumber = [...numbersIn(paragraph)].some(n => !sourceNums.has(n) && !sourceNums.has(n.replace(/,/g, '')));
-  return !(lensLine && frameworkOnly && !inventedNumber);
+  if (inventedNumber) return true;
+  return !(lensLine && frameworkOnly && thinkerComplaint && !newsComplaint);
+}
+export function lensNewsMissing(text, source) {
+  const written = String(text || '');
+  const src = String(source || '');
+  const pairs = [
+    [/\bradio\b/i, /\bradio\b/i],
+    [/\bcontracts?\b/i, /\bcontracts?\b/i],
+    [/\bcancell/i, /\bcancell/i],
+    [/\blevies\b|\blevy\b/i, /\blev/i],
+    [/\boperational costs?\b/i, /\bcosts?\b/i],
+    [/\bcost of insurance\b|\binsurance costs?\b/i, /\binsurance\b/i],
+    [/\bbalance sheets?\b/i, /\bbalance sheets?\b/i],
+    [/\bcomplete lack\b/i, /\bcomplete lack\b/i]
+  ];
+  return pairs.some(([inLens, inSource]) => inLens.test(written) && !inSource.test(src));
 }
 
 export function whySupported(why, sourceText) {
@@ -572,6 +616,7 @@ export function checkDay(day, opts = {}) {
   if (leads.length !== 1) errors.push('exactly one story must be the lead');
   if (day.watch) {
     if (!isPlain(day.watch.text) || !day.watch.source || !day.watch.link) errors.push('watch item needs a source');
+    else if (!watchLinkAllowed(day.watch.link, day.stories)) errors.push('watch link must be one of today\'s sources');
   }
   const words = quickReadWords(day, opts.markets);
   if (words > QUICK_READ_LIMIT) errors.push('quick read is ' + words + ' words and must be 350 or fewer');
@@ -1153,8 +1198,21 @@ export async function runDailyNews(opts = {}) {
       continue;
     }
     const kept = australianiseStory({ ...story, rank: Number(story.rank) || (story.lead ? 1 : i + 2) }, sourceText || story.summary);
+    if (sourceText && kept.frameworks) {
+      const lensText = storyBlob({ frameworks: kept.frameworks });
+      const item = { text: sourceText, source: story.source, link: story.link };
+      const lensErrors = checkStory({ ...kept, title: kept.title, summary: kept.summary, why: kept.why }, item, { lenses: true }).filter(e => /lens|prism|ethos|number |US spelling|stock phrase|copied/.test(e));
+      if (lensNewsMissing(lensText, sourceText) || lensErrors.length) {
+        log.error(story.id + ' lenses were dropped because they state a news detail the source does not report.');
+        delete kept.frameworks;
+      }
+    }
     savedStories.push(kept);
     if (sourceText) sources[story.link] = sourceText;
+  }
+  if (watch?.link && !watchLinkAllowed(watch.link, savedStories)) {
+    log.error('Watch line dropped because its link is not one of today\'s sources.');
+    watch = null;
   }
 
   const missingNow = () => {
@@ -1390,7 +1448,7 @@ export async function runDailyNews(opts = {}) {
           id: row.topic.id,
           topic: row.topic.id,
           title: String(raw.title || raw.headline || '').trim(),
-          summary: String(raw.summary || raw.sentence || '').trim(),
+          summary: repairSummary(String(raw.summary || raw.sentence || '').trim(), row.item.text),
           why,
           reason: why,
           picture: String(raw.picture || raw.file || '').trim(),
@@ -1448,22 +1506,24 @@ export async function runDailyNews(opts = {}) {
         const built = {};
         chosen.forEach((row, index) => { built[row.topic.id] = applyShort(row, shortFor(drafted, row, index, chosen)); });
         if (chosen.every(row => !built[row.topic.id].title)) log.error('Short draft returned no titles. ' + shortShape(drafted));
-        const failedRows = [];
-        const failedNotes = [];
-        for (const row of chosen) {
-          const errors = shortErrors(built[row.topic.id], row.item);
-          if (errors.length) {
-            failedRows.push(row);
-            failedNotes.push(row.topic.id + ': ' + errors.join('; '));
+        for (let round = 0; round < 2; round++) {
+          const failedRows = [];
+          const failedNotes = [];
+          for (const row of chosen) {
+            const errors = shortErrors(built[row.topic.id], row.item);
+            if (errors.length) {
+              failedRows.push(row);
+              failedNotes.push(row.topic.id + ': ' + errors.join('; '));
+            }
           }
-        }
-        if (failedRows.length) {
+          if (!failedRows.length || callsLeft() < 1) {
+            if (failedRows.length) log.error('Short drafts failed: ' + failedNotes.join(' | '));
+            break;
+          }
           log.error('Short drafts failed: ' + failedNotes.join(' | '));
-          if (callsLeft() > 0) {
-            drafted = await gemini.generate(shortPrompt(failedRows, 'The previous draft failed these checks: ' + failedNotes.join(' | ') + '. Rewrite only these stories. Return stories as a list, and set each id to markets, politics, tech or insurance.'), shortSchema);
-            failedRows.forEach((row, index) => { built[row.topic.id] = applyShort(row, shortFor(drafted, row, index, failedRows)); });
-            if (failedRows.every(row => !built[row.topic.id].title)) log.error('Short draft retry returned no titles. ' + shortShape(drafted));
-          }
+          drafted = await gemini.generate(shortPrompt(failedRows, 'The previous draft failed these checks: ' + failedNotes.join(' | ') + '. Rewrite only these stories. Return stories as a list, and set each id to markets, politics, tech or insurance. Keep each title under 70 characters.'), shortSchema);
+          failedRows.forEach((row, index) => { built[row.topic.id] = applyShort(row, shortFor(drafted, row, index, failedRows)); });
+          if (failedRows.every(row => !built[row.topic.id].title)) log.error('Short draft retry returned no titles. ' + shortShape(drafted));
         }
         const ready = [];
         for (const row of chosen) {
@@ -1590,6 +1650,7 @@ export async function runDailyNews(opts = {}) {
             'Check these lens readings against the source text. List every claim the source does not support.',
             'A lens paragraph is a reading, not a news report. Do not flag it merely because a thinker, political position, duty, market force or bias is not named in the source.',
             'Flag a lens paragraph only when it states a news fact, figure, name, place, date or quote that the source does not contain.',
+          'Also flag a cost, cancellation, radio network, contract or other news detail the source does not report.',
             'Return JSON with a claims array. Empty if every claim is supported or is clearly an opinion.',
             'SOURCE TEXT:', sourceText,
             'DRAFT:', JSON.stringify(next.frameworks)
@@ -1599,7 +1660,12 @@ export async function runDailyNews(opts = {}) {
             required: ['claims']
           });
           const claims = Array.isArray(fact?.claims) ? fact.claims.filter(c => c && c.paragraph && c.problem && keepFactClaim(c, sourceText)) : [{ paragraph: 'lenses', problem: 'fact check returned no claim list' }];
-          if (claims.length) { log.error(story.id + ' lenses failed the fact check.'); break; }
+          if (lensNewsMissing(JSON.stringify(next.frameworks), sourceText)) claims.push({ paragraph: 'lenses', problem: 'a news detail is not in the source' });
+          if (claims.length) {
+            lastErrors = claims.map(c => c.problem);
+            log.error(story.id + ' lenses failed the fact check.');
+            continue;
+          }
           story.frameworks = next.frameworks;
           story.spotlight = next.spotlight;
           await persist();
@@ -1623,7 +1689,7 @@ export async function runDailyNews(opts = {}) {
         'Choose one thing coming in the next seven days that matters to people in Australia, such as a Reserve Bank decision, a jobs or inflation figure, or a vote.',
         'It must be confirmed by today\'s articles or an official calendar below. If nothing can be confirmed, return empty text.',
         'A dated next step in an article counts, such as a check due on a named day.',
-        'One sentence. Include the date as YYYY-MM-DD, the source name and the https link.',
+        'One sentence. Include the date as YYYY-MM-DD, the source name and the exact https link of that article or calendar.',
         'Today is ' + dateISO + '.',
         'ARTICLES:',
         savedStories.map(s => s.title + '\n' + (sources[s.link] || '').slice(0, 5000)).join('\n\n'),
@@ -1635,9 +1701,10 @@ export async function runDailyNews(opts = {}) {
         required: ['text', 'date', 'source', 'link']
       });
       const text = australianise(String(raw.text || '').trim(), calendars.map(c => c.text).join('\n') + savedStories.map(s => sources[s.link]).join('\n'));
-      if (text && raw.source && String(raw.link || '').startsWith('https://') && withinSevenDays(raw.date, dateISO)) {
-        watch = { text, date: raw.date, source: String(raw.source).trim(), link: String(raw.link).trim() };
-      }
+      const link = String(raw.link || '').trim();
+      if (text && raw.source && watchLinkAllowed(link, savedStories) && withinSevenDays(raw.date, dateISO)) {
+        watch = { text, date: raw.date, source: String(raw.source).trim(), link };
+      } else if (text) log.error('Watch line dropped because its link is not one of today\'s sources.');
     } catch (e) {
       if (!noteQuota(e)) log.error('Watch line skipped. ' + redact(e.message || e, apiKey));
     }
