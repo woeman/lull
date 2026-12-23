@@ -422,7 +422,7 @@
       "right": "Free electrons moving through the metal",
       "wrong": [
         "Positive charges jumping across the plastic",
-        "Light stored in the battery until needed",
+        "Whole metal atoms drifting along the wire",
         "Air gaps between the strands of the wire"
       ],
       "why": "In metal wires, current is carried by negatively charged free electrons.",

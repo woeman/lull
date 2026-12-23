@@ -592,7 +592,7 @@
       "right": "To reduce the chance of touching live metal",
       "wrong": [
         "To raise the plug voltage above 230 volts",
-        "To let the plug fit a transmission line socket",
+        "To stop the plug from slipping out of the socket",
         "To turn the appliance current into direct current"
       ],
       "why": "Insulated pin sleeves reduce the chance of touching live metal while plugging in or unplugging a cord.",

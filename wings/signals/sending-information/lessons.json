@@ -535,7 +535,7 @@
       ]
     },
     {
-      "ask": "An AM station fades behind a hill, while a higher-frequency link needs a clear path. Why?",
+      "ask": "An AM station still comes in behind a hill, while a higher-frequency link drops out. Why?",
       "right": "Longer AM wavelengths can bend over large obstacles",
       "wrong": [
         "AM waves travel only inside optical fibre",

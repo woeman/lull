@@ -461,7 +461,7 @@
       "wrong": [
         "It speeds the air to the exhaust speed at once",
         "It removes all the oxygen before combustion",
-        "It splits the air into addressed packets"
+        "It mixes fuel into the air ahead of the fan"
       ],
       "why": "In cruising flight, the inlet slows the air stream as it is brought to the compressor face.",
       "facts": [
@@ -498,7 +498,7 @@
       "ask": "Why can a ducted turbofan fan work efficiently faster than an open propeller?",
       "right": "It has many blades enclosed inside an inlet duct",
       "wrong": [
-        "It has one blade and no duct around it",
+        "It has fewer blades, so each one meets less air",
         "It burns no fuel in the core at any speed",
         "It turns only when the aeroplane is parked"
       ],
@@ -539,8 +539,8 @@
       "right": "Titanium is replaced by nickel superalloys in that heat",
       "wrong": [
         "Titanium melts only in the cool compressor stages",
-        "Nickel alloys are used only on the outside paint",
-        "The hottest blades are made of rubber to flex"
+        "Nickel superalloys are chosen for their low density",
+        "Titanium is saved for the combustor, where air is hottest"
       ],
       "why": "Titanium suits cooler sections, but the hottest turbine stages use nickel-based superalloys.",
       "facts": [

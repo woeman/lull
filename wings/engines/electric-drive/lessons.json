@@ -426,7 +426,7 @@
       "right": "The motor can give its maximum torque at very low speed",
       "wrong": [
         "The motor gives no torque until it spins very fast",
-        "A petrol engine also peaks only at walking pace",
+        "The motor stores up torque while the car is parked",
         "The battery disconnects until the car reaches highway speed"
       ],
       "why": "An electric motor delivers maximum torque even when it is turning very slowly.",
@@ -440,7 +440,7 @@
       "right": "An inverter, which turns battery DC into AC for the motor",
       "wrong": [
         "A radiator, which turns motor heat into extra voltage",
-        "A gearbox, which turns alternating current into petrol",
+        "A rectifier, which turns battery AC into DC for the motor",
         "A pantograph, which draws power from a household socket"
       ],
       "why": "The inverter converts direct current from the battery into alternating current for the motor.",
@@ -533,7 +533,7 @@
       "wrong": [
         "The charger switches off completely at 80 per cent",
         "Fast charging is fastest only above 80 per cent",
-        "The onboard charger starts turning DC back into petrol"
+        "The car's onboard charger takes over for the last part"
       ],
       "why": "During fast charging, batteries generally reduce charging power once they reach 80 percent.",
       "facts": [
@@ -545,7 +545,7 @@
       "right": "The electrolyte starts to freeze and carries ions poorly",
       "wrong": [
         "Cold weather makes the electrolyte carry ions faster",
-        "The battery switches itself to petrol in the cold",
+        "Lithium ions lose their charge when the temperature drops",
         "Cold charging always fills the battery more quickly"
       ],
       "why": "In the cold, the liquid electrolyte begins to freeze and loses its ability to carry lithium ions into the anode.",

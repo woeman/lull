@@ -602,9 +602,9 @@
       "ask": "Why is carbon monoxide dangerous once it is breathed in?",
       "right": "It binds to haemoglobin much more strongly than oxygen",
       "wrong": [
-        "It turns the blood into extra petrol vapour",
+        "It turns into carbon dioxide once it reaches the blood",
         "It coats the lungs with unleaded catalyst metal",
-        "It raises the octane rating of the air inhaled"
+        "It thins the blood, so oxygen passes through too quickly"
       ],
       "why": "Carbon monoxide binds to haemoglobin at least 200 times as strongly as oxygen does.",
       "facts": [
