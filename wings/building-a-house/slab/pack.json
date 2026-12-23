@@ -1,0 +1,979 @@
+{
+  "station": "slab",
+  "wing": "building-a-house",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "The crack beside the door",
+      "idea": "Clay soils swell when wet and shrink when dry, so soil testing and site classes tell engineers how stiff a house's footings must be.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
+    },
+    {
+      "n": 2,
+      "title": "Before the concrete",
+      "idea": "Before concrete arrives, the block is levelled and footings, under-slab pipes, moisture barriers and termite protection go in under strict trench-safety and licensing rules.",
+      "facts": ["F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18"]
+    },
+    {
+      "n": 3,
+      "title": "What concrete is",
+      "idea": "Concrete hardens by a heat-releasing chemical reaction between cement and water, needs steel to resist pulling forces, and carries serious wet-cement burn and silica-dust hazards.",
+      "facts": ["F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27"]
+    },
+    {
+      "n": 4,
+      "title": "Slab or stumps",
+      "idea": "Builders choose between conventional slabs, waffle slabs and raised floors on stumps to suit soil movement, slope, climate, termites and flood risk.",
+      "facts": ["F28", "F29", "F30", "F31", "F32", "F33", "F34", "F35"]
+    },
+    {
+      "n": 5,
+      "title": "Pour day and the weeks after",
+      "idea": "Fresh concrete must be compacted and kept moist to gain strength over weeks, minor cracks differ from structural damage, and independent certifiers must inspect before the pour.",
+      "facts": ["F36", "F37", "F38", "F39", "F40", "F41", "F42", "F43", "F44"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Clay soils absorb water and swell in volume when wet, then shrink as they dry out.",
+      "kind": "fact",
+      "who": "CSIRO and City of Monash",
+      "from": [],
+      "sources": [
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "All clays react to the presence of water by slowly absorbing it, making the soil increase in volume (see table below, from AS 2870)."
+        },
+        {
+          "title": "Soil Investigation",
+          "publisher": "City of Monash",
+          "url": "https://www.monash.vic.gov.au/Planning-Development/Building/Building-Application-Forms/Soil-Investigation",
+          "words": "This is generally the fault of the clay component of the soil which is easily affected by rain, damp and dry."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Swelling soil pushes upwards on a house's footings (heaving), while shrinking soil pulls away and removes support (subsidence).",
+      "kind": "fact",
+      "who": "CSIRO and Queensland Building and Construction Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "The swelling of soil creates an upward force on the footings of the building, and shrinkage creates subsidence that takes away the support"
+        },
+        {
+          "title": "Protect against subsidence",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+          "words": "Soil type, location and the water content of soils can cause building foundations to move. This is known as subsidence or heaving."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "When one part of the ground beneath a house moves more than another, the building can crack, most commonly at weak points such as door and window openings.",
+      "kind": "fact",
+      "who": "Queensland Building and Construction Commission and CSIRO",
+      "from": [],
+      "sources": [
+        {
+          "title": "Protect against subsidence",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+          "words": "If one part of the ground beneath a building moves more than another part, the building may crack."
+        },
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "It is therefore usual to see cracking at weak points, such as openings for windows or doors."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Sandy and rocky sites usually experience little or no ground expansion and contraction from moisture changes compared with clay soils.",
+      "kind": "fact",
+      "who": "CSIRO and Queensland Building and Construction Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "Most sand and rock sites with little or no ground movement from moisture changes"
+        },
+        {
+          "title": "Protect against subsidence",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+          "words": "Sandy sites and rocky terrain are usually not prone to this expansion and contraction."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Tree roots growing near footings can draw large amounts of moisture from the soil and cause clay beneath the house to shrink and subside.",
+      "kind": "fact",
+      "who": "CSIRO and Queensland Building and Construction Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "Roots in the vicinity of footings will absorb much of the moisture in the foundation soil, causing shrinkage or subsidence."
+        },
+        {
+          "title": "Protect against subsidence",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+          "words": "Planting a tree next to the building can take up a lot of ground water and cause subsidence when fully grown."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Even a very small plumbing leak can saturate a clay foundation and trigger ground swelling beneath a building.",
+      "kind": "fact",
+      "who": "CSIRO",
+      "from": [],
+      "sources": [
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "Even a minuscule leak can be enough to saturate a clay foundation."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Before a house slab or footings are designed, a geotechnical soil report classifies the site by its expected surface movement or reactivity.",
+      "kind": "fact",
+      "who": "CSIRO and City of Monash",
+      "from": [],
+      "sources": [
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "Generally soil classification is provided by a geotechnical report."
+        },
+        {
+          "title": "Soil Investigation",
+          "publisher": "City of Monash",
+          "url": "https://www.monash.vic.gov.au/Planning-Development/Building/Building-Application-Forms/Soil-Investigation",
+          "words": "In Australia, the classification of soil is based on the average amount of shifting, 'surface movement' or 'reactivity'."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Under Australian Standard AS 2870-2011, normal residential sites are classified from Class A (sand or rock with little or no movement) through S (slightly reactive), M (moderately reactive), H1 and H2 (highly reactive) to E (extremely reactive).",
+      "kind": "fact",
+      "who": "CSIRO, City of Monash and Queensland Building and Construction Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "Extremely reactive sites, which may experience extreme ground movement from moisture changes"
+        },
+        {
+          "title": "Soil Investigation",
+          "publisher": "City of Monash",
+          "url": "https://www.monash.vic.gov.au/Planning-Development/Building/Building-Application-Forms/Soil-Investigation",
+          "words": "In Australia, the classification of soil is based on the average amount of shifting, 'surface movement' or 'reactivity'."
+        },
+        {
+          "title": "Protect against subsidence",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+          "words": "In Queensland, engineers design footings to the Australian Standard AS2870 – 2011 Residential slabs and footings."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Problem sites—including filled ground, soft clay or silt, loose sand, landslip or mine subsidence—are classified as Class P under AS 2870-2011, and engineers design footings specifically to suit the site's soil class.",
+      "kind": "fact",
+      "who": "City of Monash and Queensland Building and Construction Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Soil Investigation",
+          "publisher": "City of Monash",
+          "url": "https://www.monash.vic.gov.au/Planning-Development/Building/Building-Application-Forms/Soil-Investigation",
+          "words": "Sites which include filled sites (refer to AS 2870 2.4.6), soft soils, such as soft clay or silt or loose sands; landslip; mine subsidence"
+        },
+        {
+          "title": "Protect against subsidence",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+          "words": "In Queensland, engineers design footings to the Australian Standard AS2870 – 2011 Residential slabs and footings."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Site works prepare the block before slab construction begins, including clearing, building any required retaining walls, levelling the ground and measuring out the house footprint.",
+      "kind": "fact",
+      "who": "Australian Government YourHome",
+      "from": [],
+      "sources": [
+        {
+          "title": "Building a house",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/buy-build-renovate/build-house",
+          "words": "site works may involve demolishing an existing home or building retaining walls and levelling the ground to prepare it for construction, if required."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Footings are the structural base that transfers the weight of the house into the supporting soil below and resists ground movement.",
+      "kind": "fact",
+      "who": "Australian Government YourHome and CSIRO",
+      "from": [],
+      "sources": [
+        {
+          "title": "Construction systems",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/construction-systems",
+          "words": "Footings are the base of your home. They are the structures that transfer the weight of the home to the foundation material, most commonly soil."
+        },
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "The swelling of soil creates an upward force on the footings of the building, and shrinkage creates subsidence that takes away the support"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Under-slab drainage pipes must be installed before concrete is poured, and every pipe passing through a concrete slab requires a physical termite barrier such as stainless steel mesh, graded stone or barrier sheeting.",
+      "kind": "fact",
+      "who": "Australian Government YourHome and Queensland Building and Construction Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Building a house",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/buy-build-renovate/build-house",
+          "words": "The process includes measuring out the design on the site, installing under-slab drainage, moisture barriers and termite protection and pouring concrete."
+        },
+        {
+          "title": "Concrete slab floors",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+          "words": "Pipe penetrations through concrete slabs require a physical barrier. Options include sheet materials such as termiticide-impregnated polyethylene vapour barrier, stainless steel mesh or graded stone."
+        },
+        {
+          "title": "Protect against termites",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-termites",
+          "words": "This involves installing a slab as part of the management system and use another approved method to protect anything that penetrates from the slab"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "A damp-proofing membrane—also called a vapour or moisture barrier—is laid beneath a concrete slab before pouring to stop ground moisture rising through the slab and promoting dampness and mould.",
+      "kind": "fact",
+      "who": "Department of Planning, Transport and Infrastructure (South Australia) and Australian Government YourHome",
+      "from": [],
+      "sources": [
+        {
+          "title": "Advisory Notice Building 01/20: Damp-proofing membrane requirements in South Australia",
+          "publisher": "Department of Planning, Transport and Infrastructure (South Australia)",
+          "url": "https://plan.sa.gov.au/__data/assets/pdf_file/0012/653997/Advisory_Notice_Building_-_01-20_-_Damp-proofing_membrane_requirements_in_South_Australia.pdf",
+          "words": "If the damp-proofing products are absent or faulty, moisture can rise through the concrete slab and may have a serious, detrimental effect on the health"
+        },
+        {
+          "title": "Building a house",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/buy-build-renovate/build-house",
+          "words": "The process includes measuring out the design on the site, installing under-slab drainage, moisture barriers and termite protection and pouring concrete."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Because termites attack from underground, slab homes rely on physical barriers or chemical deterrents to block concealed entry, and later building garden beds, paving, patios or turf against the slab can make termite protection less effective.",
+      "kind": "fact",
+      "who": "Australian Government YourHome and Queensland Building and Construction Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Termites attack from underground, and the best risk management strategy is to design the house with physical barriers that prevent termites from concealing their tunnels."
+        },
+        {
+          "title": "Protect against termites",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-termites",
+          "words": "Building footpaths, garden beds, patios, pergolas or landscaping and laying turf may cause your termite system to be less effective"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Excavated footing and plumbing trenches pose a severe collapse danger: trench walls can give way suddenly without warning, burying or crushing a person and causing suffocation, internal crush injuries or death.",
+      "kind": "fact",
+      "who": "WorkSafe Queensland and SafeWork NSW",
+      "from": [],
+      "sources": [
+        {
+          "title": "Worker seriously injured in trench collapse",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/news-and-events/alerts/incident-alerts/2025/worker-seriously-injured-in-trench-collapse",
+          "words": "falling earth can bury or crush a person in its path. This can result in death by suffocation or internal crush injuries."
+        },
+        {
+          "title": "Excavation collapse",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/compliance-and-prosecutions/incident-information-releases/construction/excavation-collapse",
+          "words": "Excavation works and working in or near a trench present a serious risk of injury or death."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Trench collapses happen because of soil type, groundwater, rain or loads placed on the ground near the edge, so safe excavation work requires checking underground services first and preventing or controlling collapse with shoring, stepping the sides (benching), sloping the sides (battering) or fitting trench boxes.",
+      "kind": "fact",
+      "who": "WorkSafe Queensland and SafeWork NSW",
+      "from": [],
+      "sources": [
+        {
+          "title": "Worker seriously injured in trench collapse",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/news-and-events/alerts/incident-alerts/2025/worker-seriously-injured-in-trench-collapse",
+          "words": "can be caused by a variety of factors including the type of ground, ground water, rain, and loading applied to the ground."
+        },
+        {
+          "title": "Excavation collapse",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/compliance-and-prosecutions/incident-information-releases/construction/excavation-collapse",
+          "words": "shoring – using support systems for an excavated face or faces to prevent the movement of soil and therefore, ground collapse"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "The Building Code of Australia requires a durable termite management notice to be installed in a prominent place on the property, usually inside the electrical meter box.",
+      "kind": "fact",
+      "who": "Queensland Building and Construction Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Protect against termites",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-termites",
+          "words": "requires you to install a durable termite management notice in a prominent location on your property, usually your electrical meter box."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Structural house-building work above state value limits—and specialist trades including plumbing and drainage regardless of cost—must be carried out by licensed contractors in Australian states such as Queensland (QBCC, reviewed June 2025) and New South Wales (Building Commission NSW, 2026), even on owner-builder projects.",
+      "kind": "fact",
+      "who": "Queensland Building and Construction Commission, Building Commission NSW and Australian Government YourHome",
+      "from": [],
+      "sources": [
+        {
+          "title": "The role of the QBCC",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/build-renovate/getting-started/role-qbcc",
+          "words": "All contractors who do work valued at more than $3,300 need to have a QBCC licence"
+        },
+        {
+          "title": "Checking your contractor or tradesperson is qualified",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home/preparing/checking-your-contractor-or-tradesperson-qualified",
+          "words": "Specialist work includes electrical wiring, plumbing, drainage and gasfitting work and air conditioning and refrigeration work"
+        },
+        {
+          "title": "Building a house",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/buy-build-renovate/build-house",
+          "words": "If you are an 'owner builder', you can complete a lot of the work yourself, but will still need licenced tradespeople for some work"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Concrete is made by mixing four ingredients—cement, water, fine aggregate (sand) and coarse aggregate (stone or gravel)—and cement is only the binding ingredient, not the same thing as concrete.",
+      "kind": "fact",
+      "who": "Deakin University, Australian Government YourHome and Queensland University of Technology",
+      "from": [],
+      "sources": [
+        {
+          "title": "3.2 Types of concrete",
+          "publisher": "Deakin University Open eBooks",
+          "url": "https://deakin.pressbooks.pub/buildingmeasurementapproaches/chapter/3-1-definition-and-types-of-concrete/",
+          "words": "Concrete is a construction material made by mixing cement, water, and aggregates such as sand, blue metal, gravel, or crushed rocks."
+        },
+        {
+          "title": "Concrete slab floors",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+          "words": "Concrete has 3 main components: coarse aggregate (stone), fine aggregate (sand) and cement, with water added to the mix to catalyse the reaction"
+        },
+        {
+          "title": "Concrete Construction",
+          "publisher": "Queensland University of Technology",
+          "url": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+          "words": "It is important to distinguish between cement and concrete as they are not the same. Cement is used to make concrete!"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "Concrete hardens through a chemical reaction called hydration between cement and water, rather than by drying out.",
+      "kind": "fact",
+      "who": "Deakin University, Queensland University of Technology and Cement Concrete & Aggregates Australia",
+      "from": [],
+      "sources": [
+        {
+          "title": "3.2 Types of concrete",
+          "publisher": "Deakin University Open eBooks",
+          "url": "https://deakin.pressbooks.pub/buildingmeasurementapproaches/chapter/3-1-definition-and-types-of-concrete/",
+          "words": "When mixed, the cement reacts with the water in a chemical process called “hydration”, which hardens the mixture into a strong, durable material over time."
+        },
+        {
+          "title": "Concrete Construction",
+          "publisher": "Queensland University of Technology",
+          "url": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+          "words": "The water causes the hardening of concrete through a process called hydration."
+        },
+        {
+          "title": "Curing of Concrete",
+          "publisher": "Cement Concrete & Aggregates Australia",
+          "url": "https://ccaa.com.au/wp-content/uploads/2026/12/Curing-of-Concrete.pdf",
+          "words": "Curing is the process of controlling the rate and extent of moisture loss from concrete during cement hydration."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Cement hydration is an exothermic chemical reaction that releases heat while forming new crystalline products that lock the sand and stone into solid concrete.",
+      "kind": "fact",
+      "who": "SafeWork SA and Queensland University of Technology",
+      "from": [],
+      "sources": [
+        {
+          "title": "Wet cement is a burning issue",
+          "publisher": "SafeWork SA",
+          "url": "https://www.safework.sa.gov.au/news-and-alerts/safety-alerts/incident-alerts/2025/wet-cement-is-a-burning-issue",
+          "words": "The setting of cement or concrete is an exothermic reaction, releasing a lot of heat."
+        },
+        {
+          "title": "Concrete Construction",
+          "publisher": "Queensland University of Technology",
+          "url": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+          "words": "In the hydration of cement, chemical changes occur slowly, eventually creating new crystalline products, heat evolution, and other measurable signs."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Plain concrete performs well under compression (pushing forces) but has relatively low tensile strength (pulling and bending forces) and is susceptible to cracking.",
+      "kind": "fact",
+      "who": "Queensland University of Technology and Deakin University",
+      "from": [],
+      "sources": [
+        {
+          "title": "Concrete Construction",
+          "publisher": "Queensland University of Technology",
+          "url": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+          "words": "Concrete has a relatively low tensile strength (compared to other building materials), low ductility, low strength-to-weight ratio, and is susceptible to cracking."
+        },
+        {
+          "title": "3.2 Types of concrete",
+          "publisher": "Deakin University Open eBooks",
+          "url": "https://deakin.pressbooks.pub/buildingmeasurementapproaches/chapter/3-1-definition-and-types-of-concrete/",
+          "words": "The use of reinforced concrete is where both tension and compression of the element are required, such as footings, slabs, columns and beams."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Steel bars or steel mesh are embedded inside concrete footings and slabs to provide tensile strength so the concrete can resist bending and pulling forces.",
+      "kind": "fact",
+      "who": "Deakin University and Queensland University of Technology",
+      "from": [],
+      "sources": [
+        {
+          "title": "3.2 Types of concrete",
+          "publisher": "Deakin University Open eBooks",
+          "url": "https://deakin.pressbooks.pub/buildingmeasurementapproaches/chapter/3-1-definition-and-types-of-concrete/",
+          "words": "reinforced concrete is supported by steel bars (rebar) or steel mesh to increase the tension strength of the element."
+        },
+        {
+          "title": "Concrete Construction",
+          "publisher": "Queensland University of Technology",
+          "url": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+          "words": "Steel is the most commonly used reinforcing to give concrete tensile strength."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Wet cement and fresh concrete cause severe chemical burns to skin and eyes—with a risk of vision loss—because mixing cement with water produces a highly alkaline solution (pH 12 or higher) that also releases heat, and alkali burns often cause little immediate pain while damage deepens.",
+      "kind": "fact",
+      "who": "SafeWork SA, Queensland University of Technology and Better Health Channel (Victorian Department of Health)",
+      "from": [],
+      "sources": [
+        {
+          "title": "Wet cement is a burning issue",
+          "publisher": "SafeWork SA",
+          "url": "https://www.safework.sa.gov.au/news-and-alerts/safety-alerts/incident-alerts/2025/wet-cement-is-a-burning-issue",
+          "words": "Cement or concrete with a pH level greater than 12 is highly alkaline and poses a serious risk of burn upon contact with the skin."
+        },
+        {
+          "title": "Concrete Construction",
+          "publisher": "Queensland University of Technology",
+          "url": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+          "words": "upon mixing concrete, the pH rises to 12 which means the solution is strongly basic (alkaline). This can burn, irritate, and dry out the skin."
+        },
+        {
+          "title": "Eye injuries - chemical burns",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/eye-injuries-chemical-burns",
+          "words": "For example, alkali chemicals don't usually cause significant symptoms, but can seriously damage the eye."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "To prevent wet-cement burns, keep wet concrete off skin and eyes with protective clothing, gloves and eye protection; if contact happens, remove contaminated clothing, flush skin or eyes immediately with plenty of clean water and seek urgent medical attention.",
+      "kind": "fact",
+      "who": "SafeWork SA, Better Health Channel (Victorian Department of Health) and Queensland University of Technology",
+      "from": [],
+      "sources": [
+        {
+          "title": "Wet cement is a burning issue",
+          "publisher": "SafeWork SA",
+          "url": "https://www.safework.sa.gov.au/news-and-alerts/safety-alerts/incident-alerts/2025/wet-cement-is-a-burning-issue",
+          "words": "All clothing that is in contact with the affected area must be removed and the burns irrigated with copious amounts of saline or water."
+        },
+        {
+          "title": "Eye injuries - chemical burns",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/eye-injuries-chemical-burns",
+          "words": "However, splashes from acids or alkali chemicals are serious and may cause vision loss. Rinse the eye and seek urgent medical attention."
+        },
+        {
+          "title": "Concrete Construction",
+          "publisher": "Queensland University of Technology",
+          "url": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+          "words": "To protect the skin from the abrasive and alkaline effects of concrete, latex gloves should be worn when working with concrete mixes."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Cutting, grinding, drilling, sanding or jackhammering hardened concrete releases tiny airborne respirable crystalline silica (RCS) dust particles, and breathing them in can cause irreversible lung scarring (silicosis) and lung cancer.",
+      "kind": "fact",
+      "who": "Safe Work Australia and SafeWork NSW",
+      "from": [],
+      "sources": [
+        {
+          "title": "What is crystalline silica",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/silica/what-crystalline-silica",
+          "words": "Breathing in RCS can cause serious irreversible lung diseases like silicosis and lung cancer."
+        },
+        {
+          "title": "Crystalline silica – general fact sheet",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/resource-library/hazardous-chemicals/crystalline-silica/crystalline-silica-general-fact-sheet",
+          "words": "Airborne dust is most likely to occur when materials or products containing silica are cut, sanded, drilled"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Silica-related lung diseases are preventable by controlling concrete dust at the source, using measures such as water suppression systems, tool-mounted dust capture or local exhaust ventilation.",
+      "kind": "fact",
+      "who": "Safe Work Australia and SafeWork NSW",
+      "from": [],
+      "sources": [
+        {
+          "title": "What is crystalline silica",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/silica/what-crystalline-silica",
+          "words": "All silica-related diseases are preventable by using controls that eliminate or effectively minimise exposure to RCS."
+        },
+        {
+          "title": "Crystalline silica – general fact sheet",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/resource-library/hazardous-chemicals/crystalline-silica/crystalline-silica-general-fact-sheet",
+          "words": "Use local exhaust ventilation systems to capture and remove dust at the source"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "A slab-on-ground sits directly on the earth and is the most common concrete floor base for modern Australian homes.",
+      "kind": "fact",
+      "who": "Australian Government YourHome and Get Ready Queensland",
+      "from": [],
+      "sources": [
+        {
+          "title": "Concrete slab floors",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+          "words": "Slab-on-ground is the most common type of slab. There are 2 types: conventional slabs with deep excavated beams and waffle pod slabs"
+        },
+        {
+          "title": "Strengthen your home for flood",
+          "publisher": "Get Ready Queensland (Queensland Reconstruction Authority)",
+          "url": "https://www.getready.qld.gov.au/prepare/strengthen-your-home/flood",
+          "words": "A slab home is built on a concrete base that sits directly on the ground."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Conventional concrete slabs with integrated excavated footings need substantial earthworks on sloping blocks, which raises site impact and cost compared with level ground.",
+      "kind": "fact",
+      "who": "Australian Government YourHome",
+      "from": [],
+      "sources": [
+        {
+          "title": "Construction systems",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/construction-systems",
+          "words": "Concrete slab integrated footings – These require substantial excavation on all but level sites, increasing impact and cost."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "A waffle pod slab places void formers in a grid beneath the concrete to create closely spaced, criss-crossing reinforced beams, reducing concrete volume and excavation on flat sites.",
+      "kind": "fact",
+      "who": "Australian Government YourHome",
+      "from": [],
+      "sources": [
+        {
+          "title": "Concrete slab floors",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+          "words": "Some stiffened raft slabs (known as waffle raft slabs) use void formers at regular intervals, forming closely spaced, deep reinforced beams criss-crossing the slab underside."
+        },
+        {
+          "title": "Construction systems",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/construction-systems",
+          "words": "Waffle pods reduce the overall cost of the slab, because they create a 'void', which uses less concrete and reduces the cost of labour."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "High-mass systems such as concrete slabs generally suit cold and temperate climates when paired with passive design, whereas low-mass raised floors generally suit hot, humid climates.",
+      "kind": "fact",
+      "who": "Australian Government YourHome",
+      "from": [],
+      "sources": [
+        {
+          "title": "Construction systems",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/construction-systems",
+          "words": "High-mass systems and good passive design will generally suit cold and temperate climates; low-mass systems will generally suit hot humid climates."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "A raised floor sits on stumps, piers or posts above the ground, which greatly reduces cut-and-fill earthworks and lets houses be built on steep or sloping blocks.",
+      "kind": "fact",
+      "who": "Australian Government YourHome and State Library of Queensland",
+      "from": [],
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "The use of piers and posts can greatly reduce the need for cut-and-fill on sloping blocks."
+        },
+        {
+          "title": "Stump capping ceremonies: laying the foundation of the Queensland weatherboard building",
+          "publisher": "State Library of Queensland",
+          "url": "https://www.slq.qld.gov.au/first5forever/stump-capping-ceremonies-laying-foundation-queensland-weatherboard-building",
+          "words": "with the excellent advantage of enabling houses to be built on almost any slope: any block of land could now support a dwelling"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Traditional Queensland houses were raised on stumps in part to catch cooling breezes and stay above stormwater runoff on steep hillsides.",
+      "kind": "fact",
+      "who": "State Library of Queensland",
+      "from": [],
+      "sources": [
+        {
+          "title": "Architectural features",
+          "publisher": "State Library of Queensland",
+          "url": "https://www.slq.qld.gov.au/first5forever/architectural-features",
+          "words": "the need to capture the breezes, as well as the desire to escape storm water runoff on steep city landscapes"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Metal caps were fitted to the tops of Queenslander stumps to help stop termites and ants reaching the timber frame, and severe floods prompted a move towards higher stumps.",
+      "kind": "fact",
+      "who": "State Library of Queensland",
+      "from": [],
+      "sources": [
+        {
+          "title": "Stump capping ceremonies: laying the foundation of the Queensland weatherboard building",
+          "publisher": "State Library of Queensland",
+          "url": "https://www.slq.qld.gov.au/first5forever/stump-capping-ceremonies-laying-foundation-queensland-weatherboard-building",
+          "words": "At the top of the stump, a metal cap was appended to ensure that termites and ants were stopped in their tracks."
+        },
+        {
+          "title": "Architectural features",
+          "publisher": "State Library of Queensland",
+          "url": "https://www.slq.qld.gov.au/first5forever/architectural-features",
+          "words": "Many of the small cottages were however washed away in the floods of the 1890s, prompting a trend towards higher stumps after 1895."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Get Ready Queensland notes that high-set timber homes on stumps are more adaptable to higher flood depths than slab-on-ground homes, which sit close to the ground and are more vulnerable to overland flooding.",
+      "kind": "claim",
+      "who": "Get Ready Queensland (Queensland Reconstruction Authority)",
+      "from": [],
+      "sources": [
+        {
+          "title": "Strengthen your home for flood",
+          "publisher": "Get Ready Queensland (Queensland Reconstruction Authority)",
+          "url": "https://www.getready.qld.gov.au/prepare/strengthen-your-home/flood",
+          "words": "A high-set timber home on stumps has an elevated floor level and accessible subfloor, making it more adaptable to higher flood depths"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "When concrete is poured, compacting it—usually by vibrating—drives out trapped air so mortar fills the spaces between stones and avoids voids known as honeycombing.",
+      "kind": "fact",
+      "who": "Australian Government YourHome and Cement Concrete & Aggregates Australia",
+      "from": [],
+      "sources": [
+        {
+          "title": "Concrete slab floors",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+          "words": "Compaction during placement is usually achieved by vibrating the concrete. This reduces the air entrapped in the concrete"
+        },
+        {
+          "title": "Datasheets",
+          "publisher": "Cement Concrete & Aggregates Australia",
+          "url": "https://ccaa.com.au/resources/datasheets/",
+          "words": "Honeycombing refers to voids in concrete caused by the mortar not filling the spaces between the coarse aggregate particles."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Curing means keeping newly poured concrete moist during cement hydration; letting concrete dry out too early halts hydration and leaves it weaker.",
+      "kind": "fact",
+      "who": "Cement Concrete & Aggregates Australia and Queensland University of Technology",
+      "from": [],
+      "sources": [
+        {
+          "title": "Curing of Concrete",
+          "publisher": "Cement Concrete & Aggregates Australia",
+          "url": "https://ccaa.com.au/wp-content/uploads/2026/12/Curing-of-Concrete.pdf",
+          "words": "Curing is the process of controlling the rate and extent of moisture loss from concrete during cement hydration."
+        },
+        {
+          "title": "Concrete Construction",
+          "publisher": "Queensland University of Technology",
+          "url": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+          "words": "The hydration reaction which strengthens concrete will be halted from lack of water resulting in weaker concrete."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Because cement hydration continues over days and weeks, a concrete slab is typically allowed 28 days—or the period specified by a structural engineer—to reach design strength before carrying heavy loads.",
+      "kind": "fact",
+      "who": "Australian Government YourHome and Cement Concrete & Aggregates Australia",
+      "from": [],
+      "sources": [
+        {
+          "title": "Concrete slab floors",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/materials/concrete-slab-floors",
+          "words": "allowing 28 days, or the duration specified by your structural engineer, for the concrete to reach design strength before placing significant loads."
+        },
+        {
+          "title": "Curing of Concrete",
+          "publisher": "Cement Concrete & Aggregates Australia",
+          "url": "https://ccaa.com.au/wp-content/uploads/2026/12/Curing-of-Concrete.pdf",
+          "words": "Even three days water curing increases this figure to 60%, whilst 28 days water curing increases it to 95%."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Rapid surface drying while newly placed concrete is still plastic causes plastic shrinkage cracks within the first few hours after pouring.",
+      "kind": "fact",
+      "who": "Cement Concrete & Aggregates Australia and Queensland University of Technology",
+      "from": [],
+      "sources": [
+        {
+          "title": "Datasheets",
+          "publisher": "Cement Concrete & Aggregates Australia",
+          "url": "https://ccaa.com.au/resources/datasheets/",
+          "words": "Rapid drying of the surface of the plastic concrete causes it to shrink and crack."
+        },
+        {
+          "title": "Concrete Construction",
+          "publisher": "Queensland University of Technology",
+          "url": "https://www.qut.edu.au/__data/assets/pdf_file/0019/21907/Concrete-construction-teacher-worksheet.pdf",
+          "words": "Concrete will most likely crack due to drying shrinkage."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Fine hairline cracks and noticeable but easily filled wall cracks under 5 mm wide are generally considered normal minor movement under AS 2870-2011 and part of routine maintenance.",
+      "kind": "fact",
+      "who": "Queensland Building and Construction Commission and CSIRO",
+      "from": [],
+      "sources": [
+        {
+          "title": "Protect against subsidence",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+          "words": "walls with cracks that are noticeable but easily filled and are less than 5mm wide"
+        },
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "Cracks noticeable but easily filled. Doors and windows stick slightly."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Wall cracks wider than 5 mm—or warning signs such as distorted window and door frames, fractured service pipes or leaning and bulging walls—indicate more serious movement that should be investigated by a professional.",
+      "kind": "fact",
+      "who": "Queensland Building and Construction Commission and CSIRO",
+      "from": [],
+      "sources": [
+        {
+          "title": "Protect against subsidence",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/home-owner-hub/maintain-protect/protect-against-subsidence",
+          "words": "cracks over 5mm wide that mean all or part of the wall will need to be replaced"
+        },
+        {
+          "title": "Foundation Maintenance and Footing Performance",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/infratech/wp-content/uploads/sites/38/2024/12/2979_FoundationMaintenanceandFootingPerformance_WCAG.pdf",
+          "words": "Window and door frames distort. Walls lean or bulge noticeably, some loss of bearing in beams."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "The Australian Building Codes Board produces and maintains the National Construction Code for federal, state and territory governments, and Australian law requires independent inspection and certification at critical building stages.",
+      "kind": "fact",
+      "who": "Australian Building Codes Board and Australian Government YourHome",
+      "from": [],
+      "sources": [
+        {
+          "title": "National Construction Code (NCC) 2022",
+          "publisher": "Australian Building Codes Board (via Data.gov.au)",
+          "url": "https://data.gov.au/data/dataset/national-construction-code-ncc-2022",
+          "words": "The Australian Building Codes Board, on behalf of the Australian Government and each State and Territory government, produces and maintains the National Construction Code."
+        },
+        {
+          "title": "Building a house",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water (YourHome)",
+          "url": "https://www.yourhome.gov.au/buy-build-renovate/build-house",
+          "words": "Inspection and certification of your project at critical stages is required by law to confirm that it is built in accordance with the approved plans"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "In Queensland, under the Building Regulation 2021, new single detached houses (Class 1a) require mandatory building certifier inspections at excavation, footings and slab (after formwork and reinforcement are placed, before pouring), frame and final stages.",
+      "kind": "fact",
+      "who": "Business Queensland and Queensland Building and Construction Commission",
+      "from": [],
+      "sources": [
+        {
+          "title": "Stages of a building inspection",
+          "publisher": "Business Queensland",
+          "url": "https://www.business.qld.gov.au/industries/building-property-development/building-construction/approvals-inspections/stages",
+          "words": "The Building Regulation 2021 requires mandatory inspections at the following stages for new houses (single detached class 1a buildings):"
+        },
+        {
+          "title": "Building near a boundary?",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/news/building-near-boundary",
+          "words": "New single detached Class 1a houses need inspections at excavation, footings and slab (where applicable), frame and final."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "In New South Wales, under the Environmental Planning and Assessment (Development Certification and Fire Safety) Regulation 2021, an independent Principal Certifier must carry out mandatory critical stage inspections—including after excavation and before pouring reinforced concrete footings or slabs—and a structural engineer's or builder's check cannot replace them if an Occupation Certificate is to be issued.",
+      "kind": "fact",
+      "who": "Building Commission NSW, Hornsby Shire Council and City of Sydney",
+      "from": [],
+      "sources": [
+        {
+          "title": "Frequently asked questions for building certifiers",
+          "publisher": "Building Commission NSW",
+          "url": "https://www.nsw.gov.au/housing-and-construction/compliance-and-regulation/building-certifiers/practice-advice/frequently-asked-questions",
+          "words": "mandatory critical stage inspections required by the principal certifier under the Environmental Planning and Assessment (Development Certification and Fire Safety) Regulation 2021."
+        },
+        {
+          "title": "Critical Stage Inspections and Occupation Certificates",
+          "publisher": "Hornsby Shire Council",
+          "url": "https://www.hornsby.nsw.gov.au/Property/Building-and-development/Building-certification/Critical-Stage-Inspections-and-Occupation-Certificates",
+          "words": "These inspections must be carried out by Hornsby Certifiers irrespective of whether the building work is also inspected by a structural engineer."
+        },
+        {
+          "title": "Appoint the City as principal certifier",
+          "publisher": "City of Sydney",
+          "url": "https://www.cityofsydney.nsw.gov.au/building-certification/appoint-city-principal-certifier",
+          "words": "Mandatory inspections must be carried out before an occupation certificate can be issued."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact millimetre surface-movement ranges for AS 2870 site classes A through E (0 mm, 0–20 mm, 20–40 mm, 40–60 mm, 60–75 mm and >75 mm): only the City of Monash page listed the numeric ranges, while CSIRO's 2024 guide gave qualitative reactivity descriptions only, so the figures were omitted under the two-source rule for numbers.",
+    "Victorian and South Australian building-licence thresholds and state-by-state dollar limits: Victorian Building and Plumbing Commission (bpc.vic.gov.au) and South Australia's Legal Services Commission (lsc.sa.gov.au) could not be opened, Queensland's $3,300 threshold was under proposed reform to $7,500 as of December 2026, and NSW's $5,000 threshold came from a single opened regulator page.",
+    "The 2 mm threshold between hairline and wider cracks in concrete floors: only QBCC stated a 2 mm concrete-floor crack figure, whereas CSIRO's AS 2870 table gave wall-crack widths, so only the double-sourced 5 mm wall-crack threshold was kept.",
+    "CCAA's 180-day test strength percentages (40% when dried immediately, 60% after 3 days water curing, 95% after 28 days) and Safe Work Australia's 20% to 98% crystalline silica range for concrete: each set of figures came from a single opened source, so the qualitative findings and the double-sourced 28-day strength milestone were included instead.",
+    "The 1.5 metre trench-depth threshold for mandatory WHS collapse controls and Safe Work Method Statements: only SafeWork NSW's opened page stated 1.5 metres, while WorkSafe Queensland's opened incident alert did not state a depth figure.",
+    "The specific dates (1890s floods and after 1895) for Queensland's shift to higher house stumps: only the State Library of Queensland page stated those dates, so the post-flood shift was described without dates.",
+    "Direct pages from abcb.gov.au and ncc.abcb.gov.au: the National Construction Code online portal requires registration and did not open directly, so the Australian Building Codes Board's official Data.gov.au dataset page and state regulator NCC guidance were cited instead."
+  ]
+}
