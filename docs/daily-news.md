@@ -1,0 +1,87 @@
+# Daily news
+
+Each Sydney morning Lull saves four short stories, four market numbers and one line on what to watch. The quick read is the titles, summaries, why lines, spotlight readings, number lines and the watch line. It stays at 350 words or fewer. The long read opens when someone taps a story. It is not counted in those 350 words.
+
+## Topics
+
+One story each, from the last 24 hours. Insurance may look back three days.
+
+- **markets:** financial markets and the economy
+- **politics:** Australian politics, or world politics that affects Australia
+- **tech:** AI and technology
+- **insurance:** insurers, premiums, disasters and cover, and regulators such as APRA and ASIC
+
+Pick the most important story in each topic, not a filler. Ask how many people it affects, and how much. Four different events. Nothing covered in the last three days, unless something new has happened. If no honest why line can be written, the story is too small.
+
+Keep the safety rules: blocked subjects, a readable article only, facts only from the source, no copied sentences, Australian spelling, and the fact check that catches made-up or "what if" figures told as real.
+
+## Story fields
+
+The day file is `data/daily/YYYY-MM-DD.json`. Old files with no `stories` list still work. The lead fills the old top-level fields: title, summary, reason, takeaway, source, link, topic and frameworks. `reason` and `takeaway` are the lead's why line.
+
+`stories` holds up to four, lead first. The lead is the biggest of the four. If the lead fails, the next one becomes the lead. If a topic fails, save the others. Save no story file only when all four fail. Never put an old story in place of a missing one.
+
+Each story has:
+
+- `id`: markets, politics, tech or insurance
+- `topic`, `title` (under 70 characters), `summary` (one sentence), `why` (one sentence, 25 words or fewer)
+- `spotlight`: `{lens, position, text, fits}`. `text` is 35 words or fewer. Two stories may share a lens.
+- `frameworks`: all eight lenses
+- `art`: `{file, alt, width, height}`. Alt describes the drawing only.
+- `source`, `link`, `lead`
+- `long`, when the longer read passes: `{paragraphs, sources, words}`
+
+`watch` is `{text, date, source, link}`: one sentence on one confirmed thing in the next seven days. Leave it out if nothing can be confirmed.
+
+`index.json` keeps the lead's date, title, topic and source, and adds `topics` with the ids saved that day.
+
+## Long read
+
+`paragraphs` is a list of `{heading, text}`. Headings are optional and short. No Markdown or HTML. `sources` lists every article used, each with name and link. `words` is the word count.
+
+Aim for 300 to 450 words. If the sources cannot honestly fill 300, write less. Never pad, and never repeat the summary. Gemini may read up to three public articles on the same event. Every fact, figure, name and quote must come from them. The fact check covers the long read sentence by sentence.
+
+Write in your own words, with at most one short quote, named to its speaker. Where sources disagree, say so. Never invent a scene, a quote, a thought or a detail. No "imagine" passages told as real.
+
+Voice: a witty magazine columnist talking to a smart friend. Dry humour, vivid verbs, short sentences mixed with long ones, and a comparison that makes a big number easy to picture. Open on the strangest or most telling true detail, never on "In a move that" or a summary. Shape: the hook, what happened, how it got here, who wins and who pays, what to watch, and a last line worth reading. Explain jargon in the same sentence. Australian spelling.
+
+Joke about systems, jargon, money and absurd situations. Never joke about victims, a person's looks, or any group of people, and take no side in politics. If the story involves deaths, injuries or people losing their homes, drop the humour and write plainly and warmly. No "buckle up", "in a world where", "only time will tell", "game changer", rhetorical questions one after another, or exclamation marks.
+
+Make it in two steps: write it, then one strict edit that cuts dull or clichéd lines and anything the sources do not support. Then fact-check. If the long read fails, save the story without `long`.
+
+## Pictures
+
+Use only the Cedent drawings in `data/daily/art/`, listed in `data/daily/art/index.json`. Each entry has file, width, height, alt, topics, themes and mood (calm, tense or bright). A joke drawing is marked so a sad story cannot use it. Each topic has at least 12 pictures. Files are WebP, at most 900 pixels wide and under 120 KB.
+
+Gemini picks a picture by themes and mood. The code checks that the file exists. No picture repeats within one day, or within ten days while another fit remains. If nothing fits, use a calm general picture for that topic. Deaths, injuries or lost homes: calm pictures only.
+
+To add a picture, copy a Cedent engraving into `data/daily/art/` as WebP, look at it, and add a row to the index. Leave out any drawing that shows words, a brand, a price or a real person. Never make a new picture, and never take one from a news site.
+
+## Numbers
+
+`data/daily/markets.json` has `updated` and `items`. Gemini never supplies, guesses or rounds a number, and never writes the number lines.
+
+- oil: Brent crude, US dollars a barrel. US Energy Information Administration via FRED, `DCOILBRENTEU`.
+- us10y: US 10-year Treasury yield, per cent. US Treasury daily yield curve.
+- btc: Bitcoin, US dollars. CoinGecko public prices. The saved source line is "Powered by CoinGecko".
+- audusd: one Australian dollar in US dollars. Federal Reserve H.10 via FRED, `DEXUSAL`.
+
+The Reserve Bank's published US dollar rate is the WM/Reuters fix, and RBA terms do not allow republishing that third-party rate without consent. Coinbase market-data terms do not allow showing those prices in a public app. EIA's own site refused the download, so oil comes through FRED.
+
+Each item has id, name, value, unit, asOf, previous, change, changePct, yearAverage, yearLow, yearHigh, level, meaning, year, source, link, big and why. `asOf` is the source's own date. `year` is one value a week for the past year, oldest first. `level` is above, near or below the past-year average. Near means within 2 per cent, or within 0.10 percentage points for the 10-year. Under nine months of history, leave level empty. The 10-year's change is in percentage points. `meaning` is a fixed sentence for that number and level. Never call a number good, bad, cheap, right or due to move.
+
+`big` is true when oil moves 3% or more, Bitcoin 5% or more, the Australian dollar 1% or more, or the 10-year 0.10 percentage points or more. `why` stays empty unless `big` is true and one of that day's articles gives a reason. That sentence names who gives the reason, and it goes through the fact check.
+
+If a source fails, keep its last value and old asOf. Reject a missing or wildly out-of-line value. Numbers save even when stories fail, and stories save even when numbers fail.
+
+## Feeds
+
+ABC News, ABC business, ABC politics, Guardian Australia, Guardian Australia business, Guardian Australian politics, Guardian technology, BBC World, BBC business, BBC technology, SBS News, APRA, Insurance Business Australia, and Reserve Bank media releases. A feed is added only after it opens and its articles can be read without a login.
+
+The watch line may also use the Reserve Bank board calendar and the Bureau of Statistics release calendar.
+
+To add a feed, open it, open one article without a login, then add the name, URL and topics in `tools/daily-news.mjs`. To add a topic, add it to `TOPICS`, give it feeds, and give it at least 12 pictures.
+
+## Limits
+
+At most 40 Gemini calls a run. The job may take 45 minutes. If Gemini says the free limit is used up, stop and save what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time.

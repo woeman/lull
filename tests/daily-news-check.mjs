@@ -3,7 +3,11 @@
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { FRAMEWORKS, MAX_CALLS, australianise, checkStory, createGemini, readArticle, runDailyNews, sydneyDate, wordCount } from '../tools/daily-news.mjs';
+import {
+  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, createGemini, quickReadWords,
+  readArticle, runDailyNews, sydneyDate, wordCount
+} from '../tools/daily-news.mjs';
+import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
 
 const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
@@ -18,8 +22,12 @@ function rss(items) {
 
 const NOW = new Date('2026-12-22T08:00:00Z');
 const DATE = sydneyDate(NOW);
-const LINK = 'https://www.abc.net.au/news/2026-12-22/housing-plan/123';
-const LINK2 = 'https://www.abc.net.au/news/2026-12-22/canberra-homes/456';
+const LINKS = {
+  markets: 'https://www.abc.net.au/news/2026-12-22/markets-homes/1',
+  politics: 'https://www.abc.net.au/news/2026-12-22/politics-homes/2',
+  tech: 'https://www.abc.net.au/news/2026-12-22/tech-homes/3',
+  insurance: 'https://www.abc.net.au/news/2026-12-22/insurance-homes/4'
+};
 const FEED_TEXT = 'The government said 12 new homes would be finished this year under the housing plan.';
 const ARTICLE = [
   'The housing minister in Canberra said on Tuesday that 12 new homes would be finished this year.',
@@ -38,43 +46,75 @@ function articleHtml(text = ARTICLE) {
   return `<!doctype html><html><body><article><h1>Housing plan</h1><p>${text}</p></article></body></html>`;
 }
 
-function feedsXml(items) {
-  return rss(items || [{
-    title: 'Housing plan sets a 12-home target',
-    link: LINK,
+const TOPICS = ['markets', 'politics', 'tech', 'insurance'];
+const TITLES = {
+  markets: 'Canberra housing plan names 12 market homes',
+  politics: 'Canberra minister sets a 12-home politics plan',
+  tech: 'Canberra builders sign tech contracts for 12 homes',
+  insurance: 'Canberra renters wait on 12 insured homes'
+};
+
+function feedItems() {
+  return TOPICS.map((id, i) => ({
+    title: TITLES[id],
+    link: LINKS[id],
     body: FEED_TEXT,
-    date: 'Tue, 22 Dec 2026 01:00:00 GMT'
-  }]);
+    date: 'Tue, 22 Dec 2026 0' + (i + 1) + ':00:00 GMT'
+  }));
 }
 
-function sourceItem(text = ARTICLE) {
+function sourceItem(link = LINKS.markets) {
   return {
     title: 'Housing plan sets a 12-home target',
-    link: LINK,
+    link,
     body: FEED_TEXT,
     source: 'ABC News Australia',
-    text: 'Housing plan sets a 12-home target\n' + FEED_TEXT + '\n' + text
+    text: 'Housing plan sets a 12-home target\n' + FEED_TEXT + '\n' + ARTICLE
+  };
+}
+
+function frameworks() {
+  const out = {};
+  for (const lens of FRAMEWORKS) {
+    const positions = {};
+    for (const p of lens.positions) positions[p.key] = para('In Canberra the plan still names 12 homes.');
+    out[lens.id] = { summary: 'This lens asks how the 12 homes in Canberra would land for people who rent.', positions };
+  }
+  out.prism.focus = 'North';
+  out.ethos.weights = { Duties: 0.4, Consequences: 0.4, Virtues: 0.2 };
+  return out;
+}
+
+function reading(id, extra = {}) {
+  return {
+    title: extra.title || TITLES[id],
+    summary: extra.summary || 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
+    why: extra.why || 'Renters in Canberra are still waiting on the 12 homes.',
+    topic: extra.topic || id,
+    spotlight: extra.spotlight || { lens: 'spectrum', position: 'Centre', text: 'A Centre reading asks whether the 12 homes in Canberra are a compromise the evidence can support.', fits: 'a public housing choice' },
+    picture: extra.picture || id + '.webp',
+    frameworks: extra.frameworks || frameworks(),
+    reason: extra.reason,
+    takeaway: extra.takeaway
   };
 }
 
 function goodReading(extra = {}) {
-  const frameworks = {};
-  for (const lens of FRAMEWORKS) {
-    const positions = {};
-    for (const p of lens.positions) positions[p.key] = para('In Canberra the plan still names 12 homes.');
-    frameworks[lens.id] = { summary: 'This lens asks how the 12 homes in Canberra would land for people who rent.', positions };
-  }
-  frameworks.prism.focus = 'North';
-  frameworks.ethos.weights = { Duties: 0.4, Consequences: 0.4, Virtues: 0.2 };
+  const base = reading('markets', extra);
   return {
-    title: extra.title || 'Canberra housing plan names 12 homes this year',
-    summary: extra.summary || 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
-    reason: extra.reason || 'A slow build leaves renters in Canberra waiting while the official target stays small.',
-    takeaway: extra.takeaway || 'Watch whether the 12 homes in Canberra actually get built, or stay a promise on paper.',
-    topic: extra.topic || 'housing',
-    frameworks: extra.frameworks || frameworks
+    ...base,
+    reason: extra.reason || base.why,
+    takeaway: extra.takeaway || 'Watch whether the 12 homes in Canberra actually get built.'
   };
 }
+
+const CATALOG = TOPICS.map(id => ({
+  file: id + '.webp', width: 900, height: 500, alt: 'A calm drawing for ' + id + '.',
+  topics: [id], themes: [id], mood: 'calm', joke: false
+})).concat([
+  { file: 'joke.webp', width: 900, height: 500, alt: 'A joke drawing.', topics: ['insurance'], themes: ['storm'], mood: 'bright', joke: true },
+  { file: 'spare.webp', width: 900, height: 500, alt: 'A spare calm drawing.', topics: ['markets', 'politics', 'tech', 'insurance'], themes: ['calm'], mood: 'calm', joke: false }
+]);
 
 function mockGemini(script) {
   let i = 0;
@@ -85,42 +125,76 @@ function mockGemini(script) {
       const step = script[Math.min(i, script.length - 1)];
       i++;
       if (step instanceof Error) throw step;
-      return typeof step === 'function' ? step() : step;
+      return typeof step === 'function' ? step(prompt) : step;
     },
     calls: () => i,
     prompts: () => prompts
   };
 }
 
-function mockFetch({ dead, pages } = {}) {
+function pickReply(ids = TOPICS) {
+  return {
+    stories: ids.map((id, i) => ({
+      id, link: LINKS[id], event: 'event-' + id, people: 'renters', impact: 'homes', rank: i + 1
+    }))
+  };
+}
+
+function longDraft(extra = '') {
+  return {
+    paragraphs: [{
+      heading: 'The Canberra count',
+      text: 'Canberra still has a promise of 12 homes, and the minister said on Tuesday that builders had already signed the first contracts. ' + extra
+    }]
+  };
+}
+
+function dayScript(ids = TOPICS, readings = {}) {
+  const script = [pickReply(ids)];
+  for (const id of ids) script.push(readings[id] || reading(id), { claims: [] }, longDraft(), longDraft(), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  return script;
+}
+
+function mockFetch({ dead, pages, block } = {}) {
   return async url => {
     const href = String(url);
     if (dead && href.includes(dead)) return { ok: false, status: 503, text: async () => '' };
     if (href.includes('generativelanguage')) return { ok: false, status: 500, text: async () => '' };
+    if (href.includes('rba.gov.au') || href.includes('abs.gov.au')) return { ok: true, status: 200, text: async () => '<html><body><p>No dated meeting is listed in this short note for the coming week.</p></body></html>' };
     if (pages && pages[href]) {
       const page = pages[href];
       return { ok: page.status === 200, status: page.status, text: async () => page.body };
     }
-    if (href.startsWith('https://www.abc.net.au/')) {
-      return { ok: true, status: 200, text: async () => articleHtml() };
-    }
-    return { ok: true, status: 200, text: async () => feedsXml() };
+    if (block && href === block) return { ok: false, status: 403, text: async () => 'blocked' };
+    if (href.startsWith('https://www.abc.net.au/news/')) return { ok: true, status: 200, text: async () => articleHtml() };
+    if (href.includes('example.test')) return { ok: true, status: 200, text: async () => rss(feedItems()) };
+    return { ok: true, status: 200, text: async () => rss(feedItems()) };
   };
 }
 
 async function withRoot(fn) {
   const root = await mkdtemp(join(tmpdir(), 'lull-daily-'));
-  await mkdir(join(root, 'data/daily'), { recursive: true });
+  await mkdir(join(root, 'data/daily/art'), { recursive: true });
   await writeFile(join(root, 'data/daily/index.json'), JSON.stringify({ days: [] }, null, 2));
+  await writeFile(join(root, 'data/daily/art/index.json'), JSON.stringify({ pictures: CATALOG }, null, 2));
   try { return await fn(root); }
   finally { await rm(root, { recursive: true, force: true }); }
 }
 
-const pick = { link: LINK, topic: 'housing' };
 const quiet = { log() {}, error() {} };
+const feeds = TOPICS.map(id => ({ name: 'ABC News Australia', url: 'https://example.test/' + id, topics: [id] }));
+
+async function run(root, script, extra = {}) {
+  return runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(extra.fetch || {}),
+    gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: extra.skipMarkets !== false,
+    marketSeries: extra.marketSeries
+  });
+}
 
 check(wordCount(ARTICLE) >= 120, 'the made-up article is long enough to count as source text');
-check(MAX_CALLS === 10, 'the daily Gemini call cap is 10');
+check(MAX_CALLS === 40, 'the daily Gemini call cap is 40');
 
 {
   const item = sourceItem();
@@ -144,125 +218,118 @@ check(MAX_CALLS === 10, 'the daily Gemini call cap is 10');
   check(australianise('Organizing starts in Canberra.', '') === 'Organising starts in Canberra.', 'a capitalised US spelling keeps its capital');
   check(australianise('The Department of Defense met in Canberra.', 'The Department of Defense met in Canberra.') === 'The Department of Defense met in Canberra.', 'a proper name is left alone');
   check(australianise('See https://example.com/organizing/defense for the note.', '') === 'See https://example.com/organizing/defense for the note.', 'a link is left alone');
+  const unsupported = { ...reading('markets'), why: 'This will reshape shopping habits in distant cities next spring.', source: item.source, link: item.link };
+  check(checkStory(unsupported, item).some(e => e.includes('why line is not supported')), 'an unsupported why line fails');
+  const badLens = { ...reading('markets'), spotlight: { lens: 'weather', position: 'Centre', text: 'A short reading about the 12 homes in Canberra today.', fits: 'a poor fit' }, source: item.source, link: item.link };
+  check(checkStory(badLens, item).some(e => e.includes('spotlight lens')), 'a spotlight that is not one of the lenses fails');
 }
 
 {
-  const blocked = await readArticle(LINK, async () => ({ ok: false, status: 403, text: async () => 'no' }));
+  const blocked = await readArticle(LINKS.markets, async () => ({ ok: false, status: 403, text: async () => 'no' }));
   check(!blocked.ok && blocked.reason === 'page is blocked', 'a blocked page is refused');
-  const short = await readArticle(LINK, async () => ({ ok: true, status: 200, text: async () => articleHtml('Too short to use.') }));
+  const short = await readArticle(LINKS.markets, async () => ({ ok: true, status: 200, text: async () => articleHtml('Too short to use.') }));
   check(!short.ok && short.reason.includes('120 words'), 'a short page is refused');
-  const paywalled = await readArticle(LINK, async () => ({ ok: true, status: 200, text: async () => '<html><body>Subscribe to continue reading this story.</body></html>' }));
+  const paywalled = await readArticle(LINKS.markets, async () => ({ ok: true, status: 200, text: async () => '<html><body>Subscribe to continue reading this story.</body></html>' }));
   check(!paywalled.ok && paywalled.reason === 'page is paywalled', 'a paywalled page is refused');
-  const open = await readArticle(LINK, async () => ({ ok: true, status: 200, text: async () => articleHtml() }));
+  const open = await readArticle(LINKS.markets, async () => ({ ok: true, status: 200, text: async () => articleHtml() }));
   check(open.ok && wordCount(open.text) >= 120, 'a readable page gives its text');
 }
 
 await withRoot(async root => {
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini: mockGemini([pick, goodReading(), { claims: [] }]),
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
-  });
+  const result = await run(root, dayScript());
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const index = JSON.parse(await readFile(join(root, 'data/daily/index.json'), 'utf8'));
-  check(result.status === 'saved', 'good day saves a story');
-  check(saved.link === LINK && saved.source === 'ABC News Australia', 'good day keeps the feed link and source');
-  check(saved.topic === 'housing', 'good day stores the topic from the reading');
-  check(saved.frameworks?.prism?.focus === 'North', 'good day stores the prism focus');
-  check(saved.frameworks?.ethos?.weights?.Duties === 0.4, 'good day stores ethos weights');
-  check(index.days.some(d => d.dateISO === DATE), 'good day is listed in the index');
+  check(result.status === 'saved', 'four good stories save');
+  check(saved.stories.length === 4 && saved.stories[0].lead === true, 'four good stories are saved with the lead first');
+  check(saved.reason === saved.stories[0].why && saved.takeaway === saved.stories[0].why, 'the lead why line is kept in reason and takeaway');
+  check(saved.title === saved.stories[0].title && saved.frameworks?.prism?.focus === 'North', 'the lead still fills the old top-level fields');
+  check(index.days[0].topics.join(',') === 'markets,politics,tech,insurance', 'the index lists the topics saved that day');
+  check(quickReadWords(saved) <= 350, 'four good stories stay inside the quick read');
+  check(saved.stories.every(s => s.long?.paragraphs?.length && s.long.sources?.length), 'four good stories keep a long read');
 });
 
 await withRoot(async root => {
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini: mockGemini([pick, { title: 'Broken' }, { title: 'Still broken' }]),
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
-  });
-  let exists = true;
-  try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { exists = false; }
-  check(result.status === 'check-failed', 'broken reply fails the checks');
-  check(!exists, 'broken reply saves nothing');
-});
-
-await withRoot(async root => {
-  await writeFile(join(root, 'data/daily/2026-12-21.json'), JSON.stringify({ title: 'Yesterday stays', dateISO: '2026-12-21' }, null, 2));
-  await writeFile(join(root, 'data/daily/index.json'), JSON.stringify({ days: [{ dateISO: '2026-12-21', title: 'Yesterday stays', topic: 'housing', source: 'ABC News Australia' }] }, null, 2));
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini: mockGemini([pick, { title: 'Broken' }, { title: 'Still broken' }]),
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
-  });
-  const yesterday = JSON.parse(await readFile(join(root, 'data/daily/2026-12-21.json'), 'utf8'));
-  let today = true;
-  try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { today = false; }
-  check(result.status === 'check-failed', 'a draft that fails twice does not save');
-  check(!today && yesterday.title === 'Yesterday stays', 'a failed draft keeps the previous story');
-});
-
-await withRoot(async root => {
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet,
-    fetchImpl: mockFetch({ dead: 'guardian' }),
-    gemini: mockGemini([pick, goodReading(), { claims: [] }]),
-    feeds: [
-      { name: 'Guardian Australia', url: 'https://example.test/guardian' },
-      { name: 'ABC News Australia', url: 'https://example.test/abc' }
-    ]
-  });
-  check(result.status === 'saved', 'a dead feed does not stop the other feeds');
-});
-
-await withRoot(async root => {
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet,
-    fetchImpl: mockFetch({
-      pages: {
-        [LINK]: { status: 403, body: 'blocked' },
-        [LINK2]: { status: 200, body: articleHtml() }
-      }
-    }),
-    gemini: mockGemini([pick, goodReading({ title: 'Canberra homes plan names 12 houses this year' })]),
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
-  });
-  check(result.status !== 'saved', 'one blocked page with no other readable story saves nothing');
-});
-
-await withRoot(async root => {
-  const fetchImpl = async url => {
-    const href = String(url);
-    if (href.includes('example.test/abc')) {
-      return {
-        ok: true, status: 200, text: async () => feedsXml([
-          { title: 'Housing plan sets a 12-home target', link: LINK, body: FEED_TEXT, date: 'Tue, 22 Dec 2026 01:00:00 GMT' },
-          { title: 'Canberra homes plan names 12 houses', link: LINK2, body: FEED_TEXT, date: 'Tue, 22 Dec 2026 02:00:00 GMT' }
-        ])
-      };
-    }
-    if (href === LINK) return { ok: false, status: 403, text: async () => 'blocked' };
-    if (href === LINK2) return { ok: true, status: 200, text: async () => articleHtml() };
-    return { ok: false, status: 404, text: async () => '' };
-  };
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl,
-    gemini: mockGemini([pick, goodReading(), { claims: [] }]),
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
-  });
+  const result = await run(root, dayScript(['markets', 'politics', 'tech']), { fetch: { block: LINKS.insurance } });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
-  check(result.status === 'saved' && saved.link === LINK2, 'a blocked page makes the script choose another story');
+  check(result.status === 'saved' && saved.stories.length === 3, 'a missing topic still saves the others');
+  check(!saved.stories.some(s => s.id === 'insurance'), 'the missing topic is not filled with an old story');
 });
 
 await withRoot(async root => {
-  const bad = goodReading({ summary: 'A minister in Canberra says 999 homes will be finished this year under a new housing plan.' });
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini: mockGemini([pick, bad, bad]),
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
-  });
+  const broken = { title: 'Broken' };
+  const script = [pickReply(), broken, broken, broken];
+  for (const id of ['politics', 'tech', 'insurance']) script.push(reading(id), { claims: [] }, longDraft(), longDraft(), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  const result = await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(result.status === 'saved' && saved.stories[0].id !== 'markets', 'a failed lead makes the next story the lead');
+  check(saved.stories[0].lead === true && saved.title === saved.stories[0].title, 'the new lead fills the old top-level fields');
+});
+
+{
+  const day = {
+    title: 'One', summary: 'Canberra story one.', why: 'Canberra renters wait.',
+    stories: [
+      { id: 'markets', title: 'Canberra housing plan names 12 homes', summary: 'A', why: 'Renters in Canberra wait.', spotlight: { lens: 'spectrum' }, art: { file: 'markets.webp' }, link: LINKS.markets, lead: true },
+      { id: 'politics', title: 'Canberra housing plan names 12 homes today', summary: 'B', why: 'Renters in Canberra wait.', spotlight: { lens: 'macro' }, art: { file: 'politics.webp' }, link: LINKS.markets, lead: false }
+    ]
+  };
+  check(checkDay(day, { catalog: CATALOG, files: new Set(CATALOG.map(p => p.file)) }).some(e => e.includes('same event')), 'the same event twice fails');
+}
+
+{
+  const long = 'word '.repeat(40).trim();
+  const day = {
+    stories: TOPICS.map((id, i) => ({
+      id, title: long, summary: long, why: long, spotlight: { lens: 'spectrum', text: long },
+      art: { file: id + '.webp' }, link: LINKS[id], lead: i === 0
+    }))
+  };
+  check(checkDay(day, { catalog: CATALOG, files: new Set(CATALOG.map(p => p.file)) }).some(e => e.includes('quick read')), 'a quick read over 350 words fails');
+}
+
+{
+  const day = {
+    stories: [{ id: 'markets', title: 'Canberra plan', summary: 'Canberra plan today.', why: 'Renters in Canberra wait.', spotlight: { lens: 'spectrum' }, art: { file: 'missing.webp' }, link: LINKS.markets, lead: true }]
+  };
+  check(checkDay(day, { catalog: CATALOG, files: new Set(CATALOG.map(p => p.file)) }).some(e => e.includes('does not exist')), 'a picture that does not exist fails');
+}
+
+{
+  const day = {
+    stories: [
+      { id: 'markets', title: 'Canberra markets plan', summary: 'Canberra plan today.', why: 'Renters in Canberra wait.', spotlight: { lens: 'spectrum' }, art: { file: 'spare.webp' }, link: LINKS.markets, lead: true },
+      { id: 'politics', title: 'Canberra politics plan', summary: 'Canberra plan today.', why: 'Renters in Canberra wait.', spotlight: { lens: 'spectrum' }, art: { file: 'spare.webp' }, link: LINKS.politics, lead: false }
+    ]
+  };
+  check(checkDay(day, { catalog: CATALOG, files: new Set(CATALOG.map(p => p.file)) }).some(e => e.includes('repeated')), 'a picture repeated in one day fails');
+}
+
+{
+  const day = {
+    stories: [{ id: 'insurance', title: 'Flood kills two in town', summary: 'Two people died today.', why: 'Families lost homes.', spotlight: { lens: 'spectrum' }, art: { file: 'joke.webp' }, link: LINKS.insurance, lead: true }]
+  };
+  check(checkDay(day, { catalog: CATALOG, files: new Set(['joke.webp']), sad: { insurance: true } }).some(e => e.includes('joke picture')), 'a joke picture on a sad story fails');
+}
+
+{
+  const day = {
+    stories: [{ id: 'markets', title: 'Canberra plan', summary: 'Canberra plan today.', why: 'Renters in Canberra wait.', spotlight: { lens: 'spectrum' }, art: { file: 'markets.webp' }, link: LINKS.markets, lead: true }],
+    watch: { text: 'A vote is coming.', date: '2026-12-24' }
+  };
+  check(checkDay(day, { catalog: CATALOG, files: new Set(['markets.webp']) }).some(e => e.includes('watch item needs a source')), 'a watch item with no source fails');
+}
+
+{
+  const old = { title: 'Queensland beats Northern Territory in mango harvest', summary: 'Queensland leads the mango crop.', reason: 'Growers feel the change.' };
+  check(checkDay(old).length === 0, 'an old file with no stories list still works');
+}
+
+await withRoot(async root => {
+  const result = await run(root, [pickReply(), { title: 'Broken' }, { title: 'Still broken' }, { title: 'Broken' }, { title: 'Still broken' }, { title: 'Broken' }, { title: 'Still broken' }, { title: 'Broken' }, { title: 'Still broken' }]);
   let exists = true;
   try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { exists = false; }
-  check(result.status === 'check-failed', 'a wrong number fails the checks');
-  check(!exists, 'a wrong number saves nothing');
+  check(result.status !== 'saved' && !exists, 'a broken reply saves no story file');
 });
 
 await withRoot(async root => {
@@ -270,139 +337,130 @@ await withRoot(async root => {
   let called = 0;
   const result = await runDailyNews({
     root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini: { generate: async () => { called++; return pick; }, calls: () => called },
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
+    gemini: { generate: async () => { called++; return pickReply(); }, calls: () => called },
+    feeds, catalog: CATALOG, skipMarkets: true
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
-  check(result.status === 'exists', 'a day that already exists stops');
-  check(called === 0, 'a day that already exists makes no Gemini call');
-  check(saved.title === 'Already saved', 'a day that already exists is left unchanged');
+  check(result.status === 'exists' && called === 0 && saved.title === 'Already saved', 'a day that already exists is left unchanged');
 });
 
 {
   const seen = [];
   const gemini = createGemini({
-    apiKey: 'test-key',
-    log: quiet,
-    retryDelayMs: 0,
+    apiKey: 'test-key', log: quiet, retryDelayMs: 0,
     fetchImpl: async url => {
       seen.push(String(url));
       if (String(url).includes('gemini-3.8-flash')) return { ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' };
-      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ link: LINK, topic: 'housing' }) }] } }] }) };
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ link: LINKS.markets, topic: 'housing' }) }] } }] }) };
     }
   });
   const first = await gemini.generate('pick', { type: 'object' });
   const second = await gemini.generate('pick again', { type: 'object' });
   check(first.topic === 'housing' && second.topic === 'housing', 'a busy Flash model falls back to Flash-Lite');
   check(seen.filter(u => u.includes('gemini-3.8-flash')).length === 1, 'later calls stay on Flash-Lite after Flash was busy');
-  check(gemini.calls() === 3, 'the fallback stays inside the daily call limit');
-}
-
-{
-  let liteCalls = 0;
-  const gemini = createGemini({
-    apiKey: 'test-key',
-    log: quiet,
-    retryDelayMs: 0,
-    fetchImpl: async url => {
-      if (String(url).includes('gemini-3.8-flash')) return { ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' };
-      liteCalls++;
-      if (liteCalls === 2) return { ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' };
-      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ title: 'Housing plan' }) }] } }] }) };
-    }
-  });
-  await gemini.generate('pick', { type: 'object' });
-  const written = await gemini.generate('write', { type: 'object' });
-  check(written.title === 'Housing plan' && gemini.calls() === 5 && gemini.calls() <= MAX_CALLS, 'a busy Flash-Lite model is tried once more');
 }
 
 {
   const gemini = createGemini({
-    apiKey: 'test-key',
-    log: quiet,
-    retryDelayMs: 0,
+    apiKey: 'test-key', log: quiet, retryDelayMs: 0,
     fetchImpl: async () => ({ ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' })
   });
   let stopped = '';
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 20; i++) {
     try { await gemini.generate('pick', { type: 'object' }); }
     catch (e) { stopped = String(e.message || e); }
   }
-  check(gemini.calls() === 10, 'busy models may use all 10 calls');
-  check(stopped.includes('stopped after 10 Gemini calls'), 'an eleventh Gemini call is refused by our own cap');
+  check(gemini.calls() === 40, 'busy models may use all 40 calls');
+  check(stopped.includes('stopped after 40 Gemini calls'), 'a further Gemini call is refused by our own cap');
+}
+
+function series(start, days, value, last) {
+  const rows = [];
+  for (let i = 0; i < days; i++) {
+    const date = new Date(Date.parse(start + 'T00:00:00Z') + i * 864e5).toISOString().slice(0, 10);
+    rows.push({ date, value: i === days - 1 && last != null ? last : value });
+  }
+  return rows;
+}
+
+check(levelFor('oil', 110, 100, 360) === 'above', 'a level above the yearly average is above');
+check(levelFor('oil', 101, 100, 360) === 'near', 'a level within 2 per cent of the average is near');
+check(levelFor('oil', 90, 100, 360) === 'below', 'a level below the yearly average is below');
+check(levelFor('us10y', 4.18, 4.10, 360) === 'near', 'the 10-year is near within 0.10 percentage points');
+check(levelFor('oil', 130, 100, 100) === '', 'under nine months of history leaves the level empty');
+
+{
+  const oilRows = series('2025-11-01', 410, 80);
+  oilRows[oilRows.length - 1] = { date: '2026-12-15', value: 83.33 };
+  oilRows[oilRows.length - 2] = { date: '2026-12-14', value: 84.28 };
+  const oil = buildItem('oil', oilRows.filter(row => row.date <= '2026-12-15'));
+  check(oil.asOf === '2026-12-15', 'an old oil date is kept as the source date');
+  const ten = buildItem('us10y', series('2025-12-01', 400, 4.1, 4.2));
+  check(ten.changePct == null && Math.abs(ten.change - 0.1) < 1e-9, 'the 10-year change is in percentage points');
 }
 
 await withRoot(async root => {
-  const reading = goodReading({ reason: 'A slow build leaves renters in Canberra waiting while the official target is still organizing.' });
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini: mockGemini([pick, reading, { claims: [] }]),
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
+  const previous = {
+    updated: '2026-12-21T00:00:00.000Z',
+    items: [{ id: 'oil', name: 'Brent crude', value: 80, unit: 'US dollars a barrel', asOf: '2026-12-10', previous: { value: 79, date: '2026-12-09' }, change: 1, changePct: 1.2, yearAverage: 78, yearLow: 70, yearHigh: 90, level: 'above', meaning: 'kept', year: [], source: 'test', link: 'https://example.test/oil', big: false, why: '' }]
+  };
+  await writeFile(join(root, 'data/daily/markets.json'), JSON.stringify(previous, null, 2));
+  const result = await refreshMarkets({
+    root, now: NOW, log: quiet,
+    fetchImpl: async () => ({ ok: false, status: 503, text: async () => '' }),
+    series: {
+      us10y: series('2025-12-01', 400, 4.1),
+      btc: series('2025-12-01', 400, 50000),
+      audusd: series('2025-12-01', 400, 0.65)
+    }
   });
-  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
-  check(result.status === 'saved', 'a US spelling is corrected before the checks');
-  check(saved.reason.includes('organising') && !saved.reason.includes('organizing'), 'the saved story uses Australian spelling');
+  const oil = result.file.items.find(it => it.id === 'oil');
+  check(oil && oil.value === 80 && oil.asOf === '2026-12-10', 'a number source that is down keeps its last value and date');
 });
 
 await withRoot(async root => {
-  const gemini = mockGemini([
-    pick,
-    goodReading({ title: 'A modest homes target' }),
-    { title: 'Canberra housing plan names 12 homes' },
-    { claims: [] }
-  ]);
+  const markets = {
+    updated: NOW.toISOString(),
+    items: ['oil', 'us10y', 'btc', 'audusd'].map(id => ({
+      id, name: id, value: 1, unit: 'x', asOf: '2026-12-22', previous: { value: 1, date: '2026-12-21' },
+      change: id === 'btc' ? 4000 : 1, changePct: id === 'us10y' ? null : 6, yearAverage: 1, yearLow: 1, yearHigh: 1,
+      level: 'near', meaning: meaningFor(id, 'near'), year: [], source: 'test', link: 'https://example.test', big: id === 'btc', why: ''
+    }))
+  };
+  await writeFile(join(root, 'data/daily/markets.json'), JSON.stringify(markets, null, 2));
   const result = await runDailyNews({
     root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini,
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
+    gemini: mockGemini(dayScript().concat([{ reasons: [{ id: 'btc', why: '' }] }])),
+    feeds, catalog: CATALOG, skipMarkets: true
   });
-  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
-  check(result.status === 'saved' && saved.title === 'Canberra housing plan names 12 homes', 'a title with no source name is replaced on its own');
-  check(saved.summary === goodReading().summary, 'a title-only retry leaves the rest of the reading unchanged');
-  check(gemini.prompts().some(p => p.includes('Write one new title')), 'the retry asks for a new title only');
-  check(gemini.calls() === 4, 'a title-only retry uses one extra Gemini call before the fact check');
+  const saved = JSON.parse(await readFile(join(root, 'data/daily/markets.json'), 'utf8'));
+  const btc = saved.items.find(it => it.id === 'btc');
+  check(result.status === 'saved' && btc.big === true && btc.why === '', 'a big move with no reason in the articles leaves why empty');
+  check(checkMarkets(saved).length === 0, 'saved market numbers pass their checks');
 });
 
-await withRoot(async root => {
-  const fixed = para('Canberra renters are still waiting on those 12 homes.');
-  const gemini = mockGemini([
-    pick,
-    goodReading(),
-    { claims: [{ paragraph: 'Macro / Demand', problem: 'The source does not say shoppers bought cheaper homes.' }] },
-    { replacements: [{ paragraph: 'Macro / Demand', text: fixed }] },
-    { claims: [] }
-  ]);
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini,
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
-  });
-  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
-  check(result.status === 'saved', 'a fact-check rewrite can still save');
-  check(saved.frameworks.macro.positions.Demand[0] === fixed, 'only the named paragraph is rewritten');
-  check(saved.title === goodReading().title, 'a fact-check rewrite leaves the title unchanged');
-  check(gemini.prompts().some(p => p.includes('List every claim the source does not support')), 'the fact check asks for unsupported claims');
-});
+{
+  const sourceText = ARTICLE;
+  const base = {
+    paragraphs: [{ heading: 'Canberra', text: 'The minister in Canberra said 12 homes would be finished this year.' }],
+    sources: [{ name: 'ABC News Australia', link: LINKS.markets }],
+    words: 12
+  };
+  check(checkLong({ ...base, paragraphs: [{ text: 'Canberra will finish 999 homes this year.' }], words: 7 }, { sourceText }).some(e => e.includes('not in the sources')), 'a long read with an unsupported fact fails');
+  const tooLong = { ...base, paragraphs: [{ text: words(460) + ' Canberra 12' }], words: 462 };
+  check(checkLong(tooLong, { sourceText }).some(e => e.includes('450')), 'a long read that is too long fails');
+  check(checkLong({ ...base, paragraphs: [{ text: 'What a joke the Canberra flood was for the 12 homes.' }], words: 12 }, { sourceText, sad: true }).some(e => e.includes('jokes')), 'a long read with a joke on a sad story fails');
+  check(checkLong({ ...base, sources: [] }, { sourceText }).some(e => e.includes('needs sources')), 'a long read with no sources fails');
+}
 
 await withRoot(async root => {
-  await writeFile(join(root, 'data/daily/2026-12-21.json'), JSON.stringify({ title: 'Yesterday stays', dateISO: '2026-12-21' }, null, 2));
-  await writeFile(join(root, 'data/daily/index.json'), JSON.stringify({ days: [{ dateISO: '2026-12-21', title: 'Yesterday stays', topic: 'housing', source: 'ABC News Australia' }] }, null, 2));
-  const result = await runDailyNews({
-    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini: mockGemini([
-      pick,
-      goodReading(),
-      { claims: [{ paragraph: 'summary', problem: 'The source does not say this.' }] },
-      { replacements: [{ paragraph: 'summary', text: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.' }] },
-      { claims: [{ paragraph: 'summary', problem: 'The source still does not say this.' }] }
-    ]),
-    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
-  });
-  const yesterday = JSON.parse(await readFile(join(root, 'data/daily/2026-12-21.json'), 'utf8'));
-  let today = true;
-  try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { today = false; }
-  check(result.status === 'fact-failed', 'a fact check that still fails saves nothing');
-  check(!today && yesterday.title === 'Yesterday stays', 'a failed fact check keeps the previous story');
+  const script = [pickReply()];
+  for (const id of TOPICS) script.push(reading(id), { claims: [] }, { paragraphs: [{ text: 'Canberra will finish 999 homes.' }] }, { paragraphs: [{ text: 'Canberra will finish 999 homes.' }] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  const result = await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(result.status === 'saved' && saved.stories.length === 4, 'a failed long read still saves the story');
+  check(saved.stories.every(s => !s.long), 'a story is saved without long when the long read fails');
 });
 
 if (failures.length) {

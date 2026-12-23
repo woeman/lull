@@ -19,7 +19,7 @@ jobs:
   daily-news:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/grok/daily-news'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - name: Check out this branch
         uses: actions/checkout@v4
@@ -40,28 +40,14 @@ jobs:
             exit 1
           fi
 
-      - name: Stop if today's story already exists
-        id: today
-        run: |
-          DATE=$(TZ=Australia/Sydney date +%F)
-          echo "date=$DATE" >> "$GITHUB_OUTPUT"
-          if [ -f "data/daily/${DATE}.json" ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "Today's file data/daily/${DATE}.json already exists. Stopping."
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Write today's story
-        if: steps.today.outputs.exists != 'true'
+      - name: Write today's stories and market numbers
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node tools/daily-news.mjs
 
-      - name: Commit today's story
-        if: steps.today.outputs.exists != 'true'
+      - name: Commit today's files
         run: |
-          DATE="${{ steps.today.outputs.date }}"
+          DATE=$(TZ=Australia/Sydney date +%F)
           BRANCH="${{ github.ref_name }}"
           if [ "$BRANCH" != "main" ] && [ "$BRANCH" != "grok/daily-news" ]; then
             echo "Refusing to commit on $BRANCH."
@@ -71,10 +57,6 @@ jobs:
             echo "Refusing to save a test push onto main."
             exit 1
           fi
-          if [ ! -f "data/daily/${DATE}.json" ]; then
-            echo "No new story was saved. Yesterday's story stays on Home."
-            exit 1
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/daily
@@ -82,11 +64,15 @@ jobs:
             echo "Nothing to commit."
             exit 0
           fi
+          if [ ! -f "data/daily/${DATE}.json" ] && [ ! -f "data/daily/markets.json" ]; then
+            echo "No new story or market file was saved."
+            exit 1
+          fi
           git commit -m "Daily news: ${DATE}"
           git push origin "HEAD:${BRANCH}"
 
       - name: Request a Pages build
-        if: steps.today.outputs.exists != 'true' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
