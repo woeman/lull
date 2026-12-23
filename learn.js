@@ -502,7 +502,7 @@
       store = blank(); save(); drawProgress(); $('#main [role=status]').textContent = 'Learning progress cleared.';
     }, 'btn ghost');
     main.append(h('h2', { class: 'section' }, 'Your data'),
-      h('p', { class: 'muted' }, stored ? 'Saved in this browser only. The backup on the stations\' Progress page (Field journal) includes it.' : 'Browser storage is unavailable, so progress lasts only for this visit.'),
+      h('p', { class: 'muted' }, stored ? 'Saved in this browser only. The backup on the stations\' Progress page (Notebook) includes it.' : 'Browser storage is unavailable, so progress lasts only for this visit.'),
       reset, status);
   }
 

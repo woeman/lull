@@ -1,9 +1,9 @@
 // LULL learner profile.
-// Keeps a private, local record of what has been explored on board: which
+// Keeps a private, local record of what has been explored: which
 // structures, elements, places and instruments have been studied, flag quiz
 // results, active study time per station and the days studied. Everything is
 // stored in this browser under `lull.profile`; nothing is sent anywhere.
-// Investigation progress is not copied here: it is read live from the existing
+// Experiment progress is not copied here: it is read live from the existing
 // `lull.field.*` and `lull.quen.*` saves so earlier work always counts.
 // research-deck.js reports activity through note/station/flagAnswer/filed and
 // supplies totals and navigation through connect().
@@ -11,7 +11,7 @@ globalThis.lullProfile=(()=>{
   const KEY='lull.profile',RECENT=8,IDLE=120000,TICK=15000;
   const stations=['anatomy','chemistry','geography','physics','astronomy','geology','biology','mathematics','history','economics','politics','philosophy','wonders','art','music','literature','mythology','film'];
   const stationNames={anatomy:'Anatomy',chemistry:'Chemistry',geography:'Geography',physics:'Physics',astronomy:'Astronomy',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',economics:'Economics',politics:'Politics',philosophy:'Philosophy',wonders:'Wonders of the World',art:'Art & Architecture',music:'Music',literature:'Literature & Poetry',mythology:'Mythology & Religion',film:'Film'};
-  const kinds={anatomy:'Structure',element:'Element',place:'Place',lab:'Instrument',astronomy:'Sky object',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',economics:'Economics',politics:'Politics',philosophy:'Philosophy',wonders:'Wonder',art:'Art',music:'Music',literature:'Literature',mythology:'Myth',film:'Film',filed:'Investigation filed'};
+  const kinds={anatomy:'Structure',element:'Element',place:'Place',lab:'Instrument',astronomy:'Sky object',geology:'Geology',biology:'Biology',mathematics:'Mathematics',history:'History',economics:'Economics',politics:'Politics',philosophy:'Philosophy',wonders:'Wonder',art:'Art',music:'Music',literature:'Literature',mythology:'Myth',film:'Film',filed:'Experiment done'};
   const blank=()=>({version:1,name:'',started:new Date().toISOString(),days:[],time:{anatomy:0,chemistry:0,geography:0,physics:0,astronomy:0,geology:0,biology:0,mathematics:0,history:0,economics:0,politics:0,philosophy:0,wonders:0,art:0,music:0,literature:0,mythology:0,film:0},
     anatomy:[],element:[],place:[],lab:[],astronomy:[],geology:[],biology:[],mathematics:[],history:[],economics:[],politics:[],philosophy:[],wonders:[],art:[],music:[],literature:[],mythology:[],film:[],filed:[],flags:{answered:0,correct:0,streak:0,best:0,known:[]},recent:[]});
   let deck=null,station='',lastInput=0,saveTimer=0,stored=true;
@@ -179,11 +179,11 @@ globalThis.lullProfile=(()=>{
     const go2=box('a','field-link','Open Learn ↗');go2.href='learn.html';go2.style.display='inline-flex';go2.style.marginTop='8px';
     les.append(go2);body.append(les);
 
-    const inv=section('Investigations');
-    inv.append(meter('Investigations filed',filedCount,cases.length,null));
+    const inv=section('Experiments');
+    inv.append(meter('Experiments done',filedCount,cases.length,null));
     const open=cases.filter(c=>!c.filed);
     if(open.length){
-      const list=box('div','profile-links');list.append(box('small','','Still open'));
+      const list=box('div','profile-links');list.append(box('small','','Not done yet'));
       for(const c of open)list.append(button(c.title+' ↗',()=>{close();go('case',c.key);},'field-link'));
       inv.append(list);
     }
@@ -201,7 +201,7 @@ globalThis.lullProfile=(()=>{
       for(const r of p.recent){
         const kind=r.kind==='filed'?'case':r.kind;
         const b=button('',()=>{close();go(kind,r.id);},'field-file');
-        const cap=box('span','field-file-caption');cap.append(box('small','',kinds[r.kind]),box('strong','',r.label));
+        const cap=box('span','field-file-caption');cap.append(box('small','',kinds[r.kind]),box('strong','',r.kind==='filed'?cases.find(c=>c.key===r.id)?.title??r.label:r.label));
         b.append(cap,box('span','field-file-status','↗'));list.append(b);
       }
       rec.append(list);
@@ -209,7 +209,7 @@ globalThis.lullProfile=(()=>{
     body.append(rec);
 
     const keep=section('Your data');
-    keep.append(box('p','profile-note',stored?'Your profile and investigations are saved in this browser only. Download a backup to move them to another device.':'Browser storage is unavailable, so this profile lasts only for this visit.'));
+    keep.append(box('p','profile-note',stored?'Your profile and experiments are saved in this browser only. Download a backup to move them to another device.':'Browser storage is unavailable, so this profile lasts only for this visit.'));
     const row=box('div','profile-actions'),status=box('small','field-save','');status.setAttribute('role','status');status.dataset.profileStatus='';
     const file=box('input','');file.type='file';file.accept='application/json,.json';file.hidden=true;
     file.onchange=async()=>{
@@ -218,9 +218,9 @@ globalThis.lullProfile=(()=>{
       catch(e){status.textContent='That file is not a LULL backup.';}
     };
     const clear=button('Clear tracking',()=>{
-      if(clear.dataset.armed){localStorage.removeItem(KEY);p=blank();save();body.replaceChildren();render(body,close);body.querySelector('[data-profile-status]').textContent='Tracking cleared. Investigations and pinned evidence were kept.';return;}
+      if(clear.dataset.armed){localStorage.removeItem(KEY);p=blank();save();body.replaceChildren();render(body,close);body.querySelector('[data-profile-status]').textContent='Tracking cleared. Experiments and saved views were kept.';return;}
       clear.dataset.armed='1';clear.textContent='Press again to clear tracking';
-      status.textContent='This clears the station counts on this page. Investigations, pinned evidence and lessons stay.';
+      status.textContent='This clears the station counts on this page. Experiments, saved views and lessons stay.';
     });
     row.append(button('Download backup',download),button('Restore backup',()=>file.click()),clear,file);
     keep.append(row,status);body.append(keep);

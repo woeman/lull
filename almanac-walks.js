@@ -1,7 +1,6 @@
-// More "Something new" walkthroughs for the almanac Home (home.html), loaded after almanac-data.js.
-// Each one is a short, visual "how does it work?" guide in four steps with four practice cards; finishing it
-// adds those cards to "Something you know". The Home picks a different one each day, skipping any you have
-// already finished, and "Another topic" steps through the rest.
+// The "How it works" card on Home's Today tab, loaded after almanac-data.js.
+// Each one is a short, visual guide in four steps with four practice questions; reading it to the end lets
+// those questions onto the recall sheet. A different one shows each day and "Another one" steps through the rest.
 //
 // Every walkthrough brings its own draw(g, w, h, t, c) for the canvas, where t is the page clock in seconds and
 // c = { step, st (seconds since this step appeared), pal (theme colours), rgba, font, reduce }.
@@ -813,6 +812,52 @@
         text(g, c, '6² + 8² = 36 + 64 = 100 = 10²', w * .95, h * .2 + 2 * (f + 6), { size: f, which: 'serif', align: 'right' });
       }
     }
+  };
+
+  // The mass spectrometer walkthrough's own drawing (its words are in almanac-data.js).
+  const MASSES = [[.62, [.5, .85, 1], 'light'], [1, [1, .82, .45], 'middle'], [1.4, [.95, .5, .45], 'heavy']];
+  globalThis.lullMassSpecWalk = (g, w, h, t, c) => {
+    const RAD = Math.PI / 180, { step, pal, rgba, font } = c, y0 = h * .78, xs = w * .07, xa = w * .25, xm = w * .42, rmid = Math.min(h * .3, w * .2);
+    const on = k => k === step, hi = (k, a = .9) => rgba(on(k) ? pal.accent2 : pal.muted, on(k) ? a : .45);
+    g.lineWidth = 1.2; g.font = font(11, 'sans', 600); g.textAlign = 'center';
+    g.strokeStyle = hi(0); g.strokeRect(xs, y0 - 16, w * .1, 32);
+    const glow = .5 + .5 * Math.sin(t * 6); g.strokeStyle = rgba([1, .55, .25], on(0) ? .6 + .4 * glow : .5); g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 10; i++) g.lineTo(xs + 6 + i * (w * .1 - 12) / 10, y0 - 10 + (i % 2 ? 4 : -4)); g.stroke(); g.lineWidth = 1.2;
+    g.fillStyle = hi(0); g.fillText('ION SOURCE', xs + w * .05, y0 + 32);
+    g.strokeStyle = hi(1); g.lineWidth = 3; for (const dx of [0, 14]) { g.beginPath(); g.moveTo(xa + dx, y0 - 26); g.lineTo(xa + dx, y0 - 4); g.moveTo(xa + dx, y0 + 4); g.lineTo(xa + dx, y0 + 26); g.stroke(); } g.lineWidth = 1.2;
+    g.fillStyle = hi(1); g.fillText('ACCELERATOR', xa + 7, y0 + 42);
+    const r1 = rmid * MASSES[2][0] + 14, magnet = (r, a) => [xm + r * Math.sin(a), y0 - r + r * Math.cos(a)];
+    const mx0 = xm, mx1 = xm + r1, my0 = y0 - r1 * .98, my1 = y0 + 26;
+    g.fillStyle = rgba(on(2) ? pal.accent : pal.muted, on(2) ? .14 : .06); g.fillRect(mx0, my0, mx1 - mx0, my1 - my0);
+    g.strokeStyle = hi(2, .6); g.setLineDash([3, 4]); g.strokeRect(mx0, my0, mx1 - mx0, my1 - my0); g.setLineDash([]);
+    g.strokeStyle = rgba(on(2) ? pal.accent2 : pal.muted, on(2) ? .45 : .2); g.fillStyle = g.strokeStyle;
+    for (let yy = my0 + 18; yy < my1 - 8; yy += 30) for (let xx = mx0 + 18; xx < mx1 - 8; xx += 30) { g.beginPath(); g.arc(xx, yy, 5, 0, TAU); g.stroke(); g.beginPath(); g.arc(xx, yy, 1.4, 0, TAU); g.fill(); }
+    g.fillStyle = hi(2); g.fillText('MAGNET', (mx0 + mx1) / 2, y0 + 42);
+    const dx = xm + rmid, dy = my0 - 16;
+    g.fillStyle = hi(3); g.fillRect(dx - 26, dy - 4, 18, 4); g.fillRect(dx + 8, dy - 4, 18, 4); g.fillRect(dx - 12, dy - 14, 24, 6);
+    g.fillText('DETECTOR', dx, dy - 22);
+    for (const [m, col] of MASSES) {
+      const r = rmid * m; g.strokeStyle = rgba(col, step >= 2 ? .35 : .12); g.beginPath(); g.moveTo(xs + w * .1, y0); g.lineTo(xm, y0);
+      for (let a = 0; a <= 90; a += 3) { const [x, y] = magnet(r, a * RAD); g.lineTo(x, y); }
+      g.lineTo(xm + r, m === 1 ? dy : my0); g.stroke();
+    }
+    if (step >= 0) for (let k = 0; k < 18; k++) {
+      const [m, col] = MASSES[k % 3], r = rmid * m, speed = step >= 1 ? 1 / Math.sqrt(m) : .25, ph = ((t * .22 * speed + k / 18) % 1);
+      const L1 = xm - (xs + w * .1), L2 = r * Math.PI / 2, L3 = (y0 - r) - (m === 1 ? dy : my0), total = L1 + L2 + L3; let s = ph * total, x, y;
+      if (step === 0) { x = xs + 8 + ((k * 37) % 100) / 100 * (w * .1 - 16) + Math.sin(t * 3 + k) * 3; y = y0 + Math.cos(t * 2.5 + k) * 8; }
+      else if (s < L1) { x = xs + w * .1 + s; y = y0; }
+      else if (step >= 2 && s < L1 + L2) { [x, y] = magnet(r, (s - L1) / r); }
+      else if (step >= 2) { x = xm + r; y = y0 - r - (s - L1 - L2); if (y < (m === 1 ? dy : my0)) continue; }
+      else { x = xs + w * .1 + s; y = y0; if (x > w * .95) continue; }
+      g.beginPath(); g.arc(x, y, 3.2, 0, TAU); g.fillStyle = rgba(col); g.fill();
+    }
+    if (step === 3) {
+      const bx = w * .8, bw = w * .16, by = h * .52;
+      g.strokeStyle = rgba(pal.muted, .6); g.beginPath(); g.moveTo(bx, by - h * .36); g.lineTo(bx, by); g.lineTo(bx + bw, by); g.stroke();
+      MASSES.forEach(([m, col], i) => { const hgt = h * [.18, .3, .1][i] * (.85 + .15 * Math.sin(t * 2 + i)); g.fillStyle = rgba(col, .9); g.fillRect(bx + bw * (.2 + i * .3) - 4, by - hgt, 8, hgt); });
+      g.fillStyle = rgba(pal.muted); g.fillText('m/z →', bx + bw * .6, by + 14);
+    }
+    g.textAlign = 'left'; g.fillStyle = rgba(pal.muted, .9); g.font = font(10.5, 'mono', 500);
+    MASSES.forEach(([, col, lab], i) => { g.fillStyle = rgba(col); g.beginPath(); g.arc(12, 14 + i * 15, 4, 0, TAU); g.fill(); g.fillStyle = rgba(pal.muted); g.fillText(lab + ' ion', 22, 18 + i * 15); });
   };
 
   A.walkthroughs.push(vaccine, star, inflation, sonnet, quake, press, strings, election, protein, perspective, tides, logic, pythagoras);
