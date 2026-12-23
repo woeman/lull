@@ -10,9 +10,12 @@
   "topic": "insurance",
   "complete": false,
   "missing": [
+    "markets.spotlight",
     "markets.lenses",
+    "politics.spotlight",
     "politics.lenses",
     "tech.long",
+    "tech.spotlight",
     "tech.lenses",
     "insurance.lenses"
   ],
@@ -69,12 +72,6 @@
       "title": "WA minister approves Cambridge Gulf marine sand mining project",
       "summary": "Western Australia's Environment Minister Matthew Swinbourn officially approved Boskalis's marine sand mining plan in the Cambridge Gulf last week.",
       "why": "Wyndham locals and traditional owners debate whether 40 new local jobs will outweigh environmental damage to marine life.",
-      "spotlight": {
-        "lens": "spectrum",
-        "position": "Far left",
-        "text": "Multinational dredging firms control lucrative seabed resources, bypassing grassroots consent for private gain.",
-        "fits": "Highlights resource ownership and corporate control."
-      },
       "art": {
         "file": "data/daily/art/au-01-mining-truck-red-dirt.webp",
         "alt": "A heavy mining truck drives through a terraced open pit, with dust behind it and bare hills beyond.",
@@ -128,20 +125,20 @@
       "long": {
         "paragraphs": [
           {
-            "heading": "Breaking ranks",
-            "text": "Less than two months before he died at the age of 64 in September, Victorian Greens parliamentarian Tim Read handed $3,500 to his party. He was not alone in dipping into personal funds, but the broader ledger revealed fractures across Victoria's political landscape. Several traditional trade unions broke away from Labor after years under former premiers Jacinta Allan and Ben Carroll. The United Firefighters Union channelled $5,190 each to the Libertarian Party and the Shooters, Fishers and Farmers Party, while the Health Services Union split its money between the Greens and the Legalise Cannabis Party."
+            "heading": "A final contribution",
+            "text": "Less than two months before he died in September at the age of 64, Victorian Greens MP Tim Read gave $3,500 of his own money to his political party. Much of the disclosure list contains currently serving politicians donating to their respective parties, alongside former politicians and grandees such as former Victorian Liberal president Michael Kroger, Bracks-era minister Candy Broad, Kennett-era minister Roger Hallam, Andrews-era treasurer Tim Pallas, and former Coalition backbencher Gary Spry."
           },
           {
-            "heading": "The court challenge",
-            "text": "The entire campaign operated under emergency ground rules after the High Court intervened in April, tossing out major portions of the state's donation regime. The previous system, created by the Andrews government in 2018, capped political gifts at an indexed limit just below $5,000 across a four-year period. However, it offered Labor, the Liberals and the Nationals an exclusive carve-out: parties could draw on decades of banked wealth through nominated entities, which were special administrative arms allowed to pay money to campaigns outside the standard limit. Integrity watchdogs condemned that arrangement as a loophole until the courts wiped it away, forcing parliament to legislate a replacement ahead of November."
+            "heading": "The court ruling",
+            "text": "The details emerge from the first disclosure of annual donation returns since the High Court dismantled Victoria's donation framework in April. Under the earlier 2018 system introduced by the Andrews Labor government, contributions were capped at just under $5,000 over four years, indexed to the inflation rate, but the major parties used an exemption allowing nominated entities to make payments to candidates and campaigns outside the cap. After integrity watchdogs condemned that setup as a loophole, the court struck it down."
           },
           {
-            "heading": "Backers of the ballot",
-            "text": "Under the new framework, billionaire Kogan.com founder Ruslan Kogan and property magnate Paul Little each gave the Coalition the maximum contribution of $5,190. Corporate backing flowed to the Coalition ahead of its landslide win from builders Metricon Homes, retail conglomerate Wesfarmers, private school Haileybury College, and the Melbourne Storm rugby league club. Independent organiser Simon Holmes à Court financed challenger Sophie Torney in her unsuccessful push against now Premier Jess Wilson in Kew."
+            "heading": "Where the money went",
+            "text": "The fresh ledger details how money moved across the political map. Tech entrepreneur Ruslan Kogan and property developer Paul Little each handed the maximum allowable $5,190 to the Liberal Party, while Simon Holmes à Court was a key financier of independent campaigns, including Sophie Torney's bid against now Premier Jess Wilson in Kew. Corporate backers of the Victorian Coalition included Wesfarmers, Metricon Homes, private school Haileybury College, and sporting clubs Melbourne Storm and Heidelberg United. Both the Coalition and Labor collected payments from wagering company Sportsbet and Airbnb Australia."
           },
           {
-            "heading": "A split field",
-            "text": "Wagering firm Sportsbet split its bets, donating to both the Coalition and Labor. For the defeated government, election spending drew on traditional union backers including the United Workers Union and the Electrical Trades Union, alongside party-aligned law firm Slater and Gordon. But the fringe parties that absorbed rebellious union money wound up empty-handed, failing to secure a single upper house seat after reforms overhauled the Legislative Council voting preference system."
+            "heading": "Splintering loyalties",
+            "text": "For the defeated Labor campaign under former premier Ben Carroll, donations were dominated by unions including the Electrical Trades Union, the Rail Tram and Bus Industry Union, the Shop, Distributive and Allied Employees' Association and the United Workers Union, alongside the Chinese Masonic Society and the Taiwanese Business Association Of Melbourne. Other unions broke away entirely. The United Firefighters Union handed $5,190 each to the Libertarian Party and the Shooters, Fishers and Farmers Party, while the Health Services Union gave $3,000 to the Legalise Cannabis Party and $2,000 to the Greens. Neither the Libertarians nor Legalise Cannabis secured a seat in the upper house following reform of the Legislative Council preference system."
           }
         ],
         "sources": [
@@ -150,7 +147,7 @@
             "link": "https://www.abc.net.au/news/2026-12-23/billionaires-unions-business-donate-victoria-political-parties/107530984"
           }
         ],
-        "words": 359
+        "words": 368
       }
     },
     {
