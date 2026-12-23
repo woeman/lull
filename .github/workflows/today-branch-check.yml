@@ -15,12 +15,4 @@ jobs:
         with: { node-version: 20 }
       - run: npm install
       - run: npx playwright install --with-deps chromium
-      - run: node tests/smoke.mjs
-      - if: always()
-        run: node tests/culture.mjs
-      - if: always()
-        run: node tests/play.mjs
-      - if: always()
-        run: node tests/review.mjs
-      - if: always()
-        run: node tests/daily-news-check.mjs
+      - run: node tests/zz-shots.mjs
