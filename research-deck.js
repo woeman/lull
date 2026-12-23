@@ -1017,11 +1017,11 @@ function createEarthAtlas(){
     hold();state.country=c;state.county=state.province=state.study=state.summit=null;report();
     const endZoom=fit(c),from=[state.lon,state.lat],to=[c.lon,c.lat],initial=state.zoom;
     const arc=d3.geoInterpolate(from,to),start=performance.now(),duration=1850+arc.distance*430;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.motion-toggle').textContent==='Play motion'){focus(c.lon,c.lat,endZoom);return;}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.motion-toggle')?.textContent==='Play motion'){focus(c.lon,c.lat,endZoom);return;}
     const ease=x=>x*x*(3-2*x);
     function tick(now){
       if(disposed)return;
-      const paused=matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.motion-toggle').textContent==='Play motion';
+      const paused=matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.motion-toggle')?.textContent==='Play motion';
       const t=paused?1:limit((now-start)/duration,0,1),depart=initial>2?.29:0;
       const [lon,lat]=arc(ease(limit((t-depart)/(.83-depart),0,1)));
       state.lon=wrapLongitude(lon);state.lat=lat;
