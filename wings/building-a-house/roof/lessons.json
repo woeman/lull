@@ -1,0 +1,419 @@
+{
+  "id": "roof",
+  "intro": "Rain on a tin roof, tiles or steel, the space above the ceiling, a hot bedroom, and a stain far from the leak.",
+  "theory": ["physics-3", "physics-7", "chemistry-6"],
+  "live": false,
+  "lessons": [
+    {
+      "id": "roof-1",
+      "title": "Rain on a tin roof",
+      "steps": [
+        {
+          "heading": "Rain runs off a sloping roof",
+          "text": "Rain on a tin roof runs downhill instead of pooling. Roofs are sloped so gravity drains the water, and a steeper pitch, the slope of the roof, sheds water more readily.",
+          "facts": ["F1"]
+        },
+        {
+          "heading": "A gable roof has two slopes",
+          "text": "A gable roof has straight slopes falling from a central ridge to the eaves, the lower edges of the roof. The end wall under those slopes forms a triangle.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "Gutters catch the runoff",
+          "text": "Eaves gutters collect water from the sloping roof and carry it to downpipes. Those pipes take the water away from the base of the house, so it does not soak the ground beside the walls.",
+          "facts": ["F5"]
+        },
+        {
+          "heading": "A box gutter sits inside the roof",
+          "text": "A box gutter sits inside the roof rather than along the eaves. If it fails, it can let a large volume of water into the building.",
+          "facts": ["F6"]
+        },
+        {
+          "heading": "Tiles need a steeper slope than some sheets",
+          "text": "RMIT University says roof tiles generally need a slope of 15 degrees or more, and some need 25 degrees. Each shape of metal sheet has its own range of slopes.",
+          "facts": ["F7"]
+        },
+        {
+          "heading": "Roof plumbing is licensed work",
+          "text": "Roof plumbing covers gutters, downpipes, flashings and metal roof coverings. In Victoria, as of July 2026, only licensed or supervised registered plumbers may do stormwater roofing work.",
+          "facts": ["F8"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why are roofs sloped?",
+          "right": "So rainwater drains off the building",
+          "wrong": [
+            "So rainwater can pool along the ridge",
+            "So the eaves can hold water above the walls",
+            "So gutters are not needed on a tin roof"
+          ],
+          "why": "Roofs are sloped so gravity drains rainwater off the building.",
+          "facts": ["F1"]
+        },
+        {
+          "ask": "Where do the slopes of a gable roof fall?",
+          "right": "From a central ridge down to the eaves",
+          "wrong": [
+            "From every side toward one low corner",
+            "In one single plane from wall to wall",
+            "Upward from the eaves toward the ridge"
+          ],
+          "why": "A gable roof has slopes falling from a central ridge to the eaves.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "What do downpipes do with roof runoff?",
+          "right": "They carry water away from the house",
+          "wrong": [
+            "They hold the water in the eaves gutters",
+            "They send the water back onto the roof sheets",
+            "They store the water inside the roof space"
+          ],
+          "why": "Downpipes discharge water away from the base of the house.",
+          "facts": ["F5"]
+        },
+        {
+          "ask": "In Victoria, who may legally do stormwater roofing work?",
+          "right": "Licensed or supervised registered plumbers",
+          "wrong": [
+            "Any home owner, if the job is under a day",
+            "Any builder, without a plumbing licence",
+            "Any roofer, if the gutters are already fitted"
+          ],
+          "why": "In Victoria, only licensed or supervised registered plumbers may do stormwater roofing work.",
+          "facts": ["F8"]
+        }
+      ]
+    },
+    {
+      "id": "roof-2",
+      "title": "Tiles or steel",
+      "steps": [
+        {
+          "heading": "Tiles shed water by overlapping",
+          "text": "A tiled roof sheds rain through rows of overlapping tiles. Heritage Victoria says the tiles lap far enough to stop wind driving rain back up the slope.",
+          "facts": ["F9"]
+        },
+        {
+          "heading": "Tiles hook over battens",
+          "text": "Battens are the strips fixed across the roof frame. Heritage Victoria says many terracotta tiles hook over those battens and lock into the tiles beside them.",
+          "facts": ["F9"]
+        },
+        {
+          "heading": "Long steel sheets avoid cross joins",
+          "text": "Corrugated steel can be rolled into long sheets that span the roof in one run. That removes the horizontal joins where moisture causes crevice rust.",
+          "facts": ["F10"]
+        },
+        {
+          "heading": "Some metals should not drain together",
+          "text": "The Heritage Council of Western Australia says aluminium-zinc coated steel must not drain onto plain galvanised steel. The galvanised steel would corrode quickly.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "A lighter roof can lift more easily",
+          "text": "Tiles are much heavier than metal sheets. Replacing a tiled roof with lighter sheet metal increases wind uplift and can mean the roof needs stronger tie-downs.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "An old asbestos roof can give way",
+          "text": "An asbestos roof can give way, and disturbed sheets can release fibres that cause lung disease. Never walk on a suspect roof. Use a licensed asbestos professional.",
+          "facts": ["F16"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How does a tiled roof stop wind-driven rain?",
+          "right": "The tiles overlap far enough up the slope",
+          "wrong": [
+            "The tiles sit flat with no overlap at all",
+            "The tiles drain onto the galvanised gutter",
+            "The tiles are lighter than the metal sheets"
+          ],
+          "why": "Tiles lap far enough to stop wind driving rain back up the slope.",
+          "facts": ["F9"]
+        },
+        {
+          "ask": "What are battens on a tiled roof?",
+          "right": "Strips that the roof tiles hook over",
+          "wrong": [
+            "The gutters that collect water at the eaves",
+            "The long steel sheets that span the roof",
+            "The downpipes that carry water to the ground"
+          ],
+          "why": "Battens are strips across the roof frame, and many tiles hook over them.",
+          "facts": ["F9"]
+        },
+        {
+          "ask": "What does the Heritage Council of Western Australia say about coated steel?",
+          "right": "It must not drain onto galvanised steel",
+          "wrong": [
+            "It should drain onto old galvanised gutters",
+            "It protects galvanised steel by touching it",
+            "It can replace tiles without changing uplift"
+          ],
+          "why": "The council says aluminium-zinc coated steel must not drain onto plain galvanised steel.",
+          "facts": ["F11"]
+        },
+        {
+          "ask": "Why should nobody walk on a suspected asbestos roof?",
+          "right": "The roof can be brittle and give way",
+          "wrong": [
+            "The roof is stronger than new steel sheeting",
+            "Walking on it seals any cracks in the sheets",
+            "The roof is safe if the sheets still look flat"
+          ],
+          "why": "An old asbestos cement roof can be brittle, so a person can fall through it.",
+          "facts": ["F16"]
+        }
+      ]
+    },
+    {
+      "id": "roof-3",
+      "title": "What's above the ceiling",
+      "steps": [
+        {
+          "heading": "Looking up into a modern roof",
+          "text": "Above many ceilings, the roof is held up by trusses rather than loose timber cut on site. A truss is a factory-built frame of triangles joined with metal plates.",
+          "facts": ["F18", "F19"]
+        },
+        {
+          "heading": "Triangles carry push and pull",
+          "text": "Triangles carry loads mainly by push and pull along each member, rather than by bending. That lets a truss span a wide room and pass the roof weight to the outer walls.",
+          "facts": ["F19"]
+        },
+        {
+          "heading": "A truss is made for one building",
+          "text": "A prefabricated truss is engineered for one building and its loads. Cutting a member, removing bracing, or adding solar panels without written approval can cause the roof to fail.",
+          "facts": ["F21"]
+        },
+        {
+          "heading": "A fall from a roof can kill",
+          "text": "Falls from height are a leading cause of death in construction. Roofs have open edges, and skylights or ceilings can give way, so stay off roofs and leave the work to licensed trades.",
+          "facts": ["F23"]
+        },
+        {
+          "heading": "Powerlines at the roof can kill",
+          "text": "Overhead powerlines, and the line that brings power to the roof, can kill anyone who touches them. Electricity can also jump to a ladder or metal sheet, so keep well clear.",
+          "facts": ["F24"]
+        },
+        {
+          "heading": "Solar cables stay live in daylight",
+          "text": "Solar panels keep generating in daylight, even if the main switch is off. The cables through the ceiling can give a fatal shock, so leave solar work to a licensed electrician.",
+          "facts": ["F25"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is a roof truss?",
+          "right": "A factory-built frame of triangles",
+          "wrong": [
+            "A single rafter cut on the building site",
+            "A ceiling sheet fixed under the roof",
+            "A gutter that carries rain to a downpipe"
+          ],
+          "why": "A truss is a triangulated frame joined with factory-pressed metal plates.",
+          "facts": ["F19"]
+        },
+        {
+          "ask": "What can happen if a truss member is cut without approval?",
+          "right": "The roof can fail or collapse",
+          "wrong": [
+            "The truss becomes stronger across the room",
+            "The roof weight moves onto the ceiling sheet",
+            "The triangles carry more load by bending"
+          ],
+          "why": "Cutting truss members without approval can cause roof failure or collapse.",
+          "facts": ["F21"]
+        },
+        {
+          "ask": "Why should people stay off roofs?",
+          "right": "Edges, skylights and old sheets can give way",
+          "wrong": [
+            "Roofs are safe if the weather is dry",
+            "A ceiling cannot give way under a person",
+            "Fall protection is only needed on tiled roofs"
+          ],
+          "why": "Roofs have open edges, and skylights, sheets and ceilings can give way.",
+          "facts": ["F23"]
+        },
+        {
+          "ask": "When can solar cables in the ceiling be live?",
+          "right": "In daylight, even if the main switch is off",
+          "wrong": [
+            "Only at night, after the panels stop working",
+            "Only when the main power switch is turned on",
+            "Only after a licensed electrician disconnects them"
+          ],
+          "why": "Solar panels keep generating in daylight, so the ceiling cables can stay live.",
+          "facts": ["F25"]
+        }
+      ]
+    },
+    {
+      "id": "roof-4",
+      "title": "The hot bedroom",
+      "steps": [
+        {
+          "heading": "A bedroom that heats up under the roof",
+          "text": "A bedroom under a roof can feel hot on a summer afternoon. Heat moves from warmer places to cooler ones, by radiation from the sun, conduction through solids, and convection in moving air.",
+          "facts": ["F26"]
+        },
+        {
+          "heading": "An R-value measures resistance to heat",
+          "text": "An R-value measures how strongly a material resists heat flow. A higher R-value means better insulation. Australian metric R-values cannot be compared directly with United States figures.",
+          "facts": ["F27"]
+        },
+        {
+          "heading": "Bulk insulation traps still air",
+          "text": "Bulk insulation, such as glass wool, traps pockets of still air and slows heat moving through. If it is squashed, that trapped air is squeezed out and the resistance falls.",
+          "facts": ["F28", "F29"]
+        },
+        {
+          "heading": "A light roof reflects more heat",
+          "text": "A light-coloured roof reflects more of the sun's heat. A dark roof absorbs and holds heat, which increases summer cooling and warms the air around the house.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "Sarking is a second barrier under the roof",
+          "text": "Sarking is a strong membrane laid under tiles or metal sheets. It helps keep out wind-driven rain and dust, and foil-faced sarking can reflect radiant heat.",
+          "facts": ["F32"]
+        },
+        {
+          "heading": "Insulation must not cover a hot downlight",
+          "text": "Halogen downlights run extremely hot. Covering them with insulation traps heat and can start a roof fire. Only fittings marked IC are designed to be covered, and a licensed electrician should check first.",
+          "facts": ["F34"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How does heat move through a roof?",
+          "right": "By radiation, conduction and convection",
+          "wrong": [
+            "Only by rain soaking through the sheets",
+            "Only by the gutters warming the eaves",
+            "Only by the ceiling paint holding the heat"
+          ],
+          "why": "Heat moves by radiation, conduction and convection.",
+          "facts": ["F26"]
+        },
+        {
+          "ask": "What does a higher R-value mean?",
+          "right": "The material resists heat flow more",
+          "wrong": [
+            "The material lets heat pass through faster",
+            "The roof is darker and holds more heat",
+            "The insulation has been squashed flat"
+          ],
+          "why": "A higher R-value means the material resists heat flow more strongly.",
+          "facts": ["F27"]
+        },
+        {
+          "ask": "What happens if bulk insulation is compressed?",
+          "right": "Trapped air is squeezed out",
+          "wrong": [
+            "The insulation resists heat more strongly",
+            "The trapped air stays in place and still works",
+            "The R-value rises as the insulation gets thinner"
+          ],
+          "why": "Compressing bulk insulation squeezes out the trapped air that provides its resistance.",
+          "facts": ["F29"]
+        },
+        {
+          "ask": "Why must insulation not cover a halogen downlight?",
+          "right": "Trapped heat can start a fire in the roof space",
+          "wrong": [
+            "The insulation cools the downlight too quickly",
+            "The downlight stops working if it stays uncovered",
+            "Covered downlights use less power in summer"
+          ],
+          "why": "Covering a hot downlight traps heat and can ignite a fire in the roof cavity.",
+          "facts": ["F34"]
+        }
+      ]
+    },
+    {
+      "id": "roof-5",
+      "title": "The brown stain on the ceiling",
+      "steps": [
+        {
+          "heading": "A stain is not always under the leak",
+          "text": "A brown stain on a ceiling is not always directly under the leak. Water can travel along inside the roof before it comes out, then pool on the ceiling or soak the insulation.",
+          "facts": ["F35"]
+        },
+        {
+          "heading": "Flashings seal the joins",
+          "text": "Flashings are strips that seal where a roof meets a wall, chimney or skylight. The Queensland Building and Construction Commission listed roof flashing among its top ten defects in 2021.",
+          "facts": ["F36"]
+        },
+        {
+          "heading": "Blocked gutters push water inside",
+          "text": "Gutters and downpipes blocked with leaves can force rainwater into eaves, ceilings and walls. Damp debris can also form acids that speed up gutter corrosion.",
+          "facts": ["F37"]
+        },
+        {
+          "heading": "Stay off the roof after a storm",
+          "text": "After a storm, stay off a damaged roof and away from fallen powerlines. Tasmania's SES says roofs can be slippery. Call 132 500 for help, or Triple Zero if life is in danger.",
+          "facts": ["F38"]
+        },
+        {
+          "heading": "Embers are a common bushfire danger",
+          "text": "Ember attack is burning debris blown ahead of a bushfire. Embers can lodge on roofs, light leaf litter in gutters, or blow into the roof space through small gaps.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "A safe roof is one joined chain",
+          "text": "A safe roof is joined from the sheets to the battens, trusses, walls and footings. If one link fails in high wind, the whole roof can be lost.",
+          "facts": ["F42"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why might a ceiling stain sit away from the leak?",
+          "right": "Water can travel inside the roof before it shows",
+          "wrong": [
+            "Water always falls straight down onto the stain",
+            "A stain means the gutter below the wall has failed",
+            "A stain appears only where the roof sheets are new"
+          ],
+          "why": "Water can travel along inside a roof before it comes out on the ceiling.",
+          "facts": ["F35"]
+        },
+        {
+          "ask": "What do flashings seal?",
+          "right": "Joins at a wall, chimney or skylight",
+          "wrong": [
+            "The open ends of the downpipes at ground level",
+            "The gaps between ceiling sheets inside the rooms",
+            "The joints in the floor slab under the house"
+          ],
+          "why": "Flashings seal the places where a roof meets a wall, chimney or skylight.",
+          "facts": ["F36"]
+        },
+        {
+          "ask": "What should you do after a storm if the roof is damaged?",
+          "right": "Stay off the roof and clear of powerlines",
+          "wrong": [
+            "Climb up at once to check the wet roof sheets",
+            "Clear the gutters while the roof is still wet",
+            "Walk the roof edges to look for loose tiles"
+          ],
+          "why": "After a storm, stay off a damaged roof and away from fallen trees and powerlines.",
+          "facts": ["F38"]
+        },
+        {
+          "ask": "What is ember attack?",
+          "right": "Burning debris blown ahead of a bushfire",
+          "wrong": [
+            "Rain blown sideways under the roof sheets",
+            "Wind lifting a light roof off its tie-downs",
+            "Heat rising through an uninsulated ceiling"
+          ],
+          "why": "Ember attack is burning twigs, leaves and debris blown ahead of a bushfire.",
+          "facts": ["F39"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}
