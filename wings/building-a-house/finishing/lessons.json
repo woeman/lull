@@ -157,7 +157,7 @@
         },
         {
           "ask": "What should happen to intact asbestos sheet in an older bathroom?",
-          "right": "Leave it undisturbed unless a licensed removalist is used",
+          "right": "Leave the intact sheet undisturbed",
           "wrong": [
             "Drill it to check whether fibres come out",
             "Sand it so new tiles can sit flat",
@@ -321,7 +321,7 @@
         },
         {
           "ask": "What should happen to an intact older vinyl floor that may contain asbestos?",
-          "right": "Leave it undisturbed unless a licensed removalist is used",
+          "right": "Leave the intact floor undisturbed",
           "wrong": [
             "Tear it up so the adhesive can be checked",
             "Sand the surface before a new floor goes down",
