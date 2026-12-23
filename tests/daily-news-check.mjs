@@ -543,6 +543,21 @@ await withRoot(async root => {
   check(saved.stories.map(s => s.title).join('|') === before.stories.map(s => s.title).join('|'), 'a later run keeps the saved story order');
 });
 
+await withRoot(async root => {
+  const reply = shortReply();
+  reply.stories.forEach(row => { row.id = row.id[0].toUpperCase() + row.id.slice(1); });
+  await run(root, [pickReply(), reply, { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories.length === 4 && saved.stories.every(story => story.title), 'a short draft with capitalised topic ids still saves');
+});
+
+await withRoot(async root => {
+  const reply = shortReply().stories.map(({ id, ...rest }) => rest);
+  await run(root, [pickReply(), reply, { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories.length === 4 && saved.stories.map(story => story.id).join(',') === TOPICS.join(','), 'a short draft returned as a bare list still saves in topic order');
+});
+
 if (failures.length) {
   console.error('\n' + failures.length + ' check(s) failed');
   process.exit(1);
