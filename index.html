@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="observatory.css">
 <script>
 // The bare address opens Home (home.html); a #station address, ?stations, ?view or ?renderer stays here.
-(()=>{const q=new URLSearchParams(location.search);if(!location.hash&&!['view','stations','renderer'].some(k=>q.has(k)))location.replace('home.html');})();
+(()=>{const q=new URLSearchParams(location.search);if(!location.hash&&!['view','stations','renderer'].some(k=>q.has(k)))location.replace('home.html'+location.search);})();
 </script>
 </head>
 <body>

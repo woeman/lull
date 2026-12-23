@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Confucius",
+    "file": "confucius.webp",
+    "alt": "Indigo pen-and-ink portrait of Confucius in a folded scholar's cap and crossed-collar robe, following the traditional likeness.",
+    "traditional": true
+  },
+  {
+    "name": "Simone de Beauvoir",
+    "file": "beauvoir.webp",
+    "alt": "Indigo pen-and-ink portrait of Simone de Beauvoir in a coiled cloth hairband and herringbone jacket over an open-collared blouse.",
+    "traditional": false
+  },
+  {
+    "name": "Adam Smith",
+    "file": "smith.webp",
+    "alt": "Indigo pen-and-ink portrait of Adam Smith in a powdered tie-wig, pleated cravat and eighteenth-century coat.",
+    "traditional": false
+  },
+  {
+    "name": "John Maynard Keynes",
+    "file": "keynes.webp",
+    "alt": "Indigo pen-and-ink portrait of John Maynard Keynes in a three-piece herringbone suit and striped tie.",
+    "traditional": false
+  }
+]

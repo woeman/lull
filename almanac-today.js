@@ -35,6 +35,29 @@
     ['Economist', plain('economists'), station('economics', 'Economics')],
     ['Political idea', plain('ideas'), station('politics', 'Politics')]
   ];
+  // Portraits for "A thinker or idea" live in assets/portraits/portraits.json, keyed by exact name.
+  // Only the portrait for the person currently shown on the card is loaded.
+  const portraitSrc = f => /^(https?:|assets\/)/.test(f) ? f : 'assets/portraits/' + f;
+  let portraits = null;
+  const portraitsReady = fetch('assets/portraits/portraits.json')
+    .then(r => r.ok ? r.json() : [])
+    .then(list => {
+      portraits = new Map();
+      if (Array.isArray(list)) for (const p of list) if (p?.name && p?.file) portraits.set(p.name, p);
+      return portraits;
+    })
+    .catch(() => (portraits = new Map()));
+  const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  function findThinker(raw) {
+    const q = slug(raw); if (!q) return null;
+    const all = THINKERS.flatMap(([, list], g) => list.map((c, i) => ({ c, n: i * 3 + g })));
+    return all.find(x => slug(x.c.id) === q)
+      || all.find(x => slug(x.c.name) === q)
+      || all.find(x => slug(x.c.name).split('-').includes(q))
+      || null;
+  }
+  const pinnedThinker = findThinker(new URLSearchParams(location.search).get('thinker'));
+  const thinkerView = n => { const [kind, list, go] = at(THINKERS, n), c = at(list, Math.floor(n / 3)); return { kicker: kind, title: c.name, sub: [c.tag, c.era].filter(Boolean).join(' · '), text: c.idea, go, portrait: kind !== 'Political idea' }; };
   const mixed = (lists, n) => at(at(lists, n), Math.floor(n / lists.length));
   const WONDERS = globalThis.lullWonders?.wonders || [];
   const firstSentences = (text, max = 170) => { let out = ''; for (const s of text.match(/[^]*?[.!?]+["”’]?(?=\s|$)\s*/g) || [text]) { if (out && (out + s).length > max) break; out += s; } return out.trim(); };
@@ -52,7 +75,7 @@
     { id: 'how', name: 'How it works', on: true, more: true, view: n => ({ walk: at(A.walkthroughs, n) }),
       quiz: n => { const c = at(A.walkthroughs, n).cards[0]; return asks(c[0], c[1], c[2], 'the how it works card'); } },
     { id: 'thinker', name: 'A thinker or idea', on: true, more: true,
-      view: n => { const [kind, list, go] = at(THINKERS, n), c = at(list, Math.floor(n / 3)); return { kicker: kind, title: c.name, sub: [c.tag, c.era].filter(Boolean).join(' · '), text: c.idea, go }; },
+      view: (n, offset = 0) => thinkerView(pinnedThinker ? pinnedThinker.n + offset : n),
       quiz: n => { const [kind, list] = at(THINKERS, n), c = at(list, Math.floor(n / 3)); return asks((kind === 'Political idea' ? 'Which idea is this? ' : 'Whose big idea is this? ') + '“' + c.idea + '”', c.name, list.map(x => x.name), 'the thinker or idea'); } },
     { id: 'science', name: 'A bit of science', on: true, more: true,
       view: n => { const c = mixed(SCIENCE, n), el = c.cat === 'elements'; return { title: c.name, tag: el ? c.tag : '', sub: el ? 'Element ' + c.era : c.tag, text: c.idea, go: el || c.tag === 'Chemistry' ? station('chemistry', 'Chemistry') : c.cat === 'body' ? station('anatomy', 'Anatomy') : c.tag === 'Physics' ? station('physics', 'Physics') : c.tag === 'Biology' ? station('biology', 'Biology') : station('mathematics', 'Mathematics') }; } },
@@ -210,8 +233,22 @@
     const lon = sky.moonSun(sky.days(H.now.getTime())).sun, cur = [...A.solarTerms].sort((a, b) => ((lon - a[0] + 360) % 360) - ((lon - b[0] + 360) % 360))[0];
     box.append(h('h3', { text: 'Year of the ' + c.animal }), h('p', { text: c.month + ', day ' + c.day + '. Solar term: ' + cur[1] + ', “' + cur[2] + '”.' }), h('p', { class: 'small', text: 'The lunar month begins at each new Moon.' }));
   }
+  function portraitFigure(p) {
+    const img = h('img', { src: portraitSrc(p.file), alt: p.alt || p.name, width: 800, height: 1000, decoding: 'async' });
+    const fig = h('figure', { class: 'thinker-portrait' },
+      h('div', { class: 'thinker-frame' }, img),
+      p.traditional ? h('figcaption', { text: 'A traditional likeness' }) : null);
+    img.addEventListener('error', () => { const card = fig.closest('.read'); fig.remove(); card?.classList.remove('has-portrait'); });
+    return fig;
+  }
+  function attachPortrait(node, box, name) {
+    const p = portraits?.get(name);
+    if (!p || box.querySelector('.thinker-portrait')) return;
+    node.classList.add('has-portrait');
+    box.prepend(portraitFigure(p));
+  }
   function drawCard(card, offset = 0) {
-    const n = dayNum + offset, v = card.id === 'fact' && offset ? (f => ({ title: f[0], cls: 'is-fact', go: station(f[2], f[1]) }))(factAt(dayNum * 7 + offset)) : card.view(n);
+    const n = dayNum + offset, v = card.id === 'fact' && offset ? (f => ({ title: f[0], cls: 'is-fact', go: station(f[2], f[1]) }))(factAt(dayNum * 7 + offset)) : card.view(n, offset);
     const box = h('div', { class: 'card-body' }), foot = h('div', { class: 'card-foot' });
     const node = h('article', { class: 'obs-card read ' + (v.cls || ''), id: 'card-' + card.id }, h('span', { class: 'obs-kicker', text: v.kicker ? card.name + ': ' + v.kicker.toLowerCase() : card.name }), box, foot);
     if (v.walk) walkBody(box, foot, v.walk);
@@ -220,11 +257,17 @@
     else if (v.calendar) calendarBody(box);
     else if (v.mantra || v.faith) reflectionBody(box, v);
     else {
-      if (v.lines) box.append(h('blockquote', null, v.lines.map(l => h('p', { text: l }))));
-      if (v.title) box.append(h('h3', null, v.title, v.tag ? h('small', { text: v.tag }) : null));
-      if (v.sub) box.append(h('p', { class: 'small', text: v.sub }));
-      if (v.text) box.append(h('p', { text: v.text }));
-      if (v.small) box.append(h('p', { class: 'small', text: v.small }));
+      const target = v.portrait ? h('div', { class: 'thinker-words' }) : box;
+      if (v.portrait) box.append(target);
+      if (v.lines) target.append(h('blockquote', null, v.lines.map(l => h('p', { text: l }))));
+      if (v.title) target.append(h('h3', null, v.title, v.tag ? h('small', { text: v.tag }) : null));
+      if (v.sub) target.append(h('p', { class: 'small', text: v.sub }));
+      if (v.text) target.append(h('p', { text: v.text }));
+      if (v.small) target.append(h('p', { class: 'small', text: v.small }));
+      if (v.portrait) {
+        if (portraits) attachPortrait(node, box, v.title);
+        else portraitsReady.then(() => { if (node.isConnected) attachPortrait(node, box, v.title); });
+      }
       if (v.go) foot.append(h('a', { class: 'go', href: v.go.href, text: 'Go to ' + v.go.label }));
       if (v.atlas != null) foot.append(h('button', { type: 'button', class: 'go', text: 'Find it on the atlas', onclick: () => H.go('visualise', { wonder: v.atlas }) }));
       if (v.out) foot.append(ext(v.out, v.outText, 'go'));
@@ -308,11 +351,19 @@
     try { const fresh = await L.buildDay(id); if (fresh) day = fresh; } catch { if (cached) day = cached; }
     drawNews(); note();
   }
+  let userScrolled = false;
+  if (pinnedThinker) addEventListener('wheel', () => { userScrolled = true; }, { once: true, passive: true }), addEventListener('touchstart', () => { userScrolled = true; }, { once: true, passive: true });
+  const scrollToThinker = () => { if (!userScrolled) document.getElementById('card-thinker')?.scrollIntoView({ block: 'center' }); };
   H.openers.today = (detail, first) => {
-    if (detail) visiting = detail;
-    if (first) { drawCards(); drawMarkets(); loadDay((location.hash.match(/^#today\/([\w-]+)/) || [])[1]); }
-    else if (detail) drawCards();
-    if (detail) requestAnimationFrame(() => document.getElementById('card-' + detail)?.scrollIntoView({ block: 'center' }));
+    const focusCard = detail || (first && pinnedThinker ? 'thinker' : '');
+    if (focusCard) visiting = focusCard;
+    if (first) {
+      drawCards();
+      const mk = drawMarkets();
+      const dn = loadDay((location.hash.match(/^#today\/([\w-]+)/) || [])[1]);
+      if (pinnedThinker) Promise.allSettled([portraitsReady, mk, dn]).then(() => requestAnimationFrame(scrollToThinker));
+    } else if (detail) drawCards();
+    if (focusCard) requestAnimationFrame(() => document.getElementById('card-' + focusCard)?.scrollIntoView({ block: 'center' }));
   };
   H.cards = CARDS; H.cardOn = isOn; H.dayNumber = dayNumber;
   H.newsToday = () => storiesOf(day && day.dateISO === TODAY ? day : null).map(s => ({ topic: topicName(s), title: s.title }));

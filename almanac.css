@@ -107,6 +107,15 @@ html[data-lull-scheme=dark] .plate img{filter:brightness(.87) saturate(.95)}
 .langs span{font-size:14px;color:var(--obs-text-2)}
 .otd{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.5;color:var(--obs-text-2)}
 .otd b{margin-right:4px;color:var(--obs-gold-2)}
+/* Thinker portrait on "A thinker or idea": indigo ink on warm cream paper, 4:5 upright.
+   Space is reserved via aspect-ratio and explicit sizing so nothing jumps while loading. */
+.thinker-portrait{margin:12px auto 14px;width:min(100%,208px)}
+.thinker-frame{width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#f7f0df;border:1px solid color-mix(in srgb,var(--obs-line-2) 85%,transparent);box-shadow:0 6px 18px -12px #5a422040;line-height:0}
+.thinker-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.thinker-portrait figcaption{margin:6px 0 0;font:italic 400 12.5px/1.35 var(--obs-serif);color:var(--obs-peri);text-align:center}
+html[data-lull-scheme=dark] .thinker-frame{background:#d7d1c2;border-color:color-mix(in srgb,var(--obs-gold) 32%,transparent);box-shadow:0 10px 24px -14px #000b}
+html[data-lull-scheme=dark] .thinker-frame img{filter:brightness(.87) saturate(.95)}
+html[data-lull-theme=blueprint] .thinker-frame{border-radius:2px;border-color:#a9c6e888}
 
 /* Bottom sheet: choosing cards, and the eight lenses */
 .lull-sheet{width:min(640px,100%);max-width:100%;max-height:min(86vh,820px);margin:auto auto 0;padding:0 20px calc(26px + env(safe-area-inset-bottom));overflow:auto;border:1px solid var(--obs-line-2);border-bottom:0;border-radius:20px 20px 0 0;background:var(--obs-navy);color:var(--obs-ivory);font:16px/1.55 var(--obs-sans)}
@@ -210,6 +219,9 @@ html[data-lull-scheme=dark] .plate img{filter:brightness(.87) saturate(.95)}
   .mk{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
   .mk li:nth-child(2){border-top:0;padding-top:0}
   .cards{grid-template-columns:1fr 1fr;gap:18px}
+  .read.has-portrait .card-body{display:grid;grid-template-columns:clamp(112px,33%,148px) minmax(0,1fr);gap:18px;align-items:start;margin-top:10px}
+  .read.has-portrait .thinker-portrait{margin:0;width:100%}
+  .read.has-portrait .thinker-words h3{margin-top:0}
   .lull-sheet{margin:auto;border-bottom:1px solid var(--obs-line-2);border-radius:20px}
 }
 @media(min-width:900px){
