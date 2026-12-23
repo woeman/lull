@@ -1,3 +1,14 @@
 {
-  "days": []
+  "days": [
+    {
+      "dateISO": "2026-12-23",
+      "title": "Cotality reports housing downturn erodes resale profits",
+      "topic": "markets",
+      "source": "ABC business",
+      "topics": [
+        "markets",
+        "insurance"
+      ]
+    }
+  ]
 }
