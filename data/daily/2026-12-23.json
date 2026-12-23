@@ -11,11 +11,8 @@
   "complete": false,
   "missing": [
     "markets.long",
-    "markets.lenses",
     "politics.long",
-    "politics.lenses",
-    "tech.long",
-    "tech.lenses",
+    "tech",
     "insurance"
   ],
   "stories": [
@@ -25,6 +22,157 @@
       "title": "WA Minister Matthew Swinbourn Greenlights Cambridge Gulf Sand Mining",
       "summary": "West Australia's Environment Minister Matthew Swinbourn officially approved Boskalis's marine sand mining project in the Cambridge Gulf on Wednesday, 23 December.",
       "why": "Residents and traditional owners like Balanggarra man Ronnie Morgan worry about the lasting environmental damage to Cambridge Gulf waterways.",
+      "spotlight": {
+        "lens": "spectrum",
+        "position": "Far left",
+        "text": "Corporate entities like Boskalis Australia improperly claim dominion over public marine ecosystems for private accumulation.",
+        "fits": "Highlights corporate control of public resources."
+      },
+      "frameworks": {
+        "spectrum": {
+          "summary": "The debate over Boskalis mining 70 million cubic metres of sand in the Cambridge Gulf exposes deep ideological divides regarding corporate resource extraction and marine environmental protection.",
+          "positions": {
+            "Far left": [
+              "Corporate entities like Boskalis Australia improperly claim dominion over public marine ecosystems for private accumulation. Publicly owned natural wealth in the Cambridge Gulf should remain strictly protected from commercial dredging, prioritising indigenous custodianship and ecological preservation over the relentless pursuit of commercial extraction and capital accumulation."
+            ],
+            "Centre-left": [
+              "Local residents and environmental groups bear the immediate ecological costs of seabed mining in the Cambridge Gulf. Public policy could distribute these risks more equitably by mandating stricter independent oversight, ensuring robust community compensation funds, and empowering traditional owners to veto environmentally destructive corporate projects."
+            ],
+            "Centre": [
+              "A balanced compromise supported by evidence involves conditional approvals, enhanced drone monitoring, and independent marine observers during peak turtle nesting season. This pragmatic middle ground acknowledges the promised economic benefits while attempting to mitigate environmental risks through rigorous regulatory oversight and ongoing community consultation."
+            ],
+            "Centre-right": [
+              "Commercial enterprise and private investment are vital for regional development in remote areas like Wyndham. The Boskalis sand mining proposal incentivises infrastructure growth and provides employment opportunities, provided that regulatory frameworks remain predictable and stable without imposing excessive bureaucratic delays on legitimate industrial operations."
+            ],
+            "Far right": [
+              "National sovereignty dictates that Australian resources and maritime domains must serve domestic strategic interests rather than being exploited by multinational dredging conglomerates. Protecting local ecosystems and ensuring local workers capture the economic gains without foreign interference remains paramount for preserving national integrity and community independence."
+            ]
+          }
+        },
+        "prism": {
+          "summary": "Economic lenses reveal tensions surrounding specialisation, corporate surplus extraction, and regulatory information asymmetries in the Cambridge Gulf project.",
+          "positions": {
+            "Smith": [
+              "Specialisation and commercial competition drive Boskalis Australia to dredge 70 million cubic metres of marine sand efficiently from the Cambridge Gulf. Economic efficiency relies on clear maritime contracts, yet local scepticism regarding vessel tickets suggests that specialised labour markets may fail to integrate local workers seamlessly into operations."
+            ],
+            "Marx": [
+              "Boskalis Australia privately owns the capital assets and dredging vessels, capturing the projected five hundred and fifty million dollars in economic surplus. Meanwhile, traditional owners and local residents absorb the ecological risks, highlighting the fundamental exploitation of community marine resources for corporate capital accumulation and profit generation."
+            ],
+            "Keynes": [
+              "Economic uncertainty and weak local demand in remote Wyndham make the promised forty local positions highly attractive. However, widespread skepticism among residents about actual job delivery suggests that aggregate demand stimulation might fall short unless government and corporate actors guarantee robust, long-term local employment commitments."
+            ],
+            "Hayek": [
+              "Local marine data in the Cambridge Gulf remains deeply uncertain, relying on computer-based models rather than dispersed local knowledge. Critics like Dr Simon Allen argue that approving dredging projects on the mere possibility of learning more about the environment reverses sensible informational foundations for decision-making."
+            ],
+            "Friedman": [
+              "Monetary expectations and projected economic benefits of five hundred and fifty million dollars shape business confidence in Western Australia. Predictable regulatory approvals from environment minister Matthew Swinbourn help anchor investor expectations, encouraging private capital deployment in remote regional infrastructure projects without excessive monetary policy interference."
+            ],
+            "North": [
+              "Formal rules, including EPA conditional approvals and appeals processes, alongside informal traditional owner consultations, govern the Cambridge Gulf mining decision. These institutional frameworks dictate how disputes between Boskalis Australia, regulators, and local residents are mediated over the fifteen-year operational lifespan."
+            ],
+            "Buchanan": [
+              "Public officials and political actors face distinct incentives, leading figures like Greens MLC Sophie McNeill to accuse the government of burying the controversial decision near Christmas. Politicians balance electoral pressures and regional economic development lobbying against environmental criticisms to maximise political utility."
+            ]
+          },
+          "focus": "Marx",
+          "takeaway": "Residents and traditional owners like Balanggarra man Ronnie Morgan worry about the lasting environmental damage to Cambridge Gulf waterways."
+        },
+        "ethos": {
+          "summary": "Ethical evaluations of the Cambridge Gulf mining project weigh intergenerational ecological duties against projected economic consequences and administrative virtues.",
+          "positions": {
+            "Duties": [
+              "The government and Boskalis Australia hold an inviolable moral duty to protect threatened marine species and pristine waterways in the Cambridge Gulf. Meeting this obligation to preserve local ecosystems for future generations remains paramount, even when weighed against lucrative commercial contracts and significant economic development pressures."
+            ],
+            "Consequences": [
+              "The project promises five hundred and fifty million dollars in economic benefits and forty local jobs, yet imposes severe potential long-term environmental degradation on marine life and turtle habitats. Distributing these substantial benefits unevenly against concentrated local ecological risks raises profound ethical questions about overall societal welfare."
+            ],
+            "Virtues": [
+              "Good judgement requires environment minister Matthew Swinbourn and corporate leaders to demonstrate epistemic humility, transparency, and genuine responsiveness to community appeals. True administrative virtue demands prioritising rigorous independent scientific knowledge over rushed approvals and secretive festive season announcements that erode public trust permanently."
+            ]
+          },
+          "weights": {
+            "Duties": 0.4,
+            "Consequences": 0.4,
+            "Virtues": 0.2
+          }
+        },
+        "signal": {
+          "summary": "The public announcement of the final mining approval just before Christmas triggered immediate community and political reactions across Western Australia.",
+          "positions": {
+            "Event": [
+              "The critical turning point occurred on Wednesday, 23 December 2026, when West Australian Environment Minister Matthew Swinbourn formally approved Boskalis Australia's controversial marine sand mining project in the Cambridge Gulf after a protracted community appeals process overseen by the state's Appeals Convenor."
+            ],
+            "Transmission": [
+              "Economic and ecological effects travel through commercial dredging contracts, vessel operational requirements, and mandated independent marine monitoring protocols. Financial signals transmit via promised capital investments of five hundred and fifty million dollars and regional expenditures tied to Wyndham Port biosecurity infrastructure expansions."
+            ],
+            "Exposure": [
+              "Local household budgets in Wyndham and Kununurra, along with marine biodiversity balance sheets in the Cambridge Gulf, absorb the direct exposure. Traditional owner groups like the Balanggarra and local fishers face immediate ecological vulnerability, while regional workers gauge their employment stability against incoming international seafarers."
+            ]
+          }
+        },
+        "macro": {
+          "summary": "Macroeconomic impacts hinge on capital investment inflows, regional supply capacity adjustments, and government policy responses in remote Western Australia.",
+          "positions": {
+            "Demand": [
+              "Private investment will surge as Boskalis Australia executes its multi-million dollar dredging operations, supported by government infrastructure spending such as fourteen million dollars allocated to expand biosecurity facilities at the Wyndham Port. Local consumption demand may rise temporarily if promised operational and ranger jobs materialise fully."
+            ],
+            "Supply": [
+              "The project alters regional productive capacity by extracting seventy million cubic metres of marine sand for export markets. While increasing industrial output, it simultaneously risks degrading natural environmental supply chains and threatening marine biodiversity, potentially imposing heavy future remediation costs on the regional economy."
+            ],
+            "Policy response": [
+              "Policymakers adjusted regulatory frameworks by adding conditions like enhanced drone monitoring and independent marine observers following appeals. However, critics argue these policy responses are rushed, with Green politicians claiming the government timed the announcement near Christmas to minimise legislative and public scrutiny delays."
+            ]
+          }
+        },
+        "geopol": {
+          "summary": "Geopolitical dynamics within Western Australia involve power struggles between state authorities, multinational corporations, traditional owners, and remote regional communities.",
+          "positions": {
+            "Actors": [
+              "The primary actors controlling the resource decision are West Australian Environment Minister Matthew Swinbourn, multinational dredging firm Boskalis Australia, traditional owner groups including the Balanggarra, and local resident associations in Wyndham and Kununurra expressing vocal opposition to seabed mining."
+            ],
+            "Interests": [
+              "Boskalis Australia seeks commercial profit through extracting seventy million cubic metres of sand, while the state government pursues regional economic development. Traditional owners balance job opportunities against heritage protection, whereas local residents and conservationists prioritise safeguarding vulnerable marine life from permanent ecological damage."
+            ],
+            "Constraints": [
+              "Decision-makers face strict regulatory constraints from environmental protection laws, conditional EPA frameworks, and mandatory traditional owner consultations. Domestic political pressures, fierce community opposition, and intense scrutiny from regional environmental advocates further limit the state government's manoeuvrability regarding project approvals."
+            ]
+          }
+        },
+        "game": {
+          "summary": "Strategic interactions between the government, Boskalis, and local communities dictate whether cooperation or defection prevails over the project's lifecycle.",
+          "positions": {
+            "Both cooperate": [
+              "Cooperation between Boskalis Australia, traditional owners, and the state government yields shared economic prosperity, secure local jobs, and robust environmental monitoring. By adhering strictly to independent marine safeguards and transparent consultation, all parties successfully balance regional development with comprehensive ecological protection throughout the fifteen-year project."
+            ],
+            "A acts alone": [
+              "Boskalis Australia gains expedited dredging approvals and immediate resource access if it proceeds unilaterally with state backing while local community resistance remains fragmented. The company secures lucrative export contracts and economic surplus without fully satisfying skeptical local workers or independent marine scientists."
+            ],
+            "B acts alone": [
+              "Local residents, traditional owners, and environmental groups gain heightened public awareness and potential legal leverage if they mobilize opposition independently against the government and Boskalis. By exposing regulatory vulnerabilities, they can pressure authorities to enforce stricter safeguards or delay contested dredging operations successfully."
+            ],
+            "Both defect": [
+              "If the government forces approvals against community wishes while local groups launch aggressive legal challenges and boycotts, both sides suffer severe reputational damage. Protracted conflict erodes public trust, delays infrastructure investments, and leaves the Cambridge Gulf environment vulnerable without achieving sustainable economic or conservation outcomes."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "Behavioural biases heavily influence public perceptions of the sand mining project, particularly regarding numerical anchoring, loss aversion, and herding behaviour.",
+          "positions": {
+            "Anchoring": [
+              "The prominent figures of seventy million cubic metres of sand and five hundred and fifty million dollars in economic benefits serve as powerful anchors. These large metrics shape public debate, overshadowing complex underlying scientific uncertainties and distracting observers from evaluating long-term environmental degradation risks accurately."
+            ],
+            "Loss aversion": [
+              "Local residents and fishers exhibit strong loss aversion, reacting intensely to the perceived permanent destruction of their pristine Cambridge Gulf marine environment. Framing the fifteen-year dredging project as an irreversible loss of natural heritage evokes much sharper opposition than theoretical economic gains inspire support."
+            ],
+            "Herding": [
+              "Public reactions often reflect herding behaviour, with community members aligning quickly with either vocal pro-development traditional owners or fierce environmental critics. Participants frequently echo prevailing group sentiments regarding government secrecy and holiday announcements rather than independently analysing complex oceanographic data models and independent reviews."
+            ],
+            "Availability": [
+              "Vivid recent examples, such as concerns over peak turtle nesting seasons and dramatic imagery of dredging vessels, dominate public discourse. This availability bias causes observers to overweight immediate charismatic fauna risks while discounting more abstract, long-term economic modelling and sediment dynamic studies presented by Boskalis."
+            ]
+          }
+        }
+      },
       "art": {
         "file": "data/daily/art/au-01-mining-truck-red-dirt.webp",
         "alt": "A heavy mining truck drives through a terraced open pit, with dust behind it and bare hills beyond.",
@@ -42,6 +190,157 @@
       "title": "Victorian Electoral Commission Reveals Major Party Election Donors",
       "summary": "The Victorian Electoral Commission released annual donation returns on Wednesday, 23 December, revealing corporate and billionaire backers for the state's recent election.",
       "why": "Voters can now see which major corporations and billionaires funded political parties ahead of the Victorian election.",
+      "spotlight": {
+        "lens": "spectrum",
+        "position": "Far left",
+        "text": "Billionaires like Ruslan Kogan and corporate giants such as Wesfarmers own the capital funding Victoria's political parties, proving private wealth dictates power.",
+        "fits": "This highlights the ownership of economic resources driving political influence."
+      },
+      "frameworks": {
+        "spectrum": {
+          "summary": "The Victorian Electoral Commission revealed party donors on Wednesday, 23 December, highlighting private capital and union influence across the political spectrum.",
+          "positions": {
+            "Far left": [
+              "Billionaires like Ruslan Kogan and property magnate Paul Little, alongside massive corporations such as Wesfarmers, own and control the capital assets that fund major political parties. This corporate dominance over the Victorian electoral landscape demonstrates how concentrated private wealth dictates access to political influence and power."
+            ],
+            "Centre-left": [
+              "Ordinary citizens bear the democratic cost when wealthy elites and major corporations bankroll political parties. Public policy could share this burden differently by establishing fully taxpayer-funded elections, completely banning private donations, and ensuring that working-class voters hold equal sway over our democratic representatives."
+            ],
+            "Centre": [
+              "The evidence released by the Victorian Electoral Commission on Wednesday, 23 December, supports a pragmatic compromise between absolute transparency and political practicality. Strict donation caps, similar to those introduced in 2018, can balance the need for open campaign financing while preserving democratic participation for all."
+            ],
+            "Centre-right": [
+              "Private enterprise, institutions, and individual incentives drive a healthy democracy when diverse participants support candidates. Proposals restricting donations would damage institutional vitality, whereas allowing corporations like Wesfarmers and individuals to contribute fosters robust civic engagement and safeguards competitive political pluralism across the state."
+            ],
+            "Far right": [
+              "An argument framed around national sovereignty might interpret this event through the lens of protecting domestic political integrity against external or elite capture. True autonomy requires that local communities govern themselves without undue financial interference from transnational entities or unaccountable domestic billionaires attempting to sway elections."
+            ]
+          }
+        },
+        "prism": {
+          "summary": "The Victorian Electoral Commission released political donation returns on Wednesday, 23 December, illustrating market incentives and resource distribution.",
+          "positions": {
+            "Smith": [
+              "Specialisation and market competition shape political outcomes as distinct economic sectors vie for influence. Corporations like Wesfarmers and Airbnb Australia specialise in deploying capital to secure favourable policies, demonstrating how competitive market actors naturally utilise political donations to enhance their commercial operating environment."
+            ],
+            "Marx": [
+              "Capitalist elites and wealthy individuals own the productive assets of society and thereby receive the political surplus. Billionaires Ruslan Kogan and Paul Little finance the Liberal Party to protect their capital accumulation, while unions fund Labor, reflecting a fundamental class struggle over state power."
+            ],
+            "Keynes": [
+              "Uncertainty and fluctuating economic demand could alter how corporations and individuals allocate funds for political spending. When aggregate demand softens, businesses might adjust their discretionary political contributions, reflecting broader economic sentiment and the unpredictable nature of future commercial returns on lobbying investments."
+            ],
+            "Hayek": [
+              "Prices and financial disclosures convey vital local information that markets and citizens desperately need. The Victorian Electoral Commission release on Wednesday, 23 December, unmasks decentralised preferences, showing how individual donors navigate complex regulatory environments where top-down donation laws were recently struck down by courts."
+            ],
+            "Friedman": [
+              "Monetary policy and broad economic expectations indirectly influence how businesses and wealthy individuals distribute their surplus capital toward political campaigns. Stable macroeconomic conditions encourage corporate entities like Wesfarmers to invest in political outcomes, anticipating predictable regulatory futures that protect their long-term financial expectations."
+            ],
+            "North": [
+              "Formal rules and informal institutions heavily shape electoral decisions and donation patterns. The landmark April High Court ruling scrapped previous donation laws, creating a brand new institutional framework that directly governed the disclosures published by the Victorian Electoral Commission on Wednesday, 23 December."
+            ],
+            "Buchanan": [
+              "Public choice theory reveals the self-interested incentives facing political officials and organised interests. Corporations and unions donate maximum amounts, such as the $5,190 given by billionaires, to secure targeted policy outputs, proving that political actors and donors alike respond rationally to expected returns."
+            ]
+          },
+          "focus": "North",
+          "takeaway": "Voters can now see which major corporations and billionaires funded political parties ahead of the Victorian election."
+        },
+        "ethos": {
+          "summary": "The Victorian Electoral Commission disclosure on Wednesday, 23 December, raises profound ethical questions regarding duties, consequences, and virtues.",
+          "positions": {
+            "Duties": [
+              "Political parties and donors have a strict moral duty to maintain absolute transparency with the electorate. Even when disclosure requirements are legally disrupted by High Court rulings, upholding democratic integrity remains a fundamental obligation that applies regardless of any administrative or financial cost."
+            ],
+            "Consequences": [
+              "The benefits of political donations flow primarily to well-resourced major parties, while the harms of undue corporate influence are distributed across the entire voting public. Such unequal financial power distorts policy outcomes, ultimately undermining public trust in democratic institutions and governance structures."
+            ],
+            "Virtues": [
+              "Good judgement requires decision-makers to exhibit honesty, courage, and integrity when managing political finances. Leaders must prioritise the common good over partisan advantage, ensuring that transparency rules foster an ethical political culture that commands the respect and trust of all citizens."
+            ]
+          },
+          "weights": {
+            "Duties": 0.4,
+            "Consequences": 0.4,
+            "Virtues": 0.2
+          }
+        },
+        "signal": {
+          "summary": "The Victorian Electoral Commission published annual donation returns on Wednesday, 23 December, revealing significant political funding flows.",
+          "positions": {
+            "Event": [
+              "The foundational change occurred in April when a landmark High Court ruling struck down Victoria's previous donation laws. This legal vacuum persisted until the Victorian Electoral Commission publicly released the annual donation returns on Wednesday, 23 December, detailing contributions from billionaires and major corporations."
+            ],
+            "Transmission": [
+              "Financial effects travel through direct political contributions and campaign donations made to major parties and independent candidates. When entities like Wesfarmers or trade unions disburse funds up to the legal limits, these financial transmissions directly impact electoral competitiveness and subsequent legislative priorities."
+            ],
+            "Exposure": [
+              "Vulnerable balance sheets and household budgets feel the indirect effects of policies shaped by well-funded corporate and union donors. While major parties absorb millions in disclosed donations, ordinary Victorian citizens bear the brunt of regulatory decisions influenced by these powerful financial backers."
+            ]
+          }
+        },
+        "macro": {
+          "summary": "The Victorian Electoral Commission donation disclosures on Wednesday, 23 December, reflect broader macroeconomic conditions in the state.",
+          "positions": {
+            "Demand": [
+              "Political donations reflect corporate confidence, potentially shifting investment and government spending patterns across Victoria. When prosperous firms like Wesfarmers and wealthy entrepreneurs finance election campaigns, they signal robust private sector liquidity that underpins broader economic activity and commercial investment levels."
+            ],
+            "Supply": [
+              "This event does not directly alter productive capacity, but it highlights the regulatory costs imposed on supply chains. Corporate donors from retail and property sectors navigate these compliance costs, influencing how efficiently goods and services are produced and delivered throughout the Victorian economy."
+            ],
+            "Policy response": [
+              "Following the April High Court ruling that scrapped previous donation caps, policymakers face immense pressure to legislate new rules. Any future parliamentary response will introduce regulatory delays and compliance adjustments for political parties and corporate donors alike across the state."
+            ]
+          }
+        },
+        "geopol": {
+          "summary": "The Victorian Electoral Commission released election donation returns on Wednesday, 23 December, involving domestic political power dynamics.",
+          "positions": {
+            "Actors": [
+              "Key domestic actors include the Victorian Electoral Commission, major political parties, wealthy billionaires such as Ruslan Kogan, and powerful trade unions. Each actor exercises significant control over financial resources, electoral strategies, and the dissemination of transparency data within the state's political arena."
+            ],
+            "Interests": [
+              "Major parties desire unrestricted access to large donations to fund victorious election campaigns, while wealthy donors and unions seek favourable policy outcomes. Conversely, integrity watchdogs and independent candidates prefer strict transparency and low donation caps to level the electoral playing field."
+            ],
+            "Constraints": [
+              "Strict legal frameworks, recent judicial interventions such as the April High Court ruling, and intense public scrutiny severely limit the choices available to political actors. Parties must navigate these complex regulatory boundaries while balancing the competing demands of their major financial contributors."
+            ]
+          }
+        },
+        "game": {
+          "summary": "The Victorian Electoral Commission release on Wednesday, 23 December, highlights strategic interactions between political donors and parties.",
+          "positions": {
+            "Both cooperate": [
+              "Mutual cooperation between political parties and well-funded donors ensures steady campaign revenues and aligned policy advocacy. When corporations like Wesfarmers and unions contribute to major parties, both sides benefit from a predictable political ecosystem that protects their shared institutional and commercial interests."
+            ],
+            "A acts alone": [
+              "A wealthy donor or major corporation acting alone can capture disproportionate influence over a political party's platform. By providing maximum financial backing while rivals hold back, the solo contributor secures privileged access to newly elected officials and shapes upcoming legislative priorities."
+            ],
+            "B acts alone": [
+              "When a rival interest group acts alone to fund alternative candidates or minor parties, it disrupts the traditional duopoly. Financiers backing teal independents or minor parties can successfully challenge incumbent power structures, altering the legislative balance in the Victorian parliament."
+            ],
+            "Both defect": [
+              "If both parties and donors abandon traditional funding arrangements in favour of total transparency and strict public financing, both sides lose their private leverage. Parties forfeit vital campaign war chests, while donors lose their privileged access to policymakers shaping state regulations."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "The Victorian Electoral Commission disclosure on Wednesday, 23 December, triggers common behavioural biases among voters and commentators.",
+          "positions": {
+            "Anchoring": [
+              "The maximum donation figure of $5,190 given by billionaires Ruslan Kogan and Paul Little might heavily anchor the reader's judgement regarding the scale of elite political influence. People use this specific statutory limit as a baseline to evaluate the entire system of campaign financing."
+            ],
+            "Loss aversion": [
+              "Voters and politicians react intensely to the perceived loss of political funding following regulatory crackdowns. When the April High Court ruling struck down previous donation laws, stakeholders viewed the loss of their preferred financial rules as a major threat to their electoral success."
+            ],
+            "Herding": [
+              "Participants in the political donation market often engage in herding behaviour, following established corporate trends rather than independent assessment. When prominent retail giants like Wesfarmers contribute to winning coalitions, other businesses tend to follow suit to avoid political isolation and secure influence."
+            ],
+            "Availability": [
+              "A vivid recent example, such as the landslide election win last month or the tragic passing of Green MP Tim Read, carries too much weight in how observers interpret these donation returns. People judge broader systemic corruption risks based on these salient, highly publicized events."
+            ]
+          }
+        }
+      },
       "art": {
         "file": "data/daily/art/au-02-wheat-field-silo.webp",
         "alt": "A wheat field stretches toward a row of grain silos beside a railway line.",
@@ -52,23 +351,151 @@
       "link": "https://www.abc.net.au/news/2026-12-23/billionaires-unions-business-donate-victoria-political-parties/107530984",
       "lead": false,
       "rank": 9
-    },
-    {
-      "id": "tech",
-      "topic": "tech",
-      "title": "Charbel Habib Files Lawsuit Against Sam Altman and OpenAI",
-      "summary": "Charbel Habib filed a wrongful death lawsuit against Sam Altman and OpenAI in April after his son Mathias Habib tragically took his own life.",
-      "why": "Families and legal groups are pushing for strict digital duty of care regulations to protect children from artificial intelligence chatbots.",
-      "art": {
-        "file": "data/daily/art/tech-01-server-cathedral.webp",
-        "alt": "Rows of tall server cabinets line a vaulted hall like a cathedral nave, with one person in the aisle.",
-        "width": 900,
-        "height": 507
-      },
-      "source": "Guardian technology",
-      "link": "https://www.theguardian.com/technology/2026/dec/23/mathias-habib-death-chatgpt-openai",
-      "lead": false,
-      "rank": 9
     }
-  ]
+  ],
+  "frameworks": {
+    "spectrum": {
+      "summary": "The debate over Boskalis mining 70 million cubic metres of sand in the Cambridge Gulf exposes deep ideological divides regarding corporate resource extraction and marine environmental protection.",
+      "positions": {
+        "Far left": [
+          "Corporate entities like Boskalis Australia improperly claim dominion over public marine ecosystems for private accumulation. Publicly owned natural wealth in the Cambridge Gulf should remain strictly protected from commercial dredging, prioritising indigenous custodianship and ecological preservation over the relentless pursuit of commercial extraction and capital accumulation."
+        ],
+        "Centre-left": [
+          "Local residents and environmental groups bear the immediate ecological costs of seabed mining in the Cambridge Gulf. Public policy could distribute these risks more equitably by mandating stricter independent oversight, ensuring robust community compensation funds, and empowering traditional owners to veto environmentally destructive corporate projects."
+        ],
+        "Centre": [
+          "A balanced compromise supported by evidence involves conditional approvals, enhanced drone monitoring, and independent marine observers during peak turtle nesting season. This pragmatic middle ground acknowledges the promised economic benefits while attempting to mitigate environmental risks through rigorous regulatory oversight and ongoing community consultation."
+        ],
+        "Centre-right": [
+          "Commercial enterprise and private investment are vital for regional development in remote areas like Wyndham. The Boskalis sand mining proposal incentivises infrastructure growth and provides employment opportunities, provided that regulatory frameworks remain predictable and stable without imposing excessive bureaucratic delays on legitimate industrial operations."
+        ],
+        "Far right": [
+          "National sovereignty dictates that Australian resources and maritime domains must serve domestic strategic interests rather than being exploited by multinational dredging conglomerates. Protecting local ecosystems and ensuring local workers capture the economic gains without foreign interference remains paramount for preserving national integrity and community independence."
+        ]
+      }
+    },
+    "prism": {
+      "summary": "Economic lenses reveal tensions surrounding specialisation, corporate surplus extraction, and regulatory information asymmetries in the Cambridge Gulf project.",
+      "positions": {
+        "Smith": [
+          "Specialisation and commercial competition drive Boskalis Australia to dredge 70 million cubic metres of marine sand efficiently from the Cambridge Gulf. Economic efficiency relies on clear maritime contracts, yet local scepticism regarding vessel tickets suggests that specialised labour markets may fail to integrate local workers seamlessly into operations."
+        ],
+        "Marx": [
+          "Boskalis Australia privately owns the capital assets and dredging vessels, capturing the projected five hundred and fifty million dollars in economic surplus. Meanwhile, traditional owners and local residents absorb the ecological risks, highlighting the fundamental exploitation of community marine resources for corporate capital accumulation and profit generation."
+        ],
+        "Keynes": [
+          "Economic uncertainty and weak local demand in remote Wyndham make the promised forty local positions highly attractive. However, widespread skepticism among residents about actual job delivery suggests that aggregate demand stimulation might fall short unless government and corporate actors guarantee robust, long-term local employment commitments."
+        ],
+        "Hayek": [
+          "Local marine data in the Cambridge Gulf remains deeply uncertain, relying on computer-based models rather than dispersed local knowledge. Critics like Dr Simon Allen argue that approving dredging projects on the mere possibility of learning more about the environment reverses sensible informational foundations for decision-making."
+        ],
+        "Friedman": [
+          "Monetary expectations and projected economic benefits of five hundred and fifty million dollars shape business confidence in Western Australia. Predictable regulatory approvals from environment minister Matthew Swinbourn help anchor investor expectations, encouraging private capital deployment in remote regional infrastructure projects without excessive monetary policy interference."
+        ],
+        "North": [
+          "Formal rules, including EPA conditional approvals and appeals processes, alongside informal traditional owner consultations, govern the Cambridge Gulf mining decision. These institutional frameworks dictate how disputes between Boskalis Australia, regulators, and local residents are mediated over the fifteen-year operational lifespan."
+        ],
+        "Buchanan": [
+          "Public officials and political actors face distinct incentives, leading figures like Greens MLC Sophie McNeill to accuse the government of burying the controversial decision near Christmas. Politicians balance electoral pressures and regional economic development lobbying against environmental criticisms to maximise political utility."
+        ]
+      },
+      "focus": "Marx",
+      "takeaway": "Residents and traditional owners like Balanggarra man Ronnie Morgan worry about the lasting environmental damage to Cambridge Gulf waterways."
+    },
+    "ethos": {
+      "summary": "Ethical evaluations of the Cambridge Gulf mining project weigh intergenerational ecological duties against projected economic consequences and administrative virtues.",
+      "positions": {
+        "Duties": [
+          "The government and Boskalis Australia hold an inviolable moral duty to protect threatened marine species and pristine waterways in the Cambridge Gulf. Meeting this obligation to preserve local ecosystems for future generations remains paramount, even when weighed against lucrative commercial contracts and significant economic development pressures."
+        ],
+        "Consequences": [
+          "The project promises five hundred and fifty million dollars in economic benefits and forty local jobs, yet imposes severe potential long-term environmental degradation on marine life and turtle habitats. Distributing these substantial benefits unevenly against concentrated local ecological risks raises profound ethical questions about overall societal welfare."
+        ],
+        "Virtues": [
+          "Good judgement requires environment minister Matthew Swinbourn and corporate leaders to demonstrate epistemic humility, transparency, and genuine responsiveness to community appeals. True administrative virtue demands prioritising rigorous independent scientific knowledge over rushed approvals and secretive festive season announcements that erode public trust permanently."
+        ]
+      },
+      "weights": {
+        "Duties": 0.4,
+        "Consequences": 0.4,
+        "Virtues": 0.2
+      }
+    },
+    "signal": {
+      "summary": "The public announcement of the final mining approval just before Christmas triggered immediate community and political reactions across Western Australia.",
+      "positions": {
+        "Event": [
+          "The critical turning point occurred on Wednesday, 23 December 2026, when West Australian Environment Minister Matthew Swinbourn formally approved Boskalis Australia's controversial marine sand mining project in the Cambridge Gulf after a protracted community appeals process overseen by the state's Appeals Convenor."
+        ],
+        "Transmission": [
+          "Economic and ecological effects travel through commercial dredging contracts, vessel operational requirements, and mandated independent marine monitoring protocols. Financial signals transmit via promised capital investments of five hundred and fifty million dollars and regional expenditures tied to Wyndham Port biosecurity infrastructure expansions."
+        ],
+        "Exposure": [
+          "Local household budgets in Wyndham and Kununurra, along with marine biodiversity balance sheets in the Cambridge Gulf, absorb the direct exposure. Traditional owner groups like the Balanggarra and local fishers face immediate ecological vulnerability, while regional workers gauge their employment stability against incoming international seafarers."
+        ]
+      }
+    },
+    "macro": {
+      "summary": "Macroeconomic impacts hinge on capital investment inflows, regional supply capacity adjustments, and government policy responses in remote Western Australia.",
+      "positions": {
+        "Demand": [
+          "Private investment will surge as Boskalis Australia executes its multi-million dollar dredging operations, supported by government infrastructure spending such as fourteen million dollars allocated to expand biosecurity facilities at the Wyndham Port. Local consumption demand may rise temporarily if promised operational and ranger jobs materialise fully."
+        ],
+        "Supply": [
+          "The project alters regional productive capacity by extracting seventy million cubic metres of marine sand for export markets. While increasing industrial output, it simultaneously risks degrading natural environmental supply chains and threatening marine biodiversity, potentially imposing heavy future remediation costs on the regional economy."
+        ],
+        "Policy response": [
+          "Policymakers adjusted regulatory frameworks by adding conditions like enhanced drone monitoring and independent marine observers following appeals. However, critics argue these policy responses are rushed, with Green politicians claiming the government timed the announcement near Christmas to minimise legislative and public scrutiny delays."
+        ]
+      }
+    },
+    "geopol": {
+      "summary": "Geopolitical dynamics within Western Australia involve power struggles between state authorities, multinational corporations, traditional owners, and remote regional communities.",
+      "positions": {
+        "Actors": [
+          "The primary actors controlling the resource decision are West Australian Environment Minister Matthew Swinbourn, multinational dredging firm Boskalis Australia, traditional owner groups including the Balanggarra, and local resident associations in Wyndham and Kununurra expressing vocal opposition to seabed mining."
+        ],
+        "Interests": [
+          "Boskalis Australia seeks commercial profit through extracting seventy million cubic metres of sand, while the state government pursues regional economic development. Traditional owners balance job opportunities against heritage protection, whereas local residents and conservationists prioritise safeguarding vulnerable marine life from permanent ecological damage."
+        ],
+        "Constraints": [
+          "Decision-makers face strict regulatory constraints from environmental protection laws, conditional EPA frameworks, and mandatory traditional owner consultations. Domestic political pressures, fierce community opposition, and intense scrutiny from regional environmental advocates further limit the state government's manoeuvrability regarding project approvals."
+        ]
+      }
+    },
+    "game": {
+      "summary": "Strategic interactions between the government, Boskalis, and local communities dictate whether cooperation or defection prevails over the project's lifecycle.",
+      "positions": {
+        "Both cooperate": [
+          "Cooperation between Boskalis Australia, traditional owners, and the state government yields shared economic prosperity, secure local jobs, and robust environmental monitoring. By adhering strictly to independent marine safeguards and transparent consultation, all parties successfully balance regional development with comprehensive ecological protection throughout the fifteen-year project."
+        ],
+        "A acts alone": [
+          "Boskalis Australia gains expedited dredging approvals and immediate resource access if it proceeds unilaterally with state backing while local community resistance remains fragmented. The company secures lucrative export contracts and economic surplus without fully satisfying skeptical local workers or independent marine scientists."
+        ],
+        "B acts alone": [
+          "Local residents, traditional owners, and environmental groups gain heightened public awareness and potential legal leverage if they mobilize opposition independently against the government and Boskalis. By exposing regulatory vulnerabilities, they can pressure authorities to enforce stricter safeguards or delay contested dredging operations successfully."
+        ],
+        "Both defect": [
+          "If the government forces approvals against community wishes while local groups launch aggressive legal challenges and boycotts, both sides suffer severe reputational damage. Protracted conflict erodes public trust, delays infrastructure investments, and leaves the Cambridge Gulf environment vulnerable without achieving sustainable economic or conservation outcomes."
+        ]
+      }
+    },
+    "behav": {
+      "summary": "Behavioural biases heavily influence public perceptions of the sand mining project, particularly regarding numerical anchoring, loss aversion, and herding behaviour.",
+      "positions": {
+        "Anchoring": [
+          "The prominent figures of seventy million cubic metres of sand and five hundred and fifty million dollars in economic benefits serve as powerful anchors. These large metrics shape public debate, overshadowing complex underlying scientific uncertainties and distracting observers from evaluating long-term environmental degradation risks accurately."
+        ],
+        "Loss aversion": [
+          "Local residents and fishers exhibit strong loss aversion, reacting intensely to the perceived permanent destruction of their pristine Cambridge Gulf marine environment. Framing the fifteen-year dredging project as an irreversible loss of natural heritage evokes much sharper opposition than theoretical economic gains inspire support."
+        ],
+        "Herding": [
+          "Public reactions often reflect herding behaviour, with community members aligning quickly with either vocal pro-development traditional owners or fierce environmental critics. Participants frequently echo prevailing group sentiments regarding government secrecy and holiday announcements rather than independently analysing complex oceanographic data models and independent reviews."
+        ],
+        "Availability": [
+          "Vivid recent examples, such as concerns over peak turtle nesting seasons and dramatic imagery of dredging vessels, dominate public discourse. This availability bias causes observers to overweight immediate charismatic fauna risks while discounting more abstract, long-term economic modelling and sediment dynamic studies presented by Boskalis."
+        ]
+      }
+    }
+  }
 }
