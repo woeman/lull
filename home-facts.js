@@ -8,6 +8,7 @@
 
   const KEY = 'lull.facts';
   const DATA_URL = 'data/home-facts.json';
+  const ENGINE_ART = 'docs/art/home-facts/engine-cut-open.webp';
   const SLOTS = ['morning', 'noon', 'evening'];
   const SLOT_LABELS = { morning: 'Morning', noon: 'Noon', evening: 'Evening' };
   const SEED = 0x4c554c4c; // "LULL"
@@ -278,13 +279,13 @@
       render({ animate: false, focusTarget: focusBack || '.hf-keep' });
     }
 
-    function buildWhyContent(fact, idPrefix) {
-      const parts = [
+    function buildWhyContent(fact, idPrefix, { includeArt = true } = {}) {
+      const bodyParts = [
         el('p', { class: 'hf-why-text', text: fact.why })
       ];
 
       if (fact.link && fact.linkWords) {
-        parts.push(
+        bodyParts.push(
           el('div', { class: 'hf-go-row' },
             el('a', { class: 'hf-link', href: fact.link, text: fact.linkWords })
           )
@@ -292,7 +293,7 @@
       }
 
       if (fact.sourceTitle && fact.sourceLink) {
-        parts.push(
+        bodyParts.push(
           el('p', { class: 'hf-source' },
             'Source: ',
             el('a', { href: fact.sourceLink, target: '_blank', rel: 'noopener', text: fact.sourceTitle })
@@ -300,7 +301,26 @@
         );
       }
 
-      return el('div', { class: 'hf-why', id: idPrefix }, parts);
+      let fig = null;
+      if (includeArt && fact.art === 'engine') {
+        const img = el('img', {
+          src: ENGINE_ART,
+          alt: 'Cutaway diagram of a four-cylinder petrol engine showing pistons, valves, spark leads, crankshaft and flywheel.',
+          width: 732,
+          height: 546,
+          loading: 'lazy',
+          decoding: 'async'
+        });
+        fig = el('figure', { class: 'hf-art' }, img);
+        img.addEventListener('error', () => fig.remove());
+      }
+
+      return el(
+        'div',
+        { class: 'hf-why' + (fig ? ' has-art' : ''), id: idPrefix },
+        fig,
+        el('div', { class: 'hf-why-body' }, bodyParts)
+      );
     }
 
     function render({ animate = false, focusTarget = null } = {}) {
@@ -407,7 +427,7 @@
                 text: 'Remove'
               })
             ),
-            expanded ? buildWhyContent(item, 'hf-kept-why-' + item.id) : null
+            expanded ? buildWhyContent(item, 'hf-kept-why-' + item.id, { includeArt: false }) : null
           );
         }).filter(Boolean);
 
@@ -427,7 +447,7 @@
 
       root.dataset.slot = SLOTS[activeSlot];
       root.dataset.factId = fact.id;
-      root.replaceChildren(topRow, stage, actions, keptPanel, announce);
+      root.replaceChildren(...[topRow, stage, actions, keptPanel, announce].filter(Boolean));
       root.hidden = false;
 
       if (focusTarget) {

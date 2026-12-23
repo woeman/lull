@@ -1,4 +1,491 @@
-/* Daily fact drip on Lull Home (home.html).
-   Stage 2 functional shell; full editorial typography and theme polish in Stage 3. */
-.hf{margin-top:34px}
-.hf-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Daily drip of fun facts on Lull Home (home.html).
+   Matches observatory.css theme variables across all six themes (dark & light)
+   with solid surfaces, crisp hairlines, generous type, and zero gradients or icons. */
+
+.hf {
+  margin: 34px 0 0;
+  padding: clamp(22px, 4.4vw, 40px) clamp(20px, 4.6vw, 46px) clamp(18px, 3.6vw, 30px);
+  scroll-margin-top: calc(var(--obs-nav-h) + 60px);
+  background: var(--obs-glass);
+  border: 1px solid var(--obs-line-2);
+  border-top: 2px solid var(--obs-gold);
+  border-radius: 6px;
+  color: var(--obs-ivory);
+}
+
+html[data-lull-scheme=light] .hf {
+  box-shadow:
+    inset 0 0 0 4px var(--obs-glass),
+    inset 0 0 0 5px var(--obs-line-2);
+}
+
+html[data-lull-theme=blueprint] .hf {
+  border-radius: 2px;
+  border-color: var(--obs-line-2);
+  border-top-color: var(--obs-gold);
+}
+
+.hf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Top bar: time slots (earlier today one tap away) + topic ---------- */
+.hf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--obs-line);
+}
+
+.hf-slots {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hf-slot,
+.hf-slot-single {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--obs-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hf-slot-single {
+  min-height: 32px;
+  color: var(--obs-text-2);
+}
+
+.hf-slot {
+  appearance: none;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--obs-line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--obs-text-2);
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.hf-slot:hover {
+  border-color: var(--obs-gold);
+  color: var(--obs-ivory);
+}
+
+.hf-slot[aria-pressed="true"] {
+  border-color: var(--obs-gold);
+  background: var(--obs-accent-bg);
+  color: var(--obs-ivory);
+}
+
+html[data-lull-theme=blueprint] .hf-slot {
+  border-radius: 2px;
+}
+
+.hf-topic {
+  font-family: var(--obs-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--obs-gold-2);
+}
+
+/* ---------- Main read-aloud serif fact ---------- */
+.hf-stage {
+  padding: clamp(20px, 3.6vw, 34px) 0 clamp(16px, 2.8vw, 24px);
+}
+
+.hf-stage.is-entering {
+  animation: hf-arrive 260ms ease-out;
+}
+
+.hf-hook-btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hf-hook {
+  display: block;
+  max-width: 30ch;
+  font-family: var(--obs-serif);
+  font-weight: var(--obs-display-weight);
+  font-size: clamp(1.625rem, 5.2vw, 2.375rem);
+  line-height: 1.24;
+  letter-spacing: -0.005em;
+  color: var(--obs-ivory);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+html[data-lull-scheme=light] .hf-hook,
+html[data-lull-theme=after-hours] .hf-hook {
+  font-size: clamp(1.75rem, 5.4vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+}
+
+.hf-cue {
+  display: inline-block;
+  margin-top: 16px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--obs-gold);
+  font-family: var(--obs-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--obs-gold-2);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.hf-hook-btn:hover .hf-cue {
+  color: var(--obs-gold-hi);
+  border-bottom-color: var(--obs-gold-hi);
+}
+
+/* ---------- Opened "why" explanation ---------- */
+.hf-why {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--obs-line);
+  animation: hf-arrive 220ms ease-out;
+}
+
+.hf-why-body {
+  min-width: 0;
+}
+
+.hf-why-text {
+  margin: 0;
+  max-width: 58ch;
+  font-family: var(--obs-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--obs-ivory);
+  overflow-wrap: break-word;
+}
+
+.hf-go-row {
+  margin-top: 14px;
+}
+
+.hf .hf-link {
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--obs-sans);
+  font-size: 0.96875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--obs-gold-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.hf .hf-link:hover {
+  color: var(--obs-gold-hi);
+}
+
+.hf-source {
+  margin: 10px 0 0;
+  font-family: var(--obs-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--obs-text-2);
+  overflow-wrap: break-word;
+}
+
+.hf .hf-source a {
+  color: var(--obs-text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hf .hf-source a:hover {
+  color: var(--obs-ivory);
+}
+
+/* Engine cutaway still (used on petrol-engine facts only) */
+.hf-art {
+  margin: 0 0 18px;
+  border: 1px solid var(--obs-line-2);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0b1324;
+  line-height: 0;
+}
+
+.hf-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 732 / 546;
+  object-fit: cover;
+}
+
+html[data-lull-theme=blueprint] .hf-art {
+  border-radius: 2px;
+}
+
+/* ---------- Footer actions: Keep + Kept list ---------- */
+.hf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--obs-line);
+}
+
+.hf-keep {
+  appearance: none;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--obs-line-3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--obs-ivory);
+  font-family: var(--obs-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.hf-keep:hover {
+  border-color: var(--obs-gold);
+}
+
+.hf-keep[aria-pressed="true"] {
+  border-color: var(--obs-gold);
+  background: var(--obs-gold);
+  color: var(--obs-on-gold);
+  font-weight: 600;
+}
+
+html[data-lull-theme=blueprint] .hf-keep {
+  border-radius: 2px;
+  font-family: var(--obs-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hf-kept-btn {
+  appearance: none;
+  min-height: 40px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--obs-gold-2);
+  font-family: var(--obs-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.hf-kept-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Kept list panel ---------- */
+.hf-kept-panel {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--obs-line-2);
+  animation: hf-arrive 220ms ease-out;
+}
+
+.hf-kept-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+
+.hf-kept-head h3 {
+  margin: 0;
+  font-family: var(--obs-serif);
+  font-weight: var(--obs-display-weight);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--obs-ivory);
+}
+
+.hf-kept-note {
+  font-family: var(--obs-sans);
+  font-size: 0.84rem;
+  color: var(--obs-text-2);
+}
+
+.hf-kept-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hf-kept-item {
+  padding: 12px 0;
+  border-top: 1px solid var(--obs-line);
+}
+
+.hf-kept-item:last-child {
+  padding-bottom: 4px;
+}
+
+.hf-kept-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hf-kept-hook {
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hf-kept-topic {
+  display: block;
+  font-family: var(--obs-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--obs-gold-2);
+}
+
+.hf-kept-line {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--obs-serif);
+  font-weight: var(--obs-display-weight);
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  color: var(--obs-ivory);
+  overflow-wrap: break-word;
+}
+
+.hf-kept-hook:hover .hf-kept-line {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--obs-gold);
+}
+
+.hf-kept-remove {
+  appearance: none;
+  flex: none;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--obs-text-2);
+  font-family: var(--obs-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.hf-kept-remove:hover {
+  color: var(--obs-ivory);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hf-kept-item .hf-why {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+/* ---------- Focus visibility for keyboard users ---------- */
+.hf button:focus-visible,
+.hf a:focus-visible {
+  outline: 2px solid var(--obs-gold-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Wider screens (1280px desktop) ---------- */
+@media (min-width: 760px) {
+  .hf {
+    margin-top: 42px;
+  }
+
+  .hf-hook {
+    max-width: 34ch;
+  }
+
+  .hf-why.has-art {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .hf-why.has-art .hf-art {
+    order: 2;
+    margin: 0;
+  }
+
+  .hf-why.has-art .hf-why-body {
+    order: 1;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes hf-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf,
+  .hf * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
