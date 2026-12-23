@@ -1,0 +1,135 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F5": "ok",
+    "F7": "ok",
+    "F8": "ok",
+    "F9": "ok",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F15": "ok",
+    "F17": "ok",
+    "F19": "ok",
+    "F20": "ok",
+    "F21": "ok",
+    "F22": "ok",
+    "F23": "ok",
+    "F24": "ok",
+    "F25": "ok",
+    "F27": "ok",
+    "F28": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F34": "ok",
+    "F35": "cannot open",
+    "F36": "cannot open",
+    "F37": "cannot open",
+    "F39": "cannot open",
+    "F40": "cannot open",
+    "F41": "cannot open",
+    "F43": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "wont-start-1 step 1, step 2 and step 4",
+      "problem": "Step 1's heading 'Lights that flash, then go out' is misleading right before Step 2 states that flashing lights warn of an urgent problem: at start-up, warning lights illuminate briefly rather than flashing. Step 2 also drops 'generally' and 'usually' from pack F2 and RACV's caveat that meanings vary between vehicles, presenting the colour code and 'flashing lights warn of an urgent problem' as universal for every car, which Step 4's flashing green start-button light then contradicts. Steps 1 and 4 also use 'instrument cluster' and 'steering wheel lock' without explaining them.",
+      "evidence": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html; wings/car-problems/wont-start/pack.json (F1, F2, F4); docs/lesson-rules.md: Explain any special term in the same step.",
+      "answer": "fixed: Step 1 now says the lights light briefly, and explains the instrument cluster. Step 2 puts back generally and usually, and says meanings vary. Step 4 explains the steering wheel lock. A flashing green Mazda start-button light is named as Mazda's lock warning, not as the general colour rule."
+    },
+    {
+      "id": "C2",
+      "where": "wont-start-1 step 3 and question 3",
+      "problem": "Step 3 uses 'starter motor' and 'the selector' without explaining them in this standalone lesson. Question 3 ('Why might a healthy automatic car stay silent when you try to start it?') turns Mazda's manual rule (Park or Neutral with the brake pressed) into a general rule for every automatic car, uses awkward phrasing in the right answer ('until Park or Neutral and the brake'), and uses unbelievable or self-contradictory wrong answers ('The fuel pump always waits until the car is moving', 'The starter only works after the engine is warm', and 'A silent start always means the battery is flat' for a 'healthy' car).",
+      "evidence": "wings/car-problems/wont-start/lessons.json (wont-start-1 step 3 and question 3); wings/car-problems/wont-start/pack.json (F3); docs/lesson-rules.md: Wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": "fixed: Step 3 explains the starter motor and names Mazda's Park or Neutral rule. Question 3 asks about a Mazda automatic, and the wrong answers are ordinary mix-ups of about the same length."
+    },
+    {
+      "id": "C3",
+      "where": "wont-start-1 step 5",
+      "problem": "States 'Silence, dim lights and a weak horn point to a flat battery or a failed starter', which groups dim lights and a weak horn with a failed starter motor; the opened sources (Mazda CX-90, RAC WA) link dim lights and a weak horn to a depleted battery, not a failed starter. Also uses 'cranking' and 'firing' without explaining them, and 'those parts' is ambiguous across the two preceding sentences.",
+      "evidence": "https://www.mazdausa.com/static/manuals/2024/cx-90/contents/68050100.html; https://rac.com.au/horizons/drive/7-signs-of-car-trouble; wings/car-problems/wont-start/pack.json (F5)",
+      "answer": "fixed: Step 5 no longer ties a failed starter to dim lights and a weak horn. It says silence, dim lights and a weak horn usually point to a flat battery, and it explains cranking and firing."
+    },
+    {
+      "id": "C4",
+      "where": "wont-start-1 step 6 and question 4",
+      "problem": "Uses stiff rulebook phrasing ('also end at take it in', plus bare 'take it in' without saying to a mechanic, workshop or tow) and packs three separate safety systems (F7, F8, F9) into one step, dropping critical warnings: F7's 'do not drive' and that the brakes could fail (which Question 4's 'why' then relies on even though Step 6 never states it); F8's warning that airbags may not deploy in a crash and never to tamper with or service airbag parts; and F9's warning that power steering may feel heavy or uneven. Question 4 also includes a nonsensical wrong answer ('Release the handbrake again and carry on' when the question already says the handbrake is 'fully released').",
+      "evidence": "wings/car-problems/wont-start/pack.json (F7, F8, F9); wings/car-problems/wont-start/lessons.json (wont-start-1 step 6 and question 4); docs/lesson-rules.md: Plain, warm English; one idea per step; 4 questions a lesson, answerable from its steps.",
+      "answer": "fixed: Step 6 now says do not drive if the red brake light stays on, because the brakes could fail, and have the car towed. It also says a lit airbag light means the airbags may not deploy, and never to tamper with them. The power-steering warning is left out of this six-step lesson. Question 4 no longer says take it in, and the nonsense handbrake answer is gone."
+    },
+    {
+      "id": "C5",
+      "where": "wont-start-2 step 1, step 2, step 3, question 2 and question 3",
+      "problem": "Uses 'lead-acid', 'cells', 'voltages', 'crank' and 'starter relay' without explaining them in this standalone lesson, and Step 3 ('closes the heavy starter circuit') does not explain that a relay is an electrically operated switch or why a weak battery makes clicking. Question 2 has an impossible wrong answer ('Run the car after the battery has been fully flattened'), and Question 3 has two wrong answers that contradict 'too weak to crank the engine' ('as the starter turns the engine', 'once the engine is running') plus 'The fuel pump running near the tank', which this standalone lesson never mentions.",
+      "evidence": "wings/car-problems/wont-start/pack.json (F10, F11, F12); docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one; wrong answers must be believable mix-ups.",
+      "answer": "fixed: Lesson 2 explains lead-acid, cells, crank and the starter relay. Question 2 and question 3 now use believable wrong answers about the same topic."
+    },
+    {
+      "id": "C6",
+      "where": "wont-start-2 step 4",
+      "problem": "Misattributes OpenStax and HyperPhysics wording to RACV: says 'RACV says it also pushes current back through the battery to reverse its chemical reaction and keep it charged', whereas the opened RACV page only says the alternator charges the battery and powers electrical systems and never mentions reversing a chemical reaction. Also uses 'alternator' without explaining that it is an engine-driven generator, and refers to 'its chemical reaction' when Step 1 never introduced battery chemistry.",
+      "evidence": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html; wings/car-problems/wont-start/pack.json (F13)",
+      "answer": "fixed: Step 4 no longer says RACV described the chemical reaction. RACV is credited only for charging and powering the car, and OpenStax is named for current pushed back through the battery. The alternator is explained as a generator the engine turns."
+    },
+    {
+      "id": "C7",
+      "where": "wont-start-3 step 1, step 2, step 3, step 4, step 5 and step 6",
+      "problem": "Step 1's heading 'The engine turns, but stays quiet' is misleading because an engine cranking strongly is loud, not quiet. Across this standalone lesson, 'starter', 'fire', 'fuel injection system', 'crank', 'cylinders', 'the mixture' (used in Step 3 before Step 4 mentions fuel and air), 'ignition coil', 'the plug gap' (without ever introducing a spark plug) and 'glow plugs' are left unexplained. Step 4 combines two facts (F20 and F23), Step 5 attributes glow-plug preheating to 'Mazda's manuals' without specifying diesel models, and Step 6 drops Mazda's condition ('if the engine does not start with the correct key') and 'or flashing' from the security-light fault warning.",
+      "evidence": "wings/car-problems/wont-start/pack.json (F19, F20, F21, F22, F23, F24, F25); https://www.mazdausa.com/static/manuals/2025/cx-5/contents/04080200.html; docs/lesson-rules.md: Explain any special term in the same step; one idea per step.",
+      "answer": "fixed: The first heading no longer says the engine stays quiet. Starter, fire, injection, cylinders, spark plug, ignition coil and glow plugs are explained on first use. Glow plugs are credited to Mazda's diesel manuals. The immobiliser step puts back the right key and the flashing security light."
+    },
+    {
+      "id": "C8",
+      "where": "wont-start-3 question 1, question 2, question 3 and question 4",
+      "problem": "Unbelievable or self-contradictory wrong answers across all four questions: Question 1's three wrong answers all directly contradict the question's premise ('cranks strongly' and 'dashboard lights look normal'): 'too flat to turn the starter', 'starter motor has failed completely', and 'dashboard lights have all burned out'. Question 2 asks what a 'fuel pump' does with only one answer mentioning fuel (and one wrong answer about charging the battery, not in this standalone lesson). Question 3 asks how a diesel engine ignites its fuel with a wrong answer explicitly about 'petrol' and an absurd distractor ('The immobiliser chip creates the spark in each cylinder'). Question 4 uses absurd distractors ('locks the steering wheel whenever the engine is warm', 'cuts the fuel pump after a short trip').",
+      "evidence": "wings/car-problems/wont-start/lessons.json (wont-start-3 questions 1-4); docs/lesson-rules.md: Wrong answers must be believable mix-ups from the same topic, never silly or impossible.",
+      "answer": "fixed: The four questions now use believable wrong answers from the same topic, and none of them contradict the question."
+    },
+    {
+      "id": "C9",
+      "where": "wont-start-4 step 1, step 2, step 5, question 1, question 2 and question 4",
+      "problem": "Step 5 ('Official rules put the final negative clamp on bare metal away from the flat battery, never on its negative terminal'), together with Steps 1-3, reads as partial jump-starting clamp-placement guidance that a reader could follow as a jump-starting instruction without key precautions (or the warning to check the owner's manual first, pack F33). Steps 2 and 5 and Questions 2 and 4 also present one motoring club (RACV) and one carmaker (Mazda) as 'Official rules' / 'official jump-starting rules' for every car, and Step 2 omits F28's rule that both cars be switched off in Park or Neutral with handbrakes applied. Step 1 uses 'in parallel', 'voltage' and 'current' without explaining them, Step 5 uses 'negative terminal' unexplained, and Question 1's 'why' uses 'total internal resistance', which the lesson never mentions. Question 2 also includes absurd wrong answers ('The fans need the leads to carry extra current', 'Belts heat the leads so the battery can recharge').",
+      "evidence": "wings/car-problems/wont-start/pack.json (F27, F28, F31, F33); wings/car-problems/wont-start/lessons.json (wont-start-4 steps 1, 2, 5 and questions 1, 2, 4)",
+      "answer": "fixed: The clamp-placement step and its question are gone. The lesson explains what a jump start does and the dangers, names RACV and Mazda instead of official rules, and ends at the owner's manual or roadside help. Parallel, voltage and current are explained."
+    },
+    {
+      "id": "C10",
+      "where": "wont-start-4 step 3, step 4, step 6 and question 3",
+      "problem": "Battery acid and explosive gas safety warnings are missing critical parts: Step 3 (F29) omits that sulphuric acid can cause blindness, omits keeping children away, and drops 'flush ... immediately' for skin or eye splashes. Step 4 (F30) omits oxygen, burning cigarettes, metal tools, and shorting the positive terminal to the metal car body. The lesson completely omits pack F32 (never jump-start or charge a cracked, leaking, damaged, rotten-egg-smelling, low-fluid or frozen battery, which can rupture or explode) and F33's warning about ECU voltage spikes and checking the owner's manual first. Step 6 packs three ideas (F33, F34), claims plural 'Australian motoring clubs advise calling roadside assistance' when only NRMA says so in F33 and F34's sources, and warns never to tow-start a vehicle without saying why (it can surge forward and collide). Question 3 includes an implausible wrong answer ('The gas cools the battery so it cannot start the car') and two wrong answers that do not explain why hydrogen is a hazard.",
+      "evidence": "wings/car-problems/wont-start/pack.json (F29, F30, F32, F33, F34); https://www.dcceew.gov.au/environment/protection/npi/substances/sulfuric-acid; https://safework.sa.gov.au/workplaces/chemicals-and-substances/exposure-to-hazardous-chemicals/lead-acid-batteries; https://rac.com.au/faq/cm_car_doctor_jumpstart",
+      "answer": "fixed: Acid advice now says it can blind, flush at once, and keep children away. Gas advice includes cigarettes and sparks. A new step says never jump-start a cracked, leaking, damaged, rotten-egg, low-fluid or frozen battery. The last step names NRMA, sends the reader to the owner's manual or roadside help, and does not give clamp steps. Question 4 now asks about a damaged battery."
+    },
+    {
+      "id": "C11",
+      "where": "wont-start-5 title, step 1, step 2, step 3, step 4, step 6, question 1 and question 2",
+      "problem": "Question 1's right answer ('It powers lights, locks and computers, and starts the car's systems') names 'lights, locks and computers', which neither Step 1 nor Step 2 mentions — and neither 'locks' nor 'computers' appears in any opened source for F36. Question 1's 'why' also uses 'auxiliary battery' and 'traction battery' before Steps 3-4 introduce them. Step 1 attributes the two-battery description to RACV for 'A hybrid or electric car', whereas RACV's quote specifically describes EVs. Across this standalone lesson, 'alternator', 'DC-to-DC converter', 'auxiliary battery' (introduced in Step 3 without saying it is the same 12-volt battery), 'traction battery', 'flatbed' (carrying all four wheels off the ground) and 'driven wheels' are left unexplained; the title writes '12 volt' without the hyphen used elsewhere. Question 2 includes an unbelievable wrong answer ('The auxiliary battery recharges itself while parked').",
+      "evidence": "wings/car-problems/wont-start/lessons.json (wont-start-5); wings/car-problems/wont-start/pack.json (F35, F36, F37, F39, F43); https://www.racv.com.au/royalauto/transport/electric-vehicles/ev-car-battery-capacity-tech.html",
+      "answer": "fixed: The lesson no longer claims lights, locks and computers. RACV is named for electric cars. Alternator, DC-to-DC converter, auxiliary battery, traction battery, flatbed and driven wheels are explained. The title uses 12-volt. Question 2's parked-battery answer is replaced."
+    },
+    {
+      "id": "C12",
+      "where": "wont-start-5 step 5 and question 4",
+      "problem": "The orange high-voltage cable safety warning is missing its core hazards: Step 5 never explains why orange cables, the service plug or the traction pack must not be touched — omitting fatal electric shock, arc-flash burns (explosive bursts of intense heat and molten metal), and that dangerous energy remains stored even when the car is switched off (pack F40), as well as thermal runaway / damaged-EV battery evacuation (pack F42). It also uses 'service plug' and 'traction pack' without explaining them. Both Step 5 and Question 4's 'why' use the stiff phrase 'ends at a qualified EV technician', which should be plain English.",
+      "evidence": "wings/car-problems/wont-start/pack.json (F40, F41, F42); https://www.worksafe.vic.gov.au/working-hybrid-and-electric-vehicles-safely; https://www.rfs.nsw.gov.au/resources/publications/doctrine/operational-protocols/electric-vehicle-incidents",
+      "answer": "fixed: Step 5 now says a shock from orange cables can kill, even with the car switched off, and never to touch the cables, service plug or traction pack. The stiff technician phrase is replaced with plain English."
+    },
+    {
+      "id": "C13",
+      "where": "pack.json F35, F36, F37, F39, F40, F41",
+      "problem": "All six facts marked 'cannot open' because cited government safety pages returned HTTP 403 Forbidden: nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles (F35, F36, F37, F39, F40, F41), nhtsa.gov/.../interimguide_electrichybridvehicles_012012_v3.pdf (F40) and safework.nsw.gov.au/hazards-a-z/electric-vehicles (F41). For F37 (the opened AFDC all-electric page does not cover hybrids or omitting a conventional alternator) and F39 (the opened Mazda CX-50 manual does not state that the high-voltage traction battery can never be jump-started), NHTSA held the sole confirmation of core claims; for F35 (AFDC does not give the 12-volt figure), F36 (NHTSA held 'lighting and instrumentation' and the second 12-volt source), F40 (NHTSA held the second safety source for orange cabling and the 12-volt comparison) and F41 (SafeWork NSW held the sole source for mandatory Australian EV number-plate safety labels and NHTSA was a blocked safety source), blocked sources held either sole confirmation for part of the fact or the second source required for a number or safety point.",
+      "evidence": "HTTP 403 Forbidden: https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles ; https://www.nhtsa.gov/sites/nhtsa.gov/files/interimguide_electrichybridvehicles_012012_v3.pdf ; https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
+      "answer": "kept: site blocked the checker, for Claude to re-open at the last read"
+    }
+  ]
+}
