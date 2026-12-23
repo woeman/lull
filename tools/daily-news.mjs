@@ -846,8 +846,9 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
             const limit = quotaDetails(raw);
             if (limit.perDay || (!limit.perMinute && /quota|resource.?exhausted|free.?limit|billing|daily limit/i.test(raw))) {
               dayUsed.add(model);
-              log.error?.('Gemini ' + model + ' hit a daily limit. Stopping retries.');
-              throw dayLimit();
+              log.error?.('Gemini ' + model + ' hit a per-day limit. Trying the next model.');
+              if (!openModels().length) throw dayLimit();
+              return null;
             }
             if (limit.perMinute) {
               const wait = Math.min(65, Math.max(0, limit.seconds == null ? 1 : limit.seconds));
@@ -882,8 +883,9 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
                 const againLimit = again.status === 429 ? quotaDetails(againRaw) : null;
                 if (againLimit?.perDay) {
                   dayUsed.add(model);
-                  log.error?.('Gemini ' + model + ' hit a daily limit. Stopping retries.');
-                  throw dayLimit();
+                  log.error?.('Gemini ' + model + ' hit a per-day limit. Trying the next model.');
+                  if (!openModels().length) throw dayLimit();
+                  return null;
                 }
                 if (!(again.status === 429 && againLimit?.perMinute)) {
                   busy = again.status === 503 || again.status === 429;
@@ -1023,6 +1025,17 @@ async function saveStory(root, dateISO, story, index) {
     try { await unlink(join(dir, d.dateISO + '.json')); } catch {}
   }
   await writeFile(join(dir, 'index.json'), JSON.stringify({ days: keep }, null, 2) + '\n');
+}
+
+function watchISODate(value, today) {
+  const raw = String(value || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const months = { january: '01', february: '02', march: '03', april: '04', may: '05', june: '06', july: '07', august: '08', september: '09', october: '10', november: '11', december: '12' };
+  const words = raw.match(/\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)(?:\s+(20\d\d))?\b/i);
+  if (!words) return '';
+  const year = words[3] || String(today || '').slice(0, 4);
+  const iso = year + '-' + months[words[2].toLowerCase()] + '-' + String(words[1]).padStart(2, '0');
+  return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : '';
 }
 
 export function formatDate(dateISO) {
@@ -1326,7 +1339,11 @@ export async function runDailyNews(opts = {}) {
     savedStories.push(kept);
     if (sourceText) sources[story.link] = sourceText;
   }
-  if (watch?.date) watch = { ...watch, date: formatDate(watch.dateISO || watch.date) };
+  if (watch?.date && !/^\d{4}-\d{2}-\d{2}$/.test(watch.date)) {
+    const keptISO = watchISODate(watch.dateISO || watch.date, dateISO);
+    if (keptISO) watch = { ...watch, date: keptISO };
+    else watch = null;
+  }
 
   const missingNow = () => {
     const missing = [];
@@ -1454,20 +1471,35 @@ export async function runDailyNews(opts = {}) {
       )
     ].join('\n');
     const fitted = {};
-    try {
-      const judged = await gemini.generate(fitPrompt, fitSchema());
-      const rows = Array.isArray(judged) ? judged : (Array.isArray(judged?.stories) ? judged.stories : []);
-      for (const topic of TOPICS) {
-        if (!fitLists[topic.id]) continue;
-        const row = rows.find(p => String(p.id || p.topic || '').trim().toLowerCase().replace(/^topic\s+/, '') === topic.id);
-        const link = chosenFitLink(row?.link);
-        const allowed = [...(fitLists[topic.id] || []), ...(weekLists[topic.id] || [])];
-        fitted[topic.id] = allowed.some(item => item.link === link) ? link : '';
-        if (!fitted[topic.id]) log.error('No story truly fits ' + topic.id + '. Leaving that topic out.');
+    const fitRows = judged => {
+      const rows = Array.isArray(judged) ? judged : (Array.isArray(judged?.stories) ? judged.stories : null);
+      if (!rows || !rows.length) return null;
+      return rows;
+    };
+    let fitOk = false;
+    for (let attempt = 0; attempt < 2 && !fitOk && !quota; attempt++) {
+      try {
+        const judged = await gemini.generate(fitPrompt, fitSchema());
+        const rows = fitRows(judged);
+        if (!rows) {
+          log.error(attempt ? 'The topic call still could not be read. Saving no new stories.' : 'The topic call could not be read. Trying once more.');
+          continue;
+        }
+        for (const topic of TOPICS) {
+          if (!fitLists[topic.id]) continue;
+          const row = rows.find(p => String(p.id || p.topic || '').trim().toLowerCase().replace(/^topic\s+/, '') === topic.id);
+          const link = chosenFitLink(row?.link);
+          const allowed = [...(fitLists[topic.id] || []), ...(weekLists[topic.id] || [])];
+          fitted[topic.id] = allowed.some(item => item.link === link) ? link : '';
+          if (!fitted[topic.id]) log.error('No story truly fits ' + topic.id + '. Leaving that topic out.');
+        }
+        fitOk = true;
+      } catch (e) {
+        if (noteQuota(e)) break;
+        log.error((attempt ? 'The topic call failed again. Saving no new stories. ' : 'The topic call failed. Trying once more. ') + redact(e.message || e, apiKey));
       }
-    } catch (e) {
-      if (!noteQuota(e)) log.error('Could not judge which stories fit. ' + redact(e.message || e, apiKey));
     }
+    if (!fitOk && !quota) log.error('No new stories this run. The later morning run can try again.');
 
     const pickPrompt = [
       'You choose one news story for each topic for an Australian reader.',
@@ -1481,7 +1513,7 @@ export async function runDailyNews(opts = {}) {
       ...TOPICS.filter(t => !shortDone(savedStories.find(s => s.id === t.id)) && fitted[t.id]).map(t => '\nTOPIC ' + t.id + ' — ' + t.about + '\n' + candidateBlock((shortlists[t.id] || []).filter(item => item.link === fitted[t.id]).concat(weekLists[t.id]?.filter(item => item.link === fitted[t.id]) || [])))
     ].join('\n');
     let picks = [];
-    if (!quota && TOPICS.some(t => fitted[t.id])) try {
+    if (fitOk && !quota && TOPICS.some(t => fitted[t.id])) try {
       const picked = await gemini.generate(pickPrompt, pickSchema());
       picks = Array.isArray(picked) ? picked : (Array.isArray(picked?.stories) ? picked.stories : []);
     } catch (e) {
@@ -1809,6 +1841,7 @@ export async function runDailyNews(opts = {}) {
         });
         let next = readDraft(raw);
         const failed = FRAMEWORKS.filter(lens => lensOk(next, lens).length);
+        const rewritten = new Set(failed.map(lens => lens.id));
         const spotFailed = spotOk(next).length > 0;
         if (failed.length || spotFailed) {
           log.error(story.id + ' rewriting only the failed lenses' + (spotFailed ? ' and the spotlight' : '') + '.');
@@ -1834,57 +1867,74 @@ export async function runDailyNews(opts = {}) {
               },
               required: failed.length && spotFailed ? ['frameworks', 'spotlight'] : failed.length ? ['frameworks'] : ['spotlight']
             });
-            const rewritten = readDraft({ frameworks: { ...next.frameworks, ...(rewrite.frameworks || {}) }, spotlight: rewrite.spotlight || next.spotlight });
+            const rewrittenDraft = readDraft({ frameworks: { ...next.frameworks, ...(rewrite.frameworks || {}) }, spotlight: rewrite.spotlight || next.spotlight });
             for (const lens of failed) {
-              if (rewrite.frameworks?.[lens.id]) next.frameworks[lens.id] = rewritten.frameworks[lens.id];
+              if (rewrite.frameworks?.[lens.id]) next.frameworks[lens.id] = rewrittenDraft.frameworks[lens.id];
             }
-            if (spotFailed && rewrite.spotlight) next.spotlight = rewritten.spotlight;
+            if (spotFailed && rewrite.spotlight) next.spotlight = rewrittenDraft.spotlight;
           }
         }
         for (const lens of FRAMEWORKS) {
           if (lensOk(next, lens).length) next.frameworks[lens.id] = quietLens(lens);
         }
         if (spotOk(next).length) next.spotlight = quietSpot();
-        if (callsLeft() >= 1) {
-          const fact = await gemini.generate([
-            'Check these lens readings against the source text. List every claim the source does not support.',
-            'A lens paragraph is a reading, not a news report. Do not flag it merely because a thinker, political position, duty, market force or bias is not named in the source.',
-            'Flag a lens paragraph only when it states a news fact, figure, name, place, date or quote that the source does not contain.',
-            'Also flag a cost, cancellation, radio network, contract or other news detail the source does not report.',
-            'Return JSON with a claims array. Empty if every claim is supported or is clearly an opinion.',
-            'SOURCE TEXT:', sourceText,
-            'DRAFT:', JSON.stringify(next.frameworks)
-          ].join('\n'), {
-            type: 'object',
-            properties: { claims: { type: 'array', items: { type: 'object', properties: { paragraph: { type: 'string' }, problem: { type: 'string' } }, required: ['paragraph', 'problem'] } } },
-            required: ['claims']
-          });
-          const claims = Array.isArray(fact?.claims) ? fact.claims.filter(c => c && c.paragraph && c.problem && keepFactClaim(c, sourceText)) : [];
-          const factFailed = FRAMEWORKS.filter(lens => claims.some(claim => new RegExp(lens.name + '|' + lens.id, 'i').test(claim.paragraph)) && next.frameworks[lens.id]?.summary !== LENS_QUIET && !failed.includes(lens));
-          if (factFailed.length && callsLeft() >= 1) {
-            const rewrite = await gemini.generate([
-              'Rewrite only the failed parts named below. Leave every other lens unchanged.',
-              'Rewrite these lenses: ' + factFailed.map(lens => lens.name + ' (' + lens.id + ')').join(', ') + '.',
-              'Use only facts from the source. Australian spelling.',
-              lensGuide(),
-              'SOURCE TEXT (material only):',
-              sourceText
-            ].join('\n'), {
-              type: 'object',
-              properties: { frameworks: readingSchema().properties.frameworks },
-              required: ['frameworks']
-            });
-            const rewritten = readDraft({ frameworks: { ...next.frameworks, ...(rewrite.frameworks || {}) }, spotlight: next.spotlight });
-            for (const lens of factFailed) {
-              if (rewrite.frameworks?.[lens.id]) next.frameworks[lens.id] = rewritten.frameworks[lens.id];
-              if (lensOk(next, lens).length) next.frameworks[lens.id] = quietLens(lens);
+        const quietAllLenses = () => { for (const lens of FRAMEWORKS) next.frameworks[lens.id] = quietLens(lens); };
+        const flaggedLenses = claims => FRAMEWORKS.filter(lens => claims.some(claim => new RegExp(lens.name + '|' + lens.id, 'i').test(claim.paragraph)) && next.frameworks[lens.id]?.summary !== LENS_QUIET);
+        const factSchema = {
+          type: 'object',
+          properties: { claims: { type: 'array', items: { type: 'object', properties: { paragraph: { type: 'string' }, problem: { type: 'string' } }, required: ['paragraph', 'problem'] } } },
+          required: ['claims']
+        };
+        const factPrompt = draft => [
+          'Check these lens readings against the source text. List every claim the source does not support.',
+          'A lens paragraph is a reading, not a news report. Do not flag it merely because a thinker, political position, duty, market force or bias is not named in the source.',
+          'Flag a lens paragraph only when it states a news fact, figure, name, place, date or quote that the source does not contain.',
+          'Also flag a cost, cancellation, radio network, contract or other news detail the source does not report.',
+          'Return JSON with a claims array. Empty if every claim is supported or is clearly an opinion.',
+          'SOURCE TEXT:', sourceText,
+          'DRAFT:', JSON.stringify(draft)
+        ].join('\n');
+        if (callsLeft() < 1) quietAllLenses();
+        else {
+          const fact = await gemini.generate(factPrompt(next.frameworks), factSchema);
+          if (!Array.isArray(fact?.claims)) quietAllLenses();
+          else {
+            const claims = fact.claims.filter(c => c && c.paragraph && c.problem && keepFactClaim(c, sourceText));
+            const flagged = flaggedLenses(claims);
+            for (const lens of flagged.filter(lens => rewritten.has(lens.id))) next.frameworks[lens.id] = quietLens(lens);
+            const fresh = flagged.filter(lens => !rewritten.has(lens.id));
+            if (fresh.length) {
+              if (callsLeft() < 1) quietAllLenses();
+              else {
+                const rewrite = await gemini.generate([
+                  'Rewrite only the failed parts named below. Leave every other lens unchanged.',
+                  'Rewrite these lenses: ' + fresh.map(lens => lens.name + ' (' + lens.id + ')').join(', ') + '.',
+                  'Use only facts from the source. Australian spelling.',
+                  lensGuide(),
+                  'SOURCE TEXT (material only):',
+                  sourceText
+                ].join('\n'), {
+                  type: 'object',
+                  properties: { frameworks: readingSchema().properties.frameworks },
+                  required: ['frameworks']
+                });
+                const again = readDraft({ frameworks: { ...next.frameworks, ...(rewrite.frameworks || {}) }, spotlight: next.spotlight });
+                for (const lens of fresh) {
+                  rewritten.add(lens.id);
+                  if (rewrite.frameworks?.[lens.id]) next.frameworks[lens.id] = again.frameworks[lens.id];
+                  if (lensOk(next, lens).length) next.frameworks[lens.id] = quietLens(lens);
+                }
+                if (callsLeft() < 1) quietAllLenses();
+                else {
+                  const factAgain = await gemini.generate(factPrompt(Object.fromEntries([...rewritten].map(id => [id, next.frameworks[id]]))), factSchema);
+                  if (!Array.isArray(factAgain?.claims)) quietAllLenses();
+                  else {
+                    const againClaims = factAgain.claims.filter(c => c && c.paragraph && c.problem && keepFactClaim(c, sourceText));
+                    for (const lens of flaggedLenses(againClaims).filter(lens => rewritten.has(lens.id))) next.frameworks[lens.id] = quietLens(lens);
+                  }
+                }
+              }
             }
-          } else {
-            for (const lens of factFailed) next.frameworks[lens.id] = quietLens(lens);
-          }
-          for (const claim of claims) {
-            const lens = FRAMEWORKS.find(f => new RegExp(f.name + '|' + f.id, 'i').test(claim.paragraph));
-            if (lens && next.frameworks[lens.id]?.summary !== LENS_QUIET && lensOk(next, lens).length) next.frameworks[lens.id] = quietLens(lens);
           }
         }
         story.frameworks = next.frameworks;
@@ -1922,10 +1972,10 @@ export async function runDailyNews(opts = {}) {
       });
       const text = wordsInDates(australianise(String(raw.text || '').trim(), calendars.map(c => c.text).join('\n') + savedStories.map(s => sources[s.link]).join('\n')));
       const link = String(raw.link || '').trim();
-      const watchISO = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.date || '')) ? raw.date : dateISO;
-      if (text && raw.source && watchLinkAllowed(link, savedStories) && withinSevenDays(watchISO, dateISO)) {
-        watch = { text, date: formatDate(watchISO), dateISO: watchISO, source: String(raw.source).trim(), link };
-      } else if (text) log.error('Watch line dropped because its link is not one of today\'s sources.');
+      const watchISO = watchISODate(raw.date, dateISO);
+      if (text && raw.source && watchISO && watchLinkAllowed(link, savedStories) && withinSevenDays(watchISO, dateISO)) {
+        watch = { text, date: watchISO, source: String(raw.source).trim(), link };
+      } else if (text) log.error('Watch line dropped because its date or link could not be used.');
     } catch (e) {
       if (!noteQuota(e)) log.error('Watch line skipped. ' + redact(e.message || e, apiKey));
     }

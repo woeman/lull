@@ -443,10 +443,8 @@ await withRoot(async root => {
       return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }] }) };
     }
   });
-  let stopped = '';
-  try { await gemini.generate('pick', { type: 'object' }); }
-  catch (e) { stopped = String(e.message || e); }
-  check(stopped.includes('free limit is used up') && seen.length === 1 && seen[0].includes('gemini-3.8-flash'), 'a daily limit stops retries on the first model');
+  const reply = await gemini.generate('pick', { type: 'object' });
+  check(reply.ok === true && seen.some(url => url.includes('gemini-3.8-flash')) && seen.some(url => url.includes('gemini-3.5-flash-lite')), 'a per-day 429 on the first model carries on with the next model');
 }
 
 function series(start, days, value, last) {
@@ -750,7 +748,7 @@ await withRoot(async root => {
   let stopped = '';
   try { await gemini.generate('pick', { type: 'object' }); }
   catch (e) { stopped = String(e.message || e); }
-  check(stopped.includes('free limit is used up') && calls === 1, 'a daily limit stops after the first Google reply');
+  check(stopped.includes('free limit is used up') && calls === 2, 'a daily limit on every model stops only after the last model');
   await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(saved.missing_why === 'Google said the daily limit is reached.', 'a daily-limit stop saves the reason in missing_why');
@@ -760,8 +758,69 @@ await withRoot(async root => {
   await run(root, dayScript());
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(saved.date === formatDate(DATE) && saved.date === 'Tuesday 22 December', 'the saved day date is written in words');
-  check(!/\d{4}-\d{2}-\d{2}/.test(saved.date) && !(saved.watch && /\d{4}-\d{2}-\d{2}/.test(saved.watch.date || '')), 'saved dates are never written as 2026-12-24');
+  check(!/\d{4}-\d{2}-\d{2}/.test(saved.date), 'the day date is never written as 2026-12-24');
 });
+
+await withRoot(async root => {
+  const seen = [];
+  const gemini = createGemini({
+    apiKey: 'test-key', log: quiet, retryDelayMs: 0,
+    fetchImpl: async url => {
+      seen.push(String(url));
+      if (String(url).includes('gemini-3.8-flash')) {
+        return { ok: false, status: 429, text: async () => JSON.stringify({ error: { code: 429, message: 'quota', details: [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }] } }) };
+      }
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }] }) };
+    }
+  });
+  const first = await gemini.generate('pick', { type: 'object' });
+  const second = await gemini.generate('pick again', { type: 'object' });
+  check(first.ok === true && second.ok === true, 'a daily limit on one model still lets the next model answer');
+  check(seen.filter(url => url.includes('gemini-3.8-flash')).length === 1, 'a model that hit its daily limit is not called again in this run');
+  check(seen.filter(url => url.includes('gemini-3.5-flash-lite')).length === 2, 'later calls stay on the backup model');
+});
+
+await withRoot(async root => {
+  await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  const weak = lensReply('markets');
+  weak.frameworks.spectrum.summary = 'Too short';
+  const rewritten = lensReply('markets');
+  const script = [];
+  for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
+  script.push(weak, rewritten, { claims: [{ paragraph: 'Spectrum / Far left: Canberra will finish 999 homes.', problem: '999 is not in the source.' }] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const markets = saved.stories.find(story => story.id === 'markets');
+  check(markets?.frameworks?.spectrum?.summary === LENS_QUIET, 'a rewritten lens flagged by the fact check is saved with the quiet line');
+  check(Boolean(markets?.frameworks?.prism?.summary) && markets.frameworks.prism.summary !== LENS_QUIET, 'a lens the fact check did not flag is kept');
+});
+
+await withRoot(async root => {
+  const result = await run(root, [{ not: 'a topic reply' }, { still: 'unreadable' }, pickReply(), shortReply(), { claims: [] }]);
+  let exists = true;
+  try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { exists = false; }
+  check(!exists && result.status !== 'saved', 'two unreadable topic replies save no new stories');
+});
+
+await withRoot(async root => {
+  const script = dayScript();
+  script[script.length - 1] = { text: 'A vote is due on Thursday 24 December.', date: '2026-12-24', source: 'ABC News Australia', link: LINKS.markets };
+  await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.watch?.date === '2026-12-24', 'Coming up keeps watch.date as 2026-12-24 for the page');
+  check(/Thursday 24 December/.test(saved.watch?.text || '') && !/2026-12-24/.test(saved.watch?.text || ''), 'readers see the Coming up date in words');
+});
+
+await withRoot(async root => {
+  const script = dayScript();
+  script[script.length - 1] = { text: 'A vote is due soon.', date: 'not a date', source: 'ABC News Australia', link: LINKS.markets };
+  await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(!saved.watch, 'an unreadable Coming up date leaves the watch line out');
+});
+
 
 if (failures.length) {
   console.error('\n' + failures.length + ' check(s) failed');
