@@ -3,6 +3,7 @@
 // Market numbers are saved separately by tools/daily-numbers.mjs.
 // Plain Node 20, no packages. The Gemini key is read from GEMINI_API_KEY and is
 // never printed, saved or committed.
+// A push that clears today's file also touches this maker so the workflow starts.
 import { mkdir, readFile, writeFile, unlink, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
