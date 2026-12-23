@@ -6,7 +6,7 @@
   const COURSES = globalThis.lullCourses || [];
   const L = globalThis.lullTodayLib;
   const R = globalThis.lullReview;
-  const BAYS = ['Life', 'Matter & Energy', 'Earth & Space', 'Reason', 'Society', 'Arts & Culture'];
+  const BAYS = ['Life', 'Matter & Energy', 'Earth & Space', 'Reason', 'Engineering', 'Trades', 'Business', 'Society', 'Arts & Culture'];
   const KEY = 'lull.learn';
   const $ = s => document.querySelector(s);
   const main = $('#main'), player = $('.player'), cardRunner = $('.ww-runner');
@@ -277,22 +277,35 @@
     BAYS.forEach((bay, idx) => {
       const list = COURSES.filter(c => c.bay === bay);
       if (!list.length) return;
-      const ul = h('ul', { class: 'subjects' });
+      // Stations from wings/ carry a wing name and sit under it; the original subjects come first, as before.
+      const body = h('div'), lists = new Map();
+      const ulFor = wing => {
+        if (!lists.has(wing)) { lists.set(wing, h('ul', { class: 'subjects' })); if (wing) body.append(h('h3', { class: 'wing-name' }, wing)); body.append(lists.get(wing)); }
+        return lists.get(wing);
+      };
       let bayDone = 0, bayTotal = 0;
       for (const c of list) {
         const d = doneCount(c), all = c.lessons.length;
         bayDone += d; bayTotal += all;
         const status = d === all ? 'All ' + all + ' lessons done' : d ? d + ' of ' + all + ' lessons done' : all + ' lessons';
-        ul.append(h('li', null, h('a', { class: 'subject subject-' + c.id + (d === all ? ' is-done' : ''), href: '#subject/' + c.id },
+        ulFor(c.wing || '').append(h('li', null, h('a', { class: 'subject subject-' + c.id + (d === all ? ' is-done' : ''), href: '#subject/' + c.id },
           h('span', { class: 'subject-name' }, c.name),
           h('span', { class: 'subject-intro' }, c.intro),
           h('span', { class: 'subject-meta' }, bar(d, all, c.name + ' lessons'), h('span', null, status)))));
       }
       const preview = list.map(c => c.name).join(' · ') + (bayDone ? ' (' + bayDone + '/' + bayTotal + ')' : '');
-      folds.append(makeFold(bay, preview, ul, { open: idx === 0, id: 'bay-' + slug(bay) }));
+      folds.append(makeFold(bay, preview, body, { open: idx === 0, id: 'bay-' + slug(bay) }));
     });
     main.append(folds);
     main.append(h('p', { class: 'foot-note' }, done + ' of ' + totalLessons + ' lessons done. ', h('a', { href: '#quiz' }, 'Take a quiz'), ' · ', h('a', { href: '#library' }, "Browse Who's who")));
+  }
+
+  // Stations from wings/ have no room of their own to open, so they point back to the lessons behind them.
+  function theoryLinks(c) {
+    const found = (c.theory || []).map(lessonById).filter(Boolean);
+    if (!found.length) return '';
+    return h('div', { class: 'theory' }, h('h2', { class: 'section' }, 'The theory behind it'),
+      found.map(f => h('a', { class: 'station-link', href: '#lesson/' + f.l.id }, f.c.name + ': ' + f.l.title + ' →')));
   }
 
   function drawSubject(id) {
@@ -324,7 +337,7 @@
       h('div', { class: 'row' },
         btn('Quick quiz · 10', () => startQuiz(c.id, 10), 'btn'),
         btn('Every question · ' + size, () => startQuiz(c.id, 0), 'btn ghost')),
-      h('a', { class: 'station-link', href: 'index.html#' + c.id }, 'Explore the ' + c.name + ' station →')
+      c.wing ? theoryLinks(c) : h('a', { class: 'station-link', href: 'index.html#' + c.id }, 'Explore the ' + c.name + ' station →')
     );
   }
 
@@ -489,7 +502,7 @@
       store = blank(); save(); drawProgress(); $('#main [role=status]').textContent = 'Learning progress cleared.';
     }, 'btn ghost');
     main.append(h('h2', { class: 'section' }, 'Your data'),
-      h('p', { class: 'muted' }, stored ? 'Saved in this browser only. The backup on the stations\' Progress page (Field journal) includes it.' : 'Browser storage is unavailable, so progress lasts only for this visit.'),
+      h('p', { class: 'muted' }, stored ? 'Saved in this browser only. The backup on the stations\' Progress page (Notebook) includes it.' : 'Browser storage is unavailable, so progress lasts only for this visit.'),
       reset, status);
   }
 

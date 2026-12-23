@@ -1,0 +1,419 @@
+{
+  "id": "power-grid",
+  "intro": "Follow electricity from spinning generators and solar panels, along high-voltage lines, down to the meter at your home.",
+  "theory": ["physics-3", "physics-5"],
+  "live": true,
+  "lessons": [
+    {
+      "id": "power-grid-1",
+      "title": "Making it",
+      "steps": [
+        {
+          "heading": "Panels on the roof",
+          "text": "Solar panels on a roof turn sunlight into electricity with no spinning turbine. They use the photovoltaic effect, where silicon absorbs light and releases electrons.",
+          "facts": ["F5"]
+        },
+        {
+          "heading": "A moving magnet",
+          "text": "Moving a magnet near a coil of wire induces a voltage, meaning it creates an electrical push, in the coil. Faster motion induces a larger voltage. If both stay still, none is induced.",
+          "facts": ["F1"]
+        },
+        {
+          "heading": "Spinning makes alternating current",
+          "text": "Spinning a coil in a magnetic field produces alternating current, or AC. That is electricity that reverses direction, back and forth, in regular cycles.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "Direct current from the panels",
+          "text": "Panels produce direct current, or DC, flowing one way. An inverter converts that DC into alternating current for appliances and the grid. Panels can still generate on a cloudy day.",
+          "facts": ["F6", "F7"]
+        },
+        {
+          "heading": "Live whenever light falls",
+          "text": "Rooftop panels stay electrically energised whenever light falls on them, even after mains power is turned off at the main switch.",
+          "facts": ["F9"]
+        },
+        {
+          "heading": "A share of the eastern grid",
+          "text": "In the second quarter of 2026, renewables made about 42% of generation in the National Electricity Market, Australia's main linked grid.",
+          "facts": ["F8"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What happens if a magnet and a coil stay still relative to each other?",
+          "right": "No voltage is induced in the coil",
+          "wrong": [
+            "The coil keeps the voltage it gained earlier",
+            "A larger voltage is induced than when they move",
+            "Direct current flows one way in the coil"
+          ],
+          "why": "A voltage is induced only while the magnet and coil move relative to each other.",
+          "facts": ["F1"]
+        },
+        {
+          "ask": "What kind of electricity does a spinning coil in a magnetic field produce?",
+          "right": "Alternating current, which reverses direction in cycles",
+          "wrong": [
+            "Direct current, which flows steadily one way",
+            "Steam that pushes the turbine blades",
+            "Light that silicon turns into electrons"
+          ],
+          "why": "Spinning a coil in a magnetic field produces alternating current.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "Why does a home solar system use an inverter?",
+          "right": "To convert the panels' direct current into alternating current",
+          "wrong": [
+            "To spin a small turbine inside the panel",
+            "To turn alternating current into direct current",
+            "To stop the panels generating on cloudy days"
+          ],
+          "why": "Panels produce direct current, while appliances and the grid use alternating current.",
+          "facts": ["F6", "F7"]
+        },
+        {
+          "ask": "In the second quarter of 2026, about what share of National Electricity Market generation came from renewables?",
+          "right": "About 42%",
+          "wrong": [
+            "About 37%",
+            "About 50%",
+            "About 11%"
+          ],
+          "why": "That quarter the renewable share of National Electricity Market generation was about 42%.",
+          "facts": ["F8"]
+        }
+      ]
+    },
+    {
+      "id": "power-grid-2",
+      "title": "The long trip",
+      "steps": [
+        {
+          "heading": "Towers along the road",
+          "text": "Tall transmission towers beside a highway carry electricity at high voltage. A kilovolt, written kV, is a thousand volts. Australian lines commonly use 132 kV and 500 kV.",
+          "facts": ["F13"]
+        },
+        {
+          "heading": "High voltage cuts the loss",
+          "text": "Long-distance lines run at high voltage so the same power needs less current. Less current means less energy is lost as heat along the wires.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "Insulators on the tower",
+          "text": "Insulators stop the overhead wires leaking electricity into the tower and down to the ground. The wires hang from the tower on those insulators.",
+          "facts": ["F17"]
+        },
+        {
+          "heading": "A worked comparison",
+          "text": "For example, 330 kV instead of 11 kV is thirty times the voltage, so the current falls to one-thirtieth. Here kV means kilovolts, and the lower figure is a local distribution voltage.",
+          "facts": ["F14"]
+        },
+        {
+          "heading": "Two systems stay separate",
+          "text": "Western Australia and the Northern Territory are not connected to the National Electricity Market. They operate their own separate electricity systems.",
+          "facts": ["F16"]
+        },
+        {
+          "heading": "A shock across an air gap",
+          "text": "You do not have to touch a high-voltage overhead line to get a shock. Electricity can arc, or jump, across an air gap, which is why those lines stay dangerous.",
+          "facts": ["F18"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why do long-distance transmission lines run at high voltage?",
+          "right": "The same power needs less current, so less energy is lost",
+          "wrong": [
+            "High voltage makes the wires store more electricity",
+            "Low current would stop the generators spinning",
+            "High voltage turns the current into direct current"
+          ],
+          "why": "High voltage lets the same power travel with less current, which cuts line losses.",
+          "facts": ["F12"]
+        },
+        {
+          "ask": "If the same power is sent at 330 kV instead of 11 kV, what happens to the current?",
+          "right": "It falls to one-thirtieth",
+          "wrong": [
+            "It rises 30 times",
+            "It stays the same",
+            "It falls 900-fold"
+          ],
+          "why": "The voltage is thirty times higher, so the current needed for the same power falls to one-thirtieth.",
+          "facts": ["F14"]
+        },
+        {
+          "ask": "Which places are not connected to the National Electricity Market?",
+          "right": "Western Australia and the Northern Territory",
+          "wrong": [
+            "Tasmania and South Australia",
+            "Queensland and New South Wales",
+            "Victoria and Queensland"
+          ],
+          "why": "Western Australia and the Northern Territory operate their own separate electricity systems.",
+          "facts": ["F16"]
+        },
+        {
+          "ask": "Can a high-voltage overhead line give a shock without being touched?",
+          "right": "Yes, because electricity can arc across an air gap",
+          "wrong": [
+            "No, a shock needs direct contact with the wire",
+            "Only if the insulators are missing from the tower",
+            "Only when the line is running at 11 kV"
+          ],
+          "why": "High-voltage electricity can arc across an air gap, so contact is not required.",
+          "facts": ["F18"]
+        }
+      ]
+    },
+    {
+      "id": "power-grid-3",
+      "title": "Stepping down",
+      "steps": [
+        {
+          "heading": "A transformer on the pole",
+          "text": "On many streets a transformer sits high on a power pole, or inside a kiosk, a small ground-level housing. Each one steps voltage down for nearby homes or a large building.",
+          "facts": ["F25"]
+        },
+        {
+          "heading": "Two coils and an iron core",
+          "text": "A transformer has two separate wire coils, a primary coil and a secondary coil, wrapped around a shared iron core. The coils do not touch. The core links them.",
+          "facts": ["F19"]
+        },
+        {
+          "heading": "Turns set the voltage",
+          "text": "The output voltage compared with the input voltage follows the turns on the secondary coil compared with the primary. Fewer secondary turns means a lower output voltage.",
+          "facts": ["F20"]
+        },
+        {
+          "heading": "Alternating current only",
+          "text": "Transformers work only with alternating current, which reverses direction. Steady direct current, flowing one way, creates no changing magnetic field, so it induces no voltage.",
+          "facts": ["F22"]
+        },
+        {
+          "heading": "The zone substation",
+          "text": "A zone substation steps higher voltage down to a medium distribution voltage, typically 11 kV or 22 kV. Here kV means kilovolts, thousands of volts, for the street supply.",
+          "facts": ["F23"]
+        },
+        {
+          "heading": "A switching station is different",
+          "text": "A substation changes voltage with a power transformer. A switching station connects and routes lines, and it has no power transformer. That is why the two are not the same.",
+          "facts": ["F26"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does a transformer need in order to work?",
+          "right": "Alternating current, which keeps the magnetic field changing",
+          "wrong": [
+            "Steady direct current, with no changing field",
+            "A primary coil that has fewer turns",
+            "A secondary coil joined directly to the primary"
+          ],
+          "why": "Steady direct current creates no changing magnetic field, so no voltage is induced.",
+          "facts": ["F22"]
+        },
+        {
+          "ask": "If a transformer has fewer turns on the secondary coil than on the primary, what happens to the voltage?",
+          "right": "The output voltage is lower than the input voltage",
+          "wrong": [
+            "The output voltage is higher than the input voltage",
+            "The output voltage stays exactly the same",
+            "The transformer stops working until the turns match"
+          ],
+          "why": "Output voltage compared with input voltage follows the ratio of the turns.",
+          "facts": ["F20"]
+        },
+        {
+          "ask": "What voltage does a zone substation typically step the supply down to?",
+          "right": "11 kV or 22 kV",
+          "wrong": [
+            "230 V or 400 V",
+            "The same voltage that entered it",
+            "A voltage below 230 V"
+          ],
+          "why": "Zone substations typically step down to medium distribution voltages of 11 kV or 22 kV.",
+          "facts": ["F23"]
+        },
+        {
+          "ask": "How is a switching station different from a substation?",
+          "right": "A switching station has no power transformer",
+          "wrong": [
+            "A switching station steps voltage down for homes",
+            "A substation only routes lines and changes no voltage",
+            "A switching station is always mounted on a pole"
+          ],
+          "why": "Substations use power transformers to change voltage, and switching stations do not.",
+          "facts": ["F26"]
+        }
+      ]
+    },
+    {
+      "id": "power-grid-4",
+      "title": "Keeping the balance",
+      "steps": [
+        {
+          "heading": "The kettle goes on",
+          "text": "Switch on a kettle and the extra demand appears at once. Across the grid, electricity supply and consumer demand must be matched continuously, with no pause between them.",
+          "facts": ["F28"]
+        },
+        {
+          "heading": "Fifty cycles a second",
+          "text": "Australia's power grid runs at a nominal frequency of 50 hertz. Nominal means the named target, and hertz means cycles each second, so the current cycles near fifty times a second.",
+          "facts": ["F29"]
+        },
+        {
+          "heading": "Frequency follows the balance",
+          "text": "When supply exceeds demand, frequency rises. When demand exceeds supply, such as when a generator trips offline, frequency drops. Large swings in frequency can cause blackouts.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "Spinning mass, and inverters",
+          "text": "Heavy spinning rotors give inertia, which slows frequency shifts. A solar plant uses an inverter, which turns its direct current into alternating current. It does not inherently supply that inertia.",
+          "facts": ["F7", "F31", "F32"]
+        },
+        {
+          "heading": "If frequency falls too far",
+          "text": "If frequency falls below emergency levels, load shedding disconnects preset blocks of customer load. That cut helps bring supply and demand back into balance before the grid collapses.",
+          "facts": ["F34"]
+        },
+        {
+          "heading": "When the balance is lost",
+          "text": "On 28 September 2016, severe weather in South Australia led to a state-wide blackout. Supply and demand fell out of balance, and the remaining generators shut down.",
+          "facts": ["F35"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is the nominal frequency of Australia's power grid?",
+          "right": "50 hertz",
+          "wrong": [
+            "60 hertz",
+            "230 hertz",
+            "25 hertz"
+          ],
+          "why": "The grid runs at a nominal frequency of 50 hertz.",
+          "facts": ["F29"]
+        },
+        {
+          "ask": "What happens to grid frequency when a generator trips offline?",
+          "right": "Frequency drops, because demand is then higher than supply",
+          "wrong": [
+            "Frequency rises, because supply is then higher than demand",
+            "Frequency stays at 50 hertz until a kettle is switched on",
+            "Frequency jumps above the named target at once"
+          ],
+          "why": "A generator trip leaves demand higher than supply, so frequency drops.",
+          "facts": ["F30"]
+        },
+        {
+          "ask": "What do solar plants and many modern wind farms not inherently provide?",
+          "right": "The inertia of heavy spinning machines",
+          "wrong": [
+            "Alternating current, once past the inverter",
+            "Power that the network can carry onward",
+            "Output that rises and falls with sun or wind"
+          ],
+          "why": "Inverter-connected generators do not inherently supply the inertia of spinning machines.",
+          "facts": ["F31", "F32"]
+        },
+        {
+          "ask": "What does load shedding do if frequency falls too far?",
+          "right": "It disconnects preset blocks of customer load",
+          "wrong": [
+            "It raises grid frequency by adding more generators",
+            "It waits for frequency to recover on its own",
+            "It disconnects every customer in the whole state"
+          ],
+          "why": "Load shedding disconnects preset blocks of load so supply and demand can balance again.",
+          "facts": ["F34"]
+        }
+      ]
+    },
+    {
+      "id": "power-grid-5",
+      "title": "Your place",
+      "steps": [
+        {
+          "heading": "The meter box outside",
+          "text": "A meter box marks the home supply. Homes get alternating current, which reverses, at a nominal 230 volts. Nominal means the named value. The supply runs at 50 hertz, cycles each second.",
+          "facts": ["F36"]
+        },
+        {
+          "heading": "What the bill counts",
+          "text": "A watt is the unit of power, and a kilowatt is 1,000 watts. A kilowatt-hour is that power used for one hour. Most bills add a daily supply charge to a usage charge.",
+          "facts": ["F44", "F45"]
+        },
+        {
+          "heading": "Wires and plug pins",
+          "text": "In a single-phase home, one alternating supply, active and neutral wires carry appliance current. The earth wire links metal casings to earth. Australian plug pins are insulated part-way up.",
+          "facts": ["F37", "F38"]
+        },
+        {
+          "heading": "What a circuit breaker protects",
+          "text": "Circuit breakers in the switchboard protect household wiring from overloads and short circuits. A circuit breaker does not act as a personal safety switch against electric shock.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "Two things about a safety switch",
+          "text": "A safety switch detects leaking current and turns the power off quickly. It also has a test button. Its trip rating is 30 milliamps, and a milliamp is one thousandth of an amp.",
+          "facts": ["F40", "F41"]
+        },
+        {
+          "heading": "Leave the fixed wiring alone",
+          "text": "Fixed wiring, switchboard and meter-box work is dangerous and illegal for an unlicensed person in Australia. That installation work must be carried out by a licensed electrician.",
+          "facts": ["F42"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is a kilowatt-hour?",
+          "right": "1 kilowatt of power used or generated for 1 hour",
+          "wrong": [
+            "The voltage of a home supply, about 230 volts",
+            "The frequency of the grid, about 50 hertz",
+            "A daily supply charge on an electricity bill"
+          ],
+          "why": "A kilowatt-hour is a unit of energy, equal to 1 kilowatt for 1 hour.",
+          "facts": ["F44"]
+        },
+        {
+          "ask": "What do most Australian electricity bills combine?",
+          "right": "A daily supply charge and a usage charge",
+          "wrong": [
+            "Only a usage charge, with no daily supply charge",
+            "A daily charge counted in kilowatt-hours of supply",
+            "A usage charge counted only in whole kilowatts"
+          ],
+          "why": "Most bills add a fixed daily supply charge to a usage charge.",
+          "facts": ["F45"]
+        },
+        {
+          "ask": "What does a circuit breaker protect?",
+          "right": "The household wiring, from overloads and short circuits",
+          "wrong": [
+            "A person, by acting as a safety switch against shock",
+            "The appliances, by holding voltage at exactly 230 volts",
+            "The meter, by counting each kilowatt-hour of use"
+          ],
+          "why": "Circuit breakers protect wiring, and they do not act as personal safety switches.",
+          "facts": ["F39"]
+        },
+        {
+          "ask": "Who must carry out fixed electrical work in an Australian home?",
+          "right": "A licensed electrician",
+          "wrong": [
+            "Any adult who has read the meter",
+            "The occupant, if the main switch is off",
+            "A neighbour, if a safety switch is fitted"
+          ],
+          "why": "Fixed electrical, switchboard and meter-box work must be done by a licensed electrician.",
+          "facts": ["F42"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}

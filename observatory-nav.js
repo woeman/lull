@@ -1,4 +1,4 @@
-// LULL shared navigation and themes. One bar on every page: the LULL mark, Home, Stations,
+// LULL shared navigation and themes. One bar on every page: the Lull Encyclopedia mark, Home, Stations,
 // Learn and Profile, today's date with any active study streak, and the theme picker.
 // On a phone the links become a bottom tab bar.
 //
@@ -11,7 +11,7 @@
   const root = document.documentElement;
 
   const THEMES = [
-    { id: 'observatory', name: 'Observatory', note: 'Night navy and burnished gold', art: 'assets/observatory/', color: '#0b1324', swatch: ['#0b1324', '#141f38', '#d4af6a'] },
+    { id: 'observatory', name: 'Night Sky', note: 'Night navy and burnished gold', art: 'assets/observatory/', color: '#0b1324', swatch: ['#0b1324', '#141f38', '#d4af6a'] },
     { id: 'museum', name: 'Museum & Atlas', note: 'Parchment, sepia engravings and oxblood', art: 'assets/museum/', color: '#f6f1e7', light: true, swatch: ['#f6f1e7', '#241f1b', '#8c3b2b'] },
     { id: 'after-hours', name: 'Museum After Hours', note: 'A moonlit gallery, brass and walnut', art: 'assets/after-hours/', color: '#110e12', backdrop: true, swatch: ['#110e12', '#4a3c33', '#c9a45c'] },
     { id: 'ocean', name: 'Deep Ocean', note: 'Sea-glass teal and bioluminescent light', art: 'assets/ocean/', color: '#03212a', swatch: ['#03212a', '#0c3c49', '#5fd8cf'] },
@@ -37,10 +37,8 @@
     ['profile', 'Profile', 'profile.html', 'nav-profile']
   ];
   const file = location.pathname.split('/').pop() || 'index.html';
-  // The stations page keeps the illustrated ship view as an option; the bar belongs to the plain view.
-  if (file === 'index.html' && root.dataset.view !== 'plain') return;
   // Pages swap their pictures with data-art="globe.webp" (a path inside the theme's folder).
-  // If a theme has no picture of its own (a new station's icon, say), the Observatory one is used,
+  // If a theme has no picture of its own (a new station's icon, say), the Night Sky one is used,
   // and if that is missing too the picture is hidden.
   const fallback = path => THEMES[0].art + path;
   function applyArt(scope = document) {
@@ -63,7 +61,6 @@
       probe.src = want;
     });
     document.querySelectorAll('meta[name=theme-color]').forEach(m => m.setAttribute('content', active.color));
-    document.querySelectorAll('[data-theme-label]').forEach(el => { el.textContent = 'LULL · ' + active.name.toUpperCase(); });
   }
   function setTheme(id) {
     active = THEMES.find(t => t.id === id) || THEMES[0];
@@ -128,10 +125,10 @@
     if (document.querySelector('.obs-nav')) return;
     const nav = document.createElement('nav');
     nav.className = 'obs-nav';
-    nav.setAttribute('aria-label', 'LULL');
+    nav.setAttribute('aria-label', 'Lull Encyclopedia');
     const brand = document.createElement('a');
-    brand.className = 'obs-brand'; brand.href = 'home.html'; brand.setAttribute('aria-label', 'LULL home');
-    brand.innerHTML = '<img data-art="' + ICON + 'nav-profile.png" alt=""><b>LULL</b>';
+    brand.className = 'obs-brand'; brand.href = 'home.html'; brand.setAttribute('aria-label', 'Lull Encyclopedia home');
+    brand.innerHTML = '<img data-art="' + ICON + 'nav-profile.png" alt=""><span><b>LULL</b><small>Encyclopedia</small></span>';
     const list = document.createElement('div');
     list.className = 'obs-links';
     for (const [id, label, href, icon] of links) {
@@ -158,7 +155,7 @@
     if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => applyArt(), { once: true });
   }
 
-  // Profile links to index.html#progress: open the stations' Field journal on its Progress page.
+  // Profile links to index.html#progress: open the stations' Notebook on its Progress page.
   function openProgress() {
     if (file !== 'index.html' || location.hash !== '#progress') return;
     let tries = 0;

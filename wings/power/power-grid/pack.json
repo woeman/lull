@@ -1,0 +1,1023 @@
+{
+  "station": "power-grid",
+  "wing": "power",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Making it",
+      "idea": "Most grid electricity comes from spinning magnets and coils to make alternating current, while solar panels turn sunlight directly into direct current with no moving parts.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
+    },
+    {
+      "n": 2,
+      "title": "The long trip",
+      "idea": "Sending electricity long distances at extra-high voltage lowers the current needed for the same power, which sharply cuts the energy lost as heat in the wires.",
+      "facts": ["F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18"]
+    },
+    {
+      "n": 3,
+      "title": "Stepping down",
+      "idea": "Transformers use changing magnetic fields to step alternating-current voltage down in stages, from regional substations to the pole or kiosk transformer in your street.",
+      "facts": ["F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26"]
+    },
+    {
+      "n": 4,
+      "title": "Keeping the balance",
+      "idea": "Electricity supply and demand must match at every moment to keep grid frequency near 50 hertz, or automatic reserves and emergency load shedding must act to stop a blackout.",
+      "facts": ["F28", "F29", "F30", "F31", "F32", "F33", "F34", "F35"]
+    },
+    {
+      "n": 5,
+      "title": "Your place",
+      "idea": "Your meter box measures energy in kilowatt-hours and houses circuit breakers and safety switches protecting your home's 230 V, 50 Hz circuits, and fixed wiring work must be done by a licensed electrician.",
+      "facts": ["F36", "F37", "F38", "F39", "F40", "F41", "F42", "F43", "F44", "F45"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Moving a magnet near a coil of wire induces a voltage in the coil; faster relative motion induces a larger voltage, and when neither moves relative to the other, no voltage is induced.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "23.1 Induced Emf and Magnetic Flux - College Physics 2e",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/23-1-induced-emf-and-magnetic-flux",
+          "words": "The faster the motion, the greater the emf, and there is no emf when the magnet is stationary relative to the coil."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Spinning a coil in a magnetic field produces alternating current (AC), electricity that reverses direction back and forth in regular cycles.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "23.1 Induced Emf and Magnetic Flux - College Physics 2e",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/23-1-induced-emf-and-magnetic-flux",
+          "words": "A coil is rotated in a magnetic field, producing an alternating current emf, which depends on rotation rate"
+        },
+        {
+          "title": "Glossary",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/solar/glossary",
+          "words": "Electricity that flows in a way where it switches direction back and forth at regular intervals or cycles."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "In thermal power stations such as coal plants, steam pushes against turbine blades to spin the shaft connected to the electric generator.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "23.5 Electric Generators - College Physics 2e",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/23-5-electric-generators",
+          "words": "The steam produced by burning coal impacts the turbine blades, turning the shaft which is connected to the generator."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Hydroelectric and wind generators also spin turbines, driven by rushing water from a dam or the kinetic energy of moving wind.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Renewable energy",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/business/equipment-guides/renewable-energy",
+          "words": "A typical hydroelectric generator uses a dam on a river, capturing the energy of pressurised water as it rushes downhill through large turbines."
+        },
+        {
+          "title": "23.5 Electric Generators - College Physics 2e",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/23-5-electric-generators",
+          "words": "falling water (hydropower), steam produced by the burning of fossil fuels, or the kinetic energy of wind."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Solar panels have no spinning turbines; they use the photovoltaic effect, in which semiconductor materials such as silicon absorb light particles (photons) and release electrons directly.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Photovoltaics with new production methods and flexible materials",
+          "publisher": "CSIRO",
+          "url": "https://www.csiro.au/en/research/technology-space/energy/Decarbonising-Industry-Transport/Photovoltaics",
+          "words": "Photovoltaics (PVs) convert light into electricity at the atomic level — materials are selected or designed to absorb photons of light and release electrons."
+        },
+        {
+          "title": "Solar panels",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/solar/get-know-solar-technology/solar-panels",
+          "words": "When sunlight hits a solar panel, the light energy is converted into electricity. This process is known as the photovoltaic (PV) effect"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Solar panels produce direct current (DC), which flows steadily in one direction, and they can usually still generate some electricity on cloudy days.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Glossary",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/solar/glossary",
+          "words": "Electricity that flows constantly in one direction. This type of electricity is generated by solar panels, provided by batteries"
+        },
+        {
+          "title": "Solar panels",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/solar/get-know-solar-technology/solar-panels",
+          "words": "Solar panels are usually able to generate some electricity even on a cloudy day."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Because home appliances and the electricity grid use alternating current (AC), solar systems use an inverter to convert direct current from the panels into alternating current.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Inverters",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/solar/get-know-solar-technology/inverters",
+          "words": "An inverter converts DC (direct current) electricity to AC (alternating current) electricity. DC electricity is generated by solar panels."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "In the second quarter of 2026, renewable energy accounted for about 42% of electricity generation in Australia's National Electricity Market, up from about 37% in the second quarter of 2025.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Renewables, batteries continue to reshape energy markets",
+          "publisher": "Australian Energy Market Operator (AEMO)",
+          "url": "https://www.aemo.com.au/newsroom/media-release/qed-q2-2026",
+          "words": "Renewables hit a record 42.1% of generation, up from 37.1% in Q2 2025"
+        },
+        {
+          "title": "Large-scale renewable electricity (Quarterly Carbon Market Report June Quarter 2026)",
+          "publisher": "Clean Energy Regulator",
+          "url": "https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-june-quarter-2026/large-scale-renewable-electricity",
+          "words": "renewables accounted for 42% of generation in the NEM for Q2 2026, up from 37% in Q2 2025"
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Rooftop solar panels stay electrically energised whenever light falls on them, even after mains power is turned off at the main switch.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical safety at home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "as they are powered by a source of light, they can continue to generate even if the mains power has been disconnected."
+        },
+        {
+          "title": "Domestic roof spaces",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/hazardous-electrical-environments/domestic-roof-spaces",
+          "words": "A solar installation remains energised even where you have turned off the electrical supply at the main switch."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Electrical power, measured in watts, equals voltage multiplied by current, so the same power can be delivered with either high voltage and low current or low voltage and high current.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "20.4 Electric Power and Energy - College Physics 2e",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy",
+          "words": "the product of current times voltage. Power has familiar units of watts."
+        },
+        {
+          "title": "15.6 Transformers - University Physics Volume 2",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+          "words": "A particular power requirement can therefore be met with a low voltage and a high current or with a high voltage and a low current."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "When current travels through a wire, the wire's resistance turns some electrical energy into heat, at a rate equal to the square of the current multiplied by the resistance.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Transformers and transmission of electricity",
+          "publisher": "Monash University",
+          "url": "https://www.monash.edu/student-academic-success/physics/generation-and-transmission-of-electricity/transformers-and-transmission-of-electricity",
+          "words": "power loss is proportional to the square of the current"
+        },
+        {
+          "title": "7 Circuits, Transmission Lines, and Waveguides",
+          "publisher": "Massachusetts Institute of Technology",
+          "url": "https://fab.cba.mit.edu/classes/862.16/notes/circuits.pdf",
+          "words": "by Ohm's Law is also equal to the square of the current times the resistance. This appears as heat in the resistor."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Long-distance transmission lines run at high voltages so they can move the same power using less current, minimising energy lost along the lines.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Network assets",
+          "publisher": "Transgrid",
+          "url": "https://www.transgrid.com.au/about-us/network/assets/",
+          "words": "Transmission lines transport electricity at high voltages – primarily to minimise energy losses."
+        },
+        {
+          "title": "23.7 Transformers - College Physics 2e",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/23-7-transformers",
+          "words": "Power is sent long distances at high voltages, because less current is required for a given amount of power, and this means less line loss"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Australia's high-voltage transmission networks carry electricity at extra-high voltages, commonly including 132 kV, 220 kV, 330 kV and up to 500 kV (500,000 volts).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Network assets",
+          "publisher": "Transgrid",
+          "url": "https://www.transgrid.com.au/about-us/network/assets/",
+          "words": "the voltage must be reduced from 132 kV, 220 kV, 330 kV or 500 kV to lower voltages."
+        },
+        {
+          "title": "Living with transmission lines",
+          "publisher": "AusNet Services",
+          "url": "https://www.ausnetservices.com.au/safety/living-with-transmission-lines",
+          "words": "Our lines carry electricity at extra high voltages 220,000 volts (220kV) to 500,000 volts (500kV) from the power stations and renewable sources"
+        },
+        {
+          "title": "Transmission lines",
+          "publisher": "ElectraNet",
+          "url": "https://electranet.com.au/safety/transmission-lines/",
+          "words": "operate at voltages of 330, 275, 132 and 66 kilovolts (330,000, 275,000, 132,000 and 66,000 Volts)."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Sending the same electrical power along the same line at a 330 kV transmission voltage instead of an 11 kV local distribution voltage multiplies the voltage by 30 (330,000 divided by 11,000), cutting the current to one-thirtieth; because heat loss scales with the square of the current (30 multiplied by 30 equals 900), resistive heat loss in the line drops 900-fold.",
+      "kind": "worked",
+      "who": "",
+      "from": ["F10", "F11", "F13", "F23"],
+      "sources": []
+    },
+    {
+      "id": "F15",
+      "says": "Australia's National Electricity Market spans around 40,000 kilometres of transmission lines and cables interconnecting Queensland, New South Wales (including the ACT), Victoria, South Australia and Tasmania.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "National Electricity Market (NEM)",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/government-priorities/energy-markets/national-electricity-market-nem",
+          "words": "It covers around 40,000 km of transmission lines and cables, supplying around 9 million customers."
+        },
+        {
+          "title": "National Electricity Market Fact Sheet",
+          "publisher": "Australian Energy Market Operator (AEMO)",
+          "url": "https://www.aemo.com.au/-/media/files/electricity/nem/national-electricity-market-fact-sheet.pdf",
+          "words": "comprising about 40,000 km of transmission lines and cables, which transport electricity to more than 85% of Australia's population."
+        },
+        {
+          "title": "About the National Electricity Market (NEM)",
+          "publisher": "Australian Energy Market Operator (AEMO)",
+          "url": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/about-the-national-electricity-market-nem",
+          "words": "It interconnects five regional market jurisdictions – Queensland, New South Wales (including the Australian Capital Territory), Victoria, South Australia, and Tasmania."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Western Australia and the Northern Territory are not connected to the National Electricity Market and operate their own separate electricity systems.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "National Electricity Market (NEM)",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/government-priorities/energy-markets/national-electricity-market-nem",
+          "words": "Western Australia and the Northern Territory are not connected to the NEM. They have their own electricity systems"
+        },
+        {
+          "title": "National Electricity Market Fact Sheet",
+          "publisher": "Australian Energy Market Operator (AEMO)",
+          "url": "https://www.aemo.com.au/-/media/files/electricity/nem/national-electricity-market-fact-sheet.pdf",
+          "words": "Western Australia and the Northern Territory are not connected to the NEM."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "High-voltage overhead conductors hang from transmission towers on glass, porcelain or composite insulators that stop electricity leaking into the structure and down to the ground.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Transmission lines",
+          "publisher": "ElectraNet",
+          "url": "https://electranet.com.au/safety/transmission-lines/",
+          "words": "Made from glass, porcelain or composite materials, insulators prevent the transfer of electricity to the tower or pole."
+        },
+        {
+          "title": "Network assets",
+          "publisher": "Transgrid",
+          "url": "https://www.transgrid.com.au/about-us/network/assets/",
+          "words": "The insulators provide the required insulation to stop electricity leaking into the structure and then onto the ground."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "You do not have to touch a high-voltage overhead powerline to get an electric shock, because electricity can arc, or flash over, across an air gap.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Working near powerlines: safety advice",
+          "publisher": "Energex",
+          "url": "https://www.energex.com.au/safety/working-near-powerlines/safety-advice",
+          "words": "remember that high voltage electricity can 'jump' across several metres of air gap."
+        },
+        {
+          "title": "Overhead powerline incidents",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/news-and-events/alerts/incident-alerts/2021/overhead-powerline-incidents",
+          "words": "being close to the line conductors may allow a 'flashover' or arc to take place."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "A transformer is built from two separate wire coils — a primary coil and a secondary coil — wrapped around a shared iron core.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "15.6 Transformers - University Physics Volume 2",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+          "words": "a transformer basically consists of two separated coils, or windings, wrapped around a soft iron core."
+        },
+        {
+          "title": "Transformers and transmission of electricity",
+          "publisher": "Monash University",
+          "url": "https://www.monash.edu/student-academic-success/physics/generation-and-transmission-of-electricity/transformers-and-transmission-of-electricity",
+          "words": "A transformer typically consists of two coils of wire, a primary coil and a secondary coil, both wrapped around a common iron core."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "The ratio of output voltage to input voltage in a transformer equals the ratio of wire turns in its secondary coil to those in its primary coil.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "15.6 Transformers - University Physics Volume 2",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+          "words": "the ratio of the secondary to primary voltages in a transformer equals the ratio of the number of turns in their windings."
+        },
+        {
+          "title": "Transformers and transmission of electricity",
+          "publisher": "Monash University",
+          "url": "https://www.monash.edu/student-academic-success/physics/generation-and-transmission-of-electricity/transformers-and-transmission-of-electricity",
+          "words": "there is a relationship between the number of turns in the coil and the voltages in the primary and secondary coils."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "When a transformer steps voltage up, it steps current down, and when it steps voltage down, it steps current up.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "15.6 Transformers - University Physics Volume 2",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+          "words": "If the voltage is stepped up, the current is stepped down, and vice versa."
+        },
+        {
+          "title": "Transformers and transmission of electricity",
+          "publisher": "Monash University",
+          "url": "https://www.monash.edu/student-academic-success/physics/generation-and-transmission-of-electricity/transformers-and-transmission-of-electricity",
+          "words": "To reduce current while keeping power constant, step-up transformers are used at the generation end."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Transformers only work with alternating current (AC), because steady direct current creates no changing magnetic field and induces no voltage in the secondary coil.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "23.7 Transformers - College Physics 2e",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/23-7-transformers",
+          "words": "If there is no change in primary voltage, there is no voltage induced in the secondary."
+        },
+        {
+          "title": "Transformers and transmission of electricity",
+          "publisher": "Monash University",
+          "url": "https://www.monash.edu/student-academic-success/physics/generation-and-transmission-of-electricity/transformers-and-transmission-of-electricity",
+          "words": "If a DC power source is used in the primary coil, there is no change in magnetic flux, so no current is induced"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Zone substations step higher-voltage network power down to medium distribution voltages — typically 11 kV or 22 kV — so it can run along suburban streets on smaller poles or cables.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Ballarat East Zone Substation Fact Sheet (November 2023)",
+          "publisher": "Powercor",
+          "url": "https://media.powercor.com.au/documents/Migrated-Documents/Fact-Sheet-Ballarat-East-Zone-Substation-Nov-2023.pdf",
+          "words": "converts that power to a lower voltage, typically 22kV or 11kV so it can be distributed on smaller, lighter power poles"
+        },
+        {
+          "title": "Understanding distribution substation data on GridView",
+          "publisher": "AusNet Services",
+          "url": "https://www.ausnetservices.com.au/-/media/project/ausnet/corporate-website/files/electricity/gridview/understanding-distribution-substation-data-on-gridview.pdf?rev=1423e288b6d1403c97287c1b003585c3",
+          "words": "Distribution substations transform electricity from medium voltages (22kV, 11kV or 6.6kV) to low voltage levels (400V and 230V) used by homes and businesses."
+        },
+        {
+          "title": "Network load capacity map user guide",
+          "publisher": "Energex",
+          "url": "https://www.energex.com.au/about-us/company-reports,-plans-and-charters/network-load-capacity-map/network-load-capacity-map-user-guide",
+          "words": "A zone substation is where transmission or sub-transmission network is stepped down to distribution voltage levels (11 – 33kV)."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Local distribution transformers make the final step down from medium distribution voltage to the low-voltage 230 V or 400 V supply delivered directly to homes and businesses.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Network load capacity map user guide",
+          "publisher": "Energex",
+          "url": "https://www.energex.com.au/about-us/company-reports,-plans-and-charters/network-load-capacity-map/network-load-capacity-map-user-guide",
+          "words": "A distribution transformer is where the distribution network is stepped down to Low Voltage (LV) levels (230V – 400V)"
+        },
+        {
+          "title": "Ballarat East Zone Substation Fact Sheet (November 2023)",
+          "publisher": "Powercor",
+          "url": "https://media.powercor.com.au/documents/Migrated-Documents/Fact-Sheet-Ballarat-East-Zone-Substation-Nov-2023.pdf",
+          "words": "where the voltage then steps down again to 400 or 230 volts for direct supply to customer properties."
+        },
+        {
+          "title": "Understanding distribution substation data on GridView",
+          "publisher": "AusNet Services",
+          "url": "https://www.ausnetservices.com.au/-/media/project/ausnet/corporate-website/files/electricity/gridview/understanding-distribution-substation-data-on-gridview.pdf?rev=1423e288b6d1403c97287c1b003585c3",
+          "words": "transform electricity from medium voltages (22kV, 11kV or 6.6kV) to low voltage levels (400V and 230V) used by homes and businesses."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "Street-level distribution transformers sit either high on power poles (pole-mounted) or inside ground-level kiosks (pad-mounted), each stepping down voltage to serve nearby homes or a large building.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Understanding distribution substation data on GridView",
+          "publisher": "AusNet Services",
+          "url": "https://www.ausnetservices.com.au/-/media/project/ausnet/corporate-website/files/electricity/gridview/understanding-distribution-substation-data-on-gridview.pdf?rev=1423e288b6d1403c97287c1b003585c3",
+          "words": "They are typically either pole-mounted (on electricity poles) or pad-mounted (at ground level in kiosks)."
+        },
+        {
+          "title": "Development Adjoining Padmounts Guideline",
+          "publisher": "Energex",
+          "url": "https://www.energex.com.au/__data/assets/pdf_file/0008/1304648/Development-Adjoining-Padmounts-Guideline.pdf",
+          "words": "forms part of the distribution network and is used to step down voltages to service a large building, multiple residences"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Substations contain power transformers to change voltage levels, whereas switching stations connect and route lines without a power transformer.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Network assets",
+          "publisher": "Transgrid",
+          "url": "https://www.transgrid.com.au/about-us/network/assets/",
+          "words": "The key difference between a switching station and substation is that a power transformer is not installed at the switching station."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Electricity supply and consumer demand across the grid must be matched continuously in real time.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "National Electricity Market (NEM)",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/government-priorities/energy-markets/national-electricity-market-nem",
+          "words": "Most electricity in Australia is generated, bought, sold and transported in markets that need to match supply and demand in real time."
+        },
+        {
+          "title": "Enduring primary frequency response requirements for the NEM technical white paper",
+          "publisher": "Australian Energy Market Operator (published by AEMC)",
+          "url": "https://www.aemc.gov.au/sites/default/files/2021-09/AEMO_Enduring%20PFR%20requirements%20for%20the%20NEM%20technical%20white%20paper.pdf",
+          "words": "Maintaining frequency as close to the nominal 50 hertz (Hz) as possible requires the continuous balancing of supply and demand."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Australia's power grid runs at a nominal alternating-current frequency of 50 hertz (Hz), within a normal operating frequency band of 49.85 Hz to 50.15 Hz.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "CP BUS 3.09 – Under frequency load shedding (January 2025)",
+          "publisher": "CitiPower (published by Australian Energy Regulator)",
+          "url": "https://www.aer.gov.au/system/files/2025-02/CP%20BUS%203.09%20%E2%80%93%20Under%20frequency%20load%20shedding%20%E2%80%93%20Jan2025%20%E2%80%93%20Public.pdf",
+          "words": "Australia's power system operates within a normal operating frequency band of 49.85 hertz and 50.15 hertz."
+        },
+        {
+          "title": "Enduring primary frequency response requirements for the NEM technical white paper",
+          "publisher": "Australian Energy Market Operator (published by AEMC)",
+          "url": "https://www.aemc.gov.au/sites/default/files/2021-09/AEMO_Enduring%20PFR%20requirements%20for%20the%20NEM%20technical%20white%20paper.pdf",
+          "words": "Contingency frequency control ancillary services (FCAS) reserves for frequency deviations outside the NOFB (50 ± 0.15 Hz)"
+        },
+        {
+          "title": "Service and Installation Rules (2025)",
+          "publisher": "SA Power Networks",
+          "url": "https://www.sapowernetworks.com.au/public/download/?id=321444",
+          "words": "The electricity supply is in the form of alternating current of approximately sinusoidal waveform at a frequency of 50Hz."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Grid frequency reflects supply-and-demand balance moment by moment: when supply exceeds demand, frequency rises; when demand exceeds supply, such as when a generator trips offline, frequency drops, and uncontrolled frequency swings can cause blackouts.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Fact Sheet: Frequency Control",
+          "publisher": "Australian Energy Market Operator (AEMO)",
+          "url": "https://www.aemo.com.au/-/media/files/electricity/nem/security_and_reliability/reports/2016/aemo-fact-sheet-frequency-control.pdf",
+          "words": "If electricity supply exceeds demand at an instant in time, power system frequency will increase."
+        },
+        {
+          "title": "CP BUS 3.09 – Under frequency load shedding (January 2025)",
+          "publisher": "CitiPower (published by Australian Energy Regulator)",
+          "url": "https://www.aer.gov.au/system/files/2025-02/CP%20BUS%203.09%20%E2%80%93%20Under%20frequency%20load%20shedding%20%E2%80%93%20Jan2025%20%E2%80%93%20Public.pdf",
+          "words": "when a generator trips offline, the frequency of the power system drops because demand is higher than supply."
+        },
+        {
+          "title": "Fast frequency response market ancillary service",
+          "publisher": "Australian Energy Market Commission (AEMC)",
+          "url": "https://www.aemc.gov.au/rule-changes/fast-frequency-response-market-ancillary-service",
+          "words": "Frequency varies whenever electricity supply does not exactly match consumer demand and uncontrolled changes in frequency can cause blackouts."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Large synchronous generators have heavy spinning turbines and rotors locked to grid frequency, giving the system inertia that slows how rapidly frequency shifts during a disturbance.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Inertia in the NEM Explained",
+          "publisher": "Australian Energy Market Operator (AEMO)",
+          "url": "https://www.aemo.com.au/-/media/files/initiatives/engineering-framework/2023/inertia-in-the-nem-explained.pdf",
+          "words": "A power system with high inertia, exhibiting a lower RoCoF, allows more time for frequency arrest mechanisms to act effectively."
+        },
+        {
+          "title": "Managing the rate of change of power system frequency",
+          "publisher": "Australian Energy Market Commission (AEMC)",
+          "url": "https://www.aemc.gov.au/rule-changes/managing-the-rate-of-change-of-power-system-frequency",
+          "words": "This reduction in inertia is increasing the susceptibility of the system to rapid changes in frequency that arise as a result of system disturbances"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Non-synchronous, inverter-connected generators such as solar and many modern wind farms do not inherently supply synchronous inertia to the power system.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Inertia in the NEM Explained",
+          "publisher": "Australian Energy Market Operator (AEMO)",
+          "url": "https://www.aemo.com.au/-/media/files/initiatives/engineering-framework/2023/inertia-in-the-nem-explained.pdf",
+          "words": "many modern wind farms are fully inverter-interfaced and therefore do not inherently provide synchronous inertia to the power system."
+        },
+        {
+          "title": "Managing the rate of change of power system frequency",
+          "publisher": "Australian Energy Market Commission (AEMC)",
+          "url": "https://www.aemc.gov.au/rule-changes/managing-the-rate-of-change-of-power-system-frequency",
+          "words": "As the generation mix shifts to smaller and more non-synchronous generation however, inertia is not provided as a matter of course"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "To correct frequency deviations after a sudden disturbance, the National Electricity Market relies on reserve Frequency Control Ancillary Services (FCAS), including faster-acting Fast Frequency Response (FFR) services.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Enduring primary frequency response requirements for the NEM technical white paper",
+          "publisher": "Australian Energy Market Operator (published by AEMC)",
+          "url": "https://www.aemc.gov.au/sites/default/files/2021-09/AEMO_Enduring%20PFR%20requirements%20for%20the%20NEM%20technical%20white%20paper.pdf",
+          "words": "Contingency frequency control ancillary services (FCAS) reserves for frequency deviations outside the NOFB (50 ± 0.15 Hz)"
+        },
+        {
+          "title": "Fast frequency response market ancillary service",
+          "publisher": "Australian Energy Market Commission (AEMC)",
+          "url": "https://www.aemc.gov.au/rule-changes/fast-frequency-response-market-ancillary-service",
+          "words": "The introduction of FFR services, which operate more rapidly than the existing frequency control services, will provide an additional frequency control option"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "If frequency falls below emergency thresholds, Under-Frequency Load Shedding (UFLS) automatically disconnects preset blocks of customer load to bring supply and demand back into balance and prevent a total grid collapse.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Fact Sheet: Frequency Control",
+          "publisher": "Australian Energy Market Operator (AEMO)",
+          "url": "https://www.aemo.com.au/-/media/files/electricity/nem/security_and_reliability/reports/2016/aemo-fact-sheet-frequency-control.pdf",
+          "words": "UFLS is a distributed system which can disconnect predetermined blocks of load if power system frequency falls below a range of specific thresholds."
+        },
+        {
+          "title": "CP BUS 3.09 – Under frequency load shedding (January 2025)",
+          "publisher": "CitiPower (published by Australian Energy Regulator)",
+          "url": "https://www.aer.gov.au/system/files/2025-02/CP%20BUS%203.09%20%E2%80%93%20Under%20frequency%20load%20shedding%20%E2%80%93%20Jan2025%20%E2%80%93%20Public.pdf",
+          "words": "The UFLS scheme in this instance would shed customer load to return supply and demand back to balance and restore normal operating frequencies."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "On 28 September 2016, severe weather damaged transmission and distribution infrastructure in South Australia, triggering a supply-and-demand imbalance that caused the remaining generators to shut down in a state-wide 'black system' blackout.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Investigation report into South Australia's 2016 state-wide blackout",
+          "publisher": "Australian Energy Regulator (AER)",
+          "url": "https://www.aer.gov.au/publications/reports/compliance/investigation-report-south-australias-2016-state-wide-blackout",
+          "words": "28 September 2016, South Australia (SA) experienced a state-wide blackout. It was triggered by severe weather that damaged transmission and distribution assets"
+        },
+        {
+          "title": "Review of the system black event in South Australia on 28 September 2016",
+          "publisher": "Australian Energy Market Commission (AEMC)",
+          "url": "https://www.aemc.gov.au/markets-reviews-advice/review-of-the-system-black-event-in-south-australi",
+          "words": "South Australia experienced a 'black system' event at 16:18 AEST on Wednesday 28 September 2016"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Australian homes are supplied with alternating current at a nominal voltage of 230 V (or 400 V for three-phase supply) and a frequency of 50 Hz.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Service and Installation Rules (2025)",
+          "publisher": "SA Power Networks",
+          "url": "https://www.sapowernetworks.com.au/public/download/?id=321444",
+          "words": "The electricity supply is in the form of alternating current of approximately sinusoidal waveform at a frequency of 50Hz."
+        },
+        {
+          "title": "Consumer benefits of improved voltage management (April 2025)",
+          "publisher": "Australian Energy Regulator (AER)",
+          "url": "https://www.aer.gov.au/system/files/2025-04/AER%20accompanying%20paper%20-%20consumer%20benefits%20of%20improved%20voltage%20management-%20April%202025.pdf",
+          "words": "Australian standards require electricity to be supplied at 230V (+10% to -6%), providing an allowable low voltage supply range from 216V to 253V."
+        },
+        {
+          "title": "Understanding distribution substation data on GridView",
+          "publisher": "AusNet Services",
+          "url": "https://www.ausnetservices.com.au/-/media/project/ausnet/corporate-website/files/electricity/gridview/understanding-distribution-substation-data-on-gridview.pdf?rev=1423e288b6d1403c97287c1b003585c3",
+          "words": "transform electricity from medium voltages (22kV, 11kV or 6.6kV) to low voltage levels (400V and 230V) used by homes and businesses."
+        },
+        {
+          "title": "Fact Sheet: Frequency Control",
+          "publisher": "Australian Energy Market Operator (AEMO)",
+          "url": "https://www.aemo.com.au/-/media/files/electricity/nem/security_and_reliability/reports/2016/aemo-fact-sheet-frequency-control.pdf",
+          "words": "Australia's National Electricity Market (NEM) power system operates within a set frequency range around 50 Hertz (Hz)."
+        },
+        {
+          "title": "Ballarat East Zone Substation Fact Sheet (November 2023)",
+          "publisher": "Powercor",
+          "url": "https://media.powercor.com.au/documents/Migrated-Documents/Fact-Sheet-Ballarat-East-Zone-Substation-Nov-2023.pdf",
+          "words": "where the voltage then steps down again to 400 or 230 volts for direct supply to customer properties."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "In an Australian single-phase home supply, active and neutral wires carry normal appliance current, while the earth wire connects metal casings to earth so a fault trips circuit protection.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Glossary",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/solar/glossary",
+          "words": "A single-phase supply provides mains electricity to your property through 3 wires (active, neutral and earth)."
+        },
+        {
+          "title": "Electrical Safety for Plumbers",
+          "publisher": "Department of Justice Tasmania",
+          "url": "https://buildingstandards.tas.gov.au/__data/assets/pdf_file/0006/910428/BST-Electrical-safety-for-plumbers.pdf",
+          "words": "normally flows in the active and neutral conductors. The neutral conductor provides the return path back to the substation transformer."
+        },
+        {
+          "title": "23.8 Electrical Safety: Systems and Devices - College Physics 2e",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/23-8-electrical-safety-systems-and-devices",
+          "words": "With the earth/ground connection intact, the circuit breaker will trip, forcing repair of the appliance."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Australian appliance plugs must have insulated sheathing part-way up their pins to reduce the chance of touching live metal when plugging or unplugging a cord.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Using electricity safely",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/using-electricity-safely",
+          "words": "All appliances must have a regulatory compliance mark (RCM) and the plugs must have insulated pins"
+        },
+        {
+          "title": "Powering and charging devices",
+          "publisher": "Government of South Australia",
+          "url": "https://www.sa.gov.au/topics/energy-and-environment/safe-energy-use/using-electricity-safely/powering-and-charging-devices",
+          "words": "the pins are insulated – check there is sheathing part-way up the pins"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Fuses and circuit breakers in the switchboard protect household wiring from current overloads and short circuits, but circuit breakers do not act as personal safety switches against electric shock.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "Surge diverters and circuit breakers do not act as safety switches for personal protection against electric shock."
+        },
+        {
+          "title": "Electrical safety at home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "A circuit breaker is designed to protect the circuitry and wiring of your home."
+        },
+        {
+          "title": "9.5 Electrical Energy and Power - University Physics Volume 2",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+          "words": "Circuit breakers are also rated for a maximum current, and open to protect the circuit, but can be reset."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Safety switches — also known as residual current devices (RCDs) — detect current leaking out of a circuit and turn off the electricity in a fraction of a second to protect people from severe electric shock.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical safety at home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "If there is a leakage of current, they turn off the electricity in a fraction of a second"
+        },
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "turns the power off within 0.03 of a second"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Household safety switches (RCDs) on Australian switchboards have a maximum rated residual current of 30 mA and include a built-in test button.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "always has a test button and '30ma' printed on them."
+        },
+        {
+          "title": "Electrical safety at home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "The only difference you will see is that a safety switch has a test button with a label such as 30mA."
+        },
+        {
+          "title": "Electrical practices — construction and demolition sites fact sheet",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/resource-library/construction/electrical-services/electrical-practices-construction-and-demolition-sites-fact-sheet",
+          "words": "protected at the switchboard where the sub-circuits originate by a residual current device (RCD), with a maximum rated residual current of 30mA"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "In Australia, doing your own fixed electrical, switchboard or meter-box work is dangerous and illegal; electrical installation work must be carried out by a licensed electrician.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical workers",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/working-tradespeople/electrical-workers",
+          "words": "Don't be tempted to do your own electrical work – it's illegal and it can also be deadly."
+        },
+        {
+          "title": "Electrical safety at home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "DIY (do it yourself) electrical work is dangerous and illegal."
+        },
+        {
+          "title": "Domestic roof spaces",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/hazardous-electrical-environments/domestic-roof-spaces",
+          "words": "Never do electrical work if you are not a licensed electrical worker - it's illegal and can invalidate home insurance."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "Digital smart meters record household electricity usage automatically in short intervals, can notify the electricity distributor of outages in real time, and in homes with solar also track electricity exported to the grid.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "About energy bills fact sheet (August 2025)",
+          "publisher": "Australian Energy Regulator (AER)",
+          "url": "https://www.aer.gov.au/system/files/2025-08/About%20energy%20bills%20fact%20sheet.pdf",
+          "words": "A smart meter is a new type of meter with a digital display that measures your electricity use every 5 minutes."
+        },
+        {
+          "title": "Smart meters",
+          "publisher": "Victorian Government",
+          "url": "https://www.energy.vic.gov.au/households/save-energy-and-money/smart-meters",
+          "words": "Smart meters can notify your distribution business in real time if your power is out."
+        },
+        {
+          "title": "Inverters",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/solar/get-know-solar-technology/inverters",
+          "words": "With solar, a smart meter also monitors how much solar generation is exported to the grid."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "A kilowatt-hour (kWh) is a unit of energy equal to 1 kilowatt (1,000 watts) of power used or generated continuously for 1 hour.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Glossary - Kilowatt hour",
+          "publisher": "Australian Bureau of Statistics (ABS)",
+          "url": "https://www.abs.gov.au/ausstats/abs@.nsf/7d12b0f6763c78caca257061001cc588/31ea8d6abaf22fdaca257bef0013d8e4!OpenDocument",
+          "words": "It is a unit of energy equivalent to one kilowatt (1,000 watts) of power expended for one hour of time."
+        },
+        {
+          "title": "Solar panels",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/solar/get-know-solar-technology/solar-panels",
+          "words": "Under 'standard test conditions', the most electricity that 1 kW of solar panels will generate in 1 hour is 1 kWh of electricity."
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "Most Australian electricity bills combine a fixed daily supply charge for staying connected to the network with a usage charge billed in cents per kilowatt-hour (c/kWh) of electricity used.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Understand your energy bill",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.energy.gov.au/households/manage-your-energy-bills/understand-your-energy-bill",
+          "words": "The daily supply charge is a fixed amount you pay each day for being connected to an electricity or gas supply."
+        },
+        {
+          "title": "About energy bills fact sheet (August 2025)",
+          "publisher": "Australian Energy Regulator (AER)",
+          "url": "https://www.aer.gov.au/system/files/2025-08/About%20energy%20bills%20fact%20sheet.pdf",
+          "words": "For electricity this is usually calculated and shown on your bill in cents per kWh (kilowatt-hours) or c/kWh."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "National 2025 generation fuel-mix percentages (coal 42.7%, gas 16.2%, solar 19.7%, wind 14.0%, hydro 4.7%): published in DCCEEW's Australian Energy Statistics, but not confirmed by a second opened primary source (the Q2 2026 NEM renewable share was included instead, backed by both AEMO and the Clean Energy Regulator).",
+    "Allowable low-voltage supply tolerance band (216 V to 253 V, or +10% / -6% around 230 V): stated in the AER's April 2025 voltage management paper, but not matched by a second opened primary source with the same national tolerance (South Australia's 2025 Service and Installation Rules list a wider lower limit).",
+    "Standard Australian domestic wall-socket current rating (10 A) and maximum extension-cord load (2,400 W): SafeWork NSW confirmed the 10 A minimum socket rating and SA.GOV.AU cited a 2,400 W load limit, but each figure appeared in only one opened primary source.",
+    "Exact safety-switch (RCD) trip time (0.03 seconds / 30 milliseconds): stated by Energy Safe Victoria, whereas the NSW Government guidance says 'a fraction of a second', so the specific millisecond figure was omitted for lacking a second independent source.",
+    "NEM five-minute dispatch interval and contingency FCAS response timeframes (6 seconds, 60 seconds and 5 minutes): confirmed across AEMO publications, but without a second separate organisation's opened primary page confirming those exact time intervals.",
+    "South Australia 2016 blackout customer count (approximately 850,000 customers) and exact timestamp (16:18 AEST): confirmed on the AEMC review page, but not listed on the AER investigation summary page, so only the date (28 September 2016) and cause were included.",
+    "Single national average residential retail electricity price (c/kWh and daily supply charge in dollars): retail tariffs vary widely by state, distribution zone, tariff structure and date, and energymadeeasy.gov.au's glossary could not be opened.",
+    "Transformer efficiency figure (above 99%, or around 1% loss): confirmed in two OpenStax textbooks (College Physics 2e and University Physics Volume 2), which share the same publisher rather than being two separate organisations.",
+    "Smart-meter recording interval as a single national number (5 minutes vs 30 minutes): the AER's August 2025 fact sheet describes 5-minute measurement while the Victorian Government smart-meter page describes 30-minute recording.",
+    "Neighbourhood substations handling two-way flows from rooftop solar (was F27): its only source, an AusNet PDF, no longer opens, so the quoted words could not be confirmed."
+  ]
+}

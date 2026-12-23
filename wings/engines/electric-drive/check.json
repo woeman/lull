@@ -1,0 +1,155 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "claude_read": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F5": "ok",
+    "F6": "ok",
+    "F7": "ok",
+    "F8": "ok",
+    "F9": "ok",
+    "F11": "ok",
+    "F12": "cannot open",
+    "F13": "cannot open",
+    "F15": "ok",
+    "F16": "ok",
+    "F17": "ok",
+    "F19": "cannot open",
+    "F20": "cannot open",
+    "F21": "ok",
+    "F22": "ok",
+    "F24": "ok",
+    "F25": "ok",
+    "F26": "ok",
+    "F27": "ok",
+    "F28": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F34": "ok",
+    "F35": "ok",
+    "F37": "cannot open",
+    "F38": "ok",
+    "F39": "ok",
+    "F40": "ok",
+    "F41": "cannot open",
+    "F42": "cannot open",
+    "F43": "cannot open",
+    "F44": "cannot open",
+    "F45": "ok",
+    "F49": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "electric-drive-1 step 3, step 4 and question 3",
+      "problem": "Step 3 explains 'stator' but uses 'induction motor', 'alternating current' and 'rotor' without explaining them; question 3's right answer and 'why' also refer to 'windings', a word step 3 never uses. Step 4 uses 'direct current', 'alternating current', 'power electronics' and 'voltage' without explaining them, and leaves out what power electronics control (the motor's speed and torque, pack F6).",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; wings/engines/electric-drive/pack.json (F3, F4, F6)",
+      "answer": "fixed: the motor steps now explain induction motor, alternating current, rotor, direct current, power electronics and voltage, and the stator step uses windings."
+    },
+    {
+      "id": "C2",
+      "where": "electric-drive-2 step 2",
+      "problem": "Uses 'lithium ions', 'anode', 'cathode' and 'separator' without explaining what any of these terms mean for a newcomer.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step.",
+      "answer": "fixed: the cell step now explains lithium ions, anode, cathode and separator in plain words."
+    },
+    {
+      "id": "C3",
+      "where": "electric-drive-2 step 4",
+      "problem": "'The worked sum starts from this example pair.' talks about the lesson's own worked sum rather than speaking plainly to the reader.",
+      "evidence": "wings/engines/electric-drive/lessons.json (electric-drive-2 step 4)",
+      "answer": "fixed: the example step no longer talks about a worked sum."
+    },
+    {
+      "id": "C4",
+      "where": "electric-drive-2 step 5 and question 3",
+      "problem": "'Suppose sixty usable.' is not a clear sentence: it is a fragment missing its verb and unit ('kilowatt-hours'). Step 5 also omits the division (100 divided by 20) behind 5 kilometres per kilowatt-hour. Question 3 ('In the suppose example, how far does each kilowatt-hour move the car?') uses awkward meta-phrasing ('the suppose example').",
+      "evidence": "docs/station-rulebook.md: worked — Show the working; docs/lesson-rules.md: Plain, warm English.",
+      "answer": "fixed: one step now says 100 divided by 20 is 5 kilometres for each kilowatt-hour, and the next says 60 kilowatt-hours gives 300 kilometres. The question no longer says suppose example."
+    },
+    {
+      "id": "C5",
+      "where": "electric-drive-2 step 6",
+      "problem": "Combines two separate ideas in one step (only trained and qualified technicians may work on high-voltage car parts, and battery thermal runaway), and uses 'thermal runaway' without explaining what it is.",
+      "evidence": "docs/lesson-rules.md: One idea per step; explain any special term in the same step.",
+      "answer": "fixed: the last step now covers only the trained-technician rule. The thermal runaway sentence was cut."
+    },
+    {
+      "id": "C6",
+      "where": "electric-drive-3 step 4",
+      "problem": "Says regenerative braking 'has little effect in steady highway driving, but it can help much more in city traffic' without stating what it affects (efficiency or energy recovery) or why city traffic helps more, and then states 'At low speed it also loses stopping power' right after without clarifying the contrast.",
+      "evidence": "https://cecas.clemson.edu/cvel/auto/systems/regenerative_braking.html (pack F24, F27)",
+      "answer": "fixed: the step now says regenerative braking has little effect on efficiency on the highway and can improve efficiency in city traffic."
+    },
+    {
+      "id": "C7",
+      "where": "electric-drive-3 step 6",
+      "problem": "Uses 'reversible substation' without explaining what a substation or a reversible substation is.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step.",
+      "answer": "fixed: the step now explains a substation as a site that handles the supply."
+    },
+    {
+      "id": "C8",
+      "where": "electric-drive-4 step 1, step 2, step 3, question 1 and question 3",
+      "problem": "Steps 1 and 2 state Australian charging limits (2.4, 7 and 22 kilowatts) and the licensed-electrician rule without mentioning Australia (pack F31, F32, F33 all specify Australia), yet question 3 asks 'Who installs a dedicated home charger in Australia?'. Step 1 also never states that the battery needs direct current, yet question 1's right answer is 'The battery needs direct current, and the supply is alternating'. Steps 1-3 also use 'alternating current', 'direct current', 'DC', 'kilowatts', 'single-phase power' and 'three-phase power' without explaining them in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one; 4 questions a lesson, answerable from its steps.",
+      "answer": "fixed: the charging steps say these are Australian figures and that the battery needs direct current, and they explain the current and power words the lesson uses."
+    },
+    {
+      "id": "C9",
+      "where": "electric-drive-4 step 4 and question 4",
+      "problem": "Uses US spelling 'percent' four times (twice in step 4 and twice in question 4) instead of Australian 'per cent'.",
+      "evidence": "docs/lesson-rules.md: Plain, warm English with Australian spelling.",
+      "answer": "fixed: percent is now written as per cent."
+    },
+    {
+      "id": "C10",
+      "where": "electric-drive-4 step 5",
+      "problem": "Uses 'electrolyte' and 'ions' without explaining either term in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one.",
+      "answer": "fixed: the cold-weather step now explains electrolyte and ions."
+    },
+    {
+      "id": "C11",
+      "where": "electric-drive-5 step 3 and step 4",
+      "problem": "Uses 'direct current', 'alternating current', 'volts' and 'current' without explaining them in this standalone lesson. Step 4 ('Higher voltage lowers the current needed, while tram voltage drops quickly over distance') omits what the current is needed for ('to carry power', pack F43) and does not explain why tram voltage drops quickly (because trams use lower-voltage direct current).",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one; wings/engines/electric-drive/pack.json (F43)",
+      "answer": "fixed: the train lesson now explains direct current, alternating current and volts, and it says higher voltage lowers the current needed to carry power."
+    },
+    {
+      "id": "C12",
+      "where": "electric-drive-5 step 6",
+      "problem": "Contradicts itself by stating 'A hybrid uses a fuel engine and an electric motor, and cannot be plugged in' and then immediately describing a plug-in hybrid that charges from outside (without distinguishing a conventional hybrid from a plug-in hybrid). It also leaves out how a non-plug-in hybrid recharges its battery (pack F45), and hybrid cars do not fit a lesson on trains and trams.",
+      "evidence": "wings/engines/electric-drive/lessons.json (electric-drive-5 title and step 6); wings/engines/electric-drive/pack.json (F45, F49)",
+      "answer": "fixed: the hybrid step was removed, and the spare step splits the Queensland voltage from the reason higher voltage is used."
+    },
+    {
+      "id": "C13",
+      "where": "pack.json F33",
+      "problem": "The second cited source (NSW Government apartment EV page) opened cleanly (HTTP 200) but does not contain the quoted sentence 'All electrical work must be carried out by a licensed electrician.' or the word 'licensed'. F33 itself is marked 'ok' because the other two Australian government sources (energy.gov.au and wa.gov.au) both opened and confirm the fact.",
+      "evidence": "https://www.energy.nsw.gov.au/households/transport/electric-vehicles/apartment",
+      "answer": "fixed: Claude took the NSW source off F33. The other two government sources hold the fact."
+    },
+    {
+      "id": "C14",
+      "where": "pack.json F16 and F40",
+      "problem": "Both facts are marked 'ok' because another opened source confirms each fact (energy.gov.au for F16; ATSB RO-2025-005 for F40), but a secondary cited URL in the pack returns HTTP 404 Not Found (energy.gov/node/915956 on F16, and atsb.gov.au/.../ro-2018-011_final.pdf on F40).",
+      "evidence": "HTTP 404 Not Found: https://www.energy.gov/node/915956 and https://atsb.gov.au/sites/default/files/media/5778580/ro-2018-011_final.pdf",
+      "answer": "fixed: Claude took the dead links off F16 and F40, and off F41 and F42, which used the same page. Each fact keeps another source."
+    },
+    {
+      "id": "C15",
+      "where": "pack.json F12, F13, F19, F20, F37, F41, F42, F43, F44",
+      "problem": "All facts marked 'cannot open' because cited pages were blocked, timed out or returned HTTP 404. No source could be opened for F13 (Argonne PDF Cloudflare 403), F37 (Argonne Cloudflare 403) and F41 (ATSB RO-2018-011 HTTP 404, Heritage Victoria connect timeout). For F12 (Argonne PDF 403; opened MIT Climate page discusses negative/positive electrodes and cautions against unqualified anode/cathode labels), F19 (WorkSafe Queensland 403; safety claim only verified by US NHTSA), F20 (WorkSafe Queensland 403; second safety source blocked, though NSW RFS opened), F42 (Industry.gov.au Akamai challenge, Heritage Victoria timeout, ATSB RO-2018-011 HTTP 404; leaving only one opened source per voltage figure instead of two), F43 (Heritage Victoria timeout; opened OpenStax confirms AC step-up only, leaving DC tram voltage drop unverified) and F44 (WorkSafe Queensland 403; opened Queensland Rail confirms overhead lines stay live and can arc, leaving the second safety source and 'air gap' wording unverified), a blocked or broken source held either the only confirmation for part of the fact or the second source required for a number or safety point.",
+      "evidence": "Blocked/unopened pages: anl.gov (403), worksafe.qld.gov.au (403), industry.gov.au (Akamai), vhd.heritagecouncil.vic.gov.au (timeout), atsb.gov.au/.../ro-2018-011_final.pdf (404)",
+      "answer": "kept: source read in an earlier check"
+    }
+  ]
+}

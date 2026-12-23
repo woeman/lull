@@ -1,0 +1,1109 @@
+{
+  "station": "petrol-engines",
+  "wing": "engines",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Suck, squeeze, bang, blow: inside a cylinder",
+      "idea": "A four-stroke petrol engine repeats four piston movements to turn a controlled burn—not a sudden detonation—into downward force.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
+    },
+    {
+      "n": 2,
+      "title": "From bang to wheels: shafts, gears and the rev counter",
+      "idea": "A crankshaft turns piston pushes into spin, a flywheel smooths the pulses, and the gearbox and differential adapt that spin for the wheels.",
+      "facts": ["F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18"]
+    },
+    {
+      "n": 3,
+      "title": "The spark and the fuel: plugs, injectors and octane numbers",
+      "idea": "Computer-controlled injectors and high-voltage sparks time the burn precisely, while 91, 95 and 98 measure resistance to knock rather than extra energy.",
+      "facts": ["F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28"]
+    },
+    {
+      "n": 4,
+      "title": "Where the energy goes: heat, losses and the cooling system",
+      "idea": "Physical laws force a petrol engine to lose most fuel energy as heat, so a pressurised liquid cooling system must carry that heat away safely.",
+      "facts": ["F29", "F30", "F31", "F32", "F33", "F34", "F35", "F36", "F37", "F38"]
+    },
+    {
+      "n": 5,
+      "title": "What comes out of the exhaust: gases, catalytic converters and carbon monoxide",
+      "idea": "Burning petrol produces carbon dioxide, water and toxic pollutants; a heated catalytic converter cuts key poisons, but carbon monoxide in a garage can still kill within minutes.",
+      "facts": ["F39", "F40", "F41", "F42", "F43", "F44", "F45", "F46", "F47", "F48"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "In a petrol engine, fuel and air burn inside the engine itself, converting stored chemical energy into mechanical movement and heat.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Internal Combustion Engine Basics",
+          "publisher": "US Department of Energy",
+          "url": "https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics",
+          "words": "In an internal combustion engine (ICE), the ignition and combustion of the fuel occurs within the engine itself."
+        },
+        {
+          "title": "EGEE 102: 11.4 Internal Combustion Engines",
+          "publisher": "Penn State University",
+          "url": "https://courses.ems.psu.edu/egee102/node/2504",
+          "words": "In this process, the chemical energy stored in the fuel is converted into mechanical energy to move the vehicle and thermal energy as heat."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "A four-stroke petrol engine repeats four piston movements—intake, compression, power and exhaust—to complete one firing cycle.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Engine Mechanical Operation",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/engine-mechanical-operation/",
+          "words": "there are four movements (strokes) of the piston before the entire engine firing sequence is repeated."
+        },
+        {
+          "title": "Internal Combustion Engine Basics",
+          "publisher": "US Department of Energy",
+          "url": "https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics",
+          "words": "The cycle includes four distinct processes: intake, compression, combustion and power stroke, and exhaust."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "The four-stroke petrol engine cycle is called the Otto cycle, after German engineer Nikolaus Otto, who built a working four-stroke engine in 1876.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Internal Combustion Engine – Otto Cycle",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/",
+          "words": "early automobile engine designs which used the Otto cycle, developed by the German, Dr. N. A. Otto, in 1876."
+        },
+        {
+          "title": "Nikolaus Otto",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/Nikolaus-Otto",
+          "words": "In 1876 Otto built an internal-combustion engine utilizing the four-stroke cycle (four strokes of the piston for each ignition)."
+        },
+        {
+          "title": "Nicolaus August Otto and the Four-Stroke Engine",
+          "publisher": "Technik Museum Sinsheim Speyer",
+          "url": "https://stories.technik-museum.de/en/four-stroke-engine",
+          "words": "Der Premierenlauf des neuen Viertaktmotors war Anfang März 1876"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "On the intake stroke the piston moves down to pull fuel and air into the cylinder, then both valves close and the rising piston compresses the trapped mixture.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Fuel Injection",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/fuel-injection/",
+          "words": "The piston moves from top to bottom, creating a slight vacuum. This pulls fuel and air into the chamber."
+        },
+        {
+          "title": "Engine Mechanical Operation",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/engine-mechanical-operation/",
+          "words": "With both valves closed, the combination of the cylinder and combustion chamber form a completely closed vessel containing the fuel/air mixture."
+        },
+        {
+          "title": "Internal Combustion Engine Basics",
+          "publisher": "US Department of Energy",
+          "url": "https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics",
+          "words": "After the piston compresses the fuel-air mixture, the spark ignites it, causing combustion."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Burning the compressed mixture raises temperature and pressure so the expanding gases drive the piston down on the power stroke, then the rising piston pushes exhaust gases out an open valve.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Internal Combustion Engine – Otto Cycle",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/",
+          "words": "Heat is released during combustion which increases both the temperature and the pressure, according to the equation of state."
+        },
+        {
+          "title": "Internal Combustion Engine Basics",
+          "publisher": "US Department of Energy",
+          "url": "https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics",
+          "words": "The expanding combustion gases push the piston, which in turn rotates the crankshaft."
+        },
+        {
+          "title": "Fuel Injection",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/fuel-injection/",
+          "words": "The piston then begins to move upward. Simultaneously, a valve is opened to let the exhaust gases leave"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "In a four-stroke cylinder, only one of the four strokes—once every two turns of the crankshaft—produces usable power.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Thermodynamics Glossary: RPM",
+          "publisher": "Princeton University",
+          "url": "https://www.princeton.edu/~humcomp/sophlab/ther_24.htm",
+          "words": "A single power stroke occurs for every two rotations of the crankshaft in this four stroke, spark ignited engine."
+        },
+        {
+          "title": "Fuel Injection",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/fuel-injection/",
+          "words": "As the pressure increases, the piston is forced downward. This is the only point during the cycle that usable power is actually generated"
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "In normal petrol-engine combustion, a controlled flame front (deflagration) starts at the spark plug and burns steadily across the cylinder rather than exploding all at once.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Scientists Probe Source of Stochastic Occurrence of 'Super-Knock' in Engines",
+          "publisher": "US Department of Energy Office of Science",
+          "url": "https://www.energy.gov/science/bes/articles/scientists-probe-source-stochastic-occurrence-super-knock-engines-running",
+          "words": "In desirable combustion, the wave of fuel combustion (called deflagration) propagates away from the spark ignition source."
+        },
+        {
+          "title": "Gasoline explained: octane in depth",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php",
+          "words": "A flame starts at the spark plug and burns throughout the cylinder until all fuel in the cylinder is burned."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Engine knock (detonation) happens when rising heat and pressure cause unburned fuel in the cylinder to ignite on its own, producing a sharp detonation wave and pressure spike.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Gasoline explained: octane in depth",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php",
+          "words": "spontaneous combustion, also called auto-ignition, detonation, or knock, happens when rising temperature and pressure from the primary combustion causes unburned fuel to ignite."
+        },
+        {
+          "title": "Scientists Probe Source of Stochastic Occurrence of 'Super-Knock' in Engines",
+          "publisher": "US Department of Energy Office of Science",
+          "url": "https://www.energy.gov/science/bes/articles/scientists-probe-source-stochastic-occurrence-super-knock-engines-running",
+          "words": "Under the wrong conditions, this combustion can instead lead to the formation of a detonation wave."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Both engine knock and pre-ignition (fuel igniting on its own before the spark fires) cause steep pressure spikes that can lead to component failure.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Assessment of Fuel Economy Technologies for Light-Duty Vehicles: Chapter 2",
+          "publisher": "National Academies Press",
+          "url": "https://www.nationalacademies.org/read/12924/chapter/4",
+          "words": "Knock and pre-ignition are to be avoided, as they both lead to very high rates of combustion pressure and ultimately to component failure."
+        },
+        {
+          "title": "Gasoline explained: octane in depth",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php",
+          "words": "A similar undesirable condition is called pre-ignition, when the fuel ignites on its own before the spark ignites it."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "The crankshaft converts the straight up-and-down motion of the pistons into rotary motion.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Engine Mechanical Operation",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/engine-mechanical-operation/",
+          "words": "linear motion of the piston is converted to angular motion of the crankshaft."
+        },
+        {
+          "title": "Fuel Injection",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/fuel-injection/",
+          "words": "As the pistons go up and down, the crankshaft is forced to rotate."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "In a multi-cylinder petrol engine, the cylinders fire one at a time in a set firing order rather than all at once.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Power Train",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/power-train/",
+          "words": "The pistons fire one at a time in a specified order."
+        },
+        {
+          "title": "Ignition system",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/ignition-system",
+          "words": "The distributor routes the successive bursts of high-voltage current to each spark plug in the firing order."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "A heavy flywheel attached to the crankshaft stores rotational energy from individual cylinder firings to smooth out power pulses.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Flywheel",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/flywheel",
+          "words": "In automobile engines the flywheel serves to smooth out the pulses of energy provided by the combustion in the cylinders"
+        },
+        {
+          "title": "Power Train",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/power-train/",
+          "words": "The job of the flywheel is to store the energy from the individual firings so that the engine runs more smoothly."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "The rev counter (tachometer) on a car's dashboard measures how fast the crankshaft is spinning in revolutions per minute (RPM), displayed in thousands.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Thermodynamics Glossary: RPM",
+          "publisher": "Princeton University",
+          "url": "https://www.princeton.edu/~humcomp/sophlab/ther_24.htm",
+          "words": "These devices measure the rotation rate of the engine crankshaft."
+        },
+        {
+          "title": "Tachometer",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/tachometer",
+          "words": "Tachometer dial, showing engine speed in thousands of revolutions per minute (RPM X 1000)"
+        },
+        {
+          "title": "MX-5 owner’s manual: meters and gauges",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/mx-5/contents/65660300.html",
+          "words": "The tachometer shows engine speed in thousands of revolutions per minute (rpm)."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "In a manual car, pressing the clutch pedal interrupts the flow of power between the engine and the gearbox.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2.972 How a Clutch Works",
+          "publisher": "Massachusetts Institute of Technology",
+          "url": "https://web.mit.edu/2.972/www/reports/clutch/clutch.html",
+          "words": "When the clutch pedal is depressed, the flywheel, clutch disc, and pressure plate are disengaged, thus power flow is interrupted."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "The gearbox (transmission) changes the speed ratio between engine and wheels so the engine can spin faster for more power or slow down for more economical cruising.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Automobile: Transmission",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Cooling-system",
+          "words": "it permits the engine to operate at a higher speed when its full power is needed and to slow down to a more economical speed"
+        },
+        {
+          "title": "2.972 How a Manual Transmission Works",
+          "publisher": "Massachusetts Institute of Technology",
+          "url": "https://web.mit.edu/2.972/www/reports/manual_transmission/manual_transmission.html",
+          "words": "A transmission lets the driver select the ratio between the engine and wheels, so the engine can be run at speeds that provide more power"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Gears trade speed for turning force (torque): low gears turn the wheels slower with amplified torque for starting or climbing hills, while high gears turn them faster with less torque.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2.972 How a Manual Transmission Works",
+          "publisher": "Massachusetts Institute of Technology",
+          "url": "https://web.mit.edu/2.972/www/reports/manual_transmission/manual_transmission.html",
+          "words": "a low gear provides slow rotation with high torque, and a high gear provides faster rotation with less torque."
+        },
+        {
+          "title": "Automobile: Transmission",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Cooling-system",
+          "words": "Under some conditions, as in starting a stationary vehicle or in ascending steep grades, the torque of the engine is insufficient, and amplification is needed."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "An automatic car has a torque converter between the engine and the gearbox. It passes turning force through a fluid instead of a mechanical clutch, can increase that turning force, and lets the car stop without stalling the engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Automobile: Transmission",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Cooling-system",
+          "words": "Most automatic transmissions employ a hydraulic torque converter, a device for transmitting and amplifying the torque produced by the engine."
+        },
+        {
+          "title": "Torque converter",
+          "publisher": "Massachusetts Institute of Technology (2.972)",
+          "url": "https://web.mit.edu/course/2/2.972/OldFiles/www/reports/torque_converter/torque_converter.htm",
+          "words": "it allows the output shaft to be stopped with out stalling the engine, and without physically disconnecting the input and output shafts."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "A differential sits between the drive axles and lets one driving wheel turn at a different speed from the other, which a car needs when it rounds a corner.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "NAVEDTRA 14264A Chapter 11: Drive Lines, Differentials, Drive Axles",
+          "publisher": "US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655909/-1/-1/1/140620-N-ZZ182-6551.pdf",
+          "words": "The differential is located between the axles and permits one axle to turn at a different speed from that of the other."
+        },
+        {
+          "title": "Automobile: Axles",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Cooling-system",
+          "words": "a differential gear train that serves as an equalizer in dividing the torque between the two driving wheels while permitting one to turn faster"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Petrol engines are spark-ignition engines: a spark plug inside each cylinder creates an electric spark to ignite the fuel–air mixture, unlike diesel engines which ignite fuel by compression.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "EGEE 102: 11.4 Internal Combustion Engines",
+          "publisher": "Penn State University",
+          "url": "https://courses.ems.psu.edu/egee102/node/2504",
+          "words": "There are two main types of internal combustion engines, spark-ignition (gasoline engines) and compression ignition (diesel engines)."
+        },
+        {
+          "title": "Engine Mechanical Operation",
+          "publisher": "NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/engine-mechanical-operation/",
+          "words": "Modern internal combustion engines do not use this method, but instead use a spark plug to produce the ignition spark."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "To make a spark jump the gap in a spark plug, the ignition coil steps the car battery's 12 volts up to a very high voltage, as much as about 40,000 volts.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Ignition system",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/ignition-system",
+          "words": "The storage battery provides an electric current of low voltage (usually 12 volts) that is converted by the system to high voltage (some 40,000 volts)."
+        },
+        {
+          "title": "Faraday's Law and Auto Ignition",
+          "publisher": "HyperPhysics, Georgia State University",
+          "url": "https://hyperphysics.gsu.edu/hbase/magnetic/ignition.html",
+          "words": "Modern coil designs produce voltage pulses up in the neighborhood of 40,000 volts from the interruption of the 12 volt power supplied by the battery."
+        },
+        {
+          "title": "Ignition coil",
+          "publisher": "National High Magnetic Field Laboratory",
+          "url": "https://nationalmaglab.org/magnet-academy/watch-play/interactive-tutorials/ignition-coil/",
+          "words": "This allows some 40,000 volts of electricity to be generated by a modest battery."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Modern petrol cars use computer-controlled fuel injectors that spray petrol as a fine mist, creating more precise air–fuel mixtures, better combustion efficiency and fewer pollutants.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Fuel Injection",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/fuel-injection/",
+          "words": "The concept behind fuel injection is to spray a fine mist of gasoline (like that from an aerosol can)"
+        },
+        {
+          "title": "Emission control system",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/emission-control-system",
+          "words": "computer-controlled fuel-injection systems ensure more precise air-fuel mixtures, creating greater efficiency in combustion and lower generation of pollutants."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Pressing the accelerator opens a throttle valve that regulates how much air and fuel enter the cylinders.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Fuel Injection",
+          "publisher": "USC Viterbi School of Engineering (Illumin Magazine)",
+          "url": "https://illumin.usc.edu/fuel-injection/",
+          "words": "control fuel intake by opening or closing a device called the throttle valve, which regulates the precise volume of gasoline and air"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "For complete combustion of petrol, the ideal (stoichiometric) air–fuel ratio is about 14.7 kilograms of air for every 1 kilogram of petrol.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Air fuel ratio definition",
+          "publisher": "US Federal Aviation Administration Safety Team",
+          "url": "https://www.faasafety.gov/files/events/WP/WP25/2026/WP25143284/Air_fuel_ratio_definition_(1).pdf",
+          "words": "in order to burn completely 1 kg of fuel, we need 14.7 kg of air."
+        },
+        {
+          "title": "Influence of Combustion Duration on the Performance and Emission Characteristics of a Spark-Ignition Engine",
+          "publisher": "ACS Omega (via NIH PubMed Central)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9088768/",
+          "words": "The injector controller was used to maintain the air–fuel ratio as the stoichiometric ratio for each fuel: 14.7:1 with gasoline fuel"
+        },
+        {
+          "title": "Internal Combustion Engines, lecture 4",
+          "publisher": "Massachusetts Institute of Technology OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/68a85760cbd84316b8a086354841a873_MIT2_61S17_lec4.pdf",
+          "words": "(A/F)stoich ~ 14.6 (range 14.2 to 15)"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "In Australia, the pump numbers 91, 95 and 98 indicate Research Octane Number (RON), with 91 as regular unleaded petrol and 95 and 98 as premium grades.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regulating Australian fuel quality",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.dcceew.gov.au/climate-change/emissions-reduction/regulating-fuel-quality",
+          "words": "petrol fuel standard describes the parameters of 91 Research Octane Number (RON) and 95 RON petrol. 98 RON petrol must meet the 95 RON standard."
+        },
+        {
+          "title": "1301.0 – Year Book Australia, 2012: Transport activity",
+          "publisher": "Australian Bureau of Statistics",
+          "url": "https://www.abs.gov.au/ausstats/abs@.nsf/Lookup/by%20Subject/1301.0~2012~Main%20Features~Transport%20activity~187",
+          "words": "premium unleaded petrol, which can have a RON of 95 to 98, depending on the particular product (compared with 91 for regular unleaded petrol)"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "Octane rating measures how much pressure a fuel can withstand before auto-igniting (knocking); higher-octane petrol lets engines run at higher compression ratios.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Gasoline explained: octane in depth",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php",
+          "words": "The rating is based on the pressure at which a fuel spontaneously combusts (auto-ignite) in a testing engine."
+        },
+        {
+          "title": "Assessment of Fuel Economy Technologies for Light-Duty Vehicles: Chapter 2",
+          "publisher": "National Academies Press",
+          "url": "https://www.nationalacademies.org/read/12924/chapter/4",
+          "words": "Normally high octane enables increases in the compression ratio and hence efficiency."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "In June 1997, the US Federal Trade Commission said cars do not need or benefit from higher-octane premium petrol unless the owner's manual recommends it or the engine is knocking.",
+      "kind": "claim",
+      "who": "US Federal Trade Commission (1997)",
+      "from": [],
+      "sources": [
+        {
+          "title": "Exxon Settles FTC Charges; Ground-Breaking Educational Ad Campaign Ordered",
+          "publisher": "US Federal Trade Commission",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/1997/06/exxon-settles-ftc-charges-ground-breaking-educational-ad-campaign-ordered",
+          "words": "their cars don't need and won't benefit from premium gasoline unless their owner's manual recommends it, or their engine is knocking."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Many modern petrol engines have knock sensors; if knocking starts, the engine computer delays the spark timing.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Gasoline explained: octane in depth",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php",
+          "words": "Most modern engines have sensors to detect knocking. When detected, the computer delays the initial spark"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "In Australia, E10 petrol is capped at 10% ethanol; because ethanol has a lower energy density than petrol, a car needs a larger volume of fuel to travel the same distance.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regulating Australian fuel quality",
+          "publisher": "Australian Government Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.dcceew.gov.au/climate-change/emissions-reduction/regulating-fuel-quality",
+          "words": "Petrol sold in Australia may contain up to 10 per cent ethanol ('E10')."
+        },
+        {
+          "title": "1301.0 – Year Book Australia, 2012: Transport activity",
+          "publisher": "Australian Bureau of Statistics",
+          "url": "https://www.abs.gov.au/ausstats/abs@.nsf/Lookup/by%20Subject/1301.0~2012~Main%20Features~Transport%20activity~187",
+          "words": "Federal Government legislation imposes a 10% limit on the amount of ethanol in automotive petrol."
+        },
+        {
+          "title": "Energy from fuels",
+          "publisher": "Monash University",
+          "url": "https://www.monash.edu/student-academic-success/chemistry/carbon-based-fuels/energy-from-fuels",
+          "words": "has a lower energy density than petrol, so a greater volume of fuel is required to travel the same distance."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Petrol engines are heat engines, and the second law of thermodynamics states that no cyclical heat engine can convert all of the heat from fuel into useful mechanical work.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "College Physics 2e: 15.3 Introduction to the Second Law of Thermodynamics",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency",
+          "words": "It is impossible in any system for heat transfer from a reservoir to completely convert to work in a cyclical process"
+        },
+        {
+          "title": "HyperPhysics: Second Law of Thermodynamics",
+          "publisher": "Georgia State University",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/thermo/seclaw2.html",
+          "words": "the Second Law says that no heat engine can use all the heat produced by a fuel to do work."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "In real-world driving, only about 15% to 20% of the energy in petrol reaches a car's wheels, while roughly 80% to 85% is lost to engine and driveline inefficiencies or accessories.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Understand Energy Learning Hub: Oil",
+          "publisher": "Stanford University",
+          "url": "https://understand-energy.stanford.edu/energy-resources/fossil-fuel-energy/oil",
+          "words": "~85% of the fuel put into an automobile never reaches the wheels. It is lost to engine and driveline inefficiencies, or used to power accessories"
+        },
+        {
+          "title": "Working Paper 2020-010: Global Electric Vehicle Adoption",
+          "publisher": "MIT Center for Energy and Environmental Policy Research",
+          "url": "https://ceepr.mit.edu/wp-content/uploads/2021/09/2020-010.pdf",
+          "words": "In practice, the average efficiency of ICEVs, accounting for all other energy losses, is closer to 20%"
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Most of the energy from burning petrol leaves as waste heat through the exhaust gases and into the engine's cooling system and radiator.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Assessment of Fuel Economy Technologies for Light-Duty Vehicles: Chapter 2",
+          "publisher": "National Academies Press",
+          "url": "https://www.nationalacademies.org/read/12924/chapter/4",
+          "words": "most of the energy in the fuel goes to the exhaust and to the coolant (radiator)"
+        },
+        {
+          "title": "Question of the Week: Why Does an Engine Cooling System Have a Thermostat?",
+          "publisher": "California Institute of Technology",
+          "url": "https://www.caltech.edu/about/news/question-week-why-does-engine-cooling-system-have-thermostat-and-hos-does-it-relate-coolant",
+          "words": "During the combustion process, some of the fuel energy is converted into heat. This heat is transferred to the coolant"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "One litre of petrol holds roughly 32 to 35 megajoules (MJ) of chemical energy, depending on the blend and whether lower or higher heating value is used.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Conversion Factors for Bioenergy",
+          "publisher": "NC State University Extension and Oak Ridge National Laboratory",
+          "url": "https://content.ces.ncsu.edu/conversion-factors-for-bioenergy",
+          "words": "Gasoline: US gallon = 115,000 Btu = 121 MJ = 32 MJ/liter (LHV). HHV = 125,000 Btu/gallon = 132 MJ/gallon = 35 MJ/liter"
+        },
+        {
+          "title": "Environmental report 2016–17",
+          "publisher": "Australian Government Department of Industry, Science and Resources",
+          "url": "https://www.industry.gov.au/publications/environmental-report-2016-17",
+          "words": "gasoline, which comprises ULP and PULP - this fuel type has a higher fuel energy content factor (34.2 GJ/kL) than other fuel types"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Worked example: using 32 MJ per litre (lower heating value) and 20% real-world wheel efficiency, 10 litres of petrol holds 320 MJ of energy, of which 64 MJ moves the car at the wheels and 256 MJ leaves as waste heat and other losses.",
+      "kind": "worked",
+      "who": "",
+      "from": ["F30", "F32"],
+      "sources": []
+    },
+    {
+      "id": "F34",
+      "says": "A water pump circulates liquid coolant through channels cast into the engine block and cylinder head around the combustion chambers to absorb excess heat.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Automobile: Cooling system",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Cooling-system",
+          "words": "a series of channels cast into the engine block and cylinder head, surrounding the combustion chambers with circulating water or other coolant"
+        },
+        {
+          "title": "Question of the Week: Why Does an Engine Cooling System Have a Thermostat?",
+          "publisher": "California Institute of Technology",
+          "url": "https://www.caltech.edu/about/news/question-week-why-does-engine-cooling-system-have-thermostat-and-hos-does-it-relate-coolant",
+          "words": "This heat is transferred to the coolant being circulated through the engine by the water pump."
+        },
+        {
+          "title": "Engine construction training manual, chapter 1",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655896/-1/-1/1/140620-N-ZZ182-6545.pdf",
+          "words": "The cylinders of a liquid-cooled engine are surrounded by interconnecting passages cast in the block."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Hoses carry the hot coolant to the radiator—a grid of small tubes fitted with metal fins—where heat transfers into air drawn through by a cooling fan.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Question of the Week: Why Does an Engine Cooling System Have a Thermostat?",
+          "publisher": "California Institute of Technology",
+          "url": "https://www.caltech.edu/about/news/question-week-why-does-engine-cooling-system-have-thermostat-and-hos-does-it-relate-coolant",
+          "words": "Hoses carry the hot coolant to the radiator, where the heat is transferred to air that is pulled past the engine by the cooling fan."
+        },
+        {
+          "title": "Automobile: Cooling system",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Cooling-system",
+          "words": "a radiator, consisting of many small tubes equipped with a honeycomb of fins to radiate heat rapidly"
+        },
+        {
+          "title": "Radiator heat transfer paper (ASEE 2012)",
+          "publisher": "Lamar University",
+          "url": "https://www.lamar.edu/engineering/_files/documents/mechanical/dr.-fan-publications/2012/No%2031%202012%20ASEE%20Radiator%20Final.pdf",
+          "words": "The water then flows into the radiator and through numerous smaller tubes, which are connected to the many fins."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "A temperature-controlled valve called the thermostat keeps coolant out of the radiator until the engine warms up, then varies flow to keep engine temperature steady.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Question of the Week: Why Does an Engine Cooling System Have a Thermostat?",
+          "publisher": "California Institute of Technology",
+          "url": "https://www.caltech.edu/about/news/question-week-why-does-engine-cooling-system-have-thermostat-and-hos-does-it-relate-coolant",
+          "words": "The thermostat isolates the engine from the radiator until it has reached a certain minimum temperature."
+        },
+        {
+          "title": "Automobile: Cooling system",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Cooling-system",
+          "words": "a thermostat, which maintains constant temperature by automatically varying the amount of coolant passing into the radiator"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Engine coolant mixes water with antifreeze such as ethylene glycol because it has a low freezing point and a high boiling point.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Automobile: Cooling system",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/automobile/Cooling-system",
+          "words": "adding some compound, such as ethylene glycol, to depress the freezing point of the coolant."
+        },
+        {
+          "title": "Medical Management Guidelines for Ethylene Glycol",
+          "publisher": "US Centers for Disease Control and Prevention (ATSDR)",
+          "url": "https://wwwn.cdc.gov/Tsp/MMG/MMGDetails.aspx?mmgid=82&toxid=21",
+          "words": "Ethylene glycol is a very useful industrial compound because of its low freezing point and high boiling point. It is widely available as automotive antifreeze"
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Because a car's cooling system operates under pressure, never remove the radiator cap until the engine has cooled; hot fluid and steam can spray out and cause severe scalds.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Section 2.14: Driving in Very Hot Weather",
+          "publisher": "Georgia Department of Driver Services",
+          "url": "https://dds.georgia.gov/section-214",
+          "words": "Never remove the radiator cap or any part of the pressurized system until the system has cooled."
+        },
+        {
+          "title": "Federal Motor Vehicle Safety Standards; Radiator and Coolant Reservoir Caps (Proposed Rule, 2001)",
+          "publisher": "US National Highway Traffic Safety Administration (Federal Register)",
+          "url": "https://www.federalregister.gov/documents/2001/06/01/01-13800/federal-motor-vehicle-safety-standards-radiator-and-coolant-reservoir-caps-venting-of-motor-vehicle",
+          "words": "A person close to the radiator may be sprayed with the hot fluid or steam that is ejected, and be scalded, possibly severely."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "When petrol hydrocarbons burn with oxygen from the air, the main combustion products are carbon dioxide (CO2) and water (H2O).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Auto$mart: Learn the facts – Fuel consumption and CO2",
+          "publisher": "Natural Resources Canada",
+          "url": "https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/oee/pdf/transportation/fuel-efficient-technologies/autosmart_factsheet_6_e.pdf",
+          "words": "Fuel (CXHY) + oxygen (O2) + spark → water (H2O) + carbon dioxide (CO2) + heat"
+        },
+        {
+          "title": "Transport and Sustainability: 5.1 Petrol and diesel emission performance",
+          "publisher": "The Open University (OpenLearn)",
+          "url": "https://www.open.edu/openlearn/science-maths-technology/transport-and-sustainability/content-section-7.1",
+          "words": "These processes include complete and partial oxidation of the fuel, producing carbon dioxide (CO2), water (H2O) and carbon monoxide (CO)."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Burning 1 litre of petrol produces about 2.3 kilograms of carbon dioxide (CO2).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Light Vehicle Emissions Intensity in Australia: Trends Over Time report",
+          "publisher": "National Transport Commission (Australia)",
+          "url": "https://www.ntc.gov.au/light-vehicle-emissions-intensity-australia",
+          "words": "With petrol generating 2.3 kg of carbon dioxide for every litre of petrol used, shifting toward lower emitting vehicles will be essential"
+        },
+        {
+          "title": "Auto$mart: Learn the facts – Fuel consumption and CO2",
+          "publisher": "Natural Resources Canada",
+          "url": "https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/oee/pdf/transportation/fuel-efficient-technologies/autosmart_factsheet_6_e.pdf",
+          "words": "Burning 1 L of gasoline produces approximately 2.3 kg of CO2."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Alongside carbon dioxide and water, petrol exhaust contains harmful pollutants including carbon monoxide, unburned hydrocarbons and nitrogen oxides.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Replacing Critical Materials with Abundant Materials: Catalytic Converters",
+          "publisher": "National Academies Press (via NIH NCBI Bookshelf)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK100035/",
+          "words": "These pollutants include hydrocarbons, carbon monoxide, nitrogen oxides (NOx), and particulate matter."
+        },
+        {
+          "title": "Emission control system",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/emission-control-system",
+          "words": "The exhaust pipe discharges burned and unburned hydrocarbons, carbon monoxide, oxides of nitrogen and sulfur, and traces of various acids"
+        },
+        {
+          "title": "Catalytic converter story",
+          "publisher": "University of Utah",
+          "url": "https://attheu.utah.edu/facultystaff/alumni-catalytic-converter/",
+          "words": "around 4 billion tons of nitrogen oxides and 4 billion tons of hydrocarbons from entering the air we breathe."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "A petrol car's catalytic converter routes exhaust through a ceramic honeycomb inside a metal canister, coated with precious-metal catalysts such as platinum, palladium and rhodium.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Replacing Critical Materials with Abundant Materials: Catalytic Converters",
+          "publisher": "National Academies Press (via NIH NCBI Bookshelf)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK100035/",
+          "words": "The catalytic converter is essentially a ceramic honeycomb encased in a metal can attached to the vehicle's exhaust pipe."
+        },
+        {
+          "title": "U alumni behind the catalytic converter",
+          "publisher": "University of Utah",
+          "url": "https://attheu.utah.edu/facultystaff/alumni-catalytic-converter/",
+          "words": "a device that routes exhaust through a ceramic substrate coated with a catalytic washcoat that can contain platinum, palladium and/or rhodium."
+        },
+        {
+          "title": "Transport and sustainability, 7.2",
+          "publisher": "The Open University",
+          "url": "https://www.open.edu/openlearn/science-maths-technology/transport-and-sustainability/content-section-7.2",
+          "words": "A catalytic converter unit is usually protected in a steel canister located within the vehicle's exhaust pipe."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "Those metal catalysts drive chemical reactions that convert toxic carbon monoxide, unburned hydrocarbons and nitrogen oxides into carbon dioxide, water and nitrogen gas.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Replacing Critical Materials with Abundant Materials: Catalytic Converters",
+          "publisher": "National Academies Press (via NIH NCBI Bookshelf)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK100035/",
+          "words": "Catalysts convert these pollutants into nitrogen gas, carbon dioxide, and water."
+        },
+        {
+          "title": "U alumni behind the catalytic converter",
+          "publisher": "University of Utah",
+          "url": "https://attheu.utah.edu/facultystaff/alumni-catalytic-converter/",
+          "words": "These elements act as chemical catalysts to convert toxic gases in exhaust to carbon dioxide, nitrogen and water."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "Catalytic converters do little during a cold engine warm-up and on short trips, until exhaust heat raises them to operating temperature.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Emission control system",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/emission-control-system",
+          "words": "These systems are not completely effective: during warm-up the temperatures are so low that emissions cannot be catalyzed."
+        },
+        {
+          "title": "Transport and Sustainability: 5.2 Technologies and standards",
+          "publisher": "The Open University (OpenLearn)",
+          "url": "https://www.open.edu/openlearn/science-maths-technology/transport-and-sustainability/content-section-7.2",
+          "words": "before they have reached an initial 'light-off' temperature (between 150 °C and 300 °C), which means that they are inactive during short trips."
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "Catalytic converters require unleaded petrol because lead contaminates and poisons the precious-metal catalysts, stopping them from treating exhaust gases.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "1301.0 – Year Book Australia, 2012: Transport activity",
+          "publisher": "Australian Bureau of Statistics",
+          "url": "https://www.abs.gov.au/ausstats/abs@.nsf/Lookup/by%20Subject/1301.0~2012~Main%20Features~Transport%20activity~187",
+          "words": "the lead in leaded petrol (used as an engine anti-knock agent and valve seat lubricant) contaminates the converter and prevents it from treating"
+        },
+        {
+          "title": "Transport and Sustainability: 5.2 Technologies and standards",
+          "publisher": "The Open University (OpenLearn)",
+          "url": "https://www.open.edu/openlearn/science-maths-technology/transport-and-sustainability/content-section-7.2",
+          "words": "The precious metals in the converters can also be poisoned by certain fuel components such as lead and sulfur"
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "says": "Carbon monoxide is a poisonous gas produced by incomplete burning of petrol that you cannot see, smell or taste.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Carbon monoxide poisoning factsheet",
+          "publisher": "NSW Health (The Sydney Children's Hospitals Network)",
+          "url": "https://www.schn.health.nsw.gov.au/factsheets/carbon-monoxide-poisoning",
+          "words": "Carbon Monoxide is a poisonous gas that you cannot see, taste, or smell."
+        },
+        {
+          "title": "WHO Guidelines for Indoor Air Quality: Selected Pollutants – Carbon monoxide",
+          "publisher": "World Health Organization (via NIH NCBI Bookshelf)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK138710/",
+          "words": "It is produced by the incomplete combustion of carbonaceous fuels such as wood, petrol, coal, natural gas and kerosene."
+        },
+        {
+          "title": "Carbon Monoxide Poisoning Basics",
+          "publisher": "US Centers for Disease Control and Prevention",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+          "words": "Carbon monoxide (CO) is an odorless, colorless gas that can cause sudden illness and death if inhaled."
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "says": "When inhaled, carbon monoxide competes with oxygen and binds to haemoglobin in the blood at least 200 times as strongly as oxygen.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "WHO Guidelines for Indoor Air Quality: Selected Pollutants – Carbon monoxide",
+          "publisher": "World Health Organization (via NIH NCBI Bookshelf)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK138710/",
+          "words": "the bond for carbon monoxide is about 245 times as strong as that for oxygen"
+        },
+        {
+          "title": "Epidemiology, pathophysiology, clinical evaluation, and treatment of carbon monoxide poisoning",
+          "publisher": "Northern Clinics of Istanbul (via NIH PubMed Central)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5530151/",
+          "words": "CO demonstrates 200-fold stronger affinity for hemoglobin compared with oxygen. In event of poisoning, CO and oxygen compete to bind to hemoglobin"
+        }
+      ]
+    },
+    {
+      "id": "F48",
+      "says": "Never leave a petrol car running inside a garage, even with the garage door open. Carbon monoxide can build up there, and breathing it can kill within minutes.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Carbon monoxide poisoning factsheet",
+          "publisher": "NSW Health (The Sydney Children's Hospitals Network)",
+          "url": "https://www.schn.health.nsw.gov.au/factsheets/carbon-monoxide-poisoning",
+          "words": "never leave vehicles like cars running in the garage, even if the garage door is open"
+        },
+        {
+          "title": "Carbon Monoxide Poisoning Basics",
+          "publisher": "US Centers for Disease Control and Prevention",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+          "words": "Never run your car or truck inside a garage that is attached to a house, even with the garage door open."
+        },
+        {
+          "title": "Using alternative fuel and electricity generation safely",
+          "publisher": "Queensland Health",
+          "url": "https://www.qld.gov.au/health/staying-healthy/environmental/after-a-disaster/bushfires/using-alternative-fuel-and-electricity-generation-safely",
+          "words": "If it builds up in a home, garage or caravan it can cause sudden illness, loss of consciousness and death."
+        },
+        {
+          "title": "WHO Guidelines for Indoor Air Quality: Selected Pollutants – Carbon monoxide",
+          "publisher": "World Health Organization (via NIH NCBI Bookshelf)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK138710/",
+          "words": "Recognizing the onset of carbon monoxide poisoning is crucial, as it can be fatal in just a few minutes."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Detailed energy-loss percentage breakdown by subsystem from fueleconomy.gov (https://www.fueleconomy.gov/feg/atv.shtml): page returned blocked when opened, so those specific figures were omitted.",
+    "2:1 crankshaft-to-camshaft rotation ratio (camshaft turning once for every two crankshaft revolutions): confirmed on NASA Glenn Research Center's Engine Mechanical Operation page, but no second independent source was opened to double-source the numeric ratio.",
+    "Combustion temperature threshold for nitrogen oxide formation (above 1,500 °C): confirmed on The Open University's OpenLearn page, but no second independent source was opened for that temperature figure.",
+    "Australian historical dates for introducing unleaded petrol (1986) and phasing out leaded petrol (1 January 2002): confirmed in the Australian Bureau of Statistics Year Book Australia 2012, but no second independent source was opened for those dates.",
+    "Australian petrol sulfur limit (10 ppm, with a temporary 40 ppm limit until 30 June 2027 due to oil supply disruption): confirmed on DCCEEW's fuel quality page, but not double-sourced from a second independent page.",
+    "Modern petrol engine ideal thermal efficiency (30% to 35%) and peak efficiency (~40%): confirmed in the MIT CEEPR working paper, but left out because a second independent source was not opened for those specific figures.",
+    "Pressurised engine coolant temperature range (118 to 129 °C): confirmed in the 2001 NHTSA Federal Register notice, but left out because a second independent source was not opened for those specific temperatures.",
+    "Changed in the check. F14 trimmed: the part saying the engine must be disconnected when starting or idling rested only on a Britannica page that could not be opened in the check.",
+    "Changed in the check. F17 reworded to match an MIT page, because its only source, a Britannica page, could not be opened in the check.",
+    "Changed in the check. F18 trimmed: standard differentials do not always share torque usefully (a slipping wheel can take the turning effort), so only the difference in wheel speed is kept.",
+    "Changed in the check. F20 corrected: the low end, 10,000 volts, came from a test at ordinary air pressure and not from a running engine, so the range was replaced with the 40,000 volt figure that two physics sources give.",
+    "Changed in the check. F48 reworded: the sources say the gas can build up in a garage and that poisoning can be fatal in minutes, not that a garage fills to a fatal level in minutes."
+  ]
+}

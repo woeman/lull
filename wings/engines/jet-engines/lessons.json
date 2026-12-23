@@ -1,0 +1,419 @@
+{
+  "id": "jet-engines",
+  "intro": "How a jet engine pushes an aeroplane by speeding air backwards, from the roar on take-off to the fan you can see.",
+  "theory": ["physics-1", "physics-7"],
+  "live": true,
+  "lessons": [
+    {
+      "id": "jet-engines-1",
+      "title": "Pushing air backwards",
+      "steps": [
+        {
+          "heading": "A balloon let go across a room",
+          "text": "Let go of an inflated balloon and it shoots away as air rushes out. The air leaves one way, and the balloon is pushed the opposite way.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "Every push has a matching push",
+          "text": "Newton's third law says that when one body pushes on another, the first feels an equal push the opposite way. Thrust is the forward force that overcomes drag, the air resistance on an aeroplane.",
+          "facts": ["F1", "F3"]
+        },
+        {
+          "heading": "The engine speeds gas backwards",
+          "text": "A jet engine pushes the aeroplane forward by accelerating gas towards the rear. The engine pushes on that gas, and the gas pushes back on the engine.",
+          "facts": ["F4", "F5"]
+        },
+        {
+          "heading": "It does not push on the air behind",
+          "text": "A jet does not move by shoving the ground or the air already behind it. Like a rocket, it pushes on the gas it throws out, and that gas pushes back.",
+          "facts": ["F5"]
+        },
+        {
+          "heading": "Air from outside, not a tank",
+          "text": "A rocket must carry its own oxygen. A jet takes oxygen for burning fuel from the surrounding air, so it cannot work in outer space, where there is no air.",
+          "facts": ["F6", "F7"]
+        },
+        {
+          "heading": "A lot of air, a modest speed-up",
+          "text": "Thrust depends on how much gas is sped up, and by how much. Airliners can make high thrust by moving a lot of air each second and changing its speed only modestly.",
+          "facts": ["F8", "F9"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What happens when you let go of an inflated balloon?",
+          "right": "Air escapes and the balloon is pushed the opposite way",
+          "wrong": [
+            "The balloon stays still because air has no mass",
+            "The balloon follows the air in the same direction",
+            "The balloon pushes only on the ground beneath it"
+          ],
+          "why": "When the opening is released, air escapes and the balloon is pushed the opposite way.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "How does a jet engine make forward thrust?",
+          "right": "It accelerates gas towards the rear of the engine",
+          "wrong": [
+            "It pushes on the runway with spinning wheels",
+            "It pulls the aeroplane forward with a vacuum",
+            "It burns fuel without moving any gas"
+          ],
+          "why": "The engine speeds gas towards the rear, and the aeroplane is pushed forward.",
+          "facts": ["F4"]
+        },
+        {
+          "ask": "Where does a jet engine get oxygen for burning fuel?",
+          "right": "From the surrounding air",
+          "wrong": [
+            "From a tank of oxygen it carries, like a rocket",
+            "From the fuel alone, with no air needed",
+            "From compressed air stored before take-off only"
+          ],
+          "why": "A jet takes the oxygen it needs for burning fuel from the surrounding air.",
+          "facts": ["F6"]
+        },
+        {
+          "ask": "What does a jet engine's thrust depend on?",
+          "right": "How much gas is sped up, and by how much",
+          "wrong": [
+            "Only the temperature of the cabin air",
+            "Only the speed of the aeroplane on the ground",
+            "Only the amount of fuel left in the tanks"
+          ],
+          "why": "Thrust depends on how much gas is sped up, and on how much its speed increases.",
+          "facts": ["F8"]
+        }
+      ]
+    },
+    {
+      "id": "jet-engines-2",
+      "title": "The trip through the engine",
+      "steps": [
+        {
+          "heading": "Looking into the front of the engine",
+          "text": "From a window seat you can see the large front blades of a jet engine. Unlike a car engine's bursts, a jet runs continuously, with each stage working at the same time.",
+          "facts": ["F10", "F11"]
+        },
+        {
+          "heading": "The inlet slows the air",
+          "text": "In cruising flight, the inlet, the opening at the front, slows the incoming air before it reaches the front blades. Those blades are the largest you can see.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "Spinning blades, then fixed vanes",
+          "text": "An axial compressor squeezes air as it sends the air along the engine's length. Rotating blades, called rotors, alternate with fixed vanes, called stators, and each stage raises the pressure.",
+          "facts": ["F12", "F13"]
+        },
+        {
+          "heading": "Fuel burns in a ring",
+          "text": "In the combustion chamber, the burning section, fuel sprays into the squeezed air and burns. The amount of fuel injected controls the thrust.",
+          "facts": ["F14", "F15"]
+        },
+        {
+          "heading": "The turbine turns the front",
+          "text": "Hot gas spins the turbine, a wheel of blades. The turbine turns a shaft that drives the compressor. Nested shafts, one inside another, link matching sections.",
+          "facts": ["F16", "F17"]
+        },
+        {
+          "heading": "The nozzle throws the gas out",
+          "text": "At the rear, the nozzle speeds the remaining hot gas into the surrounding air. That fast exhaust produces thrust and sets how much air flows through the engine.",
+          "facts": ["F18"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How does a jet engine's burning differ from a car piston engine?",
+          "right": "The jet burns fuel continuously, in sections at the same time",
+          "wrong": [
+            "The jet burns fuel in separate bursts, like a car",
+            "The jet never burns fuel once it is cruising",
+            "The jet burns fuel only in the nozzle"
+          ],
+          "why": "A jet runs continuously, with each stage working at the same time.",
+          "facts": ["F10"]
+        },
+        {
+          "ask": "What do the compressor's rotors and stators do?",
+          "right": "Rotors spin and stators stay fixed as air is squeezed",
+          "wrong": [
+            "Both sets of blades spin in opposite directions",
+            "Stators spray the fuel and rotors store it",
+            "Rotors cool the exhaust after it leaves"
+          ],
+          "why": "Rotating blades and fixed vanes alternate as the compressor squeezes the air.",
+          "facts": ["F12"]
+        },
+        {
+          "ask": "What controls thrust in a running jet engine?",
+          "right": "The amount of fuel injected into the combustion chamber",
+          "wrong": [
+            "The angle of the inlet alone",
+            "The length of the exhaust nozzle alone",
+            "The temperature of the cabin air"
+          ],
+          "why": "The amount of fuel injected into the combustion chamber controls the thrust.",
+          "facts": ["F15"]
+        },
+        {
+          "ask": "What does the nozzle at the rear of the engine do?",
+          "right": "It speeds the remaining hot gas to produce thrust",
+          "wrong": [
+            "It slows the gas before the turbine",
+            "It sends the exhaust back into the compressor",
+            "It opens to dump unused fuel overboard"
+          ],
+          "why": "The nozzle speeds the remaining hot gas out into the surrounding air.",
+          "facts": ["F18"]
+        }
+      ]
+    },
+    {
+      "id": "jet-engines-3",
+      "title": "The big fan at the front",
+      "steps": [
+        {
+          "heading": "The engine behind the wide fan",
+          "text": "An airliner's engine with a wide front fan is a turbofan. The fan is only the front part. Airliners use turbofans for thrust, fuel efficiency and lower noise.",
+          "facts": ["F19"]
+        },
+        {
+          "heading": "Two paths for the incoming air",
+          "text": "The fan sits in a duct, a tube around it. It splits the incoming air. Part enters the hot core, the burning centre, and the rest goes around the outside.",
+          "facts": ["F20"]
+        },
+        {
+          "heading": "What the bypass ratio compares",
+          "text": "Bypass ratio compares air going around the core with air going through it. Rolls-Royce states that its Trent 1000 has a fan 2.8 metres across.",
+          "facts": ["F21", "F27"]
+        },
+        {
+          "heading": "Ten parts around, one through",
+          "text": "Rolls-Royce states that 10 parts of air go around the core for every 1 part that goes through the core.",
+          "facts": ["F26"]
+        },
+        {
+          "heading": "Most of the air misses the flame",
+          "text": "Rolls-Royce's ratio makes 11 parts in total. Ten of those eleven is about 90.9 per cent, the share of air that never enters the combustion chamber.",
+          "facts": ["F26", "F28"]
+        },
+        {
+          "heading": "More air, slower exhaust, less roar",
+          "text": "A high-bypass turbofan moves more air around the core. For the same thrust, the exhaust can leave more slowly, which cuts jet noise compared with a pure turbojet.",
+          "facts": ["F22", "F24"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Where does most of the air go in a high-bypass turbofan?",
+          "right": "Around the outside of the hot core",
+          "wrong": [
+            "Straight through the combustion chamber",
+            "Into the fuel tanks in the wing",
+            "Out through the cabin air vents only"
+          ],
+          "why": "The fan sends part of the air into the core and the rest around the outside.",
+          "facts": ["F20"]
+        },
+        {
+          "ask": "What does an engine's bypass ratio compare?",
+          "right": "Air moved around the core with air moved through the core",
+          "wrong": [
+            "Fuel burned with oil carried in the tanks",
+            "Fan diameter with the length of the cabin",
+            "Exhaust temperature with runway length"
+          ],
+          "why": "Bypass ratio compares air going around the core with air going through it.",
+          "facts": ["F21"]
+        },
+        {
+          "ask": "On Rolls-Royce's 10 to 1 figure for the Trent 1000, about how much incoming air misses the combustion chamber?",
+          "right": "About 90.9 per cent",
+          "wrong": [
+            "About 10 per cent",
+            "About half",
+            "None of it"
+          ],
+          "why": "With 10 parts around the core for every 1 through it, about 90.9 per cent of the air misses the combustion chamber.",
+          "facts": ["F26", "F28"]
+        },
+        {
+          "ask": "Why can a turbofan make the same thrust with less jet noise than a pure turbojet?",
+          "right": "It moves more air, so the exhaust can leave more slowly",
+          "wrong": [
+            "It burns no fuel in the core at all",
+            "It closes the inlet during cruise",
+            "It sends all the air around an open propeller"
+          ],
+          "why": "Moving more air lets a turbofan make the same thrust with a slower exhaust.",
+          "facts": ["F24"]
+        }
+      ]
+    },
+    {
+      "id": "jet-engines-4",
+      "title": "Hotter than its own metal",
+      "steps": [
+        {
+          "heading": "Heat you can see behind the engine",
+          "text": "Stand well back and the air behind a running jet shimmers with heat. The gas hitting the first turbine blades, the blades the hot gas spins, can be hotter than the metal's melting point.",
+          "facts": ["F29"]
+        },
+        {
+          "heading": "Spinning faster than 10,000 turns",
+          "text": "High-pressure turbine blades rotate at more than 10,000 revolutions per minute in that heat. The spin puts heavy stress on the metal as well.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "Different metals for different heat",
+          "text": "Cooler sections can use titanium alloys, which are strong for their low weight. The hottest turbine stages use nickel-based superalloys, metals made to stay strong in that heat.",
+          "facts": ["F31"]
+        },
+        {
+          "heading": "One crystal, less slow stretch",
+          "text": "Hot spinning metal can slowly deform, called creep. Casting a blade as one crystal removes grain boundaries, the joins between metal grains. Those joins weaken the blade.",
+          "facts": ["F32", "F33"]
+        },
+        {
+          "heading": "Cooling air through the blade",
+          "text": "The compressor is the section that squeezes incoming air. Hollow blades carry cooler air from the compressor. Film cooling blows that air through tiny holes as a thin layer on the surface.",
+          "facts": ["F35", "F36"]
+        },
+        {
+          "heading": "What the blade rules require",
+          "text": "Rules in the United States and the European Union require makers to show that a broken compressor or turbine blade stays inside the engine without a dangerous failure.",
+          "facts": ["F38"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How hot can the gas on the first turbine blades be?",
+          "right": "Hotter than the melting point of the blade metal",
+          "wrong": [
+            "Cooler than the outside air at cruise",
+            "Exactly the same as cabin temperature",
+            "Too cool to need any special metal"
+          ],
+          "why": "The hot gas on the first turbine blades can be hotter than the melting point of the blade metal.",
+          "facts": ["F29"]
+        },
+        {
+          "ask": "Why are some turbine blades cast as a single crystal?",
+          "right": "To remove grain boundaries that weaken the blade",
+          "wrong": [
+            "To make the blades hollow for storing fuel",
+            "To let the blades melt and reset each flight",
+            "To replace the need for any cooling air"
+          ],
+          "why": "A single crystal removes grain boundaries, and those joins weaken the blade.",
+          "facts": ["F33"]
+        },
+        {
+          "ask": "What is film cooling on a turbine blade?",
+          "right": "A thin layer of cooler air blown across the surface",
+          "wrong": [
+            "A coat of fuel sprayed on before take-off",
+            "Cold water pumped through the cabin",
+            "A fan that stops the blade from spinning"
+          ],
+          "why": "Film cooling blows cooler air through tiny holes as a thin layer on the blade.",
+          "facts": ["F36"]
+        },
+        {
+          "ask": "What must engine makers show if a compressor or turbine blade breaks off?",
+          "right": "That the engine contains it without a dangerous failure",
+          "wrong": [
+            "That the blade cannot break under any load",
+            "That passengers will feel no vibration at all",
+            "That the broken blade repairs itself in flight"
+          ],
+          "why": "Makers must show that a broken compressor or turbine blade stays inside without a dangerous failure.",
+          "facts": ["F38"]
+        }
+      ]
+    },
+    {
+      "id": "jet-engines-5",
+      "title": "What passengers notice",
+      "steps": [
+        {
+          "heading": "A hum before the main engines start",
+          "text": "On the ground, before the main engines start, you may hear a steady hum. That can be the auxiliary power unit, a small turbine that supplies electrical power and compressed air.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "The engine has to be spun up",
+          "text": "A starter must first spin the engine fast enough to build airflow for the fuel to light. The engine then speeds up to idle, the speed at which it keeps running by itself.",
+          "facts": ["F40"]
+        },
+        {
+          "heading": "The whine and the buzz-saw",
+          "text": "Spinning fan blades make a whine at the inlet, the front opening, and the pitch rises as they spin faster. Buzz-saw noise starts when air meets the blade tips faster than sound.",
+          "facts": ["F41", "F42"]
+        },
+        {
+          "heading": "Slowing down after landing",
+          "text": "Thrust reversers turn engine air forward, so reverse thrust helps slow the aeroplane. Wheel brakes do the main stopping. Reverse thrust gives extra help on ice or snow.",
+          "facts": ["F43", "F44"]
+        },
+        {
+          "heading": "Birds, and a strike on the fan",
+          "text": "Bird strikes can happen in any phase of flight, but for aeroplanes they happen most at take-off and landing. A certification test launches a dead bird at the front blades.",
+          "facts": ["F45", "F46"]
+        },
+        {
+          "heading": "The take-off decision speed",
+          "text": "V1 is the decision speed on take-off. Below that speed the crew can still stop on the runway. Past it, a multi-engine airliner is certified to keep climbing if one engine fails.",
+          "facts": ["F47"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does the auxiliary power unit supply while the main engines are shut down?",
+          "right": "Electrical power and compressed air",
+          "wrong": [
+            "Extra thrust for the take-off roll",
+            "Reverse thrust after landing",
+            "Cooling air for the turbine blades only"
+          ],
+          "why": "With the main engines shut down, the auxiliary power unit supplies electrical power and compressed air.",
+          "facts": ["F39"]
+        },
+        {
+          "ask": "Why must a starter spin a jet engine before the fuel is lit?",
+          "right": "To build enough airflow for the fuel to be ignited",
+          "wrong": [
+            "To warm the passenger cabin first",
+            "To spin the wheels up for take-off",
+            "To test the reverse-thrust doors"
+          ],
+          "why": "The starter spins the engine until there is enough airflow for the fuel to light.",
+          "facts": ["F40"]
+        },
+        {
+          "ask": "What is the main way a jet aeroplane stops on landing?",
+          "right": "The wheel brakes",
+          "wrong": [
+            "Reverse thrust alone",
+            "The auxiliary power unit",
+            "Buzz-saw noise from the fan"
+          ],
+          "why": "Wheel brakes do the main stopping, and reverse thrust helps.",
+          "facts": ["F44"]
+        },
+        {
+          "ask": "What does V1 mean during take-off?",
+          "right": "The decision speed, below which the crew can still stop",
+          "wrong": [
+            "The speed at which reverse thrust is switched on",
+            "The idle speed after the engines start",
+            "The speed of sound at the fan blade tips"
+          ],
+          "why": "V1 is the decision speed, and below V1 the crew can still stop on the runway.",
+          "facts": ["F47"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}
