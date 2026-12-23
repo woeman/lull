@@ -1,32 +1,14 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "stories": [
     {
       "id": "insurance",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "markets",
-      "tried": false,
-      "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
-    },
-    {
-      "id": "politics",
-      "tried": false,
-      "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
-    },
-    {
-      "id": "tech",
       "tried": true,
       "passed": true,
       "reasons": []
@@ -35,77 +17,67 @@
   "panels": [
     {
       "panel": 1,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "panel": 2,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "panel": 3,
-      "passed": true,
-      "reasons": []
+      "passed": false,
+      "reasons": [
+        "lettering: S.L."
+      ]
     }
   ],
   "scripts": [
     {
-      "title": "Corporate Material",
-      "lastLine": "Now it is qualified to run the company.",
-      "localErrors": [],
-      "scores": {
-        "funny": 7,
-        "clear": 8,
-        "kind": 5,
-        "total": 20
-      }
+      "title": "A Great Risk",
+      "lastLine": "No, it is a risk to their profits if they do not charge more.",
+      "localErrors": [
+        "panel 1 is over 14 words",
+        "the last line is over 12 words"
+      ],
+      "scores": null
     },
     {
-      "title": "Executive Track",
-      "lastLine": "In business, that usually earns a bonus.",
+      "title": "The Formula",
+      "lastLine": "The computer simply likes having four hundred more dollars.",
       "localErrors": [],
       "scores": {
-        "funny": 7,
-        "clear": 8,
-        "kind": 7,
-        "total": 22
-      }
-    },
-    {
-      "title": "Natural Behaviour",
-      "lastLine": "At least they built something truly human.",
-      "localErrors": [],
-      "scores": {
-        "funny": 9,
+        "funny": 8,
         "clear": 9,
         "kind": 9,
-        "total": 27
+        "total": 26
       }
     },
     {
-      "title": "Efficiency Savings",
-      "lastLine": "Billions saved on hiring consultants.",
+      "title": "Loyalty Discount",
+      "lastLine": "They charge you more because they know you will not leave.",
       "localErrors": [],
       "scores": {
-        "funny": 6,
-        "clear": 8,
-        "kind": 5,
-        "total": 19
+        "funny": 8,
+        "clear": 9,
+        "kind": 9,
+        "total": 26
       }
     },
     {
-      "title": "Meeting Key Targets",
-      "lastLine": "The machine understood the assignment perfectly.",
+      "title": "Safe Keeping",
+      "lastLine": "The car was safe, but their profit was not.",
       "localErrors": [],
       "scores": {
-        "funny": 7,
-        "clear": 8,
-        "kind": 8,
-        "total": 23
+        "funny": 8,
+        "clear": 9,
+        "kind": 9,
+        "total": 26
+      }
+    },
+    {
+      "title": "Clear Explanations",
+      "lastLine": "It explains that you have the money and they want it.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 9,
+        "total": 26
       }
     }
   ],
-  "chosen": "Natural Behaviour",
-  "skipped": null
+  "chosen": "The Formula",
+  "skipped": "comic panel 1 failed its check"
 }
