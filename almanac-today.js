@@ -69,7 +69,12 @@
     'teotihuacan': 'The broad stone Avenue of the Dead and the colossal five-tiered Pyramid of the Sun at Teotihuacan glowing beneath dramatic amber-and-indigo storm clouds at sunset.',
     'hagia-sophia': 'Istanbul’s rose-ochre Hagia Sophia at twilight, its massive central dome lit from within around its ring of base windows and framed by four slender minarets.',
     'borobudur': 'Perforated bell-shaped stone stupas and a seated Buddha atop Borobudur’s volcanic-stone terraces overlooking a misty Javanese palm valley and twin volcanoes at sunrise.',
-    'angkor-wat': 'The five lotus-bud sandstone towers and long galleries of Angkor Wat silhouetted against rose-indigo dawn and reflected in the lotus-leaved pond.'
+    'angkor-wat': 'The five lotus-bud sandstone towers and long galleries of Angkor Wat silhouetted against rose-indigo dawn and reflected in the lotus-leaved pond.',
+    'great-zimbabwe': 'The curving mortarless granite walls and solid Conical Tower of Great Zimbabwe lit by a single shaft of golden sun breaking through dark storm clouds.',
+    'alhambra': 'The terracotta towers and palaces of Granada’s Alhambra glowing at twilight atop the wooded Sabika hill with the snow-capped Sierra Nevada rising behind.',
+    'forbidden-city': 'Beijing’s Hall of Supreme Harmony in the Forbidden City at winter twilight, its snow-dusted imperial yellow roofs and glowing lanterns rising above three tiers of white marble terraces.',
+    'moai-of-easter-island': 'The solemn row of volcanic-stone moai statues standing along the coastal stone platform at Ahu Tongariki on Rapa Nui beneath brooding twilight storm clouds and Pacific surf.',
+    'statue-of-liberty': 'The green copper Statue of Liberty rising from her stone pedestal and star-shaped fort above dark New York Harbor waters at dusk, her raised torch glowing warm gold.'
   };
   const wantedWonder = (new URLSearchParams(location.search).get('wonder') || '').trim().toLowerCase();
   const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
