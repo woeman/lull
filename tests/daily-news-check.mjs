@@ -126,6 +126,7 @@ check(MAX_CALLS === 8, 'the daily Gemini call cap is 8');
   check(checkStory({ ...goodReading(), source: item.source, link: item.link }, { ...item, text: FEED_TEXT }).some(e => e.includes('120 words')), 'source text shorter than 120 words fails');
   check(checkStory({ ...goodReading({ title: 'A modest homes target this year' }), source: item.source, link: item.link }, item).some(e => e.includes('title must name')), 'a title with no source name fails');
   check(checkStory({ ...goodReading({ summary: 'Twelve homes will be finished this year under a new building plan.' }), source: item.source, link: item.link }, item).some(e => e.includes('summary must name')), 'a summary with no source name fails');
+  check(checkStory({ ...goodReading({ title: 'Canberra housing plan names 12 homes' }), source: item.source, link: item.link }, item).some(e => e.includes('title must say when')), 'a title with no day or date fails');
   const bare = goodReading();
   bare.frameworks.spectrum.summary = 'This lens asks how a building plan would land for people who rent or build.';
   for (const key of Object.keys(bare.frameworks.spectrum.positions)) bare.frameworks.spectrum.positions[key] = words(30);
