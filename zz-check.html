@@ -42,7 +42,7 @@ const run={
  async store(){const e=await navigator.storage.estimate();log('storage '+Math.round(e.usage/1e6)+' of '+Math.round(e.quota/1e6)+' MB, sw '+!!navigator.serviceWorker.controller);const c=await caches.open('lull-offline-v2');log('entries '+(await c.keys()).length);
   try{const r=new Response(new Uint8Array(19e6));await c.put('zz-test-blob',r);log('19 MB put ok');await c.delete('zz-test-blob');}catch(x){log('19 MB put failed: '+x.name+' '+x.message);}
   for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();log('cleared '+await caches.delete('lull-offline-v2'));},
- async sw(){navigator.serviceWorker.onmessage=e=>log(e.data);const r=await navigator.serviceWorker.register('zz-sw.js',{scope:'zz/'});for(let i=0;i<40&&!r.active;i++)await wait(100);r.active.postMessage('go');await wait(25000);await r.unregister();},
+
  async links(){for(const k of ['amber-signal','quiet-buoy','torn-ensign','field-journal','mass-spectrometer']){const f=await open('index.html?p='+k+'#'+k);await wait(1500);look(f,'link #'+k+' | '+$(f,'#dossier h2')?.textContent+' | notebook '+!!$(f,'dialog[open]'));f.remove();}},
  async snap(){const f=await go(q.get('k'));f.contentWindow.scrollTo(0,+(q.get('y')||0));if(q.get('step'))for(const s of q.get('step').split('.')){click(f,'[data-signal="'+s+'"]');await wait(300);}},
  async show(){for(const u of (q.get('u')||'').split(',')){const[p,t]=u.split('~');const f=await open(p.replace('!','#'),+(q.get('w')||390),+(q.get('h')||844));if(q.get('y')){await wait(1500);f.contentWindow.scrollTo(0,+q.get('y'));}}}
