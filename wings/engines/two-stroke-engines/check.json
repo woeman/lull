@@ -1,0 +1,111 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "cannot open",
+    "F3": "cannot open",
+    "F4": "cannot open",
+    "F5": "cannot open",
+    "F6": "cannot open",
+    "F7": "ok",
+    "F9": "cannot open",
+    "F10": "cannot open",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F14": "ok",
+    "F17": "cannot open",
+    "F18": "ok",
+    "F19": "cannot open",
+    "F20": "ok",
+    "F24": "cannot open",
+    "F25": "ok",
+    "F26": "cannot open",
+    "F28": "cannot open",
+    "F29": "cannot open",
+    "F30": "cannot open",
+    "F31": "cannot open",
+    "F33": "cannot open",
+    "F34": "ok",
+    "F35": "ok",
+    "F36": "ok",
+    "F37": "cannot open",
+    "F38": "ok",
+    "F39": "ok",
+    "F40": "ok",
+    "F41": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "two-stroke-engines-1 step 2, step 4, step 5 and questions 1 to 4",
+      "problem": "In step 2, 'cylinder' is never explained and 'crankshaft' is used before step 3 explains what a crankshaft is. Step 4 combines two separate ideas (power-to-weight from F4 and why power is not doubled from F5) and leaves 'valve gear' unexplained; question 3's 'why' then introduces 'part of the stroke is lost while ports are open', though lesson 1's steps never mention 'ports' or lost stroke length. Step 5 leaves 'blower' unexplained. Questions 1 to 4 also include silly wrong answers ('only when the tool is held upright' in Q1; 'only while the car is cold' in Q2; 'no way to burn any fuel' in Q3; 'crankcase fills with water on every turn' in Q4).",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; one idea per step; wrong answers never silly or impossible; wings/engines/two-stroke-engines/lessons.json (two-stroke-engines-1)",
+      "answer": ""
+    },
+    {
+      "id": "C2",
+      "where": "two-stroke-engines-2 step 1, step 2, step 4, question 1 and question 2",
+      "problem": "In this standalone lesson, the engine terms 'camshaft', 'valves', 'piston' and 'cylinder' (step 1), 'crankcase' and 'charge' (step 2 — F10 explains crankcase as 'the sealed space below' but step 2 drops that explanation, and 'charge' is used in step 2's heading, step 3 and Q2 without explanation), and 'stroke' and 'transfer port' (step 4) are not explained. Step 4 also drops why the exhaust port opens first ('so hot burnt gas begins escaping', F12). Questions 1 and 2 include silly or out-of-lesson wrong answers ('crankshaft slides up to cover the ports' in Q1 without explaining crankshaft; 'radiator fan pulling air downward' in Q2).",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one; wings/engines/two-stroke-engines/pack.json (F10, F12)",
+      "answer": ""
+    },
+    {
+      "id": "C3",
+      "where": "two-stroke-engines-3 step 1, step 2, step 3, question 1 and question 3",
+      "problem": "Step 1 leaves 'piston' unexplained, never says what the oil is for (to lubricate moving parts — yet question 1's 'why' states 'to lubricate moving parts'), and uses a clipped causal sentence ('Oil is mixed into the petrol, because the crankcase, the space under the piston, pumps the fuel and air') that does not explain to a newcomer why pumping fuel and air through the crankcase prevents keeping an oil pool there. Step 2 leaves 'sump' unexplained, and step 3 leaves 'cylinder' and 'unburnt hydrocarbons' unexplained. Question 1's third wrong answer uses unexplained 'ports', and question 3 includes silly or out-of-lesson wrong answers ('Water is boiling in the cooling fins', 'spark plug has stopped making sparks') and uses 'combustion chamber' in 'why' when step 3 only says 'cylinder'.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; plain, warm English; wings/engines/two-stroke-engines/lessons.json (two-stroke-engines-3 steps 1-3, Q1, Q3)",
+      "answer": ""
+    },
+    {
+      "id": "C4",
+      "where": "two-stroke-engines-3 step 5, step 6 and question 4",
+      "problem": "Carbon monoxide safety check: step 5 leaves out why carbon monoxide kills ('which stops blood carrying oxygen', pack F24), drops 'quickly' and 'poisoning' (F24 and opened NSW Health: 'can cause poisoning or death very quickly'), and drops 'poorly ventilated' ('Never run petrol equipment indoors or anywhere poorly ventilated', F24), narrowing the warning to 'a shed, garage or closed-in space'. Step 6 adds 'Stay out of the closed space yourself.', which is not in pack F24, and placing it right after 'move them to fresh air immediately' reads as contradictory if the person is still inside the closed space. Question 4's right answer ('Fresh air, then urgent medical help') is also clipped (missing a verb).",
+      "evidence": "https://www.schn.health.nsw.gov.au/kids-health-hub/safety-and-injury-prevention/home/carbon-monoxide-poisoning; wings/engines/two-stroke-engines/pack.json (F24); wings/engines/two-stroke-engines/lessons.json (two-stroke-engines-3 steps 5-6, Q4)",
+      "answer": ""
+    },
+    {
+      "id": "C5",
+      "where": "two-stroke-engines-4 step 2 and question 2",
+      "problem": "Credits the US Geological Survey with saying 'older carburetted outboards' send unburnt fuel into lakes, but the opened USGS page never mentions 'outboards' (it discusses 'motorized watercraft', 'marine engines (carbureted two-stroke)' and 'personal watercraft'). In this standalone lesson, 'outboards' and 'carburetted' are also never explained, and question 2 includes a silly out-of-lesson wrong answer ('Filter lake water through the crankcase').",
+      "evidence": "https://pubs.usgs.gov/sir/2007/5144/section5.html; docs/lesson-rules.md: Explain any special term in the same step.",
+      "answer": ""
+    },
+    {
+      "id": "C6",
+      "where": "two-stroke-engines-4 step 3 and pack.json F28",
+      "problem": "Credits EPA South Australia with saying 'two-stroke engines are typically louder than comparable four-stroke engines', but EPA South Australia's opened page never compares two-stroke engines to four-stroke engines at all (it only says 'Local nuisance effects from particles and odour, exacerbated by high noise levels'). In pack.json F28, the City of San Diego Fire-Rescue Department is named in 'who' without being cited in F28's sources. Step 3's second sentence ('EPA South Australia says that noise adds to the nuisance') is also clipped and unclear because the step never mentions the nuisance (particles and odour) that the noise worsens.",
+      "evidence": "https://www.epa.sa.gov.au/soe-2018/air-quality/pollution-sources; wings/engines/two-stroke-engines/pack.json (F28); wings/engines/two-stroke-engines/lessons.json (two-stroke-engines-4 step 3)",
+      "answer": ""
+    },
+    {
+      "id": "C7",
+      "where": "two-stroke-engines-4 step 4 and question 3",
+      "problem": "Hearing damage safety check: step 4 narrows pack F29's 'loud petrol-powered tools such as chainsaws' to 'A loud chainsaw', and drops two safety details from F29 — wearing 'properly' fitted hearing protection ('fitted earmuffs' reads like custom-fitted rather than properly fitted) and wearing it 'for the full period of use'. It also leaves out WorkSafe Victoria's point that permanent hearing loss comes from repeated exposure over time (or sudden loud noise). In question 3, the first wrong answer ('It can cause hearing loss that heals overnight') is awkwardly close to a real effect described on WorkSafe Victoria's opened page (temporary hearing loss that recovers in 24 hours under quiet conditions), while the other two wrong answers ('only inside a closed shed', 'only if the engine is cold') are silly.",
+      "evidence": "https://www.worksafe.vic.gov.au/noise-safety-basics; wings/engines/two-stroke-engines/pack.json (F29); wings/engines/two-stroke-engines/lessons.json (two-stroke-engines-4 step 4, Q3)",
+      "answer": ""
+    },
+    {
+      "id": "C8",
+      "where": "two-stroke-engines-4 step 5 and step 6",
+      "problem": "Step 5 drops a condition that matters from pack F30 and the opened National EPA page: Australia's Product Emissions Standards cover new non-road outdoor petrol engines 'up to 19 kilowatts', not all outdoor petrol engines. Step 5's heading ('New engines sold here must be certified') also mismatches its text, which gives only the 1 July 2018 rule for engines imported or made in Australia (F31), whereas the supply/sale rule started on 1 July 2020 (uncited F32). Both steps combine two separate points, and in step 6 the opened Office of Impact Analysis page says the standards were expected to 'impact on the availability' of two-stroke motors rather than explicitly 'less available'.",
+      "evidence": "https://www.nationalepa.gov.au/protection/emissions-standards/consumers; https://oia.pmc.gov.au/published-impact-analyses-and-reports/reducing-emissions-small-engines; wings/engines/two-stroke-engines/pack.json (F30, F31, F32, F33)",
+      "answer": ""
+    },
+    {
+      "id": "C9",
+      "where": "two-stroke-engines-5 step 2, step 3, step 4, step 5, step 6 and questions 2 to 4",
+      "problem": "In this standalone lesson, 'cylinder' (steps 2, 4 and 6), 'pistons' and 'bearings' (step 3), 'ports', 'valve' and 'cylinder head' (step 4), 'revolutions per minute' and 'reduction gearbox' (step 5), and 'heat engines' and 'thermal efficiency' (step 6) are not explained. Step 2 repeats itself clumsily ('is powered by ... and drives the ship'). Step 3 ('Its bearings are oiled as in a four-stroke engine') and question 2's right answer ('Bearings are oiled as in a four-stroke') rely on another lesson to explain how a four-stroke oils its bearings, and Q2's 'why' adds 'crankshaft' which lesson 5 never mentions. Step 5 combines F38 and F39, over-generalises MDPI's 85 to 105 RPM figure (opened PNNL cites a large-bore marine two-stroke at 54.5 rpm), and drops F39's main point about longer time for clean burning. Step 6 combines F40 and F41 and drops 'lower surface-to-volume ratio', leaving unexplained why large cylinders lose a smaller share of heat through their walls. Questions 2, 3 and 4 also include silly wrong answers ('propeller sprays oil onto the bearings', 'no oil on the bearings' in Q2; 'Air and exhaust both leave through the crankcase' in Q3; 'propeller turns the engine, not the reverse', 'gearbox is hidden inside the propeller shaft' in Q4).",
+      "evidence": "https://fathoms.pnnl.gov/sites/default/files/publications/2023_the-future-ship__juk2d.pdf; docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one; one idea per step; wrong answers never silly or impossible.",
+      "answer": ""
+    },
+    {
+      "id": "C10",
+      "where": "pack.json F2, F3, F4, F5, F6, F9, F10, F17, F19, F24, F26, F28, F29, F30, F31, F33, F37",
+      "problem": "All 17 facts marked 'cannot open' because cited sources were blocked by anti-bot challenges, CAPTCHAs or HTTP 404 errors. No source could be opened for F5 (US NRC Akamai 403), F10 (NRC reCAPTCHA, Britannica 403, HowStuffWorks AWS WAF 202) and F31 (DCCEEW Akamai Bot Manager challenge, Dept of Agriculture PDF HTTP 404 Maintenance mode). For F2 (US NRC 403 held two strokes up/down and single revolution), F3 (US NRC 403 held two full crankshaft revolutions), F4 (NRC reCAPTCHA held the causal link to firing every turn and no separate valve gear), F6 (US NRC 403 held blower or turbocharger in larger engines), F9 (NRC reCAPTCHA and HowStuffWorks 202 held camshaft/spring-loaded valves and piston covering/uncovering cylinder-wall ports), F17 (NRC reCAPTCHA and HowStuffWorks 202 held no oil circulation system and crankcase pumping explanation), F19 (US EPA NEPIS 403 held 'more durable', and neither opened San Diego PDF nor EPA quote confirms a 'recirculating' supply), F24 (SafeWork NSW 403 and CDC NIOSH 403 left only NSW Health opened for a safety fact, leaving petrol tools, blood-oxygen mechanism and SafeWork NSW's first-aid quote unverified), F26 (NRC reCAPTCHA held why two-stroke outboards became popular on small boats; opened USGS does not mention 'outboards'), F28 (Britannica 403; opened EPA SA does not compare two-strokes to four-strokes and San Diego is not cited in F28 sources), F29 (WorkSafe Queensland 403 held the second source for the 85 dB(A)/8-hour safety limit and 'properly fitted ... for the full period of use'), F30 (Dept of Agriculture PDFs 404 and DCCEEW Akamai challenge left only National EPA opened for the 19 kW number), F33 (DCCEEW Akamai challenge held the exemption for already-owned and second-hand engines, and 2016 has only one opened source) and F37 (US NRC 403; opened MDPI and WinGD do not describe bottom intake ports sweeping exhaust upward out of a valve in the cylinder head), a blocked or broken source held either the only confirmation for part of the fact or the second source required for a number, date or safety point. (Also note on F35, marked 'ok': all three opened sources confirm Emma Maersk's 14-cylinder 13.5 m >80,000 kW engine, though none states 'Danish', which lessons.json omits.)",
+      "evidence": "Blocked/broken pages: nrc.gov (403 Akamai), ncbi.nlm.nih.gov/books (reCAPTCHA), britannica.com (403 Cloudflare), howstuffworks.com (202 AWS WAF), nepis.epa.gov (403), safework.nsw.gov.au (403 Cloudflare), cdc.gov (403 Akamai), worksafe.qld.gov.au (403 Cloudflare), dcceew.gov.au/.../pes-information-for-retailers (Akamai interstitial), agriculture.gov.au PDFs (404 Maintenance mode)",
+      "answer": ""
+    }
+  ]
+}
