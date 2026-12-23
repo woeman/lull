@@ -19,8 +19,8 @@
           "facts": ["F2"]
         },
         {
-          "heading": "Metal inside, plastic outside",
-          "text": "Metals are conductors, so electric charge can move freely through the wires. Rubber, plastic and glass are insulators: they block charge and sheath the wires.",
+          "heading": "Metal inside, covering outside",
+          "text": "Metals are conductors, so electric charge can move freely through the wires. Rubber and plastic are insulators that block charge and sheath the wires. Glass is also an insulator.",
           "facts": ["F3"]
         },
         {
@@ -30,12 +30,12 @@
         },
         {
           "heading": "The battery as a charge pump",
-          "text": "A battery acts as a charge pump. Chemical reactions between its terminals and the electrolyte keep a voltage difference that pushes current around the circuit.",
+          "text": "A battery acts as a charge pump. Chemical reactions with the electrolyte, the liquid or paste inside, keep a voltage, an electrical push, that drives current around the circuit.",
           "facts": ["F7"]
         },
         {
           "heading": "A torch battery and a wall lamp",
-          "text": "A battery gives direct current, flowing in one direction only. Australian mains supply alternating current, which reverses at a nominal 50 hertz, so the two supplies differ.",
+          "text": "A battery gives direct current, flowing in one direction only. Australian mains supply alternating current, which reverses at a nominal 50 hertz. Nominal means the named value, and hertz means cycles each second.",
           "facts": ["F8"]
         }
       ],
@@ -92,18 +92,23 @@
       "steps": [
         {
           "heading": "Batteries marked for a torch",
-          "text": "AAA, AA, C and D torch batteries all give a nominal voltage of about 1.5 volts, whatever their size. A larger cell is not a higher-voltage cell.",
+          "text": "AAA, AA, C and D torch batteries all give a nominal voltage of about 1.5 volts, whatever their size. Nominal means the named value. A larger cell is not a higher-voltage cell.",
           "facts": ["F14"]
         },
         {
           "heading": "What a volt measures",
-          "text": "Voltage is the electrical energy for each unit of charge between two points. It is measured in volts, and one volt equals one joule for each coulomb.",
+          "text": "Voltage is the electrical energy for each unit of charge between two points, measured in volts. One volt is one joule, a unit of energy, for each coulomb, a unit of charge.",
           "facts": ["F9"]
         },
         {
-          "heading": "Amps and ohms",
-          "text": "Current, in amps, is how fast charge flows past a point: one amp is one coulomb each second. Resistance, in ohms, opposes that flow. One ohm equals one volt per amp.",
-          "facts": ["F10", "F11"]
+          "heading": "How fast charge flows",
+          "text": "Electric current is how fast charge flows past a point, measured in amps. One amp is one coulomb, a unit of charge, passing each second.",
+          "facts": ["F10"]
+        },
+        {
+          "heading": "What resistance does",
+          "text": "Resistance is how strongly a wire or part opposes current, measured in ohms. One ohm equals one volt per amp, so a higher resistance lets less current through.",
+          "facts": ["F11"]
         },
         {
           "heading": "Ohm's law",
@@ -111,13 +116,8 @@
           "facts": ["F12"]
         },
         {
-          "heading": "A long, thin or hot wire",
-          "text": "A wire resists current more when it is longer or thinner, and the lost energy is released as heat. In most metals, resistance also rises as the wire gets hotter.",
-          "facts": ["F13"]
-        },
-        {
-          "heading": "The wall socket and a worked sum",
-          "text": "Household sockets carry up to 10 amps on nominal 230-volt mains. In the worked example, 230 divided by 10 gives 23 ohms for a load drawing that full current.",
+          "heading": "Australian mains and a worked sum",
+          "text": "In most of Australia, household mains is a nominal 230 volts. For example, a load whose resistance stays constant, drawing ten amps, has 23 ohms of resistance.",
           "facts": ["F12", "F15", "F16", "F17"]
         }
       ],
@@ -155,7 +155,7 @@
           "ask": "In most of Australia, what is the nominal household mains voltage?",
           "right": "230 volts",
           "wrong": ["1.5 volts", "10 volts", "23 volts"],
-          "why": "Australian Standard AS 60038 sets the nominal household mains voltage at 230 volts in most of Australia.",
+          "why": "In most of Australia, the nominal household mains voltage is 230 volts.",
           "facts": ["F15"]
         }
       ]
@@ -268,7 +268,7 @@
         },
         {
           "heading": "The safety switch on a board",
-          "text": "A safety switch, a residual current device, cuts power if current leaks to earth, such as through a person. Household switches are designed to trip at no more than 30 milliamps, in about 0.03 seconds.",
+          "text": "A safety switch, a residual current device, cuts power if current leaks to earth, such as through a person. It trips at no more than 30 milliamps, each a thousandth of an amp.",
           "facts": ["F31", "F32"]
         },
         {
@@ -335,7 +335,7 @@
         },
         {
           "heading": "Watts, and watts from volts",
-          "text": "Power is how fast an appliance uses energy, measured in watts. One watt is one joule each second. In a circuit, power in watts equals voltage times current.",
+          "text": "Power is how fast an appliance uses energy, measured in watts. One watt is one joule of energy each second. Power in watts equals voltage times current.",
           "facts": ["F35", "F36"]
         },
         {
@@ -350,12 +350,12 @@
         },
         {
           "heading": "A worked sum for the socket",
-          "text": "For example, 230 volts times a 10-amp socket rating is 2,300 watts. That is why a standard powerboard caps the total load near 2,400 watts.",
-          "facts": ["F40"]
+          "text": "For example, 230 volts times ten amps gives 2,300 watts. That sum sits below the usual limit, because the limit is the stated cap and the sum is the socket calculation.",
+          "facts": ["F15", "F40"]
         },
         {
           "heading": "Boards plugged into boards",
-          "text": "Plugging one powerboard into another, or using a double adaptor, raises the risk of overload and fire. Regulators advise a wall powerpoint for high-wattage appliances, and powerboards with overload protection.",
+          "text": "A double adaptor usually lacks overload protection, so it raises the risk of fire. Fire services and regulators advise a wall powerpoint for high-wattage appliances.",
           "facts": ["F41", "F42"]
         }
       ],

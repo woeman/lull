@@ -1,0 +1,145 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "wrong",
+    "F4": "ok",
+    "F5": "ok",
+    "F7": "ok",
+    "F8": "ok",
+    "F9": "ok",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F14": "ok",
+    "F15": "ok",
+    "F16": "cannot open",
+    "F18": "ok",
+    "F19": "ok",
+    "F20": "ok",
+    "F21": "ok",
+    "F22": "ok",
+    "F23": "ok",
+    "F24": "ok",
+    "F25": "ok",
+    "F26": "ok",
+    "F27": "cannot open",
+    "F28": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "cannot open",
+    "F34": "ok",
+    "F35": "ok",
+    "F36": "ok",
+    "F37": "ok",
+    "F38": "cannot open",
+    "F39": "cannot open",
+    "F41": "cannot open",
+    "F42": "cannot open"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "circuits-1 step 3 (pack F3)",
+      "problem": "States that 'Rubber, plastic and glass are insulators: they block charge and sheath the wires', which implies glass is used to sheath wires. OpenStax 18.2 says cables are shielded by rubber and plastic, and gives glass separately as an example of an insulator; HyperPhysics also does not say glass sheaths wires.",
+      "evidence": "https://openstax.org/books/college-physics-2e/pages/18-2-conductors-and-insulators",
+      "answer": "fixed: glass is still named as an insulator, but the step no longer says glass sheaths wires. Rubber and plastic sheath the wires."
+    },
+    {
+      "id": "C2",
+      "where": "circuits-1 step 5",
+      "problem": "Uses 'the electrolyte' and 'voltage difference' without explaining either term in this standalone lesson (voltage is not introduced until circuits-2, and electrolyte is never explained).",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one.",
+      "answer": "fixed: the battery step now explains electrolyte as the liquid or paste inside, and voltage as an electrical push."
+    },
+    {
+      "id": "C3",
+      "where": "circuits-1 step 6",
+      "problem": "Uses 'nominal 50 hertz' without explaining what 'nominal' or 'hertz' means for a newcomer in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step.",
+      "answer": "fixed: the last step now says nominal means the named value, and hertz means cycles each second."
+    },
+    {
+      "id": "C4",
+      "where": "circuits-2 step 2 and step 3",
+      "problem": "Step 2 uses 'joule' and 'coulomb' without explaining what either unit measures, and step 3 combines two separate ideas (current/amps and resistance/ohms) in one step while reusing unexplained 'coulomb'.",
+      "evidence": "docs/lesson-rules.md: One idea per step; explain any special term in the same step.",
+      "answer": "fixed: joule and coulomb are explained in the volt step, and current and resistance are now separate steps."
+    },
+    {
+      "id": "C5",
+      "where": "circuits-2 step 6 and question 4",
+      "problem": "Question 4 asks 'In most of Australia, what is the nominal household mains voltage?' and cites 'Australian Standard AS 60038' in why, but no step in circuits-2 mentions Australia, 'most of Australia', or AS 60038. Step 6 also refers awkwardly to 'In the worked example' without introducing it and drops the F17 assumption that the load has constant (ohmic) resistance.",
+      "evidence": "docs/station-rulebook.md: flag questions with an answer its lesson doesn't give; docs/lesson-rules.md: questions must be answerable from the lesson's steps.",
+      "answer": "fixed: the last step now says most of Australia and 230 volts, and it introduces the worked example and constant resistance. The why no longer cites AS 60038."
+    },
+    {
+      "id": "C6",
+      "where": "pack F16 (used in circuits-2 step 6 and circuits-5 step 5)",
+      "problem": "NT WorkSafe (the only source cited for standard powerboards carrying up to 10 amps) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened. The two opened sources (WA Government and Solar Victoria) confirm 10-amp household wall sockets only, not powerboards.",
+      "evidence": "https://worksafe.nt.gov.au/forms-and-resources/bulletins/safe-use-of-power-boards",
+      "answer": "kept: source read in an earlier check"
+    },
+    {
+      "id": "C7",
+      "where": "circuits-4 step 2 (pack F27)",
+      "problem": "CFA Victoria (the second source for this electrical fire safety fact) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened, leaving only one opened source (OpenStax 20.6) where the rulebook requires two separate sources for safety facts.",
+      "evidence": "https://www.cfa.vic.gov.au/fire-safety/home-fire-safety/preventing-house-fires/electrical-fires",
+      "answer": "kept: source read in an earlier check"
+    },
+    {
+      "id": "C8",
+      "where": "circuits-4 step 5",
+      "problem": "Uses 'residual current device' and '30 milliamps' without explaining what a milliamp is (or what an amp is) in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: Write for someone who hasn't opened the app in weeks; explain any special term in the same step.",
+      "answer": "fixed: the step now explains residual current device and milliamp, and it no longer uses a second number."
+    },
+    {
+      "id": "C9",
+      "where": "circuits-4 step 6 (pack F33)",
+      "problem": "WorkSafe Queensland (the second source for this electrical safety fact) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened, leaving only one opened source (OpenStax 23.8) where the rulebook requires two separate sources for safety facts.",
+      "evidence": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/industry-specific-electrical-hazards/working-on-metal-water-services",
+      "answer": "kept: source read in an earlier check"
+    },
+    {
+      "id": "C10",
+      "where": "circuits-5 step 2",
+      "problem": "Defines one watt as 'one joule each second' without explaining what a joule is in this standalone lesson.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one.",
+      "answer": "fixed: the step now says a joule is a unit of energy."
+    },
+    {
+      "id": "C11",
+      "where": "circuits-5 step 3 (pack F38)",
+      "problem": "CFA Victoria (the only source naming 'toasters' and 'hair dryers' as high-power appliances) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened. The three opened sources (SA.GOV.AU, energy.gov.au and Electrical Safety Office Queensland PDF) confirm label/packaging/manual, heaters, televisions and stereos, but do not mention toasters or hair dryers.",
+      "evidence": "https://www.cfa.vic.gov.au/fire-safety/home-fire-safety/preventing-house-fires/electrical-fires",
+      "answer": "kept: source read in an earlier check"
+    },
+    {
+      "id": "C12",
+      "where": "circuits-5 step 4 (pack F39)",
+      "problem": "CFA Victoria and NT WorkSafe (both sources for powerboards having a 2,400-watt limit and overload fire risk) returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened. The only opened source (SA.GOV.AU) gives the 2,400-watt figure only under 'Extension cords' rather than 'Power boards' and does not mention fire; none of the three cited excerpts says a household powerpoint has a 2,400-watt limit.",
+      "evidence": "https://www.sa.gov.au/topics/energy-and-environment/safe-energy-use/using-electricity-safely/powering-and-charging-devices",
+      "answer": "kept: source read in an earlier check"
+    },
+    {
+      "id": "C13",
+      "where": "circuits-5 step 6 (pack F41, F42)",
+      "problem": "CFA Victoria (double adaptors lacking overload protection), NT WorkSafe (stringing one powerboard into another; regulator advice), and Fire and Rescue NSW (built-in safety switches/circuit breakers) all returned HTTP 403 (Cloudflare anti-bot challenge) and could not be opened. The only opened source (DFES WA, a fire service rather than an electrical regulator) confirms double-adaptor overload/fire risk, plugging high-wattage appliances into permanent power points, and powerboards with built-in safety switches or circuit breakers — leaving 'plugging one powerboard into another', 'Regulators advise', and 'overload protection' unverified by opened sources (and leaving safety claims single-sourced).",
+      "evidence": "https://www.dfes.wa.gov.au/hazard-information/fire-in-the-home/preventing",
+      "answer": "kept: source read in an earlier check"
+    },
+    {
+      "id": "C14",
+      "where": "circuits-5 question 4",
+      "problem": "Asks 'Why is a double adaptor a fire risk on a powerpoint?' with right answer 'It usually lacks overload protection', but no step in circuits-5 ever states that double adaptors usually lack overload protection (step 6 only says using a double adaptor raises the risk of overload and fire, and advises powerboards with overload protection).",
+      "evidence": "docs/station-rulebook.md: flag a question with an answer its lesson doesn't give; docs/lesson-rules.md: questions must be answerable from the lesson's steps.",
+      "answer": "fixed: the last step now says a double adaptor usually lacks overload protection, so the question can be answered from the lesson."
+    }
+  ]
+}
