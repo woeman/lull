@@ -1,0 +1,948 @@
+{
+  "station": "two-stroke-engines",
+  "wing": "engines",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "The whipper-snipper next door: one bang every turn, and how that differs from a car engine",
+      "idea": "A two-stroke engine delivers a power stroke on every single turn of the crankshaft—twice as often as a car's four-stroke engine—by packing intake and exhaust into just two piston movements.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"]
+    },
+    {
+      "n": 2,
+      "title": "Ports instead of valves: how the piston itself opens and closes the way in and out",
+      "idea": "Instead of separate valves and a camshaft, a small two-stroke engine uses the sliding piston to uncover wall ports and the sealed crankcase below it as a pump, at the cost of some unburnt fuel escaping.",
+      "facts": ["F9", "F10", "F11", "F12", "F13", "F14", "F15", "F16"]
+    },
+    {
+      "n": 3,
+      "title": "Oil in the fuel: why the two are mixed, and what the blue smoke is",
+      "idea": "Because a small two-stroke engine uses its crankcase to pump fuel and air rather than hold an oil sump, oil is mixed into the petrol—enabling any-angle use, but burning into blue smoke and adding serious exhaust hazards in enclosed spaces.",
+      "facts": ["F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24"]
+    },
+    {
+      "n": 4,
+      "title": "Light and powerful, loud and dirty: why chainsaws, dirt bikes and outboards used them, and what Australia's emission rules changed",
+      "idea": "Small two-strokes dominated handheld tools, dirt bikes and boat outboards for their lightness and simplicity, but their noise, smoke and unburnt fuel led Australia and other countries to impose strict emission limits.",
+      "facts": ["F25", "F26", "F27", "F28", "F29", "F30", "F31", "F32", "F33"]
+    },
+    {
+      "n": 5,
+      "title": "The giants: ship engines that are two-stroke diesels, and why they are among the most efficient engines made",
+      "idea": "Giant slow-speed two-stroke marine diesel engines avoid fuel short-circuiting and oil-in-fuel mixing altogether, using huge slow-turning cylinders, direct propeller drive and uniflow scavenging to turn over half their fuel energy into motion.",
+      "facts": ["F34", "F35", "F36", "F37", "F38", "F39", "F40", "F41", "F42"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Small two-stroke petrol engines are commonly used to power handheld tools such as chainsaws, rescue saws and whipper-snippers (line trimmers), as well as small boat outboard motors.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Advanced Internal Combustion Engine Research",
+          "publisher": "Sandia National Laboratories (US Department of Energy)",
+          "url": "https://www1.eere.energy.gov/hydrogenandfuelcells/pdfs/28890yy.pdf",
+          "words": "The typical 2-stroke application stresses power density over efficiency and emissions – chain saws, weed whackers, marine outboard motors."
+        },
+        {
+          "title": "Firefighting Equipment & Hand Tools (Drill Manual Chapter 5)",
+          "publisher": "City of San Diego Fire-Rescue Department",
+          "url": "https://www.sandiego.gov/sites/default/files/2025-03/fire-rescue-drill-manual-chapter-05.pdf",
+          "words": "Two-stroke engines power tools such as the chain saw and rescue saw."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "A two-stroke engine completes its full combustion cycle in two strokes of the piston—one upward and one downward—and a single revolution of the crankshaft, delivering a power stroke on every turn.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "0420 - E111 - Emergency Diesel Generators - Chapter 02: Introduction to Diesel Engines",
+          "publisher": "US Nuclear Regulatory Commission",
+          "url": "https://www.nrc.gov/docs/ML1122/ML11229A066.pdf",
+          "words": "provide one power event for each revolution (360 degrees) of the crankshaft, or two strokes of the piston."
+        },
+        {
+          "title": "A Study of the Effects of Fuel Injection Parameters on Two-Stroke Engine Performance and Emissions",
+          "publisher": "University of Wisconsin–Madison",
+          "url": "https://minds.wisc.edu/bitstreams/7b25fb8b-37a0-4b8e-be8b-650927394f76/download",
+          "words": "The two-stroke engine benefits from a power stroke for every crankshaft rotation, as opposed to one power stroke every two crankshaft rotations"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "By contrast, a standard car's four-stroke engine needs four piston strokes and two full crankshaft revolutions to produce one power stroke, so each cylinder fires half as often at the same engine speed.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "0420 - E111 - Emergency Diesel Generators - Chapter 02: Introduction to Diesel Engines",
+          "publisher": "US Nuclear Regulatory Commission",
+          "url": "https://www.nrc.gov/docs/ML1122/ML11229A066.pdf",
+          "words": "required four strokes of the piston or two revolutions of the crankshaft (720 degrees) to complete one power event."
+        },
+        {
+          "title": "Firefighting Equipment & Hand Tools (Drill Manual Chapter 5)",
+          "publisher": "City of San Diego Fire-Rescue Department",
+          "url": "https://www.sandiego.gov/sites/default/files/2025-03/fire-rescue-drill-manual-chapter-05.pdf",
+          "words": "It takes twice as many movements to create power with a four-stroke engine as compared to a two-stroke engine."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Because it fires on every crankshaft turn and avoids separate valve machinery, a two-stroke engine is lighter and produces more power for its size than a comparable four-stroke engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Firefighting Equipment & Hand Tools (Drill Manual Chapter 5)",
+          "publisher": "City of San Diego Fire-Rescue Department",
+          "url": "https://www.sandiego.gov/sites/default/files/2025-03/fire-rescue-drill-manual-chapter-05.pdf",
+          "words": "The advantage of a two-stroke engine is that it is lighter and more powerful than a comparable four-stroke engine."
+        },
+        {
+          "title": "Inputs into the Sea from Recreational Marine Vessels (Oil in the Sea III)",
+          "publisher": "National Research Council (National Academies Press)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK220692/",
+          "words": "These features make these engines powerful and lightweight and therefore very popular as outboard engines on small boats."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Even though a two-stroke fires twice as often per turn, real two-strokes do not deliver double the power of a same-sized four-stroke because clearing burnt gas is incomplete and part of the piston's stroke is lost while the cylinder ports are uncovered.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "0420 - E111 - Emergency Diesel Generators - Chapter 02: Introduction to Diesel Engines",
+          "publisher": "US Nuclear Regulatory Commission",
+          "url": "https://www.nrc.gov/docs/ML1122/ML11229A066.pdf",
+          "words": "incomplete scavenging and a reduced effective stroke length as the piston passes the intake ports of a 2-stroke cycle engine limits the power output"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Because a two-stroke engine skips dedicated intake and exhaust strokes, it must rely on a separate pumping action—such as the sealed crankcase in small tools or a blower or turbocharger in larger engines—to expel burnt gas and refill the cylinder.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Scavenging Characteristics of a Two-Stroke-Cycle Engine as Determined by Skip-Cycle Operation",
+          "publisher": "National Institute of Standards and Technology",
+          "url": "https://nvlpubs.nist.gov/nistpubs/jres/057/6/v57.n06.a02.pdf",
+          "words": "known as the scavenging pump, to expel the combustion products from the cylinder and to fill the cylinder with fresh charge."
+        },
+        {
+          "title": "0420 - E111 - Emergency Diesel Generators - Chapter 02: Introduction to Diesel Engines",
+          "publisher": "US Nuclear Regulatory Commission",
+          "url": "https://www.nrc.gov/docs/ML1122/ML11229A066.pdf",
+          "words": "mechanically driven blower and/or exhaust driven turbocharger to force the air into the cylinder for combustion and removal of the spent gases."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Unlike liquid-cooled car engines that circulate coolant through a radiator, small petrol-powered two-stroke tools are typically air-cooled using metal fins wrapped around the outside of the cylinder to shed heat.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Firefighting Equipment & Hand Tools (Drill Manual Chapter 5)",
+          "publisher": "City of San Diego Fire-Rescue Department",
+          "url": "https://www.sandiego.gov/sites/default/files/2025-03/fire-rescue-drill-manual-chapter-05.pdf",
+          "words": "Instead, the cylinder is surrounded by fins to dissipate heat."
+        },
+        {
+          "title": "Scavenging Characteristics of a Two-Stroke-Cycle Engine as Determined by Skip-Cycle Operation",
+          "publisher": "National Institute of Standards and Technology",
+          "url": "https://nvlpubs.nist.gov/nistpubs/jres/057/6/v57.n06.a02.pdf",
+          "words": "A small single-cylinder, air-cooled, crankcase-scavenged engine was used for the experimental investigation."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Despite their simplicity and high power-to-weight ratio, spark-ignition two-stroke engines have largely disappeared from passenger cars because carburetted two-strokes have poorer fuel economy and higher exhaust emissions than four-strokes.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "A Study of the Effects of Fuel Injection Parameters on Two-Stroke Engine Performance and Emissions",
+          "publisher": "University of Wisconsin–Madison",
+          "url": "https://minds.wisc.edu/bitstreams/7b25fb8b-37a0-4b8e-be8b-650927394f76/download",
+          "words": "Two-stroke cycle spark-ignition engines have largely fallen out of use in the automotive sector, despite their favorable power-to-weight ratio and mechanical simplicity"
+        },
+        {
+          "title": "Gasoline engine — Two-stroke cycle",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/gasoline-engine/Two-stroke-cycle",
+          "words": "Because of this loss, carburetor engines operating on the two-stroke cycle lack the fuel economy of four-stroke engines."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "A conventional small two-stroke engine does not need a camshaft or spring-loaded valves; instead, the sliding piston itself acts as the valve by covering and uncovering openings called ports cut into the cylinder wall.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Inputs into the Sea from Recreational Marine Vessels (Oil in the Sea III)",
+          "publisher": "National Research Council (National Academies Press)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK220692/",
+          "words": "There is no extra valve mechanism to operate, as the piston acts as the valve, opening and closing the necessary ports."
+        },
+        {
+          "title": "A Study of the Effects of Fuel Injection Parameters on Two-Stroke Engine Performance and Emissions",
+          "publisher": "University of Wisconsin–Madison",
+          "url": "https://minds.wisc.edu/bitstreams/7b25fb8b-37a0-4b8e-be8b-650927394f76/download",
+          "words": "This also means the two-stroke engine does not require the added complexity and weight of a valve system, unlike it's four-stroke counterparts."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "As the piston moves upward on its compression stroke, it seals the cylinder ports and compresses the charge above it while creating a partial vacuum in the crankcase below that draws in fresh air and fuel for the next cycle.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Inputs into the Sea from Recreational Marine Vessels (Oil in the Sea III)",
+          "publisher": "National Research Council (National Academies Press)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK220692/",
+          "words": "At the same time, the motion of the piston causes a vacuum in the crankcase and air is drawn into the engine"
+        },
+        {
+          "title": "Gasoline engine — Two-stroke cycle",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/gasoline-engine/Two-stroke-cycle",
+          "words": "A spring-loaded inlet valve admits air into the crankcase on the upward, or compression, stroke of the piston."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "When the spark ignites the compressed mixture and forces the piston downward on its power stroke, the underside of the piston pressurises the fresh charge trapped inside the sealed crankcase.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Gasoline engine — Two-stroke cycle",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/gasoline-engine/Two-stroke-cycle",
+          "words": "Air trapped in the crankcase is compressed by the descent of the piston on its power stroke."
+        },
+        {
+          "title": "Scavenging Characteristics of a Two-Stroke-Cycle Engine as Determined by Skip-Cycle Operation",
+          "publisher": "National Institute of Standards and Technology",
+          "url": "https://nvlpubs.nist.gov/nistpubs/jres/057/6/v57.n06.a02.pdf",
+          "words": "In the crankcase-scavenged engine, the cylinder-crankcase-piston combination serves as the scavenging pump."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Near the bottom of the power stroke, the descending piston uncovers the exhaust port first so hot burnt gas begins escaping, and slightly lower down uncovers the transfer port so the pressurised fresh mixture rushes up from the crankcase.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Gasoline engine — Two-stroke cycle",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/gasoline-engine/Two-stroke-cycle",
+          "words": "The piston thus uncovers the exhaust ports near the end of the power stroke, and slightly later it uncovers the inlet, or transfer, port"
+        },
+        {
+          "title": "Inputs into the Sea from Recreational Marine Vessels (Oil in the Sea III)",
+          "publisher": "National Research Council (National Academies Press)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK220692/",
+          "words": "As the piston moves farther down, the transfer port is opened and the fresh charge enters the cylinder."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "This simultaneous clearing of exhaust and refilling with fresh charge is called scavenging; small two-strokes commonly use loop scavenging, which guides incoming mixture upward to push the remaining burnt gas out the opposite exhaust port.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Gasoline engine — Two-stroke cycle",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/gasoline-engine/Two-stroke-cycle",
+          "words": "This loading process, called loop scavenging, is the simplest known method of replacing the exhaust products with a fresh mixture"
+        },
+        {
+          "title": "Scavenging Characteristics of a Two-Stroke-Cycle Engine as Determined by Skip-Cycle Operation",
+          "publisher": "National Institute of Standards and Technology",
+          "url": "https://nvlpubs.nist.gov/nistpubs/jres/057/6/v57.n06.a02.pdf",
+          "words": "replace completely the combustion products in the engine cylinder with fresh charge delivered through the inlet ports"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Because both the transfer port and the exhaust port are open at the same time during scavenging, some fresh fuel-air mixture can flow straight out of the exhaust port without burning—a loss called short-circuiting.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "A Study of the Effects of Fuel Injection Parameters on Two-Stroke Engine Performance and Emissions",
+          "publisher": "University of Wisconsin–Madison",
+          "url": "https://minds.wisc.edu/bitstreams/7b25fb8b-37a0-4b8e-be8b-650927394f76/download",
+          "words": "This occurs when some amount of intake air and fuel flows directly out the exhaust port during the scavenging process."
+        },
+        {
+          "title": "Advanced Internal Combustion Engine Research",
+          "publisher": "Sandia National Laboratories (US Department of Energy)",
+          "url": "https://www1.eere.energy.gov/hydrogenandfuelcells/pdfs/28890yy.pdf",
+          "words": "short-circuiting of the inlet fuel/air mixture directly to the exhaust port."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "In conventional carburetted two-stroke engines, roughly 25 to 30 per cent of the petrol can leave the cylinder unburnt straight through the exhaust port during scavenging.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Projects: Small Engines Emissions",
+          "publisher": "Michigan State University (Energy and Automotive Research Laboratories)",
+          "url": "https://www.egr.msu.edu/ares/projects_small_engines_emissions.htm",
+          "words": "In conventional two-stroke engine designs, which optimize power at low cost (such as the Lawnboy D410), roughly 25% of the fuel is exhausted"
+        },
+        {
+          "title": "Gasoline-Related Compounds in Lakes Mead and Mohave, Nevada, 2004–06 (SIR 2007–5144)",
+          "publisher": "US Geological Survey",
+          "url": "https://pubs.usgs.gov/sir/2007/5144/section5.html",
+          "words": "Certain marine engines (carbureted two-stroke) are especially dirty and can release as much as 30 percent of their fuel unburned out the exhaust"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Electronic direct fuel injection largely eliminates fuel short-circuiting by scavenging the cylinder with air alone and injecting petrol directly into the cylinder after, or nearly after, the exhaust port closes.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Inputs into the Sea from Recreational Marine Vessels (Oil in the Sea III)",
+          "publisher": "National Research Council (National Academies Press)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK220692/",
+          "words": "While there are various techniques used in DI, they all inject the fuel directly to the cylinder after or nearly after the exhaust ports close."
+        },
+        {
+          "title": "A Study of the Effects of Fuel Injection Parameters on Two-Stroke Engine Performance and Emissions",
+          "publisher": "University of Wisconsin–Madison",
+          "url": "https://minds.wisc.edu/bitstreams/7b25fb8b-37a0-4b8e-be8b-650927394f76/download",
+          "words": "With the advent of electronic direct-injection systems suitable for use in gasoline direct-injection (GDI) engines, short-circuiting of fuel can be largely eliminated."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "A conventional small two-stroke engine has no separate oil reservoir, pump or oil circulation system because the crankcase is used to pump the incoming fuel-air charge, so oil is mixed into the petrol to lubricate moving parts on its way through.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Inputs into the Sea from Recreational Marine Vessels (Oil in the Sea III)",
+          "publisher": "National Research Council (National Academies Press)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK220692/",
+          "words": "There is no pump or oil circulation system in a two-stroke engine, so oil is added to the gasoline to lubricate the moving parts"
+        },
+        {
+          "title": "Firefighting Equipment & Hand Tools (Drill Manual Chapter 5)",
+          "publisher": "City of San Diego Fire-Rescue Department",
+          "url": "https://www.sandiego.gov/sites/default/files/2025-03/fire-rescue-drill-manual-chapter-05.pdf",
+          "words": "In two stroke engines, the oil is mixed with the fuel in advance therefore eliminating the need for an additional oil reservoir."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Because lubrication arrives in the pre-mixed fuel rather than relying on gravity in a bottom oil sump, small two-stroke tools such as chainsaws can operate tilted or at any angle, whereas standard small four-stroke engines must stay on a flat surface.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Firefighting Equipment & Hand Tools (Drill Manual Chapter 5)",
+          "publisher": "City of San Diego Fire-Rescue Department",
+          "url": "https://www.sandiego.gov/sites/default/files/2025-03/fire-rescue-drill-manual-chapter-05.pdf",
+          "words": "Two-stroke engines can work at any angle and orientation to the ground due to the pre-mixed fuel and oil."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Small two-stroke engines tend to wear faster and be less durable than comparable four-stroke engines, which keep a dedicated recirculating oil supply.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Firefighting Equipment & Hand Tools (Drill Manual Chapter 5)",
+          "publisher": "City of San Diego Fire-Rescue Department",
+          "url": "https://www.sandiego.gov/sites/default/files/2025-03/fire-rescue-drill-manual-chapter-05.pdf",
+          "words": "The disadvantages of a two-stroke engine are it is louder, wears faster, and is less fuel efficient than a four-stroke engine."
+        },
+        {
+          "title": "Frequently Asked Questions: Emission Standards for Off-Highway Motorcycles (EPA420-F-01-025)",
+          "publisher": "US Environmental Protection Agency",
+          "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10010MP.txt",
+          "words": "Four-stroke engines are also more durable, so major repairs are less frequent."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "Blue smoke in engine exhaust is the visible sign of lubricating oil burning inside the combustion chamber, releasing extra unburnt hydrocarbons into the air.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "RideShare Program: Air Pollution Reduction Tips",
+          "publisher": "Brookhaven National Laboratory (US Department of Energy)",
+          "url": "https://www.bnl.gov/rideshare/reduction.php",
+          "words": "Blue smoke means the engine is burning oil and excess hydrocarbons are being released."
+        },
+        {
+          "title": "Transportation & Air Quality",
+          "publisher": "Massachusetts Department of Environmental Protection",
+          "url": "https://www.mass.gov/guides/transportation-air-quality",
+          "words": "Blue smoke means your engine is burning oil."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Burning mixed oil alongside unburnt fuel makes small two-stroke engines a major source of fine particulate matter and volatile organic compounds, accounting for the vast majority of fine particle emissions from petrol lawn and garden equipment in US EPA assessments.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "National Emissions from Lawn and Garden Equipment",
+          "publisher": "US Environmental Protection Agency",
+          "url": "https://www.epa.gov/sites/default/files/2015-09/documents/banks.pdf",
+          "words": "Two-stroke engines were responsible for the vast majority of fine PM from GLME."
+        },
+        {
+          "title": "State of the Environment South Australia 2018: Pollution sources",
+          "publisher": "Environment Protection Authority South Australia",
+          "url": "https://www.epa.sa.gov.au/soe-2018/air-quality/pollution-sources",
+          "words": "High emissions of fine particles and associated organic compounds, especially from two-stroke engines"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "In direct-injection two-stroke outboard engines, lubricating oil is delivered straight into the crankcase rather than being pre-mixed into the petrol.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Inputs into the Sea from Recreational Marine Vessels (Oil in the Sea III)",
+          "publisher": "National Research Council (National Academies Press)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK220692/",
+          "words": "In DI two-strokes, oil is introduced directly to the crankcase to lubricate the moving parts and not mixed with the fuel."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Small petrol utility engines built for output power, low cost and durability were historically designed to run fuel-rich—supplying extra petrol beyond what the available air can burn completely.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Projects: Small Engines Emissions",
+          "publisher": "Michigan State University (Energy and Automotive Research Laboratories)",
+          "url": "https://www.egr.msu.edu/ares/projects_small_engines_emissions.htm",
+          "words": "motivated predominantly by output power, cost, and durability, and the optimal design solutions invariably favored operation with fuel-rich combustion."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Safety warning: running a petrol engine such as a whipper-snipper, chainsaw or generator inside a shed, garage or other enclosed or poorly ventilated space can cause rapid carbon monoxide poisoning or death, because incomplete fuel burning produces a colourless, odourless, tasteless gas that builds up quickly and stops blood carrying oxygen; never run petrol-powered equipment indoors or in poorly ventilated areas, and if exposure is suspected, move affected people straight to fresh air and seek urgent medical help.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Carbon monoxide exposure (Safety alert, 29 October 2026)",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/safety-alerts/safety-alerts/carbon-monoxide-exposure",
+          "words": "Carbon monoxide (CO) is a colourless, odourless and tasteless gas produced by the incomplete combustion of fuels, such as petrol, diesel, gas, wood, and coal."
+        },
+        {
+          "title": "Carbon monoxide poisoning",
+          "publisher": "Sydney Children's Hospitals Network (NSW Health)",
+          "url": "https://www.schn.health.nsw.gov.au/kids-health-hub/safety-and-injury-prevention/home/carbon-monoxide-poisoning",
+          "words": "Carbon monoxide can build up in enclosed spaces like homes, garages, and sheds and can cause poisoning or death very quickly."
+        },
+        {
+          "title": "NIOSH Alert: Preventing Carbon Monoxide Poisoning from Small Gasoline-Powered Engines and Tools (Pub. 96-118)",
+          "publisher": "Centers for Disease Control and Prevention (NIOSH)",
+          "url": "https://www.cdc.gov/niosh/publications/numbered/96-118.html",
+          "words": "provides a warning not to use equipment and tools which are powered by gasoline engines inside buildings or spaces which are partially enclosed"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "Chainsaws have long favoured two-stroke engines because their high operating speed and power-to-weight ratio are difficult for heavier four-stroke engines to match in a handheld tool.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Projects: Small Engines Emissions",
+          "publisher": "Michigan State University (Energy and Automotive Research Laboratories)",
+          "url": "https://www.egr.msu.edu/ares/projects_small_engines_emissions.htm",
+          "words": "In specialized applications such as chainsaws, where the high rpm and power to weight ratio of two strokes cannot be matched by other engines"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Two-stroke outboards became popular on small boats because they are light and powerful, but unburnt petrol and fuel additives from carburetted two-stroke exhausts can discharge straight into lakes, rivers and coastal waters.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Inputs into the Sea from Recreational Marine Vessels (Oil in the Sea III)",
+          "publisher": "National Research Council (National Academies Press)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK220692/",
+          "words": "Fuel and fuel additives that are not combusted can enter the surface water directly with the exhaust gasses through the exhaust port."
+        },
+        {
+          "title": "Gasoline-Related Compounds in Lakes Mead and Mohave, Nevada, 2004–06 (SIR 2007–5144)",
+          "publisher": "US Geological Survey",
+          "url": "https://pubs.usgs.gov/sir/2007/5144/section5.html",
+          "words": "The naphthalene compounds are most likely from unburned fuel, either exhausted into the lakes by carbureted two-stroke engines or spilled directly into the lakes."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Two-stroke motorcycles generally emit considerably higher hydrocarbons than four-stroke motorcycles, and exhaust emission standards have phased two-strokes out of most road motorcycles and pushed many off-road dirt bikes toward four-stroke engines or cleaner fuel injection.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Motorcycle emissions and fuel consumption in urban and rural driving conditions (Sci Total Environ 2003)",
+          "publisher": "National Sun Yat-Sen University (via PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12873404/",
+          "words": "Two-stroke motorcycles generally have considerably higher HC emissions and quite lower NO(x) emissions than those of four-stroke motorcycles."
+        },
+        {
+          "title": "Frequently Asked Questions: Emission Standards for Off-Highway Motorcycles (EPA420-F-01-025)",
+          "publisher": "US Environmental Protection Agency",
+          "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10010MP.txt",
+          "words": "we anticipate many manufacturers will choose to meet them by using four-stroke engines instead of two-stroke engines."
+        },
+        {
+          "title": "Control of Emissions From Highway Motorcycles (69 FR 2398, 15 January 2004)",
+          "publisher": "US Environmental Protection Agency (Federal Register)",
+          "url": "https://www.federalregister.gov/documents/2004/01/15/04-6/control-of-emissions-from-highway-motorcycles",
+          "words": "resulted in the phase-out of two-stroke engines for highway motorcycles"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Small two-stroke tools and older two-stroke boat motors are typically louder than comparable four-stroke engines, contributing to neighbourhood and waterway noise complaints.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Report a problem – Noise nuisance",
+          "publisher": "City of Gold Coast",
+          "url": "https://www.goldcoast.qld.gov.au/Services/Report-pay-apply/Report-a-problem/Report-a-problem-Noise-nuisance",
+          "words": "Older two-stroke motors may create more noise than the four-stroke motors."
+        },
+        {
+          "title": "Gasoline engine — Two-stroke cycle",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/gasoline-engine/Two-stroke-cycle",
+          "words": "Many two-stroke machines are notorious for the noise, carbon emissions, and other forms of air pollution they generate"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Safety warning: loud petrol-powered tools such as chainsaws can exceed Australia's workplace noise limit of 85 dB(A) averaged over eight hours, damaging inner-ear nerve cells and causing permanent hearing loss that cannot be repaired; limit time spent in loud noise and wear properly fitted earmuffs or earplugs for the full period of use.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Manual tasks and noise",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/workplace-hazards/agriculture/manual-tasks-and-noise",
+          "words": "Under the regulation, noise is excessive where it exceeds the exposure standard of 85 dB(A), over an average of an eight hour period"
+        },
+        {
+          "title": "Noise: Safety basics",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/noise-safety-basics",
+          "words": "Repeated exposure to loud noise over time may cause permanent hearing loss."
+        },
+        {
+          "title": "Firefighting Equipment & Hand Tools (Drill Manual Chapter 5)",
+          "publisher": "City of San Diego Fire-Rescue Department",
+          "url": "https://www.sandiego.gov/sites/default/files/2025-03/fire-rescue-drill-manual-chapter-05.pdf",
+          "words": "they generate heat and noise. Gloves and ear protection should be worn when operating these tools."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Under Australia's Product Emissions Standards, national emission limits cover new non-road spark-ignition engines up to 19 kilowatts—including whipper-snippers, chainsaws, leaf blowers and push mowers—and new spark-ignition marine propulsion engines such as outboards and personal watercraft of any power capacity.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Buying outdoor power equipment and marine engines (updated 28 July 2026)",
+          "publisher": "National Environment Protection Agency (Australian Government)",
+          "url": "https://www.nationalepa.gov.au/protection/emissions-standards/consumers",
+          "words": "new, complete non-road spark-ignition engines with maximum engine power of 19 kilowatts or less"
+        },
+        {
+          "title": "Product Emissions Standards: Guide for Customs Brokers (March 2020)",
+          "publisher": "Department of Agriculture, Water and the Environment (Australian Government)",
+          "url": "https://www.agriculture.gov.au/sites/default/files/documents/pes-guide-customs-brokers.pdf",
+          "words": "new, complete, non-road spark ignition engines with a maximum engine power at or below 19 kilowatts, or 25.5 horsepower"
+        },
+        {
+          "title": "Product emissions standards: information for retailers (updated 17 May 2023)",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water (Australian Government)",
+          "url": "https://www.dcceew.gov.au/environment/protection/publications/pes-information-for-retailers",
+          "words": "new non-road spark-ignition engines used to propel marine vessels."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "From 1 July 2018, all covered new outdoor power equipment and marine engines imported into or manufactured in Australia had to be certified to the Product Emissions Standards and correctly labelled.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Product emissions standards: information for retailers (updated 17 May 2023)",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water (Australian Government)",
+          "url": "https://www.dcceew.gov.au/environment/protection/publications/pes-information-for-retailers",
+          "words": "From 1 July 2018, products imported or domestically manufactured in Australia must be certified to the emission standards and correctly labelled."
+        },
+        {
+          "title": "Product Emissions Standards: Guide for Customs Brokers (March 2020)",
+          "publisher": "Department of Agriculture, Water and the Environment (Australian Government)",
+          "url": "https://www.agriculture.gov.au/sites/default/files/documents/pes-guide-customs-brokers.pdf",
+          "words": "emissions-controlled products imported into Australia (from 1 July 2018) or supplied (from 1 July 2020) to the Australian market carry either Australian certification"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "From 1 July 2020, Australia's Product Emissions Standards expanded to require that all covered new outdoor power equipment and marine engines supplied for sale in Australia meet the certification and labelling rules.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Product emissions standards: information for retailers (updated 17 May 2023)",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water (Australian Government)",
+          "url": "https://www.dcceew.gov.au/environment/protection/publications/pes-information-for-retailers",
+          "words": "From 1 July 2020, products being supplied in Australia must be certified to the emission standards and correctly labelled."
+        },
+        {
+          "title": "Product Emissions Standards: Guide for Customs Brokers (March 2020)",
+          "publisher": "Department of Agriculture, Water and the Environment (Australian Government)",
+          "url": "https://www.agriculture.gov.au/sites/default/files/documents/pes-guide-customs-brokers.pdf",
+          "words": "emissions-controlled products imported into Australia (from 1 July 2018) or supplied (from 1 July 2020) to the Australian market carry either Australian certification"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Australia's emission standards were expected to reduce the availability of older, dirtier two-stroke small engines so only certified low-emitting new equipment can be sold or imported (including online from overseas), while exempting engines people already own and second-hand equipment.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Reducing Emissions from Small Engines (12 May 2016)",
+          "publisher": "The Office of Impact Analysis (Australian Government)",
+          "url": "https://oia.pmc.gov.au/published-impact-analyses-and-reports/reducing-emissions-small-engines",
+          "words": "The standards are expected to impact on the availability of two stroke motors for small equipment"
+        },
+        {
+          "title": "Product emissions standards: information for retailers (updated 17 May 2023)",
+          "publisher": "Department of Climate Change, Energy, the Environment and Water (Australian Government)",
+          "url": "https://www.dcceew.gov.au/environment/protection/publications/pes-information-for-retailers",
+          "words": "The emissions standards do not apply to engines and equipment that people already own or to second-hand engines."
+        },
+        {
+          "title": "Buying outdoor power equipment and marine engines (updated 28 July 2026)",
+          "publisher": "National Environment Protection Agency (Australian Government)",
+          "url": "https://www.nationalepa.gov.au/protection/emissions-standards/consumers",
+          "words": "If you are buying online from an overseas retailer or supplier, you are importing an ECP into Australia."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Most large ocean-going merchant vessels—such as container ships, bulk carriers and tankers—are driven by giant low-speed, turbocharged, crosshead two-stroke marine diesel engines.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Development of the Modern Low-Speed Two-Stroke Marine Diesel Engine (CIMAC Congress 2016, Paper 120)",
+          "publisher": "Winterthur Gas & Diesel (WinGD)",
+          "url": "https://wingd.com/media/33lh1dhx/cimac2016_120_kyrtatos_paper_thedevelopmentofthemodern2strokemarinedieselengine.pdf",
+          "words": "predominantly a low-speed, two-stroke, crosshead-type, reversible, uniflow-scavenged, turbocharged, electronic engine."
+        },
+        {
+          "title": "The future ship: low-carbon propulsion and energy conversion (IMechE editorial, 2023)",
+          "publisher": "Pacific Northwest National Laboratory",
+          "url": "https://fathoms.pnnl.gov/sites/default/files/publications/2023_the-future-ship__juk2d.pdf",
+          "words": "The low-speed, two-stroke, crosshead main propulsion engines used in large, ocean-going cargo vessels are among the world's most efficient energy conversion devices."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "The real Danish container ship MV Emma Maersk is powered by a single 14-cylinder Wärtsilä RT-flex96C two-stroke diesel engine standing 13.5 metres tall and producing more than 80,000 kilowatts.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Largest marine engine",
+          "publisher": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/largest-marine-engine",
+          "words": "it has a length of 27 metres (88 ft 7 in), is 13.5 metres (44 ft 4 in) high and weighs over 2,300 tonnes."
+        },
+        {
+          "title": "Most powerful common-rail engine successfully tested (16 June 2004)",
+          "publisher": "Wärtsilä Corporation",
+          "url": "https://www.wartsila.com/media/news/16-06-2004-most-powerful-common-rail-engine-successfully-tested",
+          "words": "the RT-flex96C, was extended to 80,080 kW (108,920 bhp) by the addition of a 14-cylinder model"
+        },
+        {
+          "title": "Encyclopedia of Marine and Energy Technology: Container Ships",
+          "publisher": "Wärtsilä Corporation",
+          "url": "https://www.wartsila.com/encyclopedia/term/container-ships",
+          "words": "80,000kW, single–engine installation in EMMA MAERSK."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Unlike small petrol two-strokes, a large two-stroke marine diesel does not send a mixture of air, fuel and oil through its crankcase; its crankshaft bearings have a separate lubricating system and diesel fuel is injected directly into hot compressed air in the cylinder.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "3D Parameterized FEM Modelling of a Piston Ring in a Marine Diesel Engine (Master's Thesis 2010:06)",
+          "publisher": "Umeå University",
+          "url": "https://www.diva-portal.org/smash/get/diva2:376622/FULLTEXT01.pdf",
+          "words": "the diesel engine does not use a mixture of air, fuel and oil which transfers through the crankcase before ignition."
+        },
+        {
+          "title": "0420 - E111 - Emergency Diesel Generators - Chapter 02: Introduction to Diesel Engines",
+          "publisher": "US Nuclear Regulatory Commission",
+          "url": "https://www.nrc.gov/docs/ML1122/ML11229A066.pdf",
+          "words": "as the piston approaches the top of its stroke, fuel is injected into the heated air charge."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Giant two-stroke marine diesels use uniflow scavenging: pressurised pure air from a turbocharger enters through ports around the bottom of the cylinder and sweeps exhaust straight upward out of an exhaust valve in the cylinder head, improving cylinder charging and cutting emissions.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Multi-Criteria Decision-Making Algorithm Selection and Adaptation for Performance Improvement of Two Stroke Marine Diesel Engines (J. Mar. Sci. Eng. 2025, 13(10), 1916)",
+          "publisher": "MDPI (University of Miskolc)",
+          "url": "https://www.mdpi.com/2077-1312/13/10/1916",
+          "words": "offers improved gas exchange efficiency and controllability compared to other methods (e.g., loop scavenging), leading to better cylinder charging and lower emissions."
+        },
+        {
+          "title": "0420 - E111 - Emergency Diesel Generators - Chapter 02: Introduction to Diesel Engines",
+          "publisher": "US Nuclear Regulatory Commission",
+          "url": "https://www.nrc.gov/docs/ML1122/ML11229A066.pdf",
+          "words": "opens the intake ports allowing the intake air, under pressure from the blower, to enter the cylinder, scavenging (removing) the remaining spent or burned gases."
+        },
+        {
+          "title": "The Development of the Modern Low-Speed Two-Stroke Marine Diesel Engine (CIMAC Congress 2016, Paper 120)",
+          "publisher": "Winterthur Gas & Diesel (WinGD)",
+          "url": "https://wingd.com/media/33lh1dhx/cimac2016_120_kyrtatos_paper_thedevelopmentofthemodern2strokemarinedieselengine.pdf",
+          "words": "Since the long two-stroke engine needs to be force-scavenged, the two-stroke marine Diesel engine is invariably also turbocharged."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Low-speed marine two-stroke diesels run slowly enough to match the most efficient speed of a massive ship propeller, so the engine connects directly to the propeller shaft without a reduction gearbox.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Ship Propulsion",
+          "publisher": "IEEE Technology Navigator",
+          "url": "https://technav.ieee.org/topic/ship-propulsion/",
+          "words": "In direct-drive two-stroke diesel installations, the engine speed is low enough that a gearbox can be omitted entirely"
+        },
+        {
+          "title": "The Development of the Modern Low-Speed Two-Stroke Marine Diesel Engine (CIMAC Congress 2016, Paper 120)",
+          "publisher": "Winterthur Gas & Diesel (WinGD)",
+          "url": "https://wingd.com/media/33lh1dhx/cimac2016_120_kyrtatos_paper_thedevelopmentofthemodern2strokemarinedieselengine.pdf",
+          "words": "the engine is directly connected to the propeller without a gearbox."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Running at very low speeds—typically around 85 to 105 revolutions per minute—gives large marine two-stroke diesels far more real time per cycle for fuel and air to mix and burn cleanly than a fast-spinning car engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The future ship: low-carbon propulsion and energy conversion (IMechE editorial, 2023)",
+          "publisher": "Pacific Northwest National Laboratory",
+          "url": "https://fathoms.pnnl.gov/sites/default/files/publications/2023_the-future-ship__juk2d.pdf",
+          "words": "Therefore, a substantially longer wall-clock time is available for fuel mixing and combustion with the large, 2-stroke engines."
+        },
+        {
+          "title": "Multi-Criteria Decision-Making Algorithm Selection and Adaptation for Performance Improvement of Two Stroke Marine Diesel Engines (J. Mar. Sci. Eng. 2025, 13(10), 1916)",
+          "publisher": "MDPI (University of Miskolc)",
+          "url": "https://www.mdpi.com/2077-1312/13/10/1916",
+          "words": "The integration of electronically controlled, common-rail fuel injection and low-speed operation (85–105 RPM) provides a stable and extended time window for combustion"
+        },
+        {
+          "title": "Most powerful common-rail engine successfully tested (16 June 2004)",
+          "publisher": "Wärtsilä Corporation",
+          "url": "https://www.wartsila.com/media/news/16-06-2004-most-powerful-common-rail-engine-successfully-tested",
+          "words": "With a maximum continuous power output of 68,640 kW (93,360 bhp) at 102 rpm"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "The sheer physical scale of giant marine cylinders also boosts efficiency because a larger combustion chamber has a lower surface-to-volume ratio, reducing the share of heat lost through the cylinder walls.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Development of the Modern Low-Speed Two-Stroke Marine Diesel Engine (CIMAC Congress 2016, Paper 120)",
+          "publisher": "Winterthur Gas & Diesel (WinGD)",
+          "url": "https://wingd.com/media/33lh1dhx/cimac2016_120_kyrtatos_paper_thedevelopmentofthemodern2strokemarinedieselengine.pdf",
+          "words": "Large size means that the lower surface-to-volume ratios in the combustion chamber will result in lower heat transfer losses."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Modern low-speed two-stroke marine diesel engines exceed 50 per cent thermal efficiency—reaching around 50 to 55 per cent—making them among the world's most efficient heat engines.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The future ship: low-carbon propulsion and energy conversion (IMechE editorial, 2023)",
+          "publisher": "Pacific Northwest National Laboratory",
+          "url": "https://fathoms.pnnl.gov/sites/default/files/publications/2023_the-future-ship__juk2d.pdf",
+          "words": "Modern, IMO Tier II and III, NOx-compliant diesel and dual-fuel configuration engines achieve thermal efficiencies of 50–55%."
+        },
+        {
+          "title": "Multi-Criteria Decision-Making Algorithm Selection and Adaptation for Performance Improvement of Two Stroke Marine Diesel Engines (J. Mar. Sci. Eng. 2025, 13(10), 1916)",
+          "publisher": "MDPI (University of Miskolc)",
+          "url": "https://www.mdpi.com/2077-1312/13/10/1916",
+          "words": "High thermal efficiency: Exceeding 50% at optimal load, which is crucial for reducing fuel consumption and operational costs."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Because burning high-sulphur ship fuel releases harmful sulphur oxides, international maritime rules from 2020 cap marine fuel sulphur at 0.50 per cent by mass globally (and 0.10 per cent in Emission Control Areas) unless approved exhaust scrubbers are used, and modern two-stroke marine engines can also run in dual-fuel mode on cleaner fuels such as liquefied natural gas.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Global low sulphur fuel requirements (updated 1 August 2025)",
+          "publisher": "Australian Maritime Safety Authority",
+          "url": "https://www.amsa.gov.au/marine-environment/air-pollution-low-sulphur-fuel-requirements/global-low-sulphur-fuel-requirements",
+          "words": "from 1 January 2020 all ships and vessels must use fuel containing no more than 0.50 per cent m/m sulphur."
+        },
+        {
+          "title": "The future ship: low-carbon propulsion and energy conversion (IMechE editorial, 2023)",
+          "publisher": "Pacific Northwest National Laboratory",
+          "url": "https://fathoms.pnnl.gov/sites/default/files/publications/2023_the-future-ship__juk2d.pdf",
+          "words": "the latest standard of 0.5% in international waters (implemented in 2020) and the maximum limit of 0.1% in emission control areas."
+        },
+        {
+          "title": "Multi-Criteria Decision-Making Algorithm Selection and Adaptation for Performance Improvement of Two Stroke Marine Diesel Engines (J. Mar. Sci. Eng. 2025, 13(10), 1916)",
+          "publisher": "MDPI (University of Miskolc)",
+          "url": "https://www.mdpi.com/2077-1312/13/10/1916",
+          "words": "Compatibility with a wide range of fuels, including Heavy Fuel Oil (HFO), Marine Diesel Oil (MDO), and Liquefied Natural Gas (LNG)"
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Fuel-oil mixing ratios (such as 50:1 or 25:1), carburettor tuning instructions, spark plug cleaning/gapping and DIY repair steps: excluded intentionally per the station safety and scope rules.",
+    "Four-stroke Otto cycle details, catalytic converter chemistry, haemoglobin carbon monoxide binding and general petrol combustion equations: excluded to avoid repeating wings/engines/petrol-engines/pack.json.",
+    "Exact comparative pollution multipliers from single sources — EPA South Australia's 2018 figure that some small two-strokes emit 40 times the particles and VOCs of a typical car, US EPA's 2015 figure that close to 90% of fine PM from petrol lawn/garden equipment comes from two-strokes, and the National Research Council's 2003 figure of 80% lower hydrocarbons from direct-injection two-stroke outboards: left out because a second independent opened source with the same specific percentage or multiplier was not confirmed.",
+    "Historical invention dates for the original two-stroke cycle (1878) and crankcase-scavenged variant (1891) from Encyclopaedia Britannica, and the exact enactment date (11 September 2017) of Australia's Product Emissions Standards Act 2017 from EPA South Australia: left out because each exact date was confirmed in only one opened source.",
+    "Wärtsilä RT-flex96C exact length (27 metres) and mass (over 2,300 tonnes) for the 14-cylinder version, and waste-heat recovery potential of up to 10% of main engine fuel energy (PNNL 2023): left out as standalone numerical facts because only one opened source confirmed each exact figure.",
+    "Use of methanol and ammonia in modern Everllence (formerly MAN B&W) two-stroke marine engines: left out because the MAN Energy Solutions PDF URL redirected to the rebranded Everllence website rather than serving the original document directly."
+  ]
+}
