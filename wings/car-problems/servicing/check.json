@@ -1,0 +1,100 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "claude_read": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F5": "ok",
+    "F6": "ok",
+    "F7": "ok",
+    "F8": "ok",
+    "F9": "ok",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F14": "ok",
+    "F15": "ok",
+    "F16": "ok",
+    "F17": "ok",
+    "F18": "ok",
+    "F19": "ok",
+    "F20": "ok",
+    "F21": "ok",
+    "F22": "ok",
+    "F23": "ok",
+    "F24": "ok",
+    "F25": "ok",
+    "F26": "ok",
+    "F27": "ok",
+    "F28": "ok",
+    "F29": "ok",
+    "F32": "wrong",
+    "F33": "wrong",
+    "F34": "ok",
+    "F35": "ok",
+    "F36": "ok",
+    "F37": "ok",
+    "F38": "ok",
+    "F39": "ok",
+    "F40": "ok",
+    "F41": "ok",
+    "F42": "ok",
+    "F43": "ok",
+    "F44": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "servicing-1 step 3",
+      "problem": "Step 3 says a car that sits unused can still fall due on time. F3 and the opened NRMA page say a scheduled service is set by a time interval or by kilometres, whichever comes first. They do not say an unused car still falls due. That sentence is an extra inference.",
+      "evidence": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-servicing-guide",
+      "answer": "fixed: Step 3 no longer says an unused car still falls due. It now says the service is due when the time interval or the kilometre limit is reached, whichever comes first."
+    },
+    {
+      "id": "C2",
+      "where": "servicing-2 step 5, step 6 and question 3",
+      "problem": "Step 5 warns about a hot radiator cap: the cooling system stays pressurised, can grow hotter after shutdown, and boiling coolant and steam can erupt and burn you, so leave the cap closed. F15 and the opened NRMA page also say never remove the coolant reservoir cap while the engine is hot. The step never mentions the reservoir cap. Step 6 puts two ideas in one step. It gives the jack warning, then says take used oil to a collection point. F17 and the opened DCCEEW and Cabonne pages say one litre of oil can contaminate up to one million litres of water. The step drops that reason. Question 3 asks why the radiator cap must stay closed and does not ask about the reservoir cap.",
+      "evidence": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant ; https://www.resources.nsw.gov.au/sites/default/files/documents/safety-alert-06-03-radiator-scald.pdf ; https://www.dcceew.gov.au/sites/default/files/documents/fs-used-motor-oil.pdf ; https://www.cabonne.nsw.gov.au/Services/Waste-and-Recycling/Used-Oil-Collection ; https://www.productsafety.gov.au/consumers/drive-and-ride-safely/vehicle-jacks-guide",
+      "answer": "fixed: Step 4 now says not to open the radiator cap or the coolant reservoir cap on a hot engine. The jack warning and the used-oil warning are now separate steps, and the oil step says one litre can contaminate up to one million litres of water."
+    },
+    {
+      "id": "C3",
+      "where": "servicing-3 step 4, step 5, step 6 and question 4",
+      "problem": "Step 4 says boiling brake fluid is dangerous, moisture lowers the boiling point, then Do not drive. Have it towed to a mechanic. F21 and F22 say moisture lowers the boiling point and boiling can cause sudden brake failure, and RACQ says the fluid must be changed at regular intervals. Those facts do not say to stop driving or arrange a tow. Step 5 says petrol engines use spark plugs to light squeezed fuel. Squeezed fuel is clumsy; the RAA page says the piston compresses the fuel and the spark plug ignites the petrol. Step 6 calls pistons the sliding plugs, which a newcomer will not follow, and says a snapped belt can wreck the engine. F25 and the RAA page say the valves can collide with the pistons. Question 4's right answer is Valves can hit the pistons, which the step never says. F25 also says some engines use a timing chain instead of a belt. The step does not say that.",
+      "evidence": "https://www.racq.com.au/articles/car-maintenance/what-is-brake-fluid ; https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/understanding-brake-fluid ; https://samove.raa.com.au/8-car-parts-you-shouldnt-neglect-2/",
+      "answer": "fixed: Step 4 no longer adds tow advice the brake-fluid facts do not give. Step 5 now says spark plugs ignite the compressed fuel. Step 6 now says a snapped timing belt can let the valves hit the pistons, and that some engines use a timing chain."
+    },
+    {
+      "id": "C4",
+      "where": "servicing pack F32, servicing-4 step 1, step 5 and question 3",
+      "problem": "F32 says Queensland, Western Australia, Victoria and New South Wales fair trading offices say accepting a written quote forms a binding agreement on the stated work and price. That is not exactly what each opened page says. Western Australia says when you accept a quote a contract is formed, binding you and the repairer to the details in it, and that an estimate's price is not fixed. New South Wales says if the owner and repairer agree on a price before the job starts, it forms part of the contract and is generally binding. The opened Queensland page says estimates are often verbal and approximate, while quotes are more specific and itemise the work, and that the owner should authorise all repairs, including extra work. It does not say accepting a written quote forms a binding agreement. The opened Victoria services-and-repairs page talks about a written estimate, being called before unauthorised work, and a mechanic's lien. It does not say accepting a written quote forms a binding agreement. F32 is marked wrong. Lesson 4 step 1 says the lesson is general information, not legal advice. Step 5 then states as a rule that those four offices say accepting a written quote forms an agreement on that work and price. That reads as legal advice, and it is not exactly what Queensland or Victoria say. The step also drops F32's point that repairers must get authorisation before extra work. Question 3 repeats the four-state claim, and its why calls the agreement binding.",
+      "evidence": "https://www.consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle ; https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance ; https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/vehicle-services/get-your-car-repaired ; https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/services-and-repairs",
+      "answer": "fixed: Step 5 now credits only Consumer Protection WA and NSW Fair Trading for an accepted quote or agreed price being binding, and says extra work needs your okay. Question 3 asks only that. The lesson still says it is general information, not legal advice."
+    },
+    {
+      "id": "C5",
+      "where": "servicing-4 step 3 and question 2",
+      "problem": "Step 3 says the ACCC and NSW Fair Trading say an independent service need not void the warranty if standards are met, then Consumer Affairs Victoria requires genuine parts. The opened ACCC factsheet says consumers may generally choose who carries out repairs and service under the manufacturer's warranty, if the work is done to the manufacturer's standards. NSW Fair Trading says any licensed repairer can do the service if it is in line with the manufacturer's standards. Neither requires genuine parts. Consumer Affairs Victoria's warranties page says scheduled services can be done by qualified independent mechanics without affecting the warranty, provided the work follows the manufacturer's specifications and genuine parts and lubricants are used. The same page says extended warranties may restrict the choice of mechanic and parts. Victoria's services page says an independent service may be possible if repairs and parts are consistent with manufacturer standards, and does not say genuine parts. The lesson turns Victoria's warranty condition into a general requirement, drops lubricants and the extended-warranty limit, and question 2 asks what the ACCC, Consumer Affairs Victoria and NSW Fair Trading say, with the right answer only A proper service need not void the warranty. That answer leaves out Victoria's genuine-parts condition.",
+      "evidence": "https://www.accc.gov.au/system/files/Independent%20repairers%20factsheet.pdf ; https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance ; https://www.consumer.vic.gov.au/consumers-and-businesses/cars/buying-a-new-car/warranties ; https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/services-and-repairs",
+      "answer": "fixed: Step 3 now says Victoria's genuine-parts point is warranty advice, not a rule for every service. Question 2 asks what Consumer Affairs Victoria says about genuine parts and a warranty."
+    },
+    {
+      "id": "C6",
+      "where": "servicing pack F33, servicing-4 step 4, step 6, question 1 and question 4",
+      "problem": "Step 4 says since July 2022 carmakers must share service information with Australian repairers, and that the scheme covers passenger and light goods vehicles built from 2002. The opened ACCC pages say the scheme came into effect on 1 July 2022, that repairers and registered training organisations can buy the information at no more than fair market value, and that it covers passenger and light goods vehicles manufactured on or after 1 January 2002. The step drops the day, the fair-market-value limit, and the training organisations. Step 6 says NSW Fair Trading says you can ask for an itemised bill. The opened NSW repairs page does not say itemised bill. It says you can ask to see the old parts, and that a repairer can keep the vehicle until the bill is paid. Victoria and Western Australia do say you can ask for an itemised account or bill. F33 claims New South Wales guidance as well, so F33 is marked wrong. Step 6 cites F34 and F35 but never teaches the consumer guarantees of due care and skill, fitness for purpose, and reasonable time, and never teaches that a disclaimer such as all care taken but no responsibility accepted does not remove responsibility. The dispute sentence says take an unresolved dispute to your state consumer protection agency. The ACCC page says state and territory consumer protection agencies. Question 1's right answer, General information only, stands out beside the longer wrong answers. Question 4's why says state or territory, which the step does not say.",
+      "evidence": "https://www.accc.gov.au/by-industry/cars-and-vehicles/about-the-motor-vehicle-information-scheme/motor-vehicle-information-scheme-information-for-industry ; https://www.accc.gov.au/by-industry/cars-and-vehicles/about-the-motor-vehicle-information-scheme ; https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance ; https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/services-and-repairs ; https://www.consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle ; https://www.accc.gov.au/business/specific-products-and-activities/new-and-second-hand-cars",
+      "answer": "kept: Step 4 still teaches that the scheme started in 2022 and covers vehicles built from 2002; the day, the price cap and training organisations are extra detail, not a safety gap. fixed: Step 6 now credits Victoria and Western Australia for an itemised bill, not New South Wales, explains a lien, and sends an unresolved dispute to the state or territory consumer protection agency. Question 1's right answer is no longer the short standout."
+    },
+    {
+      "id": "C7",
+      "where": "servicing-5 step 2, step 6 and question 4",
+      "problem": "Step 2 says hybrids and plug-in hybrids still have a petrol or diesel engine. The opened AFDC page says PHEVs and HEVs have internal combustion engines. Step 6 says high voltage can cause shock, burns, fire, explosion or toxic battery gas, and that only trained technicians may work on those parts. F43 and the opened WorkSafe Queensland page say the work must be done by suitably qualified persons who are trained and competent. The step drops qualified and competent. Question 4's why uses suitably qualified, trained and competent, which the step does not say. The step also says blue EV labels help emergency services. F44 and the opened energy.gov.au page say the labels are a national safety requirement for most vehicles built or modified from 1 January 2019. Transport WA says vehicles built or modified on or after 1 January 2019 must display the labels. The step drops the date and most.",
+      "evidence": "https://afdc.energy.gov/vehicles/electric-maintenance ; https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/electric-vehicle-guidance ; https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/electric-vehicle-maintenance-and-servicing ; https://www.transport.wa.gov.au/projects-planning/electric-vehicles/electric-vehicle-labels",
+      "answer": "fixed: Step 2 now says hybrids have an internal combustion engine. Step 6 now says high-voltage work is for suitably qualified, trained and competent technicians, and Transport WA says cars from 2019 need blue EV labels. Question 4 matches the step."
+    }
+  ]
+}

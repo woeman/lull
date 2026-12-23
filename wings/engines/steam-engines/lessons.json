@@ -1,0 +1,527 @@
+{
+  "id": "steam-engines",
+  "intro": "A rattling kettle lid, Watt and the mine pump, a puffing locomotive, boilers that can burst, and steam turbines that still make electricity.",
+  "theory": [
+    "physics-1",
+    "physics-3",
+    "physics-7"
+  ],
+  "live": true,
+  "lessons": [
+    {
+      "id": "steam-engines-1",
+      "title": "The kettle lid that rattles",
+      "steps": [
+        {
+          "heading": "Steam pushing out of a kettle",
+          "text": "A boiling kettle rattles its lid and forces steam through the whistle. Expanding steam pushes outwards, and a steam engine uses that same push to do mechanical work.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "heading": "Water turns to a free-moving gas",
+          "text": "At ordinary air pressure, water boils into steam at 100 °C. In liquid water the molecules stick together, and boiling gives them enough energy to pull away from each other as a gas.",
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "heading": "Steam takes far more space",
+          "text": "When water turns to steam in an open kettle, it expands to roughly 1,600 to 1,700 times its liquid volume. That huge swelling is why trapped steam can push so hard.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "heading": "The white cloud is not pure steam",
+          "text": "Pure steam is an invisible gas. The white cloud above a kettle spout is a mist of tiny liquid droplets, formed as steam cools and condenses, meaning it turns back into water.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "heading": "A closed pot boils hotter",
+          "text": "Trapping steam in a closed vessel raises the pressure inside. Higher pressure raises the boiling point, so the water boils at a higher temperature than it does in an open kettle.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "heading": "Cooling steam in a sealed chamber",
+          "text": "Cooling steam in a sealed chamber shrinks it and can leave a partial vacuum, a space with lower pressure. Outside air then pushes the piston, a sliding plug, into that space.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does expanding steam do inside a steam engine?",
+          "right": "It pushes outwards and does work",
+          "wrong": [
+            "It cools at once and turns back into water",
+            "It stays trapped and never leaves the kettle",
+            "It turns into a white cloud of pure steam"
+          ],
+          "why": "Expanding steam pushes outwards, and a steam engine uses that push to do work.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "ask": "At ordinary air pressure, when does water boil into steam?",
+          "right": "When the water reaches 100 °C",
+          "wrong": [
+            "When the kettle has only just started to warm",
+            "Only after the steam has left the spout",
+            "Only when the lid is held tightly shut"
+          ],
+          "why": "At ordinary air pressure, water boils into steam at 100 °C.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "ask": "What is the white cloud above a kettle spout?",
+          "right": "A mist of tiny liquid water droplets",
+          "wrong": [
+            "Pure steam, which is always easy to see",
+            "Smoke from the kettle heating element",
+            "Dry air that the boiling water has warmed"
+          ],
+          "why": "The white cloud is mist formed as steam cools and condenses in the air.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "ask": "What can cooling steam in a sealed chamber leave behind?",
+          "right": "A partial vacuum that outside air pushes into",
+          "wrong": [
+            "A higher pressure than the steam had before",
+            "A cloud of pure steam that stays invisible",
+            "A hotter liquid that takes up more space"
+          ],
+          "why": "Cooling steam in a sealed chamber can leave a partial vacuum, and outside air pushes in.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steam-engines-2",
+      "title": "From mine pump to factory",
+      "steps": [
+        {
+          "heading": "Watt did not invent the steam engine",
+          "text": "James Watt did not invent the steam engine. Around 1712, Thomas Newcomen built a practical engine with a piston, a sliding plug, to pump water out of mines.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "heading": "The kettle story is most likely a myth",
+          "text": "The story that young Watt discovered steam power by watching a kettle lid is most likely a myth. The Science History Institute notes he likely grew interested in steam as a young adult.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "heading": "Newcomen used cooling, not high pressure",
+          "text": "Newcomen's engine cooled steam in the cylinder, the tube the piston slides in. The steam condensed, turning back into water, and left a partial vacuum. Outside air pushed the piston down.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "heading": "A separate chamber for spent steam",
+          "text": "In 1765 Watt conceived a separate condenser, a cool chamber that turns spent steam back into water. The main cylinder no longer had to cool and reheat on every stroke, each piston slide.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "heading": "Less coal, and work beyond the mine",
+          "text": "The Science Museum says engines with Watt's condenser burned two-thirds less coal. The same museum says that saving let those engines work in factories and mills, not only at mines.",
+          "facts": [
+            "F14",
+            "F16"
+          ]
+        },
+        {
+          "heading": "High-pressure steam made engines smaller",
+          "text": "Watt thought high-pressure steam was too dangerous to be practical. Cornish engineer Richard Trevithick used it anyway, because it allowed much more compact and efficient engines.",
+          "facts": [
+            "F17"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Did James Watt invent the steam engine?",
+          "right": "No. Newcomen built a practical engine earlier",
+          "wrong": [
+            "Yes. No steam engine existed before Watt",
+            "Yes. He built the first mine pump in 1712",
+            "No. Richard Trevithick invented the first one"
+          ],
+          "why": "Watt did not invent the steam engine; Newcomen built a practical one around 1712.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "ask": "What does the Science History Institute say about the kettle story?",
+          "right": "The kettle story is most likely a myth",
+          "wrong": [
+            "Watt proved the story by lifting the lid himself",
+            "The story is why Watt invented the steam engine",
+            "The kettle lid showed Watt how to cool steam"
+          ],
+          "why": "The Science History Institute calls the kettle story a myth, and says Watt probably grew interested in steam as a young adult.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "ask": "How did Newcomen's engine move its piston?",
+          "right": "Outside air pushed the piston inward",
+          "wrong": [
+            "High-pressure steam pushed the piston straight up",
+            "Cold water pushed the piston down the cylinder",
+            "Boiling water lifted the piston without cooling"
+          ],
+          "why": "Condensing the steam left a partial vacuum, so outside air pressure pushed the piston down.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "ask": "What did Watt's separate condenser change?",
+          "right": "Spent steam cooled in a separate chamber",
+          "wrong": [
+            "The main cylinder was cooled on every stroke",
+            "Spent steam stayed in the cylinder and reheated it",
+            "Cold water was sprayed into the boiler fire"
+          ],
+          "why": "The separate condenser cooled spent steam apart from the main cylinder.",
+          "facts": [
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steam-engines-3",
+      "title": "Inside a steam locomotive",
+      "steps": [
+        {
+          "heading": "The puff you hear beside the track",
+          "text": "A steam locomotive puffs as it starts to move. That sound comes from used steam escaping up the chimney in bursts, not from the wheels themselves.",
+          "facts": [
+            "F24"
+          ]
+        },
+        {
+          "heading": "A firebox and a tender",
+          "text": "The locomotive burns fuel such as coal in a firebox, the furnace at the boiler. Many haul a tender, a separate car that carries the fuel and the water.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "heading": "Rocket's boiler used many narrow tubes",
+          "text": "In 1829 the Stephensons' Rocket won the Rainhill Trials, a contest for locomotives. Its boiler sent hot gases from the fire through many narrow tubes.",
+          "facts": [
+            "F19",
+            "F21"
+          ]
+        },
+        {
+          "heading": "Pistons push, and rods turn wheels",
+          "text": "Valves admit steam into the cylinders. Pistons, the sliding plugs, move back and forth, and connecting rods turn that motion into spinning wheels.",
+          "facts": [
+            "F22"
+          ]
+        },
+        {
+          "heading": "Spent steam fans the fire",
+          "text": "Used steam goes up the chimney through a blastpipe. It draws fresh air through the firebox, so the fire burns harder when the locomotive works harder.",
+          "facts": [
+            "F23"
+          ]
+        },
+        {
+          "heading": "Steam reached the rails before Rocket",
+          "text": "Richard Trevithick completed the first successful steam locomotive to haul a load on rails in 1804. Britain's National Railway Museum says Rocket's boiler and blast-pipe made it revolutionary.",
+          "facts": [
+            "F18",
+            "F19"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What makes the puffing sound of a steam locomotive?",
+          "right": "Used steam escaping up the chimney in bursts",
+          "wrong": [
+            "The driving wheels striking the rail joints",
+            "Coal dropping from the tender into the fire",
+            "Water boiling in the tender behind the engine"
+          ],
+          "why": "The puff comes from used steam escaping up the chimney in bursts.",
+          "facts": [
+            "F24"
+          ]
+        },
+        {
+          "ask": "What does a locomotive tender carry?",
+          "right": "Fuel and water for the engine",
+          "wrong": [
+            "The pistons and the driving wheels",
+            "The spent steam from the chimney",
+            "The passengers in the first carriage"
+          ],
+          "why": "A tender is a separate car that carries the fuel and water.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "ask": "How did Rocket's boiler send hot gases from the fire?",
+          "right": "Hot gases passed through many narrow tubes",
+          "wrong": [
+            "Hot gases passed through one large tube",
+            "The fire burned inside the water tank",
+            "Spent steam heated the water in the tender"
+          ],
+          "why": "Rocket's boiler sent hot gases from the fire through many narrow tubes.",
+          "facts": [
+            "F21"
+          ]
+        },
+        {
+          "ask": "What does the blastpipe do with used steam?",
+          "right": "It sends steam up the chimney and draws air in",
+          "wrong": [
+            "It returns the steam to the tender as fresh water",
+            "It stores the steam until the locomotive stops",
+            "It blows the steam down onto the driving wheels"
+          ],
+          "why": "The blastpipe sends used steam up the chimney and draws fresh air through the firebox.",
+          "facts": [
+            "F23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steam-engines-4",
+      "title": "Why boilers burst",
+      "steps": [
+        {
+          "heading": "A closed boiler can explode",
+          "text": "A boiler is a closed vessel that makes steam. Making more steam pushes the pressure up, and if the steam has no way out, the boiler can explode.",
+          "facts": [
+            "F26"
+          ]
+        },
+        {
+          "heading": "Explosions killed many people",
+          "text": "The American Society of Mechanical Engineers says thousands of boiler explosions happened in the United States and Europe in the 19th century. Some of those explosions killed many people.",
+          "facts": [
+            "F27"
+          ]
+        },
+        {
+          "heading": "The steamboat Sultana",
+          "text": "On 27 April 1865, boilers exploded aboard the Mississippi steamboat Sultana near Memphis. The blast caused the deadliest maritime disaster in United States history.",
+          "facts": [
+            "F28"
+          ]
+        },
+        {
+          "heading": "A safety valve lets steam out",
+          "text": "A safety valve protects a boiler by opening to let steam out before the pressure goes above the safe limit. That release stops the pressure climbing further.",
+          "facts": [
+            "F30"
+          ]
+        },
+        {
+          "heading": "Laws and codes followed the disasters",
+          "text": "The American Society of Mechanical Engineers publishes a boiler code. That code sets rules for the design, building and inspection of boilers and pressure vessels.",
+          "facts": [
+            "F32"
+          ]
+        },
+        {
+          "heading": "Running a boiler is licensed work",
+          "text": "In Australia, operating a boiler counts as high risk work, Safe Work Australia says. The person doing it must be over the age of 18 and hold a high risk work licence.",
+          "facts": [
+            "F33"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why can a boiler explode?",
+          "right": "Trapped steam keeps raising the pressure",
+          "wrong": [
+            "The fire goes out and the water cools too fast",
+            "The safety valve opens and empties the boiler",
+            "The steam turns back into water too slowly"
+          ],
+          "why": "A boiler is closed, so steam with no way out can raise the pressure until it explodes.",
+          "facts": [
+            "F26"
+          ]
+        },
+        {
+          "ask": "What does a safety valve do?",
+          "right": "It lets steam out before the pressure is unsafe",
+          "wrong": [
+            "It closes and traps steam inside the boiler",
+            "It sprays cold water onto the boiler fire",
+            "It holds the steam until the boiler cools"
+          ],
+          "why": "A safety valve opens to let steam out before the pressure goes above the safe limit.",
+          "facts": [
+            "F30"
+          ]
+        },
+        {
+          "ask": "What happened aboard the Sultana in 1865?",
+          "right": "Its boilers exploded on the river",
+          "wrong": [
+            "Its firebox went out during a river flood",
+            "Its safety valve froze shut in winter ice",
+            "Its boiler stayed sealed and never burst"
+          ],
+          "why": "Boilers exploded aboard the Sultana near Memphis on 27 April 1865.",
+          "facts": [
+            "F28"
+          ]
+        },
+        {
+          "ask": "What does Safe Work Australia say about operating a boiler?",
+          "right": "It is high risk work and needs a licence",
+          "wrong": [
+            "Anyone may run a boiler after one lesson",
+            "Only ship boilers need a licensed operator",
+            "A safety valve removes the need for a licence"
+          ],
+          "why": "Safe Work Australia lists operating a boiler as high risk work that needs a licence.",
+          "facts": [
+            "F33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steam-engines-5",
+      "title": "Steam that never left",
+      "steps": [
+        {
+          "heading": "The power behind a wall socket",
+          "text": "The electricity at a wall socket often starts with steam. In a power station, fuel heats water into steam, and that steam spins machinery that makes electricity.",
+          "facts": [
+            "F36"
+          ]
+        },
+        {
+          "heading": "A turbine spins instead of sliding",
+          "text": "A steam turbine lets moving steam push rows of blades on a shaft, instead of pushing pistons, the sliding plugs, back and forth. The shaft drives a generator.",
+          "facts": [
+            "F34"
+          ]
+        },
+        {
+          "heading": "Steam still makes most electricity",
+          "text": "The US Energy Information Administration said in 2023 that steam turbines generate most of the world's electricity. CSIRO says Australia's coal power stations use steam turbines too.",
+          "facts": [
+            "F35"
+          ]
+        },
+        {
+          "heading": "Coal and nuclear plants share the machinery",
+          "text": "Nuclear plants use the same steam-turbine machinery as coal plants. Nuclear fuel in a reactor makes the steam, instead of a coal boiler.",
+          "facts": [
+            "F37"
+          ]
+        },
+        {
+          "heading": "Gas power stations use steam too",
+          "text": "A combined-cycle gas station catches hot exhaust from a gas turbine. That heat boils water into steam and drives an extra steam turbine.",
+          "facts": [
+            "F38"
+          ]
+        },
+        {
+          "heading": "Much of the heat is never turned into power",
+          "text": "A heat engine turns heat into work, but it cannot turn all of its heat into work or electricity. A large share always leaves as waste heat.",
+          "facts": [
+            "F40"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How does a steam turbine make electricity?",
+          "right": "Steam spins blades that drive a generator",
+          "wrong": [
+            "Steam pushes a piston that turns the generator",
+            "Steam cools the generator until current flows",
+            "Steam condenses inside the wires of the generator"
+          ],
+          "why": "Moving steam pushes turbine blades, and the spinning shaft drives a generator.",
+          "facts": [
+            "F34"
+          ]
+        },
+        {
+          "ask": "What did the US Energy Information Administration say in 2023?",
+          "right": "Steam turbines make most of the world's electricity",
+          "wrong": [
+            "Steam turbines now generate almost no electricity",
+            "Only Australian coal plants still use steam turbines",
+            "Gas turbines have fully replaced every steam turbine"
+          ],
+          "why": "In 2023 the agency said steam turbines generate most of the world's electricity.",
+          "facts": [
+            "F35"
+          ]
+        },
+        {
+          "ask": "How does a nuclear power plant make steam?",
+          "right": "A reactor replaces the coal boiler",
+          "wrong": [
+            "The turbine itself boils the water as it spins",
+            "The plant burns coal beside the nuclear reactor",
+            "The reactor heats steam that a coal boiler made"
+          ],
+          "why": "A nuclear plant uses the same turbine machinery, with a reactor making the steam.",
+          "facts": [
+            "F37"
+          ]
+        },
+        {
+          "ask": "Why does a steam turbine leave some heat unused?",
+          "right": "No heat engine can turn all its heat into work",
+          "wrong": [
+            "The generator turns spare electricity back into heat",
+            "Condensing the steam creates extra heat in the wires",
+            "The blades cool the steam until no heat is left"
+          ],
+          "why": "A heat engine cannot turn all of its heat into work, so some heat leaves unused.",
+          "facts": [
+            "F40"
+          ]
+        }
+      ]
+    }
+  ],
+  "more": []
+}

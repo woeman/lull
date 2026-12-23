@@ -181,6 +181,46 @@ Safety
 Run node tools/stations.mjs check brake-noises tyres servicing and fix what it says, including the "look" notes. Commit after each station, then push. Do not merge and do not open a pull request. Then give me the branch link and anything the packs were missing.
 ```
 
+### Round 5: steam, diesel and two-stroke engines, one Grok prompt
+
+The three packs are checked and on `claude/lull-rulebook-g7dbcr`. One prompt covers all three stations, on one branch.
+
+```
+Repo: github.com/woeman/lull. Read docs/station-rulebook.md and docs/lesson-rules.md on the branch claude/lull-rulebook-g7dbcr first, and follow them. You are the writer.
+
+Create the branch grok/stations-round-5 from claude/lull-rulebook-g7dbcr. Write three stations, one after the other. Each has five lessons with four questions each (20 questions a station). Add these three files and touch nothing else:
+1. Steam engines: wings/engines/steam-engines/lessons.json (theory: physics-1, physics-3, physics-7)
+2. Diesel engines: wings/engines/diesel-engines/lessons.json (theory: physics-3, physics-7, chemistry-7)
+3. Two-stroke engines: wings/engines/two-stroke-engines/lessons.json (theory: physics-1, physics-3, chemistry-3)
+
+Facts
+- Use only the facts in the pack.json beside each file, and list the fact ids on every step and question. Many facts hold three or four points, so use one or two in a step and leave the rest.
+- Read each pack's left_out list too, and don't put anything from it back in.
+- When a fact names a club, agency, museum or manual, name it in your sentence, and only for what that fact says it said. Where two of them differ, follow one and name it.
+- Keep the year when a fact has one, above all for the world's electricity (steam F35) and the 2016 forecast (two-stroke F33).
+- No more than two numbers in a step.
+
+Writing
+- Start each lesson with something the reader has seen, heard or used, then explain it in plain English for someone who has never looked inside an engine.
+- Write whole sentences with a subject and a verb, never clipped ones.
+- Explain every engine word the first time each lesson uses it, in a few words in the same sentence: piston, cylinder, crankshaft, stroke, condenser, vacuum, turbine, compression ratio, governor, turbocharger, common rail, AdBlue, port, crankcase, scavenging and the rest. Readers can open any lesson first, so explain it again in a later lesson.
+- Say plainly that James Watt did not invent the steam engine, and that the kettle story is most likely a myth.
+- No ship from the old app, no Quen, no aliens, no made-up plots. Real ships and trains from the packs are fine.
+
+Questions
+- Ask only about something that lesson teaches in its steps.
+- Wrong answers must be believable to a newcomer, about as long as the right one, and still clearly wrong. No silly ones, and never use another source's real advice as a wrong answer. Don't let the right answer stand out as the longest or most careful.
+
+Safety
+- Every warning says three things: what the danger is, why it happens, and what to do. Keep the pack's warnings whole, over two steps if one is too long.
+- Explain how things work, never how to run, repair, tune or adjust anything. Leave out how to operate a boiler, any oil and petrol mixing ratio, carburettor settings and anything about removing or bypassing emission controls.
+- Steam: boilers can explode, and in Australia running one is licensed work. Say so.
+- Diesel: for the wrong fuel, or AdBlue in the diesel tank, the reader does not start the engine or turn on the ignition. For the wrong fuel, write "have it towed to a mechanic", never "take it in". Never suggest siphoning or draining a tank yourself. Say that diesel exhaust can cause cancer, and where it builds up.
+- Two-stroke: never run a petrol engine in a shed, garage or any closed-in space, because of carbon monoxide. Give the fresh air and urgent medical help advice in the same lesson. For noise, say the hearing damage is permanent and give the pack's advice on hearing protection.
+
+Run node tools/stations.mjs check steam-engines diesel-engines two-stroke-engines and fix what it says, including the "look" notes. Commit after each station, then push. Do not merge and do not open a pull request. Then give me the branch link and anything the packs were missing.
+```
+
 ## 3. Check: Gemini, a fresh chat that did none of the research
 
 In round 1 Grok wrote each station on its own branch, so Claude gathered the lessons on its branch and the check starts there.

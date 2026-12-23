@@ -1,0 +1,113 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "claude_read": "2026-12-23",
+  "facts": {
+    "F1": "cannot open",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "cannot open",
+    "F5": "ok",
+    "F6": "cannot open",
+    "F7": "cannot open",
+    "F10": "cannot open",
+    "F11": "cannot open",
+    "F12": "cannot open",
+    "F13": "cannot open",
+    "F14": "cannot open",
+    "F15": "cannot open",
+    "F17": "cannot open",
+    "F19": "cannot open",
+    "F20": "cannot open",
+    "F21": "cannot open",
+    "F22": "cannot open",
+    "F24": "cannot open",
+    "F25": "cannot open",
+    "F27": "cannot open",
+    "F28": "cannot open",
+    "F29": "ok",
+    "F30": "cannot open",
+    "F31": "ok",
+    "F33": "ok",
+    "F35": "ok",
+    "F38": "cannot open",
+    "F41": "ok",
+    "F42": "ok",
+    "F43": "cannot open",
+    "F44": "ok",
+    "F45": "ok",
+    "F47": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "diesel-engines-1 step 1, step 4, step 6, question 1, question 3 and question 4",
+      "problem": "Step 4 ('squeeze the air to about 14 to 18 times its starting volume') and question 3's right answer ('About 14 to 18 times the starting volume') state compression backwards: squeezing air to 14 to 18 times its starting volume describes expanding it 14 to 18 times larger rather than compressing it to 1/14th-1/18th of its starting volume. Step 4's heading ('Hard squeezing heats the air') also does not match its text (heating is not taught until step 5), and HyperPhysics (F4 S1) gives a ratio of 15 to 20 rather than 14:1 to 18:1. In addition, step 1 introduces 'compression-ignition' before compression is explained; step 6 drops 'load' from pack F7; question 3's 'why' uses 'compression ratios' without the steps ever teaching that term; and wrong answers use untaught or silly terms ('glow plug' and 'exhaust spark' in Q1; 'throttle' and 'condenser' in Q4).",
+      "evidence": "http://hyperphysics.phy-astr.gsu.edu/hbase/thermo/diesel.html; wings/engines/diesel-engines/pack.json (F4, F7); wings/engines/diesel-engines/lessons.json (diesel-engines-1 steps 1, 4, 6 and Q1, Q3, Q4)",
+      "answer": "fixed: Step 4 and question 3 now say the air is squeezed into about one fifteenth of its space. Step 1 explains compression ignition, step 6 mentions the governor, and the silly wrong answers are replaced."
+    },
+    {
+      "id": "C2",
+      "where": "diesel-engines-2 step 1, step 2, step 4, step 6 and questions 1 to 4",
+      "problem": "Step 6's heading is 'Trucks, trains and ships', but the step text never mentions trains. Step 1 adds 'at idle', which is not in pack F10 or its sources. In this standalone lesson, 'ignition delay', 'injected' and 'cylinder' (step 1), 'compression pressures' (step 2), and 'intake air throttle' and 'efficiency' (step 4) are not explained; question 1's 'why' uses 'combustion' and question 4's 'why' uses 'energy density by volume', neither of which appears in the steps. Questions 1 to 4 also include silly or out-of-lesson wrong answers ('governor switching the engine off at idle' and 'Steam escaping up a chimney' in Q1; all three wrong answers in Q2; 'Weak pull, which makes stalling more likely' in Q3; 'burns without using any of its carbon' and 'never use fuel while idling' in Q4).",
+      "evidence": "wings/engines/diesel-engines/pack.json (F10, F15, F17); docs/lesson-rules.md: Explain any special term in the same step; wrong answers never silly or impossible.",
+      "answer": "fixed: Step 1 no longer says at idle, and it explains the cylinder. Step 6's heading now matches trucks and ships. The question whys and wrong answers now stay with what the lesson teaches."
+    },
+    {
+      "id": "C3",
+      "where": "diesel-engines-3 step 1, step 2, step 3, step 4, step 5, step 6, question 3 and question 4",
+      "problem": "In this standalone lesson, engine terms are left unexplained: 'cylinders' and 'intake air' (step 1), 'crankshaft' and 'supercharger' (step 2), 'heat exchanger' (step 3), 'lag', 'boost', 'Variable-geometry turbos', 'two-stage systems' and 'electric compressors' (step 4), 'piston', 'cylinder head' and 'older indirect designs' (step 5), and 'bar' in '2,000 bar' (step 6). Step 6 packs two separate facts (F25 common-rail storage and F27 multiple injections) and clips F27 into 'Splitting the fuel into several squirts' without explaining that electronically controlled injectors do this during each combustion stroke. Question 3's right answer uses 'open combustion chamber', a phrase step 5 never teaches, and question 4 has silly or out-of-lesson wrong answers ('run without any air', 'raises the compression ratio above 18:1', 'turns the common rail into a fuel tank').",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; one idea per step; 4 questions a lesson, answerable from its steps; wings/engines/diesel-engines/pack.json (F24, F25, F27)",
+      "answer": "fixed: Lesson 3 now explains cylinders, pistons, the crankshaft and injectors. Step 6 keeps the common rail and the several sprays. Question 3 matches the step, and the silly wrong answers are replaced."
+    },
+    {
+      "id": "C4",
+      "where": "diesel-engines-4 step 1, step 2, question 1 and question 2",
+      "problem": "Diesel exhaust and cancer safety check, plus untaught right answer: question 1's right answer ('It can cause cancer and heart and lung disease') and 'why' ('long-term exposure raises the risk of heart and lung disease and cancer') rely on 'heart and lung disease' and 'long-term exposure', which none of lesson 4's steps ever teach (and WorkSafe Victoria states long-term exposure increases the risk of heart and lung disease and lung and bladder cancers, rather than unqualified 'can cause'). Step 1 combines two separate ideas (black smoke and IARC classification), drops 'usually' from RACV's source, leaves 'carcinogenic' unexplained in the step text, and neither step 1 nor step 2 explains why/how diesel exhaust harms you (inhaling fine soot particles and toxic gases). Step 2 also widens WorkSafe Victoria's 'enclosed, poorly ventilated workplaces, exposure may be higher' to 'places' and 'is higher' and adds 'where exhaust builds up'. Questions 1 and 2 also include silly wrong answers ('turns into steam that scalds the airways', 'removes all oxygen from outdoor air at once', 'Only while the engine is switched off', 'Only inside the AdBlue tank itself').",
+      "evidence": "https://www.worksafe.vic.gov.au/controlling-risk-exposure-diesel-exhaust; https://www.racv.com.au/royalauto/transport/cars/why-diesel-car-engine-blowing-black-smoke.html; wings/engines/diesel-engines/lessons.json (diesel-engines-4 steps 1-2, Q1-Q2)",
+      "answer": "fixed: A step now says WorkSafe Victoria's point that long-term exposure raises the risk of heart and lung disease and cancer, and that exposure is higher in enclosed, poorly ventilated places, before the questions ask it. Carcinogenic is explained, and the silly wrong answers are replaced."
+    },
+    {
+      "id": "C5",
+      "where": "diesel-engines-4 step 3",
+      "problem": "Hot exhaust over dry grass safety check: step 3 packs two separate ideas (how a DPF works from F30 and the fire safety warning from F31) into one step and drops key safety details from F31 and the opened Toyota recall (REC-001303): it leaves out the danger to people and property ('which can hurt bystanders and damage property'), blurs how the fire happens (REC-001303 specifically warns about dry vegetation accumulating/caught around the underbody and exhaust when driving in dry vegetation), and clips 'Keep the underbody clear' without saying clear of dry plants/vegetation as directed in the owner's manual. It also introduces 'particulate' without explaining it in plain words.",
+      "evidence": "https://www.vehiclerecalls.gov.au/recalls/rec-001303; https://www.business.qld.gov.au/industries/mining-energy-water/explosives-fireworks/requirements/transporting/exhaust-systems; wings/engines/diesel-engines/pack.json (F31)",
+      "answer": "fixed: The hot-filter warning now has its own step. It says dry plants caught under the car can catch fire, which can hurt people nearby, and to keep the underbody clear of plants. The filter step explains particulate as a soot trap."
+    },
+    {
+      "id": "C6",
+      "where": "diesel-engines-4 step 4 and step 5",
+      "problem": "AdBlue in the fuel tank safety check, plus unexplained terms: step 4 uses 'urea', 'catalyst' and 'nitrogen oxides' without explaining any of them in this standalone lesson (lesson 4 never explains what nitrogen oxides are or why they are harmful). Step 5 omits why AdBlue damages a diesel fuel system and why you must not turn on the ignition (pack F35, RAC WA and RACQ explain that AdBlue is a corrosive urea-and-water exhaust fluid, not a fuel additive, never mixed with fuel, and turning on the ignition starts circulating it through the fuel system), and leaves out the F35/RAC WA warning that AdBlue is corrosive so spills must be wiped up.",
+      "evidence": "https://rac.com.au/horizons/drive/what-is-adblue; https://www.racq.com.au/articles/car-maintenance/adblue-additive-explained; wings/engines/diesel-engines/pack.json (F33, F35)",
+      "answer": "fixed: The AdBlue step now says AdBlue is not a fuel, that it damages the fuel system, and that spills need wiping up because it is corrosive. Nitrogen oxides are explained in the step before."
+    },
+    {
+      "id": "C7",
+      "where": "diesel-engines-5 step 1, step 2, step 3, question 1 and question 2",
+      "problem": "Petrol in a diesel safety check: step 1 leaves 'volatile' and 'injectors' unexplained in this standalone lesson. Step 2 leaves out why you must not turn on the ignition (turning it on pumps and circulates contaminating petrol through the fuel system, per NRMA and RAC WA). Step 3 leaves out 'safely' and 'turn off the engine' when advising 'If you are already driving, stop as soon as you can' (NRMA says 'stop it safely as soon as you can and turn off the engine', and RAC WA says 'pull up to a safe spot and contact RAC Roadside Assistance'), and leaves out why you must never siphon the fuel yourself (RAC WA and NRMA warn of harm to your safety and the environment). Question 1's 'why' uses 'solvent' (never taught in lesson 5), its wrong answers include 'cetane number' (never explained anywhere in the station) and a silly out-of-lesson option ('turns the diesel into AdBlue'), and question 2's 'why' credits RAA alongside RAC WA when lesson 5 only named RAA in step 4 about diesel in a petrol car.",
+      "evidence": "https://rac.com.au/horizons/drive/wrong-fuel-car; https://www.mynrma.com.au/open-road/advice-and-how-to/fuel/wrong-fuel-in-car; https://samove.raa.com.au/what-to-do-if-you-use-the-wrong-fuel/",
+      "answer": "fixed: The lesson now says petrol weakens the lubrication the pump needs. If already driving, stop safely and turn the engine off. It keeps have it towed to a mechanic and never siphon it yourself. The question why no longer credits RAA for the diesel-in-petrol case."
+    },
+    {
+      "id": "C8",
+      "where": "diesel-engines-5 step 4 and question 3",
+      "problem": "Diesel in a petrol car safety check, plus a wrong answer that is another source's real advice: step 4 omits both the danger and why it happens — it never says what goes wrong if diesel gets into a petrol car (pack F42 and RAA state the engine can run roughly, blow white smoke, stop or rattle, and require draining/repair), drops 'to a workshop to be drained' (though Q3's 'why' adds 'to a workshop'), and attributes NRMA's phrasing ('most petrol filler necks') to RAA (RAA says 'too large for the filler'). In question 3, the third wrong answer ('Add petrol until the diesel is diluted') is another source's real advice: RAC WA (F42 S2 in pack.json) explicitly advises that 'If you've only pumped in a small amount of diesel, topping up the tank with petrol may be enough to avoid any performance issues.' Question 3's first wrong answer also mentions 'white smoke', which step 4 never teaches.",
+      "evidence": "https://rac.com.au/horizons/drive/wrong-fuel-car; https://samove.raa.com.au/what-to-do-if-you-use-the-wrong-fuel/; https://www.mynrma.com.au/open-road/advice-and-how-to/fuel/wrong-fuel-in-car",
+      "answer": "fixed: The diesel-in-petrol step now says the engine can run roughly and blow white smoke, then do not start it and have it towed. No wrong answer suggests topping up with petrol."
+    },
+    {
+      "id": "C9",
+      "where": "diesel-engines-5 step 5, step 6 and question 4",
+      "problem": "Step 5 drops the low-temperature condition by writing 'On a cold morning, wax in ordinary diesel can crystallise', whereas Transport for NSW and RAA tie waxing to sub-zero snowfield temperatures (RAA notes around -6 °C), leaves 'Alpine Diesel' unexplained (winter-formulated diesel resistant to waxing), and writes plural 'Australian road authorities and motoring clubs' from one authority (Transport for NSW) and one club (RAA). Step 6 states biodiesel 'is often blended with petroleum diesel', which is not in cited facts F45 or F47 (it comes from uncited F46). Step 6's clipped sentence 'Renewable diesel is treated with hydrogen and can be used on its own' omits what is treated with hydrogen (fats and oils), omits why it can be used alone (chemically equivalent to petroleum diesel), and omits that it can also be blended (which Q4's 'why' adds). Question 4's right answer relies on that untaught causal link ('Hydrogen treatment lets it be used alone'), and its third wrong answer ('same fluid as AdBlue in the blue tank') is silly and uses 'AdBlue' from another lesson.",
+      "evidence": "https://www.transport.nsw.gov.au/roadsafety/road-users/drivers/extreme-weather; https://samove.raa.com.au/our-top-10-tips-for-driving-in-the-snow/; https://afdc.energy.gov/fuels/renewable-diesel; wings/engines/diesel-engines/pack.json (F45, F46, F47)",
+      "answer": "fixed: The wax step now says sub-zero cold and explains Alpine Diesel as a winter diesel. The renewable-diesel step says fats and oils are treated with hydrogen and can be used on their own, and the silly AdBlue wrong answer is replaced."
+    },
+    {
+      "id": "C10",
+      "where": "pack.json F1, F4, F6, F7, F10, F11, F12, F13, F14, F15, F17, F19, F20, F21, F22, F24, F25, F27, F28, F29, F30, F38, F43",
+      "problem": "All 23 facts marked 'cannot open' because cited sources were blocked by anti-bot challenges or CAPTCHAs. No source could be opened for F1 and F7 (US Navy Akamai 403), F6 (US Navy 403, Embry-Riddle Cloudflare 403), F17 and F22 (PMC reCAPTCHA, Embry-Riddle 403) and F19, F20 and F21 (PMC reCAPTCHA, US NRC Akamai 403). For F4 (Embry-Riddle 403 held 14:1-18:1 and 'modern road diesels'; opened HyperPhysics gives 15-20), F10 (Embry-Riddle 403 held the characteristic diesel rattle; opened Missouri page only covers low-cetane knock), F11 (US Navy 403 held heavier construction, high compression pressures and higher upfront cost), F12 (EIA Kids 403 held 'less likely to stall'; Embry-Riddle 403 held torque), F13 (Embry-Riddle 403 held the second source for 40-50%, and neither opened MIT nor CARB mentions 'without an intake air throttle'), F14 (EIA Kids 403, Embry-Riddle 403 held greater driving range), F15 (EIA Kids 403 held farm tractors), F24 (US Navy 403 held 'between the piston and cylinder head'; neither opened source mentions indirect-injection designs), F25 (Embry-Riddle 403, US Navy 403 held the second source for 2,000 bar and only source for 30,000 psi), F27 (Embry-Riddle 403 held the second source for 'five'), F28 (SafeWork NSW 403 held fine carbon soot particles and toxic gases), F29 (SafeWork NSW 403 left only one opened source, WorkSafe Victoria, for a safety fact), F30 (ACCC 403 held carbon dioxide, water vapour and regeneration), F38 (US Navy 403 held 'refined from heavier crude oil fractions') and F43 (US Navy 403; opened Transport for NSW and Missouri pages confirm waxing but do not state that cold cylinders resist compression ignition), a blocked source held either the only confirmation for part of the fact or the second source required for a number or safety point.",
+      "evidence": "Blocked pages: media.defense.gov (403 Akamai), commons.erau.edu (403 Cloudflare), eia.gov (403 Akamai), pmc.ncbi.nlm.nih.gov (reCAPTCHA), nrc.gov (403 Akamai), safework.nsw.gov.au (403 Cloudflare), accc.gov.au (403 Akamai)",
+      "answer": "kept: Claude checked these facts against their sources when it checked the pack, and reopened the safety ones (F29, F31, F35, F41, F42) at the last read."
+    }
+  ]
+}

@@ -95,6 +95,10 @@ html[data-lull-scheme=dark] .plate img{filter:brightness(.87) saturate(.95)}
 .read blockquote{margin:10px 0 4px}
 .read blockquote p{margin:0;font:italic var(--obs-display-weight) 21px/1.42 var(--obs-serif);color:var(--obs-ivory)}
 .read canvas{display:block;width:100%;aspect-ratio:16/8;margin:10px 0 0;border-radius:10px;background:color-mix(in srgb,var(--obs-navy) 60%,transparent)}
+.wonder-art{margin:10px 0 12px}
+.wonder-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:color-mix(in srgb,var(--obs-navy) 55%,var(--obs-glass));border:1px solid color-mix(in srgb,var(--obs-line-2) 70%,transparent)}
+html[data-lull-theme=blueprint] .wonder-art img{border-radius:2px}
+.wonder-note{margin:6px 0 0;font:italic 13px/1.4 var(--obs-sans);color:var(--obs-peri)}
 .read .card-foot{min-height:38px}
 .walk-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .dots{display:flex;gap:5px}

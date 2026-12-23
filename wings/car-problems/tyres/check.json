@@ -1,0 +1,92 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "claude_read": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F5": "ok",
+    "F6": "ok",
+    "F7": "ok",
+    "F8": "ok",
+    "F9": "ok",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F14": "ok",
+    "F15": "ok",
+    "F16": "ok",
+    "F17": "ok",
+    "F18": "ok",
+    "F19": "ok",
+    "F20": "ok",
+    "F21": "ok",
+    "F22": "ok",
+    "F23": "ok",
+    "F24": "ok",
+    "F25": "ok",
+    "F26": "ok",
+    "F27": "ok",
+    "F28": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "ok",
+    "F34": "ok",
+    "F35": "ok",
+    "F36": "ok",
+    "F37": "ok",
+    "F38": "ok",
+    "F39": "ok",
+    "F40": "ok",
+    "F41": "ok",
+    "F42": "ok",
+    "F43": "ok",
+    "F44": "ok",
+    "F45": "ok",
+    "F46": "ok",
+    "F47": "ok",
+    "F48": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "tyres-1 step 1 and question 3",
+      "problem": "Step 1 says each tyre's contact patch is roughly palm-sized, as a plain fact about a car tyre. The only source for F3 is a Washington University Formula SAE paper. The opened paper is a study of Hoosier racing tyres for a Formula SAE car, and the palm-sized wording is a footnote defining the contact patch. The lesson does not say that. Question 3's wrong answer Yes, if the contact patch is palm-sized treats that size as a condition for grip, which the lesson never explains.",
+      "evidence": "https://repository.library.washu.edu/cgi/viewcontent.cgi?article=1311&context=mems500",
+      "answer": "fixed: Palm-sized is gone from the lesson and the questions. Step 1 now says the contact patch is small, and it no longer cites F3."
+    },
+    {
+      "id": "C2",
+      "where": "tyres-1 step 3 and step 4",
+      "problem": "Hysteresis and lateral grip are car words a newcomer may not follow. Step 3 names hysteresis and then says the rubber compresses and rebounds, but never says in plain words that this is a second kind of grip. Step 4 says lateral grip acts sideways to the car's motion. Sideways to the motion is hard to picture. The USC page says lateral grip acts perpendicular to the motion and keeps the car moving in the direction the wheels are pointed.",
+      "evidence": "https://repository.library.washu.edu/cgi/viewcontent.cgi?article=1311&context=mems500 ; https://illumin.usc.edu/the-four-most-important-parts-of-your-car/",
+      "answer": "fixed: Step 3 now says hysteresis is a second kind of grip. Step 4 now says lateral grip pushes across the car, rather than along its path."
+    },
+    {
+      "id": "C3",
+      "where": "tyres-4 step 3, step 4 and question 3",
+      "problem": "Step 3 correctly limits the 1.5 millimetre main-groove rule to Victoria and Western Australia, then says that figure is a legal floor, not a safe target to wear down to. F32 only holds the legal minimum. The not-a-safe-target point is not in F32. Step 4 says New South Wales says tread must be at least 1.5 millimetres deep, and Queensland and Tasmania ask for that depth on every part that touches the road. The opened Queensland page is the guide for a car used in a driving test, and says all tyres must have at least 1.5 mm on every part that touches the road. The opened Tasmania page is the suitable-vehicle guide for learning to drive, and asks for 1.5 mm over the entire tread width. The lesson tells those test-car rules as the general state wording. Question 3's why repeats that 1.5 millimetres is not a safe target, while the question cites F32 and F34. F34 holds RAC WA's 3 millimetre ideal and RACV's note that some tyre companies recommend 3 millimetres, which step 3 does not teach.",
+      "evidence": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair ; https://www.transport.wa.gov.au/getmedia/88fda9d0-e83c-4589-afb1-9e5248dddd91/DVS_P_RegularVehicleChecks.pdf ; https://www.qld.gov.au/transport/licensing/getting/vehicles ; https://www.transport.tas.gov.au/licensing/getting_your_car_licence/suitable_vehicle_guidelines ; https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/roadworthiness ; https://rac.com.au/horizons/drive/drive-storm",
+      "answer": "fixed: Step 4 now says Queensland's and Tasmania's 1.5 millimetre wording comes from guides for driving-test cars. The not-a-safe-target idea now sits with RAC WA's deeper ideal, and question 3 asks only for the legal minimum."
+    },
+    {
+      "id": "C4",
+      "where": "tyres-5 step 2 and question 1",
+      "problem": "The blowout advice is incomplete when checked word by word. The step says: A blowout can snatch the car sideways. South Australia, Queensland and RAC WA advise a firm grip without over-reacting. Ease off the accelerator, avoid sudden braking, and let the car slow. The opened South Australia handbook says a front blowout pulls the vehicle towards the blown tyre, a rear blowout makes the rear sway, do not brake suddenly, try not to over-react with the steering, ease off the accelerator, keep a firm grip, brake gently to stop, and keep the steering straight ahead. Queensland says the vehicle pulls strongly to the side for a front tyre and sways for a rear tyre, grip firmly and compensate for any pull to one side, do not immediately apply the brakes, then let the vehicle slow gradually and look for a safe place to stop. RAC WA says a front blowout pulls the car to the blown side, a rear blowout makes it sway, avoid sudden braking because that will cause loss of control, ease off the accelerator, then gradually apply the brake, keep a firm grip and keep the car heading straight, then at low speed switch on hazards and pull over. The step never says the front pulls and the rear sways, never says compensate for the pull or keep steering straight, never says South Australia's brake gently or RAC WA's gradual brake, and never gives the reason that sudden braking causes loss of control. Snatch the car sideways is not the sources' wording. Question 1's right answer, Grip firmly, ease off, avoid sudden braking, leaves out those same parts. The next step covers pulling over and hazards, but not the missing blowout actions.",
+      "evidence": "https://mylicence.sa.gov.au/road-rules/the-drivers-handbook/hazardous-driving ; https://www.qld.gov.au/transport/safety/holiday-travel/long-trips ; https://rac.com.au/horizons/drive/unexpected-car-emergencies",
+      "answer": "fixed: Step 2 now says a front blowout pulls the car aside and a rear blowout makes it sway, then firm grip, steer straight, and ease off. Step 3 now says no sudden braking because you can lose control, brake gently once slowed, and pull over. Question 1 matches that advice."
+    },
+    {
+      "id": "C5",
+      "where": "tyres-5 step 5, step 6 and question 4",
+      "problem": "Step 5 says run-flat tyres are usually limited to 80 km/h and need a working pressure monitor. F45 also says they can support the car for a limited distance, and RACV says many allow up to 80 km as well as 80 km/h. The step drops the distance limit. Step 6 says old tyres can become crumb rubber for roads, playgrounds and mats. F48 and the opened Austroads page say crumb rubber in asphalt has mostly come from truck tyres, and rubber from passenger car tyres remains largely underutilised. The lesson drops that limit and tells crumb rubber for roads as if it covers old tyres in general. Question 4 asks why stockpiles are a fire risk. The right answer is only Old tyres can burn, which repeats the question and stands out beside the longer wrong answers.",
+      "evidence": "https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/registration/standard-and-non-standard-vehicle-information/vehicle-standards-information/tyre-maintenance-and-repair ; https://www.racv.com.au/royalauto/transport/cars/flat-tyre-no-spare-what-to-do.html ; https://austroads.gov.au/latest-news/a-step-forward-for-the-use-of-non-truck-derived-crumb-rubber-in-asphalt-mixes ; https://www.dpi.qld.gov.au/initiatives/agtech/action/upcycled-rubber",
+      "answer": "fixed: Step 5 now says run-flat tyres can support the car for a limited distance. Step 6 now says Austroads finds most road crumb rubber comes from truck tyres. Question 4 no longer repeats its own question as the right answer."
+    }
+  ]
+}

@@ -1,0 +1,970 @@
+{
+  "station": "steam-engines",
+  "wing": "engines",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "The kettle lid that rattles",
+      "idea": "Boiling water turns into an invisible gas that takes up roughly 1,600 to 1,700 times more space, so trapping or cooling it creates a strong push or pull.",
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "From mine pump to factory",
+      "idea": "James Watt did not invent the steam engine; he made Thomas Newcomen's wasteful mine pump far more fuel-efficient with a separate condenser, then adapted steam to turn factory machinery.",
+      "facts": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Inside a steam locomotive",
+      "idea": "A steam locomotive carries its own fire and fire-tube boiler to drive pistons and wheels, and vents spent steam up the chimney to fan the fire — creating its rhythmic puff.",
+      "facts": [
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Why boilers burst",
+      "idea": "Trapped steam under rising pressure can tear a boiler apart, which drove the invention of automatic safety valves, strict engineering codes, and licensed boiler operators.",
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Steam that never left",
+      "idea": "Steam turbines still spin generators in coal, nuclear, combined-cycle gas and geothermal power stations worldwide, though thermodynamics means more than half the fuel's heat leaves as waste heat.",
+      "facts": [
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "At standard sea-level atmospheric pressure (about 101 kilopascals), liquid water boils into steam at 100 °C.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Steam",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science/steam",
+          "words": "At standard atmospheric pressure of 101 kilopascals (14.7 pounds per square inch), water boils at 100 °C (212 °F)."
+        },
+        {
+          "title": "It's Just a Phase: Modeling the Phases of Water",
+          "publisher": "UCAR Center for Science Education",
+          "url": "https://scied.ucar.edu/activity/modeling-phases-water",
+          "words": "Commonly, water boils at a temperature of 100° C (212° F), forming water vapor."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "In liquid water, molecules stick closely together, whereas boiling gives them enough heat energy to break apart into a free-moving gas.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Q & A: Why does water expand so much when it turns to steam?",
+          "publisher": "University of Illinois Urbana-Champaign Physics Van",
+          "url": "https://van.physics.illinois.edu/ask/listing/30776",
+          "words": "either the molecules form a big liquid blob or a free gas, not something in between."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "When liquid water turns to steam at atmospheric pressure, it expands to roughly 1,600 to 1,700 times its original liquid volume.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Gas: Molecular sizes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science/gas-state-of-matter/Molecular-sizes",
+          "words": "Recall that the volume of one gram of steam is about 1,600 times larger than the volume of one gram of liquid water."
+        },
+        {
+          "title": "48.27 Crush can by condensing steam",
+          "publisher": "University of California, Santa Barbara Physics Lecture Demonstrations",
+          "url": "https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/48.27.html",
+          "words": "We see that the specific volume of the steam is about 1,600 times that of the liquid."
+        },
+        {
+          "title": "Why do frozen turkeys explode when deep-fried?",
+          "publisher": "University of Richmond",
+          "url": "https://urnow.richmond.edu/features/article/-/20608/why-do-frozen-turkeys-explode-when-deep-fried.html",
+          "words": "When water absorbs heat, it changes to its gas phase, steam. Steam occupies 1,700 times the volume as the same number of liquid water molecules."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Expanding steam pushes outwards with force — the same push that forces steam through a kettle whistle also expands under pressure inside a steam engine to do mechanical work.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Why do frozen turkeys explode when deep-fried?",
+          "publisher": "University of Richmond",
+          "url": "https://urnow.richmond.edu/features/article/-/20608/why-do-frozen-turkeys-explode-when-deep-fried.html",
+          "words": "The force of expanding gas pushes steam out of the kettle through the whistle, causing the squealing noise."
+        },
+        {
+          "title": "Steam engine",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/steam-engine",
+          "words": "In a steam engine, hot steam, usually supplied by a boiler, expands under pressure, and part of the heat energy is converted into work."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Pure steam is an invisible, odourless gas; the white cloud visible above a kettle spout is actually a mist of tiny liquid water droplets formed as steam cools and partly condenses in the air.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Steam",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science/steam",
+          "words": "Steam, odourless, invisible gas consisting of vaporized water. It is usually interspersed with minute droplets of water, which gives it a white, cloudy appearance."
+        },
+        {
+          "title": "Steam Basics for Food Processors",
+          "publisher": "Oklahoma State University Extension",
+          "url": "https://extension.okstate.edu/fact-sheets/steam-basics-for-food-processors",
+          "words": "Steam, or water vapor, is invisible. Only through partial condensation does it appear as a mist (Heald, 1988)."
+        },
+        {
+          "title": "It's Just a Phase: Modeling the Phases of Water",
+          "publisher": "UCAR Center for Science Education",
+          "url": "https://scied.ucar.edu/activity/modeling-phases-water",
+          "words": "However, the steam that you see consists of very small water droplets suspended in the air, while water vapor is the invisible gas"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Boiling water at standard atmospheric pressure absorbs roughly 2,256 to 2,260 kilojoules of heat per kilogram to turn into steam while its temperature stays steady during the phase change.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "University Physics Volume 2: 1.5 Phase Changes",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes",
+          "words": "The temperature again remains constant during this phase change while the water absorbs 2256 kJ/kg of heat and turns into steam."
+        },
+        {
+          "title": "Steam",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science/steam",
+          "words": "At standard atmospheric pressure it is 2,260 kilojoules per kg (972 BTU [British thermal units] per pound)."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Trapping steam inside a closed vessel raises the internal pressure, and higher pressure raises the boiling point of water so it boils at a higher temperature than in an open kettle.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Steam Basics for Food Processors",
+          "publisher": "Oklahoma State University Extension",
+          "url": "https://extension.okstate.edu/fact-sheets/steam-basics-for-food-processors",
+          "words": "Since the boiler is a closed vessel, the steam becomes compressed as more steam is generated and the pressure in the boiler rises."
+        },
+        {
+          "title": "University Physics Volume 2: 1.5 Phase Changes",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes",
+          "words": "At higher pressure, the boiling point is higher, and at lower pressure, it is lower."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Cooling steam back into liquid water shrinks it to about 1/1,600 of its volume, leaving a partial vacuum in a sealed chamber — the suction effect early steam engines used to move a piston.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "48.27 Crush can by condensing steam",
+          "publisher": "University of California, Santa Barbara Physics Lecture Demonstrations",
+          "url": "https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/48.27.html",
+          "words": "When the steam condenses, then, it takes up 1/1,600 its original volume."
+        },
+        {
+          "title": "Gas: Molecular sizes",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science/gas-state-of-matter/Molecular-sizes",
+          "words": "Recall that the volume of one gram of steam is about 1,600 times larger than the volume of one gram of liquid water."
+        },
+        {
+          "title": "James Watt and the University of Glasgow",
+          "publisher": "University of Glasgow",
+          "url": "https://www.gla.ac.uk/events/jameswatt/jwanduofg/",
+          "words": "When a spray of cold water was injected inside the cylinder, the steam condensed, which formed a partial vacuum."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "The popular story that James Watt discovered steam power as a boy watching a boiling kettle lift its lid is widely regarded as a myth: the Science History Institute notes he likely became interested in steam as a young adult, and the Science Museum notes kettle artefacts tied to the story rest on dubious company folklore.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Watt's First Experiment",
+          "publisher": "Science History Institute",
+          "url": "https://digital.sciencehistory.org/works/1c18dg548",
+          "words": "Although Watt in fact probably became interested in steam energy as a young adult, this myth of his \"first experiment\" continues in popularity today."
+        },
+        {
+          "title": "Bachelor's Stove by James Watt",
+          "publisher": "Science Museum Group Collection",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co48539/bachelors-stove-by-james-watt",
+          "words": "artefacts claimed to be associated with him on somewhat dubious foundations being created 'from the materials of company folklore'"
+        },
+        {
+          "title": "Remembering James Watt",
+          "publisher": "Science Museum",
+          "url": "https://blog.sciencemuseum.org.uk/remembering-james-watt/",
+          "words": "acquired Watt's alleged 'philosophising steam kettle', associated with the story that Watt's steam projects were inspired by watching a boiling kettle."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "James Watt did not invent the steam engine: decades earlier, around 1712, English inventor Thomas Newcomen built a practical atmospheric steam engine with a piston to pump water out of mines.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Steam engine",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/steam-engine",
+          "words": "In about 1712 another Englishman, Thomas Newcomen, developed a more efficient steam engine with a piston separating the condensing steam from the water."
+        },
+        {
+          "title": "5 Propulsion Breakthroughs That Got America Moving",
+          "publisher": "American Society of Mechanical Engineers",
+          "url": "https://www.asme.org/topics-resources/content/5-propulsion-breakthroughs-that-got-america-moving",
+          "words": "Thomas Newcomen developed an atmospheric steam engine around 1712 for pumping water from mines."
+        },
+        {
+          "title": "James Watt and the University of Glasgow",
+          "publisher": "University of Glasgow",
+          "url": "https://www.gla.ac.uk/events/jameswatt/jwanduofg/",
+          "words": "In the early 1710s Thomas Newcomen (1664-1729) invented an atmospheric steam engine, principally for pumping water out of mines."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Newcomen's engine did not push the piston with high-pressure steam; instead, cold water sprayed into the steam-filled cylinder condensed the steam into a partial vacuum so outside air pressure pushed the piston down to lift mine pump rods.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "James Watt and the University of Glasgow",
+          "publisher": "University of Glasgow",
+          "url": "https://www.gla.ac.uk/events/jameswatt/jwanduofg/",
+          "words": "The greater atmospheric pressure outside the cylinder pushed down the piston, which in turn raised the pump rods."
+        },
+        {
+          "title": "Energy conversion: Developments of the Industrial Revolution",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/energy-conversion/Developments-of-the-Industrial-Revolution",
+          "words": "With the admission of cooling water, the steam condensed, creating a vacuum. The atmospheric pressure in the mine acted on the piston"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Watt's real breakthrough started when he was asked to repair the University of Glasgow's teaching model of a Newcomen engine in the winter of 1763–64 and noticed how much steam and heat it wasted.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "James Watt and the University of Glasgow",
+          "publisher": "University of Glasgow",
+          "url": "https://www.gla.ac.uk/events/jameswatt/jwanduofg/",
+          "words": "Watt was asked by Anderson to repair the University's model Newcomen engine in the winter of 1763-4, which had proved repeatedly troublesome."
+        },
+        {
+          "title": "Watt steam engine",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/Watt-steam-engine",
+          "words": "While repairing a model Newcomen steam engine in 1764, Watt was perturbed by its waste of steam."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "In 1765 Watt conceived his key improvement — the separate condenser, patented in 1769 — which condensed spent steam in a separate cool chamber so the main cylinder did not have to be cooled and reheated on every stroke.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "James Watt and the University of Glasgow",
+          "publisher": "University of Glasgow",
+          "url": "https://www.gla.ac.uk/events/jameswatt/jwanduofg/",
+          "words": "Watt had the realisation in 1765 that a great deal of heat was wasted in the condensation process"
+        },
+        {
+          "title": "James Watt and the separate condenser",
+          "publisher": "Science Museum",
+          "url": "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/",
+          "words": "On 5 January 1769 a patent was given to Scottish engineer James Watt for his separate condenser."
+        },
+        {
+          "title": "Watt steam engine",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/Watt-steam-engine",
+          "words": "In 1769 Watt took out the famous patent for “A New Invented Method of Lessening the Consumption of Steam and Fuel in Fire Engines.”"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Keeping the main cylinder hot cut fuel use sharply: the Science Museum says steam engines with Watt's condenser burned two-thirds less coal.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "James Watt and the separate condenser",
+          "publisher": "Science Museum",
+          "url": "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/",
+          "words": "Steam engines with Watt's condenser burned 2/3rds less coal, making them capable of working not just on mines but in factories, mills, workshops"
+        }
+      ],
+      "who": "Science Museum"
+    },
+    {
+      "id": "F15",
+      "says": "Watt's later business partner was Matthew Boulton. The University of Glasgow says their improved steam engines were much more efficient than Newcomen's.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "James Watt and the University of Glasgow",
+          "publisher": "University of Glasgow",
+          "url": "https://www.gla.ac.uk/events/jameswatt/jwanduofg/",
+          "words": "In collaboration with his later business partner Matthew Boulton (1728-1809), Watt's improved steam engines were significantly more efficient than Newcomen's"
+        }
+      ],
+      "who": "University of Glasgow"
+    },
+    {
+      "id": "F16",
+      "says": "The Science Museum says burning less coal let engines with Watt's condenser work in factories, mills and workshops, and anywhere else that needed power, not only at mines.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "James Watt and the separate condenser",
+          "publisher": "Science Museum",
+          "url": "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/",
+          "words": "making them capable of working not just on mines but in factories, mills, workshops, and anywhere else that needed power."
+        }
+      ],
+      "who": "Science Museum"
+    },
+    {
+      "id": "F17",
+      "says": "James Watt thought high-pressure steam was too dangerous to be practical. Cornish engineer Richard Trevithick used it anyway, because it allowed much more compact and efficient engines.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Energy conversion: Developments of the Industrial Revolution",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/energy-conversion/Developments-of-the-Industrial-Revolution",
+          "words": "he refused to use steam under high pressure for reasons of safety."
+        },
+        {
+          "title": "Richard Trevithick",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/Richard-Trevithick",
+          "words": "He soon realized that, by using high-pressure steam and allowing it to expand within the cylinder, a much smaller and lighter engine could be built"
+        },
+        {
+          "title": "Richard Trevithick",
+          "publisher": "American Society of Mechanical Engineers",
+          "url": "https://asme.org/topics-resources/content/richard-trevithick",
+          "words": "utilization of high pressure steam was too dangerous to be practical"
+        },
+        {
+          "title": "Richard Trevithick",
+          "publisher": "American Society of Mechanical Engineers",
+          "url": "https://asme.org/topics-resources/content/richard-trevithick",
+          "words": "much more compact and more efficient"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Richard Trevithick completed the first successful steam locomotive to haul a load on rails in 1804.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Stephenson's Rocket, Rainhill and the rise of the locomotive",
+          "publisher": "National Railway Museum",
+          "url": "https://www.railwaymuseum.org.uk/objects-and-stories/stephensons-rocket-rainhill-and-rise-locomotive",
+          "words": "engineer Richard Trevithick had completed the first successful steam-powered locomotive to haul a load on rails in 1804"
+        },
+        {
+          "title": "Steam engine",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/steam-engine",
+          "words": "in 1803 he built a steam locomotive that in February 1804 made a successful run on a horsecar route in Wales."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "In October 1829 the Stephensons' locomotive Rocket won the Rainhill Trials near Liverpool. Britain's National Railway Museum says its better boiler and its blast-pipe exhaust made the design revolutionary.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Stephenson's Rocket, Rainhill and the rise of the locomotive",
+          "publisher": "National Railway Museum",
+          "url": "https://www.railwaymuseum.org.uk/objects-and-stories/stephensons-rocket-rainhill-and-rise-locomotive",
+          "words": "Conducted over nine days in October 1829 on a purpose-built line near Rainhill, outside Liverpool, the trials ignited public fascination with locomotive power."
+        },
+        {
+          "title": "History of technology: Steam locomotive",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/history-of-technology/Steam-locomotive",
+          "words": "the famous Rocket, which won a competition held by the proprietors of the railway at Rainhill, outside Liverpool, in 1829."
+        },
+        {
+          "title": "George Stephenson",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/George-Stephenson",
+          "words": "its multitube boiler and its system of exhausting the steam and creating a draft in its firebox"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "A steam locomotive burns fuel such as coal in a firebox, and many pull a tender, a separate car that carries the fuel and water.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Locomotive",
+          "publisher": "Encyclopaedia Britannica Students",
+          "url": "https://kids.britannica.com/students/article/locomotive/275519",
+          "words": "The firebox at the rear end of the boiler is fed with coal or oil"
+        },
+        {
+          "title": "History of technology: Steam locomotive",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/history-of-technology/Steam-locomotive",
+          "words": "horizontal cylinders mounted beneath a multitubular boiler with a firebox at the rear and a tender carrying supplies of water and fuel."
+        },
+        {
+          "title": "How steam locomotives work",
+          "publisher": "Trains",
+          "url": "https://www.trains.com/trn/train-basics/abcs-of-railroading/how-a-steam-locomotive-works/",
+          "words": "a separate car semi-permanently coupled to the locomotive"
+        },
+        {
+          "title": "Locomotive Workings",
+          "publisher": "Great Central Railway",
+          "url": "https://www.gcrailway.co.uk/about/engine-shed/locomotive-workings/",
+          "words": "Coal is burned in the firebox, producing heat."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Rocket's boiler sent hot gases from the fire through many narrow tubes instead of one large one, which made it a more effective boiler.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Boiler",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/boiler",
+          "words": "In the fire-tube type, the water surrounds the steel tubes through which hot gases from the furnace flow."
+        },
+        {
+          "title": "Stephenson's Rocket, Rainhill and the rise of the locomotive",
+          "publisher": "National Railway Museum",
+          "url": "https://www.railwaymuseum.org.uk/objects-and-stories/stephensons-rocket-rainhill-and-rise-locomotive",
+          "words": "the use of a large number of narrow-bore fire tubes, rather than a simple large flue"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Valves admit pressurised steam from the boiler into the cylinders to push pistons back and forth in reciprocating motion, and connecting rods turn that motion into spinning driving wheels.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Steam engine",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/steam-engine",
+          "words": "In a reciprocating engine, the piston and cylinder type of steam engine, steam under pressure is admitted into the cylinder by a valve mechanism."
+        },
+        {
+          "title": "Locomotive",
+          "publisher": "Encyclopaedia Britannica Students",
+          "url": "https://kids.britannica.com/students/article/locomotive/275519",
+          "words": "Steam from the boiler is fed to the cylinders to move pistons back and forth (reciprocating motion)."
+        },
+        {
+          "title": "Locomotive",
+          "publisher": "Encyclopaedia Britannica Students",
+          "url": "https://kids.britannica.com/students/article/locomotive/275519",
+          "words": "Connecting rods from the pistons then move the driving wheels."
+        },
+        {
+          "title": "Locomotive Workings",
+          "publisher": "Great Central Railway",
+          "url": "https://www.gcrailway.co.uk/about/engine-shed/locomotive-workings/",
+          "words": "The high-pressure steam is directed into cylinders, where it pushes pistons back and forth."
+        },
+        {
+          "title": "Locomotive Workings",
+          "publisher": "Great Central Railway",
+          "url": "https://www.gcrailway.co.uk/about/engine-shed/locomotive-workings/",
+          "words": "The pistons are connected to the locomotive's driving wheels via connecting rods."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Used steam exhausted from the cylinders is directed up the chimney through a blastpipe, drawing fresh air through the firebox so the fire burns harder automatically whenever the locomotive works harder.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "George Stephenson",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/George-Stephenson",
+          "words": "introduced the “steam blast,” by which exhaust steam was redirected up the chimney, pulling air after it and increasing the draft."
+        },
+        {
+          "title": "Stephenson's Rocket, Rainhill and the rise of the locomotive",
+          "publisher": "National Railway Museum",
+          "url": "https://www.railwaymuseum.org.uk/objects-and-stories/stephensons-rocket-rainhill-and-rise-locomotive",
+          "words": "from a more effective boiler to a blast-pipe exhaust which made the engine self-regulating, that made Stephenson's design revolutionary"
+        },
+        {
+          "title": "How steam locomotives work",
+          "publisher": "Trains",
+          "url": "https://www.trains.com/trn/train-basics/abcs-of-railroading/how-a-steam-locomotive-works/",
+          "words": "As the exhaust steam blasts upward toward the stack, it provides a draft for the fire"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "The puffing sound of a steam locomotive comes from used steam escaping up the chimney in bursts.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Locomotive",
+          "publisher": "Encyclopaedia Britannica Students",
+          "url": "https://kids.britannica.com/students/article/locomotive/275519",
+          "words": "the intermittent release of the steam up the stack is responsible for the locomotive's puffing"
+        },
+        {
+          "title": "Locomotive Workings",
+          "publisher": "Great Central Railway",
+          "url": "https://www.gcrailway.co.uk/about/engine-shed/locomotive-workings/",
+          "words": "the steam is released through the chimney, creating the characteristic exhaust sound"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "A boiler is a closed vessel, so making more steam pushes the pressure up. If the steam has no way out, the boiler can explode.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Boiler",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/boiler",
+          "words": "continued addition of heat to water in a closed vessel without means of steam escape results in a rise in pressure and, ultimately, in explosion"
+        },
+        {
+          "title": "Steam Basics for Food Processors",
+          "publisher": "Oklahoma State University Extension",
+          "url": "https://extension.okstate.edu/fact-sheets/steam-basics-for-food-processors",
+          "words": "Since the boiler is a closed vessel, the steam becomes compressed as more steam is generated and the pressure in the boiler rises."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "The American Society of Mechanical Engineers says there were thousands of boiler explosions in the United States and Europe in the 19th century, some of which killed many people.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "The History of ASME's Boiler and Pressure Vessel Code",
+          "publisher": "American Society of Mechanical Engineers",
+          "url": "https://www.asme.org/topics-resources/content/the-history-of-asmes-boiler-and-pressure",
+          "words": "In the 19th century there were literally thousands of boiler explosions in the United States and Europe, some of which resulted in many deaths."
+        },
+        {
+          "title": "Energy conversion: Developments of the Industrial Revolution",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/energy-conversion/Developments-of-the-Industrial-Revolution",
+          "words": "Many of the early high-pressure steam boilers exploded because of poor materials and faulty methods of construction."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "On 27 April 1865, boilers exploded aboard the Mississippi River steamboat Sultana near Memphis, Tennessee, causing the deadliest maritime disaster in United States history.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Valmore Lambert",
+          "publisher": "U.S. National Park Service",
+          "url": "https://www.nps.gov/people/valmore-lambert.htm",
+          "words": "On April 27, 1865, as the Sultana was heading north from Memphis, Tennessee, three of the four boilers exploded."
+        },
+        {
+          "title": "7 of the World's Deadliest Shipwrecks",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/list/7-of-the-worlds-deadliest-shipwrecks",
+          "words": "On April 27, 1865, the deadliest maritime disaster in U.S. history occurred when the side-wheel steamship SS Sultana exploded on the Mississippi River"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "French inventor Denis Papin invented the closed pressure cooker (steam digester) in 1679 and designed the first boiler safety valve to stop steam pressure building up to dangerous levels.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Denis Papin (1647 - 1713) - Biography",
+          "publisher": "University of St Andrews MacTutor History of Mathematics",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Papin/",
+          "words": "In 1679 Papin invented the pressure cooker which he demonstrated to the Royal Society"
+        },
+        {
+          "title": "Denis Papin (1647 - 1713) - Biography",
+          "publisher": "University of St Andrews MacTutor History of Mathematics",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Papin/",
+          "words": "He designed a safety valve to prevent the pressure of steam building up to dangerous levels."
+        },
+        {
+          "title": "Boiler",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/boiler",
+          "words": "The first boiler with a safety valve was designed by Denis Papin of France in 1679"
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "A safety valve protects a boiler by opening to let steam out before the pressure goes above the safe limit. United States rules for ships say each steam boiler must have at least one.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Boiler",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/boiler",
+          "words": "A safety valve is set to allow escape of steam at pressures above normal operating pressure"
+        },
+        {
+          "title": "46 CFR Part 53 Subpart 53.05 — Pressure Relieving Devices",
+          "publisher": "Electronic Code of Federal Regulations (U.S. Coast Guard)",
+          "url": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-53/subpart-53.05",
+          "words": "Each steam boiler must have at least one safety valve."
+        },
+        {
+          "title": "49 CFR Part 230 Subpart B — Safety Relief Valves",
+          "publisher": "Electronic Code of Federal Regulations (U.S. Federal Railroad Administration)",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-II/part-230/subpart-B/subject-group-ECFRb23e18f0de5b669",
+          "words": "At least one safety relief valve shall be set to open at a pressure not exceeding the MAWP."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Governments responded to repeated boiler disasters with laws requiring official inquiries, such as Britain's Boiler Explosions Act 1882 and its 1890 amendment covering mine boilers and British ships.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Boiler Explosions Act 1890, section 2",
+          "publisher": "UK National Archives (legislation.gov.uk)",
+          "url": "https://www.legislation.gov.uk/ukpga/Vict/53-54/35/section/2/enacted",
+          "words": "the said Act shall apply in the case of any boiler explosion occurring on board a British ship."
+        },
+        {
+          "title": "Boiler Explosions Act (1882) Amendment Bill — Commons Debate, 28 July 1890",
+          "publisher": "UK Parliament Hansard",
+          "url": "https://hansard.parliament.uk/commons/1890-07-28/debates/b1541092-bbb6-442d-bf87-aca5802a7569/BoilerExplosionsAct(1882)AmendmentBill%E2%80%94(No339)",
+          "words": "The object of the Bill is to transfer investigations into explosions of boilers connected with mines from the Home Office to the Board of Trade."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Engineering standards such as the ASME Boiler and Pressure Vessel Code establish rules for the design, fabrication and inspection of boilers and pressure vessels, and are incorporated directly into modern safety regulations.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "The History of ASME's Boiler and Pressure Vessel Code",
+          "publisher": "American Society of Mechanical Engineers",
+          "url": "https://www.asme.org/topics-resources/content/the-history-of-asmes-boiler-and-pressure",
+          "words": "provide rules for the design, fabrication and inspection of boilers and pressure vessels."
+        },
+        {
+          "title": "46 CFR Part 53 Subpart 53.05 — Pressure Relieving Devices",
+          "publisher": "Electronic Code of Federal Regulations (U.S. Coast Guard)",
+          "url": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-53/subpart-53.05",
+          "words": "the safety valve requirements for steam boilers must be as indicated in HG-400 and HG-401 of Section IV of the ASME BPVC"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Safe Work Australia lists operating a boiler, steam turbine or reciprocating (piston) steam engine as high risk work, which needs a high risk work licence. The person doing it must be over the age of 18.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "High risk work licences",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/licences",
+          "words": "operating a boiler, steam turbine or reciprocating steam engine."
+        },
+        {
+          "title": "High risk work licences",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/licences",
+          "words": "You must have the right high risk work licence and be over the age of 18 to perform high risk work."
+        },
+        {
+          "title": "High risk work licences",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/licences-and-registrations/licences/high-risk-work-licences",
+          "words": "Work that has a high risk of injury or death is called high risk work."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Instead of pushing pistons back and forth, a steam turbine lets moving steam push rows of blades on a shaft. The spinning shaft drives a generator that makes electricity.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Steam engine",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/steam-engine",
+          "words": "In the steam turbine, steam is discharged at high velocity through nozzles and then flows through a series of stationary and moving blades"
+        },
+        {
+          "title": "Electricity explained: How electricity is generated",
+          "publisher": "U.S. Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+          "words": "where fuel is burned to produce hot water and steam in a heat exchanger, and the steam powers a turbine that drives a generator."
+        },
+        {
+          "title": "How electricity is generated",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+          "words": "pushes a series of blades mounted on a rotor shaft"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "The US Energy Information Administration said in 2023 that steam turbines generate most of the world's electricity. CSIRO says Australia's coal power stations use steam turbines too.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Electricity explained: How electricity is generated",
+          "publisher": "U.S. Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+          "words": "Steam turbines are used to generate most of the world's electricity, and they accounted for about 42% of U.S. electricity generation in 2022."
+        },
+        {
+          "title": "Steam engine",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/steam-engine",
+          "words": "The turbine is the universal means used to generate large quantities of electric power with steam."
+        },
+        {
+          "title": "The question of nuclear in Australia's electricity sector",
+          "publisher": "CSIRO",
+          "url": "https://www.csiro.au/en/news/All/Articles/2024/December/Nuclear-explainer",
+          "words": "Australia operates a similar steam turbine based technology in coal generation"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "In a steam power station, fuel heats water under pressure into high-temperature steam to spin a turbine-generator, after which the steam is condensed back into liquid water.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Physics: 12.4 Applications of Thermodynamics: Heat Engines, Heat Pumps, and Refrigerators",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/physics/pages/12-4-applications-of-thermodynamics-heat-engines-heat-pumps-and-refrigerators",
+          "words": "In this process, water is boiled under pressure to form high-temperature steam, which is used to run steam turbine-generators and then condensed back to water"
+        },
+        {
+          "title": "Electricity explained: How electricity is generated",
+          "publisher": "U.S. Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+          "words": "where fuel is burned to produce hot water and steam in a heat exchanger, and the steam powers a turbine that drives a generator."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Nuclear power plants work on the same steam-turbine machinery as coal-fired power stations, with nuclear fuel in a reactor replacing the coal boiler to produce steam.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Nuclear power",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/technology/nuclear-power",
+          "words": "a nuclear power plant is similar to a large coal-fired power plant, with pumps, valves, steam generators, turbines, electric generators, condensers"
+        },
+        {
+          "title": "Electricity explained: How electricity is generated",
+          "publisher": "U.S. Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+          "words": "Nuclear power reactors use nuclear fuel rods to produce steam. Solar thermal power plants and most geothermal power plants use steam turbines."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Combined-cycle natural gas power stations capture hot exhaust from a gas turbine in a heat recovery steam generator (HRSG) to boil water into high-pressure steam and drive an extra steam turbine.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "How Gas Turbine Power Plants Work",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/hgeo/how-gas-turbine-power-plants-work",
+          "words": "A HRSG generates steam by capturing heat from the turbine exhaust. These boilers are also known as heat recovery steam generators."
+        },
+        {
+          "title": "How Gas Turbine Power Plants Work",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/hgeo/how-gas-turbine-power-plants-work",
+          "words": "High-pressure steam from these boilers can be used to generate additional electric power with steam turbines, a configuration called a combined cycle."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Solar thermal power plants and most geothermal power plants also use steam turbines to generate electricity.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Electricity explained: How electricity is generated",
+          "publisher": "U.S. Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+          "words": "Nuclear power reactors use nuclear fuel rods to produce steam. Solar thermal power plants and most geothermal power plants use steam turbines."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Under the second law of thermodynamics, no heat engine — including a steam turbine — can convert all of its heat input into mechanical work or electricity, so a large share of energy is always rejected as heat.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Physics: 12.4 Applications of Thermodynamics: Heat Engines, Heat Pumps, and Refrigerators",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/physics/pages/12-4-applications-of-thermodynamics-heat-engines-heat-pumps-and-refrigerators",
+          "words": "According to the second law of thermodynamics, heat engines cannot have perfect conversion of heat into work."
+        },
+        {
+          "title": "Physics: 12.4 Applications of Thermodynamics: Heat Engines, Heat Pumps, and Refrigerators",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/physics/pages/12-4-applications-of-thermodynamics-heat-engines-heat-pumps-and-refrigerators",
+          "words": "Gasoline and diesel engines, jet engines, and steam turbines that generate electricity are all examples of heat engines."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Coal power stations turn only part of their heat into electricity: the US Department of Energy says the average United States coal plant is near 33 per cent efficient, and OpenStax gives a usual figure of 42 per cent.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Transformative Power Systems",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/hgeo/transformative-power-systems",
+          "words": "The average coal-fired power plant in the United States operates near 33% efficiency."
+        },
+        {
+          "title": "Physics: 12.4 Applications of Thermodynamics: Heat Engines, Heat Pumps, and Refrigerators",
+          "publisher": "OpenStax",
+          "url": "https://openstax.org/books/physics/pages/12-4-applications-of-thermodynamics-heat-engines-heat-pumps-and-refrigerators",
+          "words": "close to the usual value of 42 percent for coal-burning power stations."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "When a coal-fired steam power station converts 33 to 42 per cent of its fuel heat into electricity, the remaining 58 to 67 per cent is lost as waste heat rather than turned into electrical power.",
+      "kind": "worked",
+      "from": [
+        "F41"
+      ],
+      "sources": []
+    },
+    {
+      "id": "F43",
+      "says": "Combined-heat-and-power (CHP) plants and cogenerators recover heat that is not converted into electricity so it can be put to useful work instead of being wasted.",
+      "kind": "fact",
+      "sources": [
+        {
+          "title": "Electricity explained: How electricity is generated",
+          "publisher": "U.S. Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+          "words": "Combined-heat-and-power plants (CHP) and cogenerators, use the heat that is not directly converted to electricity"
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact date and casualty count of the 1905 Grover Shoe Factory boiler explosion in Brockton, Massachusetts, and the 1915 publication year of the first ASME Boiler and Pressure Vessel Code: ASME's history page lists March 10, 1905 (with 58 deaths and 117 injuries) and 1915 for the code, whereas other boiler-board references list March 20, 1905 and higher injury totals, and no second open HTML authoritative source was verified for the 1915 edition date.",
+    "Exact peak thermal efficiency percentages for Thomas Newcomen's atmospheric engine (~1%), James Watt's early engine (~2%), and late reciprocating steam locomotives (~6%): each percentage was verified in Encyclopaedia Britannica, but lacked a second independent authoritative source.",
+    "Exact death toll of the 1865 SS Sultana boiler explosion: the U.S. National Park Service states 'more than 1000' (and ~1,169 in another NPS notice) while Encyclopaedia Britannica estimates 'some 1,800', so no single casualty figure was asserted.",
+    "Low-water overheating boiler explosions (where a boiler keeps firing after running dry and ruptures when water returns to red-hot metal): documented in a Minnesota Department of Labor and Industry investigation report, but omitted because a second open non-PDF authoritative HTML source was not verified for this safety mechanism.",
+    "Exact 1698 patent year for Thomas Savery's hand-operated steam mine pump and exact 1781 date for Watt's rotative engine: verified only in Encyclopaedia Britannica without a second independent source opened.",
+    "Changed in Claude's source check: Britannica's pages could not be opened, so facts resting on them gained another source, were narrowed to what an opened page says, or were cut (F25, on how steam locomotives gave way to other engines and their low efficiency; the 75 per cent fuel saving in F14; rotative engines in F15; what factories used before steam in F16). F35 now gives the source and year of its claim about the world's electricity, because the share is changing. F33 names Safe Work Australia; the licence classes have size limits, so not every small engine needs one."
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "id": "tyres",
+  "intro": "How four patches of rubber grip the road, what the sidewall numbers mean, and what pressure, tread and a flat tyre change.",
+  "theory": [
+    "physics-1",
+    "physics-7",
+    "chemistry-7"
+  ],
+  "live": true,
+  "lessons": [
+    {
+      "id": "tyres-1",
+      "title": "Four patches of rubber",
+      "steps": [
+        {
+          "heading": "The only part touching the road",
+          "text": "Tyres are the only part of the car that touches the road. Each tyre flattens into a small contact patch, the area of rubber that grips the road.",
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "heading": "Grip starts with friction",
+          "text": "Tyres grip by friction between the rubber tread and the road. On dry roads most grip comes from adhesion, the rubber sticking to the surface. Adhesion drops sharply when the road is wet.",
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "heading": "Rubber flexing over bumps",
+          "text": "A second kind of grip is called hysteresis. The rubber compresses and springs back over tiny bumps in the road, and that flexing helps the tyre hold on.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "heading": "Sideways grip in a bend",
+          "text": "Lateral grip pushes across the car, rather than along its path. It keeps the car travelling in the direction the wheels are pointed, such as through a bend.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "heading": "One tyre, a limited grip",
+          "text": "A tyre cannot give its strongest cornering grip and its strongest braking or accelerating grip at the same time. Asking for both at once uses up the grip available.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "heading": "Rolling takes some of the engine's work",
+          "text": "As a tyre rolls, rolling resistance opposes that rotation and makes the engine work harder. That drag is a normal part of how a tyre rolls, and it uses fuel.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is the contact patch?",
+          "right": "The flattened area where the tyre meets the road",
+          "wrong": [
+            "The outer wall that carries the size numbers",
+            "The metal rim that the tyre is seated on",
+            "The groove that channels water away from the tread"
+          ],
+          "why": "A tyre flattens slightly where it meets the road, and that flat area is the contact patch.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "ask": "What happens to dry-road adhesion when the road is wet?",
+          "right": "Adhesion drops sharply on a wet road",
+          "wrong": [
+            "Adhesion rises because the rubber cools",
+            "Adhesion stays the same on wet or dry roads",
+            "Adhesion moves from the tread to the sidewall"
+          ],
+          "why": "On dry roads most tyre friction comes from adhesion, which drops sharply when the road is wet.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "ask": "Can a tyre give its strongest cornering grip and its strongest braking grip together?",
+          "right": "No, it cannot do both at the same time",
+          "wrong": [
+            "Yes, if the contact patch stays small",
+            "Yes, but only while the road is wet",
+            "Yes, if rolling resistance is kept low"
+          ],
+          "why": "A tyre cannot deliver maximum cornering force and maximum braking force at the same time.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "ask": "What does rolling resistance do as a tyre rolls?",
+          "right": "It opposes rotation and makes the engine work harder",
+          "wrong": [
+            "It increases sideways grip through every bend",
+            "It shrinks the small contact patch on the road",
+            "It sticks the rubber more firmly onto a dry road surface"
+          ],
+          "why": "Rolling resistance opposes rotation, so the engine has to work harder.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tyres-2",
+      "title": "The numbers on the sidewall",
+      "steps": [
+        {
+          "heading": "The width comes first",
+          "text": "Look at the sidewall, the outer wall of the tyre. In a metric size, the first three-digit number is the width in millimetres from one sidewall to the other.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "heading": "The figure after the slash",
+          "text": "The two-digit number after the slash is the aspect ratio. It shows sidewall height as a percentage of the tyre's width, so a higher figure means a taller sidewall.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "heading": "The letter R and the rim size",
+          "text": "The letter R means radial-ply construction, with cords running across the tyre from the bead, the inner edge on the rim. The next number is the rim diameter in inches.",
+          "facts": [
+            "F12",
+            "F13"
+          ]
+        },
+        {
+          "heading": "Load index and speed rating",
+          "text": "The load index is a code checked on a chart for the most weight the tyre can carry. The speed rating is a letter for the highest speed the tyre can handle under load.",
+          "facts": [
+            "F14",
+            "F15"
+          ]
+        },
+        {
+          "heading": "A date code, and rubber that ages",
+          "text": "The last four digits of the DOT code show the week and year of manufacture. Tyres, including spares, deteriorate as the rubber ages, even if the car travels few kilometres.",
+          "facts": [
+            "F16",
+            "F17"
+          ]
+        },
+        {
+          "heading": "Age advice is not one national rule",
+          "text": "Michelin Australia, Bridgestone Australia and Continental Tyres Australia each recommend replacement at 10 years. RAA, RACV and RAC WA give different age advice, and none of it is a legal limit.",
+          "facts": [
+            "F18",
+            "F19"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "In a metric tyre size, what does the first three-digit number show?",
+          "right": "The tyre width in millimetres",
+          "wrong": [
+            "The sidewall height in inches",
+            "The rim diameter in millimetres",
+            "The week the tyre was made"
+          ],
+          "why": "The first three-digit number is the width from sidewall to sidewall, in millimetres.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "ask": "What does the aspect ratio show?",
+          "right": "Sidewall height as a percentage of width",
+          "wrong": [
+            "The rim diameter measured in inches",
+            "The most weight the tyre can carry",
+            "The highest speed the tyre is built to handle"
+          ],
+          "why": "The aspect ratio shows sidewall height as a percentage of the tyre's width.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "ask": "What does the letter R stand for in a tyre size?",
+          "right": "Radial-ply construction of the tyre",
+          "wrong": [
+            "The speed rating printed on the wall",
+            "The load index checked on a chart",
+            "The week and year of manufacture"
+          ],
+          "why": "The letter R stands for radial-ply construction.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "ask": "What do Michelin Australia, Bridgestone Australia and Continental Tyres Australia each recommend?",
+          "right": "Replacing tyres at 10 years from manufacture",
+          "wrong": [
+            "Treating 10 years as an Australian legal limit",
+            "Ignoring tyre age if the tread still looks deep",
+            "Using one club's age advice as a national rule"
+          ],
+          "why": "Those three tyre makers each recommend replacement once tyres reach 10 years from manufacture.",
+          "facts": [
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tyres-3",
+      "title": "Pressure",
+      "steps": [
+        {
+          "heading": "The placard on the car",
+          "text": "The recommended sizes, ratings and pressures are on a tyre placard, a sticker usually in the door jamb, glove box or fuel flap, and in the owner's manual.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "heading": "PSI or kPa, and the load",
+          "text": "Pressure is measured in PSI, pounds per square inch, or kPa, kilopascals. The recommended pressure can change with the load and may differ between front and rear tyres.",
+          "facts": [
+            "F21",
+            "F22"
+          ]
+        },
+        {
+          "heading": "Check the tyres while they are cold",
+          "text": "Check pressure when the tyres are cold. Flexing while driving heats the tyre and temporarily raises the pressure, so a hot reading can look higher than the cold figure.",
+          "facts": [
+            "F23"
+          ]
+        },
+        {
+          "heading": "Air seeps out over time",
+          "text": "Tyres lose air over time. Australian motoring clubs recommend checking pressures, including the spare, at least once a month and before long trips.",
+          "facts": [
+            "F24"
+          ]
+        },
+        {
+          "heading": "Too little air heats the tyre",
+          "text": "Under-inflated tyres wear the outer shoulders, the tread edges, faster and use more fuel. Heavy under-inflation flexes the sidewalls, the tyre's outer walls, and raises blowout risk.",
+          "facts": [
+            "F25",
+            "F26"
+          ]
+        },
+        {
+          "heading": "Too much air shrinks the grip",
+          "text": "Over-inflated tyres balloon in the middle and shrink the contact patch, the road-touching area, so centre tread wears faster and grip falls. A pressure warning does not replace a gauge check.",
+          "facts": [
+            "F27",
+            "F28"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Where are the recommended tyre pressures listed?",
+          "right": "On the placard and in the manual",
+          "wrong": [
+            "Only on the speed rating letter",
+            "Only in the DOT manufacture code",
+            "Only on the plastic cover of the spare"
+          ],
+          "why": "Recommended pressures are on the tyre placard and in the owner's manual.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "ask": "Why should tyre pressure be checked when the tyres are cold?",
+          "right": "Driving heats the tyre and raises the pressure",
+          "wrong": [
+            "Cold tyres always read lower than the placard",
+            "A hot tyre cannot hold any measurable air",
+            "The placard figure applies only after a long trip"
+          ],
+          "why": "Flexing while driving heats the tyre and temporarily raises the pressure inside.",
+          "facts": [
+            "F23"
+          ]
+        },
+        {
+          "ask": "What can heavily under-inflated tyres do?",
+          "right": "Flex, build heat and raise the blowout risk",
+          "wrong": [
+            "Balloon in the middle and shrink the patch",
+            "Wear only the centre of the tread faster",
+            "Stop the tyre from losing any air over many weeks"
+          ],
+          "why": "Heavy under-inflation flexes the sidewalls, builds heat and raises the risk of a blowout.",
+          "facts": [
+            "F26"
+          ]
+        },
+        {
+          "ask": "What does over-inflation do to the contact patch?",
+          "right": "It shrinks the patch and reduces road grip",
+          "wrong": [
+            "It widens the patch across both shoulders",
+            "It keeps the patch the same on every road",
+            "It moves the contact patch onto the sidewall"
+          ],
+          "why": "Over-inflated tyres balloon in the middle, shrinking the contact patch and reducing grip.",
+          "facts": [
+            "F27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tyres-4",
+      "title": "Tread and wear",
+      "steps": [
+        {
+          "heading": "Grooves that clear the water",
+          "text": "Tread grooves channel water away from the contact patch, the flat area touching the road, so the rubber can keep its grip. Worn grooves clear less water.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "heading": "When the tyre rides on water",
+          "text": "Aquaplaning happens when water builds under a tyre faster than the grooves can clear it, lifting the tyre off the road. Slowing down in the wet and keeping tread depth reduce that risk.",
+          "facts": [
+            "F30",
+            "F31"
+          ]
+        },
+        {
+          "heading": "A legal floor in Victoria and Western Australia",
+          "text": "In Victoria and Western Australia, the legal minimum tread depth is 1.5 millimetres in the wide main grooves. RAC WA says tread ideally stays deeper than that legal floor.",
+          "facts": [
+            "F32",
+            "F34"
+          ]
+        },
+        {
+          "heading": "Other states word the minimum differently",
+          "text": "New South Wales says tread must be at least 1.5 millimetres deep. Queensland and Tasmania give that depth in guides for cars used in a driving test, on the tread that touches the road.",
+          "facts": [
+            "F33"
+          ]
+        },
+        {
+          "heading": "The legal minimum is not the grip target",
+          "text": "RAC WA says tread ideally stays at 3 millimetres or more. Wear indicators are raised blocks in the grooves. Transport Victoria says they must not touch the road.",
+          "facts": [
+            "F34",
+            "F35"
+          ]
+        },
+        {
+          "heading": "Damage that means a new tyre",
+          "text": "A bulge, deep cut or showing cords can lead to a blowout. Replace that tyre at a tyre shop. Sidewall damage cannot be repaired. Uneven wear needs a mechanic.",
+          "facts": [
+            "F36",
+            "F37",
+            "F38"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What do tread grooves do on a wet road?",
+          "right": "They channel water away from the contact patch",
+          "wrong": [
+            "They raise the pressure inside a hot tyre",
+            "They show the week the tyre was made",
+            "They lock the wheel during a hard emergency stop"
+          ],
+          "why": "Tread grooves channel water away so the rubber can keep its grip.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "ask": "What is aquaplaning?",
+          "right": "Water lifts the tyre off the road surface",
+          "wrong": [
+            "The tyre grips harder because the road is wet",
+            "The sidewall bulges from too much air",
+            "The spare tyre rubs on the road"
+          ],
+          "why": "Aquaplaning happens when water lifts the tyre off the road.",
+          "facts": [
+            "F30"
+          ]
+        },
+        {
+          "ask": "In Victoria and Western Australia, what is 1.5 millimetres of tread?",
+          "right": "The legal minimum in the wide main grooves",
+          "wrong": [
+            "The depth RAC WA calls the ideal minimum",
+            "A safe target for wet-weather grip",
+            "The tread depth required only on the spare tyre"
+          ],
+          "why": "In Victoria and Western Australia, 1.5 millimetres is the legal minimum in the wide main grooves.",
+          "facts": [
+            "F32"
+          ]
+        },
+        {
+          "ask": "What should happen to a tyre with a bulge, a deep cut or showing cords?",
+          "right": "It must be replaced at a tyre shop",
+          "wrong": [
+            "It can be kept if the pressure is raised",
+            "It can be repaired if the cut is on the sidewall",
+            "It can stay on until the next scheduled service"
+          ],
+          "why": "Those signs mean the tyre is unroadworthy and risks a blowout, so a tyre shop must replace it.",
+          "facts": [
+            "F37"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tyres-5",
+      "title": "A flat",
+      "steps": [
+        {
+          "heading": "A slow leak needs a tyre shop",
+          "text": "A small puncture can leak slowly over days or weeks. A lasting tread repair needs a tyre technician to remove the tyre and inspect the inside. Sidewall damage still needs replacement.",
+          "facts": [
+            "F38",
+            "F39"
+          ]
+        },
+        {
+          "heading": "If a tyre blows out",
+          "text": "A front blowout pulls the car to one side. A rear blowout makes it sway. Keep a firm grip, steer straight, and ease off the accelerator.",
+          "facts": [
+            "F40"
+          ]
+        },
+        {
+          "heading": "Get away from the traffic",
+          "text": "Do not brake suddenly, because sudden braking can make you lose control. Once the car has slowed, brake gently, then pull over as far left as you safely can and switch on the hazard lights.",
+          "facts": [
+            "F40",
+            "F41"
+          ]
+        },
+        {
+          "heading": "A space-saver is only temporary",
+          "text": "A space-saver spare is a smaller temporary wheel for short trips, typically limited to 80 km/h. It gives less grip, steering and stopping ability than a normal tyre.",
+          "facts": [
+            "F43"
+          ]
+        },
+        {
+          "heading": "Sealant kits and run-flat tyres",
+          "text": "A sealant kit is only for small tread punctures, not blowouts. Run-flat tyres have stronger sidewalls, can support the car for a limited distance, and need a working pressure monitor.",
+          "facts": [
+            "F44",
+            "F45"
+          ]
+        },
+        {
+          "heading": "Old tyres can be reused, and they can burn",
+          "text": "Old tyres can burn, so stockpiles are a fire risk. Old tyres can become crumb rubber. Austroads says most of the crumb rubber used in roads comes from truck tyres.",
+          "facts": [
+            "F46",
+            "F47",
+            "F48"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What should you do if a tyre blows out?",
+          "right": "Grip firmly, steer straight, and ease off",
+          "wrong": [
+            "Brake hard at once and steer toward the right",
+            "Speed up so the car stays stable on the road",
+            "Pump the brake pedal several times in a row"
+          ],
+          "why": "A blowout needs a firm grip, straight steering and an eased-off accelerator, with no sudden braking.",
+          "facts": [
+            "F40"
+          ]
+        },
+        {
+          "ask": "What is a space-saver spare for?",
+          "right": "Short trips, with less grip than a normal tyre",
+          "wrong": [
+            "Long highway trips at the usual road speed",
+            "Replacing a normal tyre for the life of the car",
+            "Carrying a heavier load than the placard allows"
+          ],
+          "why": "A space-saver is a temporary wheel for short trips and gives less grip than a normal tyre.",
+          "facts": [
+            "F43"
+          ]
+        },
+        {
+          "ask": "What can a puncture repair kit fix?",
+          "right": "Small tread punctures, as a temporary seal",
+          "wrong": [
+            "A blowout or a badly damaged sidewall",
+            "Any puncture, as a permanent workshop repair",
+            "A space-saver that has already worn smooth"
+          ],
+          "why": "Sealant kits are for temporary sealing of small tread punctures only.",
+          "facts": [
+            "F44"
+          ]
+        },
+        {
+          "ask": "What makes a stockpile of old tyres dangerous?",
+          "right": "Old tyres can catch fire and burn",
+          "wrong": [
+            "Old tyres slowly leak liquid sealant",
+            "Old tyres raise the pressure nearby",
+            "Old tyres block each contact patch"
+          ],
+          "why": "Old tyres can burn, so a stockpile is a fire risk.",
+          "facts": [
+            "F47"
+          ]
+        }
+      ]
+    }
+  ],
+  "more": []
+}
