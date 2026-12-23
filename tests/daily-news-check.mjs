@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, createGemini, keepFactClaim, quickReadWords,
+  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, createGemini, fitsTopic, keepFactClaim, quickReadWords, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -168,8 +168,10 @@ function mockFetch({ dead, pages, block } = {}) {
     }
     if (block && href === block) return { ok: false, status: 403, text: async () => 'blocked' };
     if (href.startsWith('https://www.abc.net.au/news/')) return { ok: true, status: 200, text: async () => articleHtml() };
-    if (href.includes('example.test')) return { ok: true, status: 200, text: async () => rss(feedItems()) };
-    return { ok: true, status: 200, text: async () => rss(feedItems()) };
+    const topic = TOPICS.find(id => href.endsWith('/' + id));
+    const items = topic ? feedItems().filter(it => it.link === LINKS[topic]) : feedItems();
+    if (href.includes('example.test')) return { ok: true, status: 200, text: async () => rss(items) };
+    return { ok: true, status: 200, text: async () => rss(items) };
   };
 }
 
@@ -455,6 +457,10 @@ await withRoot(async root => {
 
 check(!keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask who pays.', problem: 'Karl Marx is not mentioned in the source text.' }, ARTICLE), 'a fact check that only rejects a lens opinion is ignored');
 check(keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask about 999 homes.', problem: '999 is not in the source.' }, ARTICLE), 'a lens paragraph with a figure the source does not contain still fails');
+check(weekdayClash('Works paused on Tuesday 23 December 2026.'), 'a weekday that does not match the date fails');
+check(!weekdayClash('Works paused on Wednesday 23 December 2026.'), 'a weekday that matches the date passes');
+check(!fitsTopic({ title: 'Molly Picklum claims surfing crown', body: 'She won at Pipeline.', topics: ['politics'] }, 'politics'), 'a sport story is not treated as politics');
+check(fitsTopic({ title: 'Canberra minister sets a housing plan', body: 'The government named 12 homes.', topics: ['politics', 'insurance'] }, 'politics'), 'a politics story on a shared feed still fits');
 
 await withRoot(async root => {
   const script = [pickReply()];
