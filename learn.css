@@ -113,6 +113,9 @@ main:focus{outline:none}
 .lesson-body strong{font:600 17px/1.3 var(--sans)}
 .lesson-body span{font-size:14px;color:var(--muted)}
 .station-link{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-weight:500}
+.wing-name{font:600 15px/1.3 var(--sans);color:var(--muted);margin:18px 0 8px}
+.fold-body .wing-name:first-child{margin-top:0}
+.theory .station-link{display:flex;margin-top:4px}
 
 /* Quiz setup */
 .chips{border:0;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}

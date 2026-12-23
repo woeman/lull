@@ -1,0 +1,419 @@
+{
+  "id": "sending-information",
+  "intro": "How phones, radios and home internet turn voices, music and messages into signals that can travel.",
+  "theory": ["physics-2"],
+  "live": true,
+  "lessons": [
+    {
+      "id": "sending-information-1",
+      "title": "Turning a voice into a signal",
+      "steps": [
+        {
+          "heading": "A phone call begins as sound",
+          "text": "When you speak on a phone, sound leaves as pressure waves. High-pressure compressions and low-pressure rarefactions move out at the same frequency, the vibration rate, as your voice.",
+          "facts": ["F1"]
+        },
+        {
+          "heading": "The microphone diaphragm",
+          "text": "Every phone microphone has a thin diaphragm, a small sheet that vibrates when sound waves strike it. That vibration converts the air movement into an electrical signal.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "A coil in a magnetic field",
+          "text": "A dynamic microphone moves a coil in a magnetic field. That movement induces a matching signal, meaning it creates an electrical signal that follows the sound.",
+          "facts": ["F3"]
+        },
+        {
+          "heading": "A speaker moves the air again",
+          "text": "A phone speaker reverses that process. Changing current in a voice coil makes an alternating magnetic field that pushes and pulls against a permanent magnet, driving a cone that moves the air.",
+          "facts": ["F5"]
+        },
+        {
+          "heading": "Analogue signals pick up noise",
+          "text": "An analogue signal varies voltage or current continuously, in proportion to the original sound. Noise and distortion that enter along the path blend into the signal and are very hard to detect or remove.",
+          "facts": ["F6", "F7"]
+        },
+        {
+          "heading": "A narrow band still carries speech",
+          "text": "Traditional phone lines carried only 300 hertz to 3,400 hertz. A hertz is one vibration each second. That narrow slice is still enough to keep speech understandable.",
+          "facts": ["F9"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does the diaphragm in a phone microphone do?",
+          "right": "It vibrates and helps turn sound into an electrical signal",
+          "wrong": [
+            "It pushes a cone so the speaker can move air",
+            "It stores the call as a steady voltage",
+            "It turns the voice into a radio wave at once"
+          ],
+          "why": "A microphone diaphragm vibrates when sound waves strike it and helps make an electrical signal.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "How does an analogue electrical signal carry a sound?",
+          "right": "It varies continuously in proportion to the sound",
+          "wrong": [
+            "It uses only two fixed levels",
+            "It keeps a fixed voltage the whole time",
+            "It copies the sound only at the speaker"
+          ],
+          "why": "An analogue signal carries information by varying its voltage or current continuously with the sound.",
+          "facts": ["F6"]
+        },
+        {
+          "ask": "Why is noise hard to remove from an analogue signal?",
+          "right": "The signal varies continuously, so noise blends into it",
+          "wrong": [
+            "The microphone diaphragm stops vibrating during noise",
+            "Speakers cancel noise by moving a cone",
+            "A narrow phone band removes all distortion"
+          ],
+          "why": "Because an analogue signal varies continuously, noise blends into it and is hard to remove.",
+          "facts": ["F7"]
+        },
+        {
+          "ask": "Which frequency slice did traditional narrowband phone lines carry?",
+          "right": "300 hertz to 3,400 hertz",
+          "wrong": [
+            "The whole range of human hearing",
+            "Only sounds below 300 hertz",
+            "Only sounds above 3,400 hertz"
+          ],
+          "why": "Traditional narrowband telephone lines carried 300 hertz to 3,400 hertz, enough to keep speech understandable.",
+          "facts": ["F9"]
+        }
+      ]
+    },
+    {
+      "id": "sending-information-2",
+      "title": "Ones and zeros",
+      "steps": [
+        {
+          "heading": "A text on your phone",
+          "text": "A text on your phone is digital information, built from bits. A bit is a binary digit, either 0 or 1, and eight bits make one byte.",
+          "facts": ["F10"]
+        },
+        {
+          "heading": "A code for basic English",
+          "text": "Standard US-ASCII is a text code for basic English letters, digits and control symbols. It stores each character as a 7-bit number and covers 128 characters.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "A code for other scripts",
+          "text": "UTF-8 covers the world's scripts and symbols beyond basic English. It encodes Unicode characters, from a shared character list, as sequences of one to four bytes.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "Measuring a sound wave",
+          "text": "Pulse Code Modulation, or PCM, turns sound into numbers. It samples the wave at regular intervals, then quantises, or rounds, each height to a numeric level.",
+          "facts": ["F13"]
+        },
+        {
+          "heading": "Picture dots on a screen",
+          "text": "A phone photo is a grid of pixels, meaning picture dots. In 24-bit colour, red, green and blue each have 256 brightness levels in that dot.",
+          "facts": ["F17"]
+        },
+        {
+          "heading": "Making a file smaller",
+          "text": "Lossless compression keeps every bit, so the file can be rebuilt identically. Lossy compression permanently drops less noticeable detail, which can make the file much smaller.",
+          "facts": ["F18"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How many bits make one byte?",
+          "right": "8 bits",
+          "wrong": [
+            "2 bits",
+            "7 bits",
+            "16 bits"
+          ],
+          "why": "Digital information is built from bits, and every group of 8 bits makes 1 byte.",
+          "facts": ["F10"]
+        },
+        {
+          "ask": "What does UTF-8 do that basic US-ASCII does not?",
+          "right": "It encodes scripts and symbols beyond basic English",
+          "wrong": [
+            "It stores basic English as 7-bit numbers",
+            "It covers only 128 characters",
+            "It samples sound at regular time intervals"
+          ],
+          "why": "UTF-8 encodes Unicode characters, covering scripts and symbols beyond basic English.",
+          "facts": ["F11", "F12"]
+        },
+        {
+          "ask": "What two steps does PCM use to turn sound into numbers?",
+          "right": "Sampling at regular intervals, then quantising each height",
+          "wrong": [
+            "Encoding each letter as a 7-bit ASCII number",
+            "Varying a carrier wave's height, then sending it",
+            "Splitting the sound into separate packets"
+          ],
+          "why": "PCM measures the wave at regular intervals, then rounds each height to a numeric level.",
+          "facts": ["F13"]
+        },
+        {
+          "ask": "What does lossy compression do to a file?",
+          "right": "It permanently removes less noticeable information",
+          "wrong": [
+            "It keeps every bit so the file rebuilds identically",
+            "It adds spare bits so errors can be repaired",
+            "It translates a domain name into an address"
+          ],
+          "why": "Lossy compression permanently removes less noticeable information so the file can be much smaller.",
+          "facts": ["F18"]
+        }
+      ]
+    },
+    {
+      "id": "sending-information-3",
+      "title": "Down the line",
+      "steps": [
+        {
+          "heading": "Home internet on copper",
+          "text": "Home internet often travels on copper cable, which can pick up noise from power cables and lights. The insulated copper pairs are twisted together to help cancel that unwanted noise.",
+          "facts": ["F19"]
+        },
+        {
+          "heading": "Higher frequencies fade faster",
+          "text": "On copper, higher-frequency electrical signals lose strength faster than lower-frequency ones. That weakening, called attenuation, limits both the distance and the data capacity of the cable.",
+          "facts": ["F20"]
+        },
+        {
+          "heading": "Light kept inside glass",
+          "text": "Optical fibre guides light inside a thin glass core. The cladding has a lower refractive index, which means light travels faster there, and total internal reflection keeps the light in the core.",
+          "facts": ["F21"]
+        },
+        {
+          "heading": "More capacity, less leak",
+          "text": "Fibre carries far more information than twisted copper pairs or coaxial cable, a copper cable with a central wire. Light signals also leak less into neighbouring fibres, which means less crosstalk.",
+          "facts": ["F22", "F23"]
+        },
+        {
+          "heading": "Several wavelengths, one strand",
+          "text": "A wavelength is the length of one wave of light. Dense wavelength-division multiplexing sends several wavelengths down one fibre together, much like a prism combining colours.",
+          "facts": ["F24"]
+        },
+        {
+          "heading": "Fixed cabling is regulated work",
+          "text": "In Australia, installing or modifying fixed telecommunications cabling is regulated work. It must generally be done or supervised by a registered cabler, a person registered for that work.",
+          "facts": ["F26"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why are the copper pairs in a data cable twisted together?",
+          "right": "Twisting helps cancel unwanted noise on the pair",
+          "wrong": [
+            "Twisting lets the cable carry light instead",
+            "Twisting stops higher frequencies fading",
+            "Twisting replaces the need for a cabler"
+          ],
+          "why": "Copper pairs are twisted together because that helps cancel noise travelling down the pair.",
+          "facts": ["F19"]
+        },
+        {
+          "ask": "What happens to higher-frequency electrical signals on copper cable?",
+          "right": "They lose strength faster than lower-frequency signals",
+          "wrong": [
+            "They travel farther than lower-frequency signals",
+            "They ignore noise from lights and power cables",
+            "They bounce inside glass by total internal reflection"
+          ],
+          "why": "Higher-frequency electrical signals lose strength faster along copper cables.",
+          "facts": ["F20"]
+        },
+        {
+          "ask": "How does optical fibre keep light inside the core?",
+          "right": "Lower-index cladding causes total internal reflection",
+          "wrong": [
+            "A copper twist cancels the light as it leaves",
+            "A magnetic coil pushes the light back inward",
+            "A check value repairs light that leaks out"
+          ],
+          "why": "Cladding with a lower refractive index keeps light bouncing inside the core by total internal reflection.",
+          "facts": ["F21"]
+        },
+        {
+          "ask": "Who must generally do or supervise fixed cabling work in an Australian home?",
+          "right": "A registered cabler",
+          "wrong": [
+            "Any person who owns the home",
+            "A radio announcer at the station",
+            "The supplier of the home internet plan"
+          ],
+          "why": "Fixed telecommunications cabling must generally be done or supervised by a registered cabler.",
+          "facts": ["F26"]
+        }
+      ]
+    },
+    {
+      "id": "sending-information-4",
+      "title": "Through the air",
+      "steps": [
+        {
+          "heading": "A radio playing in the room",
+          "text": "A radio plays sound that arrived as radio waves. Those waves are electromagnetic waves, and they travel through empty space at the speed of light, about 300,000 kilometres per second.",
+          "facts": ["F27"]
+        },
+        {
+          "heading": "Antennas send and receive",
+          "text": "In a transmitting antenna, an oscillating electric current radiates an electromagnetic wave outward. When that wave hits a receiving antenna, it drives a matching oscillating current.",
+          "facts": ["F29"]
+        },
+        {
+          "heading": "AM changes height, FM changes frequency",
+          "text": "Radio uses a carrier, a steady wave, and modulation, meaning a change to that wave. AM varies the height, called amplitude, and keeps frequency fixed.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "Why FM can reject static",
+          "text": "FM, frequency modulation, varies frequency and keeps amplitude fixed. It rejects static better than AM because noise mainly alters amplitude, the wave's height.",
+          "facts": ["F31"]
+        },
+        {
+          "heading": "Where FM sits in Australia",
+          "text": "In Australia, FM radio uses 87.5 to 108 megahertz. A megahertz is a million cycles each second. Those bands are the ones listed by the Australian Communications and Media Authority.",
+          "facts": ["F34"]
+        },
+        {
+          "heading": "Limits on radiofrequency exposure",
+          "text": "The Australian Radiation Protection and Nuclear Safety Agency sets exposure limits for radiofrequency energy. The Australian Communications and Media Authority enforces them. Both report no established harm below those limits.",
+          "facts": ["F36"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How do radio waves travel through empty space?",
+          "right": "As electromagnetic waves, at the speed of light",
+          "wrong": [
+            "As pressure waves, at the speed of sound",
+            "As light pulses trapped in glass cladding",
+            "As sound waves that need air to travel"
+          ],
+          "why": "Radio waves are electromagnetic waves that travel freely through empty space at the speed of light.",
+          "facts": ["F27"]
+        },
+        {
+          "ask": "What does a receiving antenna do when a radio wave hits it?",
+          "right": "It drives a matching oscillating current",
+          "wrong": [
+            "It twists the radio wave into a sound wave",
+            "It stores the wave as a fixed voltage",
+            "It sends the wave back as direct current"
+          ],
+          "why": "When an electromagnetic wave hits a receiving antenna, it drives a matching oscillating current.",
+          "facts": ["F29"]
+        },
+        {
+          "ask": "Why can FM radio reject static better than AM?",
+          "right": "Unwanted noise mainly alters a wave's amplitude",
+          "wrong": [
+            "FM varies amplitude, so noise is easier to hear",
+            "AM keeps amplitude fixed, which blocks static",
+            "FM radio uses a lower band than AM radio"
+          ],
+          "why": "FM rejects static better because unwanted radio noise mainly alters a wave's amplitude.",
+          "facts": ["F31"]
+        },
+        {
+          "ask": "Which Australian band does FM radio use?",
+          "right": "87.5 to 108 megahertz",
+          "wrong": [
+            "The AM radio band",
+            "The traditional phone speech band",
+            "The range of human hearing"
+          ],
+          "why": "In Australia's broadcasting bands, FM radio uses 87.5 to 108 megahertz.",
+          "facts": ["F34"]
+        }
+      ]
+    },
+    {
+      "id": "sending-information-5",
+      "title": "A message's trip",
+      "steps": [
+        {
+          "heading": "A phone photo leaves in pieces",
+          "text": "When you send a photo from your phone, home internet does not have to carry it as one lump. Packet switching splits the file into small packets that can travel separately and be reassembled later.",
+          "facts": ["F37"]
+        },
+        {
+          "heading": "A header on every packet",
+          "text": "Each packet wraps its payload, the actual data, inside a header. The header carries delivery details such as the sender and recipient addresses, plus control information the network needs.",
+          "facts": ["F38"]
+        },
+        {
+          "heading": "Names become numeric addresses",
+          "text": "People type domain names, including .au names. auDA oversees those .au domain names. The Domain Name System translates the names into numeric IP addresses.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "Routers choose the next hop",
+          "text": "Routers link separate networks together. Each router inspects a packet's destination IP address, the numeric address, and chooses the next hop, meaning the next stop, along the route.",
+          "facts": ["F40"]
+        },
+        {
+          "heading": "A moving phone changes cells",
+          "text": "Mobile networks divide coverage into cells served by base stations on towers or rooftops. As you move, the network switches your phone's link onward, an operation called handoff.",
+          "facts": ["F41"]
+        },
+        {
+          "heading": "Keeping a live call moving",
+          "text": "UDP, the User Datagram Protocol, skips resending missing pieces so live voice stays prompt. TCP, the Transmission Control Protocol, resends missing pieces instead, which adds delay.",
+          "facts": ["F44"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does packet switching do to a file or message?",
+          "right": "It splits the data into small packets that can travel separately",
+          "wrong": [
+            "It keeps the whole file on one unbroken path",
+            "It sends the file only as one analogue voltage",
+            "It waits until a router rebuilds the raw sound"
+          ],
+          "why": "Packet switching breaks a file into packets that can travel separately and be reassembled later.",
+          "facts": ["F37"]
+        },
+        {
+          "ask": "What does the Domain Name System translate?",
+          "right": "Domain names into numeric IP addresses",
+          "wrong": [
+            "Radio bands into telephone numbers",
+            "Packet payloads into sender addresses",
+            "AM radio bands into FM radio bands"
+          ],
+          "why": "The Domain Name System translates domain names into the numeric IP addresses network equipment uses.",
+          "facts": ["F39"]
+        },
+        {
+          "ask": "How does a router choose where to send a packet next?",
+          "right": "It reads the destination IP address",
+          "wrong": [
+            "It reads only the sender's domain name",
+            "It checks the payload and ignores the address",
+            "It waits for the packet to choose its own path"
+          ],
+          "why": "A router inspects each packet's destination IP address to choose the next hop along the route.",
+          "facts": ["F40"]
+        },
+        {
+          "ask": "Why might a live voice call use UDP rather than TCP?",
+          "right": "UDP skips retransmission to keep delay low",
+          "wrong": [
+            "UDP rebuilds every lost piece before playing sound",
+            "UDP numbers every piece and waits for acknowledgements",
+            "UDP repairs flipped bits with a check value alone"
+          ],
+          "why": "UDP skips retransmission to keep delay low, which suits live voice.",
+          "facts": ["F44"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}

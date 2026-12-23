@@ -1,0 +1,881 @@
+{
+  "station": "sending-information",
+  "wing": "signals",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Turning a voice into a signal",
+      "idea": "Sound moves through air as waves of changing pressure, which a microphone turns into a matching changing electrical signal and a speaker turns back into sound.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
+    },
+    {
+      "n": 2,
+      "title": "Ones and zeros",
+      "idea": "Digital systems turn text, sound and pictures into strings of binary digits (bits) using agreed codes and regular measurements so any device can rebuild them.",
+      "facts": ["F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18"]
+    },
+    {
+      "n": 3,
+      "title": "Down the line",
+      "idea": "Copper cables carry electrical signals that weaken and pick up noise faster at high frequencies, whereas optical fibre guides light through glass with far less loss and far greater capacity.",
+      "facts": ["F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26"]
+    },
+    {
+      "n": 4,
+      "title": "Through the air",
+      "idea": "Radio signals travel through air and empty space as electromagnetic waves, and their frequency sets how much information they can carry and how well they bend around obstacles.",
+      "facts": ["F27", "F28", "F29", "F30", "F31", "F32", "F33", "F34", "F36"]
+    },
+    {
+      "n": 5,
+      "title": "A message's trip",
+      "idea": "A message travels across wireless links, cables and routers as small addressed packets, with protocols checking for flipped or lost bits and either repairing them or resending them.",
+      "facts": ["F37", "F38", "F39", "F40", "F41", "F44", "F45", "F46"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Sound travels through air as longitudinal pressure waves made of alternating high-pressure compressions and low-pressure rarefactions vibrating at the source's frequency.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "17.1 Sound Waves - University Physics Volume 1",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/17-1-sound-waves",
+          "words": "These compressions (high-pressure regions) and rarefactions (low-pressure regions) move out as longitudinal pressure waves having the same frequency as the speaker"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Every microphone has a thin diaphragm that vibrates when sound waves strike it, converting those air vibrations into an electrical signal.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electricity and Magnetism - Capacitance",
+          "publisher": "Florida State University (Molecular Expressions)",
+          "url": "https://micro.magnet.fsu.edu/electromag/electricity/capacitance.html",
+          "words": "A microphone converts sound waves into an electric signal. All microphones have a diaphragm that vibrates as sound waves strike."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "In a dynamic (moving-coil) microphone, the vibrating diaphragm pushes a small coil of wire back and forth inside a magnetic field, inducing a matching electrical signal.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 5: Audio Recording - An Introduction to the Theory and Practice of Music Technology",
+          "publisher": "CUNY Pressbooks",
+          "url": "https://pressbooks.cuny.edu/intromusictech/chapter/5/",
+          "words": "When acoustic waves reach the capsule, the diaphragm vibrates, moving the coil back and forth through the field. That motion induces an electrical signal"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "In a condenser (capacitor) microphone, sound moves the diaphragm closer to and further from a fixed backplate, changing the capacitance and producing a changing voltage.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 5: Audio Recording - An Introduction to the Theory and Practice of Music Technology",
+          "publisher": "CUNY Pressbooks",
+          "url": "https://pressbooks.cuny.edu/intromusictech/chapter/5/",
+          "words": "the spacing between it and the backplate changes, which changes the capacitance and, in turn, produces a changing voltage"
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "A dynamic loudspeaker reverses the microphone process: changing electric current in a voice coil creates an alternating magnetic field that pushes and pulls against a permanent magnet, driving a cone to move the air.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Loudspeakers",
+          "publisher": "Georgia State University (HyperPhysics)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Audio/spk.html",
+          "words": "The voice coil is attached to and drives the cone of the loudspeaker, which in turn drives the air."
+        },
+        {
+          "title": "Chapter 13: Digital to Analog Conversion and Sound",
+          "publisher": "University of Texas at Austin",
+          "url": "https://users.ece.utexas.edu/~valvano/Volume1/E-Book/C13_DACSound_files/C13_DACSound.htm",
+          "words": "The alternating magnetic field generated by the coil interacts with the constant magnetic field produced by the permanent magnet."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "An analogue electrical signal carries information by varying its voltage or current continuously in proportion to the original sound wave.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Big Picture: HDTV and High-Resolution Systems, Chapter 3: Communications Technologies",
+          "publisher": "U.S. Congress Office of Technology Assessment (hosted by Princeton University)",
+          "url": "https://www.princeton.edu/~ota/disk2/1990/9007/900705.PDF",
+          "words": "The analog format sends a continuously varying electronic signal proportional to the information."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Because an analogue signal varies continuously, electrical noise and distortion that enter along the path blend into the signal and are very difficult to detect or remove.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Big Picture: HDTV and High-Resolution Systems, Chapter 3: Communications Technologies",
+          "publisher": "U.S. Congress Office of Technology Assessment (hosted by Princeton University)",
+          "url": "https://www.princeton.edu/~ota/disk2/1990/9007/900705.PDF",
+          "words": "because the analog signal is continuously varying, it is extremely difficult to detect or correct the distortions that creep in."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Healthy young human ears can detect sound frequencies from roughly 20 Hz up to 20,000 Hz.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "14.1 Sensory Perception - Anatomy and Physiology 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/anatomy-and-physiology/pages/14-1-sensory-perception",
+          "words": "The cochlea encodes auditory stimuli for frequencies between 20 and 20,000 Hz, which is the range of sound that human ears can detect."
+        },
+        {
+          "title": "Noise and Military Service: Chapter 2 - Basics of Sound, the Ear, and Hearing",
+          "publisher": "National Academies Press (NCBI Bookshelf)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK207834/",
+          "words": "The healthy, young auditory system can detect tones in quiet with frequencies ranging from approximately 20 to 20000 Hz."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Traditional narrowband telephone lines carry only a limited slice of human hearing—frequencies from 300 Hz to 3,400 Hz—which is enough to keep speech understandable.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "ITU-T Recommendation P.310: Transmission characteristics for telephone band (300-3400 Hz) digital telephones",
+          "publisher": "International Telecommunication Union (ITU)",
+          "url": "https://www.itu.int/itu-t/recommendations/rec.aspx?lang=en&rec=3306",
+          "words": "This Recommendation provides audio performance requirements and associated testing for telephone band (300-3400 Hz) digital telephones."
+        },
+        {
+          "title": "Effect of bandwidth extension to telephone speech recognition in cochlear implant users",
+          "publisher": "The Journal of the Acoustical Society of America (PubMed Central)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2677362/",
+          "words": "For example, the telephone bandwidth in use today is limited to 300–3400 Hz."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Digital information is built from binary digits called bits—each taking a value of 0 or 1—and every group of 8 bits makes 1 byte.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "5.1 Computer Systems Organization - Introduction to Computer Science",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/introduction-computer-science/pages/5-1-computer-systems-organization",
+          "words": "A 1 or a 0 is called a binary digit or bit. Every 8 bits unit is called a byte."
+        },
+        {
+          "title": "Part 1: Digital Images and Image Files",
+          "publisher": "Science Education Resource Center, Carleton College",
+          "url": "https://serc.carleton.edu/earth_analysis/image_analysis/advanced/day_1_part_1.html",
+          "words": "A sequence of 8 bits is also called 1 byte."
+        },
+        {
+          "title": "Digital Audio",
+          "publisher": "University of California, Irvine",
+          "url": "https://music.arts.uci.edu/dobrian/digitalaudio.htm",
+          "words": "A bit can have one of two possible values: either 1 or 0."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Standard US-ASCII encodes basic English text, digits and control symbols as 7-bit numbers covering 128 characters.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+          "words": "The code is 7-bit length, which covers 128 characters."
+        },
+        {
+          "title": "RFC 3629: UTF-8, a transformation format of ISO 10646",
+          "publisher": "Internet Engineering Task Force (RFC Editor)",
+          "url": "https://www.rfc-editor.org/rfc/rfc3629",
+          "words": "Character numbers from U+0000 to U+007F (US-ASCII repertoire) correspond to octets 00 to 7F (7 bit US-ASCII values)."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "To cover the world's scripts and symbols beyond basic English, UTF-8 encodes Unicode characters as sequences of 1 to 4 bytes (8-bit octets).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "RFC 3629: UTF-8, a transformation format of ISO 10646",
+          "publisher": "Internet Engineering Task Force (RFC Editor)",
+          "url": "https://www.rfc-editor.org/rfc/rfc3629",
+          "words": "In UTF-8, characters from the U+0000..U+10FFFF range (the UTF-16 accessible range) are encoded using sequences of 1 to 4 octets."
+        },
+        {
+          "title": "FAQ - UTF-8, UTF-16, UTF-32 & BOM",
+          "publisher": "The Unicode Consortium",
+          "url": "https://www.unicode.org/faq/utf_bom.html",
+          "words": "each character will then be represented either as a sequence of one to four 8-bit bytes"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Pulse Code Modulation (PCM) turns an analogue sound wave into digital numbers in two steps: measuring the wave at regular time intervals (sampling) and rounding each height to a discrete numeric level (quantisation).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Linear Pulse Code Modulated Audio (LPCM)",
+          "publisher": "Library of Congress",
+          "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000011.shtml",
+          "words": "PCM is a digital representation of an analog signal where the magnitude of the signal is sampled regularly at uniform intervals, then quantized"
+        },
+        {
+          "title": "Chapter 13: Digital to Analog Conversion and Sound",
+          "publisher": "University of Texas at Austin",
+          "url": "https://users.ece.utexas.edu/~valvano/Volume1/E-Book/C13_DACSound_files/C13_DACSound.htm",
+          "words": "To represent a signal in the digital domain we must approximate it in two ways: amplitude quantizing and time quantizing (or Sampling)."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Under the Nyquist sampling rule, digital audio cannot accurately represent frequencies above half its sampling rate, so recording sounds up to 20,000 Hz requires a sampling rate above 40,000 Hz.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 2: From Acoustic Waves to Digital Audio - An Introduction to the Theory and Practice of Music Technology",
+          "publisher": "CUNY Pressbooks",
+          "url": "https://pressbooks.cuny.edu/intromusictech/chapter/2/",
+          "words": "to represent the highest frequency of human hearing, 20,000Hz, a sample rate above 40,000Hz is needed."
+        },
+        {
+          "title": "Digital Audio",
+          "publisher": "University of California, Irvine",
+          "url": "https://music.arts.uci.edu/dobrian/digitalaudio.htm",
+          "words": "digital audio cannot accurately represent any frequency greater than half the sampling rate."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Standard stereo audio CDs record uncompressed digital sound at 44,100 samples per second (44.1 kHz) with 16-bit samples across 2 channels.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Linear Pulse Code Modulated Audio (LPCM)",
+          "publisher": "Library of Congress",
+          "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000011.shtml",
+          "words": "Audio CDs use 44.1 kHz sampling rate with 16-bit samples"
+        },
+        {
+          "title": "Digital Audio",
+          "publisher": "University of California, Irvine",
+          "url": "https://music.arts.uci.edu/dobrian/digitalaudio.htm",
+          "words": "44,100 samples per second, times 2 bytes per sample, times 2 channels for stereo"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Worked example: uncompressed stereo CD audio takes 44,100 samples per second × 16 bits per sample × 2 channels = 1,411,200 bits per second; dividing by 8 bits per byte gives 176,400 bytes per second, or 10,584,000 bytes for 60 seconds (one minute) of music.",
+      "kind": "worked",
+      "who": "",
+      "from": ["F10", "F15"],
+      "sources": []
+    },
+    {
+      "id": "F17",
+      "says": "In standard 24-bit digital colour images, each picture dot (pixel) stores three 8-bit numbers for red, green and blue—256 brightness levels per channel—producing 16,777,216 possible colours.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Part 1: Introduction to Color Imaging",
+          "publisher": "Science Education Resource Center, Carleton College",
+          "url": "https://serc.carleton.edu/earth_analysis/image_analysis/introduction/day_4_part_1.html",
+          "words": "24 bits mean 3 separate 8-bit channels—representing red, green, and blue light measurements across the scene."
+        },
+        {
+          "title": "Image Bands (GSP 216)",
+          "publisher": "Humboldt State University",
+          "url": "https://gsp.humboldt.edu/olm/Courses/GSP_216/online/lesson5/bands.html",
+          "words": "multiply 256 (for red) by 256 for green by 256 for blue to get: 256 x 256 x 256 = 16,777,216 colors"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Digital files can be shrunk using lossless compression, which preserves every bit so the original can be rebuilt identically, or lossy compression, which permanently removes less noticeable information for much smaller files.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2.5 Handling Large Datasets - Principles of Data Science",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/principles-data-science/pages/2-5-handling-large-datasets",
+          "words": "Lossy compression reduces the size of data by permanently extracting particular data that is considered irrelevant or redundant."
+        },
+        {
+          "title": "Chapter 2: From Acoustic Waves to Digital Audio - An Introduction to the Theory and Practice of Music Technology",
+          "publisher": "CUNY Pressbooks",
+          "url": "https://pressbooks.cuny.edu/intromusictech/chapter/2/",
+          "words": "Lossless compression reduces file size without losing information, while lossy compression allows greater reductions of file size as it removes some audio information."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Copper data cables such as unshielded twisted pair are open to electromagnetic interference from power cables, lights and equipment, so their insulated copper pairs are twisted together to help cancel out unwanted noise.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Identify network hardware and protocols: 7.1 Transmission media",
+          "publisher": "The Open University (OpenLearn Create)",
+          "url": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129583&section=7.1",
+          "words": "To minimise the effects of noise, the copper pairs are twisted together, which helps cancel out noise signals travelling down the pair."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "Higher-frequency electrical signals lose strength (attenuate) faster along copper cables than lower-frequency signals, limiting both distance and data capacity.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Big Picture: HDTV and High-Resolution Systems, Chapter 3: Communications Technologies",
+          "publisher": "U.S. Congress Office of Technology Assessment (hosted by Princeton University)",
+          "url": "https://www.princeton.edu/~ota/disk2/1990/9007/900705.PDF",
+          "words": "High frequencies are attenuated more rapidly than lower frequencies"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "An optical fibre guides light inside a thin glass core surrounded by cladding with a lower refractive index, keeping the light bouncing inside the core by total internal reflection.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "1.4 Total Internal Reflection - University Physics Volume 3",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection",
+          "words": "Optical fibers in bundles are surrounded by a cladding material that has a lower index of refraction than the core"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Optical fibre carries far more information than twisted-pair or coaxial copper cable because light covers a much wider range of frequencies, and ultra-clear glass lets light travel many kilometres before needing amplification.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The Big Picture: HDTV and High-Resolution Systems, Chapter 3: Communications Technologies",
+          "publisher": "U.S. Congress Office of Technology Assessment (hosted by Princeton University)",
+          "url": "https://www.princeton.edu/~ota/disk2/1990/9007/900705.PDF",
+          "words": "Optical fibers are nevertheless able to carry much more information than twisted pairs or coaxial cables because of the greater range of frequencies"
+        },
+        {
+          "title": "1.4 Total Internal Reflection - University Physics Volume 3",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection",
+          "words": "The fibers can be made so transparent that light can travel many kilometers before it becomes dim enough to require amplification"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Light signals travelling down an optical fibre do not leak into neighbouring fibres in the same bundle, giving optical fibre cables greatly reduced crosstalk compared with copper wires.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "1.4 Total Internal Reflection - University Physics Volume 3",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection",
+          "words": "Optical signals in one fiber do not produce undesirable effects in other adjacent fibers. This property of optical fibers is called reduced crosstalk."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Dense wavelength-division multiplexing (DWDM) boosts a single optical fibre's capacity by combining multiple separate wavelengths of light—much like a prism merging different colours—so they travel down the same strand together.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Digital communications: 3.5 Wavelength-division multiplexing",
+          "publisher": "The Open University (OpenLearn)",
+          "url": "https://www.open.edu/openlearn/science-maths-technology/computing-ict/digital-communications/content-section-3.5",
+          "words": "a prism can combine the different wavelengths into a single DWDM beam."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "In September 2025, NBN Co upgraded eligible Australian Fibre to the Premises (FTTP) and Hybrid Fibre Coaxial (HFC) connections, increasing the wholesale NBN Home Fast tier from 100/20 Mbps to 500/50 Mbps.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "New high-speed NBN plans deliver faster internet speeds for households with FTTP and HFC connections",
+          "publisher": "Australian Competition and Consumer Commission (ACCC)",
+          "url": "https://www.accc.gov.au/media-release/new-high-speed-nbn-plans-deliver-faster-internet-speeds-for-households-with-fttp-and-hfc-connections",
+          "words": "In September 2025, NBN Co increased the wholesale plan speeds for certain NBN plans that use a FTTP or HFC connection"
+        },
+        {
+          "title": "Faster speeds for more Australian homes and businesses",
+          "publisher": "NBN Co",
+          "url": "https://www.nbnco.com.au/corporate-information/media-centre/media-statements/faster-speeds-for-more-australian-homes-and-businesses",
+          "words": "nbn Home Fast II: Wholesale speeds will increase from 100/20 Mbps to 500/50 Mbps, offering five times faster download speed"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "In Australia, installing or modifying fixed telecommunications cabling inside a home or business is regulated safety work that must generally be done or supervised by a registered cabler.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Find a registered cabler",
+          "publisher": "Australian Communications and Media Authority (ACMA)",
+          "url": "https://www.acma.gov.au/find-registered-cabler",
+          "words": "A registered cabler can perform or supervise all communications cabling work in your home or office."
+        },
+        {
+          "title": "Cabling",
+          "publisher": "NBN Co",
+          "url": "https://www.nbnco.com.au/develop-or-plan-with-the-nbn/industry-collaboration-and-community-planning/cabling",
+          "words": "In most cases, a registered cabler must install or modify telecommunications cabling and cable pathways in a home or business."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Radio waves are electromagnetic waves that travel freely through empty space at the speed of light, about 300,000 kilometres per second.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "SI Redefinition: Meter",
+          "publisher": "National Institute of Standards and Technology (NIST)",
+          "url": "https://www.nist.gov/si-redefinition/meter",
+          "words": "This definition also locked the speed of light at 299,792,458 meters per second in a vacuum."
+        },
+        {
+          "title": "Cosmicopia: Questions and Answers about Gravity Probe B",
+          "publisher": "NASA Goddard Space Flight Center",
+          "url": "https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_gp_b.html",
+          "words": "while the speed of light is 300,000 km/s"
+        },
+        {
+          "title": "15.1 The Electromagnetic Spectrum - Physics",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/physics/pages/15-1-the-electromagnetic-spectrum",
+          "words": "They can all travel across empty space, and they all travel at the speed of light in a vacuum."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "For all electromagnetic waves, frequency and wavelength are inversely related: the higher the frequency, the shorter the wavelength.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "24.3 The Electromagnetic Spectrum - College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/24-3-the-electromagnetic-spectrum",
+          "words": "Thus, for all electromagnetic waves, the greater the frequency, the smaller the wavelength."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "An oscillating electric current in a transmitting antenna radiates an electromagnetic wave outward, and when that wave hits a receiving antenna it drives a matching oscillating current.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Cosmicopia: Questions and Answers about Gravity Probe B",
+          "publisher": "NASA Goddard Space Flight Center",
+          "url": "https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_gp_b.html",
+          "words": "moving electrons inside the wire produce an EM wave, which freely propagates away from the antenna"
+        },
+        {
+          "title": "15.1 The Electromagnetic Spectrum - Physics",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/physics/pages/15-1-the-electromagnetic-spectrum",
+          "words": "When the wave reaches the antenna on the right, it causes an oscillating current."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Broadcast radio loads audio onto a steady carrier wave by modulation: AM (amplitude modulation) varies the wave's height while keeping its frequency fixed, whereas FM (frequency modulation) varies its frequency while keeping its amplitude fixed.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "24.3 The Electromagnetic Spectrum - College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/24-3-the-electromagnetic-spectrum",
+          "words": "The amplitude of the carrier is modulated by the audio signal without changing its basic frequency."
+        },
+        {
+          "title": "15.1 The Electromagnetic Spectrum - Physics",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/physics/pages/15-1-the-electromagnetic-spectrum",
+          "words": "AM and FM are abbreviations for amplitude modulation and frequency modulation."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "FM radio rejects static and stray electrical interference better than AM because unwanted radio noise mainly alters a wave's amplitude rather than its frequency.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "24.3 The Electromagnetic Spectrum - College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/24-3-the-electromagnetic-spectrum",
+          "words": "It is thus easier to reject noise from FM, since noise produces a variation in amplitude."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Higher-frequency electromagnetic waves can carry more information per second than lower-frequency waves.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "24.3 The Electromagnetic Spectrum - College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/24-3-the-electromagnetic-spectrum",
+          "words": "High-frequency electromagnetic waves can carry more information per unit time than low-frequency waves."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Lower-frequency radio waves such as AM broadcasts have long wavelengths that can bend over and around large obstacles like hills and buildings, whereas shorter higher-frequency waves work best with a clear line of sight.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "24.3 The Electromagnetic Spectrum - College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/24-3-the-electromagnetic-spectrum",
+          "words": "One benefit to these long AM wavelengths is that they can go over and around rather large obstacles (like buildings and hills)"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "In Australia's statutory broadcasting services bands (as listed by the ACMA in 2026 and aligned with international ITU Region 3 allocations), AM radio uses 526.5 to 1606.5 kHz and FM radio uses 87.5 to 108 MHz.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Broadcasting transmitter (apparatus) licences",
+          "publisher": "Australian Communications and Media Authority (ACMA)",
+          "url": "https://www.acma.gov.au/broadcasting-transmitter-apparatus-licences",
+          "words": "AM radio 526.5 to 1606.5 kHz FM radio 87.5 to 108 MHz"
+        },
+        {
+          "title": "Radiocommunications (Spectrum Designated Primarily for Broadcasting Purposes) Notice 2014 (Authorised Version F2026N00586)",
+          "publisher": "Federal Register of Legislation (Commonwealth of Australia)",
+          "url": "https://api.prod.legislation.gov.au/v1/documents/find(titleid='F2026N00586',asatspecification='Latest',type='Primary',format='Pdf',uniqueTypeNumber=0,volumeNumber=0,rectificationSpecification='Latest')",
+          "words": "Schedule Broadcasting Services Bands 526.5 to 1606.5 kHz 45 to 52 MHz 56 to 70 MHz 85 to 108 MHz"
+        },
+        {
+          "title": "Frequency Bands allocated to Terrestrial Broadcasting Services",
+          "publisher": "International Telecommunication Union (ITU)",
+          "url": "https://www.itu.int/en/ITU-R/terrestrial/broadcast/Pages/bands.aspx",
+          "words": "87-87.5 NA A A 87.5-108 A 5,6 A A"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "In Australia, ARPANSA sets scientific exposure limits for radiofrequency electromagnetic energy from broadcast towers, mobile base stations and wireless devices, and the ACMA enforces compliance; both agencies report no established evidence of health harm at levels below those limits.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Mobile phone base stations and health",
+          "publisher": "Australian Radiation Protection and Nuclear Safety Agency (ARPANSA)",
+          "url": "https://www.arpansa.gov.au/understanding-radiation/radiation-sources/more-radiation-sources/mobile-phone-base-stations",
+          "words": "The ACMA's regulatory arrangements require base stations to comply with the exposure limits in the ARPANSA RF Standard."
+        },
+        {
+          "title": "EME, 5G and you",
+          "publisher": "Australian Communications and Media Authority (ACMA)",
+          "url": "https://www.acma.gov.au/eme-5g-and-you",
+          "words": "There is no evidence that radio waves in wireless networks are harmful to our health."
+        },
+        {
+          "title": "Our rules for EME",
+          "publisher": "Australian Communications and Media Authority (ACMA)",
+          "url": "https://www.acma.gov.au/our-rules-eme",
+          "words": "We tell operators that EME levels must be below the level set by ARPANSA's Radiation Protection Standard for Limiting Exposure to Radiofrequency Fields"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Packet-switched networks like the internet break files and messages into small blocks called packets (or datagrams) that can travel independently along different routes and be reassembled at the destination.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Appendix A: Network Design Application of Algorithms - Introduction to Computer Science",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/introduction-computer-science/pages/a-appendix-a-network-design-application-of-algorithms",
+          "words": "With packet switching, data may be broken into smaller packets that travel independently on different routes in the network."
+        },
+        {
+          "title": "Introduction to cyber security: stay safe online - Week 4: 1.2 Introducing the datagram",
+          "publisher": "The Open University (OpenLearn)",
+          "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=48321&section=1.2",
+          "words": "Instead it is split up into small, uniformly sized blocks called 'datagrams', also sometimes called 'packets'."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Each internet packet wraps its piece of actual data (the payload) inside a header carrying delivery details such as sender and recipient addresses and control information.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Introduction to cyber security: stay safe online - Week 4: 1.2 Introducing the datagram",
+          "publisher": "The Open University (OpenLearn)",
+          "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=48321&section=1.2",
+          "words": "while the contents (called the 'payload') contains the actual information being delivered."
+        },
+        {
+          "title": "The purpose of network hardware and protocols: 8 Internet layer – IPv4",
+          "publisher": "The Open University (OpenLearn Create)",
+          "url": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129631&section=8",
+          "words": "The encapsulation process adds a header containing various fields required for the operation of IP:"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "The Domain Name System (DNS) translates human-readable domain names (such as Australian .au websites overseen by auDA) into the numeric Internet Protocol (IP) addresses that network equipment uses to connect.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Domain names and the DNS explained",
+          "publisher": ".au Domain Administration (auDA)",
+          "url": "https://www.auda.org.au/au-domain-names/learn-about-au-domain-names/domain-names-and-the-dns-explained/",
+          "words": "It matches domain names with the numerical Internet Protocol (IP) addresses that computers use to connect to other internet connected devices"
+        },
+        {
+          "title": "Introduction to cyber security: stay safe online - Week 4: 3.3 From numbers to names",
+          "publisher": "The Open University (OpenLearn)",
+          "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=48321&section=3.3",
+          "words": "the address is translated into a unique IP address by a name server, called a Domain Name Server (DNS)"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Routers link separate networks together and inspect each packet's destination IP address to choose the next hop along the route to its target.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The purpose of network hardware and protocols: 12 Router operation",
+          "publisher": "The Open University (OpenLearn Create)",
+          "url": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129631&section=12",
+          "words": "Routers can access IP packets carried to them in frames, so they can make forwarding decisions based on the IP destination address"
+        },
+        {
+          "title": "Appendix A: Network Design Application of Algorithms - Introduction to Computer Science",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/introduction-computer-science/pages/a-appendix-a-network-design-application-of-algorithms",
+          "words": "routing, which refers to the process that networks use to determine the optimal path for data packets to travel"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Mobile phone networks divide their coverage into geographic cells served by fixed base stations (towers, rooftops or small cells) and seamlessly switch a moving phone's link from one base station to the next, an operation called handoff.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Fundamentals of Wireless Communication - Chapter 4: Cellular systems",
+          "publisher": "Stanford University (David Tse and Pramod Viswanath)",
+          "url": "https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter4.pdf",
+          "words": "switching communication from one base-station to the other, an operation known as handoff"
+        },
+        {
+          "title": "Mobile phone base stations and health",
+          "publisher": "Australian Radiation Protection and Nuclear Safety Agency (ARPANSA)",
+          "url": "https://www.arpansa.gov.au/understanding-radiation/radiation-sources/more-radiation-sources/mobile-phone-base-stations",
+          "words": "When a call is made from a mobile phone, RF signals are transmitted between its antenna and the antenna at a nearby base station."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "The Transmission Control Protocol (TCP) ensures reliable, ordered delivery by numbering segments, waiting for acknowledgements and retransmitting missing or damaged pieces, whereas the User Datagram Protocol (UDP) skips retransmission to keep delay low for live voice and video.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The purpose of network hardware and protocols: 2 Transport layer – TCP",
+          "publisher": "The Open University (OpenLearn Create)",
+          "url": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129631&section=2",
+          "words": "If it does not receive acknowledgement within a certain period of time, TCP assumes that the segments have been lost and will retransmit them."
+        },
+        {
+          "title": "The purpose of network hardware and protocols: 6 Transport layer – UDP",
+          "publisher": "The Open University (OpenLearn Create)",
+          "url": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129631&section=6",
+          "words": "This is important for real-time programs, such as voice and video services, which work best with minimal delay between communicating devices."
+        },
+        {
+          "title": "RFC 768: User Datagram Protocol",
+          "publisher": "Internet Engineering Task Force (RFC Editor)",
+          "url": "https://www.rfc-editor.org/rfc/rfc768.txt",
+          "words": "The protocol is transaction oriented, and delivery and duplicate protection are not guaranteed."
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "To detect bits flipped by noise during transmission, protocols attach mathematically calculated check values—such as checksums in TCP/IP and cyclic redundancy check (CRC) frame check sequences in Ethernet—so the receiver can spot damaged data.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The purpose of network hardware and protocols: 10 Network access layer – Ethernet",
+          "publisher": "The Open University (OpenLearn Create)",
+          "url": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129631&section=10",
+          "words": "a mathematically generated code used to check that the frame has not been damaged during transmission – similar in function to the check-sum"
+        },
+        {
+          "title": "CEN 4500C - Error Detection and Correction",
+          "publisher": "University of Florida (R. E. Newman-Wolfe)",
+          "url": "https://www.cise.ufl.edu/~nemo/cen4500/ecc.html",
+          "words": "When the received transmission T', is divided by P, it is assumed to be error-free if and only if it has no remainder."
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "says": "Where asking for a resend would add too much delay or is impossible (such as on noisy wireless links or broadcasts), Forward Error Correction (FEC) sends extra redundant bits so the receiver can repair small bit errors directly without retransmission.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "CEN 4500C - Error Detection and Correction",
+          "publisher": "University of Florida (R. E. Newman-Wolfe)",
+          "url": "https://www.cise.ufl.edu/~nemo/cen4500/ecc.html",
+          "words": "enough redundancy is transmitted in the code that errors can be corrected by the receiver without retransmission"
+        },
+        {
+          "title": "Wireless Computing: Error Correction",
+          "publisher": "Stanford University",
+          "url": "https://cs.stanford.edu/people/eroberts/courses/soco/projects/2003-04/wireless-computing/int_errorcorrection.shtml",
+          "words": "Most of the time, FEC will be able to fix errors without having to request retransmission of data."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact 100 Mbps speed ceiling on NBN Fibre to the Node (FTTN) and Fibre to the Curb (FTTC) plans: confirmed in the ACCC's 17 December 2025 media release, but not independently confirmed for the same date in a second opened NBN Co document, so Lesson 3 uses the double-sourced September 2025 NBN Home Fast FTTP/HFC wholesale upgrade (100/20 Mbps to 500/50 Mbps) instead.",
+    "Specific channel count for Dense Wavelength-Division Multiplexing (DWDM): The Open University's OpenLearn course cites 'forty or more wavelengths' sharing one fibre, but this specific figure was not verified in a second source, so F24 describes DWDM qualitatively without a number.",
+    "Exact count of active international submarine cables landing in Australia (described as 'some 16' by the ANU National Security College in August 2026): the ACMA's submarine cable landing map does not publish a text count of active international cable systems to independently verify that exact number, so F43 reports only the double-sourced ~99 per cent traffic share.",
+    "Current breakdown of Australian mobile tower backhaul between optical fibre, microwave and satellite links: the ACMA's March 2023 Communications supply chain market study cites an April 2019 ACCC split for general domestic transmission links (70% owned fibre, 20% microwave, 10% leased lines), but a current 2025–2026 figure specifically for mobile base station backhaul could not be confirmed across two independent sources.",
+    "Australian Wi-Fi class-licence power limits and channel allocations across the 2.4 GHz, 5 GHz and 6 GHz bands: left out because Lesson 4 already covers two double-sourced Australian spectrum examples (AM/FM broadcasting bands and the 26 GHz 5G millimetre-wave band) and exact Wi-Fi class-licence technical parameters were not cross-checked in a second independent source.",
+    "Historical date and transcript of Alexander Graham Bell's 1876 telephone demonstration: opened the Science Museum UK account for background, but left out specific historical dates and quotes because they were not double-sourced and Lesson 1 focuses on how microphones and speakers work.",
+    "Australia's 26 GHz band for 5G giving \"very fast\" connections (was F35): the ACCC paper supports the 5G use, high capacity and small cells, but neither source makes the speed claim.",
+    "Mobile towers linking to the core network, commonly by optical fibre (was F42): its only source, an ACMA PDF, would not open, and the words quoted from it do not mention fibre.",
+    "Undersea cables carrying around 99 per cent of international data traffic (was F43): the ANU page gives that figure for Australia only, another ANU page says over 95 per cent worldwide, and the second cited source would not open."
+  ]
+}

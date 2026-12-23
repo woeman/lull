@@ -1,0 +1,1039 @@
+{
+  "station": "circuits",
+  "wing": "electrical",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Why a torch lights",
+      "idea": "Electric current only flows around an unbroken conducting loop, pushed by a battery or mains supply and started or stopped by a switch.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F7", "F8"]
+    },
+    {
+      "n": 2,
+      "title": "Volts, amps and ohms",
+      "idea": "Voltage pushes charge, resistance opposes it, and Ohm's law links the two to determine how much current flows.",
+      "facts": ["F9", "F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17"]
+    },
+    {
+      "n": 3,
+      "title": "Series and parallel",
+      "idea": "Household lights and powerpoints are wired in parallel so each gets the full mains voltage on its own path, meaning one blown globe does not switch off the rest.",
+      "facts": ["F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25"]
+    },
+    {
+      "n": 4,
+      "title": "Short circuits and overloads",
+      "idea": "Fuses and circuit breakers stop overloads and short circuits from overheating wiring, while safety switches (RCDs) cut power in milliseconds to protect people from electrocution.",
+      "facts": ["F26", "F27", "F28", "F29", "F30", "F31", "F32", "F33", "F34"]
+    },
+    {
+      "n": 5,
+      "title": "Watts and powerboards",
+      "idea": "Watts measure how fast an appliance uses energy, and combining high-wattage appliances on one powerboard can exceed its 2,400-watt limit and start a fire.",
+      "facts": ["F35", "F36", "F37", "F38", "F39", "F40", "F41", "F42"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "A torch globe or lamp only lights when there is a complete, unbroken closed path for electric current to flow around.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.1 Electrical Current — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+          "words": "In order for the lamp to light, there must be a complete path for current flow."
+        },
+        {
+          "title": "Electric Circuits — Physical Science Lab",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Class/PhSciLab/electric.html",
+          "words": "closed path (or paths) for electric current."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Closing a switch completes the circuit loop so current can flow, whereas opening the switch breaks the continuous path and stops the current everywhere in that loop.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.1 Electrical Current — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+          "words": "When the switch is closed, the circuit is complete and current flows from the positive terminal to the negative terminal of the battery."
+        },
+        {
+          "title": "Series circuits — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/series-circuits/",
+          "words": "all components share one continuous path, and a break anywhere stops current flowing everywhere."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "Conductors such as metals allow electric charge to move freely, whereas insulators such as rubber, plastic and glass block charge flow and are used to sheath wires.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "18.2 Conductors and Insulators — College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/18-2-conductors-and-insulators",
+          "words": "The conducting wires allow electrons to move freely through the cables, which are shielded by rubber and plastic."
+        },
+        {
+          "title": "Conductors and Insulators",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/conins.html",
+          "words": "In a conductor, electric current can flow freely, in an insulator it cannot."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Inside metal wires, electric current is carried by negatively charged free electrons moving from the negative terminal towards the positive terminal.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.1 Electrical Current — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+          "words": "In a conducting metal, the current flow is due primarily to electrons flowing from the negative material to the positive material"
+        },
+        {
+          "title": "9.2 Model of Conduction in Metals — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-2-model-of-conduction-in-metals",
+          "words": "Good conductors have large numbers of free charges. In metals, the free charges are free electrons."
+        },
+        {
+          "title": "Conductors and Insulators",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/conins.html",
+          "words": "In copper, the valence electrons are essentially free and strongly repel each other."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "By convention, circuit diagrams show current flowing from positive to negative — the direction positive charges would move — even though electrons in metal wires travel the opposite way.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.1 Electrical Current — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+          "words": "The direction of conventional current is always represented in the direction that positive charge would flow, from the positive terminal to the negative terminal."
+        },
+        {
+          "title": "Electric Circuits — Physical Science Lab",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Class/PhSciLab/electric.html",
+          "words": "Note that conventional current is taken to be clockwise in this circuit, while the electrons will be circulating counterclockwise."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "A battery acts as a charge pump, using chemical reactions between its terminals and electrolyte to maintain a voltage difference that pushes current around the circuit.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "10.1 Electromotive Force — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/10-1-electromotive-force",
+          "words": "The emf source acts as a charge pump, moving negative charges from the positive terminal to the negative terminal to maintain the potential difference."
+        },
+        {
+          "title": "4: Batteries, Resistors and Ohm's Law — Electricity and Magnetism (Tatum)",
+          "publisher": "University of Victoria / Physics LibreTexts",
+          "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_(Tatum)/04%3A_Batteries_Resistors_and_Ohm's_Law",
+          "words": "because of some chemical reaction between the two poles and the electrolyte, there exists a small potential difference"
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Batteries provide direct current (DC) flowing in one direction only, whereas Australian mains power networks supply alternating current (AC) that reverses direction at a nominal frequency of 50 hertz.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Memorandum of Understanding — IPART and Office of the National Rail Safety Regulator (December 2024)",
+          "publisher": "Independent Pricing and Regulatory Tribunal (IPART) NSW",
+          "url": "https://www.ipart.nsw.gov.au/sites/default/files/cm9_documents/Memorandum-of-Understanding-IPART-and-Office-of-the-National-Rail-Safety-Regulator-December-2024.PDF",
+          "words": "Alternating current; an electric current that reverses its direction many times a second (nominally 50 Hz), typically used in electricity supply networks."
+        },
+        {
+          "title": "Commercial ice-makers",
+          "publisher": "Australian Government — Energy Rating",
+          "url": "https://www.energyrating.gov.au/industry-information/products/commercial-ice-makers",
+          "words": "with electricity supplied at 230V and 50 Hz"
+        },
+        {
+          "title": "20.5 Alternating Current versus Direct Current — College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/20-5-alternating-current-versus-direct-current",
+          "words": "Direct current (DC) is the flow of electric charge in only one direction."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Voltage, measured in volts (V), is the electrical energy per unit of charge between two points in a circuit; one volt equals one joule per coulomb.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric Circuits — Physical Science Lab",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Class/PhSciLab/electric.html",
+          "words": "Voltage (V) is a measure of energy per unit charge between two points in the circuit."
+        },
+        {
+          "title": "10.1 Electromotive Force — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/10-1-electromotive-force",
+          "words": "Since the unit for work is the joule and the unit for charge is the coulomb, the unit for emf is the volt"
+        },
+        {
+          "title": "4: Batteries, Resistors and Ohm's Law — Electricity and Magnetism (Tatum)",
+          "publisher": "University of Victoria / Physics LibreTexts",
+          "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_(Tatum)/04%3A_Batteries_Resistors_and_Ohm's_Law",
+          "words": "When a coulomb drops through a volt, it loses potential energy 1 joule."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Electric current, measured in amperes or amps (A), is the rate at which electric charge flows past a point; one ampere equals one coulomb of charge per second.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.1 Electrical Current — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+          "words": "an ampere is defined as one coulomb of charge passing through a given area per second:"
+        },
+        {
+          "title": "NIST Special Publication 330 — Section 2",
+          "publisher": "National Institute of Standards and Technology (NIST)",
+          "url": "https://www.nist.gov/pml/special-publication-330/sp-330-section-2",
+          "words": "The ampere, symbol A, is the SI unit of electric current."
+        },
+        {
+          "title": "Electric Circuits — Physical Science Lab",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Class/PhSciLab/electric.html",
+          "words": "Electric current is the flowrate of electric charge and is measured in amperes."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Electrical resistance, measured in ohms, is how strongly a wire or component opposes the flow of current; one ohm equals one volt per amp.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.3 Resistivity and Resistance — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance",
+          "words": "One ohm equals one volt per amp:"
+        },
+        {
+          "title": "Resistance and Resistivity",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/resis.html",
+          "words": "The electrical resistance of a circuit component or device is defined as the ratio of the voltage applied to the electric current"
+        },
+        {
+          "title": "Ohm's law — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/ohms-law/",
+          "words": "This opposition to the flow of current is called resistance."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "For ohmic components whose resistance stays constant, Ohm's law states that current equals voltage divided by resistance (I = V / R), so more voltage pushes more current and higher resistance reduces it.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric Circuits — Physical Science Lab",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Class/PhSciLab/electric.html",
+          "words": "Ohm's law simply states that the current in a circuit is directly proportional to the voltage and inversely proportional to the resistance"
+        },
+        {
+          "title": "Ohm's law — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/ohms-law/",
+          "words": "If the circuit component obeys Ohm's law, it is said to be an ohmic conductor."
+        },
+        {
+          "title": "9.3 Resistivity and Resistance — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance",
+          "words": "For a given voltage, the higher the resistance, the lower the current."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "A wire's resistance increases when it is longer or thinner — releasing wasted energy as heat — and for most conducting metals resistance also increases as temperature rises.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Resistance and Resistivity",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/resis.html",
+          "words": "resistance of a wire would be expected to be greater for a longer wire, less for a wire of larger cross sectional area"
+        },
+        {
+          "title": "9.3 Resistivity and Resistance — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance",
+          "words": "In fact, in most conducting metals, the resistivity increases with increasing temperature."
+        },
+        {
+          "title": "Ohm's law — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/ohms-law/",
+          "words": "less current reaches your device and the energy lost to resistance is released as heat."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Standard household dry-cell and alkaline torch batteries (sizes AAA, AA, C and D) all produce a nominal voltage of about 1.5 volts regardless of physical size.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "17.5 Batteries and Fuel Cells — Chemistry 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells",
+          "words": "The voltage (cell potential) of a dry cell is approximately 1.5 V. Dry cells are available in various sizes (e.g., D, C, AA, AAA)."
+        },
+        {
+          "title": "ECE 252 Lesson 18: Batteries",
+          "publisher": "University of Louisville",
+          "url": "https://engineering.louisville.edu/raise/ECE252/L18.htm",
+          "words": "the alkaline battery has a significantly higher nominal voltage (1.5 V vs. 1.2 V)."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "In most of Australia, Australian Standard AS 60038 sets the nominal household mains voltage at 230 volts, with an acceptable range of plus 10 per cent to minus 6 per cent (216 to 253 volts).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "DER Integration Expenditure Guidance Note (June 2022)",
+          "publisher": "Australian Energy Regulator (AER)",
+          "url": "https://www.aer.gov.au/system/files/Final%20DER%20integration%20expenditure%20guidance%20note%20-%20June%202022.pdf",
+          "words": "In most parts of Australia the 'standard nominal voltage' is 230 volts. This is a requirement of Australian Standards AS 60038"
+        },
+        {
+          "title": "Voltage Optimisation Fact Sheet",
+          "publisher": "NSW Office of Environment and Heritage",
+          "url": "https://www.energy.nsw.gov.au/sites/default/files/2022-08/2016_04_NSW_VoltageOptimisationFactsheet.pdf",
+          "words": "supplied at 230 V (+10% to -6%), therefore providing an allowable voltage supply range between 253 V to 216 V."
+        },
+        {
+          "title": "Voltage Analysis of the LV Distribution Network in the Australian National Electricity Market",
+          "publisher": "UNSW Sydney (Centre for Energy and Environmental Markets)",
+          "url": "https://www.ceem.unsw.edu.au/sites/default/files/documents/ESB-Report-Voltage_Master_040520_Final_0.pdf",
+          "words": "Australian voltage standards specify a preferred range of 230V +6%/-2% or 225-244V, and acceptable voltage range of +10%/-6% or 216-253V"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "A standard Australian household wall socket and standard powerboard are rated to carry up to 10 amps of current.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Safe use of power boards",
+          "publisher": "NT WorkSafe (Northern Territory Government)",
+          "url": "https://worksafe.nt.gov.au/forms-and-resources/bulletins/safe-use-of-power-boards",
+          "words": "Standard power boards usually have a maximum capacity of 10 Amps/2400 Watts."
+        },
+        {
+          "title": "Preparing for your new EV",
+          "publisher": "Western Australian Government",
+          "url": "https://www.wa.gov.au/service/environment/environment-information-services/preparing-your-new-ev",
+          "words": "A level 1 portable connector allows for charging from your home's standard 10-amp wall socket."
+        },
+        {
+          "title": "Charging your EV on the road",
+          "publisher": "Solar Victoria (Victorian Government)",
+          "url": "https://www.solar.vic.gov.au/charging-your-ev-road",
+          "words": "a standard 230-volt AC (alternating current) socket, which will provide about 2.3kW of charging power through a normal 10-amp socket."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Worked example: applying Ohm's law (R = V / I) to an ohmic load drawing 10 amps from Australia's 230-volt nominal mains supply gives a resistance of 23 ohms (230 / 10 = 23).",
+      "kind": "worked",
+      "who": "",
+      "from": ["F12", "F15", "F16"],
+      "sources": []
+    },
+    {
+      "id": "F18",
+      "says": "In a series circuit, components are connected one after another along a single path, so the same electric current flows through every component.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Series circuits — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/series-circuits/",
+          "words": "In series, components are connected one after another in a single path so the same current flows through each component."
+        },
+        {
+          "title": "10.2 Resistors in Series and Parallel — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+          "words": "Since there is only one path for the charges to flow through, the current is the same through each resistor."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Because all components in a series circuit share one loop, a single blown globe or break anywhere cuts off current to every other lamp in the string.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Series circuits — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/series-circuits/",
+          "words": "A single blown globe can knock out an entire string of fairy lights—because in a series circuit, all components share one continuous path"
+        },
+        {
+          "title": "10.2 Resistors in Series and Parallel — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+          "words": "For example, if several lamps are connected in series and one bulb burns out, all the other lamps go dark."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "Components wired in series share the supply voltage between them so their voltages add up to the source voltage, and their total resistance equals the sum of their individual resistances.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "10.2 Resistors in Series and Parallel — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+          "words": "Individual resistors in series do not get the total source voltage, but divide it."
+        },
+        {
+          "title": "4: Batteries, Resistors and Ohm's Law — Electricity and Magnetism (Tatum)",
+          "publisher": "University of Victoria / Physics LibreTexts",
+          "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_(Tatum)/04%3A_Batteries_Resistors_and_Ohm's_Law",
+          "words": "in series circuits, total resistance is the sum of individual resistances, with current remaining constant throughout."
+        },
+        {
+          "title": "DC Series Circuit",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/dcex2.html",
+          "words": "the sum of the component voltages must equal the battery voltage."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Connecting battery cells in series combines their voltages to deliver a higher total voltage, which is how multi-cell torches and higher-voltage batteries reach the voltage they need.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "17.5 Batteries and Fuel Cells — Chemistry 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells",
+          "words": "Like other galvanic cells, dry cells may be connected in series to yield batteries with greater voltage outputs, if needed."
+        },
+        {
+          "title": "ECE 252 Lesson 18: Batteries",
+          "publisher": "University of Louisville",
+          "url": "https://engineering.louisville.edu/raise/ECE252/L18.htm",
+          "words": "In order to achieve a desired voltage, it is frequently necessary to connect batteries in series."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "In a parallel circuit, components are connected side by side on separate branches, and every branch receives the full voltage of the supply.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Parallel circuits — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/parallel-circuits/",
+          "words": "In parallel, components are connected side by side, each with its own path from the supply."
+        },
+        {
+          "title": "DC Parallel Circuit",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/dcex3.html",
+          "words": "For the parallel circuit the entire battery voltage is applied to each resistor."
+        },
+        {
+          "title": "10.2 Resistors in Series and Parallel — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+          "words": "The potential drop across each resistor in parallel is the same."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "In a parallel circuit, electric current splits across the branches, and the total current leaving the supply equals the sum of all the branch currents.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Parallel circuits — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/parallel-circuits/",
+          "words": "each component draws its own current independently, so the total current from the supply is the sum of all the branch currents."
+        },
+        {
+          "title": "10.2 Resistors in Series and Parallel — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+          "words": "The current entering a parallel combination of resistors is equal to the sum of the current through each resistor in parallel."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Adding more parallel branches opens extra paths for charge to flow, which lowers the circuit's overall resistance below any single branch and increases the total current drawn from the supply.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Parallel circuits — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/parallel-circuits/",
+          "words": "adding more parallel branches gives the current more paths to flow through, which lowers the overall resistance."
+        },
+        {
+          "title": "10.2 Resistors in Series and Parallel — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+          "words": "more current flows from the source than would flow for any of them individually, so the total resistance is lower."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "Household lights and appliances are wired in parallel so each operates independently at full mains voltage, meaning one blown globe or failed appliance does not black out the rest of the house.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Parallel circuits — Learning Lab",
+          "publisher": "RMIT University",
+          "url": "https://learninglab.rmit.edu.au/physics/electricity/parallel-circuits/",
+          "words": "Each component sits on its own independent path, so a break in one branch doesn't affect the others."
+        },
+        {
+          "title": "10.2 Resistors in Series and Parallel — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+          "words": "can operate completely independently. The same is true of the wiring in your house or any building."
+        },
+        {
+          "title": "Household Electric Circuits",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/hsehld.html",
+          "words": "They are wired in parallel so that two appliances which are plugged into the receptacle receive the same voltage"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "A circuit overload occurs when too many appliances are turned on together on the same circuit, forcing too much current through the wires and creating a heating and fire hazard.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "20.6 Electric Hazards and the Human Body — College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/20-6-electric-hazards-and-the-human-body",
+          "words": "Another serious, but less dramatic, thermal hazard occurs when wires supplying power to a user are overloaded with too great a current."
+        },
+        {
+          "title": "Switch on to electrical safety",
+          "publisher": "Electrical Safety Office (Queensland Government)",
+          "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-outside-home/switch-electrical-safety",
+          "words": "Circuit overloads are often caused by too many pieces of electrical equipment plugged into the same circuit"
+        },
+        {
+          "title": "Electrical fires",
+          "publisher": "Country Fire Authority (CFA Victoria)",
+          "url": "https://www.cfa.vic.gov.au/fire-safety/home-fire-safety/preventing-house-fires/electrical-fires",
+          "words": "Exceeding this can overload the power board and start a fire."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "A short circuit is an unintended low-resistance path — such as damaged or worn wires touching inside an appliance — that lets a surge of current heat, melt or ignite nearby materials.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "20.6 Electric Hazards and the Human Body — College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/20-6-electric-hazards-and-the-human-body",
+          "words": "A classic example of this is the short circuit, a low-resistance path between terminals of a voltage source."
+        },
+        {
+          "title": "Electrical fires",
+          "publisher": "Country Fire Authority (CFA Victoria)",
+          "url": "https://www.cfa.vic.gov.au/fire-safety/home-fire-safety/preventing-house-fires/electrical-fires",
+          "words": "If the wires inside an electrical appliance are damaged or worn out, they can short circuit."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "A fuse protects wiring from excessive current by using a low-melting-point metal wire or link that melts and permanently breaks the circuit when overheated.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "20.6 Electric Hazards and the Human Body — College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/20-6-electric-hazards-and-the-human-body",
+          "words": "A fuse has a metal strip with a low melting point that, when overheated by an excessive current, permanently breaks the connection"
+        },
+        {
+          "title": "5.5 Fuses & Breakers — Building Maintenance & Construction",
+          "publisher": "University of Hawai'i Maui College (UH Pressbooks OER)",
+          "url": "https://pressbooks.oer.hawaii.edu/buildingmaint/chapter/fuses-breakers/",
+          "words": "A fuse is a overcurrent protection device that opens a circuit when a fusible link is melted away by the extreme heat"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "A circuit breaker automatically trips open to cut power during a short circuit or overload and, unlike a fuse, can be reset once the fault is cleared.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.5 Electrical Energy and Power — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+          "words": "Circuit breakers are also rated for a maximum current, and open to protect the circuit, but can be reset."
+        },
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "A circuit breaker provides short-circuit and over-current protection such as when a power point is overloaded."
+        },
+        {
+          "title": "5.5 Fuses & Breakers — Building Maintenance & Construction",
+          "publisher": "University of Hawai'i Maui College (UH Pressbooks OER)",
+          "url": "https://pressbooks.oer.hawaii.edu/buildingmaint/chapter/fuses-breakers/",
+          "words": "Circuit breakers are designed so that any fault must be cleared before the circuit breaker can be reset."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Fuses and circuit breakers protect cables and fittings against overloads and fires — they do not protect people from electrocution, because a fatal shock current is reached well before they operate.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "RCD safety switches — Electrical safety at home",
+          "publisher": "Western Australian Government (Building and Energy)",
+          "url": "https://www.wa.gov.au/government/multi-step-guides/Electrical%20safety%20at%20home%20/rcd-safety-switches",
+          "words": "The circuit-breakers and fuses in your switchboard protect against overloading and short circuits, but not against electrocution."
+        },
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "Surge diverters and circuit breakers do not act as safety switches for personal protection against electric shock."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "A safety switch — formally a residual current device (RCD) — monitors electricity flowing through a circuit and immediately cuts the power if it detects current leaking to earth, such as through a person's body.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Residual current devices",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/hazards-a-z/electrical-and-power/residual-current-devices",
+          "words": "RCDs are electrical safety devices designed to immediately switch off the supply of electricity when electricity leaking to earth is detected at harmful levels."
+        },
+        {
+          "title": "Residual current devices (earth leakage circuit breakers)",
+          "publisher": "Resources Safety and Health Queensland (RSHQ)",
+          "url": "https://www.rshq.qld.gov.au/safety-and-health-alerts/mines/residual-current-devices-earth-leakage-circuit-breakers",
+          "words": "the switch's earth leakage sensor responds to the imbalance of current and cuts the power."
+        },
+        {
+          "title": "Electric shock",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/electric-shock",
+          "words": "It monitors electricity flow through a circuit by making sure the flow is even."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Australian household safety switches are designed to trip at no more than 30 milliamps and cut power within about 0.03 seconds (30 milliseconds), and can be identified on a switchboard by a test button.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Residual current devices (RCDs)",
+          "publisher": "WorkSafe WA (Western Australian Government)",
+          "url": "https://www.worksafe.wa.gov.au/residual-current-devices-rcds",
+          "words": "Where an RCD is required, it must have a tripping current that does not exceed 30 milliamps"
+        },
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "always has a test button and '30ma' printed on them."
+        },
+        {
+          "title": "Electric shock",
+          "publisher": "Better Health Channel (Victorian Department of Health)",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/electric-shock",
+          "words": "Switches operate within 0.03 seconds."
+        },
+        {
+          "title": "Residual current devices (earth leakage circuit breakers)",
+          "publisher": "Resources Safety and Health Queensland (RSHQ)",
+          "url": "https://www.rshq.qld.gov.au/safety-and-health-alerts/mines/residual-current-devices-earth-leakage-circuit-breakers",
+          "words": "A safety switch can cut off power in 30 milliseconds - a 30th of a heart beat."
+        },
+        {
+          "title": "Switch on to electrical safety",
+          "publisher": "Electrical Safety Office (Queensland Government)",
+          "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-outside-home/switch-electrical-safety",
+          "words": "Go to the switchboard and press the 'TEST' or 'T' button on the safety switch."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Earthing provides a low-resistance path directly to the ground so that under fault conditions electricity discharges safely and trips the protective device.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "23.8 Electrical Safety: Systems and Devices — College Physics 2e",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/23-8-electrical-safety-systems-and-devices",
+          "words": "Recall that an earth/ground connection is a low-resistance path directly to the earth."
+        },
+        {
+          "title": "Working on metal water services",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/industry-specific-electrical-hazards/working-on-metal-water-services",
+          "words": "Metallic water pipes in an installation must be 'earthed' for electricity to discharge safely under fault conditions."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "In Australia, fixed electrical wiring and switchboard installation work is illegal to do yourself and must be carried out by a licensed electrician.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What to do in a power outage",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/what-do-power-outage",
+          "words": "Don't try to solve any electrical issues or do repairs yourself. It is unsafe and illegal. Always engage a licensed electrician to do electrical work."
+        },
+        {
+          "title": "Don't do your own electrical work",
+          "publisher": "Electrical Safety Office (Queensland Government)",
+          "url": "https://www.electricalsafety.qld.gov.au/ddiy",
+          "words": "A person who performs electrical work in Queensland must have an electrical work licence authorising the work."
+        },
+        {
+          "title": "Safety switches",
+          "publisher": "Government of South Australia (SA.GOV.AU)",
+          "url": "https://www.sa.gov.au/topics/energy-and-environment/safe-energy-use/using-electricity-safely/safety-switches",
+          "words": "Switchboard safety switches must be installed by a licensed electrician."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Electrical power is the rate at which energy is transferred or used, measured in watts (W), where one watt equals one joule per second.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.5 Electrical Energy and Power — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+          "words": "Power can also be defined as the rate at which energy is transferred."
+        },
+        {
+          "title": "EARTH 104: Review of Energy Units",
+          "publisher": "Penn State University",
+          "url": "https://courses.ems.psu.edu/earth104/node/1344",
+          "words": "the watt (W) is a measure of power and is closely related to the Joule; it is the rate of energy flow, or joules/second."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Electrical power in watts equals voltage in volts multiplied by current in amps (P = V × I).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.5 Electrical Energy and Power — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+          "words": "The power supplied from the battery is equal to current times the voltage"
+        },
+        {
+          "title": "Electric Power",
+          "publisher": "HyperPhysics (Georgia State University)",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/elepow.html",
+          "words": "For a resistor in a DC Circuit the power is given by the product of applied voltage and the electric current:"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Electricity bills charge for total energy used over time in kilowatt-hours (kWh), where one kilowatt-hour equals 1,000 watts used for one hour.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "9.5 Electrical Energy and Power — University Physics Volume 2",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+          "words": "The energy unit on electric bills is the kilowatt-hour"
+        },
+        {
+          "title": "Understanding Electric Utility Billing",
+          "publisher": "Oklahoma State University Extension",
+          "url": "https://extension.okstate.edu/fact-sheets/understanding-electric-utility-billing",
+          "words": "A kilowatt is 1,000 watts and a kilowatt-hour is 1,000 watts used for one hour."
+        },
+        {
+          "title": "EARTH 104: Review of Energy Units",
+          "publisher": "Penn State University",
+          "url": "https://courses.ems.psu.edu/earth104/node/1344",
+          "words": "If you use 1000 Watts for one hour, then you have used one kWh. This is really a unit of energy, not power:"
+        },
+        {
+          "title": "Energy rating",
+          "publisher": "Australian Government — energy.gov.au",
+          "url": "https://www.energy.gov.au/households/energy-rating",
+          "words": "convert this to 'kilowatts' (kW) to calculate your energy consumption, by dividing the power in watts by 1000."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "An appliance's input power in watts is usually printed on its label, packaging or manual, and heating appliances such as heaters, toasters and hair dryers use far more power than low-power items such as televisions and stereos.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Calculate appliance running costs",
+          "publisher": "Government of South Australia (SA.GOV.AU)",
+          "url": "https://www.sa.gov.au/topics/energy-and-environment/using-saving-energy/calculate-running-costs",
+          "words": "The input power (in watts or kilowatts) can usually be found on a label on the appliance or in its instruction manual."
+        },
+        {
+          "title": "Energy rating",
+          "publisher": "Australian Government — energy.gov.au",
+          "url": "https://www.energy.gov.au/households/energy-rating",
+          "words": "The 'input' power is usually marked on the packaging or in the manufacturer's information in 'watts' (W)."
+        },
+        {
+          "title": "Electrical fires",
+          "publisher": "Country Fire Authority (CFA Victoria)",
+          "url": "https://www.cfa.vic.gov.au/fire-safety/home-fire-safety/preventing-house-fires/electrical-fires",
+          "words": "Plug appliances that use a lot of power, like heaters, hair dryers and toasters, directly into a power point"
+        },
+        {
+          "title": "Electricity in the home (PDF)",
+          "publisher": "Electrical Safety Office (Queensland Government)",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "Only use power boards with low power items like televisions, videos and stereos and not with high power items"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "In Australia, a standard household powerpoint or powerboard is typically designed for a maximum load of about 2,400 watts, and exceeding this limit can overload it and start a fire.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical fires",
+          "publisher": "Country Fire Authority (CFA Victoria)",
+          "url": "https://www.cfa.vic.gov.au/fire-safety/home-fire-safety/preventing-house-fires/electrical-fires",
+          "words": "Check your power boards for their maximum loading, usually 2,400 watts. Exceeding this can overload the power board and start a fire."
+        },
+        {
+          "title": "Safe use of power boards",
+          "publisher": "NT WorkSafe (Northern Territory Government)",
+          "url": "https://worksafe.nt.gov.au/forms-and-resources/bulletins/safe-use-of-power-boards",
+          "words": "Standard power boards usually have a maximum capacity of 10 Amps/2400 Watts."
+        },
+        {
+          "title": "Power boards, cords and chargers",
+          "publisher": "Government of South Australia (SA.GOV.AU)",
+          "url": "https://www.sa.gov.au/topics/energy-and-environment/safe-energy-use/using-electricity-safely/powering-and-charging-devices",
+          "words": "keep the load less than 2,400 watts"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Worked example: multiplying Australia's 230-volt nominal mains voltage by a standard 10-amp socket rating gives 2,300 watts (230 × 10 = 2,300), showing why standard powerboards cap total loads near 2,400 watts and can be overloaded when high-power appliances are combined.",
+      "kind": "worked",
+      "who": "",
+      "from": ["F15", "F16", "F36", "F39"],
+      "sources": []
+    },
+    {
+      "id": "F41",
+      "says": "Plugging one powerboard into another (daisy-chaining or stringing) or using double adaptors sharply increases the risk of overloading a circuit and starting a fire, especially because double adaptors usually lack overload protection.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical fires",
+          "publisher": "Country Fire Authority (CFA Victoria)",
+          "url": "https://www.cfa.vic.gov.au/fire-safety/home-fire-safety/preventing-house-fires/electrical-fires",
+          "words": "We recommend not using double adaptors because they don't usually have overload protection."
+        },
+        {
+          "title": "Safe use of power boards",
+          "publisher": "NT WorkSafe (Northern Territory Government)",
+          "url": "https://worksafe.nt.gov.au/forms-and-resources/bulletins/safe-use-of-power-boards",
+          "words": "Stringing is when you power one power board by plugging it into another to increase the number of outlets"
+        },
+        {
+          "title": "Preventing a fire in the home",
+          "publisher": "Department of Fire and Emergency Services (DFES WA)",
+          "url": "https://www.dfes.wa.gov.au/hazard-information/fire-in-the-home/preventing",
+          "words": "Avoid using a double adaptor as it may overload the power supply and cause a fire."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Australian fire services and electrical safety regulators advise plugging high-wattage appliances directly into wall powerpoints and using only powerboards that have built-in overload protection or safety switches.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical power boards",
+          "publisher": "Fire and Rescue NSW",
+          "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/topics/electrical-power-boards",
+          "words": "The fire services recommend only using power boards with built in safety switches/circuit breakers."
+        },
+        {
+          "title": "Preventing a fire in the home",
+          "publisher": "Department of Fire and Emergency Services (DFES WA)",
+          "url": "https://www.dfes.wa.gov.au/hazard-information/fire-in-the-home/preventing",
+          "words": "Plug high wattage appliances directly into permanent power points instead of power boards."
+        },
+        {
+          "title": "Safe use of power boards",
+          "publisher": "NT WorkSafe (Northern Territory Government)",
+          "url": "https://worksafe.nt.gov.au/forms-and-resources/bulletins/safe-use-of-power-boards",
+          "words": "It is strongly recommended that high current appliances are plugged directly into a power point rather than a power board."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact clauses of Australian/New Zealand Standards AS/NZS 3000 (Wiring Rules) and AS/NZS 3112 (plugs and socket-outlets), because the standards sit behind Standards Australia's paywall and were not opened.",
+    "Direct statutory text of Queensland's Electrical Safety Regulation on legislation.qld.gov.au, because that legislation page could not be opened during research; licensing rules were confirmed via official state electrical safety regulators instead.",
+    "The specific safety limitation that a residual current device (RCD) does not protect against an active-to-neutral shock where no current leaks to earth, because only one opened Australian regulator page (Resources Safety and Health Queensland) explicitly stated it.",
+    "Exact typical wattage figures for individual household appliances (such as kettles up to 3,000 W, irons at 3,000 W, or LED desk lamps at 5 W), because those specific figures came from a single opened Australian government table (NT WorkSafe) rather than two separate sources.",
+    "The specific breakdown that a 9-volt rectangular battery contains six 1.5-volt cells wired in series, because that count came from a single opened university source (University of Louisville).",
+    "How fast electrons drift along a wire (was F6): the pack said roughly millimetres per second, but the quoted sentence is not on the cited page, that page works out 0.28 mm per second, and the textbook cited beside it also puts the drift well below 1 mm per second."
+  ]
+}
