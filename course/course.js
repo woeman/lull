@@ -1,8 +1,9 @@
-// Lull Course page (course.html) — Stage 1 shell:
-// Loads course/courses.json and the real story text (course/sample-story.json),
-// computes reading times from word counts, extracts one-line hooks from each item's own text,
-// links chapters to wings/engines/petrol-engines/lesson/index.html?chapter=<id>,
-// and opens a built-in simple reader whenever the external lesson file is missing.
+// Lull Course page (course.html) — Stage 2 (progress + deep links + sample reader).
+// Loads course/courses.json and course/sample-story.json, registers the outline with
+// globalThis.lullCourse (course/progress.js), handles deep links of the form
+// course.html?course=engines&lesson=petrol-engine&chapter=<id>, and falls back cleanly
+// to the course page on unknown ids or to the simple reader when the external lesson
+// file (wings/engines/petrol-engines/lesson/index.html) is missing or offline.
 (() => {
   'use strict';
 
@@ -40,13 +41,16 @@
     return mins + ' min read';
   }
 
-  function firstSentence(text, maxChars = 145) {
+  function hookFrom(text, maxChars = 155) {
     const clean = String(text || '').replace(/\s+/g, ' ').trim();
     if (!clean) return '';
-    const m = clean.match(/^.*?[.!?](?=\s|$)/);
-    const first = m ? m[0].trim() : clean;
-    if (first.length <= maxChars) return first;
-    return first.slice(0, maxChars - 1).replace(/\s+\S*$/, '') + '…';
+    const sentences = clean.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [clean];
+    let out = sentences[0].trim();
+    if (out.length < 70 && sentences[1] && (out.length + 1 + sentences[1].trim().length) <= maxChars) {
+      out = out + ' ' + sentences[1].trim();
+    }
+    if (out.length <= maxChars) return out;
+    return out.slice(0, maxChars - 1).replace(/\s+\S*$/, '') + '…';
   }
 
   function chapterWords(ch) {
@@ -78,7 +82,7 @@
         index: idx + 1,
         id: ch.id,
         title: ch.title,
-        hook: firstSentence(ch.paragraphs?.[0]?.text || ''),
+        hook: hookFrom(ch.paragraphs?.[0]?.text || ''),
         words,
         minutes: readingMinutes(words, wpm),
         raw: ch
@@ -91,7 +95,7 @@
         index: idx + 1,
         id: cs.id,
         title: cs.title,
-        hook: firstSentence(cs.opening || ''),
+        hook: hookFrom(cs.opening || ''),
         words,
         minutes: readingMinutes(words, wpm),
         raw: cs
@@ -104,7 +108,7 @@
         index: idx + 1,
         id: 'use-' + (idx + 1),
         title: u.notice,
-        hook: firstSentence(u.means || ''),
+        hook: hookFrom(u.means || ''),
         drive: u.drive || '',
         words,
         minutes: readingMinutes(words, wpm),
@@ -119,8 +123,12 @@
     return lesson.href + '?' + param + '=' + encodeURIComponent(item.id);
   }
 
+  function forceReaderMode() {
+    try { return new URLSearchParams(location.search).get('reader') === '1'; } catch { return false; }
+  }
+
   async function probeLesson(url) {
-    if (!url) return false;
+    if (!url || forceReaderMode()) return false;
     try {
       const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
       if (res.ok) return true;
@@ -134,74 +142,108 @@
     }
   }
 
-  let state = {
+  const state = {
     catalog: null,
     course: null,
     lesson: null,
     story: null,
     items: null,
     lessonAvailable: false,
-    lastFocused: null
+    lastFocused: null,
+    activeReaderId: null
   };
 
+  function api() {
+    return globalThis.lullCourse;
+  }
+
   function getStatus(itemId) {
-    const api = globalThis.lullCourse;
-    if (api && typeof api.status === 'function' && state.course && state.lesson) {
-      return api.status(state.course.id, state.lesson.id, itemId);
-    }
+    const c = api();
+    if (c && state.course && state.lesson) return c.status(state.course.id, state.lesson.id, itemId);
     return 'new';
   }
 
   function markOpen(itemId) {
-    const api = globalThis.lullCourse;
-    if (api && typeof api.open === 'function' && state.course && state.lesson) {
-      api.open(state.course.id, state.lesson.id, itemId);
-    }
+    const c = api();
+    if (c && state.course && state.lesson) c.open(state.course.id, state.lesson.id, itemId);
   }
 
   function markFinish(itemId) {
-    const api = globalThis.lullCourse;
-    if (api && typeof api.finish === 'function' && state.course && state.lesson) {
-      api.finish(state.course.id, state.lesson.id, itemId);
+    const c = api();
+    if (c && state.course && state.lesson) c.finish(state.course.id, state.lesson.id, itemId);
+  }
+
+  function showNotice(message, buttonLabel, onAction) {
+    const box = $('#course-notice');
+    if (!box) return;
+    if (!message) {
+      box.hidden = true;
+      box.replaceChildren();
+      return;
     }
+    const dismiss = el('button', {
+      type: 'button',
+      text: buttonLabel || 'Dismiss',
+      onclick: () => {
+        if (typeof onAction === 'function') onAction();
+        showNotice(null);
+      }
+    });
+    box.hidden = false;
+    box.replaceChildren(el('p', { text: message }), dismiss);
+  }
+
+  function syncUrl(chapterId, replace = false) {
+    const c = api();
+    if (!c || !state.course || !state.lesson || typeof history?.replaceState !== 'function') return;
+    const url = chapterId
+      ? c.buildLink(state.course.id, state.lesson.id, chapterId)
+      : c.buildLink(state.course.id, null, null);
+    try {
+      if (replace) history.replaceState({ chapterId: chapterId || null }, '', url);
+      else history.pushState({ chapterId: chapterId || null }, '', url);
+    } catch {}
   }
 
   function pickContinueTarget() {
     const { chapters, cases } = state.items;
-    const api = globalThis.lullCourse;
-    if (api && typeof api.next === 'function' && state.course) {
-      const n = api.next(state.course.id);
+    const c = api();
+    if (c && state.course) {
+      const n = c.next(state.course.id);
       if (n && n.chapter) {
         const found = state.items.all.find(x => x.id === n.chapter);
         if (found) return { item: found, done: !!n.done, status: n.status || getStatus(found.id) };
       }
     }
-    const startedCh = chapters.find(c => getStatus(c.id) === 'started');
+    const startedCh = chapters.find(ch => getStatus(ch.id) === 'started');
     if (startedCh) return { item: startedCh, done: false, status: 'started' };
-    const newCh = chapters.find(c => getStatus(c.id) === 'new');
+    const newCh = chapters.find(ch => getStatus(ch.id) === 'new');
     if (newCh) return { item: newCh, done: false, status: 'new' };
-    const startedCase = cases.find(c => getStatus(c.id) === 'started');
-    if (startedCase) return { item: startedCase, done: false, status: 'started' };
-    const newCase = cases.find(c => getStatus(c.id) === 'new');
-    if (newCase) return { item: newCase, done: false, status: 'new' };
+    const startedCs = cases.find(cs => getStatus(cs.id) === 'started');
+    if (startedCs) return { item: startedCs, done: false, status: 'started' };
+    const newCs = cases.find(cs => getStatus(cs.id) === 'new');
+    if (newCs) return { item: newCs, done: false, status: 'new' };
     return { item: chapters[0], done: true, status: 'finished' };
   }
 
-  function openItem(item, triggerEl) {
+  function openItem(item, triggerEl, opts = {}) {
     state.lastFocused = triggerEl || document.activeElement;
     markOpen(item.id);
     renderLists();
 
-    if (item.kind === 'chapter' && state.lessonAvailable) {
+    if (item.kind === 'chapter' && state.lessonAvailable && !opts.forceReader) {
       location.href = lessonHref(state.lesson, item);
       return;
     }
+    if (!opts.skipUrl) syncUrl(item.id, !!opts.replaceUrl);
     openReader(item);
   }
 
-  function closeReader() {
+  function closeReader(opts = {}) {
     const dlg = $('#course-reader');
+    state.activeReaderId = null;
     if (dlg && dlg.open) dlg.close();
+    if (!opts.skipUrl) syncUrl(null, true);
     if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
       state.lastFocused.focus({ preventScroll: true });
     }
@@ -210,6 +252,7 @@
   function openReader(item) {
     const dlg = $('#course-reader');
     if (!dlg) return;
+    state.activeReaderId = item.id;
     const status = getStatus(item.id);
     const barLabel = item.kind === 'chapter'
       ? 'Chapter ' + item.index + ' of ' + state.items.chapters.length
@@ -234,7 +277,7 @@
     if (!state.lessonAvailable && item.kind === 'chapter') {
       bodyNodes.push(el('p', {
         class: 'reader-edition-note',
-        text: 'The interactive 3D lesson page is not available here yet, so you are reading the chapter text in the plain reader.'
+        text: 'The interactive lesson page is not available here or you are offline, so this chapter is open in the plain reader.'
       }));
     }
 
@@ -316,7 +359,9 @@
       role: 'status',
       'aria-live': 'polite',
       hidden: status !== 'finished',
-      text: status === 'finished' ? 'Marked finished.' : ''
+      text: status === 'finished'
+        ? (item.kind === 'chapter' ? 'Finished. A brief recall check will wait for you in 2 days.' : 'Finished.')
+        : ''
     });
 
     const allSeq = item.kind === 'chapter'
@@ -334,7 +379,9 @@
         markFinish(item.id);
         renderLists();
         finishBtn.textContent = 'Finished';
-        statusMsg.textContent = 'Marked finished.';
+        statusMsg.textContent = item.kind === 'chapter'
+          ? 'Finished. A brief recall check will wait for you in 2 days.'
+          : 'Finished.';
         statusMsg.hidden = false;
         const metaEl = dlg.querySelector('.reader-meta');
         if (metaEl) metaEl.textContent = formatMinutes(item.minutes) + ' · Finished';
@@ -350,8 +397,8 @@
         onclick: () => {
           markOpen(nextItem.id);
           renderLists();
+          syncUrl(nextItem.id, true);
           openReader(nextItem);
-          dlg.scrollTop = 0;
         }
       }));
     }
@@ -388,18 +435,18 @@
     const item = target.item;
     if (!item) { wrap.replaceChildren(); return; }
 
-    let eyebrow = 'Start reading';
+    let eyebrow = 'Begin here';
     let label = item.title;
     if (target.done) {
-      eyebrow = 'Course finished · Open any chapter';
-      label = 'Revisit: ' + item.title;
+      eyebrow = 'All chapters and cases finished';
+      label = 'Revisit Chapter 1: ' + item.title;
     } else if (target.status === 'started') {
       eyebrow = 'Continue where you left off';
-      label = item.kind === 'chapter' ? 'Chapter ' + item.index + ': ' + item.title : item.title;
+      label = item.kind === 'chapter' ? 'Chapter ' + item.index + ': ' + item.title : 'Case ' + item.index + ': ' + item.title;
     } else {
-      const anyDone = state.items.all.some(x => getStatus(x.id) !== 'new');
-      eyebrow = anyDone ? 'Up next' : 'Begin here';
-      label = item.kind === 'chapter' ? 'Chapter ' + item.index + ': ' + item.title : item.title;
+      const anyStartedOrDone = state.items.all.some(x => getStatus(x.id) !== 'new');
+      eyebrow = anyStartedOrDone ? 'Continue with' : 'Begin here';
+      label = item.kind === 'chapter' ? 'Chapter ' + item.index + ': ' + item.title : 'Case ' + item.index + ': ' + item.title;
     }
 
     const link = el('a', {
@@ -474,13 +521,13 @@
     const csList = $('#case-list');
     csList.replaceChildren(...cases.map(cs => {
       const st = getStatus(cs.id);
-      const btn = el('a', {
+      const link = el('a', {
         class: 'entry-link',
         href: lessonHref(state.lesson, cs),
         'data-case': cs.id,
         onclick: e => {
           e.preventDefault();
-          openItem(cs, btn);
+          openItem(cs, link);
         }
       },
         el('span', { class: 'entry-case-num', text: 'Case ' + cs.index }),
@@ -494,7 +541,7 @@
         ),
         el('p', { class: 'entry-hook', text: cs.hook })
       );
-      return el('li', { class: 'entry-row', 'data-status': st }, btn);
+      return el('li', { class: 'entry-row', 'data-status': st }, link);
     }));
 
     const useDone = use.filter(u => getStatus(u.id) === 'finished').length;
@@ -527,14 +574,37 @@
       return el('li', { class: 'entry-row', 'data-status': st }, btn);
     }));
 
-    const foot = $('#course-foot');
-    foot.textContent = 'Nothing is locked. Every chapter, case and note can be opened in any order and revisited whenever you like.';
+    $('#course-foot').textContent = 'Nothing is locked. Every chapter, case and note stays open to read or revisit in any order. Progress stays on this device.';
+  }
+
+  function applyRoute(search, opts = {}) {
+    const c = api();
+    if (!c || !state.items) return;
+    const parsed = c.parseLink(search);
+
+    if (parsed.fallback && parsed.unknown) {
+      const label = parsed.unknown.field === 'course'
+        ? 'That course was not found, so here is ' + state.course.title + '.'
+        : 'That part of ' + state.course.title + ' was not found, so here is the full course page.';
+      showNotice(label, 'Dismiss');
+      if (state.activeReaderId) closeReader({ skipUrl: true });
+      return;
+    }
+
+    if (parsed.chapter) {
+      const item = state.items.all.find(x => x.id === parsed.chapter);
+      if (item) {
+        openItem(item, null, { skipUrl: true, forceReader: opts.forceReader });
+        return;
+      }
+    }
+
+    if (state.activeReaderId) closeReader({ skipUrl: true });
   }
 
   function highlightLearnNav() {
     const learnLink = document.querySelector('.obs-links a[data-nav="learn"]');
     if (learnLink) learnLink.setAttribute('aria-current', 'page');
-    // Remove trailing separator next to hidden streak in shared bar.
     const dateSpan = document.querySelector('.obs-meta .obs-date');
     if (dateSpan && dateSpan.textContent.trim().endsWith('·')) {
       dateSpan.textContent = dateSpan.textContent.replace(/\s*·\s*$/, '');
@@ -546,17 +616,27 @@
     const dlg = $('#course-reader');
     if (dlg) {
       dlg.addEventListener('cancel', () => {
+        state.activeReaderId = null;
+        syncUrl(null, true);
         if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
           setTimeout(() => state.lastFocused.focus({ preventScroll: true }), 0);
         }
       });
     }
 
+    addEventListener('popstate', () => applyRoute(location.search));
+    addEventListener('lull-course', () => { if (state.items) renderLists(); });
+
+    const c = api();
+    const brokenSave = c ? c.wasCorrupted() : false;
+
     try {
       const catRes = await fetch('course/courses.json');
       if (!catRes.ok) throw new Error('Could not load course catalogue');
       state.catalog = await catRes.json();
-      state.course = state.catalog.courses[0];
+
+      const preParse = c ? c.parseLink(location.search) : { course: state.catalog.defaultCourse };
+      state.course = state.catalog.courses.find(x => x.id === preParse.course) || state.catalog.courses[0];
       state.lesson = state.course.lessons[0];
 
       const storyRes = await fetch(state.lesson.storySrc);
@@ -564,17 +644,41 @@
       state.story = await storyRes.json();
       state.items = buildItems(state.story, state.catalog.wordsPerMinute || WPM_DEFAULT);
 
+      if (c) {
+        c.register({
+          defaultCourse: state.catalog.defaultCourse,
+          courses: state.catalog.courses.map(course => ({
+            id: course.id,
+            title: course.title,
+            lessons: course.lessons.map(lesson => ({
+              id: lesson.id,
+              aliases: lesson.aliases || [],
+              title: lesson.title,
+              href: lesson.href,
+              chapters: lesson.id === state.lesson.id ? state.items.chapters.map(x => ({ id: x.id, title: x.title })) : [],
+              cases: lesson.id === state.lesson.id ? state.items.cases.map(x => ({ id: x.id, title: x.title })) : [],
+              use: lesson.id === state.lesson.id ? state.items.use.map(x => ({ id: x.id, title: x.title })) : []
+            }))
+          }))
+        });
+      }
+
       renderHero();
       renderLists();
 
+      if (brokenSave) {
+        showNotice(
+          'Saved course progress on this device could not be read, so the page started fresh.',
+          'Start fresh',
+          () => { c?.repairCorrupted(); renderLists(); }
+        );
+      }
+
       state.lessonAvailable = await probeLesson(state.lesson.href);
       renderLists();
+      applyRoute(location.search);
     } catch (err) {
-      const notice = $('#course-notice');
-      if (notice) {
-        notice.hidden = false;
-        notice.replaceChildren(el('p', { text: 'Could not load the course files: ' + err.message }));
-      }
+      showNotice('Could not load the course files: ' + err.message, 'Dismiss');
     }
   }
 
