@@ -49,7 +49,12 @@
     'colossus-of-rhodes': 'The towering bronze Colossus of Rhodes with a spiked sun crown and blazing torch standing on a marble pedestal beside the ancient harbour wall beneath breaking storm clouds.',
     'lighthouse-of-alexandria': 'The three-tiered limestone Lighthouse of Alexandria rising above foaming moonlit waves on Pharos island, its summit fire casting a bright beam past sailing ships.',
     'great-wall-of-china': 'The stone Great Wall of China and its square Ming watchtowers winding along steep mountain ridges above mist-filled valleys at silver-gold dawn.',
-    'colosseum': 'Rome’s travertine Colosseum at deep-blue dusk, its intact four-storey outer wall stepping down to the ruined inner arcades with warm golden light inside the arches.'
+    'colosseum': 'Rome’s travertine Colosseum at deep-blue dusk, its intact four-storey outer wall stepping down to the ruined inner arcades with warm golden light inside the arches.',
+    'chichen-itza': 'The nine-tiered stone pyramid of El Castillo at Chichén Itzá ringed by Yucatán jungle, with low amber sunset casting a stepped shadow down its balustrade beneath an indigo sky.',
+    'machu-picchu': 'The stone walls and green terraces of Machu Picchu perched along an Andean ridge at misty first light, with the steep peak of Huayna Picchu rising behind.',
+    'taj-mahal': 'The white marble Taj Mahal with its central onion dome and four corner minarets glowing under a full moon and reflected in the dark Charbagh pool between cypresses.',
+    'christ-the-redeemer': 'The Art Deco statue of Christ the Redeemer with outstretched arms atop rocky Corcovado peak beneath storm-clearing dusk clouds overlooking Guanabara Bay and Sugarloaf Mountain.',
+    'grand-canyon': 'Shafts of golden sunset breaking through purple storm clouds over the layered red and ochre cliffs of the Grand Canyon, with the Colorado River winding far below.'
   };
   const wantedWonder = (new URLSearchParams(location.search).get('wonder') || '').trim().toLowerCase();
   const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
