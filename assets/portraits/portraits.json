@@ -60,9 +60,33 @@
     "traditional": false
   },
   {
+    "name": "Immanuel Kant",
+    "file": "kant.webp",
+    "alt": "Indigo pen-and-ink portrait of Immanuel Kant with a high domed forehead, lean narrow face and powdered side-curled wig in a high-collared dark Prussian coat with a white cravat and subtle red collar trim.",
+    "traditional": false
+  },
+  {
+    "name": "John Stuart Mill",
+    "file": "mill.webp",
+    "alt": "Indigo pen-and-ink portrait of John Stuart Mill with a high bald crown, wispy side hair and modest sideburns in a mid-Victorian frock coat, high wing collar and dark bow cravat over a small red stud.",
+    "traditional": false
+  },
+  {
+    "name": "Friedrich Nietzsche",
+    "file": "nietzsche.webp",
+    "alt": "Indigo pen-and-ink portrait of Friedrich Nietzsche with thick swept-back dark hair, deeply furrowed brow and a heavy sweeping walrus moustache in a dark coat, waistcoat, knotted tie and red pocket handkerchief.",
+    "traditional": false
+  },
+  {
     "name": "Simone de Beauvoir",
     "file": "beauvoir.webp",
     "alt": "Indigo pen-and-ink portrait of Simone de Beauvoir in a coiled cloth hairband and herringbone jacket over an open-collared blouse.",
+    "traditional": false
+  },
+  {
+    "name": "Michel Foucault",
+    "file": "foucault.webp",
+    "alt": "Indigo pen-and-ink portrait of Michel Foucault with a smooth bald head and dark-rimmed rectangular glasses in a ribbed dark turtleneck sweater under a herringbone blazer with subtle red lapel piping.",
     "traditional": false
   },
   {
