@@ -3,71 +3,71 @@
   "date": "Wednesday 23 December 2026",
   "title": "Queensland beats Northern Territory in mango harvest",
   "summary": "Queensland is on track to produce 4.35 million mango trays this season, overtaking the Northern Territory for the first time in a decade, the Australian Mango Industry Association reported on Wednesday 23 December 2026.",
-  "reason": "This major agricultural shift shows how regional weather and tree disease can rapidly disrupt farming profits and household fruit prices across Australia.",
-  "takeaway": "Favourable conditions in northern Queensland have lifted national fruit volumes just before Christmas. However, Northern Territory growers face serious financial pressure from fungal disease, wet weather, and falling market returns.",
+  "reason": "The harvest shift matters because weather and disease have cut the Darwin crop, while a larger Queensland supply has reached markets before Christmas.",
+  "takeaway": "Queensland is forecast to regain the lead in mango production this season. Darwin growers face a lighter crop after a very late and very large wet season and mango twig tip dieback, and Trevor Dunmall said prices are reasonable but not great for growers.",
   "source": "ABC News Australia",
   "link": "https://www.abc.net.au/news/2026-12-23/queensland-reclaims-mango-crown-producing-more-fruit-than-nt/107529068",
   "topic": "Fruit production",
   "frameworks": {
     "spectrum": {
-      "summary": "Political views divide over whether farm losses require collective support, market adjustments, or state protection.",
+      "summary": "Political views can differ on who carries the cost when one region's mango crop falls and prices ease.",
       "positions": {
         "Far left": [
-          "Large commercial orchards and pack houses control most harvest assets, leaving small farmers vulnerable when weather hits. When fungal dieback strikes Darwin crops, corporate agricultural interests absorb shocks far better than everyday orchard workers, who ultimately bear the brunt through depressed seasonal wages and job insecurity across rural regions."
+          "A Far left reading would ask who owns the orchards and pack houses behind Queensland's forecast of 4.35 million trays, and who carries the cost when Darwin produces a lighter crop. The report does not mention wages or lost jobs, so questions about workers would remain questions rather than facts from this harvest."
         ],
         "Centre-left": [
-          "Public policy should buffer struggling farmers when severe weather and crop diseases devastate regional communities. State agricultural departments ought to step in with increased research funding, helping affected Northern Territory producers who face heavy losses from bulldozing damaged trees while retail shoppers enjoy cheaper fruit at Melbourne markets."
+          "A Centre-left reading would ask whether public policy should share the cost when a very late and very large wet season leaves Darwin with a lighter crop. The Northern Territory Department of Agriculture is already researching mango twig tip dieback, and prices that are not great for growers are a separate matter from shopper supply."
         ],
         "Centre": [
-          "Independent crop forecasting by the Australian Mango Industry Association gives balanced data that guides commercial transport decisions. Supporting targeted research through the Northern Territory Department of Agriculture offers an evidence-based middle path, helping orchardists combat fungal twig blight while allowing open markets to sell Queensland fruit efficiently."
+          "The Australian Mango Industry Association forecast is built from grower and pack-house reports, and it typically covers 75 to 85 per cent of national production. Research by the Northern Territory Department of Agriculture is the public response the article names for mango twig tip dieback, while a lot of harvesting remains in Queensland."
         ],
         "Centre-right": [
-          "Competitive enterprise encourages Queensland growers in Mareeba to expand yields and seize commercial market share when rivals stumble. Forcing taxpayers to subsidise falling farm prices distorts natural market incentives, meaning farmers must independently adapt their operations, prune diseased trees, and manage volatile input costs to stay viable."
+          "Queensland growers around Mareeba and Dimbulah have a harvest up on last year, and some growers near Rockhampton report their best season ever. A Centre-right reading would ask whether incentives and increased input costs, rather than a subsidy the article does not propose, shape who stays viable when prices are not great for growers."
         ],
         "Far right": [
-          "Domestic food sovereignty relies on preserving Australia's farming regions against biosecurity failures that endanger essential food supplies. Protecting territorial growers from destructive fungal pathogens must remain an urgent priority for local authorities, ensuring self-reliant national fruit production without depending on unpredictable global supply chains or foreign food imports."
+          "A Far right reading framed around national food supply would ask whether Australia can rely on Queensland and the Northern Territory when Darwin's crop is one of its smallest in years. The article does not report foreign imports or a biosecurity failure, so that concern would stay an interpretation of a domestic harvest shift."
         ]
       }
     },
     "prism": {
-      "summary": "Economic thinkers evaluate the balance between market supply, capital losses, and industry institutional guidance.",
+      "summary": "Economic thinkers can read the same harvest forecast as a story about supply, prices, rules and public research.",
       "positions": {
         "Smith": [
-          "Specialised orchardists in the Mareeba and Dimbulah districts have improved productivity, allowing competitive fruit trade to flourish. As plentiful mango supplies reach the Queen Victoria Markets in Melbourne, consumer prices drop naturally, demonstrating how regional division of labour and healthy farm rivalry efficiently deliver goods to holiday shoppers."
+          "Growers in Mareeba and Dimbulah lifted Queensland's harvest, and Natalie Tripodi said supply of mango varieties at the Queen Victoria Markets in Melbourne had been excellent this month. Specialisation and rivalry between producing regions can move fruit to shoppers, while the article says the large supply has seen prices fall."
         ],
         "Marx": [
-          "Commercial pack houses and urban retailers capture surplus value from fruit sales while agricultural labourers face rising operational costs. When orchard owners bulldoze blighted trees in Darwin, working pickers lose their livelihoods without compensation, illustrating how capitalist agricultural systems shift environmental distress directly onto the working class."
+          "Marx would ask who owns the orchards and pack houses, and who receives the surplus when Queensland is forecast to produce 59 per cent of the national crop. The article does not mention pickers' wages or lost jobs, so those questions about labour would stay questions, not findings from this report."
         ],
         "Keynes": [
-          "Uncertainty caused by unseasonal wet periods can quickly suppress capital investment across northern farming communities. If mangoes sell for only two dollars each, dropping farm incomes may weaken aggregate regional spending, requiring public agricultural research expenditure to stabilise farm confidence and sustain long-term productive employment in the Territory."
+          "Keynes would ask whether uncertainty after a very late and very large wet season could slow spending in Darwin's rural area. Trevor Dunmall said that if mangoes sold for $2 each that would be too low, and prices are reasonable but not great for growers, which is a warning rather than a reported market price."
         ],
         "Hayek": [
-          "Market prices convey dispersed local information about regional weather hardships far quicker than any statutory body could manage. A cheap two-dollar retail tag in Melbourne signals an abundant Queensland harvest, coordinating buyer demand naturally without central planners needing to dictate how many fruit trays cross state borders."
+          "Hayek would ask what local information prices carry when supply and weather differ between Queensland and Darwin. Dunmall said prices are reasonable but not great for growers, and that $2 a piece would be too low; the article does not report a $2 price in Melbourne or anywhere else."
         ],
         "Friedman": [
-          "General inflation raises farm input costs for diesel and fertiliser, squeezing margins regardless of local fruit abundance. Sound monetary stability prevents compounding distortions in farming expenses, allowing the price mechanism to reflect genuine harvest shifts between Queensland and Darwin rather than broader swings in the national currency value."
+          "Friedman would ask how growers' expectations change when mango prices fall and input costs rise in the same season. Dunmall said growers are struggling with increased input costs, and the article does not name diesel, fertiliser or a change in inflation or monetary policy."
         ],
         "North": [
-          "Formal agricultural forecasting institutions like the Australian Mango Industry Association reduce transaction costs by publishing dependable harvest expectations. These shared industry estimates, backed by pack house data, establish clear operational rules and contractual trust between regional growers, transport logistics firms, and major southern retail markets."
+          "The Australian Mango Industry Association sets a formal forecast with input from growers and pack houses, and the forecast typically covers 75 to 85 per cent of national production. Those shared rules reduce uncertainty about the season, even while a lot of harvesting remains to be done in Queensland."
         ],
         "Buchanan": [
-          "Public officials in the Northern Territory Department of Agriculture possess natural bureaucratic incentives to expand research budgets during crises. Organised farming associations lobby hard for official interventions, encouraging government agencies to spend public revenues on tree dieback studies that preserve established regional agricultural clienteles and departmental influence."
+          "Buchanan would ask what incentives officials and industry groups face when the Northern Territory Department of Agriculture is researching mango twig tip dieback. The article does not report lobbying or a budget bid, so any claim about officials seeking influence would be a question from this lens, not a fact."
         ]
       },
       "focus": "Smith",
-      "takeaway": "Favourable conditions in northern Queensland have lifted national fruit volumes just before Christmas. However, Northern Territory growers face serious financial pressure from fungal disease, wet weather, and falling market returns."
+      "takeaway": "Queensland is forecast to regain the lead in mango production this season. Darwin growers face a lighter crop after a very late and very large wet season and mango twig tip dieback, and Trevor Dunmall said prices are reasonable but not great for growers."
     },
     "ethos": {
-      "summary": "Ethical frameworks balance obligations toward struggling producers against the general utility of plentiful fruit.",
+      "summary": "Ethical readings can weigh plentiful fruit for shoppers against the harder season facing Darwin growers.",
       "positions": {
         "Duties": [
-          "Government bodies hold an undeniable duty to protect rural livelihoods against uncontrollable plant pathogens like twig tip dieback. Leaving Darwin growers to bulldoze infected orchards without dedicated public research violates a basic societal obligation to safeguard farming families against devastating ecological hazards beyond their personal control."
+          "A duties reading would ask what growers and public bodies owe one another when some Darwin growers are bulldozing old trees hit by mango twig tip dieback. The Northern Territory Department of Agriculture is already doing research, and Dunmall said the industry still needs answers."
         ],
         "Consequences": [
-          "A bumper crop delivering 4.35 million Queensland trays produces wide utilitarian benefits for millions of consumers celebrating Christmas. Although two-dollar prices squeeze individual farm balance sheets, lower retail prices distribute widespread joy and affordable nutrition across the broader public, maximising net happiness for Australian shopping households."
+          "A large Queensland crop, forecast at 4.35 million trays, and excellent supply at the Queen Victoria Markets can benefit shoppers, because the article says prices have fallen. Dunmall said prices are reasonable but not great for growers, and that $2 a mango would be too low, so the gain is not free of cost."
         ],
         "Virtues": [
-          "Good commercial leadership demands fairness, prudence, and empathy from supermarket buyers negotiating prices with struggling growers. Rather than driving farmgate returns down to painful levels during harvest gluts, responsible fruit retailers should exercise temperance, ensuring farm communities in Rockhampton and Darwin can sustain viable farming operations."
+          "A virtues reading would ask buyers and sellers to deal fairly when a large supply has pushed prices down. Natalie Tripodi said Queen Victoria Markets had excellent supply of mango varieties, and Dunmall said prices are reasonable but not great for growers, without naming supermarket buyers."
         ]
       },
       "weights": {
@@ -77,78 +77,78 @@
       }
     },
     "signal": {
-      "summary": "Harvest announcements translate regional climate realities into retail price movements and farm revenues.",
+      "summary": "The forecast turns a regional harvest change into news about supply, prices and grower returns.",
       "positions": {
         "Event": [
-          "The Australian Mango Industry Association publicly revealed on 23 December 2026 that Queensland would produce 59 per cent of the national crop. This industry forecast confirmed that the Northern Territory officially lost its top producer title after enduring an unusually wet season and disease outbreaks."
+          "The Australian Mango Industry Association's Trevor Dunmall confirmed on 23 December 2026 that Queensland is on track to produce 4.35 million trays, about 59 per cent of the national crop. That would put Queensland ahead of the Northern Territory for the first time in about a decade."
         ],
         "Transmission": [
-          "Plentiful Queensland yields moved rapidly through transport networks, sending up to 500,000 trays into markets within a single pre-Christmas week. This sudden influx of wholesale volume pressured retail pricing downward, quickly pushing Melbourne stall prices to around two dollars for an individual piece of fruit."
+          "Up to 500,000 trays of mangoes were sent to markets in the week leading up to Christmas, and Natalie Tripodi said supply at the Queen Victoria Markets in Melbourne had been excellent. The article says the large supply has seen prices fall; it does not give a Melbourne price or a $2 sale."
         ],
         "Exposure": [
-          "Northern Territory growers absorbing lower yields and high operating expenses face immediate balance sheet deterioration. Meanwhile, urban household grocery budgets benefit from cheaper fresh produce, while Queensland orchardists must rely on higher sales volumes to offset reduced unit margins caused by rising general input costs."
+          "Northern Territory production has slumped to about 2.9 million trays, while Queensland's forecast is 4.35 million. Dunmall said prices are reasonable but not great for growers, who are also struggling with increased input costs, and shoppers benefit because the article says the large supply has seen prices fall."
         ]
       }
     },
     "macro": {
-      "summary": "Supply shocks reshape regional output while shifting household consumption patterns across southern markets.",
+      "summary": "A lighter Darwin crop and a larger Queensland harvest change supply, while holiday demand still draws fruit to market.",
       "positions": {
         "Demand": [
-          "Household demand for holiday fruit rises predictably in December, drawing massive volumes into capital city markets. However, high general living costs make consumers price-sensitive, meaning shoppers quickly purchase cheaper two-dollar mangoes alongside cherries, which sustains high sales turnover but caps overall revenue potential for agricultural businesses."
+          "Natalie Tripodi said everyone wants mangoes, cherries and stone fruit, and that this fruit flies out the door at the Queen Victoria Markets. Shoppers can buy from an excellent December supply, but the article does not say mangoes are selling for $2, which Dunmall named only as a price that would be too low."
         ],
         "Supply": [
-          "Severe twig tip dieback combined with extended monsoon rain shrank Northern Territory production to 2.9 million trays. Conversely, strong harvests across Mareeba and Rockhampton expanded aggregate national capacity, ensuring overall fruit supply reached generous levels despite severe localised destruction of infected Darwin orchards."
+          "A very late and very large wet season caused a lighter Darwin crop, and mango twig tip dieback has hit trees, with some growers bulldozing old trees. Queensland's harvest is up on last year, especially around Mareeba and Dimbulah, while Northern Territory production has slumped to about 2.9 million trays."
         ],
         "Policy response": [
-          "The Northern Territory Department of Agriculture can respond to fungal outbreaks by accelerating regional biosecurity and agronomic research. Because scientific research requires considerable time to yield answers, authorities must manage immediate rural industry distress through short-term advisory support and farm management guidance across affected growing regions."
+          "The Northern Territory Department of Agriculture is doing a lot of research on mango twig tip dieback, and Dunmall said the industry needs answers. The article does not describe advisory support, biosecurity orders or a short-term rescue package, so the public response it names is that research."
         ]
       }
     },
     "geopol": {
-      "summary": "Regional competition for agricultural prominence highlights resource advantages and domestic climate vulnerabilities.",
+      "summary": "The lead in mango production has moved from the Northern Territory to Queensland after a difficult northern season.",
       "positions": {
         "Actors": [
-          "Growers in Queensland and the Northern Territory control the orchards producing the majority of Australia's commercial mangoes. Industry leader Trevor Dunmall and state agricultural departments shape regional farming strategies, balancing commercial rivalry between the Sunshine State and northern pastoral districts competing for domestic retail dominance."
+          "Queensland and Northern Territory growers produce the mangoes in this forecast, and Trevor Dunmall of the Australian Mango Industry Association confirmed that Queensland is back on top. The Northern Territory Department of Agriculture is researching the fungal disease affecting Darwin trees."
         ],
         "Interests": [
-          "Queensland producers want to capitalise on optimal weather to reclaim long-term market leadership and maximise export opportunities. Conversely, Territory orchardists seek rapid biological solutions to fungal dieback, hoping to restore their historical harvest dominance above 5.5 million trays and rebuild fragile regional farm revenues."
+          "Queensland's harvest is up, and some Rockhampton growers say they are having their best season ever, so a strong season matters to those producers. Territory growers face a lighter Darwin crop and twig tip dieback; the article does not mention export sales or a campaign to restore earlier tray totals."
         ],
         "Constraints": [
-          "Tropical monsoons and unseasonal downpours severely limit production timelines regardless of grower investments in machinery. Furthermore, biosecurity threats like fungal tree blights restrict output, forcing farmers to work within narrow ecological boundaries while meeting stringent quality standards demanded by distant southern metropolitan retail distributors."
+          "A very late and very large wet season and mango twig tip dieback have limited the Darwin crop, whatever growers invest. The forecast still depends on industry input and typically covers 75 to 85 per cent of national production, and a lot of harvesting remains to be done in Queensland."
         ]
       }
     },
     "game": {
-      "summary": "Market coordination between regional producers determines overall crop profitability and price stability.",
+      "summary": "Growers in two regions share one holiday market, but the article does not say they coordinated their shipments.",
       "positions": {
         "Both cooperate": [
-          "Sharing crop data through the Australian Mango Industry Association allows growers in all states to stagger fruit shipments. Orderly dispatch prevents catastrophic pre-Christmas market gluts, ensuring steady wholesale rates that protect farm margins while supplying consistent volumes to major retailers across Melbourne and Brisbane."
+          "The forecast is compiled with input from growers and pack houses across Australia, which is the shared information the article actually describes. It does not say growers staggered shipments or held wholesale prices steady in Melbourne, so orderly dispatch would be a possible reading, not a reported fact."
         ],
         "A acts alone": [
-          "If Queensland suppliers flood wholesale markets with 500,000 trays right before Christmas, they capture immediate retail cash flow. However, this unilateral move forces fruit prices down to two dollars apiece, inflicting severe revenue harm on rival Territory growers attempting to sell smaller seasonal volumes."
+          "If Queensland sent a large share of the up to 500,000 trays moving to markets before Christmas, it could sell into strong holiday demand. Dunmall said prices are reasonable but not great for growers, and that $2 a piece would be too low; the article does not say prices have reached $2."
         ],
         "B acts alone": [
-          "If Northern Territory farmers withhold fruit to restrict market supply and lift unit prices, they gain little. Queensland growers possessing larger yields simply backfill supermarket demand, leaving Territory orchardists with unsold, perishable produce and worsening their painful financial losses from recent tree bulldozing."
+          "If Northern Territory growers held fruit back, the article gives no sign that this happened. Queensland is on track for 4.35 million trays, so a smaller Territory crop of about 2.9 million trays would still face a larger rival harvest in the same Christmas market week."
         ],
         "Both defect": [
-          "When producers across both regions dump high fruit volumes simultaneously without coordinating transport schedules, wholesale auctions collapse. Cheap fruit delights holiday consumers, but both Queensland and Territory growers end up selling beneath sustainable operational costs, leaving entire farming districts vulnerable to rising farm input expenses."
+          "If both regions sent fruit at once into the week when up to 500,000 trays reached markets, prices could fall further. The article says prices have already fallen and are not great for growers; it does not say wholesale auctions collapsed or that either region dumped its crop."
         ]
       }
     },
     "behav": {
-      "summary": "Cognitive biases shape how producers and shoppers evaluate volatile harvest volumes and farmgate prices.",
+      "summary": "Earlier tray totals and a busy Christmas market can shape how people judge this year's uneven mango season.",
       "positions": {
         "Anchoring": [
-          "Territory growers remain anchored to the exceptional 2019 season when they harvested 5.5 million trays. Evaluating this year's 2.9 million crop against that historical high exaggerates feelings of business failure, even though agricultural yields routinely fluctuate due to seasonal tropical rainfall variations across northern Australia."
+          "In the 2019-20 season the Northern Territory produced more than 5.5 million trays, and this year production has slumped to about 2.9 million trays. Judging the current crop only against that earlier season can make the fall feel larger, even though the article ties this year's lighter Darwin crop to weather and disease."
         ],
         "Loss aversion": [
-          "Orchardists feel the sting of selling mangoes at two dollars far more intensely than they celebrate increased total tray sales. Psychologically, absorbing elevated input expenses and clearing diseased trees registers as a painful defeat, overshadowing the operational achievement of delivering heavy volumes to pre-Christmas markets."
+          "Growers may feel a price that is not great more sharply than a rise in tray numbers, especially with increased input costs. Dunmall said that if mangoes sold for $2 each that would be too low, which is a warning about a possible price, not a report that mangoes are selling for $2."
         ],
         "Herding": [
-          "Growers in Darwin followed neighbours by bulldozing older trees after seeing twig blight spread through adjacent properties. When neighbouring orchards adopt drastic containment tactics, anxious farmers quickly copy the behaviour, sometimes sacrificing recoverable trees before agricultural scientists have completed formal testing on the fungal disease."
+          "Some Darwin growers are bulldozing old trees after mango twig tip dieback hit their orchards. A herding reading would ask whether growers copied neighbours, but the article does not say that they did, so that question stays a question rather than a reported fact."
         ],
         "Availability": [
-          "Shoppers viewing stacked displays at Queen Victoria Market assume Australian mangoes are thriving everywhere because fruit is abundant. This visible holiday surplus obscures the hidden financial crisis in Darwin, making urban consumers oblivious to the reality that unseasonal weather crushed yields across northern orchards."
+          "Shoppers at the Queen Victoria Markets can see an excellent supply of mango varieties, and Natalie Tripodi said that supply has been strong this month. A vivid market display can make the national crop look healthy, while Darwin's lighter crop and twig tip dieback are easier to miss."
         ]
       }
     }
