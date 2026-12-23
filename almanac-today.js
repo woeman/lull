@@ -64,7 +64,12 @@
     'gobekli-tepe': 'The excavated stone ring of Göbekli Tepe in low golden morning light, with two tall carved T-shaped limestone pillars at the centre and shorter T-pillars around the wall.',
     'stonehenge': 'The weathered ring of standing stones and lintels at Stonehenge catching amber sunrise light through low morning mist on Salisbury Plain.',
     'abu-simbel': 'The rock-cut facade of Abu Simbel at Nubian desert dawn, with four colossal seated statues of Ramesses II flanking the portal and the second statue’s fallen head resting below.',
-    'parthenon': 'The honey-coloured marble ruins of the Parthenon atop the rocky Acropolis at deep-blue dusk, showing its eight front Doric columns and broken pediment.'
+    'parthenon': 'The honey-coloured marble ruins of the Parthenon atop the rocky Acropolis at deep-blue dusk, showing its eight front Doric columns and broken pediment.',
+    'terracotta-army': 'Rows of life-sized grey clay Qin soldiers and horses standing in parallel earthen trenches near Xi’an, lit by a warm raking shaft against deep shadow.',
+    'teotihuacan': 'The broad stone Avenue of the Dead and the colossal five-tiered Pyramid of the Sun at Teotihuacan glowing beneath dramatic amber-and-indigo storm clouds at sunset.',
+    'hagia-sophia': 'Istanbul’s rose-ochre Hagia Sophia at twilight, its massive central dome lit from within around its ring of base windows and framed by four slender minarets.',
+    'borobudur': 'Perforated bell-shaped stone stupas and a seated Buddha atop Borobudur’s volcanic-stone terraces overlooking a misty Javanese palm valley and twin volcanoes at sunrise.',
+    'angkor-wat': 'The five lotus-bud sandstone towers and long galleries of Angkor Wat silhouetted against rose-indigo dawn and reflected in the lotus-leaved pond.'
   };
   const wantedWonder = (new URLSearchParams(location.search).get('wonder') || '').trim().toLowerCase();
   const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
