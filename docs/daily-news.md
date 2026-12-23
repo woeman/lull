@@ -123,4 +123,4 @@ To add a feed, open it, open one article without a login, then add the name, URL
 
 At most 40 Gemini calls a run for the stories. The job may take 45 minutes. The models are `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. A per-minute limit waits for the delay Google gives, up to 65 seconds, and tries the same model again at most three times. A per-day limit marks that model used up and moves to the next model. The run stops only when every model is used up for the day, then saves what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time.
 
-The picture stage has its own limit of 10 pictures a day. A manual run may tick **pictures only**, which leaves the stories alone. That run is for `grok/daily-pictures` and never saves to `main`.
+The picture stage has its own limit of 10 pictures a day. A manual run may tick **pictures only**, which leaves the stories alone. That run is for `grok/daily-pictures` and never saves to `main`. Start the job with `node tools/run-daily-news.mjs`.

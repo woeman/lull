@@ -8,7 +8,7 @@
 // A push that clears today's file also touches this maker so the workflow starts.
 import { mkdir, readdir, readFile, writeFile, unlink, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { refreshMarkets } from './daily-numbers.mjs';
 
 export const FLASH_MODEL = 'gemini-3.8-flash';
@@ -2203,12 +2203,4 @@ export async function runDailyNews(opts = {}) {
   const pictured = await drawPictures(day);
   log.log(callLine + lensLine + ' Complete: ' + pictured.complete + '.');
   return { status: pictured.complete ? 'saved' : 'partial', dateISO, story: pictured, markets, calls: gemini.calls?.() || 0, quota, lensCalls: lensCount.count };
-}
-
-const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
-if (isMain) {
-  const picturesOnly = process.argv.includes('--pictures-only') || process.env.PICTURES_ONLY === 'true' || process.env.PICTURES_ONLY === '1';
-  const result = await runDailyNews({ picturesOnly });
-  if (result.status === 'exists' || result.status === 'saved' || result.status === 'partial' || result.status === 'markets-only' || result.status === 'quota') process.exit(0);
-  process.exit(1);
 }

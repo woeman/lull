@@ -1,8 +1,10 @@
 // Checks the daily news script with made-up feeds and made-up Gemini replies.
 // Run with `node tests/daily-news-check.mjs`.
+import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, writeFile, rm, copyFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { IMAGE_MODEL, MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
 import {
   FRAMEWORKS, LENS_QUIET, MAX_CALLS, MAX_PAID_LENS_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, formatDate, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
@@ -1215,6 +1217,131 @@ await withRoot(async root => {
   check(saved.stories[0].frameworks.spectrum.positions['Far left'], 'an old day file with shorter lenses still opens and keeps its lenses');
   check(result.status === 'saved' || result.status === 'partial', 'an old day file still saves on a later run');
 });
+
+function runStarter(cwd, env, timeoutMs = 20000) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ['tools/run-daily-news.mjs'], {
+      cwd, env, stdio: ['ignore', 'pipe', 'pipe']
+    });
+    let out = '';
+    const timer = setTimeout(() => {
+      child.kill('SIGKILL');
+      reject(new Error('the daily news command did not finish'));
+    }, timeoutMs);
+    child.stdout.on('data', chunk => { out += chunk; });
+    child.stderr.on('data', chunk => { out += chunk; });
+    child.on('error', err => { clearTimeout(timer); reject(err); });
+    child.on('close', code => { clearTimeout(timer); resolve({ code, out }); });
+  });
+}
+
+async function pictureCommandRoot() {
+  const root = await mkdtemp(join(tmpdir(), 'lull-news-cmd-'));
+  const repo = fileURLToPath(new URL('..', import.meta.url));
+  await mkdir(join(root, 'tools'), { recursive: true });
+  await mkdir(join(root, 'data/daily/art'), { recursive: true });
+  await mkdir(join(root, 'data/daily/comic-reference'), { recursive: true });
+  for (const file of ['daily-news.mjs', 'daily-pictures.mjs', 'daily-numbers.mjs', 'run-daily-news.mjs']) {
+    await copyFile(join(repo, 'tools', file), join(root, 'tools', file));
+  }
+  await copyFile(join(repo, 'data/daily/art/index.json'), join(root, 'data/daily/art/index.json'));
+  await copyFile(join(repo, 'data/daily/art/au-01-mining-truck-red-dirt.webp'), join(root, 'data/daily/art/au-01-mining-truck-red-dirt.webp'));
+  await copyFile(join(repo, 'data/daily/art/au-02-wheat-field-silo.webp'), join(root, 'data/daily/art/au-02-wheat-field-silo.webp'));
+  await copyFile(join(repo, 'data/daily/comic-reference/characters.webp'), join(root, 'data/daily/comic-reference/characters.webp'));
+  const dateISO = sydneyDate();
+  const day = {
+    dateISO,
+    date: formatDate(dateISO),
+    title: 'Canberra housing plan names 12 market homes',
+    summary: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
+    reason: 'Renters in Canberra are still waiting on the 12 homes.',
+    takeaway: 'Renters in Canberra are still waiting on the 12 homes.',
+    source: 'ABC News Australia',
+    link: LINKS.markets,
+    topic: 'markets',
+    complete: false,
+    missing: [],
+    stories: [{
+      id: 'markets',
+      topic: 'markets',
+      title: 'Canberra housing plan names 12 market homes',
+      summary: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
+      why: 'Renters in Canberra are still waiting on the 12 homes.',
+      art: { file: 'data/daily/art/au-01-mining-truck-red-dirt.webp', alt: 'A heavy mining truck drives through a terraced open pit, with dust behind it and bare hills beyond.', width: 900, height: 507 },
+      source: 'ABC News Australia',
+      link: LINKS.markets,
+      lead: true
+    }]
+  };
+  await writeFile(join(root, 'data/daily', dateISO + '.json'), JSON.stringify(day, null, 2));
+  await writeFile(join(root, 'data/daily/index.json'), JSON.stringify({ days: [{ dateISO, title: day.title, topic: 'markets', source: day.source, topics: ['markets'] }] }, null, 2));
+  return { root, dateISO };
+}
+
+function commandEnv(extra = {}) {
+  const env = { ...process.env, PICTURES_ONLY: 'true', ...extra };
+  delete env.GEMINI_API_KEY;
+  delete env.GEMINI_IMAGE_KEY;
+  for (const [key, value] of Object.entries(extra)) {
+    if (value == null) delete env[key];
+    else env[key] = value;
+  }
+  env.PICTURES_ONLY = 'true';
+  return env;
+}
+
+{
+  const { root } = await pictureCommandRoot();
+  try {
+    const result = await runStarter(root, commandEnv());
+    check(result.code !== 13, 'a pictures-only command with no picture key does not exit 13');
+    check(result.code === 0, 'a pictures-only command with no picture key finishes');
+    check(!/unsettled top-level await/i.test(result.out), 'a pictures-only command does not hang on a circular load');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
+
+{
+  const { root, dateISO } = await pictureCommandRoot();
+  try {
+    await writeFile(join(root, 'stand-in.mjs'), `
+      import { readFile } from 'node:fs/promises';
+      const image = (await readFile(new URL('./data/daily/art/au-01-mining-truck-red-dirt.webp', import.meta.url))).toString('base64');
+      const look = { ok: true, lettering: false, likeness: false, extraLimbs: false, wrongCharacter: false, alt: 'A wide engraving of houses on a seesaw.' };
+      const comic = { title: 'The small print', story: 'markets', panels: [
+        { who: 'Gaffer', says: 'The plan is twelve homes. Simple.' },
+        { who: 'Woman', says: 'Simple is the word they used for the timetable.' },
+        { who: 'Gaffer', says: 'Then the timetable can wait with the keys.' }
+      ] };
+      globalThis.fetch = async (url, init) => {
+        const href = String(url);
+        const body = String(init?.body || '');
+        if (!href.includes('generativelanguage.googleapis.com')) return { ok: false, status: 503, text: async () => '' };
+        let reply;
+        if (href.includes('gemini-3.1-flash-image')) reply = { candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/webp', data: image } }] } }] };
+        else if (/Picture check/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify(look) }] } }] };
+        else if (/Pick the lightest/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ id: 'markets' }) }] } }] };
+        else if (/Write a three-panel comic/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify(comic) }] } }] };
+        else if (/Check this comic script/.test(body)) reply = { candidates: [{ content: { parts: [{ text: JSON.stringify({ ok: true, trueToStory: true, kind: true, funny: true }) }] } }] };
+        else reply = { candidates: [{ content: { parts: [{ text: '{}' }] } }] };
+        return { ok: true, status: 200, text: async () => JSON.stringify(reply) };
+      };
+    `);
+    const result = await runStarter(root, commandEnv({
+      GEMINI_API_KEY: 'stand-in-writing',
+      GEMINI_IMAGE_KEY: 'stand-in-picture',
+      NODE_OPTIONS: '--import ' + join(root, 'stand-in.mjs')
+    }), 30000);
+    let savedPicture = 0;
+    try { savedPicture = (await readFile(join(root, 'data/daily/art', dateISO + '-markets.webp'))).length; } catch {}
+    check(result.code !== 13, 'a pictures-only command with a stand-in picture service does not exit 13');
+    check(savedPicture > 0, 'a pictures-only command with a stand-in picture service saves a picture file');
+    check(!result.out.includes('stand-in-picture') && !result.out.includes('stand-in-writing'), 'the pictures-only command does not print a key');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
 
 
 if (failures.length) {

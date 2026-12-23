@@ -48,7 +48,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_IMAGE_KEY: ${{ secrets.GEMINI_IMAGE_KEY }}
           PICTURES_ONLY: ${{ inputs.pictures_only }}
-        run: node tools/daily-news.mjs
+        run: node tools/run-daily-news.mjs
 
       - name: Commit today's files
         run: |
