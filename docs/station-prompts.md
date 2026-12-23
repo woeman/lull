@@ -38,10 +38,12 @@ Commit and push after each station. Do not merge. Then give me the branch link a
 
 ## 3. Check: Gemini, a fresh chat that did none of the research
 
-```
-Repo: github.com/woeman/lull. Read docs/station-rulebook.md on the branch grok/stations-round-1 first and follow it. You are the checker. You did not write any of this, so trust none of it.
+In round 1 Grok wrote each station on its own branch, so Claude gathered the lessons on its branch and the check starts there.
 
-Create the branch gemini/check-round-1 from grok/stations-round-1. For each station below, read pack.json and lessons.json, open the source of every fact the lessons use, and write check.json in the same folder:
+```
+Repo: github.com/woeman/lull. Read docs/station-rulebook.md on the branch claude/lull-rulebook-g7dbcr first and follow it. You are the checker. You did not write any of this, so trust none of it.
+
+Create the branch gemini/check-round-1 from claude/lull-rulebook-g7dbcr. For each station below, read pack.json and lessons.json, open the source of every fact the lessons use, and write check.json in the same folder:
 1. wings/electrical/circuits/
 2. wings/power/power-grid/
 3. wings/signals/sending-information/
