@@ -513,6 +513,7 @@ check(keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask about 999 homes.'
 check(weekdayClash('Works paused on Tuesday 23 December 2026.'), 'a weekday that does not match the date fails');
 check(!weekdayClash('Works paused on Wednesday 23 December 2026.'), 'a weekday that matches the date passes');
 check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished on Wednesday.' }), source: sourceItem().source, link: sourceItem().link }, sourceItem()).some(e => e.includes('weekday that is not in the source')), 'a summary weekday missing from the source fails');
+check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished on Wednesday.' }), source: sourceItem().source, link: sourceItem().link }, { ...sourceItem(), text: sourceItem().text + ' Posted Wed 23 Dec 2026.' }).some(e => e.includes('weekday that is not in the source')), 'a posted Wed stamp does not support a Wednesday summary');
 check(!fitsTopic({ title: 'Molly Picklum claims surfing crown', body: 'She won at Pipeline.', topics: ['politics'] }, 'politics'), 'a sport story is not treated as politics');
 check(fitsTopic({ title: 'Canberra minister sets a housing plan', body: 'The government named 12 homes.', topics: ['politics', 'insurance'] }, 'politics'), 'a politics story on a shared feed still fits');
 

@@ -94,7 +94,7 @@ const PRISM_FOCUS = ['Smith', 'Marx', 'Keynes', 'Hayek', 'Friedman', 'North', 'B
 const ETHOS_KEYS = ['Duties', 'Consequences', 'Virtues'];
 const BLOCKED = /suicide|self-harm|took (?:his|her|their) own life|sexual (assault|violence|abuse)|rape|molest|paedophil|pedophil|child (abuse|sex|porn)|harm to children|celebrity gossip|who is dating/i;
 const SOURCE_WEEKDAYS = [['Monday', 'Mon'], ['Tuesday', 'Tue'], ['Wednesday', 'Wed'], ['Thursday', 'Thu'], ['Friday', 'Fri'], ['Saturday', 'Sat'], ['Sunday', 'Sun']];
-const weekdayMissingFromSource = (text, source) => SOURCE_WEEKDAYS.some(([full, abbr]) => new RegExp('\\b' + full + '\\b', 'i').test(text || '') && !new RegExp('\\b(?:' + full + '|' + abbr + ')\\b', 'i').test(source || ''));
+const weekdayMissingFromSource = (text, source) => SOURCE_WEEKDAYS.some(([full]) => new RegExp('\\b' + full + '\\b', 'i').test(text || '') && !new RegExp('\\b' + full + '\\b', 'i').test(source || ''));
 const SAD = /\b(died|dies|dead|death|deaths|killed|killing|fatal|fatality|injured|injury|injuries|lost their homes?|homes? destroyed|homeless)\b/i;
 const UA = 'LullDailyNews/1.0 (+https://woeman.github.io/lull/)';
 const LENS_BY_NAME = Object.fromEntries(FRAMEWORKS.flatMap(f => [[f.id, f], [f.name.toLowerCase(), f], [f.name, f]]));
@@ -815,8 +815,10 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
       if (parsed) return parsed;
     }
     names = order();
-    if (busy && calls < MAX_CALLS && names.length) {
-      log.error?.('Gemini is busy. Waiting once, then trying again.');
+    for (let wait = 1; busy && wait <= 3 && calls < MAX_CALLS; wait++) {
+      names = order();
+      if (!names.length) break;
+      log.error?.('Gemini is busy. Waiting ' + Math.round(retryDelayMs / 1000) + ' seconds, then trying again (' + wait + ' of 3).');
       await sleep(retryDelayMs);
       for (const model of names) {
         if (calls >= MAX_CALLS) break;
