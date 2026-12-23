@@ -45,7 +45,8 @@
         "F20",
         "F21",
         "F23",
-        "F24"
+        "F24",
+        "F48"
       ]
     },
     {
@@ -1008,6 +1009,32 @@
           "words": "Compatibility with a wide range of fuels, including Heavy Fuel Oil (HFO), Marine Diesel Oil (MDO), and Liquefied Natural Gas (LNG)"
         }
       ]
+    },
+    {
+      "id": "F48",
+      "kind": "fact",
+      "says": "Helping someone who may have carbon monoxide poisoning: get them to fresh air without putting yourself at risk. NSW Health says dizziness, fainting or losing consciousness is an emergency, so call Triple Zero (000). HealthyWA says if an unconscious person cannot be moved, turn off the appliance, open doors and windows, leave the building yourself and call 000. For advice at any hour, the Poisons Information Centre is on 13 11 26.",
+      "who": "NSW Poisons Information Centre, NSW Health and HealthyWA",
+      "sources": [
+        {
+          "title": "If the poison is inhaled",
+          "publisher": "NSW Poisons Information Centre",
+          "url": "https://www.poisonsinfo.nsw.gov.au/First-Aid/If-the-poison-is-INHALED.aspx",
+          "words": "Immediately get the person to fresh air, without placing yourself at risk."
+        },
+        {
+          "title": "How do I know if someone is sick from carbon monoxide?",
+          "publisher": "NSW Health",
+          "url": "https://www.health.nsw.gov.au/environment/Pages/copoisoning-symptoms.aspx",
+          "words": "Call Triple Zero (000)"
+        },
+        {
+          "title": "Carbon monoxide safety",
+          "publisher": "HealthyWA (Government of Western Australia)",
+          "url": "https://www.healthywa.wa.gov.au/Articles/A_E/Carbon-monoxide-safety",
+          "words": "open doors and windows, remove yourself from the premises"
+        }
+      ]
     }
   ],
   "left_out": [
@@ -1017,6 +1044,7 @@
     "Historical invention dates for the original two-stroke cycle (1878) and crankcase-scavenged variant (1891) from Encyclopaedia Britannica, and the exact enactment date (11 September 2017) of Australia's Product Emissions Standards Act 2017 from EPA South Australia: left out because each exact date was confirmed in only one opened source.",
     "Wärtsilä RT-flex96C exact length (27 metres) and mass (over 2,300 tonnes) for the 14-cylinder version, and waste-heat recovery potential of up to 10% of main engine fuel energy (PNNL 2023): left out as standalone numerical facts because only one opened source confirmed each exact figure.",
     "Use of methanol and ammonia in modern Everllence (formerly MAN B&W) two-stroke marine engines: left out because the MAN Energy Solutions PDF URL redirected to the rebranded Everllence website rather than serving the original document directly.",
-    "Changed in Claude's source check: F22, on how direct-injection outboards get their oil, was cut because its only source could not be opened. Britannica could not be opened either, so F9 to F13 gained other sources. F28 no longer cites the City of Gold Coast, whose page has no line on two-stroke motors, and no longer mentions noise complaints on waterways. F30 no longer lists chainsaws, which are not on the government's list of examples. F33 gives the year of the forecast."
+    "Changed in Claude's source check: F22, on how direct-injection outboards get their oil, was cut because its only source could not be opened. Britannica could not be opened either, so F9 to F13 gained other sources. F28 no longer cites the City of Gold Coast, whose page has no line on two-stroke motors, and no longer mentions noise complaints on waterways. F30 no longer lists chainsaws, which are not on the government's list of examples. F33 gives the year of the forecast.",
+    "Added at Claude's last read: F48, on helping someone with carbon monoxide poisoning safely."
   ]
 }
