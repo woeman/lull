@@ -1,7 +1,11 @@
 {
   "id": "brake-noises",
   "intro": "Morning squeals, how a pedal press reaches the wheels, warning signs, ABS, and why hybrids still need ordinary brakes.",
-  "theory": ["physics-1", "physics-3", "physics-7"],
+  "theory": [
+    "physics-1",
+    "physics-3",
+    "physics-7"
+  ],
   "live": false,
   "lessons": [
     {
@@ -10,33 +14,48 @@
       "steps": [
         {
           "heading": "A squeal on the first stop",
-          "text": "AAA Club Alliance and AAA Mountain West Group say brakes can squeal briefly on first use, often in the morning. Moisture on the pads, the gripping blocks, and discs can form surface rust.",
-          "facts": ["F1"]
+          "text": "AAA Club Alliance says brakes can squeal when first used, especially after moisture. AAA Mountain West Group says this can happen particularly in the morning. Pads are the gripping blocks.",
+          "facts": [
+            "F1"
+          ]
         },
         {
           "heading": "Grit trapped at the wheel",
           "text": "AAA Club Alliance says dirt, sand or road debris can lodge between the brake pads and discs. Discs are the spinning metal plates at the wheels. That grit can cause a squeak.",
-          "facts": ["F2"]
+          "facts": [
+            "F2"
+          ]
         },
         {
           "heading": "A tab that warns the pads are thin",
-          "text": "Many brake pads have small metal wear indicator tabs. RAC WA and AAA Mountain West Group say those tabs squeal or squeak once the pads wear thin. The squeal is the tab touching the disc.",
-          "facts": ["F3"]
+          "text": "RAC WA says some brake pads have small metal tabs that squeal when the pads are nearly worn out. AAA Mountain West Group says those wear indicators squeak as the pads get thinner.",
+          "facts": [
+            "F3"
+          ]
         },
         {
           "heading": "Worn pads make stopping harder",
           "text": "NRMA and RAC WA link squealing when braking to worn pads or discs, or another fault. Thin pads make less friction, so stopping takes longer and the car is dangerous to drive.",
-          "facts": ["F4", "F5"]
+          "facts": [
+            "F4",
+            "F5"
+          ]
         },
         {
           "heading": "Do not judge the noise by ear",
           "text": "RACV and NRMA say drivers should not guess whether a brake noise is serious. Any odd brake noise, unusual brake feel, or doubt about a car sound should be checked promptly by a qualified mechanic.",
-          "facts": ["F6"]
+          "facts": [
+            "F6"
+          ]
         },
         {
           "heading": "If the footbrake fails while driving",
-          "text": "Failed footbrake may not slow the car. Pump, handbrake gradually, lower gear. Handbrake means parking control. South Australia, NZ Transport Agency and RACV advise that. Stop, do not drive on, and tow to a mechanic.",
-          "facts": ["F8", "F9", "F10"]
+          "text": "South Australia says pump if the footbrake fails. Apply the parking handbrake gradually, because a sudden pull can lock the back wheels and cause a skid. Use a lower gear, stop, and have it towed.",
+          "facts": [
+            "F8",
+            "F9",
+            "F10"
+          ]
         }
       ],
       "check": [
@@ -49,7 +68,9 @@
             "A handbrake left partly on overnight after rain"
           ],
           "why": "Those clubs say moisture on the pads and discs can form surface rust and a brief squeal.",
-          "facts": ["F1"]
+          "facts": [
+            "F1"
+          ]
         },
         {
           "ask": "What do the wear indicator tabs do when brake pads wear thin?",
@@ -60,7 +81,9 @@
             "They pump brake fluid back to the pedal"
           ],
           "why": "RAC WA and AAA Mountain West Group say the tabs squeal or squeak when the pads wear thin.",
-          "facts": ["F3"]
+          "facts": [
+            "F3"
+          ]
         },
         {
           "ask": "What do RACV and NRMA say about judging a brake noise by ear?",
@@ -71,18 +94,24 @@
             "Wait until the next scheduled service"
           ],
           "why": "RACV and NRMA say drivers should not guess, and a qualified mechanic should check any odd brake noise.",
-          "facts": ["F6"]
+          "facts": [
+            "F6"
+          ]
         },
         {
-          "ask": "If the footbrake fails, what order do South Australia, NZ Transport Agency Waka Kotahi and RACV advise?",
-          "right": "Pump, handbrake gradually, lower gear, stop",
+          "ask": "What does South Australia advise if the footbrake fails?",
+          "right": "Pump, then apply the handbrake gradually",
           "wrong": [
-            "Handbrake hard, then pump, then higher gear",
-            "Lower gear first, then pump, then handbrake",
-            "Pump once, then drive on to a workshop"
+            "Pull the handbrake on hard, then pump the pedal",
+            "Keep driving on if the brakes seem to return",
+            "Switch the engine off and coast until you stop"
           ],
-          "why": "Those authorities advise pumping, then the handbrake gradually, then a lower gear, and not driving on after stopping.",
-          "facts": ["F8", "F9", "F10"]
+          "why": "South Australia says pump the pedal, then apply the handbrake gradually so the back wheels do not lock.",
+          "facts": [
+            "F8",
+            "F9",
+            "F10"
+          ]
         }
       ]
     },
@@ -93,32 +122,48 @@
         {
           "heading": "The pedal starts a fluid push",
           "text": "Press the brake pedal and a modern car slows. OpenStax and Encyclopaedia Britannica say hydraulic brakes use fluid pressure. The pedal pushes the master cylinder, a pump that sends pressure through tubing to the wheels.",
-          "facts": ["F11"]
+          "facts": [
+            "F11"
+          ]
         },
         {
           "heading": "A bigger push at the wheels",
           "text": "OpenStax says hydraulics multiply foot force with a larger piston, a sliding plug, at the wheels. A booster, a helper unit, uses air pressure against a vacuum to assist your foot.",
-          "facts": ["F12", "F13"]
+          "facts": [
+            "F12",
+            "F13"
+          ]
         },
         {
           "heading": "Pads clamp a spinning disc",
           "text": "Encyclopaedia Britannica and AAA Mountain West Group say disc brakes squeeze a caliper, the clamp at the wheel. The caliper presses brake pads against a spinning disc, also called a rotor. Friction slows the wheel.",
-          "facts": ["F14"]
+          "facts": [
+            "F14"
+          ]
         },
         {
           "heading": "Shoes press inside a drum",
           "text": "Drum brakes push curved brake shoes outward against the inside of a spinning metal drum. Encyclopaedia Britannica and NRMA say friction brakes turn kinetic energy, the energy of motion, into heat.",
-          "facts": ["F15", "F16"]
+          "facts": [
+            "F15",
+            "F16"
+          ]
         },
         {
           "heading": "A long hill can cook the brakes",
           "text": "A long downhill can overheat the brakes and cause brake fade, where stopping power drops. Discs spin in open air, so they shed heat better than enclosed drums.",
-          "facts": ["F17", "F18"]
+          "facts": [
+            "F17",
+            "F18"
+          ]
         },
         {
           "heading": "Moisture can make the fluid boil",
-          "text": "Boiling brake fluid is dangerous because gas bubbles squeeze and braking can fail. Moisture lowers the boiling point. Do not drive. Have it towed to a mechanic.",
-          "facts": ["F19", "F20"]
+          "text": "When brake fluid boils, bubbles form and squash. The pedal goes spongy and the brakes can fail. If the pedal is spongy, do not drive. Have it towed to a mechanic.",
+          "facts": [
+            "F19",
+            "F20"
+          ]
         }
       ],
       "check": [
@@ -131,7 +176,9 @@
             "It stores spare fluid beside the engine"
           ],
           "why": "The master cylinder is the pump that sends fluid pressure through tubing to the wheels.",
-          "facts": ["F11"]
+          "facts": [
+            "F11"
+          ]
         },
         {
           "ask": "How can a hydraulic braking system multiply your foot force?",
@@ -142,7 +189,9 @@
             "By pumping the brake pedal automatically"
           ],
           "why": "OpenStax says fluid pressure across a larger piston area at the wheels multiplies the driver's foot force.",
-          "facts": ["F12"]
+          "facts": [
+            "F12"
+          ]
         },
         {
           "ask": "In disc brakes, what does the caliper do?",
@@ -153,18 +202,22 @@
             "It cools the brake fluid after a long hill"
           ],
           "why": "The caliper is the clamp that presses the pads against the disc, also called a rotor.",
-          "facts": ["F14"]
+          "facts": [
+            "F14"
+          ]
         },
         {
           "ask": "Why can boiling brake fluid cause sudden brake failure?",
-          "right": "Gas bubbles squeeze instead of pushing",
+          "right": "Bubbles squash and the pedal goes spongy",
           "wrong": [
             "The fluid freezes and blocks the tubing",
             "The discs shed heat faster than the pads",
-            "The master cylinder locks the front wheels"
+            "The master cylinder locks both front wheels"
           ],
-          "why": "Boiling moisture-laden fluid forms compressible gas bubbles in the lines.",
-          "facts": ["F20"]
+          "why": "Boiling brake fluid forms bubbles that squash, so the pedal goes spongy and braking can fail.",
+          "facts": [
+            "F20"
+          ]
         }
       ]
     },
@@ -175,32 +228,48 @@
         {
           "heading": "A grind when you brake",
           "text": "NRMA and AAA Mountain West Group say grinding when braking can mean the pads have worn away. The metal backing then scrapes the discs. Book it in with a mechanic.",
-          "facts": ["F21"]
+          "facts": [
+            "F21"
+          ]
         },
         {
           "heading": "A shake through the pedal",
           "text": "RAC WA and AAA Automotive say vibration, wobbling or pulsing through the brake pedal or steering wheel during ordinary braking can point to unevenly worn or warped brake discs.",
-          "facts": ["F22"]
+          "facts": [
+            "F22"
+          ]
         },
         {
           "heading": "The car pulls to one side",
           "text": "AAA Automotive and AAA Mountain West Group say pulling sideways while braking can mean a caliper fault or uneven wear. The caliper is the clamp that presses the pads.",
-          "facts": ["F23"]
+          "facts": [
+            "F23"
+          ]
         },
         {
           "heading": "A soft pedal, or one that sinks",
-          "text": "A soft or sinking pedal is dangerous because the brakes may fail. Softness can mean air or a fluid leak. Do not drive. Have it towed to a mechanic.",
-          "facts": ["F24", "F25", "F28"]
+          "text": "A soft pedal can mean air or a leak. A sinking pedal can mean the brakes are weak or failing. If either happens, do not drive. Have it towed to a mechanic.",
+          "facts": [
+            "F24",
+            "F25",
+            "F28"
+          ]
         },
         {
           "heading": "A smell, or a light that stays on",
-          "text": "AAA Automotive and AAA Mountain West Group say a burning smell can mean overheated brakes or a stuck caliper. A brake light still on after the handbrake, the parking control, is released needs a check.",
-          "facts": ["F26", "F27"]
+          "text": "AAA Automotive and AAA Mountain West Group say a burning smell can mean overheated brakes or a stuck caliper. RACV says a brake light still on after the handbrake is released needs an immediate check.",
+          "facts": [
+            "F26",
+            "F27"
+          ]
         },
         {
           "heading": "Weak brakes mean the car stays put",
-          "text": "Weak brakes are dangerous because the car may not stop. Do not drive. Have it towed to a qualified mechanic. NSW and RAC WA say faulty brakes are also illegal.",
-          "facts": ["F7", "F28"]
+          "text": "Weak brakes are dangerous because the car may not stop. Do not drive. Have it towed to a qualified mechanic. RAC WA says driving with faulty brakes is illegal.",
+          "facts": [
+            "F7",
+            "F28"
+          ]
         }
       ],
       "check": [
@@ -213,7 +282,9 @@
             "A wear tab is the only part touching the disc"
           ],
           "why": "Grinding can mean the pads are gone and the metal backing is scraping the discs.",
-          "facts": ["F21"]
+          "facts": [
+            "F21"
+          ]
         },
         {
           "ask": "What can pulsing through the pedal during ordinary braking point to?",
@@ -224,7 +295,9 @@
             "A handbrake that was released too slowly"
           ],
           "why": "RAC WA and AAA Automotive link that pulsing to unevenly worn or warped discs.",
-          "facts": ["F22"]
+          "facts": [
+            "F22"
+          ]
         },
         {
           "ask": "What should you do if the brake pedal feels soft or sinks?",
@@ -234,8 +307,12 @@
             "Pump the pedal and continue the trip",
             "Pull the handbrake hard and keep going"
           ],
-          "why": "A soft or sinking pedal can mean the brakes are failing, so the car should be towed.",
-          "facts": ["F24", "F25", "F28"]
+          "why": "A soft pedal or a sinking pedal can mean the brakes are failing, so the car should be towed.",
+          "facts": [
+            "F24",
+            "F25",
+            "F28"
+          ]
         },
         {
           "ask": "What can a brake warning light mean if it stays on after the handbrake is released?",
@@ -245,8 +322,10 @@
             "The pads are only damp from overnight moisture",
             "ABS has switched itself off until the next trip"
           ],
-          "why": "A brake light that stays on after the handbrake is released can signal a fault and needs an immediate check.",
-          "facts": ["F27"]
+          "why": "RACV says a brake light that stays on after the handbrake is released needs an immediate check.",
+          "facts": [
+            "F27"
+          ]
         }
       ]
     },
@@ -256,33 +335,47 @@
       "steps": [
         {
           "heading": "A hard stop that still steers",
-          "text": "ABS, an anti-lock braking system, is there for a hard stop. South Australia THINK! Road Safety, the NSW Government and AAA Hoosier say it stops the wheels locking, so you can keep steering.",
-          "facts": ["F29"]
+          "text": "ABS, an anti-lock braking system, stops the wheels locking and reduces skidding, so you can keep steering in a hard stop. South Australia and the NSW Government describe that protection.",
+          "facts": [
+            "F29"
+          ]
         },
         {
           "heading": "The pedal may shudder underfoot",
           "text": "The NSW Government and AAA Oregon/Idaho say when ABS works in heavy or slippery braking, the pedal can pulse or shudder under your foot. That shudder is normal while ABS is working.",
-          "facts": ["F30"]
+          "facts": [
+            "F30"
+          ]
         },
         {
           "heading": "Hold the pedal and steer",
-          "text": "In a hard stop with working ABS, NZ Transport Agency Waka Kotahi and AAA Hoosier say hold the pedal and steer. Do not pump. Pumping fights ABS and is for a failed pedal.",
-          "facts": ["F31"]
+          "text": "With working ABS, press the pedal down hard and keep it there, and steer. Do not pump. NZ Transport Agency Waka Kotahi says pumping is for a pedal that has failed, not for ABS.",
+          "facts": [
+            "F31"
+          ]
         },
         {
           "heading": "When the car brakes by itself",
-          "text": "Autonomous emergency braking warns of objects ahead and brakes if you do not. ANCAP says new car models were covered from March 2023, and all models on sale from March 2025.",
-          "facts": ["F32"]
+          "text": "ANCAP says newly introduced cars and light goods vehicles needed emergency braking from March 2023, and all models on sale from March 2025. The system brakes if the driver does not.",
+          "facts": [
+            "F32"
+          ]
         },
         {
           "heading": "Reaction distance plus braking distance",
           "text": "Total stopping distance is the ground covered while you react, plus the ground covered while braking. South Australia, Western Australia and Transport for NSW say wet roads, fatigue or worn tyres make that further.",
-          "facts": ["F33"]
+          "facts": [
+            "F33"
+          ]
         },
         {
           "heading": "Speed and a wet road stretch the stop",
           "text": "Queensland and Western Australia put reaction distance at 29 metres at 70 km/h on a dry road. A wet road needs a longer stop, and doubling speed quadruples braking distance.",
-          "facts": ["F34", "F35", "F36"]
+          "facts": [
+            "F34",
+            "F35",
+            "F36"
+          ]
         }
       ],
       "check": [
@@ -295,18 +388,22 @@
             "It switches the engine off before impact"
           ],
           "why": "ABS controls braking so the wheels do not lock, which lets the driver keep steering.",
-          "facts": ["F29"]
+          "facts": [
+            "F29"
+          ]
         },
         {
           "ask": "In an emergency stop with working ABS, what should you do?",
-          "right": "Hold the pedal down firmly and steer",
+          "right": "Press down hard and keep the pedal there",
           "wrong": [
             "Pump the pedal quickly several times",
             "Lift off the brake and steer only",
-            "Pull the handbrake on hard at once"
+            "Pull the handbrake on hard at once instead"
           ],
-          "why": "With working ABS, hold the pedal down and steer, and do not pump.",
-          "facts": ["F31"]
+          "why": "With working ABS, press the pedal down hard and keep it there, and do not pump.",
+          "facts": [
+            "F31"
+          ]
         },
         {
           "ask": "When is pumping the brake pedal the advice, according to this lesson?",
@@ -317,7 +414,9 @@
             "When the car brakes by itself"
           ],
           "why": "Pumping is the advice for a failed pedal, not for a hard stop with working ABS.",
-          "facts": ["F31"]
+          "facts": [
+            "F31"
+          ]
         },
         {
           "ask": "What happens to braking distance if you double your speed on the same road?",
@@ -328,7 +427,9 @@
             "Braking distance grows by about half"
           ],
           "why": "Doubling speed quadruples braking distance on the same road surface.",
-          "facts": ["F36"]
+          "facts": [
+            "F36"
+          ]
         }
       ]
     },
@@ -337,34 +438,49 @@
       "title": "Hybrids and electric cars",
       "steps": [
         {
-          "heading": "The car slows as you lift off",
-          "text": "In a hybrid or electric car, lifting off the accelerator can slow the car quietly. The US Department of Energy says regenerative braking runs the electric motor in reverse as a generator.",
-          "facts": ["F38"]
+          "heading": "The motor can slow the car",
+          "text": "The US Department of Energy says regenerative braking runs the electric motor in reverse as a generator. The spinning wheels turn the motor, and that slows the car.",
+          "facts": [
+            "F38"
+          ]
         },
         {
           "heading": "The wheels turn the motor",
           "text": "The US Department of Energy says the spinning wheels turn that motor, slowing the car and sending electricity back to the battery. Regenerative braking recovers energy instead of only using friction.",
-          "facts": ["F38"]
+          "facts": [
+            "F38"
+          ]
         },
         {
           "heading": "Pads often last longer",
           "text": "RAC WA and NRMA say pads in hybrids and electric cars usually wear more slowly, because routine slowing relies less on friction, the grip from rubbing. The main gain is in stop-start driving.",
-          "facts": ["F39", "F40"]
+          "facts": [
+            "F39",
+            "F40"
+          ]
         },
         {
           "heading": "Friction brakes still step in",
           "text": "Regenerative braking does not replace the main brakes. Friction brakes, which slow the car by rubbing pads on metal, apply when the motor cannot slow the car fast enough. Regeneration also weakens at low speed.",
-          "facts": ["F41", "F42"]
+          "facts": [
+            "F41",
+            "F42"
+          ]
         },
         {
           "heading": "A cold or nearly full battery",
           "text": "NRMA says some electric cars recover less when the battery is cold or nearly full. Even with one-pedal driving, slowing mainly by lifting off, friction brakes remain. Stay ready to press the pedal.",
-          "facts": ["F43", "F44"]
+          "facts": [
+            "F43",
+            "F44"
+          ]
         },
         {
           "heading": "Brakes that sit unused can corrode",
-          "text": "RACV and RAC WA say electric cars use friction brakes less often, so metal parts can corrode from lack of use. Corrosion can weaken braking. The brakes still need regular inspection by a mechanic.",
-          "facts": ["F45"]
+          "text": "RACV and RAC WA say electric cars use friction brakes less often, so metal brake parts can corrode from lack of regular use. Those brakes still need regular inspection by a mechanic.",
+          "facts": [
+            "F45"
+          ]
         }
       ],
       "check": [
@@ -377,7 +493,9 @@
             "It heats the discs to dry off morning rust"
           ],
           "why": "The motor runs in reverse as a generator, so the wheels slow the car and electricity returns to the battery.",
-          "facts": ["F38"]
+          "facts": [
+            "F38"
+          ]
         },
         {
           "ask": "Why do pads in hybrids and electric cars often wear more slowly?",
@@ -388,7 +506,9 @@
             "Regeneration replaces the brake fluid"
           ],
           "why": "RAC WA and NRMA say routine slowing relies less on friction, so the pads typically wear more slowly.",
-          "facts": ["F39"]
+          "facts": [
+            "F39"
+          ]
         },
         {
           "ask": "When do the friction brakes apply in a hybrid or electric car?",
@@ -399,7 +519,9 @@
             "Only when the driver pumps the brake pedal"
           ],
           "why": "Friction brakes apply whenever the motor cannot slow the car fast enough.",
-          "facts": ["F41"]
+          "facts": [
+            "F41"
+          ]
         },
         {
           "ask": "Why do the friction brakes on an electric car still need regular inspection?",
@@ -410,7 +532,9 @@
             "The discs rust only if the car is driven daily"
           ],
           "why": "Less use can let metal brake parts corrode, so the brakes still need regular inspection.",
-          "facts": ["F45"]
+          "facts": [
+            "F45"
+          ]
         }
       ]
     }
