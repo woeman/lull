@@ -247,6 +247,7 @@
         kind: 'daily', edition: chosen.id, no: '', date: storyFile.date || chosen.dateISO, dateISO: chosen.dateISO, lead: storyFile.title,
         story: { id: chosen.id, title: storyFile.title, summary: storyFile.summary || '', reason: storyFile.reason || '', takeaway: storyFile.takeaway || fw.prism?.takeaway || '', source: storyFile.source || '', link: storyFile.link || '' },
         hasFrameworks: !!fw.prism, picked: false, frameworks: fw, source: storyFile.source || '', link: storyFile.link || '',
+        stories: Array.isArray(storyFile.stories) ? storyFile.stories.filter(x => x && x.title) : [], watch: storyFile.watch || null, topic: storyFile.topic || '',
         ...picked, editions: mixed
       };
       rememberDay(day);

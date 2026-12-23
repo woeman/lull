@@ -27,7 +27,9 @@ async function store(cache, request, response) {
       if (o.pathname === url.pathname && o.search !== url.search) await cache.delete(old);
     }
   }
-  await cache.put(request, response);
+  // A browser can refuse to keep a very large file, or run out of room. The page
+  // still gets the file it asked for; it is just not there offline.
+  try { await cache.put(request, response); } catch {}
 }
 
 async function cacheFirst(request) {

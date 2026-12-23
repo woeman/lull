@@ -1,4 +1,4 @@
-// LULL Stations: every subject grouped as in the Observatory concept art, with its line icon.
+// LULL Stations: every subject grouped as in the concept art, with its line icon.
 // The twelve stations open in the stations page (index.html#<station>). Language & Literature
 // gathers the daily poem, idiom, quote and languages from Today until it has stations of its own.
 (() => {

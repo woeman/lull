@@ -294,8 +294,6 @@ apps: [
   { name: "Cthulhoo", repo: "Cthulhoo", nudge: "Play today's trivia dive. Rare answers sink you deeper." },
   { name: "Cadence", repo: "cadence", nudge: "Five minutes on an odd meter." },
   { name: "Murmur", repo: "murmur", nudge: "Open Murmur for a quiet minute." },
-  { name: "Uplink", repo: "intergram", nudge: "Scroll the alien feeds for one new post." },
-  { name: "Prudence", repo: "dismal-archive", nudge: "Read one story from the alien collections." },
   { name: "Commonwealth", repo: "Commonwealth", nudge: "Try one Foundations mission on the living economy map." },
   { name: "Kurrajong Downs", repo: "kurrajong-downs", nudge: "Make one decision on the farm." },
   { name: "Mountainside", repo: "Mountainside", nudge: "Check how the Jindabyne lots are selling." },

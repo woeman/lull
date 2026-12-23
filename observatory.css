@@ -1,4 +1,4 @@
-/* LULL · Observatory at Night.
+/* Lull Encyclopedia · shared look. Default theme: Night Sky.
    The look from Will's concept art (Drive: LULL > Concept art, Direction B): deep observatory navy,
    midnight glass cards, starlight ivory type and burnished gold kept for active states, hairlines and
    graticules. Loaded last on every page, so it re-tints the plain stations, Learn and Today through
@@ -49,7 +49,9 @@
   font:500 15px/1 var(--obs-sans);color:var(--obs-ivory)}
 .obs-brand{display:inline-flex;align-items:center;gap:12px;color:var(--obs-ivory);text-decoration:none;flex:none}
 .obs-brand img{width:30px;height:30px}
+.obs-brand>span{display:grid;gap:4px}
 .obs-brand b{font:500 25px/1 var(--obs-serif);letter-spacing:.34em;margin-right:-.34em}
+.obs-brand small{font:600 9.5px/1 var(--obs-label);letter-spacing:.13em;text-transform:uppercase;color:var(--obs-gold)}
 .obs-links{display:flex;gap:4px;margin:0 auto;height:100%}
 .obs-links a{position:relative;display:inline-flex;align-items:center;gap:8px;padding:0 16px;height:100%;color:var(--obs-peri);text-decoration:none;letter-spacing:.01em}
 .obs-links a img{display:none;width:26px;height:26px;opacity:.6}
@@ -240,17 +242,17 @@ a.obs-card:focus-visible,button.obs-card:focus-visible,.obs-btn:focus-visible,.o
    Re-tinting the existing pages. Each one already draws from colour variables.
    ================================================================================= */
 
-/* Stations (index.html, plain view). */
+/* Stations (index.html). */
 html[data-view=plain]{
   --pv-bg:var(--obs-navy);--pv-panel:var(--obs-glass);--pv-raised:var(--obs-glass-2);--pv-hover:var(--obs-glass-3);--pv-line:var(--obs-line-2);
   --pv-text:var(--obs-ivory);--pv-muted:var(--obs-peri);--pv-accent:var(--obs-gold);--pv-accent-bg:var(--obs-accent-bg);--pv-sans:var(--obs-sans)
 }
 html[data-view=plain] body{background:transparent}
-html[data-view=plain] .ship,html[data-view=plain] [data-theme] .ship{background:transparent!important}
-html[data-view=plain] .obs-nav~.ship header .brand{display:none}
-html[data-view=plain] .obs-nav~.ship header{min-height:0;padding:10px 0 0!important;border-bottom:0!important;justify-content:flex-end}
-html[data-view=plain] .obs-nav~.ship header .header-actions{position:static;transform:none}
-html[data-view=plain] .obs-nav~.ship .today-port,html[data-view=plain] .obs-nav~.ship .learn-port{display:none!important}
+html[data-view=plain] .shell,html[data-view=plain] [data-theme] .shell{background:transparent!important}
+
+html[data-view=plain] .obs-nav~.shell header{min-height:0;padding:10px 0 0!important;border-bottom:0!important;justify-content:flex-end}
+html[data-view=plain] .obs-nav~.shell header .header-actions{position:static;transform:none}
+
 html[data-view=plain] .rail h2,html[data-view=plain] .dossier h2,html[data-view=plain] .field-journal h2,html[data-view=plain] .field-journal h3{font-family:var(--obs-serif)!important;font-weight:400!important;letter-spacing:.01em!important}
 html[data-view=plain] .console-head .tabs .bay-label{color:var(--obs-gold)!important;letter-spacing:.12em!important}
 html[data-view=plain] .console-head .tabs .bay-label:after{background:linear-gradient(90deg,var(--obs-gold-dim),transparent)!important}
@@ -263,10 +265,10 @@ html[data-view=plain] .lab,html[data-view=plain] [data-theme] .lab{border-color:
 html[data-view=plain] .screen{background:radial-gradient(circle at 50% 45%,var(--obs-screen-a),var(--obs-screen-b) 70%)!important}
 html[data-view=plain] .learn-strip{border-color:color-mix(in srgb,var(--obs-gold) 33%,transparent)!important;background:color-mix(in srgb,var(--obs-card-b) 80%,transparent)!important}
 html[data-view=plain] .learn-strip .learn-go{color:var(--obs-gold)!important}
-html[data-view=plain] .field-journal-port,html[data-view=plain] .view-switch{border-color:color-mix(in srgb,var(--obs-gold) 33%,transparent)!important;border-radius:999px!important;background:var(--obs-card-b)!important}
+html[data-view=plain] .field-journal-port{border-color:color-mix(in srgb,var(--obs-gold) 33%,transparent)!important;border-radius:999px!important;background:var(--obs-card-b)!important}
 @media(max-width:740px){
   html[data-view=plain] .tabs button[data-mode]:not([data-mode=''])::before{width:18px;height:18px;margin-right:3px;vertical-align:-4px}
-  html[data-view=plain] .obs-nav~.ship header{padding-top:6px!important}
+  html[data-view=plain] .obs-nav~.shell header{padding-top:6px!important}
 }
 
 /* Learn (learn.html). */
@@ -566,7 +568,7 @@ body.obs-learn .toast{background:var(--obs-glass-2);color:var(--obs-ivory)}
 body.obs-learn .btn.primary:hover{background:var(--obs-gold-2)}
 
 /* =================================================================================
-   Phone polish. Station panels keep a few colours from the dark illustrated view
+   Phone polish. Station panels keep a few colours from the dark station styles
    (pale gold headings, mint readouts), which nearly vanish on the light themes.
    ================================================================================= */
 html[data-lull-scheme=light][data-view=plain] .dossier .astro-name,
@@ -591,10 +593,10 @@ html[data-lull-scheme=light][data-view=plain] #atlas-record *{color:inherit}
   .station-zoom{gap:6px}
   .station-zoom button{min-width:40px;height:40px;font-size:15px}
   html[data-view=plain] .dossier details>summary{padding-top:10px;padding-bottom:10px}
-  html[data-view=plain] .obs-nav~.ship .view-switch{min-width:40px;min-height:40px}
+  
   .obs-brand{min-height:44px;display:inline-flex;align-items:center}
   /* The fixed bottom tab bar covered the last controls and the footer of every station. */
-  .obs-nav~.ship{padding-bottom:calc(var(--obs-tab-h) + env(safe-area-inset-bottom) + 8px)!important}
+  .obs-nav~.shell{padding-bottom:calc(var(--obs-tab-h) + env(safe-area-inset-bottom) + 8px)!important}
   /* Readability: the smallest labels go up a step. */
   html[data-view=plain] .console-head .tabs .bay-label{font-size:11px!important;letter-spacing:.08em!important}
   html[data-view=plain] .eyebrow{font-size:11px}

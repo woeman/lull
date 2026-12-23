@@ -61,12 +61,10 @@ function catalogue(site) {
     // most days
     a("lull", "A LULL station", "/lull/", "study", "afternoon", [0, 2, 4, 6], ["lull.field", "lull.specimen"]),
     // rotation, about three a day
-    a("uplink", "Uplink", "/oddly-enough/#uplink", "fun", "evening", [0, 3], ["oddly-uplink"]),
     a("nhuum", "Nhuum", "/nhuum/", "fun", "evening", [0], ["nhuum"]),
     a("glowstead", "Glowstead", "/glowstead/", "study", "any", [0, 3], ["glowstead"]),
     a("murmur", "Murmur", "/murmur/", "music", "evening", [1, 4], ["murmur"]),
     a("commonwealth", "Commonwealth", "/Commonwealth/", "study", "afternoon", [1], ["commonwealth"]),
-    a("prudence", "Prudence", "/dismal-archive/", "reading", "evening", [1], ["prudence"]),
     a("comics", "The Funny Pages", "/oddly-enough/#comics", "reading", "evening", [2, 6], ["oddly-v4", "oddly-doomer", "oddly-yohaku", "doomer"]),
     a("mise", "Mise", "/mise/", "study", "evening", [2], ["mise", "margin-sam"]),
     a("mahjong", "Mahjong with Confucius", "/mahjong-with-confucius/", "fun", "evening", [2], ["mahjong"]),
@@ -193,7 +191,10 @@ function mount(root, opts = {}) {
     S = readJSON(KEY);
     if (!S || S.v !== 1) S = { v: 1, goals: GOALS(), apps: catalogue(site), targets: {}, myFoods: [], favs: [], days: {}, seenApps: [] };
     S.targets = Object.assign({ kcal: 2200, protein: 140, steps: 8000, activeWeek: 150 }, S.targets || {});
-    S.goals ||= GOALS(); S.apps ||= catalogue(site); S.myFoods ||= []; S.favs ||= []; S.days ||= {};
+    S.goals ||= GOALS(); S.apps ||= catalogue(site);
+    // Two story apps left the list in December 2026; past ticks for them stay in the saved days.
+    S.apps = S.apps.filter(x => !['uplink', 'prudence'].includes(x.id));
+    S.myFoods ||= []; S.favs ||= []; S.days ||= {};
     // add catalogue apps and goals that came out after this save was made
     S.seenApps ||= S.apps.map(a => a.id);
     for (const a of catalogue(site)) if (!S.seenApps.includes(a.id)) { if (!S.apps.some(x => x.id === a.id)) S.apps.push(a); S.seenApps.push(a.id); }
