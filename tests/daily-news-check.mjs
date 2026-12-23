@@ -395,6 +395,40 @@ await withRoot(async root => {
   check(stopped.includes('stopped after 40 Gemini calls'), 'a further Gemini call is refused by our own cap');
 }
 
+{
+  const seen = [];
+  const notes = [];
+  const gemini = createGemini({
+    apiKey: 'test-key', log: { log() {}, error(line) { notes.push(String(line)); } }, retryDelayMs: 0,
+    fetchImpl: async url => {
+      seen.push(String(url));
+      if (seen.length === 1) {
+        return { ok: false, status: 429, text: async () => JSON.stringify({ error: { code: 429, message: 'quota', details: [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaId: 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier' }] }, { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '0s' }] } }) };
+      }
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }] }) };
+    }
+  });
+  const reply = await gemini.generate('pick', { type: 'object' });
+  check(reply.ok === true && seen.length === 2 && seen.every(url => url.includes('gemini-3.8-flash')), 'a per-minute 429 waits and then succeeds on the same model');
+  check(notes.some(line => line.includes('per-minute') && line.includes('Waiting 0 seconds')), 'a per-minute limit logs the model and the wait');
+}
+
+{
+  const seen = [];
+  const gemini = createGemini({
+    apiKey: 'test-key', log: quiet, retryDelayMs: 0,
+    fetchImpl: async url => {
+      seen.push(String(url));
+      if (String(url).includes('gemini-3.8-flash')) {
+        return { ok: false, status: 429, text: async () => JSON.stringify({ error: { code: 429, message: 'quota', details: [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }] } }) };
+      }
+      return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }] }) };
+    }
+  });
+  const reply = await gemini.generate('pick', { type: 'object' });
+  check(reply.ok === true && seen.some(url => url.includes('gemini-3.8-flash')) && seen.some(url => url.includes('gemini-3.5-flash-lite')), 'a per-day 429 on the first model succeeds on the second');
+}
+
 function series(start, days, value, last) {
   const rows = [];
   for (let i = 0; i < days; i++) {
@@ -556,6 +590,29 @@ await withRoot(async root => {
   await run(root, [pickReply(), reply, { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(saved.stories.length === 4 && saved.stories.map(story => story.id).join(',') === TOPICS.join(','), 'a short draft returned as a bare list still saves in topic order');
+});
+
+await withRoot(async root => {
+  const script = [pickReply(), shortReply(), { claims: [{ paragraph: 'summary', problem: '999 is not in the source' }] }];
+  for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
+  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  const result = await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories.length === 4, 'an unlabelled fact claim does not block the other stories');
+  check(result.status === 'saved' || result.status === 'partial', 'an unlabelled fact claim still leaves a day file');
+});
+
+await withRoot(async root => {
+  const broken = { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }, ...shortReply(['politics', 'tech', 'insurance']).stories] };
+  const script = [pickReply(), broken, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { claims: [] }];
+  for (const id of ['politics', 'tech', 'insurance']) script.push(longDraft(), longDraft(), { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push({ text: '', date: '', source: '', link: '' });
+  const result = await run(root, script);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories.length === 3 && !saved.stories.some(s => s.id === 'markets'), 'one bad story out of four still saves the other three');
+  check(saved.stories.every(s => s.title && s.summary && s.why), 'the three saved stories keep their short parts');
 });
 
 if (failures.length) {

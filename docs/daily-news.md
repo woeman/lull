@@ -23,7 +23,7 @@ The day file is `data/daily/YYYY-MM-DD.json`. Old files with no `stories` list s
 
 The day is written in stages, and each finished stage is saved before the next Gemini call:
 
-1. One call chooses the stories. One call writes the short part of every story still missing: title, summary, why, picture, source and link. A fact check follows. The day file is saved even if the long reads and lenses are still missing.
+1. One call chooses the stories. One call writes the short part of every story still missing: title, summary, why, picture, source and link. Each story gets at most 6,000 characters of source text and at most 12 fitting pictures. If a draft fails a check, only the failed stories are rewritten. A fact check follows, and each claim names its topic. A claim blocks only that story, which then gets one rewrite and a second check. The day file is saved even if the long reads and lenses are still missing.
 2. The long read is written for each story, lead first, and the file is saved after each one.
 3. The eight lenses are written in one call per story, and the file is saved after each one.
 
@@ -94,4 +94,4 @@ To add a feed, open it, open one article without a login, then add the name, URL
 
 ## Limits
 
-At most 40 Gemini calls a run. The job may take 45 minutes. If Gemini says the free limit is used up, stop and save what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time.
+At most 40 Gemini calls a run. The job may take 45 minutes. The models are `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. A per-minute limit waits for the delay Google gives, up to 65 seconds, and tries the same model again at most three times. A per-day limit marks that model used up and moves to the next model. The run stops only when every model is used up for the day, then saves what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time.
