@@ -300,12 +300,15 @@ function lookPrompt(kind, panel) {
       ? 'The first attached picture is the character sheet. The second attached picture is comic panel ' + panel + ', the panel being checked.' + (panel > 1 ? ' The third attached picture is comic panel 1, sent so the characters can be compared.' : '')
       : 'The attached picture is the story picture being checked.',
     'Look at the edges and margins too, not only the middle of the picture.',
-    'Copy out any text you can see into seenText, including words in the margins. If you can see no text, seenText is an empty string.',
-    'lettering is true if any text at all is drawn, or if any numbers, logos or flags of parties are drawn.',
+    'Copy out any readable letters, words or numbers you can see into seenText, including words in the margins. If you can see no readable text, seenText is an empty string. Answers such as none, no text, N/A or no visible text mean there is no text.',
+    'Scribbled lines that only suggest print, as on a newspaper, are not lettering. Readable letters, words or numbers are lettering.',
+    'lettering is true if any readable letters, words or numbers are drawn, or if any logos or flags of parties are drawn.',
     'likeness is true if it shows a real person.',
     'extraLimbs is true if a person or animal has extra or missing limbs.',
     kind === 'comic'
-      ? 'wrongCharacter is true if the Gaffer, the woman in the mustard jumper, or the greyhound does not match the character sheet, or if a face or clothes changed from the sheet or from the first comic picture.'
+      ? (panel > 1
+        ? 'wrongCharacter is true only when a face, the clothes or the dog clearly differ from the character sheet or from the first comic picture. A new angle or a new expression is not wrongCharacter.'
+        : 'wrongCharacter is true if the Gaffer, the woman in the mustard jumper, or the greyhound does not match the character sheet.')
       : 'wrongCharacter is false.',
     'ok is true only when lettering, likeness, extraLimbs and wrongCharacter are all false.',
     'alt is one sentence that describes the drawing only, with no news claim.'
@@ -327,14 +330,36 @@ const LOOK_SCHEMA = {
   required: ['ok', 'lettering', 'likeness', 'extraLimbs', 'wrongCharacter', 'seenText', 'alt']
 };
 
-function seenLettering(raw) {
-  return Boolean(String(raw?.seenText || '').trim()) || raw?.lettering === true;
+function seenCompact(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function noneSeenText(value) {
+  return /^(none|no text|n a|na|no visible text|nothing|no words|no lettering|no readable text|empty|nil|no text visible)$/.test(seenCompact(value));
+}
+
+function scribbleOnly(value) {
+  const compact = seenCompact(value);
+  return Boolean(compact) && /scribbl|suggest print|newspaper lines|lines of print/.test(compact) && !/\b(panel|score|title)\b/.test(compact);
+}
+
+function plainSeenText(value) {
+  const text = String(value || '').trim();
+  if (!text || noneSeenText(text) || scribbleOnly(text)) return '';
+  return text;
+}
+
+function letteringFailed(raw) {
+  if (plainSeenText(raw?.seenText)) return true;
+  if (noneSeenText(raw?.seenText) || scribbleOnly(raw?.seenText)) return false;
+  return raw?.lettering === true;
 }
 
 function lookReason(raw) {
   if (!raw || typeof raw !== 'object') return 'the picture check returned no answer';
   const reasons = [];
-  if (seenLettering(raw)) reasons.push('lettering' + (String(raw.seenText || '').trim() ? ': ' + String(raw.seenText).trim() : ''));
+  const seen = plainSeenText(raw.seenText);
+  if (letteringFailed(raw)) reasons.push('lettering' + (seen ? ': ' + seen : ''));
   if (raw.likeness) reasons.push('a real likeness');
   if (raw.extraLimbs) reasons.push('extra or missing limbs');
   if (raw.wrongCharacter) reasons.push('the wrong character');
@@ -343,7 +368,8 @@ function lookReason(raw) {
 }
 
 function lookPassed(raw) {
-  return raw && raw.ok === true && !seenLettering(raw) && !raw.likeness && !raw.extraLimbs && !raw.wrongCharacter && String(raw.alt || '').trim();
+  return raw && !letteringFailed(raw) && !raw.likeness && !raw.extraLimbs && !raw.wrongCharacter && String(raw.alt || '').trim()
+    && (raw.ok === true || noneSeenText(raw.seenText) || scribbleOnly(raw.seenText));
 }
 
 function localComicErrors(script) {
@@ -450,7 +476,11 @@ async function drawChecked({ opts, count, prompt, images, aspectRatio, size, kin
   let verdict = await lookPicture(opts, lookPrompt(kind, panel), lookImages);
   if (!verdict.answered) return { stop: true };
   if (lookPassed(verdict.look)) return { bytes: encoded, alt: String(verdict.look.alt).trim() };
-  try { bytes = await draw({ prompt: prompt + '\nRedraw with no lettering, no real likeness, correct limbs and the same characters.', images, aspectRatio }); }
+  const firstReason = lookReason(verdict.look);
+  const redrawLead = kind === 'story' && label === 'tech'
+    ? '\nThe last picture failed its check because: ' + firstReason + '.' + (letteringFailed(verdict.look) ? ' Draw a scene with no screens, signs, papers or labels.' : '')
+    : '';
+  try { bytes = await draw({ prompt: prompt + redrawLead + '\nRedraw with no lettering, no real likeness, correct limbs and the same characters.', images, aspectRatio }); }
   catch (e) {
     opts.log.error?.('Picture redraw failed. ' + redact(e.message || e, opts.imageKey, opts.apiKey));
     return e?.pictureLimit ? { stop: true } : null;
@@ -461,8 +491,9 @@ async function drawChecked({ opts, count, prompt, images, aspectRatio, size, kin
   verdict = await lookPicture(opts, lookPrompt(kind, panel), checkImages ? checkImages(encoded) : [{ bytes: encoded, mime: 'image/webp' }]);
   if (!verdict.answered) return { stop: true };
   if (lookPassed(verdict.look)) return { bytes: encoded, alt: String(verdict.look.alt).trim() };
-  if (kind === 'story' && label) opts.log.error?.(label + ' picture failed its check twice. ' + lookReason(verdict.look));
-  return null;
+  const twice = (kind === 'story' && label ? label : 'comic panel ' + panel) + ' picture failed its check twice. ' + lookReason(verdict.look);
+  opts.log.error?.(twice);
+  return { failed: true, reason: lookReason(verdict.look) };
 }
 
 async function pickLightStory(opts, stories) {
@@ -519,9 +550,10 @@ function comicSchema() {
   };
 }
 
-async function writeComicScripts(opts, story) {
+async function writeComicScripts(opts, story, note = '') {
   return askWriter(opts, [
     'Write five different three-panel comics about the lightest news story of the day.',
+    note,
     'Australian spelling. Everyday words. Someone who has not read the news should still understand the joke.',
     'Each spoken line is 14 words or fewer. The last line is 12 words or fewer, plain and dry, and turns the first line on its head.',
     'Do not use jargon. A last line that only repeats official words is not a joke.',
@@ -535,53 +567,151 @@ async function writeComicScripts(opts, story) {
     'Title: ' + story.title,
     'Summary: ' + story.summary,
     'Why: ' + story.why
-  ].join('\n'), comicSchema());
+  ].filter(Boolean).join('\n'), comicSchema());
 }
 
 async function scoreComicScripts(opts, story, scripts) {
   return askWriter(opts, [
-    'Score these five comic scripts. Pick the best one.',
-    'A script is truly funny only when the last line turns the first line on its head in plain words.',
-    'If none is truly funny, return best 0 and funny false.',
-    'Fail a script that jokes about victims, a real person, looks or any group, or that takes a side in politics.',
-    'Return JSON with best, the number 1 to 5 of the chosen script, or 0, and funny.',
+    'Score each comic script from 1 to 10 for funny, clear and kind.',
+    'funny is high only when the last line turns the first line on its head in plain words.',
+    'Give a script below 6 for kind if it jokes about victims, a real person, looks or any group, or takes a side in politics.',
+    'Return JSON with scores, one entry for each script in the same order: funny, clear and kind.',
     'Story: ' + story.title + '. ' + story.summary,
     JSON.stringify(scripts)
   ].join('\n'), {
     type: 'object',
     properties: {
-      best: { type: 'integer' },
-      funny: { type: 'boolean' }
+      scores: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            funny: { type: 'integer' },
+            clear: { type: 'integer' },
+            kind: { type: 'integer' }
+          },
+          required: ['funny', 'clear', 'kind']
+        }
+      }
     },
-    required: ['best', 'funny']
+    required: ['scores']
   });
 }
 
-async function makeComic(opts, day, count, sheet) {
+function scoreRows(raw, count) {
+  const rows = Array.isArray(raw?.scores) ? raw.scores : [];
+  return Array.from({ length: count }, (_, i) => {
+    const row = rows[i] || {};
+    const funny = Number(row.funny) || 0;
+    const clear = Number(row.clear) || 0;
+    const kind = Number(row.kind) || 0;
+    return { funny, clear, kind, total: funny + clear + kind };
+  });
+}
+
+function pickScoredScript(scores) {
+  let best = -1;
+  let bestTotal = -1;
+  scores.forEach((row, i) => {
+    if (row.funny < 6 || row.clear < 6 || row.kind < 6) return;
+    if (row.total > bestTotal) {
+      best = i;
+      bestTotal = row.total;
+    }
+  });
+  return best;
+}
+
+function scriptNotes(scripts) {
+  return scripts.map((script, i) => {
+    const errors = localComicErrors(script);
+    return (i + 1) + '. ' + (script?.title || 'untitled') + (errors.length ? ': ' + errors.join('; ') : '');
+  }).join('\n');
+}
+
+function scriptRecord(script, ready, scores) {
+  const readyIndex = ready.indexOf(script);
+  return {
+    title: String(script?.title || ''),
+    lastLine: String(script?.panels?.[2]?.says || ''),
+    localErrors: localComicErrors(script),
+    scores: readyIndex >= 0 && scores ? scores[readyIndex] : null
+  };
+}
+
+function scoreFailureNote(scripts, scores) {
+  return scripts.map((script, i) => {
+    const row = scores[i] || {};
+    const low = ['funny', 'clear', 'kind'].filter(key => (row[key] || 0) < 6);
+    return (script.title || 'untitled') + ': funny ' + row.funny + ', clear ' + row.clear + ', kind ' + row.kind
+      + (low.length ? ' (below 6 for ' + low.join(', ') + ')' : '');
+  }).join('\n');
+}
+
+async function collectScripts(opts, story, note) {
+  const written = await writeComicScripts(opts, story, note);
+  return (Array.isArray(written?.scripts) ? written.scripts : []).map(script => ({ ...script, story: story.id }));
+}
+
+async function makeComic(opts, day, count, sheet, pictureLog) {
   if (day.comic?.panels?.length === 3) return day.comic;
   const story = await pickLightStory(opts, day.stories || []);
-  if (!story) return null;
-  let written;
-  try { written = await writeComicScripts(opts, story); }
+  if (!story) {
+    pictureLog.skipped = 'no light story';
+    return null;
+  }
+  let scripts;
+  try { scripts = await collectScripts(opts, story, ''); }
   catch (e) {
     opts.log.error?.('Comic script skipped. ' + redact(e.message || e, opts.apiKey));
+    pictureLog.skipped = 'comic scripts could not be written';
     return null;
   }
-  const scripts = (Array.isArray(written?.scripts) ? written.scripts : []).map(script => ({ ...script, story: story.id }));
-  const ready = scripts.filter(script => !localComicErrors(script).length);
-  if (ready.length !== 5) {
-    opts.log.error?.('Comic skipped. The five scripts did not all pass the local checks.');
+  let ready = scripts.filter(script => !localComicErrors(script).length);
+  if (ready.length < 2) {
+    try {
+      const again = await collectScripts(opts, story, 'These scripts failed the local checks. Write five new ones, and keep every line within the word limits.\n' + scriptNotes(scripts));
+      scripts = scripts.concat(again);
+      ready = ready.concat(again.filter(script => !localComicErrors(script).length));
+    } catch (e) {
+      opts.log.error?.('Comic rewrite skipped. ' + redact(e.message || e, opts.apiKey));
+    }
+  }
+  pictureLog.scripts = scripts.slice(-5).map(script => scriptRecord(script, ready, null));
+  if (!ready.length) {
+    opts.log.error?.('Comic skipped. No script passed the local checks.');
+    pictureLog.skipped = 'no script passed the local checks';
     return null;
   }
-  let verdict;
-  try { verdict = await scoreComicScripts(opts, story, ready); }
-  catch { verdict = null; }
-  const best = Number(verdict?.best);
-  if (!verdict?.funny || best < 1 || best > 5) {
-    opts.log.error?.('Comic skipped. None of the five scripts was truly funny.');
+  let scores;
+  try { scores = scoreRows(await scoreComicScripts(opts, story, ready), ready.length); }
+  catch { scores = scoreRows(null, ready.length); }
+  pictureLog.scripts = scripts.slice(-5).map(script => scriptRecord(script, ready, scores));
+  let best = pickScoredScript(scores);
+  if (best < 0) {
+    try {
+      const again = await collectScripts(opts, story, 'None of the first scripts scored at least 6 for funny, clear and kind.\n' + scoreFailureNote(ready, scores) + '\nWrite five new scripts.');
+      const againReady = again.filter(script => !localComicErrors(script).length);
+      scripts = again;
+      pictureLog.scripts = again.slice(0, 5).map(script => scriptRecord(script, againReady, null));
+      if (againReady.length) {
+        ready = againReady;
+        try { scores = scoreRows(await scoreComicScripts(opts, story, ready), ready.length); }
+        catch { scores = scoreRows(null, ready.length); }
+        pictureLog.scripts = again.slice(0, 5).map(script => scriptRecord(script, ready, scores));
+        best = pickScoredScript(scores);
+      }
+    } catch (e) {
+      opts.log.error?.('Comic rewrite skipped. ' + redact(e.message || e, opts.apiKey));
+    }
+  }
+  if (best < 0) {
+    opts.log.error?.('Comic skipped. No script scored at least 6 for funny, clear and kind.');
+    pictureLog.skipped = 'no script scored at least 6 for funny, clear and kind';
     return null;
   }
-  const script = ready[best - 1];
+  const script = ready[best];
+  pictureLog.chosen = script.title;
   const panels = [];
   let firstBytes = null;
   for (let i = 0; i < 3; i++) {
@@ -600,8 +730,16 @@ async function makeComic(opts, day, count, sheet) {
         return look;
       }
     });
-    if (drawn?.stop) return { stop: true };
-    if (!drawn) return null;
+    if (drawn?.stop) {
+      pictureLog.panels.push({ panel: i + 1, passed: false, reasons: ['picture check never answered'] });
+      return { stop: true };
+    }
+    if (!drawn || drawn.failed || !drawn.bytes) {
+      pictureLog.panels.push({ panel: i + 1, passed: false, reasons: [drawn?.reason || 'the panel could not be drawn'] });
+      pictureLog.skipped = 'comic panel ' + (i + 1) + ' failed its check';
+      return null;
+    }
+    pictureLog.panels.push({ panel: i + 1, passed: true, reasons: [] });
     if (i === 0) firstBytes = drawn.bytes;
     const file = drawnComicFile(day.dateISO, i + 1);
     await writeFile(artPath(opts.root, file), drawn.bytes);
@@ -646,6 +784,7 @@ export async function runDailyPictures(opts = {}) {
   }
 
   const count = await loadPictureCount(root, dateISO);
+  const pictureLog = { date: dateISO, stories: [], panels: [], scripts: [], chosen: null, skipped: null };
   const work = {
     ...opts, root, dateISO, log, apiKey, imageKey, fetchImpl, catalog,
     imageGemini: opts.drawImage ? null : createImageGemini({ apiKey: imageKey, fetchImpl, log, count, retryDelayMs: opts.retryDelayMs ?? 5000 })
@@ -659,11 +798,13 @@ export async function runDailyPictures(opts = {}) {
     const current = String(story.art?.file || '').replace(/^.*\//, '');
     if (isDrawnStoryArt(current, dateISO, story.id) && await readArt(root, current)) {
       usedToday.add(current);
+      pictureLog.stories.push({ id: story.id, tried: false, passed: true, reasons: ['already drawn'] });
       continue;
     }
     if (storySad(story)) {
       if (isDrawnStoryArt(current)) await restoreEngraving(root, catalog, story, usedToday);
       if (story.art?.file) usedToday.add(String(story.art.file).replace(/^.*\//, ''));
+      pictureLog.stories.push({ id: story.id, tried: false, passed: false, reasons: ['sad story keeps an engraving'] });
       continue;
     }
     const refs = [];
@@ -685,18 +826,21 @@ export async function runDailyPictures(opts = {}) {
     });
     if (drawn?.stop) {
       stopDrawing = true;
+      pictureLog.stories.push({ id: story.id, tried: true, passed: false, reasons: ['picture check never answered'] });
       if (isDrawnStoryArt(current)) await restoreEngraving(root, catalog, story, usedToday);
       if (story.art?.file) usedToday.add(String(story.art.file).replace(/^.*\//, ''));
       await saveJson(dayPath, day);
       log.error?.('Picture check never answered. Drawing stopped for this run.');
       break;
     }
-    if (!drawn) {
+    if (!drawn || drawn.failed || !drawn.bytes) {
+      pictureLog.stories.push({ id: story.id, tried: true, passed: false, reasons: [drawn?.reason || 'the picture could not be drawn'] });
       if (isDrawnStoryArt(current)) await restoreEngraving(root, catalog, story, usedToday);
       if (story.art?.file) usedToday.add(String(story.art.file).replace(/^.*\//, ''));
       await saveJson(dayPath, day);
       continue;
     }
+    pictureLog.stories.push({ id: story.id, tried: true, passed: true, reasons: [] });
     const file = drawnStoryFile(dateISO, story.id);
     await writeFile(artPath(root, file), drawn.bytes);
     story.art = { file: 'data/daily/art/' + file, alt: drawn.alt, width: STORY_WIDTH, height: STORY_HEIGHT };
@@ -708,7 +852,7 @@ export async function runDailyPictures(opts = {}) {
     const sheet = await readFile(join(root, 'data/daily/comic-reference/characters.webp')).catch(() => null);
     if (sheet) {
       try {
-        const comic = await makeComic(work, day, count, sheet);
+        const comic = await makeComic(work, day, count, sheet, pictureLog);
         if (comic?.stop) {
           stopDrawing = true;
           for (const n of [1, 2, 3]) {
@@ -728,5 +872,6 @@ export async function runDailyPictures(opts = {}) {
   }
 
   await saveJson(dayPath, day);
+  await saveJson(join(root, 'data/daily/pictures-log.json'), pictureLog);
   return { status: 'drawn', day, pictures: count.count };
 }
