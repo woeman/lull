@@ -1,0 +1,419 @@
+{
+  "id": "slab",
+  "intro": "A crack beside a door, clay that swells, footings and membranes, what concrete is, slabs or stumps, and the weeks after a pour.",
+  "theory": ["chemistry-3", "chemistry-5", "physics-1"],
+  "live": false,
+  "lessons": [
+    {
+      "id": "slab-1",
+      "title": "The crack beside the door",
+      "steps": [
+        {
+          "heading": "A crack that follows a doorway",
+          "text": "A crack beside a door can mean the ground under the house has moved unevenly. The Queensland Building and Construction Commission says cracks often appear at door and window openings.",
+          "facts": ["F3"]
+        },
+        {
+          "heading": "Clay swells when it gets wet",
+          "text": "CSIRO and the City of Monash say clay soils absorb water and swell when wet, then shrink as they dry. Sandy and rocky sites usually move far less with moisture changes.",
+          "facts": ["F1", "F4"]
+        },
+        {
+          "heading": "Swelling pushes, and shrinking drops away",
+          "text": "Footings are the base that carries the house into the soil. CSIRO says swelling soil pushes the footings up, and shrinking soil pulls away and removes support.",
+          "facts": ["F2", "F11"]
+        },
+        {
+          "heading": "Trees and small leaks change the clay",
+          "text": "CSIRO says tree roots near footings can dry the clay and make it shrink. CSIRO also says even a small plumbing leak can soak the clay and make the ground swell.",
+          "facts": ["F5", "F6"]
+        },
+        {
+          "heading": "A soil report classes the site",
+          "text": "Before footings are designed, a soil report classes the site by how much the ground may move. CSIRO says that report describes the expected surface movement or reactivity.",
+          "facts": ["F7"]
+        },
+        {
+          "heading": "Some sites need an engineer's answer",
+          "text": "Filled ground, soft soil and landslip sites are Class P. The City of Monash in Victoria says those sites need a special solution from a structural engineer.",
+          "facts": ["F9"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Where do cracks from uneven ground movement most often appear?",
+          "right": "At door and window openings",
+          "wrong": [
+            "Along the middle of a plain unbroken wall",
+            "Only in the roof sheets above the doorway",
+            "Only where a sandy site has stayed dry"
+          ],
+          "why": "Uneven ground movement most commonly cracks a house at door and window openings.",
+          "facts": ["F3"]
+        },
+        {
+          "ask": "What do CSIRO and the City of Monash say clay does when it gets wet?",
+          "right": "The clay absorbs water and swells",
+          "wrong": [
+            "The clay dries out and shrinks at once",
+            "The clay stays the same size as sand",
+            "The clay turns into rock under the house"
+          ],
+          "why": "Clay soils absorb water and swell when wet, then shrink as they dry.",
+          "facts": ["F1"]
+        },
+        {
+          "ask": "What does shrinking clay do to a house's support?",
+          "right": "It pulls away and removes support",
+          "wrong": [
+            "It pushes the footings upwards off the soil",
+            "It makes the sandy soil swell around the slab",
+            "It seals the clay so no water can leave"
+          ],
+          "why": "Shrinking soil pulls away and removes support, which is called subsidence.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "What does the City of Monash say a Class P site needs?",
+          "right": "A special solution from a structural engineer",
+          "wrong": [
+            "The same footing design used on firm sand",
+            "No soil report before the footings are designed",
+            "A garden bed built against the slab edge"
+          ],
+          "why": "The City of Monash says problem sites classed as P need a special solution from a structural engineer.",
+          "facts": ["F9"]
+        }
+      ]
+    },
+    {
+      "id": "slab-2",
+      "title": "Before the concrete",
+      "steps": [
+        {
+          "heading": "The base under the house",
+          "text": "Before any concrete arrives, the footings have to be ready. YourHome says footings are the base of a house, and they pass the weight of the house into the soil.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "Pipes go in before the pour",
+          "text": "Pipes that run under a slab go in before the concrete is poured. Each pipe through the slab needs its own termite barrier, such as steel mesh or graded stone.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "A sheet that stops rising damp",
+          "text": "South Australia's planning department says a damp-proofing membrane, a sheet laid under the slab, stops ground moisture rising through the concrete and feeding damp and mould.",
+          "facts": ["F13"]
+        },
+        {
+          "heading": "A trench wall can collapse",
+          "text": "An open footing trench can collapse and bury a person. WorkSafe Queensland and SafeWork NSW say the walls can give way without warning, so nobody should enter an unsupported trench.",
+          "facts": ["F15"]
+        },
+        {
+          "heading": "Why the walls give way",
+          "text": "WorkSafe Queensland and SafeWork NSW say collapse depends on soil, groundwater, rain or loads near the edge. Checking buried services and controlling collapse is work for the people doing the excavation.",
+          "facts": ["F16"]
+        },
+        {
+          "heading": "House building is licensed work",
+          "text": "The Queensland Building and Construction Commission and Building Commission NSW say house-building work above a set value needs a licensed contractor. Plumbing and drainage need a licence whatever the cost.",
+          "facts": ["F18"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What do footings do?",
+          "right": "They pass the house weight into the soil",
+          "wrong": [
+            "They keep rainwater sitting on top of the slab",
+            "They hold the roof sheets onto the wall frames",
+            "They stop termites by drying the clay soil"
+          ],
+          "why": "Footings are the base of a house and pass its weight into the soil.",
+          "facts": ["F11"]
+        },
+        {
+          "ask": "When do pipes that run under a slab go in?",
+          "right": "Before the concrete is poured",
+          "wrong": [
+            "After the slab has hardened for weeks",
+            "Only after the walls and roof are finished",
+            "After garden beds are built against the slab"
+          ],
+          "why": "Pipes that run under a slab go in before the concrete is poured.",
+          "facts": ["F12"]
+        },
+        {
+          "ask": "What does a damp-proofing membrane under a slab do?",
+          "right": "It stops ground moisture rising through the slab",
+          "wrong": [
+            "It lets soil moisture soak up into the rooms",
+            "It replaces the footings under a clay site",
+            "It holds the termite notice inside the meter box"
+          ],
+          "why": "The membrane is laid under the slab to stop ground moisture rising through it.",
+          "facts": ["F13"]
+        },
+        {
+          "ask": "Why is an open footing trench dangerous?",
+          "right": "The walls can collapse and bury a person",
+          "wrong": [
+            "The trench fills with concrete before anyone leaves",
+            "The membrane under the slab can catch fire",
+            "The pipes under the slab stay dry and harmless"
+          ],
+          "why": "Trench walls can give way without warning and bury or crush a person.",
+          "facts": ["F15"]
+        }
+      ]
+    },
+    {
+      "id": "slab-3",
+      "title": "What concrete is",
+      "steps": [
+        {
+          "heading": "Concrete is more than cement",
+          "text": "The grey mix on a building site is concrete, not just cement. YourHome says concrete is cement, water, sand and stone, and cement is only the ingredient that binds them.",
+          "facts": ["F19"]
+        },
+        {
+          "heading": "Concrete hardens by reacting, not by drying",
+          "text": "Concrete hardens by hydration, a chemical reaction between cement and water. Queensland University of Technology says it does not harden simply by drying out.",
+          "facts": ["F20"]
+        },
+        {
+          "heading": "Plain concrete cracks when pulled",
+          "text": "Plain concrete is weak when it is pulled or bent, so it cracks easily. Steel bars or mesh inside the slab give it strength against those pulling forces.",
+          "facts": ["F22", "F23"]
+        },
+        {
+          "heading": "Wet cement can burn skin and eyes",
+          "text": "Wet cement can burn skin and eyes, and the damage may not show straight away. SafeWork SA says take off wet clothing and flush the skin with plenty of water.",
+          "facts": ["F24", "F25"]
+        },
+        {
+          "heading": "Keep wet concrete off skin and eyes",
+          "text": "Keep wet concrete off skin and eyes with gloves and eye protection. If it gets in an eye, Better Health Channel says rinse with running water for 15 to 20 minutes and get urgent care.",
+          "facts": ["F25"]
+        },
+        {
+          "heading": "Cutting concrete can release silica dust",
+          "text": "Cutting or drilling hardened concrete releases silica dust that can scar the lungs. Safe Work Australia says the dust can be controlled with water or with dust capture on the tool.",
+          "facts": ["F26", "F27"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is cement in a concrete mix?",
+          "right": "The binder, not the whole concrete",
+          "wrong": [
+            "The only ingredient in a finished slab",
+            "The stone and sand with no water added",
+            "The steel mesh laid inside the footing"
+          ],
+          "why": "Cement is the binding ingredient, and concrete also contains water, sand and stone.",
+          "facts": ["F19"]
+        },
+        {
+          "ask": "How does concrete harden?",
+          "right": "Cement reacts with water as it hydrates",
+          "wrong": [
+            "The mix hardens only by drying out in the air",
+            "The steel mesh hardens and holds the sand together",
+            "The concrete sets only after it has fully dried"
+          ],
+          "why": "Concrete hardens through hydration between cement and water, not by drying out.",
+          "facts": ["F20"]
+        },
+        {
+          "ask": "Why is steel put inside a concrete slab?",
+          "right": "It helps resist pulling and bending",
+          "wrong": [
+            "It stops the cement reacting with the water",
+            "It keeps the slab from needing any footings",
+            "It replaces the sand and stone in the mix"
+          ],
+          "why": "Steel gives the concrete tensile strength so it can resist bending and pulling.",
+          "facts": ["F23"]
+        },
+        {
+          "ask": "Why can wet cement burns be missed at first?",
+          "right": "The damage may not show straight away",
+          "wrong": [
+            "Wet cement cools the skin so no burn can form",
+            "The burns appear only after the concrete has dried",
+            "Eye protection makes the wet cement harmless"
+          ],
+          "why": "SafeWork SA says wet cement damage may not be noticed straight away.",
+          "facts": ["F24"]
+        }
+      ]
+    },
+    {
+      "id": "slab-4",
+      "title": "Slab or stumps",
+      "steps": [
+        {
+          "heading": "A floor that sits on the earth",
+          "text": "Many new houses have a concrete floor sitting on the ground. YourHome says a slab-on-ground sits directly on the earth and is the most common concrete floor base.",
+          "facts": ["F28"]
+        },
+        {
+          "heading": "A waffle slab uses less concrete",
+          "text": "A waffle slab places void formers, hollow blocks, in a grid under the concrete. YourHome says this forms crossing beams and reduces concrete and digging on flat sites.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "A raised floor stands on stumps",
+          "text": "A raised floor sits on stumps, piers or posts above the ground. YourHome says this reduces earthworks and lets houses be built on steep or sloping blocks.",
+          "facts": ["F32"]
+        },
+        {
+          "heading": "Why many Queensland houses were raised",
+          "text": "The State Library of Queensland says traditional Queensland houses were raised on stumps to catch breezes and stay above stormwater on steep hillsides.",
+          "facts": ["F33"]
+        },
+        {
+          "heading": "Stumps, termites and floods",
+          "text": "The State Library of Queensland says metal caps on stump tops helped stop termites reaching the timber. Severe floods prompted a move towards higher stumps.",
+          "facts": ["F34"]
+        },
+        {
+          "heading": "Flood water and the height of the floor",
+          "text": "Get Ready Queensland says high-set timber homes on stumps can adapt better to deeper floods. It says slab homes sit low and are more exposed to water flowing over the ground.",
+          "facts": ["F35"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Where does a slab-on-ground sit?",
+          "right": "Directly on the earth under the house",
+          "wrong": [
+            "On stumps raised well above the soil",
+            "On the roof frame above the ceiling",
+            "On garden beds built around the walls"
+          ],
+          "why": "A slab-on-ground sits directly on the earth.",
+          "facts": ["F28"]
+        },
+        {
+          "ask": "What does a waffle slab place under the concrete?",
+          "right": "Void formers in a grid beneath the slab",
+          "wrong": [
+            "A raised floor sitting on tall timber stumps",
+            "A second slab poured above the first one",
+            "Garden soil packed against the slab edge"
+          ],
+          "why": "A waffle slab places void formers in a grid to form crossing reinforced beams.",
+          "facts": ["F30"]
+        },
+        {
+          "ask": "Why does YourHome say a raised floor suits a sloping block?",
+          "right": "It reduces earthworks on steep or sloping land",
+          "wrong": [
+            "It needs more digging than a slab on a flat site",
+            "It sits directly on the earth like a slab",
+            "It keeps stormwater against the lowest wall"
+          ],
+          "why": "A raised floor reduces cut-and-fill earthworks and suits steep or sloping blocks.",
+          "facts": ["F32"]
+        },
+        {
+          "ask": "What does Get Ready Queensland say about slab homes in a flood?",
+          "right": "They sit low and are more exposed to flood water",
+          "wrong": [
+            "They sit higher than homes raised on stumps",
+            "They adapt better than high-set homes to deep floods",
+            "They keep flood water from reaching the floor"
+          ],
+          "why": "Get Ready Queensland says slab homes sit low and are more exposed to water over the ground.",
+          "facts": ["F35"]
+        }
+      ]
+    },
+    {
+      "id": "slab-5",
+      "title": "Pour day and the weeks after",
+      "steps": [
+        {
+          "heading": "Fresh concrete still holds air",
+          "text": "Fresh concrete can trap air between the stones. YourHome says compacting the pour drives that air out, so the mix fills the spaces and avoids holes called honeycombing.",
+          "facts": ["F36"]
+        },
+        {
+          "heading": "Curing means keeping the concrete moist",
+          "text": "Curing means keeping new concrete moist while the cement reacts with water. Cement Concrete and Aggregates Australia says concrete that dries too early ends up much weaker.",
+          "facts": ["F37"]
+        },
+        {
+          "heading": "Strength builds over weeks",
+          "text": "Concrete keeps gaining strength for weeks after the pour. YourHome says to allow 28 days, or the time set by the structural engineer, before a slab carries heavy loads.",
+          "facts": ["F38"]
+        },
+        {
+          "heading": "A surface that dries too fast",
+          "text": "If wind or heat dries fresh concrete faster than water can rise, the surface can shrink and crack. These plastic shrinkage cracks may not be noticed until the next day.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "Some wall cracks are minor movement",
+          "text": "The Queensland Building and Construction Commission and CSIRO say wall cracks under 5 mm wide are generally treated as normal minor movement. Wider cracks, or doors that stick, need a professional.",
+          "facts": ["F40", "F41"]
+        },
+        {
+          "heading": "A certifier checks the work before the pour",
+          "text": "In New South Wales, Building Commission NSW says a slab must be inspected before it is poured. The principal certifier does that check, and a missed inspection can stop an occupation certificate.",
+          "facts": ["F44"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does compacting fresh concrete do?",
+          "right": "It drives out trapped air between the stones",
+          "wrong": [
+            "It dries the surface before the cement reacts",
+            "It adds steel mesh after the slab has set",
+            "It cools the concrete so it cannot crack"
+          ],
+          "why": "Compacting drives out trapped air so the mix fills the spaces between stones.",
+          "facts": ["F36"]
+        },
+        {
+          "ask": "What does curing mean for new concrete?",
+          "right": "Keeping the concrete moist while the cement reacts",
+          "wrong": [
+            "Letting the slab dry out as fast as possible",
+            "Loading the slab as soon as the pour is finished",
+            "Washing the surface until the cement stops reacting"
+          ],
+          "why": "Curing means keeping new concrete moist while the cement reacts with water.",
+          "facts": ["F37"]
+        },
+        {
+          "ask": "How long does YourHome say to allow before a slab carries heavy loads?",
+          "right": "28 days, or the time the engineer sets",
+          "wrong": [
+            "One day, as soon as the surface looks dry",
+            "Only until the next morning after the pour",
+            "No waiting, if the concrete was compacted"
+          ],
+          "why": "YourHome says allow 28 days, or the time set by the structural engineer.",
+          "facts": ["F38"]
+        },
+        {
+          "ask": "In New South Wales, who is responsible for the inspection before a slab is poured?",
+          "right": "The principal certifier for that building work",
+          "wrong": [
+            "The owner, once the concrete truck arrives",
+            "A structural engineer, instead of the certifier",
+            "The concreter, after the slab has hardened"
+          ],
+          "why": "In New South Wales the principal certifier is responsible for the inspection before the pour.",
+          "facts": ["F44"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}
