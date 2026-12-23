@@ -1,0 +1,1122 @@
+{
+  "station": "house-wiring",
+  "wing": "building-a-house",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "The box on the wall",
+      "idea": "Electricity enters a house from the street across the point of supply into the meter box and switchboard, where licensed electricians legally manage fixed wiring and earthing.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"]
+    },
+    {
+      "n": 2,
+      "title": "Why the lights stay on when the kettle trips",
+      "idea": "A switchboard splits power into separate circuits for lights, power points and high-demand appliances so one trip does not black out the house, while live cables run hidden inside walls.",
+      "facts": ["F9", "F10", "F11", "F12", "F13", "F14", "F15", "F16"]
+    },
+    {
+      "n": 3,
+      "title": "Three holes in the wall",
+      "idea": "Household sockets rely on active, neutral and earth conductors under Australia's Multiple Earthed Neutral system, plugs and double-insulated appliances use built-in safety features, and tingles from taps warn of a life-threatening neutral fault.",
+      "facts": ["F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25"]
+    },
+    {
+      "n": 4,
+      "title": "What trips and why",
+      "idea": "Fuses, circuit breakers, surge diverters and safety switches protect against different hazards, state safety switch laws have tightened over time, no safety switch stops every electric shock, and helping a shocked person means cutting power without touching them.",
+      "facts": ["F26", "F27", "F28", "F29", "F30", "F31", "F32", "F33", "F34", "F35"]
+    },
+    {
+      "n": 5,
+      "title": "Old wiring and new loads",
+      "idea": "Ageing rubber wiring, older asbestos switchboard panels and overloaded cords cause electrical fires, while solar panels, home batteries and EV chargers add new switchboard loads and live parts that stay energised even when mains power is off.",
+      "facts": ["F36", "F37", "F38", "F39", "F40", "F41", "F42", "F43", "F44"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Electricity enters an Australian house from the street network either through overhead service lines from a pole or through underground electric cables.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "Electricity comes into the home via overhead service lines or underground electric lines."
+        },
+        {
+          "title": "Targeted Underground Power Program: Frequently Asked Questions",
+          "publisher": "Energy Policy WA, Government of Western Australia",
+          "url": "https://www.wa.gov.au/organisation/energy-policy-wa/targeted-underground-power-program-frequently-asked-questions",
+          "words": "replacing the traditional overhead distribution poles and wires, which deliver electricity to existing homes, with underground infrastructure."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "The point of supply is the changeover point where the electricity distributor's network ends and the property's electrical installation begins; beyond that point, the consumer mains cable and any private lines or poles are the property owner's responsibility.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Private Aerial Lines",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/industry-guidance/electrical/installations-and-infrastructure/private-aerial-lines",
+          "words": "The point of supply is the changeover point from the electricity distribution network to the electrical installation, where the property owner becomes responsible"
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "they are not responsible for any infrastructure, cabling or power poles beyond the connection point."
+        },
+        {
+          "title": "Targeted Underground Power Program: Frequently Asked Questions",
+          "publisher": "Energy Policy WA, Government of Western Australia",
+          "url": "https://www.wa.gov.au/organisation/energy-policy-wa/targeted-underground-power-program-frequently-asked-questions",
+          "words": "connecting the point of supply (typically a green dome) and a customer's meter box. It is the property and responsibility of the property owner"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "Electricity entering the home passes through a meter, commonly mounted alongside the switchboard in the meter box, to measure how much electricity the property uses.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "Your electricity usage is measured at a meter box"
+        },
+        {
+          "title": "Electrical upgrades to support electrification",
+          "publisher": "Everyday Climate Choices, ACT Government",
+          "url": "https://www.climatechoices.act.gov.au/energy/energy-efficiency/electrical-upgrades-to-support-electrification",
+          "words": "An electrical meter is a device that measures the amount of electricity consumed by a property."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "The switchboard is the control panel for a home's electrical system, distributing electricity to household circuits and holding a labelled main switch that turns off all power and lighting circuits in the house.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical upgrades to support electrification",
+          "publisher": "Everyday Climate Choices, ACT Government",
+          "url": "https://www.climatechoices.act.gov.au/energy/energy-efficiency/electrical-upgrades-to-support-electrification",
+          "words": "Switchboards are the control panel for your home's electrical system. The switchboard is connected to the electricity grid and distributes electricity safely"
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "At your switchboard, there must be a switch labelled 'main switch' that will turn off all power and lighting circuits in your home."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Switching off the main switch at the meter box does not cut electricity supply coming from the street, so incoming overhead service lines and consumer mains stay live and can still cause electric shock; always avoid contacting incoming cables and call a licensed electrician or distributor if they are damaged.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical hazards when working in ceiling spaces",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/safety-alerts/safety-alerts/electrical-hazards-when-working-in-ceiling-spaces",
+          "words": "Switching OFF power at the meter box does not turn off electricity supply from the street to the meter box."
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "avoid contact with electrical cables as some may still be live, such as the service line or a solar power system cable"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "An Australian home's earthing system connects the switchboard to the ground via an outdoor earth electrode (commonly called an earth stake), and any conductive metal water service pipe is bonded to that earthing system.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "Your home will also have an 'earth stake' in the ground outside, with an earth wire attached."
+        },
+        {
+          "title": "Electrical Safety for Plumbers",
+          "publisher": "Consumer, Building and Occupational Services, Tasmanian Government",
+          "url": "https://buildingstandards.tas.gov.au/__data/assets/pdf_file/0006/910428/BST-Electrical-safety-for-plumbers.pdf",
+          "words": "a separate earth electrode has been required and where a conductive water service pipe exists, this is bonded to the earthing system."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Household electrical work is licensed work across Australia — governed by state laws such as Victoria's Electricity Safety Act 1998, Queensland's Electrical Safety Act 2002 and Western Australian licensing law — because do-it-yourself electrical work is illegal, can void insurance and risks fatal shock or fire.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical safety",
+          "publisher": "Residential Tenancies Authority, Queensland Government",
+          "url": "https://www.rta.qld.gov.au/during-a-tenancy/maintenance/electrical-safety",
+          "words": "Electrical work must only be performed by a licensed electrical contractor. Tenants and property owners should not attempt to repair electrical issues themselves."
+        },
+        {
+          "title": "Electrical incident notification",
+          "publisher": "Business Queensland, Queensland Government",
+          "url": "https://www.business.qld.gov.au/running-business/whs/electrical-safety/incident-notification",
+          "words": "Section 11 of the Electrical Safety Act 2002 (the ES Act)"
+        },
+        {
+          "title": "Certificates of Electrical Safety for the community",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/certificates-electrical-safety/certificates-electrical-safety-consumers",
+          "words": "All electrical workers must be licensed by Energy Safe to perform electrical work."
+        },
+        {
+          "title": "Electricity Safety Act 1998",
+          "publisher": "Victorian Legislation, Victorian Government",
+          "url": "https://www.legislation.vic.gov.au/in-force/acts/electricity-safety-act-1998",
+          "words": "Electricity Safety Act 1998 Act in force Act number 25/1998"
+        },
+        {
+          "title": "Having electrical work done",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/multi-step-guides/Electrical%20safety%20at%20home%20/having-electrical-work-done",
+          "words": "In Western Australia, the law requires that all electrical work is carried out by a person who holds the relevant electrical licence."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "After completing household electrical work, licensed electricians must give the customer an official compliance certificate confirming the work was tested and meets safety standards, such as a Certificate of Compliance Electrical Work (CCEW) in New South Wales or a Certificate of Electrical Safety in Victoria, Western Australia and the ACT.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical safety in the home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "Electricians are required to provide you with a uniquely numbered Certificate of Compliance Electrical Work (CCEW) to show that the work has been tested"
+        },
+        {
+          "title": "Basic Connections",
+          "publisher": "Essential Energy",
+          "url": "https://www.essentialenergy.com.au/connections/basic-connections",
+          "words": "Electrical Contractors must issue a CCEW for all works they complete. By law, you must receive a copy of the CCEW as the connecting customer."
+        },
+        {
+          "title": "Certificates of Electrical Safety for the community",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/certificates-electrical-safety/certificates-electrical-safety-consumers",
+          "words": "A Certificate of Electrical Safety (COES) – is a legal document issued by a Registered Electrical Contractor or licensed electrician"
+        },
+        {
+          "title": "Electrical upgrades to support electrification",
+          "publisher": "Everyday Climate Choices, ACT Government",
+          "url": "https://www.climatechoices.act.gov.au/energy/energy-efficiency/electrical-upgrades-to-support-electrification",
+          "words": "make sure that you are sent a Certificate of Electrical Safety following the completion of work."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Inside the switchboard, a home's electricity supply is split into separate circuits that individually power lighting, power points and fixed appliances such as hot water systems, ovens and air conditioners.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical hazards when working in ceiling spaces",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/safety-alerts/safety-alerts/electrical-hazards-when-working-in-ceiling-spaces",
+          "words": "Electrical wiring powering various circuits within the property itself such as lighting, power points, hot water systems, ovens and air conditioners"
+        },
+        {
+          "title": "Electrical upgrades to support electrification",
+          "publisher": "Everyday Climate Choices, ACT Government",
+          "url": "https://www.climatechoices.act.gov.au/energy/energy-efficiency/electrical-upgrades-to-support-electrification",
+          "words": "The switchboard is connected to the electricity grid and distributes electricity safely and efficiently throughout your home to various circuits and appliances."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Because lights and power points are supplied by separate circuits with their own switches and protection, an appliance drawing too much power or developing a fault trips only its circuit and leaves separate lighting circuits on.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical safety in the home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "Each circuit should have its own safety switch, for example, one safety switch for your lights and a separate one for your electrical appliances."
+        },
+        {
+          "title": "Induction cooktop buyers guide",
+          "publisher": "Department of Energy, Environment and Climate Action, Victorian Government",
+          "url": "https://www.energy.vic.gov.au/victorian-energy-upgrades/products/induction-cooktop-discounts/induction-cooktop-buyers-guide",
+          "words": "If the addition of an induction cooktops results in too much power being drawn, the circuit may trip."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Modern switchboard design splits lighting circuits across separate safety switches rather than putting every light and socket on one device, so a single tripped safety switch does not leave an entire house in darkness.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "RCD requirements after 1 January 2019",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/announcements/rcd-requirements-after-1-january-2019",
+          "words": "the lighting circuits (if 2 or more) are separated over the RCDs."
+        },
+        {
+          "title": "Electrical safety in the home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "Each circuit should have its own safety switch, for example, one safety switch for your lights and a separate one for your electrical appliances."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "High-demand fixed kitchen and water-heating appliances — such as hardwired induction cooktops, electric ovens and hot water systems — often require more current than a standard power-point circuit can supply and must be wired to a dedicated circuit back to the switchboard by a licensed electrician.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Induction cooktop buyers guide",
+          "publisher": "Department of Energy, Environment and Climate Action, Victorian Government",
+          "url": "https://www.energy.vic.gov.au/victorian-energy-upgrades/products/induction-cooktop-discounts/induction-cooktop-buyers-guide",
+          "words": "The induction cooktop will also likely need a new dedicated circuit back to the switchboard"
+        },
+        {
+          "title": "Rental properties minimum standards",
+          "publisher": "Consumer Affairs Victoria",
+          "url": "https://www.consumer.vic.gov.au/resources-and-tools/other-languages/english/rental-properties-minimum-standards",
+          "words": "other circuits (such as fixed cooking equipment, hot water units or air-conditioning circuits)."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Some fixed appliances such as electric hot water systems, pool pumps or underfloor heating are wired onto a separate controlled-load dedicated circuit with its own switch or meter so they can run during off-peak periods on a lower electricity rate.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Which type of energy tariff is right for you?",
+          "publisher": "Energy Made Easy, Australian Energy Regulator",
+          "url": "https://www.energymadeeasy.gov.au/article/electricity-tariffs",
+          "words": "For some appliances – like electric hot water systems, or slab or underfloor heating – you can be charged a controlled load tariff."
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "Sometimes a separate tariff will power pool pumps or hot water systems, and this will have a separate switch."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Most Australian homes have a single-phase connection (one active wire and one neutral wire), which is enough for most all-electric households, whereas a three-phase connection (three active wires and one neutral wire) is mainly needed for very large homes, large solar systems or fast home electric vehicle chargers.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical upgrades to support electrification",
+          "publisher": "Everyday Climate Choices, ACT Government",
+          "url": "https://www.climatechoices.act.gov.au/energy/energy-efficiency/electrical-upgrades-to-support-electrification",
+          "words": "A three-phase connection is where electricity is brought to the home via three active wires and one neutral wire."
+        },
+        {
+          "title": "Induction cooktop buyers guide",
+          "publisher": "Department of Energy, Environment and Climate Action, Victorian Government",
+          "url": "https://www.energy.vic.gov.au/victorian-energy-upgrades/products/induction-cooktop-discounts/induction-cooktop-buyers-guide",
+          "words": "A typical household single phase connection is adequate for most all-electric households."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Hidden electrical cables inside wall cavities pose a serious risk of electric shock or fire during home renovations and maintenance because live wiring is concealed behind wall linings, and drill bits, saws, nails or screws can pierce the cable's insulation.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Having electrical work done",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/multi-step-guides/Electrical%20safety%20at%20home%20/having-electrical-work-done",
+          "words": "Drill bits and driving nails or screws into walls can damage the insulation on a cable, which can result in electric shock or fire."
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "One of the greatest risks to home renovators is failing to identify where live electrical cables are located in wall cavities."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Before drilling, cutting holes or driving nails or screws into walls, identify where concealed cables are located and switch off the circuits near where you are working at the switchboard; if you accidentally hit a cable, leave the power switched off and call a licensed electrical contractor.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Having electrical work done",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/multi-step-guides/Electrical%20safety%20at%20home%20/having-electrical-work-done",
+          "words": "If you do drill into an electrical cable, leave the power switched off and contact a licensed electrical contractor."
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "Before you begin knocking down walls or drilling into them, turn off the circuits that are close to where you're working."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "In normal household operation, alternating electric current flows through the active (supply) conductor to appliances and lights and returns to the substation transformer through the neutral (return) conductor.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical Safety for Plumbers",
+          "publisher": "Consumer, Building and Occupational Services, Tasmanian Government",
+          "url": "https://buildingstandards.tas.gov.au/__data/assets/pdf_file/0006/910428/BST-Electrical-safety-for-plumbers.pdf",
+          "words": "The neutral conductor provides the return path back to the substation transformer."
+        },
+        {
+          "title": "RCDs on construction sites",
+          "publisher": "WorkSafe Tasmania",
+          "url": "https://worksafe.tas.gov.au/topics/Health-and-Safety/safety-by-industry/construction/rcds-on-construction-sites",
+          "words": "comparing the current flow in both the active (supply) and the neutral (return) conductors."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Most of Australia uses the Multiple Earthed Neutral (MEN) earthing system, in which the neutral wire is connected to earth at the supply substation, throughout the distribution network and at the main switchboard of each connected building.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical Safety for Plumbers",
+          "publisher": "Consumer, Building and Occupational Services, Tasmanian Government",
+          "url": "https://buildingstandards.tas.gov.au/__data/assets/pdf_file/0006/910428/BST-Electrical-safety-for-plumbers.pdf",
+          "words": "the neutral wire is connected to earth at the supply company's substation and throughout the distribution system and at every building, house etc."
+        },
+        {
+          "title": "EIS 004: Battery Installation – Neutral continuity and MEN Connection",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/industry-guidance/electrical/electrical-technical-information/eis-004-battery-installation-neutral-continuity-and-men-connection",
+          "words": "A low voltage electrical installation required to be earthed must have an earthed neutral connection or a multiple earthed neutral (MEN) connection"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Earthed household appliances such as toasters and irons connect any exposed metal parts to the home's earthing system via the plug's earth pin, while a fault that livened the earth contact can make an appliance's metal frame live.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "New Zealand Electrical Code of Practice for Repair and Maintenance of Domestic Electrical Appliances (NZECP 50:2004)",
+          "publisher": "WorkSafe New Zealand",
+          "url": "https://www.worksafe.govt.nz/dmsdocument/1574-new-zealand-electrical-code-of-practice-for-repair-and-maintenance-of-domestic-electrical-appliances-by-the-owner-of-the-appliance-nzecp-50-2004/",
+          "words": "These types of electrical appliances have a connection to earth, which means that any exposed metal of the appliance is connected to earth"
+        },
+        {
+          "title": "Electrical Safety for Plumbers",
+          "publisher": "Consumer, Building and Occupational Services, Tasmanian Government",
+          "url": "https://buildingstandards.tas.gov.au/__data/assets/pdf_file/0006/910428/BST-Electrical-safety-for-plumbers.pdf",
+          "words": "an earth contact on power points became live. If equipment is plugged into such an outlet, the frame of the equipment could become live."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "Australian appliance plugs must have insulation covering part of their live flat pins so that fingers or thin metal objects, such as metal blind slats, cannot touch energised metal if a plug is only partly pushed into a wall socket.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Say bon voyage to unsafe travel adaptors",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/announcements/say-bon-voyage-unsafe-travel-adaptors",
+          "words": "Insulation must cover at least half the pin to protect against contact with live parts if the plug is not fully pushed into the socket"
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "Do not buy equipment that does not have partial insulated pins or has holes in the end of the plug pin."
+        },
+        {
+          "title": "New Zealand Electrical Code of Practice for Repair and Maintenance of Domestic Electrical Appliances (NZECP 50:2004)",
+          "publisher": "WorkSafe New Zealand",
+          "url": "https://www.worksafe.govt.nz/dmsdocument/1574-new-zealand-electrical-code-of-practice-for-repair-and-maintenance-of-domestic-electrical-appliances-by-the-owner-of-the-appliance-nzecp-50-2004/",
+          "words": "the plug should preferably have a section of the pins insulated. This new safety feature prevents accidental contact with the pins when unplugging"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Electrical appliances, chargers and adaptors approved for use in Australia carry the Regulatory Compliance Mark (RCM) — a tick inside a triangle — indicating compliance with Australian safety standards; avoid unapproved online or overseas adaptors that lack the RCM or have uninsulated pins or holes in the pin ends.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical safety reminder for festive shoppers",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/announcements/electrical-safety-reminder-festive-shoppers",
+          "words": "Look for a regulatory compliance mark (a tick inside a triangle) to show the appliance is approved for use in Australia."
+        },
+        {
+          "title": "Safety Alert: Electrical Shock from a Faulty USB Wall Charger",
+          "publisher": "Curtin University",
+          "url": "https://www.curtin.edu.au/healthandsafety/wp-content/uploads/SafetyAlert-USB-Chargers-20260401.pdf",
+          "words": "Use chargers from the device manufacturer or well-known brands that carry the Regulatory Compliance Mark (a triangle with a tick inside it)."
+        },
+        {
+          "title": "Say bon voyage to unsafe travel adaptors",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/announcements/say-bon-voyage-unsafe-travel-adaptors",
+          "words": "Other models of dangerous travel adaptors have all-metal pins, with no insulation, or pins with holes."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Double-insulated (Class II) appliances and tools — such as USB wall chargers and many electric drills — have no earth connection and instead rely on built-in physical insulation barriers between live internal components and touchable surfaces.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Safety Alert: Electrical Shock from a Faulty USB Wall Charger",
+          "publisher": "Curtin University",
+          "url": "https://www.curtin.edu.au/healthandsafety/wp-content/uploads/SafetyAlert-USB-Chargers-20260401.pdf",
+          "words": "USB wall chargers are Class II(double –insulated) electrical appliances. They have no earth connection and rely on built in insulation to protect users"
+        },
+        {
+          "title": "New Zealand Electrical Code of Practice for Repair and Maintenance of Domestic Electrical Appliances (NZECP 50:2004)",
+          "publisher": "WorkSafe New Zealand",
+          "url": "https://www.worksafe.govt.nz/dmsdocument/1574-new-zealand-electrical-code-of-practice-for-repair-and-maintenance-of-domestic-electrical-appliances-by-the-owner-of-the-appliance-nzecp-50-2004/",
+          "words": "Double insulated electrical appliances (These types of electrical appliances are called Class II appliances)."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "If the outer casing of a double-insulated appliance cracks or separates, its built-in insulation barrier is lost and live internal parts can be exposed without necessarily triggering a safety switch (RCD), so visually check casings, cords and plugs before use and stop using any damaged item immediately.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Safety Alert: Electrical Shock from a Faulty USB Wall Charger",
+          "publisher": "Curtin University",
+          "url": "https://www.curtin.edu.au/healthandsafety/wp-content/uploads/SafetyAlert-USB-Chargers-20260401.pdf",
+          "words": "When the outer casing breaks apart or is compromised, that double insulation is lost. This can expose internal electrical components"
+        },
+        {
+          "title": "Residual current devices (RCD) (earth leakage circuit breakers - ELCB)",
+          "publisher": "Resources Safety & Health Queensland",
+          "url": "https://www.rshq.qld.gov.au/safety-and-health-alerts/mines/residual-current-devices-earth-leakage-circuit-breakers",
+          "words": "the primary barrier to prevent inadvertent contact with dangerous electrical conductors is the integrity of the insulation."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "A tingle or shock from a water tap, metal pipe, gas fitting or appliance warns of a dangerous fault that can become fatal: under Australia's MEN system, a degraded or broken neutral connection causes voltage to rise on the earthing system and bonded metalwork, and safety switches (RCDs) do not protect against this fault.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Commissioner's blog: Don't ignore shocks and tingles",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/announcements/commissioners-blog-dont-ignore-shocks-and-tingles",
+          "words": "a home's electricity system has a degraded or broken neutral connection, causing a voltage rise in the earthing system"
+        },
+        {
+          "title": "Electrical Safety for Plumbers",
+          "publisher": "Consumer, Building and Occupational Services, Tasmanian Government",
+          "url": "https://buildingstandards.tas.gov.au/__data/assets/pdf_file/0006/910428/BST-Electrical-safety-for-plumbers.pdf",
+          "words": "The main service neutral had become detached and all load current flowed through the MEN point and earthing system which included the water pipe."
+        },
+        {
+          "title": "Technical Note TN145: Residual Current Devices (RCDs)",
+          "publisher": "Department of Transport and Main Roads, Queensland Government",
+          "url": "https://www.tmr.qld.gov.au/~/media/busind/techstdpubs/Technical%20notes/ITS%20Electrical%20technology/TN145.pdf",
+          "words": "RCDs do not provide protection against voltages imported into the electrical installation earthing system through the supply system neutral conductor."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "If you feel an electric shock or tingle from a tap, metal fitting or appliance, stop touching taps, pipes, appliances, the meter box and the switchboard, warn others to stay away, do not try to turn off the main switch yourself because its enclosure may be live, and immediately call your electricity distributor's fault line.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Shocks and tingles",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-home/shocks-and-tingles",
+          "words": "It's important not to touch your meter box, switchboard, appliances or metal fixtures such as taps until the property has been made safe."
+        },
+        {
+          "title": "Commissioner's blog: Don't ignore shocks and tingles",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/announcements/commissioners-blog-dont-ignore-shocks-and-tingles",
+          "words": "don't attempt to turn off the power yourself as the main electrical switch is likely to be inside a metal enclosure."
+        },
+        {
+          "title": "Power outages and energy safety",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/what-do-power-outage",
+          "words": "If you experience tingles or shocks from an electrical appliance or water taps, call your electricity company immediately."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Older switchboards may still have semi-enclosed ceramic rewireable fuses whose fuse wire melts during an overload or short circuit, while modern switchboards use resettable circuit breakers; neither fuses nor circuit breakers protect people from electric shock.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Re-wiring fuses",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-home/re-wiring-fuses",
+          "words": "These fuses are ceramic plug-in units on the switchboard. They have a length of fuse wire connected between two screws"
+        },
+        {
+          "title": "New Zealand Electrical Code of Practice for Repair and Maintenance of Domestic Electrical Appliances (NZECP 50:2004)",
+          "publisher": "WorkSafe New Zealand",
+          "url": "https://www.worksafe.govt.nz/dmsdocument/1574-new-zealand-electrical-code-of-practice-for-repair-and-maintenance-of-domestic-electrical-appliances-by-the-owner-of-the-appliance-nzecp-50-2004/",
+          "words": "Circuit-breakers are different to residual current devices in that they will not protect you from receiving an electric shock."
+        },
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "Surge diverters and circuit breakers do not act as safety switches for personal protection against electric shock."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Surge diverters fitted at a switchboard protect property and connected equipment from voltage surges such as lightning strikes, but they do not act as safety switches for personal protection against electric shock.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "Surge diverters protect the property from voltage surges such as those resulting from a lightning strike."
+        },
+        {
+          "title": "Re-wiring fuses",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-home/re-wiring-fuses",
+          "words": "Circuit breakers and surge protectors protect appliances not people."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Switchboard safety switches are fitted either as standalone residual current circuit breakers (RCCBs) paired with separate overcurrent circuit breakers, or as combination RCBOs that combine earth-leakage and overcurrent protection in one device.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Technical Note TN145: Residual Current Devices (RCDs)",
+          "publisher": "Department of Transport and Main Roads, Queensland Government",
+          "url": "https://www.tmr.qld.gov.au/~/media/busind/techstdpubs/Technical%20notes/ITS%20Electrical%20technology/TN145.pdf",
+          "words": "RCBOs – RCDs with integral overcurrent protection, generally in the form of a miniature circuit breaker"
+        },
+        {
+          "title": "Rental properties minimum standards",
+          "publisher": "Consumer Affairs Victoria",
+          "url": "https://www.consumer.vic.gov.au/resources-and-tools/other-languages/english/rental-properties-minimum-standards",
+          "words": "residual current operated circuit-breakers without integral overcurrent protection (RCCBs), or a residual current operated circuit-breaker with integral overcurrent protection (RCBOs)."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "A safety switch (RCD) does not prevent all electric shocks: it only protects circuits wired through it, can still allow a painful shock at 30 mA before tripping, is a mechanical device that can fail, and does not protect against touching active and neutral conductors together, circuit overloads, or voltages imported through a faulty supply neutral.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "They may not protect all wiring and electrical appliances and will not prevent all electric shocks."
+        },
+        {
+          "title": "Technical Note TN145: Residual Current Devices (RCDs)",
+          "publisher": "Department of Transport and Main Roads, Queensland Government",
+          "url": "https://www.tmr.qld.gov.au/~/media/busind/techstdpubs/Technical%20notes/ITS%20Electrical%20technology/TN145.pdf",
+          "words": "RCDs do not and cannot protect against electric shock but, given the right circumstances, can protect against electrocution."
+        },
+        {
+          "title": "RCDs on construction sites",
+          "publisher": "WorkSafe Tasmania",
+          "url": "https://worksafe.tas.gov.au/topics/Health-and-Safety/safety-by-industry/construction/rcds-on-construction-sites",
+          "words": "RCDs will not trigger off electricity supply if a person contacts both active and neutral conductors while handling faulty plugs or electrical equipment"
+        },
+        {
+          "title": "Residual current devices (RCD) (earth leakage circuit breakers - ELCB)",
+          "publisher": "Resources Safety & Health Queensland",
+          "url": "https://www.rshq.qld.gov.au/safety-and-health-alerts/mines/residual-current-devices-earth-leakage-circuit-breakers",
+          "words": "However, the passage of 30mA through a person, even for only 30 milliseconds, may be painful."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Householders should test switchboard safety switches regularly — recommended every three months in Queensland — by pressing only the switch's built-in 'T' or 'Test' button, which should cut power immediately; if a safety switch fails to trip or keeps tripping, leave it off and call a licensed electrician.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "Test your safety switches every three months to ensure they are working properly."
+        },
+        {
+          "title": "Electrical safety",
+          "publisher": "Residential Tenancies Authority, Queensland Government",
+          "url": "https://www.rta.qld.gov.au/during-a-tenancy/maintenance/electrical-safety",
+          "words": "The Electrical Safety Office (ESO) recommends that testing should be done every three months using the test button."
+        },
+        {
+          "title": "Electrical safety in the home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "Press the 'T' or 'Test' buttons on each safety switch. The power will be cut and switch to the 'off' position."
+        },
+        {
+          "title": "Power outages and energy safety",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/what-do-power-outage",
+          "words": "If the RCD fails the testing, turn it off and get it replaced by a licensed electrician."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "From 1 January 2019, Standards Australia's AS/NZS 3000:2018 Wiring Rules made RCD safety-switch protection mandatory on all final sub-circuits in newly built residential properties, whereas existing homes built earlier follow state-specific rules.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "RCD requirements after 1 January 2019",
+          "publisher": "Building and Energy, Government of Western Australia",
+          "url": "https://www.wa.gov.au/government/announcements/rcd-requirements-after-1-january-2019",
+          "words": "The new 2018 edition of AS/NZS 3000:2018, Wiring Rules requires all circuits in residential premises to be RCD protected"
+        },
+        {
+          "title": "Exemptions from the Wiring Rules no longer allowed",
+          "publisher": "NT WorkSafe, Northern Territory Government",
+          "url": "https://worksafe.nt.gov.au/forms-and-resources/bulletins/exemptions-from-the-wiring-rules-or-electricity-reform-act-2000-and-regulations",
+          "words": "Standards Australia AS/NZS 3000:2018 Wiring Rules has been applied on a mandatory basis from 1 January 2019."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Safety switch rules for existing rental homes vary by state: in Victoria, the Residential Tenancies Regulations 2021 required rental properties to have modern switchboards with circuit breakers and safety switches from 29 March 2023, while in Queensland all power-point circuits in rental homes must have a safety switch attached.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Rental properties minimum standards",
+          "publisher": "Consumer Affairs Victoria",
+          "url": "https://www.consumer.vic.gov.au/resources-and-tools/other-languages/english/rental-properties-minimum-standards",
+          "words": "The electrical safety rental minimum standard commenced on 29 March 2023. Rental properties must have modern switchboards, with circuit breakers and electrical safety switches installed."
+        },
+        {
+          "title": "Ensuring power is off until inspection FAQ",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/industry-guidance/electrical/frequently-asked-questions/ensuring-power-until-inspection",
+          "words": "under the Residential Tenancies Regulations 2021, mandating that all rental property switchboards are fitted with safety switches after 29 March 2023."
+        },
+        {
+          "title": "Electrical safety",
+          "publisher": "Residential Tenancies Authority, Queensland Government",
+          "url": "https://www.rta.qld.gov.au/during-a-tenancy/maintenance/electrical-safety",
+          "words": "All power point circuits in rental properties must have a safety switch attached."
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "domestic rental properties such as homes or flats, have required safety switches to be fitted to the power points."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "From 1 May 2023, installing older Type AC safety switches in new work or as replacements was banned across Australia under AS/NZS 3000:2018, because Type AC devices only detect pure alternating-current faults and may fail to trip when modern electronics, solar inverters or EV chargers introduce pulsating direct-current leakage.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Residual Current Device (RCD) compliance",
+          "publisher": "Building Commission NSW, NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/compliance-and-regulation/electricians/electrical-standards-rules-and-notes/residual-current-device-compliance",
+          "words": "Following updates to AS/NZS 3000:2018, the installation of Type AC RCDs is no longer permitted in Australia (as of 1 May 2023)."
+        },
+        {
+          "title": "Residual current device (RCD) requirements for alternative supplies",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/industry-guidance/electrical/electrical-technical-information/battery-energy-storage-systems",
+          "words": "From 1 May 2023: Type AC RCDs must not be installed in Australia. This includes like for like replacement."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "An electric shock occurs when live electricity passes through body tissues; even if someone appears unharmed or feels fine afterwards, an electric shock can have serious delayed effects on heart rhythm, so anyone who receives a shock must seek medical assessment as soon as possible.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric shock",
+          "publisher": "Better Health Channel, Victorian Department of Health",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/electric-shock",
+          "words": "If any part of your body meets live electricity an electric current flows through the tissues, which causes an electric shock."
+        },
+        {
+          "title": "Shocks and tingles",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-home/shocks-and-tingles",
+          "words": "Even if you feel ok, an electric shock can have serious delayed effects."
+        },
+        {
+          "title": "Safety Alert: Electrical Shock from a Faulty USB Wall Charger",
+          "publisher": "Curtin University",
+          "url": "https://www.curtin.edu.au/healthandsafety/wp-content/uploads/SafetyAlert-USB-Chargers-20260401.pdf",
+          "words": "Anyone who thinks they may have received an electric shock must see a doctor for a heart check (ECG) as soon as possible."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Never touch a person who is receiving an electric shock because live current can shock you too; call 000 immediately, turn off or disconnect the power supply if safe, or separate the person using a dry non-conductive item such as a wooden broomstick (never metal), and once safe follow DRSABCD and start CPR if they are not breathing.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric shock",
+          "publisher": "Better Health Channel, Victorian Department of Health",
+          "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/electric-shock",
+          "words": "Try to switch off or disconnect the power supply. Do not touch the person until you are sure power is turned off."
+        },
+        {
+          "title": "Electrical incident notification",
+          "publisher": "Business Queensland, Queensland Government",
+          "url": "https://www.business.qld.gov.au/running-business/whs/electrical-safety/incident-notification",
+          "words": "try to separate the person from the power source using a non-conductive item (e.g. a wooden broomstick). Do not use metal items."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Many older Australian houses were wired with rubber-coated cables that deteriorate and crumble over time and cannot cope safely with modern electrical loads; degraded wiring can cause fatal shock or house fires, so older home wiring should be checked by a licensed electrician rather than touched.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical safety in the home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "In older homes most of the electrical wiring used had a rubber protective coating for the wires, over time it deteriorates and crumbles away"
+        },
+        {
+          "title": "Household wiring",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/household-wiring",
+          "words": "Many of these fires are caused by old wiring that has degraded or is unable to cope with the demands of modern electrical equipment."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Older Australian meter boxes and switchboards often contain dark brown or black bituminous backing panels made with asbestos; drilling, cutting or sanding these panels can release hazardous asbestos fibres, so leave suspected asbestos panels undisturbed and have a licensed assessor or electrician manage any switchboard upgrade.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical fuse/meter board backing",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency, Australian Government",
+          "url": "https://products.asbestossafety.gov.au/electrical/electrical-fuse-meter-board-backing/",
+          "words": "Older electrical switchboard mounting panels and meter panels manufactured from an asbestos/resin or asbestos/coal tar pitch composite."
+        },
+        {
+          "title": "Bituminous electrical backing board and asbestos",
+          "publisher": "NSW Environment Protection Authority, NSW Government",
+          "url": "https://www.asbestos.nsw.gov.au/bituminous-electrical-backing-board-and-asbestos",
+          "words": "Electrical backing boards are usually dark brown or black with a stiff and rough fibrous or wood-like surface. They may smell like tar."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Electrical house fires are commonly triggered by overloaded circuits, faulty or misused appliances, overcharging batteries, and power cords or extension leads that build up heat when left coiled or run underneath rugs and furniture.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical Hazards",
+          "publisher": "South Australian Metropolitan Fire Service",
+          "url": "https://mfs.sa.gov.au/community-safety/safety-and-education/fact-sheets/electrical-hazards",
+          "words": "Overloaded electrical circuits, faulty equipment and misuse of electrical equipment are common causes of fires in homes."
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "fully unwinding the lead before use to avoid it overheating"
+        },
+        {
+          "title": "Preventing a fire in the home",
+          "publisher": "Department of Fire and Emergency Services, Government of Western Australia",
+          "url": "https://www.dfes.wa.gov.au/hazard-information/fire-in-the-home/preventing",
+          "words": "Overcharging batteries can lead to overheating causing a fire to start."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "If an electrical fire starts, evacuate immediately via the nearest exit, crawl low under smoke, go to your safe meeting place and call 000; turn off the power only if it is safe to do so, and never use water on an electrical fire — only an ABE or BE dry powder or carbon dioxide fire extinguisher is suitable.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Preventing a fire in the home",
+          "publisher": "Department of Fire and Emergency Services, Government of Western Australia",
+          "url": "https://www.dfes.wa.gov.au/hazard-information/fire-in-the-home/preventing",
+          "words": "Do not use water to put it out. Turn off the power if it is safe to do so. Call 000."
+        },
+        {
+          "title": "Electrical Hazards",
+          "publisher": "South Australian Metropolitan Fire Service",
+          "url": "https://mfs.sa.gov.au/community-safety/safety-and-education/fact-sheets/electrical-hazards",
+          "words": "Never use water to extinguish an electrical fire. Use a dry powder extinguisher with an 'ABE' or 'BE' rating or a carbon dioxide fire extinguisher."
+        },
+        {
+          "title": "Welcome to Sydney & UNSW",
+          "publisher": "University of New South Wales",
+          "url": "https://conference.unsw.edu.au/en/welcome-to-sydney-and-unsw",
+          "words": "For police, fire, or ambulance or life-threatening emergencies dial: 000"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Connecting rooftop solar or a home battery adds alternative power sources to a house: under Australian Standard AS/NZS 4777.1:2024, switchboards with solar PV or battery systems must carry mandatory warning signage, and licensed electricians must verify earthing, neutral continuity and RCD compatibility.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "3.2 Safely isolating PV and battery systems",
+          "publisher": "Department of Energy, Environment and Climate Action, Victorian Government",
+          "url": "https://www.energy.vic.gov.au/victorian-energy-upgrades/installers/insulation-requirements-for-industry/veu-ceiling-insulation-technical-guidance-series/3.2-safely-isolating-pv-and-battery-systems",
+          "words": "Australian Standards (specifically AS 4777.1:2024) require electrical switchboards to have signage installed if a solar PV or battery system is connected to the installation."
+        },
+        {
+          "title": "EIS 004: Battery Installation – Neutral continuity and MEN Connection",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/industry-guidance/electrical/electrical-technical-information/eis-004-battery-installation-neutral-continuity-and-men-connection",
+          "words": "AS/NZS 4777.1:2024 Grid connection of energy systems via inverters, Part 1: Installation requirements."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Turning off the main switchboard or isolating a solar inverter does not make a rooftop solar system safe, because solar panels keep generating electricity whenever light hits them, leaving the panels and the cabling from the panels to the inverter live and able to cause electric shock or fire.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "3.2 Safely isolating PV and battery systems",
+          "publisher": "Department of Energy, Environment and Climate Action, Victorian Government",
+          "url": "https://www.energy.vic.gov.au/victorian-energy-upgrades/installers/insulation-requirements-for-industry/veu-ceiling-insulation-technical-guidance-series/3.2-safely-isolating-pv-and-battery-systems",
+          "words": "Isolating the main switchboard does not make a residential solar PV system fully safe."
+        },
+        {
+          "title": "Electrical hazards when working in ceiling spaces",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/safety-alerts/safety-alerts/electrical-hazards-when-working-in-ceiling-spaces",
+          "words": "the electrical wiring that connects the solar panels to the inverter will still be live."
+        },
+        {
+          "title": "Electrical safety in the home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "as they are powered by a source of light, they can continue to generate even if the mains power has been disconnected."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Home battery energy storage systems also remain live with hazardous stored electrical energy even when the mains supply is off, and faults, short circuits, overheating or physical damage can cause severe electric shock, arc flash, fire, explosion or hazardous chemical leaks.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Battery energy storage systems",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-home/battery-energy-storage-systems",
+          "words": "Battery cells have the potential to deliver a severe electrical shock when interconnected as battery banks, reaching hazardous voltage levels."
+        },
+        {
+          "title": "Power outages and energy safety",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/what-do-power-outage",
+          "words": "Do not switch on a solar battery if it has been damaged in any way. Call a licensed electrician to check your battery system."
+        },
+        {
+          "title": "Preventing a fire in the home",
+          "publisher": "Department of Fire and Emergency Services, Government of Western Australia",
+          "url": "https://www.dfes.wa.gov.au/hazard-information/fire-in-the-home/preventing",
+          "words": "Overcharging batteries can lead to overheating causing a fire to start."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "Treat all solar panels, home batteries and their cables as live at all times: never touch or attempt to shut down wet, damaged or exposed solar or battery equipment, keep clear of damaged components, and call a licensed electrician or installer to inspect and make the system safe.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical safety in the home",
+          "publisher": "NSW Government",
+          "url": "https://www.nsw.gov.au/housing-and-construction/safety-home/electrical-safety/electrical-safety-home",
+          "words": "Do not turn off a solar PV system if any of the components are covered in water"
+        },
+        {
+          "title": "Electricity in the home",
+          "publisher": "Electrical Safety Office, Queensland Government",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2022-07/electricity-in-the-home.pdf",
+          "words": "Do not attempt to turn off a solar PV system if any of the components of the system are wet or damaged"
+        },
+        {
+          "title": "Power outages and energy safety",
+          "publisher": "Energy Safe Victoria",
+          "url": "https://www.energysafe.vic.gov.au/community-safety/what-do-power-outage",
+          "words": "You should treat a battery system as live until it has been inspected."
+        },
+        {
+          "title": "3.2 Safely isolating PV and battery systems",
+          "publisher": "Department of Energy, Environment and Climate Action, Victorian Government",
+          "url": "https://www.energy.vic.gov.au/victorian-energy-upgrades/installers/insulation-requirements-for-industry/veu-ceiling-insulation-technical-guidance-series/3.2-safely-isolating-pv-and-battery-systems",
+          "words": "It is prudent to treat any cable as live, even after performing isolation of electrical sources."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "Charging an electric vehicle from a standard household wall socket is slow and places sustained demand on household wiring, so consult a licensed electrician to check your home's capacity; installing a dedicated 7 kW home EV charger requires a licensed electrician and may require a switchboard upgrade, while faster chargers above 7 kW typically require three-phase power.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Charging options for houses and strata buildings",
+          "publisher": "energy.gov.au, Australian Government",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/charging-options-houses-and-strata-buildings",
+          "words": "You will need a licensed electrician to install a dedicated EV charger. Installation may require you to upgrade your switchboard and supply connection."
+        },
+        {
+          "title": "Preparing for your new EV",
+          "publisher": "Department of Water and Environmental Regulation, Government of Western Australia",
+          "url": "https://www.wa.gov.au/service/environment/environment-information-services/preparing-your-new-ev",
+          "words": "Consult an electrician to ensure your household wiring can handle the additional load."
+        },
+        {
+          "title": "Electrical upgrades to support electrification",
+          "publisher": "Everyday Climate Choices, ACT Government",
+          "url": "https://www.climatechoices.act.gov.au/energy/energy-efficiency/electrical-upgrades-to-support-electrification",
+          "words": "frequently charge multiple cars simultaneously or to install fast EV chargers (typically above 7 kW)"
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Why Australian plugs have angled flat pins (30-degree angle) and why 15-amp plugs have a wider earth pin than 10-amp plugs: could not confirm the historical reason or exact 15-amp earth-pin dimension across two independent opened official Australian government, regulator or university sources.",
+    "That the earth pin on a three-pin Australian plug is longer so it makes contact first and breaks contact last: pin length was confirmed on WorkSafe New Zealand's NZECP 50:2004, but not on a second independent opened Australian source.",
+    "Specific state rollout years for Queensland's point-of-sale (2002) and rental (2006) safety switch mandates, Western Australia's two-RCD sale/rent rule under the Electricity Regulations 1947, and the 3 April 2005 compliance date for insulated plug pins: each specific date or state rule appeared on only one opened official state page rather than two independent sources.",
+    "State-specific licensing statutes and safety switch transition dates for South Australia, Tasmania, the ACT and the Northern Territory beyond the national AS/NZS 3000:2018 Wiring Rules: not verified across two independent opened sources per jurisdiction.",
+    "The AS/NZS 3000:2018 prohibition on replacing failed semi-enclosed rewireable fuses with new rewireable fuses instead of circuit breakers: confirmed on WA Building and Energy only, not on a second opened official source.",
+    "Single-source numerical figures left out to keep every number two-sourced: a small fire engulfing a room in 2 to 3 minutes (DFES WA only), battery arc-flash temperatures above 12,000 degrees Celsius (Electrical Safety Office Queensland only), the pre-1980s wording for checking old home wiring (Energy Safe Victoria only), and 1976 as the year separate earth electrodes replaced water-pipe earthing (Building Standards Tasmania only)."
+  ]
+}

@@ -1,0 +1,527 @@
+{
+  "id": "house-wiring",
+  "intro": "A meter box on the wall, lights that stay on when a kettle trips, three holes in a socket, and parts that stay live.",
+  "theory": [
+    "physics-3",
+    "chemistry-6"
+  ],
+  "live": false,
+  "lessons": [
+    {
+      "id": "house-wiring-1",
+      "title": "The box on the wall",
+      "steps": [
+        {
+          "heading": "Power arrives from the street",
+          "text": "The meter box on the wall is where street electricity meets the house. Power arrives through overhead lines from a pole, or through underground cables.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "heading": "The point of supply",
+          "text": "The point of supply is where the distributor's network ends and the house installation begins. Beyond that point, the consumer mains cable is the owner's responsibility.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "heading": "The switchboard splits the power",
+          "text": "The switchboard is the control panel for the house. It sends electricity to household circuits, and its labelled main switch turns off the power and lighting circuits.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "heading": "The street cables stay live",
+          "text": "Turning off the main switch does not cut the supply from the street. Incoming lines stay live and can still shock, so damaged incoming cables need a licensed electrician or the distributor.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "heading": "Earth connects the board to the ground",
+          "text": "Earth is the safety connection to the ground. The switchboard is linked to an outdoor earth stake, and metal water pipes are bonded to that earthing system.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "heading": "Household wiring is licensed work",
+          "text": "In Victoria, the Electricity Safety Act 1998 governs electrical safety. Do-it-yourself electrical work is illegal and can cause fatal shock or fire, so a licensed electrician does the work.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "How does electricity enter an Australian house?",
+          "right": "Overhead lines or underground cables",
+          "wrong": [
+            "Only through a battery inside the meter box",
+            "Only through the metal water pipe to earth",
+            "Only through the power points inside rooms"
+          ],
+          "why": "Electricity enters through overhead service lines or underground cables.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "ask": "What does the main switch on the switchboard do?",
+          "right": "It turns off the house circuits",
+          "wrong": [
+            "It cuts the street supply before the meter",
+            "It turns off only one power point circuit",
+            "It connects the house to the earth stake"
+          ],
+          "why": "The labelled main switch turns off all power and lighting circuits in the house.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "ask": "What stays live after the main switch is turned off?",
+          "right": "The incoming cables from the street",
+          "wrong": [
+            "Only the lights on a separate circuit",
+            "Only the earth stake outside the house",
+            "Nothing, because the street supply stops"
+          ],
+          "why": "Switching off the main switch does not cut the supply coming from the street.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "ask": "In Victoria, which law governs household electrical safety?",
+          "right": "Victoria's Electricity Safety Act 1998",
+          "wrong": [
+            "A national rule that replaces every state law",
+            "Queensland's Electrical Safety Act 2002 only",
+            "A plumbing rule for the water meter"
+          ],
+          "why": "Household electrical work in Victoria is governed by the Electricity Safety Act 1998.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house-wiring-2",
+      "title": "Why the lights stay on when the kettle trips",
+      "steps": [
+        {
+          "heading": "The kettle trips and the lights stay on",
+          "text": "If a kettle trips the power, the lights can stay on. A circuit is a separate path from the switchboard, and lights and power points use separate circuits.",
+          "facts": [
+            "F9",
+            "F10"
+          ]
+        },
+        {
+          "heading": "One trip need not darken the house",
+          "text": "Modern switchboards split lighting across separate safety switches. A safety switch cuts power when current leaks, and one trip does not leave the whole house dark.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "heading": "Big appliances need their own circuit",
+          "text": "An oven or hot water system often needs more current than a power-point circuit can supply. A licensed electrician wires it to a dedicated circuit back to the switchboard.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "heading": "Most homes use single-phase power",
+          "text": "Most Australian homes have single-phase power, with one active wire and one neutral wire. The active wire supplies the appliance, and the neutral wire carries the current back.",
+          "facts": [
+            "F14",
+            "F17"
+          ]
+        },
+        {
+          "heading": "Hidden cables can be pierced",
+          "text": "Cables hidden in walls can cause shock or fire if a drill, nail or screw pierces the insulation. The danger is that the wiring is live and out of sight.",
+          "facts": [
+            "F15"
+          ]
+        },
+        {
+          "heading": "Leave damaged cables switched off",
+          "text": "Before work near walls, the circuits nearby should be switched off at the switchboard. If a cable is hit, leave the power off and call a licensed electrical contractor.",
+          "facts": [
+            "F16"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why can the lights stay on when a kettle trips the power?",
+          "right": "Lights and power use separate circuits",
+          "wrong": [
+            "The kettle is wired to the lighting circuit",
+            "A trip turns off every circuit in the house",
+            "The lights run from the street after a trip"
+          ],
+          "why": "Lights and power points are supplied by separate circuits, so one trip need not darken the lights.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "ask": "Why does a hot water system often need its own circuit?",
+          "right": "It can need more current than a power point",
+          "wrong": [
+            "It must share the lighting circuit with the lamps",
+            "It runs only from a battery beside the tank",
+            "It uses the earth wire as its only supply"
+          ],
+          "why": "High-demand appliances often need more current than a standard power-point circuit.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "ask": "What does the active wire do?",
+          "right": "It carries current to the appliance",
+          "wrong": [
+            "It returns current to the substation",
+            "It connects the switchboard only to earth",
+            "It measures how much electricity is used"
+          ],
+          "why": "Current flows through the active conductor to appliances and lights.",
+          "facts": [
+            "F17"
+          ]
+        },
+        {
+          "ask": "What should happen if a hidden cable is hit?",
+          "right": "Leave the power off and call an electrician",
+          "wrong": [
+            "Turn the power back on and finish the hole",
+            "Tape the cable and keep drilling nearby",
+            "Touch the cable to see if it is still live now"
+          ],
+          "why": "If a cable is hit, leave the power off and call a licensed electrical contractor.",
+          "facts": [
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house-wiring-3",
+      "title": "Three holes in the wall",
+      "steps": [
+        {
+          "heading": "A plug has three pins",
+          "text": "A power point has three holes for a plug. The active pin supplies the appliance, the neutral pin returns the current, and the earth pin connects metal parts to earth.",
+          "facts": [
+            "F17",
+            "F19"
+          ]
+        },
+        {
+          "heading": "Pins are partly insulated",
+          "text": "Australian plugs have insulation on part of the live flat pins. That covering stops fingers or thin metal, such as blind slats, touching live metal if a plug is only partly in.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "heading": "The compliance mark on approved gear",
+          "text": "Approved appliances and chargers carry the Regulatory Compliance Mark, a tick inside a triangle. Adaptors without that mark, or with bare pins, should be avoided.",
+          "facts": [
+            "F21"
+          ]
+        },
+        {
+          "heading": "Double insulation instead of an earth pin",
+          "text": "A double-insulated appliance has no earth connection. It relies on built-in insulation between live parts and the surfaces you can touch.",
+          "facts": [
+            "F22"
+          ]
+        },
+        {
+          "heading": "A cracked case can expose live parts",
+          "text": "If a double-insulated case cracks, live parts can be exposed and a safety switch may not trip. Stop using a damaged appliance, cord or plug at once.",
+          "facts": [
+            "F23"
+          ]
+        },
+        {
+          "heading": "A tingle from a tap is a danger sign",
+          "text": "A tingle from a tap can become fatal, because a broken neutral can make earthed metal live. Stop touching taps and appliances, keep others away, and call the distributor's fault line.",
+          "facts": [
+            "F24",
+            "F25"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does the earth pin connect?",
+          "right": "Exposed metal parts to the home's earthing",
+          "wrong": [
+            "The appliance only to the active supply",
+            "The neutral wire only to the power meter",
+            "The plug only to the safety switch test button"
+          ],
+          "why": "The earth pin connects exposed metal parts to the home's earthing system.",
+          "facts": [
+            "F19"
+          ]
+        },
+        {
+          "ask": "Why are live plug pins partly insulated?",
+          "right": "So a part-inserted plug cannot be touched live",
+          "wrong": [
+            "So the plug can work without a power point",
+            "So the earth pin can carry the supply current",
+            "So a cracked appliance case still counts as insulated"
+          ],
+          "why": "Insulation on the pins stops fingers touching live metal if the plug is only partly in.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "ask": "How does a double-insulated appliance protect you?",
+          "right": "Insulation separates live parts from the case",
+          "wrong": [
+            "An earth pin connects its metal case to earth",
+            "A safety switch is built into the plug itself",
+            "The case is left open so heat can escape"
+          ],
+          "why": "Double-insulated appliances rely on built-in insulation, not an earth connection.",
+          "facts": [
+            "F22"
+          ]
+        },
+        {
+          "ask": "What should you do if a tap gives you a tingle?",
+          "right": "Stop touching taps and call the fault line",
+          "wrong": [
+            "Keep using the tap if the tingle is slight",
+            "Turn off the main switch even if the box may be live",
+            "Touch the meter box to check the earth stake"
+          ],
+          "why": "Stop touching taps and appliances, and call the electricity distributor's fault line.",
+          "facts": [
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house-wiring-4",
+      "title": "What trips and why",
+      "steps": [
+        {
+          "heading": "A breaker trips instead of melting",
+          "text": "A circuit breaker is a switch that trips when a circuit is overloaded. Older boards used fuse wire that melts. Neither fuses nor breakers protect people from electric shock.",
+          "facts": [
+            "F26"
+          ]
+        },
+        {
+          "heading": "A safety switch does not stop every shock",
+          "text": "A safety switch, also called an RCD, cuts power when current leaks to earth. It does not prevent every shock, and it does not protect a circuit that is not wired through it.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "heading": "New homes since 2019 need safety switches",
+          "text": "From 1 January 2019, Australian wiring rules made safety switches mandatory on final circuits in newly built homes. Existing homes follow state rules.",
+          "facts": [
+            "F31"
+          ]
+        },
+        {
+          "heading": "A shock can harm the heart later",
+          "text": "An electric shock can disturb the heart rhythm even if the person feels fine afterwards. Anyone who receives a shock needs medical assessment as soon as possible.",
+          "facts": [
+            "F34"
+          ]
+        },
+        {
+          "heading": "Never touch a person being shocked",
+          "text": "Never touch someone who is receiving a shock, because the current can shock you too. Call 000 at once. Turn the power off only if it is safe to do so.",
+          "facts": [
+            "F35"
+          ]
+        },
+        {
+          "heading": "Separate them only with a dry non-metal object",
+          "text": "If the power cannot be turned off safely, separate the person with a dry non-conductive item such as a wooden broomstick, never metal. If they are not breathing, start CPR.",
+          "facts": [
+            "F35"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Do circuit breakers protect people from electric shock?",
+          "right": "No. Breakers do not protect people from shock",
+          "wrong": [
+            "Yes. A breaker stops every kind of shock",
+            "Yes. A fuse trips before any current flows",
+            "No. Only an old fuse can protect a person"
+          ],
+          "why": "Neither fuses nor circuit breakers protect people from electric shock.",
+          "facts": [
+            "F26"
+          ]
+        },
+        {
+          "ask": "Does a safety switch prevent every electric shock?",
+          "right": "No. It protects only circuits wired through it",
+          "wrong": [
+            "Yes. It stops every shock in the house",
+            "Yes. It also protects against a faulty neutral",
+            "No. It protects only the street cables"
+          ],
+          "why": "A safety switch does not prevent all shocks and protects only circuits wired through it.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "ask": "From 1 January 2019, where were safety switches made mandatory?",
+          "right": "On final circuits in newly built homes",
+          "wrong": [
+            "On every existing home built before 2019",
+            "Only on the street cables outside the meter",
+            "Only on homes that still use fuse wire"
+          ],
+          "why": "From 1 January 2019, safety switches became mandatory on final circuits in new homes.",
+          "facts": [
+            "F31"
+          ]
+        },
+        {
+          "ask": "What must you never do if someone is being shocked?",
+          "right": "Touch the person while current is flowing",
+          "wrong": [
+            "Pull the person away with your bare hands",
+            "Wait to see if the person can step away",
+            "Hold the person until the current stops"
+          ],
+          "why": "Never touch a person who is receiving a shock, because the current can shock you too.",
+          "facts": [
+            "F35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house-wiring-5",
+      "title": "Old wiring and new loads",
+      "steps": [
+        {
+          "heading": "Old rubber wiring can crumble",
+          "text": "Older houses may still have rubber-coated cables. Those cables can crumble and cannot safely carry modern loads, so a licensed electrician should check them.",
+          "facts": [
+            "F36"
+          ]
+        },
+        {
+          "heading": "An old switchboard may contain asbestos",
+          "text": "Older meter boxes can have dark backing panels made with asbestos. Drilling or sanding those panels can release fibres, so leave suspect panels undisturbed.",
+          "facts": [
+            "F37"
+          ]
+        },
+        {
+          "heading": "Overloaded cords can start a fire",
+          "text": "Electrical fires often start with overloaded circuits, faulty appliances, or cords left coiled or run under rugs. Those cords can build up heat.",
+          "facts": [
+            "F38"
+          ]
+        },
+        {
+          "heading": "Get out and call 000",
+          "text": "If an electrical fire starts, leave by the nearest exit, crawl low under smoke, and call 000. Never use water on an electrical fire.",
+          "facts": [
+            "F39"
+          ]
+        },
+        {
+          "heading": "Solar panels stay live in the light",
+          "text": "Turning off the main switch does not make rooftop solar safe. Panels keep generating whenever light hits them, so the panels and their cables stay live.",
+          "facts": [
+            "F41"
+          ]
+        },
+        {
+          "heading": "Treat solar and batteries as live",
+          "text": "Home batteries stay live even when mains power is off, and damage can cause shock or fire. Keep clear of damaged solar or battery parts and call a licensed electrician.",
+          "facts": [
+            "F42",
+            "F43"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why should old rubber wiring be checked?",
+          "right": "Old rubber cable can crumble",
+          "wrong": [
+            "It is safer than new cable in every house",
+            "It never causes shock once it has aged",
+            "It only matters if the lights still work"
+          ],
+          "why": "Rubber-coated cables can deteriorate and cannot cope safely with modern loads.",
+          "facts": [
+            "F36"
+          ]
+        },
+        {
+          "ask": "What should you do with a suspect asbestos switchboard panel?",
+          "right": "Leave it undisturbed",
+          "wrong": [
+            "Sand it smooth before the board is upgraded",
+            "Drill it to see whether fibres come out",
+            "Wash it down so the dark surface is clean"
+          ],
+          "why": "Leave suspected asbestos panels undisturbed and have a licensed person manage any upgrade.",
+          "facts": [
+            "F37"
+          ]
+        },
+        {
+          "ask": "What must you never use on an electrical fire?",
+          "right": "Water, which can conduct electricity",
+          "wrong": [
+            "A bucket of water thrown on the flames",
+            "A wet cloth pressed onto the burning cord",
+            "A garden hose aimed at the switchboard"
+          ],
+          "why": "Never use water on an electrical fire.",
+          "facts": [
+            "F39"
+          ]
+        },
+        {
+          "ask": "Are solar panels safe after the main switch is turned off?",
+          "right": "No. They stay live whenever light hits them",
+          "wrong": [
+            "Yes. The panels stop as soon as the switch is off",
+            "Yes. Only the battery stays live in daylight",
+            "No. They are live only after dark"
+          ],
+          "why": "Solar panels keep generating whenever light hits them, even if the main switch is off.",
+          "facts": [
+            "F41"
+          ]
+        }
+      ]
+    }
+  ],
+  "more": []
+}
