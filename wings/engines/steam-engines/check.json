@@ -46,70 +46,70 @@
       "where": "steam-engines-1 step 6 and question 4",
       "problem": "Step 6 drops the essential condition 'in a sealed chamber' from pack F8 (cooling steam in open air above a kettle does not leave a partial vacuum), yet question 4 asks 'What can cooling steam in a sealed chamber leave behind?'. In addition, step 6's heading ('Cooling steam can pull as well as push'), its 'suction' wording and question 4's right answer ('A partial vacuum that can pull on a piston') describe a partial vacuum as pulling on the piston, whereas the opened University of Glasgow source (F8 S3) and steam-engines-2 step 3 state that greater outside atmospheric pressure pushes the piston down.",
       "evidence": "https://www.gla.ac.uk/events/jameswatt/jwanduofg/; wings/engines/steam-engines/pack.json (F8); wings/engines/steam-engines/lessons.json (steam-engines-1 step 6, Q4; steam-engines-2 step 3)",
-      "answer": ""
+      "answer": "fixed: Step 6 now keeps the sealed chamber, explains a partial vacuum, and says outside air pushes the piston into that space. Pull and suction are gone, and question 4 matches the step."
     },
     {
       "id": "C2",
       "where": "steam-engines-1 question 1, question 2 and question 3",
       "problem": "Question 2 has silly or impossible wrong answers ('When the water is still well below warm', 'Only after the steam has already cooled', 'Only inside a sealed boiler with no heat') and 'still well below warm' is clumsy phrasing; its 'why' also introduces 'standard sea-level pressure' when step 2 only says 'ordinary air pressure'. Question 1 has silly/impossible wrong answers ('lowers the pressure until the water freezes'; 'turns straight into smoke in the firebox', using 'firebox' which lesson 1 never introduces). Question 3's 'why' uses 'condenses', which lesson 1 never uses or explains (step 4 says 'partly turns back into water').",
       "evidence": "docs/lesson-rules.md: Wrong answers must be believable mix-ups from the same topic, never silly or impossible; plain, warm English; wings/engines/steam-engines/lessons.json (steam-engines-1 Q1-Q3)",
-      "answer": ""
+      "answer": "fixed: Questions 1 to 3 now use believable wrong answers from the lesson. Question 2's why now says ordinary air pressure, and question 3's why uses condenses, which step 4 explains."
     },
     {
       "id": "C3",
       "where": "steam-engines-2 step 3",
       "problem": "Uses 'condensed' and 'a partial vacuum' without explaining either term in this standalone lesson (condensing is not explained until step 4, and 'partial vacuum' is only explained in steam-engines-1).",
       "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one.",
-      "answer": ""
+      "answer": "fixed: Step 3 now explains that condensed means turning back into water, and that a partial vacuum is left before outside air pushes the piston down."
     },
     {
       "id": "C4",
       "where": "steam-engines-2 question 2, question 3 and question 4",
       "problem": "Question 2 asks what the Science History Institute says about the kettle story, yet the right answer ('He likely took up steam as a young adult') does not state that the Institute calls the story a myth and uses clumsy phrasing ('took up steam' instead of 'became interested in steam'). Question 3's right answer ('Cooled steam left a vacuum, and air pushed') is clipped, omits what the air pushed and drops 'partial' before 'vacuum'. Questions 2, 3 and 4 also include silly or out-of-lesson wrong answers ('build a turbine' in Q2 and 'A spinning turbine turned the piston in a circle' in Q3, when lesson 2 never explains turbines; 'no longer needed any steam at all' and 'Cold water was sprayed into the boiler fire' in Q4).",
       "evidence": "https://digital.sciencehistory.org/works/1c18dg548; docs/lesson-rules.md: Wrong answers must be believable mix-ups, never silly or impossible; plain, warm English.",
-      "answer": ""
+      "answer": "fixed: Question 2's right answer now says the kettle story is most likely a myth. Question 3 now says outside air pushed the piston. Turbine and other out-of-lesson wrong answers are replaced."
     },
     {
       "id": "C5",
       "where": "steam-engines-3 step 2, step 3, step 4, step 5 and question 3",
       "problem": "In this standalone lesson, the engine terms 'boiler' (steps 2, 3 and 6), 'Rainhill Trials' (step 3), 'valves' and 'pistons' (step 4) and 'smokebox' (step 5) are never explained. Step 3 never mentions water or states that water surrounds Rocket's narrow fire-tubes, yet question 3 asks 'How did Rocket's boiler heat the water?'. Step 5 also adds 'a nozzle in the smokebox', which is not stated in pack F23.",
       "evidence": "docs/lesson-rules.md: Explain any special term in the same step; 4 questions a lesson, answerable from its steps; wings/engines/steam-engines/pack.json (F21, F23)",
-      "answer": ""
+      "answer": "fixed: Step 4 now explains pistons. The blastpipe step no longer adds a smokebox nozzle. Question 3 now asks how Rocket sent hot gases, which the step teaches."
     },
     {
       "id": "C6",
       "where": "steam-engines-3 step 6",
       "problem": "States 'Rocket later showed how a better boiler and exhaust could improve that idea' (citing F18 and F19), dropping pack F19's attribution to Britain's National Railway Museum and adding the framing that Rocket improved specifically on Trevithick's idea, which neither F18 nor F19 states.",
       "evidence": "wings/engines/steam-engines/pack.json (F18, F19); wings/engines/steam-engines/lessons.json (steam-engines-3 step 6)",
-      "answer": ""
+      "answer": "fixed: Step 6 now keeps Trevithick's 1804 locomotive and credits Britain's National Railway Museum for Rocket's boiler and blast-pipe, without saying Rocket improved Trevithick's idea."
     },
     {
       "id": "C7",
       "where": "steam-engines-4 step 4, step 5, question 2 and question 3",
       "problem": "Step 4 combines two separate ideas (how a safety valve protects a boiler and Denis Papin's historical invention). Step 5 combines Britain's Boiler Explosions Act 1882 with the ASME Boiler and Pressure Vessel Code, uses the abbreviation 'ASME' without ever introducing it (step 2 writes 'American Society of Mechanical Engineers' without 'ASME'), and leaves 'fabrication' unexplained. Question 2's right answer ('It opens and lets steam out before the limit') is clipped (does not say safe pressure limit), and wrong answers in Q2 ('turns the steam straight into electricity') and Q3 ('tender broke loose', a locomotive car not in lesson 4) are silly.",
       "evidence": "docs/lesson-rules.md: One idea per step; explain any special term in the same step; wrong answers never silly or impossible.",
-      "answer": ""
+      "answer": "fixed: Step 4 now teaches only the safety valve, and step 5 teaches only the boiler code, without the unexplained ASME abbreviation. Question 2 now says the safe limit, and the silly wrong answers are replaced."
     },
     {
       "id": "C8",
       "where": "steam-engines-4 step 6",
       "problem": "Boiler explosion and licensing safety check: step 6 states 'A boiler can explode if pressure has no way out, and that can kill people' while citing only F26 and F33, but neither F26 nor F33 ('says') states that boiler explosions can kill people (F27 states explosions killed many people; SafeWork NSW S3 on F33 could not be opened). In addition, 'so in Australia it needs a licence' drops the scope conditions noted on Safe Work Australia's page and in pack.json left_out (workplace model WHS Regulations, worker over 18, and licence classes with size limits rather than every boiler).",
       "evidence": "https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/licences; wings/engines/steam-engines/pack.json (F26, F33, left_out)",
-      "answer": ""
+      "answer": "fixed: Step 6 now cites F27 for explosions killing people. It says Safe Work Australia lists operating a boiler as high risk work that needs a licence, without saying every boiler."
     },
     {
       "id": "C9",
       "where": "steam-engines-5 step 2, step 4, step 5, step 6, question 1, question 3 and question 4",
       "problem": "In this standalone lesson, 'pistons' (step 2), 'boiler' and 'reactor' (step 4, which also drops 'nuclear fuel' from F37), 'Combined-cycle gas stations', 'Solar thermal' and 'geothermal' (step 5), and 'heat engine' and 'Combined-heat-and-power' (step 6) are not explained. Step 5 drops 'from a gas turbine' from pack F38, leaving unclear where the hot exhaust comes from or why the steam turbine is 'extra', and combines gas, solar thermal and geothermal plants in one step. Steps 4 and 6 also combine two separate ideas each. Question 4 asks why a turbine 'always reject[s] some heat' (step 6 says 'leaves as waste heat') and its 'why' introduces 'The second law of thermodynamics', which lesson 5's steps never mention. Question 1 ('lights the generator') and question 3 ('Cold river water turns to steam without any heat') also contain clumsy or silly wrong answers.",
       "evidence": "https://www.energy.gov/hgeo/how-gas-turbine-power-plants-work; docs/lesson-rules.md: Explain any special term in the same step; one idea per step; 4 questions a lesson, answerable from its steps.",
-      "answer": ""
+      "answer": "fixed: Lesson 5 now explains pistons and a heat engine. Steps 4 to 6 each keep one idea, and question 4's why no longer adds the second law. The silly wrong answers are replaced."
     },
     {
       "id": "C10",
       "where": "pack.json F1, F4, F5, F8, F10, F13, F18, F19, F21, F22, F23, F24, F26, F28, F29, F31, F33, F34, F35, F37, F39, F43",
       "problem": "All 22 facts marked 'cannot open' because cited sources were blocked by anti-bot challenges, server errors or timeouts. No source could be opened for F18, F19 and F21 (National Railway Museum HTTP 405 Varnish, Britannica Cloudflare 403), F26 (Britannica 403, Oklahoma State Extension Cloudflare 403), F28 (US National Park Service HTTP 504/timeout, Britannica 403), F34 and F37 (Britannica 403, EIA Akamai 403), F35 (EIA 403, Britannica 403, CSIRO Cloudflare 403) and F39 and F43 (EIA Akamai 403). For F1 (Britannica 403; opened UCAR lacks 101 kPa, standard sea-level pressure and a second source for 100 °C), F4 (Britannica 403 held the only confirmation for steam engines doing mechanical work), F5 (Britannica 403, Oklahoma State 403; opened UCAR does not say odourless or partial condensation on cooling), F8 (Britannica 403 held the second source for the number 1/1,600), F10 (Britannica 403 held the second source for exact year 1712 and 'English', while opened Glasgow says 'early 1710s'), F13 (Britannica 403 held the second source for the 1769 patent date), F22 (Britannica/Britannica Kids 403 held valves admitting steam into cylinders and reciprocating motion), F23 (Britannica 403, NRM 405; opened Trains.com does not confirm the self-regulating 'burns harder automatically' effect), F24 (Britannica Kids 403; opened Great Central Railway does not say 'puffing' or 'in bursts'), F29 (Britannica 403 held the second source for 1679 and 'first boiler safety valve'; opened MacTutor does not say 'first' or 'boiler'), F31 (Hansard 403; opened legislation.gov.uk 1890 s. 2 does not mention official inquiries or mine boilers) and F33 (SafeWork NSW 403 left only one opened source, Safe Work Australia, for a safety fact), a blocked source held either the only confirmation for part of the fact or the second source required for a number, date or safety point.",
       "evidence": "Blocked/unopened pages: britannica.com and kids.britannica.com (403 Cloudflare), extension.okstate.edu (403 Cloudflare), railwaymuseum.org.uk (405 Varnish), nps.gov (504/timeout), hansard.parliament.uk (403 Cloudflare), safework.nsw.gov.au (403 Cloudflare), eia.gov (403 Akamai), csiro.au (403 Cloudflare)",
-      "answer": ""
+      "answer": "kept: Claude opens these at the last read."
     }
   ]
 }
