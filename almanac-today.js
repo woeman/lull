@@ -87,6 +87,7 @@
   }
   const LENSES = [['spectrum', 'Spectrum'], ['prism', 'Prism'], ['ethos', 'Ethos'], ['signal', 'Signal'], ['macro', 'Macro'], ['geopol', 'Geopol'], ['game', 'Game'], ['behav', 'Behav']];
   const lensName = id => (LENSES.find(l => l[0] === String(id || '').toLowerCase()) || [, id])[1];
+  const WHO = { Smith: 'Adam Smith', Marx: 'Karl Marx', Keynes: 'John Maynard Keynes', Hayek: 'Friedrich Hayek', Friedman: 'Milton Friedman', North: 'Douglass North', Buchanan: 'James Buchanan' };
   const words = v => Array.isArray(v) ? v.join(' ') : (v || '');
 
   // Pictures are engravings kept beside the day's file. A story without one simply starts with its words.
@@ -94,7 +95,7 @@
   const plate = (a, lead) => { if (!a?.file) return null; const img = h('img', { src: artSrc(a.file), alt: a.alt || '', width: a.width || 1080, height: a.height || 608, loading: lead ? null : 'lazy', decoding: 'async' }), fig = h('figure', { class: 'plate' }, img); img.addEventListener('error', () => fig.remove()); return fig; };
   function lensNote(s) {
     const sp = s.spotlight; if (!sp?.text) return null;
-    return h('aside', { class: 'news-lens' }, h('span', { class: 'obs-kicker', text: 'The lens that matters' }), h('h4', { text: [lensName(sp.lens), sp.position].filter(Boolean).join(': ') }), h('p', { text: words(sp.text) }), sp.fits ? h('p', { class: 'small', text: sp.fits }) : null);
+    return h('aside', { class: 'news-lens' }, h('span', { class: 'obs-kicker', text: 'The lens that matters' + (sp.position ? ': ' + lensName(sp.lens) : '') }), h('h4', { text: WHO[sp.position] || sp.position || lensName(sp.lens) }), h('p', { text: words(sp.text) }), sp.fits ? h('p', { class: 'small', text: sp.fits }) : null);
   }
   function storyFoot(s) {
     const foot = h('div', { class: 'card-foot' });
