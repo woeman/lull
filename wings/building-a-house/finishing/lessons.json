@@ -1,0 +1,419 @@
+{
+  "id": "finishing",
+  "intro": "A wall with no visible joins, a bathroom that must not leak, paint, floors underfoot, and the keys at handover.",
+  "theory": ["chemistry-4", "physics-2", "physics-3"],
+  "live": false,
+  "lessons": [
+    {
+      "id": "finishing-1",
+      "title": "The smooth white wall",
+      "steps": [
+        {
+          "heading": "A wall with no visible joins",
+          "text": "A finished wall can look like one smooth sheet. Plasterboard is gypsum plaster cast between paper facings, and the joins are hidden so the wall looks seamless.",
+          "facts": ["F1", "F3"]
+        },
+        {
+          "heading": "Recessed edges hold the tape",
+          "text": "Many plasterboard sheets have recessed side edges. The recess lets tape and jointing compound sit flush with the surrounding board.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "A cornice covers the ceiling corner",
+          "text": "A cornice is a shaped moulding along the join of wall and ceiling. It bridges that corner, and its mitred joints are filled and smoothed.",
+          "facts": ["F4"]
+        },
+        {
+          "heading": "Wet-area board still needs waterproofing",
+          "text": "Water-resistant plasterboard is used in bathrooms. Behind shower tiles it still needs a waterproof membrane, a layer that stops water, rather than the board alone.",
+          "facts": ["F5"]
+        },
+        {
+          "heading": "A sagging ceiling can fail",
+          "text": "A plasterboard ceiling can sag or drop at the cornice. Water, poor installation or extra loads in the roof space can make the ceiling unstable.",
+          "facts": ["F6"]
+        },
+        {
+          "heading": "A ladder fall can kill",
+          "text": "Ladder falls cause more deaths and serious injuries at home than any other product. The danger rises if the ladder is unstable, so stay off the top steps and do not reach sideways.",
+          "facts": ["F7", "F8"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why do plasterboard joins disappear on a finished wall?",
+          "right": "The joins are finished flush",
+          "wrong": [
+            "The sheets are cast as one piece with no joins",
+            "Paint alone hides every join without any tape",
+            "The cornice covers every join across the wall"
+          ],
+          "why": "Joins are taped, filled and sanded flush into a seamless surface.",
+          "facts": ["F3"]
+        },
+        {
+          "ask": "What is a cornice?",
+          "right": "A moulding along the wall and ceiling join",
+          "wrong": [
+            "A recessed edge along the side of a sheet",
+            "A waterproof layer behind bathroom tiles",
+            "A paper facing on the back of plasterboard"
+          ],
+          "why": "A cornice is a shaped moulding along the wall-and-ceiling junction.",
+          "facts": ["F4"]
+        },
+        {
+          "ask": "Is water-resistant plasterboard enough behind shower tiles?",
+          "right": "No. The tiled area still needs waterproofing",
+          "wrong": [
+            "Yes. The board alone stops water in a shower",
+            "Yes. Tiles make a membrane unnecessary",
+            "No. Plasterboard cannot be used in a bathroom"
+          ],
+          "why": "Behind tiles in a shower, the board still needs a waterproofing system.",
+          "facts": ["F5"]
+        },
+        {
+          "ask": "What should you avoid on a ladder?",
+          "right": "Using the top steps or reaching out",
+          "wrong": [
+            "Standing on the top step to reach higher",
+            "Leaning sideways to reach past the rails",
+            "Climbing while the ladder sits on soft ground"
+          ],
+          "why": "Stay off the top steps and do not reach sideways while on a ladder.",
+          "facts": ["F8"]
+        }
+      ]
+    },
+    {
+      "id": "finishing-2",
+      "title": "The bathroom that must not leak",
+      "steps": [
+        {
+          "heading": "Tiles alone do not stop water",
+          "text": "A tiled bathroom can still leak into the rooms beside it. Grout, the filler between tiles, is not waterproof, so a membrane under the tiles is essential.",
+          "facts": ["F9"]
+        },
+        {
+          "heading": "The floor must fall to a waste",
+          "text": "A shower floor needs a floor waste and a slope so water drains away. Under the National Construction Code 2022, that fall has a set minimum and maximum.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "Waterstops block moisture at the doorway",
+          "text": "A waterstop is a strip of waterproof material at a shower edge or doorway. It is bonded to the membrane so moisture cannot track into dry rooms.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "Waterproofing rules differ by state",
+          "text": "In New South Wales in 2026, residential waterproofing above a set value needs a contractor licence. In Victoria in 2026, waterproofing is not yet a separately licensed trade.",
+          "facts": ["F13", "F14"]
+        },
+        {
+          "heading": "Older wet areas may hide asbestos",
+          "text": "Homes built or renovated before 1990 may have asbestos sheet in bathroom walls. Cutting or drilling it releases fibres that cause fatal lung disease, so leave intact sheet undisturbed.",
+          "facts": ["F15"]
+        },
+        {
+          "heading": "Cutting tiles can release silica dust",
+          "text": "Dry cutting tiles releases silica dust that can scar the lungs. From 1 September 2024, national rules require controls such as wet cutting and dust extraction.",
+          "facts": ["F16"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why is grout not enough to waterproof a bathroom?",
+          "right": "Cement grout is not waterproof",
+          "wrong": [
+            "Grout seals every tile joint completely",
+            "Tiles never let any water reach the grout",
+            "A membrane is needed only behind paint"
+          ],
+          "why": "Cement-based grout is not waterproof, so a membrane beneath the tiles is essential.",
+          "facts": ["F9"]
+        },
+        {
+          "ask": "Why does a shower floor need a fall?",
+          "right": "So water drains to the floor waste",
+          "wrong": [
+            "So water can pond beside the doorway",
+            "So the grout can dry without a membrane",
+            "So the tiles can sit level with the hall"
+          ],
+          "why": "A sloped shower floor lets water drain away instead of ponding.",
+          "facts": ["F11"]
+        },
+        {
+          "ask": "In Victoria in 2026, is waterproofing a separately licensed trade?",
+          "right": "No. It is not yet a separately licensed trade",
+          "wrong": [
+            "Yes. Victoria licenses waterproofing on its own",
+            "Yes. Every state licenses it in the same way",
+            "No. No building work in Victoria needs registration"
+          ],
+          "why": "In Victoria in 2026, waterproofing is not yet a separately licensed trade.",
+          "facts": ["F14"]
+        },
+        {
+          "ask": "What should happen to intact asbestos sheet in an older bathroom?",
+          "right": "Leave it undisturbed unless a licensed removalist is used",
+          "wrong": [
+            "Drill it to check whether fibres come out",
+            "Sand it so new tiles can sit flat",
+            "Cut it out yourself before any tiling"
+          ],
+          "why": "Leave intact asbestos sheeting undisturbed, and hire a licensed removalist if work is needed.",
+          "facts": ["F15"]
+        }
+      ]
+    },
+    {
+      "id": "finishing-3",
+      "title": "Paint",
+      "steps": [
+        {
+          "heading": "A painted wall has colour held in a film",
+          "text": "A painted wall looks even because pigment, the colour particles, is held on the surface. A binder is the liquid that dries into a film and holds that pigment.",
+          "facts": ["F18"]
+        },
+        {
+          "heading": "A primer helps the topcoat stick",
+          "text": "A primer is a first coat used before the finish coats. It evens out a porous surface so the topcoat bonds evenly and does not peel.",
+          "facts": ["F20"]
+        },
+        {
+          "heading": "Sheen changes how paint looks and wears",
+          "text": "Sheen is how much light a dried paint reflects. Glossier paint is tougher and easier to clean, while matt paint hides flaws but marks more easily.",
+          "facts": ["F22"]
+        },
+        {
+          "heading": "Old paint may contain lead",
+          "text": "Homes built before 1970 often contain lead paint. Disturbing it creates toxic dust, and young children and pregnant women face the greatest risk.",
+          "facts": ["F23"]
+        },
+        {
+          "heading": "Paint fumes can build up in a closed room",
+          "text": "Solvent fumes cannot escape easily in a closed room and can cause dizziness or worse. Open doors and windows, and do not rely on a dust mask to stop the vapours.",
+          "facts": ["F25"]
+        },
+        {
+          "heading": "Oily rags can catch fire by themselves",
+          "text": "Rags soaked in linseed oil or oil paint can heat up and catch fire without a flame. Immerse them in water or spread them flat to dry, and carry them in a sealed metal container.",
+          "facts": ["F26"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does the binder in paint do?",
+          "right": "It dries and holds the pigment",
+          "wrong": [
+            "It gives the paint its colour on its own",
+            "It keeps the paint liquid after it dries",
+            "It replaces the need for any primer"
+          ],
+          "why": "The binder dries into a solid film that holds the pigment on the surface.",
+          "facts": ["F18"]
+        },
+        {
+          "ask": "Why is a primer used before finish coats?",
+          "right": "It helps the topcoat bond evenly",
+          "wrong": [
+            "It makes a glossy paint look completely matt",
+            "It adds lead to paint made after 1970",
+            "It stops solvent fumes from leaving the tin"
+          ],
+          "why": "A primer evens the surface so topcoats bond evenly and do not peel.",
+          "facts": ["F20"]
+        },
+        {
+          "ask": "Why is disturbing old lead paint dangerous?",
+          "right": "It creates toxic dust that can be breathed in",
+          "wrong": [
+            "It only matters on paint made after 1970",
+            "It releases silica dust from the plasterboard",
+            "It is safe if the room has one open window"
+          ],
+          "why": "Disturbing lead paint creates toxic dust that can be breathed in or swallowed.",
+          "facts": ["F23"]
+        },
+        {
+          "ask": "What can oily paint rags do if they are bunched up?",
+          "right": "They can heat up and catch fire by themselves",
+          "wrong": [
+            "They stay cool if no flame is nearby",
+            "They dry safely when piled in a corner",
+            "They cannot burn once the paint has soaked in"
+          ],
+          "why": "Oily rags can self-heat and catch fire when bunched or piled.",
+          "facts": ["F26"]
+        }
+      ]
+    },
+    {
+      "id": "finishing-4",
+      "title": "Underfoot",
+      "steps": [
+        {
+          "heading": "Bare feet feel a tiled floor as cold",
+          "text": "A tiled floor can feel colder than carpet in the same room. Tile pulls heat from bare skin faster than carpet or wood, even when the room temperature is the same.",
+          "facts": ["F31"]
+        },
+        {
+          "heading": "Hard floors pass on more impact sound",
+          "text": "Tiles, vinyl and polished timber are easier to clean than old carpet. Those hard finishes also pass impact sound more freely than carpet does.",
+          "facts": ["F27"]
+        },
+        {
+          "heading": "Timber floors move with humidity",
+          "text": "Timber boards shrink in dry weather and swell in humid weather. A fitted timber floor needs a gap at the walls so the boards can expand without buckling.",
+          "facts": ["F29", "F30"]
+        },
+        {
+          "heading": "Not every vinyl floor suits a wet area",
+          "text": "Sealed sheet vinyl can be used as wet-area flooring under the National Construction Code. Individual vinyl planks and tiles are not accepted in the same way.",
+          "facts": ["F28"]
+        },
+        {
+          "heading": "New floors can give off fumes",
+          "text": "New flooring and adhesives can give off fumes that irritate the eyes and throat. Ventilate a resurfaced room until those odours fade.",
+          "facts": ["F33"]
+        },
+        {
+          "heading": "Older vinyl may hide asbestos",
+          "text": "Homes built or renovated before 1990 may have asbestos in vinyl tiles or old floor adhesive. Tearing them up can release fibres, so leave intact floors undisturbed.",
+          "facts": ["F34"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why can a tiled floor feel colder than carpet?",
+          "right": "Tile pulls heat from bare skin faster",
+          "wrong": [
+            "Tile is always colder than the room air",
+            "Carpet pulls heat away faster than tile",
+            "The room is colder only beside the tiles"
+          ],
+          "why": "Tile conducts heat away from bare skin faster than carpet.",
+          "facts": ["F31"]
+        },
+        {
+          "ask": "Why does a timber floor need a gap at the walls?",
+          "right": "The boards expand in humid weather",
+          "wrong": [
+            "The boards shrink and need room to dry only",
+            "The gap lets asbestos fibres escape safely",
+            "The gap replaces the need for ventilation"
+          ],
+          "why": "Timber expands across the board width in humid weather.",
+          "facts": ["F29", "F30"]
+        },
+        {
+          "ask": "Which vinyl is accepted as wet-area flooring?",
+          "right": "Sealed water-resistant sheet vinyl",
+          "wrong": [
+            "Individual vinyl planks with open joints",
+            "Loose vinyl tiles laid without sealing",
+            "Any vinyl, including unsealed planks"
+          ],
+          "why": "Sealed sheet vinyl is accepted as wet-area flooring, but individual planks and tiles are not.",
+          "facts": ["F28"]
+        },
+        {
+          "ask": "What should happen to an intact older vinyl floor that may contain asbestos?",
+          "right": "Leave it undisturbed unless a licensed removalist is used",
+          "wrong": [
+            "Tear it up so the adhesive can be checked",
+            "Sand the surface before a new floor goes down",
+            "Wet the floor and pull it up in small pieces"
+          ],
+          "why": "Leave intact floors undisturbed, and engage a licensed removalist if removal is needed.",
+          "facts": ["F34"]
+        }
+      ]
+    },
+    {
+      "id": "finishing-5",
+      "title": "Handing over the keys",
+      "steps": [
+        {
+          "heading": "Trim covers the raw edges",
+          "text": "A finished doorway has a neat frame around the opening. An architrave is the trim around a door or window, and it hides the gap where finishes meet.",
+          "facts": ["F35"]
+        },
+        {
+          "heading": "Many internal doors are hollow",
+          "text": "Most internal doors are hollow-core. They have thin timber faces over a paper honeycomb, and the exposed edges should be sealed against moisture.",
+          "facts": ["F36"]
+        },
+        {
+          "heading": "Handover follows practical completion",
+          "text": "Practical completion means the contracted work is finished. At the inspection, defects, which are faults or unfinished items, are written on a defects list.",
+          "facts": ["F37"]
+        },
+        {
+          "heading": "Queensland uses a final inspection certificate",
+          "text": "In Queensland in 2026, a Form 21 Final Inspection Certificate says a completed detached house complies with its building approval.",
+          "facts": ["F38"]
+        },
+        {
+          "heading": "Paint is judged from a normal distance",
+          "text": "In Queensland and Western Australia, painted surfaces are viewed from 1.5 metres or more in diffused light. Builders need not fix damage caused by the homeowner.",
+          "facts": ["F40"]
+        },
+        {
+          "heading": "Defect rules differ after handover",
+          "text": "In Queensland in 2025, a contractor must repair non-structural defects noticed within 12 months of completion. Western Australia sets a different complaint period.",
+          "facts": ["F41", "F42"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is an architrave?",
+          "right": "Trim that frames a door or window opening",
+          "wrong": [
+            "A board that runs only along the ceiling",
+            "The honeycomb core inside a hollow door",
+            "The certificate issued at final inspection"
+          ],
+          "why": "Architraves frame openings such as doorways and hide the gaps where finishes meet.",
+          "facts": ["F35"]
+        },
+        {
+          "ask": "What does practical completion mean?",
+          "right": "The contracted building work is finished",
+          "wrong": [
+            "The owner has lived in the house for a year",
+            "Every later complaint has already been fixed",
+            "The paint has been viewed from the street"
+          ],
+          "why": "Practical completion is when the contracted work is finished.",
+          "facts": ["F37"]
+        },
+        {
+          "ask": "In Queensland in 2025, how long can a non-structural defect be raised after completion?",
+          "right": "Within 12 months of completion",
+          "wrong": [
+            "Only on the day of practical completion",
+            "For 6 years, as in Western Australia",
+            "For as long as the owner stays in the house"
+          ],
+          "why": "In Queensland in 2025, non-structural defects can be raised within 12 months of completion.",
+          "facts": ["F41"]
+        },
+        {
+          "ask": "Do Queensland and Western Australia use the same defect period after handover?",
+          "right": "No. The periods are different",
+          "wrong": [
+            "Yes. Both states use the Queensland period",
+            "Yes. Both states end claims at handover",
+            "No. Only Queensland has any later duty"
+          ],
+          "why": "Western Australia sets a different complaint period from Queensland.",
+          "facts": ["F41", "F42"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}

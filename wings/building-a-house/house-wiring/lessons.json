@@ -367,7 +367,7 @@
       "check": [
         {
           "ask": "Do circuit breakers protect people from electric shock?",
-          "right": "No. Breakers do not protect people from shock",
+          "right": "No. Breakers do not stop a shock",
           "wrong": [
             "Yes. A breaker stops every kind of shock",
             "Yes. A fuse trips before any current flows",
