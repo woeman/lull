@@ -25,10 +25,10 @@ The day is written in stages, and each finished stage is saved before the next G
 
 1. One call chooses the stories. One call writes the short part of every story still missing: title, summary, why, picture, source and link. Each story gets at most 6,000 characters of source text and at most 12 fitting pictures. If a draft fails a check, only the failed stories are rewritten. A fact check follows, and each claim names its topic. A claim blocks only that story, which then gets one rewrite and a second check. The day file is saved even if the long reads and lenses are still missing.
 2. The long read is written for each story, lead first, and the file is saved after each one.
-3. The eight lenses are written in one call per story, and the file is saved after each one. If that reply fails a check or the fact check, the same story is asked once more. A later run drops saved lenses that state a news detail the source does not report, then writes them again.
+3. The eight lenses are written four at a time, so two calls a story, and the file is saved after each story. Lens writing and the lens fact check use `GEMINI_IMAGE_KEY` when that paid key is present, and the free key when it is missing. Each position is 60 to 90 words. Each lens keeps a summary and adds `misses`. If a reply fails a check, only the failed lenses are rewritten. At most 30 paid lens calls a day, counted in `data/daily/lens-calls.json` before each call. When that limit is reached, the run saves what passed and stops.
 4. After the stories are saved, one picture is drawn for each story that is not sad, and one three-panel comic is drawn when a light story remains. If drawing fails, the page keeps the saved engraving.
 
-A story with no long read or no lenses is still valid. Home shows the short story and leaves out the full-story button and the lenses button until those parts exist.
+A story with no long read or no lenses is still valid. Home shows the short story and leaves out the full-story button. If a story has no lenses, Home shows nothing in their place.
 
 `complete` is true only when every saved story has its short part, its long read and all eight lenses. `missing` lists what is still absent, such as `tech.long` or `insurance.lenses`. A later run fills only the missing parts. It does not stop just because today's file exists, and it does not rewrite a finished part. If Google's free limit is reached, the run saves what passed and finishes without an error.
 
@@ -37,7 +37,7 @@ Each story has:
 - `id`: markets, politics, tech or insurance
 - `topic`, `title` (under 70 characters), `summary` (one sentence), `why` (one sentence, 25 words or fewer)
 - `spotlight`: `{lens, position, text, fits}`, once the lenses exist. `text` is 35 words or fewer. Two stories may share a lens.
-- `frameworks`: all eight lenses, once that stage has passed. A story may be saved before then.
+- `frameworks`: all eight lenses, once that stage has passed. Each lens has `summary`, `misses` and `positions`. A story may be saved before then. Old files with shorter positions and no `misses` still open.
 - `art`: `{file, alt, width, height}`. Alt describes the drawing only.
 - `source`, `link`, `lead`
 - `long`, when the longer read passes: `{paragraphs, sources, words}`

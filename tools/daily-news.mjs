@@ -1,8 +1,10 @@
 // Daily news for LULL Home. Reads public feeds, opens the chosen articles, asks
 // Gemini for four short stories, and saves data/daily/YYYY-MM-DD.json (Sydney date).
 // Market numbers are saved separately by tools/daily-numbers.mjs.
-// Plain Node 20, no packages. The Gemini key is read from GEMINI_API_KEY and is
-// never printed, saved or committed.
+// Plain Node 20, no packages. The free Gemini key is read from GEMINI_API_KEY.
+// Lens writing and the lens fact check use GEMINI_IMAGE_KEY when that paid key
+// is present, and fall back to the free key when it is missing. Neither key is
+// printed, saved or committed.
 // A push that clears today's file also touches this maker so the workflow starts.
 import { mkdir, readFile, writeFile, unlink, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -12,6 +14,8 @@ import { refreshMarkets } from './daily-numbers.mjs';
 export const FLASH_MODEL = 'gemini-3.8-flash';
 export const FLASH_LITE_MODEL = 'gemini-3.5-flash-lite';
 export const MAX_CALLS = 40;
+export const MAX_PAID_LENS_CALLS = 30;
+export const LENS_MAX_OUTPUT_TOKENS = 8192;
 export const QUICK_READ_LIMIT = 350;
 
 export const TOPICS = [
@@ -259,7 +263,7 @@ function storyBlob(story) {
   for (const lens of FRAMEWORKS) {
     const fw = story.frameworks?.[lens.id];
     if (!fw) continue;
-    bits.push(fw.summary);
+    bits.push(fw.summary, fw.misses);
     for (const p of lens.positions) bits.push(readingText(fw.positions?.[p.key]));
   }
   return bits.filter(Boolean).join('\n');
@@ -329,6 +333,7 @@ function australianiseStory(story, sourceText) {
     const block = story.frameworks?.[lens.id];
     if (!block) continue;
     block.summary = fix(block.summary);
+    if (block.misses) block.misses = fix(block.misses);
     for (const p of lens.positions) {
       const text = fix(block.positions?.[p.key]);
       block.positions[p.key] = Array.isArray(block.positions?.[p.key]) ? [text] : text;
@@ -386,9 +391,15 @@ const mentionsName = (text, names) => {
 };
 
 function lensBlob(block, lens) {
-  const bits = [block?.summary];
+  const bits = [block?.summary, block?.misses];
   for (const p of lens.positions) bits.push(readingText(block?.positions?.[p.key]));
   return bits.filter(Boolean).join('\n');
+}
+
+const sentenceCount = text => String(text || '').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean).length;
+
+function lensHasFact(text, names, sourceText) {
+  return mentionsName(text, names) || [...numbersIn(text)].some(n => numbersIn(sourceText).has(n));
 }
 
 export function lensOf(name) {
@@ -495,12 +506,19 @@ export function checkStory(story, item, opts = {}) {
     if (!block) continue;
     const quiet = String(block.summary || '').trim() === LENS_QUIET;
     if (!quiet && (!isPlain(block.summary) || wordCount(block.summary) < 6)) errors.push(lens.name + ' needs a one-sentence summary');
+    if (opts.lenses && !quiet) {
+      const sentences = sentenceCount(block.summary);
+      if (sentences < 1 || sentences > 2) errors.push(lens.name + ' summary must be one or two sentences');
+      if (!isPlain(block.misses) || sentenceCount(block.misses) !== 1) errors.push(lens.name + ' needs one sentence on what this lens misses');
+    }
     for (const p of lens.positions) {
       const text = readingText(block.positions?.[p.key]);
       const n = wordCount(text);
       if (text === LENS_QUIET) continue;
       if (!isPlain(text)) errors.push(lens.name + ' / ' + p.key + ' needs plain text');
-      else if (n < 25 || n > 60) errors.push(lens.name + ' / ' + p.key + ' has ' + n + ' words and needs 25 to 60');
+      else if (opts.lenses && (n < 60 || n > 90)) errors.push(lens.name + ' / ' + p.key + ' has ' + n + ' words and needs 60 to 90');
+      else if (!opts.lenses && (n < 25 || n > 90)) errors.push(lens.name + ' / ' + p.key + ' has ' + n + ' words and needs 25 to 90');
+      if (opts.lenses && !lensHasFact(text, names, item?.text || '')) errors.push(lens.name + ' / ' + p.key + ' needs a specific fact from the story');
     }
     if (!quiet) {
       const seen = lensBlob(block, lens);
@@ -686,15 +704,15 @@ export function checkDay(day, opts = {}) {
 
 function positionSchema(lens) {
   const properties = {};
-  for (const p of lens.positions) properties[p.key] = { type: 'string', description: p.question + ' One paragraph of 40 to 50 words. Never fewer than 40 words.' };
+  for (const p of lens.positions) properties[p.key] = { type: 'string', description: p.question + ' One paragraph of 60 to 90 words. Never fewer than 60 words.' };
   return { type: 'object', properties, required: lens.positions.map(p => p.key) };
 }
 
 function lensSchema(lens, extra = {}) {
   return {
     type: 'object',
-    properties: { summary: { type: 'string' }, positions: positionSchema(lens), ...extra.properties },
-    required: ['summary', 'positions', ...(extra.required || [])]
+    properties: { summary: { type: 'string' }, misses: { type: 'string' }, positions: positionSchema(lens), ...extra.properties },
+    required: ['summary', 'misses', 'positions', ...(extra.required || [])]
   };
 }
 
@@ -774,7 +792,7 @@ function asDeskFrameworks(raw) {
     const block = raw?.[lens.id] || {};
     const positions = {};
     for (const p of lens.positions) positions[p.key] = [readingText(block.positions?.[p.key]).trim()];
-    out[lens.id] = { summary: String(block.summary || '').trim(), positions };
+    out[lens.id] = { summary: String(block.summary || '').trim(), misses: String(block.misses || '').trim(), positions };
     if (lens.id === 'prism') {
       out.prism.focus = block.focus;
       out.prism.takeaway = String(block.takeaway || '').trim();
@@ -812,10 +830,19 @@ function quotaDetails(raw) {
   return { perDay, perMinute, seconds };
 }
 
-export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_LITE_MODEL], log = console, retryDelayMs = 5000 }) {
+export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_LITE_MODEL], log = console, retryDelayMs = 5000, maxOutputTokens = 16384 }) {
   let calls = 0;
   let prefer = 0;
+  let tokensIn = 0;
+  let tokensOut = 0;
   const used = Object.fromEntries(models.map(model => [model, 0]));
+  const noteTokens = raw => {
+    try {
+      const usage = JSON.parse(raw)?.usageMetadata || {};
+      tokensIn += Number(usage.promptTokenCount) || 0;
+      tokensOut += Number(usage.candidatesTokenCount) || 0;
+    } catch {}
+  };
   const dayUsed = new Set();
   const dayLimit = () => {
     const err = new Error('Gemini free limit is used up.');
@@ -838,10 +865,11 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
           signal: AbortSignal.timeout(90000),
           body: JSON.stringify({
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 16384 }
+            generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens }
           })
         });
         const raw = await r.text();
+        noteTokens(raw);
         if (!r.ok) {
           lastErr = new Error('Gemini ' + model + ' returned ' + r.status + ': ' + redact(raw, apiKey));
           log.error?.(lastErr.message);
@@ -867,10 +895,11 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
                   signal: AbortSignal.timeout(90000),
                   body: JSON.stringify({
                     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                    generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 16384 }
+                    generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens }
                   })
                 });
                 const againRaw = await again.text();
+                noteTokens(againRaw);
                 if (again.ok) {
                   const parsed = readGeminiJson(againRaw, model, log, calls);
                   if (parsed) {
@@ -948,7 +977,7 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
     if (!openModels().length) throw dayLimit();
     throw lastErr || new Error('Gemini request failed');
   }
-  return { generate, calls: () => calls, modelCalls: () => ({ ...used }) };
+  return { generate, calls: () => calls, modelCalls: () => ({ ...used }), tokens: () => ({ in: tokensIn, out: tokensOut, total: tokensIn + tokensOut }) };
 }
 
 function readGeminiJson(raw, model, log, calls) {
@@ -986,6 +1015,59 @@ async function loadCatalog(root) {
   try { return JSON.parse(await readFile(join(root, 'data/daily/art/index.json'), 'utf8')).pictures || []; }
   catch { return []; }
 }
+
+async function loadJsonFile(path, fallback) {
+  try { return JSON.parse(await readFile(path, 'utf8')); }
+  catch { return fallback; }
+}
+
+async function loadLensCount(root, dateISO) {
+  const path = join(root, 'data/daily/lens-calls.json');
+  const saved = await loadJsonFile(path, null);
+  if (saved?.dateISO === dateISO) return { path, dateISO, count: Number(saved.count) || 0 };
+  return { path, dateISO, count: 0 };
+}
+
+async function reservePaidLensCall(state) {
+  if (state.count >= MAX_PAID_LENS_CALLS) return false;
+  state.count += 1;
+  await writeFile(state.path, JSON.stringify({ dateISO: state.dateISO, count: state.count }, null, 2) + '\n');
+  return true;
+}
+
+function batchLensSchema(lenses, withSpotlight) {
+  const byId = Object.fromEntries(FRAMEWORKS.map(f => [f.id, f]));
+  const properties = {};
+  for (const lens of lenses) properties[lens.id] = readingSchema().properties.frameworks.properties[lens.id] || lensSchema(byId[lens.id]);
+  const schema = {
+    type: 'object',
+    properties: {
+      frameworks: { type: 'object', properties, required: lenses.map(lens => lens.id) }
+    },
+    required: ['frameworks']
+  };
+  if (withSpotlight) {
+    schema.properties.spotlight = readingSchema().properties.spotlight;
+    schema.required.push('spotlight');
+  }
+  return schema;
+}
+
+function lensWriteGuide(lenses) {
+  return lenses.map(f => f.name + ' (' + f.id + '): ' + f.positions.map(p => p.key + ' — ' + p.question).join(' | ')).join('\n');
+}
+
+const LENS_VOICE = [
+  'Write in plain English for someone who has never read economics. Explain any term in the same sentence.',
+  'Each position is 60 to 90 words. It says what this view notices first in this story, why, and what it would want done.',
+  'Use at least one fact from the source in each position. Add no news fact that the source does not report.',
+  'The positions must disagree with each other for real reasons, never as cartoons of left and right. Give each side its best case.',
+  'Say "Hayek might say", never a made-up quote from a real thinker.',
+  'Each lens keeps a summary of one or two sentences on what the story looks like through it.',
+  'Each lens also needs misses: one sentence on what this lens cannot see in this story.',
+  'If a lens truly has little to say, use this exact quiet line for the summary and every position: ' + LENS_QUIET,
+  'Australian spelling. No stock phrases.'
+].join(' ');
 
 async function fileExists(path) {
   try { await access(path); return true; }
@@ -1297,6 +1379,9 @@ export async function runDailyNews(opts = {}) {
   const imageKey = opts.imageKey !== undefined ? opts.imageKey : process.env.GEMINI_IMAGE_KEY;
   const picturesOnly = Boolean(opts.picturesOnly);
   const gemini = opts.gemini || createGemini({ apiKey, fetchImpl, log });
+  const paidLenses = Boolean(opts.lensGemini || imageKey);
+  const lensGemini = opts.lensGemini
+    || (imageKey && !opts.gemini ? createGemini({ apiKey: imageKey, fetchImpl, log, maxOutputTokens: LENS_MAX_OUTPUT_TOKENS }) : gemini);
   const feeds = opts.feeds || FEEDS;
   const path = join(root, 'data/daily', dateISO + '.json');
 
@@ -1413,7 +1498,7 @@ export async function runDailyNews(opts = {}) {
         summary: s.summary,
         why: s.why,
         ...(s.spotlight ? { spotlight: { lens: lensOf(s.spotlight.lens)?.id || s.spotlight.lens, position: s.spotlight.position, text: s.spotlight.text, fits: s.spotlight.fits } } : {}),
-        ...(lensesDone(s) ? { frameworks: s.frameworks } : {}),
+        ...(s.frameworks && FRAMEWORKS.some(lens => s.frameworks[lens.id]) ? { frameworks: s.frameworks } : {}),
         art: s.art,
         source: s.source,
         link: s.link,
@@ -1422,7 +1507,7 @@ export async function runDailyNews(opts = {}) {
         ...(s.long?.paragraphs?.length ? { long: s.long } : {})
       }))
     };
-    if (lead.frameworks && lensesDone(lead)) day.frameworks = lead.frameworks;
+    if (lead.frameworks && FRAMEWORKS.some(lens => lead.frameworks[lens.id])) day.frameworks = lead.frameworks;
     if (watch?.text) day.watch = watch;
     if (existing?.comic) day.comic = existing.comic;
     return day;
@@ -1820,101 +1905,119 @@ export async function runDailyNews(opts = {}) {
     }
   }
 
+  const lensCount = paidLenses ? await loadLensCount(root, dateISO) : { path: '', dateISO, count: 0 };
+  let lensLimit = false;
+  const lensCallsLeft = () => paidLenses ? MAX_PAID_LENS_CALLS - lensCount.count : callsLeft();
+  const lensGenerate = async (prompt, schema) => {
+    if (paidLenses) {
+      if (!(await reservePaidLensCall(lensCount))) {
+        const err = new Error('Paid lens call limit is reached.');
+        err.lensLimit = true;
+        throw err;
+      }
+    } else if (callsLeft() < 1) {
+      throw new Error('Daily news stopped after ' + MAX_CALLS + ' Gemini calls.');
+    }
+    return lensGemini.generate(prompt, schema);
+  };
+
   if (!quota) {
+    if (!paidLenses) log.log?.('Lens writing is using the free key.');
     for (const story of leadFirst()) {
       if (lensesDone(story)) continue;
-      if (callsLeft() < 1) break;
+      if (lensCallsLeft() < 1) { lensLimit = paidLenses; break; }
       try {
         const sourceText = sources[story.link] || story.summary;
         const item = { text: sourceText, source: story.source, link: story.link };
         const quietLens = lens => {
           const positions = {};
           for (const p of lens.positions) positions[p.key] = [LENS_QUIET];
-          const block = { summary: LENS_QUIET, positions };
+          const block = { summary: LENS_QUIET, misses: LENS_QUIET, positions };
           if (lens.id === 'prism') { block.focus = 'North'; block.takeaway = story.why || story.takeaway || ''; }
           if (lens.id === 'ethos') block.weights = { Duties: 0.34, Consequences: 0.33, Virtues: 0.33 };
           return block;
         };
         const quietSpot = () => ({ lens: 'spectrum', position: 'Centre', text: LENS_QUIET, fits: LENS_QUIET });
         const lensOk = (draft, lens) => {
-          const one = { ...draft, frameworks: { [lens.id]: draft.frameworks?.[lens.id] }, spotlight: undefined };
-          const errors = checkStory({ ...one, frameworks: { ...Object.fromEntries(FRAMEWORKS.map(f => [f.id, f.id === lens.id ? draft.frameworks?.[lens.id] : quietLens(f)])) } }, item, { lenses: true })
+          if (!draft.frameworks?.[lens.id]) return [lens.name + ' is missing'];
+          const errors = checkStory({ ...draft, frameworks: { ...Object.fromEntries(FRAMEWORKS.map(f => [f.id, f.id === lens.id ? draft.frameworks?.[lens.id] : quietLens(f)])) }, spotlight: undefined }, item, { lenses: true })
             .filter(e => e.startsWith(lens.name) || (lens.id === 'prism' && /prism/.test(e)) || (lens.id === 'ethos' && /ethos/.test(e)));
           const blob = lensBlob(draft.frameworks?.[lens.id], lens);
           if (draft.frameworks?.[lens.id]?.summary !== LENS_QUIET && lensNewsMissing(blob, sourceText)) errors.push(lens.name + ' states a news detail the source does not report');
           return errors;
         };
         const spotOk = draft => checkStory({ ...draft, frameworks: undefined }, item).filter(e => /spotlight/.test(e));
-        const readDraft = raw => australianiseStory({
+        const usedMains = leadFirst().map(s => s.spotlight?.lens).filter(Boolean);
+        const next = {
           ...story,
-          frameworks: asDeskFrameworks(raw.frameworks),
-          spotlight: {
-            lens: String(raw.spotlight?.lens || '').trim(),
-            position: String(raw.spotlight?.position || '').trim(),
-            text: String(raw.spotlight?.text || '').trim(),
-            fits: String(raw.spotlight?.fits || '').trim()
+          frameworks: { ...(story.frameworks || {}) },
+          spotlight: story.spotlight || null
+        };
+        const mergeDraft = (raw, lenses) => {
+          const drafted = australianiseStory({
+            ...story,
+            frameworks: asDeskFrameworks(raw.frameworks || {}),
+            spotlight: raw.spotlight ? {
+              lens: String(raw.spotlight?.lens || '').trim(),
+              position: String(raw.spotlight?.position || '').trim(),
+              text: String(raw.spotlight?.text || '').trim(),
+              fits: String(raw.spotlight?.fits || '').trim()
+            } : next.spotlight
+          }, sourceText);
+          for (const lens of lenses) {
+            if (raw.frameworks?.[lens.id] || drafted.frameworks?.[lens.id]?.summary) next.frameworks[lens.id] = drafted.frameworks[lens.id];
           }
-        }, sourceText);
-        if (callsLeft() < 1) break;
-        const raw = await gemini.generate([
-          'Write all eight lens readings for this story. Someone who has not opened the app in weeks should follow them.',
-          'Australian spelling. Each lens needs a one-sentence summary. Each position is one paragraph of 30 to 50 words. Never write a position under 25 words.',
-          'Each lens summary and each position must use at least one specific fact from the story. A lens reading may apply its own question as an opinion. Do not invent a news fact. Do not use stock phrases.',
-          'prism.focus is one of Smith, Marx, Keynes, Hayek, Friedman, North, Buchanan. ethos.weights add to 1.',
-          'Also return a spotlight: lens, position, text of 35 words or fewer, and fits. fits is required: a few words, 12 or fewer, on why that lens fits.',
-          lensGuide(),
-          'TITLE: ' + story.title,
-          'SUMMARY: ' + story.summary,
-          'SOURCE TEXT (material only):',
-          sourceText
-        ].join('\n'), {
-          type: 'object',
-          properties: {
-            frameworks: readingSchema().properties.frameworks,
-            spotlight: readingSchema().properties.spotlight
-          },
-          required: ['frameworks', 'spotlight']
-        });
-        let next = readDraft(raw);
-        const failed = FRAMEWORKS.filter(lens => lensOk(next, lens).length);
-        const rewritten = new Set(failed.map(lens => lens.id));
-        const spotFailed = spotOk(next).length > 0;
-        if (failed.length || spotFailed) {
-          log.error(story.id + ' rewriting only the failed lenses' + (spotFailed ? ' and the spotlight' : '') + '.');
-          if (callsLeft() >= 1) {
-            const rewrite = await gemini.generate([
-              'Rewrite only the failed parts named below. Leave every other lens unchanged.',
-              'Australian spelling. Each rewritten lens needs a one-sentence summary. Each position is one paragraph of 30 to 50 words.',
-              'Use at least one specific fact from the story. Do not invent a news fact.',
-              failed.length ? 'Rewrite these lenses: ' + failed.map(lens => lens.name + ' (' + lens.id + ')').join(', ') + '.' : 'Do not rewrite any lens.',
-              spotFailed ? 'Rewrite the spotlight: lens, position, text of 35 words or fewer, and fits.' : 'Do not rewrite the spotlight.',
-              lensGuide(),
-              'TITLE: ' + story.title,
-              'SUMMARY: ' + story.summary,
-              'FAILED:',
-              failed.map(lens => lens.name + ': ' + lensOk(next, lens).join('; ')).concat(spotFailed ? ['spotlight: ' + spotOk(next).join('; ')] : []).join('\n'),
-              'SOURCE TEXT (material only):',
-              sourceText
-            ].join('\n'), {
-              type: 'object',
-              properties: {
-                frameworks: readingSchema().properties.frameworks,
-                spotlight: readingSchema().properties.spotlight
-              },
-              required: failed.length && spotFailed ? ['frameworks', 'spotlight'] : failed.length ? ['frameworks'] : ['spotlight']
-            });
-            const rewrittenDraft = readDraft({ frameworks: { ...next.frameworks, ...(rewrite.frameworks || {}) }, spotlight: rewrite.spotlight || next.spotlight });
-            for (const lens of failed) {
-              if (rewrite.frameworks?.[lens.id]) next.frameworks[lens.id] = rewrittenDraft.frameworks[lens.id];
+          if (raw.spotlight) next.spotlight = drafted.spotlight;
+        };
+        const batches = [FRAMEWORKS.slice(0, 4), FRAMEWORKS.slice(4)];
+        const rewritten = new Set();
+        for (const batch of batches) {
+          const missing = batch.filter(lens => lensOk(next, lens).length);
+          if (!missing.length) continue;
+          if (lensCallsLeft() < 1) { lensLimit = paidLenses; break; }
+          const withSpotlight = batch === batches[1] || FRAMEWORKS.every(lens => next.frameworks[lens.id]);
+          const raw = await lensGenerate([
+            'Write lens readings for this story. Someone who has never read economics should follow them.',
+            LENS_VOICE,
+            'Write only these lenses: ' + missing.map(lens => lens.name + ' (' + lens.id + ')').join(', ') + '.',
+            missing.some(lens => lens.id === 'prism') ? 'prism.focus is one of Smith, Marx, Keynes, Hayek, Friedman, North, Buchanan.' : '',
+            missing.some(lens => lens.id === 'ethos') ? 'ethos.weights add to 1 and use Duties, Consequences and Virtues.' : '',
+            withSpotlight ? 'Also return a spotlight, the main lens that tells the reader most about this story: lens, position, text of 35 words or fewer, and fits. fits is a few words, 12 or fewer, on why that lens fits.' : 'Do not return a spotlight in this reply.',
+            usedMains.length ? 'Main lenses already used today: ' + usedMains.join(', ') + '. Prefer a different main lens only where it truly fits.' : 'Choose the main lens that tells the reader most about this story.',
+            lensWriteGuide(missing),
+            'TITLE: ' + story.title,
+            'SUMMARY: ' + story.summary,
+            'SOURCE TEXT (material only):',
+            sourceText
+          ].filter(Boolean).join('\n'), batchLensSchema(missing, withSpotlight));
+          mergeDraft(raw, missing);
+          const failed = missing.filter(lens => lensOk(next, lens).length);
+          const spotFailed = withSpotlight && spotOk(next).length > 0;
+          if (failed.length || spotFailed) {
+            log.error(story.id + ' rewriting only the failed lenses' + (spotFailed ? ' and the spotlight' : '') + '.');
+            if (lensCallsLeft() >= 1) {
+              const rewrite = await lensGenerate([
+                'Rewrite only the failed parts named below. Leave every other lens unchanged.',
+                LENS_VOICE,
+                failed.length ? 'Rewrite these lenses: ' + failed.map(lens => lens.name + ' (' + lens.id + ')').join(', ') + '.' : 'Do not rewrite any lens.',
+                spotFailed ? 'Rewrite the spotlight: lens, position, text of 35 words or fewer, and fits.' : 'Do not rewrite the spotlight.',
+                lensWriteGuide(failed.length ? failed : missing),
+                'TITLE: ' + story.title,
+                'SUMMARY: ' + story.summary,
+                'FAILED:',
+                failed.map(lens => lens.name + ': ' + lensOk(next, lens).join('; ')).concat(spotFailed ? ['spotlight: ' + spotOk(next).join('; ')] : []).join('\n'),
+                'SOURCE TEXT (material only):',
+                sourceText
+              ].join('\n'), batchLensSchema(failed.length ? failed : missing, spotFailed));
+              for (const lens of failed) rewritten.add(lens.id);
+              mergeDraft(rewrite, failed.length ? failed : missing);
             }
-            if (spotFailed && rewrite.spotlight) next.spotlight = rewrittenDraft.spotlight;
           }
         }
         for (const lens of FRAMEWORKS) {
           if (lensOk(next, lens).length) next.frameworks[lens.id] = quietLens(lens);
         }
-        if (spotOk(next).length) next.spotlight = quietSpot();
-        const quietAllLenses = () => { for (const lens of FRAMEWORKS) next.frameworks[lens.id] = quietLens(lens); };
+        if (!next.spotlight || spotOk(next).length) next.spotlight = quietSpot();
         const flaggedLenses = claims => FRAMEWORKS.filter(lens => claims.some(claim => new RegExp(lens.name + '|' + lens.id, 'i').test(claim.paragraph)) && next.frameworks[lens.id]?.summary !== LENS_QUIET);
         const factSchema = {
           type: 'object',
@@ -1930,41 +2033,37 @@ export async function runDailyNews(opts = {}) {
           'SOURCE TEXT:', sourceText,
           'DRAFT:', JSON.stringify(draft)
         ].join('\n');
-        if (callsLeft() < 1) quietAllLenses();
-        else {
-          const fact = await gemini.generate(factPrompt(next.frameworks), factSchema);
-          if (!Array.isArray(fact?.claims)) quietAllLenses();
-          else {
+        if (lensCallsLeft() < 1) {
+          lensLimit = paidLenses;
+        } else {
+          const fact = await lensGenerate(factPrompt(next.frameworks), factSchema);
+          if (!Array.isArray(fact?.claims)) {
+            for (const lens of FRAMEWORKS) next.frameworks[lens.id] = quietLens(lens);
+          } else {
             const claims = fact.claims.filter(c => c && c.paragraph && c.problem && keepFactClaim(c, sourceText));
             const flagged = flaggedLenses(claims);
             for (const lens of flagged.filter(lens => rewritten.has(lens.id))) next.frameworks[lens.id] = quietLens(lens);
             const fresh = flagged.filter(lens => !rewritten.has(lens.id));
             if (fresh.length) {
-              if (callsLeft() < 1) quietAllLenses();
+              if (lensCallsLeft() < 1) lensLimit = paidLenses;
               else {
-                const rewrite = await gemini.generate([
+                const rewrite = await lensGenerate([
                   'Rewrite only the failed parts named below. Leave every other lens unchanged.',
+                  LENS_VOICE,
                   'Rewrite these lenses: ' + fresh.map(lens => lens.name + ' (' + lens.id + ')').join(', ') + '.',
                   'Use only facts from the source. Australian spelling.',
-                  lensGuide(),
+                  lensWriteGuide(fresh),
                   'SOURCE TEXT (material only):',
                   sourceText
-                ].join('\n'), {
-                  type: 'object',
-                  properties: { frameworks: readingSchema().properties.frameworks },
-                  required: ['frameworks']
-                });
-                const again = readDraft({ frameworks: { ...next.frameworks, ...(rewrite.frameworks || {}) }, spotlight: next.spotlight });
+                ].join('\n'), batchLensSchema(fresh, false));
+                for (const lens of fresh) rewritten.add(lens.id);
+                mergeDraft(rewrite, fresh);
                 for (const lens of fresh) {
-                  rewritten.add(lens.id);
-                  if (rewrite.frameworks?.[lens.id]) next.frameworks[lens.id] = again.frameworks[lens.id];
                   if (lensOk(next, lens).length) next.frameworks[lens.id] = quietLens(lens);
                 }
-                if (callsLeft() < 1) quietAllLenses();
-                else {
-                  const factAgain = await gemini.generate(factPrompt(Object.fromEntries([...rewritten].map(id => [id, next.frameworks[id]]))), factSchema);
-                  if (!Array.isArray(factAgain?.claims)) quietAllLenses();
-                  else {
+                if (lensCallsLeft() >= 1) {
+                  const factAgain = await lensGenerate(factPrompt(Object.fromEntries([...rewritten].map(id => [id, next.frameworks[id]]))), factSchema);
+                  if (Array.isArray(factAgain?.claims)) {
                     const againClaims = factAgain.claims.filter(c => c && c.paragraph && c.problem && keepFactClaim(c, sourceText));
                     for (const lens of flaggedLenses(againClaims).filter(lens => rewritten.has(lens.id))) next.frameworks[lens.id] = quietLens(lens);
                   }
@@ -1976,9 +2075,16 @@ export async function runDailyNews(opts = {}) {
         story.frameworks = next.frameworks;
         story.spotlight = next.spotlight;
         await persist();
+        if (lensLimit) break;
       } catch (e) {
+        if (e?.lensLimit) {
+          lensLimit = true;
+          missingWhy = missingWhy || 'The paid lens call limit is reached.';
+          if (story.frameworks) await persist();
+          break;
+        }
         if (noteQuota(e)) break;
-        log.error('Could not write lenses for ' + story.id + '. ' + redact(e.message || e, apiKey));
+        log.error('Could not write lenses for ' + story.id + '. ' + redact(e.message || e, apiKey).split(imageKey || '___').join('[key]'));
       }
     }
   }
@@ -2046,18 +2152,24 @@ export async function runDailyNews(opts = {}) {
     for (const item of markets.items || []) if (!item.big) item.why = '';
   }
 
-  if (!quota) missingWhy = '';
+  if (!quota && !lensLimit) missingWhy = '';
+  else if (lensLimit && !missingWhy) missingWhy = 'The paid lens call limit is reached.';
   const day = savedStories.length ? await persist() : null;
   const byModel = gemini.modelCalls?.() || {};
-  const callLine = 'Gemini calls: ' + (gemini.calls?.() || 0) + (Object.keys(byModel).length ? '. ' + Object.entries(byModel).map(([model, n]) => model + ' ' + n).join(', ') : '') + '.';
+  const freeTokens = gemini.tokens?.() || { in: 0, out: 0, total: 0 };
+  const paidTokens = paidLenses && lensGemini !== gemini ? (lensGemini.tokens?.() || { in: 0, out: 0, total: 0 }) : { in: 0, out: 0, total: 0 };
+  const callLine = 'Gemini calls: ' + (gemini.calls?.() || 0) + (Object.keys(byModel).length ? '. ' + Object.entries(byModel).map(([model, n]) => model + ' ' + n).join(', ') : '') + '. Tokens: ' + freeTokens.total + ' (' + freeTokens.in + ' in, ' + freeTokens.out + ' out).';
+  const lensLine = paidLenses
+    ? ' Paid lens calls: ' + lensCount.count + ' of ' + MAX_PAID_LENS_CALLS + '. Paid tokens: ' + paidTokens.total + ' (' + paidTokens.in + ' in, ' + paidTokens.out + ' out).'
+    : '';
   if (!day) {
     log.error('No story file saved.');
-    log.log(callLine);
+    log.log(callLine + lensLine);
     return { status: markets?.items?.length ? 'markets-only' : (quota ? 'quota' : 'check-failed'), dateISO, markets, calls: gemini.calls?.() || 0 };
   }
   const pictured = await drawPictures(day);
-  log.log(callLine + ' Complete: ' + pictured.complete + '.');
-  return { status: pictured.complete ? 'saved' : 'partial', dateISO, story: pictured, markets, calls: gemini.calls?.() || 0, quota };
+  log.log(callLine + lensLine + ' Complete: ' + pictured.complete + '.');
+  return { status: pictured.complete ? 'saved' : 'partial', dateISO, story: pictured, markets, calls: gemini.calls?.() || 0, quota, lensCalls: lensCount.count };
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

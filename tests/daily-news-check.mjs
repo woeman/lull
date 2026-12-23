@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { IMAGE_MODEL, MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
 import {
-  FRAMEWORKS, LENS_QUIET, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, formatDate, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
+  FRAMEWORKS, LENS_QUIET, MAX_CALLS, MAX_PAID_LENS_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, formatDate, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -14,7 +14,7 @@ const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
 
 const words = n => Array.from({ length: n }, () => 'plain').join(' ');
-const para = fact => words(28) + ' ' + fact + ' ' + words(4);
+const para = fact => words(64) + ' ' + fact + ' ' + words(8);
 
 function rss(items) {
   const body = items.map(it => `<item><title>${it.title}</title><link>${it.link}</link><description>${it.body}</description><pubDate>${it.date}</pubDate></item>`).join('');
@@ -79,7 +79,7 @@ function frameworks() {
   for (const lens of FRAMEWORKS) {
     const positions = {};
     for (const p of lens.positions) positions[p.key] = para('In Canberra the plan still names 12 homes.');
-    out[lens.id] = { summary: 'This lens asks how the 12 homes in Canberra would land for people who rent.', positions };
+    out[lens.id] = { summary: 'This lens asks how the 12 homes in Canberra would land for people who rent.', misses: 'This lens cannot see the private costs behind the 12 homes in Canberra.', positions };
   }
   out.prism.focus = 'North';
   out.ethos.weights = { Duties: 0.4, Consequences: 0.4, Virtues: 0.2 };
@@ -168,10 +168,14 @@ function lensReply(id = 'markets') {
   return { frameworks: row.frameworks, spotlight: row.spotlight };
 }
 
+function lensSteps(id = 'markets', reply = lensReply(id)) {
+  return [reply, reply, { claims: [] }];
+}
+
 function dayScript(ids = TOPICS, readings = {}) {
   const script = [fitReply(ids), pickReply(ids), shortReply(ids, readings), { claims: [] }];
   for (const id of ids) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ids) script.push(lensReply(id), { claims: [] });
+  for (const id of ids) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   return script;
 }
@@ -218,6 +222,7 @@ async function run(root, script, extra = {}) {
 
 check(wordCount(ARTICLE) >= 120, 'the made-up article is long enough to count as source text');
 check(MAX_CALLS === 40, 'the daily Gemini call cap is 40');
+check(MAX_PAID_LENS_CALLS === 30, 'the daily paid lens call cap is 30');
 
 {
   const item = sourceItem();
@@ -230,8 +235,20 @@ check(MAX_CALLS === 40, 'the daily Gemini call cap is 40');
   check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished under a new housing plan.' }), source: item.source, link: item.link }, item).some(e => e.includes('summary must say when')), 'a summary with no day or date fails');
   const bare = goodReading();
   bare.frameworks.spectrum.summary = 'This lens asks how a building plan would land for people who rent or build.';
+  bare.frameworks.spectrum.misses = 'This lens cannot see the private costs of a building plan.';
   for (const key of Object.keys(bare.frameworks.spectrum.positions)) bare.frameworks.spectrum.positions[key] = words(30);
   check(checkStory({ ...bare, source: item.source, link: item.link }, item).some(e => e.includes('Spectrum needs a specific fact')), 'a lens with no specific fact fails');
+  const shortLens = goodReading();
+  shortLens.frameworks.spectrum.positions['Far left'] = para('In Canberra the plan still names 12 homes.').split(' ').slice(0, 40).join(' ');
+  check(checkStory({ ...shortLens, source: item.source, link: item.link }, item, { lenses: true }).some(e => e.includes('60 to 90')), 'a new lens position under 60 words fails');
+  const longLens = goodReading();
+  longLens.frameworks.spectrum.positions['Far left'] = words(91) + ' Canberra 12 homes.';
+  check(checkStory({ ...longLens, source: item.source, link: item.link }, item, { lenses: true }).some(e => e.includes('60 to 90')), 'a new lens position over 90 words fails');
+  check(checkStory({ ...goodReading(), source: item.source, link: item.link }, item, { lenses: true }).length === 0, 'a full-length lens reading of 60 to 90 words passes');
+  const oldLens = goodReading();
+  for (const key of Object.keys(oldLens.frameworks.spectrum.positions)) oldLens.frameworks.spectrum.positions[key] = words(30) + ' Canberra 12 homes.';
+  delete oldLens.frameworks.spectrum.misses;
+  check(!checkStory({ ...oldLens, source: item.source, link: item.link }, item).some(e => /60 to 90|misses/.test(e)), 'an old day file with shorter lenses and no misses line still passes');
   const stock = goodReading();
   stock.frameworks.spectrum.positions['Far left'] = para('Radical perspectives argue about the 12 homes in Canberra.');
   check(checkStory({ ...stock, source: item.source, link: item.link }, item).some(e => e.includes('stock phrase')), 'a stock phrase fails');
@@ -283,7 +300,7 @@ await withRoot(async root => {
   const script = [fitReply(), pickReply(), broken, broken, broken];
   script.push({ claims: [] });
   for (const id of ['politics', 'tech', 'insurance']) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -379,7 +396,7 @@ await withRoot(async root => {
   const day = JSON.parse(await readFile(path, 'utf8'));
   day.stories[0].frameworks.signal.positions.Transmission = [para('In Canberra the radio network still names 12 homes.')];
   await writeFile(path, JSON.stringify(day));
-  const script = [lensReply('markets'), { claims: [] }, { text: '', date: '', source: '', link: '' }];
+  const script = [...lensSteps('markets'), { text: '', date: '', source: '', link: '' }];
   await run(root, script);
   const saved = JSON.parse(await readFile(path, 'utf8'));
   check(saved.stories[0].frameworks && /radio/i.test(JSON.stringify(saved.stories[0].frameworks)), 'saved lenses stay even if a later check would rewrite them');
@@ -561,7 +578,7 @@ check(fitsTopic({ title: 'Canberra minister sets a housing plan', body: 'The gov
 await withRoot(async root => {
   const script = [fitReply(), pickReply(), shortReply(), { claims: [] }];
   for (const id of TOPICS) script.push({ paragraphs: [{ text: 'Canberra will finish 999 homes.' }] }, { paragraphs: [{ text: 'Canberra will finish 999 homes.' }] });
-  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  for (const id of TOPICS) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -592,7 +609,7 @@ await withRoot(async root => {
   const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  for (const id of TOPICS) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -613,7 +630,7 @@ await withRoot(async root => {
   const before = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const script = [];
   for (const id of ['insurance', 'politics', 'markets', 'tech']) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ['insurance', 'politics', 'markets', 'tech']) script.push(lensReply(id), { claims: [] });
+  for (const id of ['insurance', 'politics', 'markets', 'tech']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -639,7 +656,7 @@ await withRoot(async root => {
 await withRoot(async root => {
   const script = [fitReply(), pickReply(), shortReply(), { claims: [{ paragraph: 'summary', problem: '999 is not in the source' }] }];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  for (const id of TOPICS) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -651,7 +668,7 @@ await withRoot(async root => {
   const broken = { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }, ...shortReply(['politics', 'tech', 'insurance']).stories] };
   const script = [fitReply(), pickReply(), broken, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { stories: [{ id: 'markets', title: 'Broken', summary: 'Broken', why: '', picture: 'markets.webp' }] }, { claims: [] }];
   for (const id of ['politics', 'tech', 'insurance']) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   const result = await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -665,8 +682,8 @@ await withRoot(async root => {
   bad.spotlight = { ...bad.spotlight, fits: '' };
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  script.push(bad, lensReply('markets'), { claims: [] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push(bad, bad, lensReply('markets'), lensReply('markets'), { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -681,7 +698,7 @@ await withRoot(async root => {
   const fullLong = { paragraphs: [{ heading: 'Canberra', text: ('The minister in Canberra said on Tuesday that 12 homes would be finished this year. ' + 'Builders had already signed the first contracts, and renters in Canberra were still waiting for a clearer timetable. ').repeat(12) }] };
   const script = [fitReply(), pickReply(), shortReply(), { claims: [] }];
   for (const id of TOPICS) script.push(shortLong, shortLong, fullLong, { claims: [] });
-  for (const id of TOPICS) script.push(lensReply(id), { claims: [] });
+  for (const id of TOPICS) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script, { fetch: { pages } });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -709,7 +726,7 @@ await withRoot(async root => {
   };
   const script = [replies.fitNone, pickReply(['politics', 'tech']), shortReply(['politics', 'tech']), { claims: [] }];
   for (const id of ['politics', 'tech']) script.push(longDraft(), longDraft(), { claims: [] });
-  for (const id of ['politics', 'tech']) script.push(lensReply(id), { claims: [] });
+  for (const id of ['politics', 'tech']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await runDailyNews({ root, now: NOW, dateISO: DATE, log: quiet, fetchImpl, gemini: mockGemini(script), feeds, catalog: CATALOG, skipMarkets: true, imageKey: '' });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -725,8 +742,8 @@ await withRoot(async root => {
   const stillWeak = { frameworks: { spectrum: weak.frameworks.spectrum }, spotlight: weak.spotlight };
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  script.push(weak, stillWeak, { claims: [] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push(weak, weak, stillWeak, stillWeak, { claims: [] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -789,8 +806,8 @@ await withRoot(async root => {
   const rewritten = lensReply('markets');
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  script.push(weak, rewritten, { claims: [{ paragraph: 'Spectrum / Far left: Canberra will finish 999 homes.', problem: '999 is not in the source.' }] });
-  for (const id of ['politics', 'tech', 'insurance']) script.push(lensReply(id), { claims: [] });
+  script.push(weak, rewritten, rewritten, { claims: [{ paragraph: 'Spectrum / Far left: Canberra will finish 999 homes.', problem: '999 is not in the source.' }] });
+  for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -973,6 +990,102 @@ await withPictureRoot(async root => {
   check(/pictures_only:/.test(workflow) && /grok\/daily-pictures/.test(workflow), 'the manual button can run pictures only on grok/daily-pictures');
   check(!/^\s*push:/m.test(workflow), 'the picture workflow still has no push trigger');
 }
+
+await withRoot(async root => {
+  const result = await run(root, dayScript());
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const positions = Object.values(saved.stories[0].frameworks.spectrum.positions).map(text => wordCount(Array.isArray(text) ? text.join(' ') : text));
+  check(result.status === 'saved' && positions.every(n => n >= 60 && n <= 90), 'saved lens positions stay between 60 and 90 words');
+  check(Boolean(saved.stories[0].frameworks.spectrum.misses), 'a saved lens keeps its misses line');
+});
+
+await withRoot(async root => {
+  await run(root, [fitReply(), pickReply(), shortReply(), { claims: [] }, Object.assign(new Error('Gemini free limit is used up.'), { quota: true })]);
+  const script = [];
+  for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
+  let paidCalls = 0;
+  const lensGemini = {
+    generate: async prompt => {
+      paidCalls++;
+      if (/Check these lens readings/.test(String(prompt))) return { claims: [] };
+      return lensReply('markets');
+    },
+    calls: () => paidCalls,
+    tokens: () => ({ in: 10, out: 20, total: 30 })
+  };
+  await writeFile(join(root, 'data/daily/lens-calls.json'), JSON.stringify({ dateISO: DATE, count: 29 }, null, 2));
+  const result = await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini: mockGemini(script.concat([{ text: '', date: '', source: '', link: '' }])),
+    lensGemini, feeds, catalog: CATALOG, skipMarkets: true, imageKey: 'paid-key', apiKey: 'free-key'
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  const count = JSON.parse(await readFile(join(root, 'data/daily/lens-calls.json'), 'utf8'));
+  check(count.count === 30, 'the paid lens count is saved before each call and stops at 30');
+  check(paidCalls === 1, 'a run at the paid limit makes only the calls that remain');
+  check(saved.stories.some(story => story.frameworks) && saved.complete === false, 'a run that stops half way saves the lenses that passed');
+  check(result.status === 'partial', 'a half-way lens stop leaves the day incomplete');
+});
+
+await withRoot(async root => {
+  let freeLens = 0;
+  const gemini = mockGemini(dayScript());
+  const wrapped = {
+    generate: async (prompt, schema) => {
+      if (/Write lens readings|Check these lens readings/.test(String(prompt))) freeLens++;
+      return gemini.generate(prompt, schema);
+    },
+    calls: () => gemini.calls(),
+    prompts: () => gemini.prompts()
+  };
+  await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini: wrapped, feeds, catalog: CATALOG, skipMarkets: true, imageKey: '', apiKey: 'free-key'
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  let counted = false;
+  try { await readFile(join(root, 'data/daily/lens-calls.json')); counted = true; } catch {}
+  check(saved.stories.every(story => story.frameworks?.prism), 'a missing paid key still writes the lenses on the free key');
+  check(freeLens >= 8, 'a missing paid key writes four lenses in a call, twice a story');
+  check(!counted, 'a missing paid key does not start the paid lens count');
+});
+
+await withRoot(async root => {
+  const old = {
+    dateISO: DATE,
+    date: 'Tuesday 22 December',
+    title: 'Canberra housing plan names 12 market homes',
+    summary: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
+    reason: 'Renters in Canberra are still waiting on the 12 homes.',
+    takeaway: 'Renters in Canberra are still waiting on the 12 homes.',
+    source: 'ABC News Australia',
+    link: LINKS.markets,
+    topic: 'markets',
+    complete: true,
+    missing: [],
+    stories: TOPICS.map((id, i) => {
+      const fw = frameworks();
+      for (const lens of FRAMEWORKS) {
+        delete fw[lens.id].misses;
+        for (const key of Object.keys(fw[lens.id].positions)) fw[lens.id].positions[key] = [words(30) + ' In Canberra the plan still names 12 homes.'];
+      }
+      return {
+        id, topic: id, title: TITLES[id], summary: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.',
+        why: 'Renters in Canberra are still waiting on the 12 homes.',
+        spotlight: { lens: 'spectrum', position: 'Centre', text: 'A Centre reading asks whether the 12 homes in Canberra are a compromise the evidence can support.', fits: 'a public housing choice' },
+        frameworks: fw,
+        art: { file: 'data/daily/art/' + id + '.webp', alt: 'A calm drawing for ' + id + '.', width: 900, height: 500 },
+        source: 'ABC News Australia', link: LINKS[id], lead: i === 0,
+        long: { paragraphs: [{ heading: 'Canberra', text: 'The minister in Canberra said 12 homes would be finished this year after builders signed the first contracts.' }], sources: [{ name: 'ABC News Australia', link: LINKS[id] }], words: 18 }
+      };
+    })
+  };
+  await writeFile(join(root, 'data/daily', DATE + '.json'), JSON.stringify(old, null, 2));
+  const result = await run(root, [{ text: '', date: '', source: '', link: '' }]);
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(saved.stories[0].frameworks.spectrum.positions['Far left'], 'an old day file with shorter lenses still opens and keeps its lenses');
+  check(result.status === 'saved' || result.status === 'partial', 'an old day file still saves on a later run');
+});
 
 
 if (failures.length) {

@@ -141,22 +141,50 @@
   // Pictures are engravings kept beside the day's file. A story without one simply starts with its words.
   const artSrc = f => /^(https?:|data\/)/.test(f) ? f : 'data/daily/' + (/\//.test(f) ? f : 'art/' + f);
   const plate = (a, lead) => { if (!a?.file) return null; const img = h('img', { src: artSrc(a.file), alt: a.alt || '', width: a.width || 1080, height: a.height || 608, loading: lead ? null : 'lazy', decoding: 'async' }), fig = h('figure', { class: 'plate' }, img); img.addEventListener('error', () => fig.remove()); return fig; };
-  function lensNote(s) {
-    const sp = s.spotlight; if (!sp?.text) return null;
-    return h('aside', { class: 'news-lens' }, h('span', { class: 'obs-kicker', text: 'The lens that matters' + (sp.position ? ': ' + lensName(sp.lens) : '') }), h('h4', { text: WHO[sp.position] || sp.position || lensName(sp.lens) }), h('p', { text: words(sp.text) }), sp.fits ? h('p', { class: 'small', text: sp.fits }) : null);
+  function lensBlock(fw, id) {
+    const block = fw?.[id]; if (!block) return null;
+    const positions = Object.entries(block.positions || {}).filter(([, t]) => words(t));
+    if (!block.summary && !positions.length && !block.misses) return null;
+    return [
+      block.summary ? h('p', { class: 'lens-sum', text: block.summary }) : null,
+      positions.length ? h('div', { class: 'lens-list' }, positions.map(([k, t]) => h('section', null, h('h4', { text: WHO[k] || k }), h('p', { text: words(t) })))) : null,
+      block.misses ? h('p', { class: 'lens-misses' }, h('b', { text: 'What this lens misses' }), block.misses) : null
+    ];
+  }
+  function lensRead(s) {
+    const fw = s.frameworks || {}, have = LENSES.filter(([id]) => fw[id] && (fw[id].summary || fw[id].positions || fw[id].misses));
+    if (!have.length) return null;
+    const mainId = have.some(([id]) => id === String(s.spotlight?.lens || '').toLowerCase()) ? String(s.spotlight.lens).toLowerCase() : have[0][0];
+    const body = h('div', { class: 'lens-body', 'aria-live': 'polite' });
+    const paint = id => {
+      const bits = [].concat(h('h3', { class: 'lens-name', text: lensName(id) }), lensBlock(fw, id) || []).filter(Boolean);
+      body.replaceChildren(...bits);
+    };
+    paint(mainId);
+    const others = have.filter(([id]) => id !== mainId);
+    const pick = others.length ? h('label', { class: 'lens-pick' }, h('span', { text: 'Look through another lens' }),
+      h('select', { 'aria-label': 'Look through another lens', onchange: e => {
+        const id = e.target.value || mainId, head = body.querySelector('.lens-name') || body;
+        const top = head.getBoundingClientRect().top;
+        paint(id);
+        const next = (body.querySelector('.lens-name') || body).getBoundingClientRect().top;
+        window.scrollBy(0, next - top);
+      } },
+        h('option', { value: mainId, text: lensName(mainId) + ' (main lens)' }),
+        others.map(([id, name]) => h('option', { value: id, text: name })))) : null;
+    return h('div', { class: 'news-lens-read' }, body, pick);
   }
   function storyFoot(s) {
     const foot = h('div', { class: 'card-foot' }), long = longRead(s);
     if (long) foot.append(h('button', { type: 'button', class: 'obs-btn long-btn', onclick: () => openLong(s, long), text: 'Read the full story' }), h('span', { class: 'small long-min', text: long.minutes + ' min' }));
-    if (s.frameworks && LENSES.some(([id]) => s.frameworks[id])) foot.append(h('button', { type: 'button', class: 'news-lenses', onclick: () => openLenses(s), text: 'All eight lenses' }));
     if (/^https?:/.test(s.link || '')) foot.append(ext(s.link, s.source || 'Read the report', 'go'));
     else if (day.kind === 'cedent' && L?.PAPER) foot.append(ext(L.PAPER + '#news/cedent/' + encodeURIComponent(day.edition), 'Read Cedent ' + (day.no || ''), 'go'));
     else if (s.source) foot.append(h('span', { class: 'small', text: s.source }));
     return foot.children.length ? foot : null;
   }
-  const leadStory = s => h('article', { class: 'news-lead' + (s.art?.file ? '' : ' no-art') }, plate(s.art, true), h('div', { class: 'news-words' }, h('span', { class: 'obs-kicker', text: topicName(s) }), h('h3', { text: s.title }), s.summary ? h('p', { text: s.summary }) : null, s.why ? h('p', { class: 'news-why', text: s.why }) : null, lensNote(s), storyFoot(s)));
+  const leadStory = s => h('article', { class: 'news-lead' + (s.art?.file ? '' : ' no-art') }, plate(s.art, true), h('div', { class: 'news-words' }, h('span', { class: 'obs-kicker', text: topicName(s) }), h('h3', { text: s.title }), s.summary ? h('p', { text: s.summary }) : null, s.why ? h('p', { class: 'news-why', text: s.why }) : null, lensRead(s), storyFoot(s)));
   // The other stories show their picture, headline and why. A tap opens the rest.
-  const nextStory = s => h('details', { class: 'news-item' + (s.art?.file ? '' : ' no-art') }, h('summary', null, plate(s.art), h('div', { class: 'news-words' }, h('span', { class: 'obs-kicker', text: topicName(s) }), h('h3', { text: s.title }), s.why ? h('p', { class: 'news-why', text: s.why }) : null, h('span', { class: 'news-more', 'aria-hidden': 'true' }))), h('div', { class: 'news-rest' }, s.summary ? h('p', { text: s.summary }) : null, lensNote(s), storyFoot(s)));
+  const nextStory = s => h('details', { class: 'news-item' + (s.art?.file ? '' : ' no-art') }, h('summary', null, plate(s.art), h('div', { class: 'news-words' }, h('span', { class: 'obs-kicker', text: topicName(s) }), h('h3', { text: s.title }), s.why ? h('p', { class: 'news-why', text: s.why }) : null, h('span', { class: 'news-more', 'aria-hidden': 'true' }))), h('div', { class: 'news-rest' }, s.summary ? h('p', { text: s.summary }) : null, lensRead(s), storyFoot(s)));
 
   let day = null;
   function drawNews() {
@@ -317,20 +345,6 @@
   document.querySelectorAll('[data-choose]').forEach(b => b.addEventListener('click', choose));
   $('#choose').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
-  // ---------- The eight lenses ----------
-  let lensStory = null, lensAt = 0;
-  function openLenses(s) { lensStory = s; const want = LENSES.findIndex(l => l[0] === String(s.spotlight?.lens || '').toLowerCase()); lensAt = Math.max(0, want); paintLens(); $('#lenses').showModal(); }
-  function paintLens() {
-    const d = $('#lenses'), fw = lensStory.frameworks || {}, have = LENSES.filter(([id]) => fw[id]), [id, name] = have[lensAt] || have[0], block = fw[id];
-    d.textContent = '';
-    d.append(h('div', { class: 'sheet-head' }, h('h2', { text: name }), h('button', { type: 'button', class: 'obs-btn solid', text: 'Done', onclick: () => d.close() })),
-      h('div', { class: 'picks' }, have.map(([k, label], i) => h('button', { type: 'button', class: 'pick', 'aria-pressed': String(k === id), text: label, onclick: () => { lensAt = i; paintLens(); } }))),
-      block.summary ? h('p', { class: 'lens-sum', text: block.summary }) : null,
-      h('div', { class: 'lens-list' }, Object.entries(block.positions || {}).map(([k, t]) => h('section', { class: id === String(lensStory.spotlight?.lens || '').toLowerCase() && k === lensStory.spotlight?.position ? 'is-spot' : null }, h('h3', { text: k }), h('p', { text: words(t) })))));
-    d.scrollTop = 0;
-  }
-  $('#lenses').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-
   // ---------- The full story ----------
   // Most mornings the short version is enough. This is the magazine version, for whoever wants it.
   function longRead(s) {
@@ -357,6 +371,15 @@
 
   // ---------- Loading ----------
   async function loadDay(id) {
+    if (new URLSearchParams(location.search).get('sample') === 'lenses') {
+      try {
+        const file = await fetch('tests/samples/lenses/day.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null);
+        if (file?.stories?.length) {
+          day = { kind: 'daily', edition: 'sample-lenses', date: file.date, dateISO: file.dateISO, story: { title: file.title, summary: file.summary, reason: file.reason }, stories: file.stories, frameworks: file.frameworks, source: file.source, link: file.link, topic: file.topic, watch: file.watch || null, editions: [] };
+          drawNews(); note(); return;
+        }
+      } catch {}
+    }
     const cached = L?.cachedDay(id);
     if (!day && cached) { day = cached; drawNews(); }
     try { const fresh = await L.buildDay(id); if (fresh) day = fresh; } catch { if (cached) day = cached; }
