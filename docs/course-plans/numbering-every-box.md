@@ -137,6 +137,17 @@ Leaves open: You can now read a count. The other nine courses are different chai
 - A graze that swells: both ask you not to stop at the first sign. A red graze is not automatically infection. A first-preference lead is not automatically a win.
 - Lull already has politics-5, the Politics station notes on preferential voting, the Senate system and compulsory voting, and politics-3 on rights and voting.
 
+
+## Harsh read
+
+Could this be flashcards? The formal-vote rule could. The count cannot, if the learner moves one ballot after an exclusion.
+
+Where someone gets bored: chapter 5, the Senate, if it becomes a second system dumped at the end. Keep it as the answer to "why is this paper different?"
+
+Best moment: striking out the last candidate and moving one sample ballot to its next preference. The third choice suddenly matters.
+
+Rewritten in this pass: none. Compulsory voting stays disputed, both sides named. No advice on how to vote. 3D is the wrong tool. A paper ballot is the right one.
+
 ## Sources
 
 Flags: legal and disputed. Compulsory voting is a legal duty in federal elections, and people disagree about it. The course gives both sides and does not tell anyone how to vote. Senate counting is more complex than the House count; do not pretend the House steps are the Senate count.

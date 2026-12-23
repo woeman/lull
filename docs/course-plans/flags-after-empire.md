@@ -20,14 +20,15 @@ This course follows one chain: a war that weakened empires, pressure for self-ru
 
 ### 1. A globe in 1945
 
-Question: What does the world map still show at the end of the war?
+Question: If the war is over, why are so many independence dates still ahead?
 
 Chain:
 
-1. In 1945 much of Africa and Asia was still under European colonial rule.
-2. The war had cost the imperial powers men, money and authority.
-3. The History map can be set to 1945, so the learner sees the blocs of colour.
-4. Independence dates after 1945 are why many national days sit in the late 1940s, 1950s and 1960s.
+1. Set the History map to 1945. Much of Africa and Asia is still under European colonial rule.
+2. The war has ended, but the map has not yet changed with it.
+3. After the war, European powers generally lacked the means to hold distant colonies against growing pressure, and the new superpowers opposed colonialism.
+4. The handovers come in the years that follow, not all on the same day.
+5. Step the map forward and the colours change country by country.
 
 Wrong idea: The war ended, and the colonies became independent in the same year, everywhere.
 
@@ -136,6 +137,17 @@ Leaves open: The ideas course asks how a vote is counted when nobody wins half t
 - Steam that never left: both are history inside a present machine or map. Steam still spins turbines. Empire still shows in borders.
 - Lull already has history-8, the world map snapshots, and the empire timeline. politics-3 holds rights and voting landmarks.
 
+
+## Harsh read
+
+Could this be flashcards? 1947, 1957, 1960: yes, and history lessons often stop there. The course has to keep asking what the flag did not settle.
+
+Where someone gets bored: chapter 4, a list of countries independent in 1960. Name a few, then return to the map.
+
+Best moment: stepping the globe from 1945 toward 1960 and seeing colours change, then hearing that 1947 was also a partition.
+
+Rewritten in this pass: chapter 1. It was a date setup. It now starts on the 1945 map and asks why the handovers are still ahead.
+
 ## Sources
 
 Flags: history, and disputed aftermath. Economic dependence after independence is still argued. Do not treat one country's handover as every country's. Death and displacement figures, if used, need their own sources. This plan does not add a death toll.
@@ -143,7 +155,7 @@ Flags: history, and disputed aftermath. Economic dependence after independence i
 ### Chapter 1. A globe in 1945
 - Many African and Asian independence dates fall after 1945. Checked in Lull: `learn-courses.js`, history-8.
 - The History map can be set to 1945 and stepped forward. Checked in Lull: history-8 see line, and the History station.
-- After World War II, European powers generally lacked the wealth and political support to suppress revolts, and faced US and Soviet opposition to colonialism. Needs checking, page opened: https://www.britannica.com/topic/decolonization . This is context, not a claim that every colony left for the same reason.
+- After World War II, European powers generally lacked the wealth and political support to suppress faraway revolts, and faced US and Soviet opposition to colonialism. Needs checking, page opened: https://www.britannica.com/topic/decolonization . This is context, not a claim that every colony left for the same reason. The chapter was rewritten so it follows the map from 1945 to the later handovers, rather than listing dates.
 
 ### Chapter 2. South Asia, August 1947
 - British rule ended in August 1947; India and Pakistan became independent; partition drove millions from their homes. Checked in Lull: history-8, and `docs/lesson-sources.md`, history-8.

@@ -136,6 +136,17 @@ Leaves open: The next body course starts where the skin is broken, and follows w
 - Steam that never left: both move a gas that does work. Steam pushes a turbine. Breath carries oxygen.
 - Lull already has anatomy-2, the heart specimen and cutaway, organ entries for lungs and airways, and the listening-cabinet experiment for a different path of air, in the ear.
 
+
+## Harsh read
+
+Could this be flashcards? Chambers, vessels and alveoli could. The stairs moment saves it, if every chapter stays on the same breath.
+
+Where someone gets bored: chapter 4, the vessel names. Arteries, veins and capillaries are easy to recite and hard to care about until the oxygen has to leave the blood.
+
+Best moment: turning the heart cutaway and seeing that the right side and the left side are two loops, not one circle to the toes.
+
+Rewritten in this pass: none. Chapter 6 stays, because a pulse is what the learner can feel. It must not pretend a pulse measures oxygen. Medical flag stays.
+
 ## Sources
 
 Flags: medical. General information only. Breathlessness, chest pain, or trouble breathing needs proper help. The course does not diagnose. No doses.

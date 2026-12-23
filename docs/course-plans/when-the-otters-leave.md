@@ -94,16 +94,17 @@ Wrong idea: Only the animal that eats the plant can destroy the plant.
 
 Leaves open: Energy also shrinks as it moves up a food chain. Why are there fewer otters than urchins, even before anyone disappears?
 
-### 6. Energy, and a forest that fed more than otters
+### 6. The forest was a place, not only a meal
 
-Question: Why does a stripped forest matter beyond the kelp itself?
+Question: When the kelp is grazed down, what else leaves with it?
 
 Chain:
 
-1. Only about a tenth of the energy at one level passes to the next. The rest is used or lost as heat.
-2. That is why higher eaters are fewer.
-3. When the kelp goes, the shelter goes with it. Fish that used the shade lose the place.
-4. Decomposers still break down dead material and return nutrients, but they cannot rebuild a forest that has no kelp left to grow.
+1. Kelp makes food from sunlight, so the forest starts with that stored energy.
+2. The fronds also make shade and shelter. Rockfish hang in that shade.
+3. Urchins eat the kelp down. The food and the shelter go together.
+4. Decomposers still return nutrients from what dies, but nutrients do not rebuild fronds that are no longer growing.
+5. A barren can look busy with urchins and still be a poorer place than the forest.
 
 Wrong idea: Bare rock with lots of urchins is just as rich, because there are still plenty of animals.
 
@@ -137,6 +138,17 @@ Leaves open: The next body course follows a different chain: air in, oxygen to a
 - Why the bin is not full: both follow a shortage. In the forest the shortage is kelp. In the shop it is a crop.
 - Lull already has biology-3, biology-8, and the kelp forest food web with Remove sea otters.
 
+
+## Harsh read
+
+Could this be flashcards? Producer, consumer, decomposer could. The course earns its place only if the learner removes the otters and watches the kelp go.
+
+Where someone gets bored: chapter 2, if it becomes a vocabulary of eaters. Keep the tap-through short and get to Remove sea otters.
+
+Best moment: the button. Otters vanish, urchins swell, kelp shrinks. That is the petrol-story equivalent of watching one cylinder fire.
+
+Rewritten in this pass: chapter 6. It had become an energy-pyramid fact. It now asks what leaves when the kelp goes: food, shade and the fish that used the shade.
+
 ## Sources
 
 Flags: the web is simplified. biology.js says each species has more links. The orca note is a station claim tied to the Aleutian Islands in the 1990s. Do not generalise it to every coast.
@@ -160,7 +172,8 @@ Flags: the web is simplified. biology.js says each species has more links. The o
 ### Chapter 5. A hunter further up
 - In the Aleutian Islands, orcas that began eating sea otters in the 1990s let urchins spread and kelp decline. Checked in Lull: `biology.js`, Orca note. Keep the place and the decade. Do not say orcas ate the kelp.
 
-### Chapter 6. Energy, and a forest that fed more than otters
-- About a tenth of the energy at one level passes to the next. Checked in Lull: `learn-courses.js`, biology-3. Disputed as a universal figure: OpenStax Biology 2e, opened at https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems , gives a Silver Springs transfer of about 14.48 per cent between the first two levels. The course should say "about a tenth is the usual school figure, and real transfers vary."
+### Chapter 6. The forest was a place, not only a meal
+- Kelp makes food and forms forests that shelter species. Checked in Lull: `biology.js`, Giant kelp, and `learn-courses.js`, biology-3 and biology-8.
+- Rockfish shelter in the kelp. Checked in Lull: `biology.js`, Rockfish.
 - Decomposers return nutrients. Checked in Lull: `learn-courses.js`, biology-3, and `biology.js`.
-- Fish shelter in the kelp. Checked in Lull: `biology.js`, Rockfish, and biology-8.
+- Energy transfer of about a tenth is in biology-3, but this chapter no longer leans on that figure. If a later draft restores it, note that OpenStax Biology 2e, opened at https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems , gives a Silver Springs transfer of about 14.48 per cent. The tenth is a school approximation, not a universal constant.

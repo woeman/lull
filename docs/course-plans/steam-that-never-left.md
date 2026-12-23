@@ -138,6 +138,17 @@ Leaves open: The money course leaves machines and asks why a price can rise when
 - Why the Moon changes shape: both correct a thing everyone thinks they see. The white cloud is not steam. The dark part of the Moon is not Earth's shadow.
 - Lull already has the steam-engines pack and lessons, the power-grid pack, and physics lessons on energy and heat.
 
+
+## Harsh read
+
+Could this be flashcards? Newcomen, Watt, Trevithick, dates: yes. The kettle cloud and the turbine are the course.
+
+Where someone gets bored: chapters 3 and 4, if they become a inventors' timeline. Keep each man only as the next fix in the waste of heat.
+
+Best moment: the clear gap at the spout. The learner sees that the white cloud is not the steam, then follows the invisible gas to a turbine that still makes the kitchen light.
+
+Rewritten in this pass: none. Efficiency stays a range, because the pack's two figures disagree. Boiler work stays licensed.
+
 ## Sources
 
 Flags: safety and licensed high-risk work. Boiler operation needs a licence. Explosions are history and principle. Efficiency figures disagree between sources. The course must not pick one percentage as the world's figure. Steam-engine "bang" language does not belong here: this chain is expansion and condensation, not an explosion, except when a boiler fails.

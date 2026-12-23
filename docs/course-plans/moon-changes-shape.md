@@ -138,6 +138,17 @@ Leaves open: You can now read the shape. The next nature course asks what happen
 - Steam that never left: both follow energy from a source to an effect you can see. Steam is heat. Moonlight is reflected sunlight.
 - Lull already has astronomy-2, the Moon phases view, the Solar system orrery, and the northern and southern switch.
 
+
+## Harsh read
+
+Could this be flashcards? The eight phase names could. The course is not that list. It is the correction of the shadow idea, then the orbit, then why a full Moon is not an eclipse.
+
+Where someone gets bored: chapter 6, if tides become a second lesson about spring and neap. Keep tides short. The phase chain is already finished by chapter 5.
+
+Best moment: the learner stops the day slider on Moon phases, sees a half-lit ball, and realises the "half Moon" is half of the lit half.
+
+Rewritten in this pass: none. Chapter 3 already separates the orbit from the shape. The southern-hemisphere flip stays, because an Australian learner will otherwise trust a northern diagram.
+
 ## Sources
 
 Flags: none medical, legal or safety, beyond ordinary looking at the sky. The 5 degree tilt and the southern-hemisphere view are easy to get wrong. They are checked below.

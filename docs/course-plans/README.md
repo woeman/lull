@@ -72,3 +72,44 @@ Scores are Mystery, Chain, Seen, Used, Facts, then the total.
 - Ideas: Numbering every box.
 
 Steam sits in Engines. It is the machines course. The two house courses are the home. No wing has more than two.
+
+## Build order
+
+This ranking weighs how good the course would be against how hard its pictures are to make. A course that Lull can already show goes ahead of a course that needs a new model, if the chain is as strong. Medical and licensed courses wait until the safer chains are built, because a careless draft can do harm.
+
+1. Why the Moon changes shape. Moon phases already move, including the southern view. The mystery is one almost everyone has had.
+2. When the otters leave. Remove sea otters is already in Biology. The best moment is a button Lull already has.
+3. Numbering every box. A paper ballot is enough. The count is a chain, and an Australian adult uses it.
+4. Why the bin is not full, and the price still rose. The coffee market already shifts. The graph has to stay tied to the tin.
+5. The crack beside the door. Drawings will do. The slab pack is checked. No new 3D.
+6. Why the lights stay on when the kettle trips. A circuit diagram is enough. Licensed work limits the hands, which makes the writing slower, not the picture.
+7. One breath, from nose to cell. The heart cutaway exists. The alveoli and the pressure change still need a clear drawing.
+8. Steam that never left the power station. The chain is strong. A turbine worth turning does not yet exist, and a bad model would teach less than a drawing.
+9. Flags raised after empire. The History map can step the years. Partition needs a flat map of South Asia that this plan should not pretend the globe already shows.
+10. A graze that swells. The moment is real, and the chain is sound. It is last because it is the easiest to turn into immune flashcards, and because every warning sign has to stay inside official health wording.
+
+## The ten, in that order
+
+**Why the Moon changes shape.** You can look at the Moon on any night and say why it has that shape, and why an eclipse is rare even though the Moon is full every month. Best moment: the day slider on Moon phases, when a half Moon turns out to be half of the lit half.
+
+**When the otters leave.** You can explain why taking one eater out of a kelp forest can strip the forest bare. Best moment: removing the sea otters and watching the urchins spread and the kelp shrink.
+
+**Numbering every box.** You can explain why a House ballot asks for every box to be numbered, and how a later preference can decide a seat. Best moment: excluding the last candidate and moving one ballot to its next preference.
+
+**Why the bin is not full, and the price still rose.** You can explain why a price can rise while the shelf still looks stocked, and why a failed coffee crop is not replaced next month. Best moment: the frost shift on the coffee market, kept next to the tin and the ticket.
+
+**The crack beside the door.** You can explain why a crack often appears beside a door after a dry spell, and why the cause can sit in the soil. Best moment: the side-on drawing, when one corner of the ground moves and the door racks.
+
+**Why the lights stay on when the kettle trips.** You can explain why the kitchen points can die while the hall light stays on. Best moment: the circuit diagram, when the kitchen path opens and the lighting path stays closed.
+
+**One breath, from nose to cell.** You can follow one breath from the air in the room to the oxygen a cell uses, and say why pulse and breath are one job. Best moment: the heart cutaway, two loops, lungs first and then the body.
+
+**Steam that never left the power station.** You can explain why a power station still boils water to make electricity, and why most of the fuel's heat never becomes current. Best moment: the clear gap at the kettle spout, when the white cloud turns out not to be the steam.
+
+**Flags raised after empire.** You can explain why so many new flags rose after 1945, and why a flag did not settle borders, debts or outside pressure. Best moment: stepping the map on from 1945, then seeing that the 1947 handover was also a partition.
+
+**A graze that swells.** You can explain why a graze goes red and swollen, and why that can be repair rather than only damage. Best moment: the evening knee, when ordinary warmth can be named without pretending to diagnose an infection.
+
+## What these plans are least sure of
+
+The Moon and otter chains rest on stations Lull already has. The graze course rests on health pages that must be reopened at writing time, because advice pages change. The flags course is only as fair as its few dated cases. A wider history would need more sources than this plan holds. Coffee prices also move with the exchange rate, which this course names and does not follow.

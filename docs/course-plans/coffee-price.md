@@ -136,6 +136,17 @@ Leaves open: The history course asks what changed when new flags rose after 1945
 - Numbering every box: both are rules for how a result is reached. A price is a meeting. A seat is a count of preferences.
 - Lull already has economics-2, economics-4, the coffee supply-and-demand market, and economics-5 on inflation, which is a different rise: the whole basket, not one crop.
 
+
+## Harsh read
+
+Could this be flashcards? Demand, supply, equilibrium, elasticity: yes. The stocked shelf with a higher ticket is the mystery that stops that.
+
+Where someone gets bored: chapter 4, the crossing of two curves, if the coffee tin is left behind. Keep the graph tied to the shelf.
+
+Best moment: shifting supply on the coffee market after a frost, and seeing the price rise while the course still talks about tins, not only lines.
+
+Rewritten in this pass: none. The 1975 figures stay tied to economics-4. Elasticity estimates stay disputed. A weak dollar is noted as a second cause, not folded into the frost.
+
 ## Sources
 
 Flags: money, general information, not advice to buy or sell. The 1975 figures are historical and source-bound. Café arithmetic in economics-4 is invented and must stay labelled. Elasticity estimates disagree. The exchange rate can move a local coffee price; economics-8 says a weaker Australian dollar usually raises import prices. That is a second cause, not the frost chain.

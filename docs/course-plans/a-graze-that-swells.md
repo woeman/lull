@@ -65,15 +65,15 @@ Leaves open: The quick response treats many invaders the same way. What happens 
 
 ### 4. A slower, aimed defence
 
-Question: What does the body do that the first rush of cells does not?
+Question: If the first rush treats many invaders alike, what happens when that is not enough?
 
 Chain:
 
-1. Adaptive immunity is slower and more specific.
-2. Lymphocytes are its white blood cells.
-3. B cells can become plasma cells that release antibodies, proteins that bind one microbe.
-4. T cells attack infected cells.
-5. Lymph nodes filter lymph. The spleen filters blood and hosts immune responses.
+1. The quick response in chapter 3 is general. It does not wait to name the microbe.
+2. A slower response follows, aimed at one microbe rather than at invaders in general.
+3. Some lymphocytes become cells that release antibodies. An antibody binds one microbe.
+4. Other lymphocytes attack cells that are already infected.
+5. Lymph nodes filter lymph from the tissues. The spleen filters blood. Both can host this slower response.
 
 Wrong idea: Antibodies are a cream the skin makes, or they attack every microbe equally.
 
@@ -136,6 +136,17 @@ Leaves open: The money course asks a different question: why a price can rise ev
 - When the otters leave: remove a check, and a population grows. In the graze, a broken barrier lets microbes in.
 - Numbering every box: both ask you to tell an ordinary process from a failure. In voting, an exhausted preference. In a graze, ordinary swelling versus a warning.
 - Lull already has anatomy-7, anatomy-8, Skin, Spleen and Thymus, and the white-fragment experiment for tooth and bone, which this course does not need.
+
+
+## Harsh read
+
+Could this be flashcards? Innate, adaptive, antibody, phagocyte: yes, easily. That is the main risk in the ten.
+
+Where someone gets bored: chapter 4, the immune names. It was rewritten so the question is why a general rush is not the end of the defence.
+
+Best moment: the evening knee. The graze is red and warm, and the learner can say that this can be repair, while still knowing which signs mean get help.
+
+Rewritten in this pass: chapter 4, and the infection signs, which now follow the Healthdirect page that was opened. Redness alone is not treated as proof of infection.
 
 ## Sources
 

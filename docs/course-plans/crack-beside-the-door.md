@@ -80,16 +80,17 @@ Leaves open: Before a house is built, how does anyone know how much this block i
 
 ### 5. The site is classed first
 
-Question: Why is the soil tested before the slab is designed?
+Question: Why does the same house design not suit every block?
 
 Chain:
 
-1. A geotechnical report classifies the site by expected surface movement.
-2. Under AS 2870, classes run from A, little or no movement, through S, M, H1, H2, to E, extremely reactive.
-3. Problem sites, such as fill or landslip, are Class P and need a special engineering solution.
-4. The footing and slab are meant to suit that expected movement. They do not freeze the clay.
+1. Before the slab is designed, a soil report asks how much this ground is expected to move with moisture.
+2. Sand or rock is expected to move little. Reactive clay is expected to move a lot.
+3. The footing and slab are chosen for that expected movement. A slab that suits sand is not automatically right for reactive clay.
+4. Filled ground, soft soil or landslip is a problem site and needs a special engineering solution.
+5. The class does not stop the clay moving. It tells the designer what movement the house must be able to ride.
 
-Wrong idea: A concrete slab is rigid enough that the soil class does not matter.
+Wrong idea: A concrete slab is rigid enough that the soil under it does not matter.
 
 Leaves open: After the house is standing, which cracks are ordinary, and which signs say to get a professional look?
 
@@ -136,6 +137,17 @@ Leaves open: The machines course asks a different home mystery: how steam that o
 - Why the Moon changes shape: both teach you not to trust the first tidy explanation. Earth's shadow is the wrong story for phases. Cheap plaster is often the wrong story for this crack.
 - Lull already has the slab pack. Geology holds clay and soils only in passing. The house packs are the checked source.
 
+
+## Harsh read
+
+Could this be flashcards? Site classes A to E could. That chapter was the weak one.
+
+Where someone gets bored: the old chapter 5, a list of letters. Also chapter 6, if 5 mm becomes a quiz fact with no door attached.
+
+Best moment: the side-on drawing. One corner of the ground drops, the door racks, and the crack opens where the opening is weak.
+
+Rewritten in this pass: chapter 5. It now asks why one slab does not suit every block. The class letters stay in the pack for the writer.
+
 ## Sources
 
 Flags: structural and legal. How movement works, not how to repair. Wide cracks, distorted frames, broken pipes or leaning walls need a professional. Building and plumbing work is licensed in the states the pack names. Site classes are from AS 2870 as recorded in the pack. Do not invent a class for a real house.
@@ -156,7 +168,7 @@ Flags: structural and legal. How movement works, not how to repair. Wide cracks,
 - Tree roots can dry clay and cause subsidence. A small leak can soak clay and cause swelling. Checked in Lull: slab pack, F5, F6.
 
 ### Chapter 5. The site is classed first
-- A soil report classifies expected movement. AS 2870 classes A, S, M, H1, H2, E. Class P needs a special engineering solution. Checked in Lull: slab pack, F7, F8, F9.
+- A soil report classifies expected movement. Sand or rock moves little. Reactive clay moves more. Problem sites need a special engineering solution. Checked in Lull: slab pack, F4, F7, F8, F9. The class letters A to E stay in the pack for the writer. The chapter no longer asks the learner to memorise them.
 - A slab on ground is the most common modern floor base. Checked in Lull: slab pack, F28. The course should not say every Australian house is a slab.
 
 ### Chapter 6. Hairline, and the signs that are not hairline

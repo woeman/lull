@@ -137,6 +137,17 @@ Leaves open: The home course that follows asks why a crack can open beside a doo
 - One breath: both are supply chains. Break the path, and the far end stops, even if the source is fine.
 - Lull already has the house-wiring pack, the circuits pack and lessons, and the power-grid station. Wiring work stays licensed.
 
+
+## Harsh read
+
+Could this be flashcards? Active, neutral, earth, RCD: yes. The lit hall and the dead kettle are what stop that.
+
+Where someone gets bored: chapter 5, earthing, and chapter 6, solar. Both are necessary and both can turn into a safety leaflet. Keep them as the next link in the same fault, not a list of rules.
+
+Best moment: the diagram where the kitchen circuit opens and the light circuit stays closed.
+
+Rewritten in this pass: none. The licensed-work limit stays. No reset steps.
+
 ## Sources
 
 Flags: licensed work and safety. How it works only. Fixed wiring is illegal to do yourself. Street cables can stay live when the main switch is off. Solar and batteries can stay live. No reset steps.
