@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1324">
+<title>Petrol engine · Lull</title>
+<link rel="icon" href="../../../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<div class="sky-bg" aria-hidden="true"></div>
+
+<header class="lesson-bar" id="lesson-bar">
+  <div class="bar-inner">
+    <div class="bar-brand">
+      <a class="lull-mark" href="../model/index.html" title="Open standalone 3D engine explorer">
+        <span class="lull-word">LULL</span>
+        <span class="lull-sep" aria-hidden="true">·</span>
+        <span class="lull-wing">Petrol engine</span>
+      </a>
+    </div>
+
+    <nav class="chapter-nav" id="chapter-nav" aria-label="Lesson sections"></nav>
+
+    <div class="bar-status">
+      <span class="place-readout" id="place-readout">Reading</span>
+    </div>
+  </div>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</header>
+
+<div class="lesson-shell" id="lesson-shell">
+  <!-- Sticky 3D Engine Pane (left on computer, top on phone) -->
+  <aside class="engine-pane" id="engine-pane" aria-label="Interactive 3D petrol engine">
+    <div class="engine-frame">
+      <div class="engine-stage-area">
+        <div class="engine-viewport" id="viewport"></div>
+
+        <div class="hud-top" aria-hidden="true">
+          <div class="hud-pill hud-view">
+            <span class="hud-view-kicker" id="hud-view-kicker">View</span>
+            <strong class="hud-view-name" id="hud-view-name">Cut open</strong>
+          </div>
+
+          <div class="hud-pill hud-telemetry" id="hud-telemetry">
+            <span class="hud-stroke" id="hud-stroke">Power</span>
+            <span class="hud-rpm" id="hud-rpm">750 RPM</span>
+          </div>
+        </div>
+
+        <div class="tap-hint" id="tap-hint">Drag to turn · Tap any part</div>
+
+        <article class="part-sheet" id="part-sheet" hidden aria-live="polite">
+          <div class="part-sheet-head">
+            <h2 id="part-name"></h2>
+            <button type="button" class="part-close" id="part-close" aria-label="Close part description">×</button>
+          </div>
+          <p id="part-sentence"></p>
+        </article>
+      </div>
+
+      <!-- Compact quick bar on phone / full sleek dock on desktop -->
+      <div class="engine-controls" id="engine-controls" role="toolbar" aria-label="Engine controls">
+        <div class="ctrl-primary">
+          <button type="button" class="c-btn" id="btn-play" aria-pressed="true">Play</button>
+          <button type="button" class="c-btn" id="btn-pause" aria-pressed="false">Pause</button>
+          <button type="button" class="c-btn desktop-inline" id="btn-slow" aria-pressed="false">Slow motion</button>
+          <button type="button" class="c-btn" id="btn-step">Next stroke</button>
+          <button type="button" class="c-switch" id="btn-cut" aria-pressed="true">
+            <span>Cut open</span>
+            <span class="track" aria-hidden="true"><i></i></span>
+          </button>
+          <button type="button" class="c-btn c-more-btn" id="btn-more" aria-expanded="false" aria-controls="ctrl-drawer">
+            More
+          </button>
+        </div>
+
+        <div class="ctrl-drawer" id="ctrl-drawer">
+          <div class="drawer-row">
+            <button type="button" class="c-btn mobile-only" id="btn-slow-m" aria-pressed="false">Slow motion</button>
+            <button type="button" class="c-btn" id="btn-sync" title="Return camera to this paragraph's view">Reframe</button>
+          </div>
+          <div class="speed-wrap">
+            <label for="speed-slider">Engine speed</label>
+            <input type="range" id="speed-slider" min="150" max="3000" step="50" value="750">
+            <output for="speed-slider" id="speed-out">750 RPM</output>
+          </div>
+          <p class="keys-line">Drag to turn · Scroll or pinch to zoom · <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> to orbit · Tap any part</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Scrolling Reading, Cases & Use-It Column -->
+  <main class="reading-pane" id="reading-pane">
+    <div class="reading-column">
+      <header class="lesson-hero" id="lesson-hero">
+        <span class="hero-kicker">Interactive lesson</span>
+        <h1 class="hero-title" id="lesson-title">Loading…</h1>
+        <div class="hero-rule" aria-hidden="true"><i></i></div>
+        <p class="hero-lead" id="hero-lead">Scroll to read. The engine turns, cuts open and acts out each part as you reach it.</p>
+
+        <div class="resume-banner" id="resume-banner" hidden>
+          <div class="resume-copy">
+            <span class="resume-kicker">Remembered place</span>
+            <strong id="resume-label"></strong>
+          </div>
+          <div class="resume-actions">
+            <button type="button" class="r-btn r-btn-primary" id="btn-resume">Continue</button>
+            <button type="button" class="r-btn" id="btn-restart">Start from top</button>
+          </div>
+        </div>
+
+        <ol class="hero-toc" id="hero-toc" aria-label="Chapters in this lesson"></ol>
+      </header>
+
+      <div id="chapters-root"></div>
+
+      <section class="cases-section" id="cases-section" aria-labelledby="cases-heading" hidden>
+        <header class="section-banner">
+          <span class="section-kicker">Put it together</span>
+          <h2 id="cases-heading">Three cases</h2>
+          <p class="section-intro">Read the opening, tap the checks in any order to inspect the clues on the engine, then choose the cause that fits.</p>
+        </header>
+        <div id="cases-root"></div>
+      </section>
+
+      <section class="use-section" id="use-section" aria-labelledby="use-heading" hidden>
+        <header class="section-banner">
+          <span class="section-kicker">On the road</span>
+          <h2 id="use-heading">Use it</h2>
+          <p class="section-intro">Ten real-world signs, what they mean, whether to keep driving or stop, and what to tell a mechanic.</p>
+          <div class="use-filters" id="use-filters" role="group" aria-label="Filter signs by urgency"></div>
+        </header>
+        <div class="use-grid" id="use-root"></div>
+      </section>
+
+      <footer class="lesson-footer">
+        <div class="footer-rule" aria-hidden="true"><i></i></div>
+        <p class="footer-note">Want to explore all 21 views freely? <a href="../model/index.html">Open the standalone 3D engine explorer</a>.</p>
+        <button type="button" class="r-btn" id="btn-top">Back to the top</button>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script type="module" src="lesson.js"></script>
+</body>
+</html>
