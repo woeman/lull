@@ -3,7 +3,7 @@
   "private": true,
   "description": "LULL · Quen Research Vessel. A static site: no build step is needed to run it.",
   "scripts": {
-    "test": "node tests/smoke.mjs && node tests/culture.mjs && node tests/play.mjs && node tests/review.mjs"
+    "test": "node tools/stations.mjs check && node tests/stations.mjs && node tests/smoke.mjs && node tests/culture.mjs && node tests/play.mjs && node tests/review.mjs"
   },
   "devDependencies": {
     "playwright": "^1.49.0"
