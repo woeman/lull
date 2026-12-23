@@ -430,10 +430,11 @@ try {
     check(navItems.join(',') === 'Home,Stations,Learn,Profile', 'menu has Home, Stations, Learn and Profile only: ' + navItems.join(','));
     check(await page.locator('#recall-text, #goal-text, .alm-review-nudge, #review').count() === 0, 'Home has no Morning recall or review nudge');
     check(await page.locator('.alm-tabs [role=tab]').allInnerTexts().then(x => x.join(',')) === 'Today,Visualise,Remember', 'Home has three tabs');
-    check(await page.locator('#cards article').count() === 9 && await page.locator('#cards .opts, #cards input').count() === 0, 'Today shows nine reading cards and asks nothing');
+    await page.locator('#home-facts').waitFor({ state: 'visible' });
+    check(await page.locator('#cards article').count() === 8 && await page.locator('#card-fact').count() === 0 && await page.locator('#cards .opts, #cards input').count() === 0, 'Today shows eight reading cards beneath the daily fact and asks nothing');
     check(await page.locator('#card-languages li').count() === 8, 'Today shows the word in eight languages');
-    const fact = await page.textContent('#card-fact h3'); await page.click('#card-fact .another');
-    check(await page.textContent('#card-fact h3') !== fact, 'Another one shows a different fun fact');
+    const sci = await page.textContent('#card-science h3'); await page.click('#card-science .another');
+    check(await page.textContent('#card-science h3') !== sci, 'Another one shows a different reading card');
     await page.click('[data-choose]'); await page.click('#choose .pick:has-text("Idiom")'); await page.click('#choose .sheet-head button');
     check(await page.locator('#card-idiom').count() === 1, 'a card switched on appears on Today');
     check(await page.locator('.obs-links a[aria-current=page]').textContent() === 'Home', 'the tab bar marks Home');
