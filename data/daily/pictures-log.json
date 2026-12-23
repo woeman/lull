@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-23",
+  "stories": [
+    {
+      "id": "insurance",
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    },
+    {
+      "id": "markets",
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    },
+    {
+      "id": "politics",
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    },
+    {
+      "id": "tech",
+      "tried": true,
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "panel": 2,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "panel": 3,
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "scripts": [
+    {
+      "title": "Corporate Material",
+      "lastLine": "Now it is qualified to run the company.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 8,
+        "kind": 5,
+        "total": 20
+      }
+    },
+    {
+      "title": "Executive Track",
+      "lastLine": "In business, that usually earns a bonus.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 8,
+        "kind": 7,
+        "total": 22
+      }
+    },
+    {
+      "title": "Natural Behaviour",
+      "lastLine": "At least they built something truly human.",
+      "localErrors": [],
+      "scores": {
+        "funny": 9,
+        "clear": 9,
+        "kind": 9,
+        "total": 27
+      }
+    },
+    {
+      "title": "Efficiency Savings",
+      "lastLine": "Billions saved on hiring consultants.",
+      "localErrors": [],
+      "scores": {
+        "funny": 6,
+        "clear": 8,
+        "kind": 5,
+        "total": 19
+      }
+    },
+    {
+      "title": "Meeting Key Targets",
+      "lastLine": "The machine understood the assignment perfectly.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 8,
+        "kind": 8,
+        "total": 23
+      }
+    }
+  ],
+  "chosen": "Natural Behaviour",
+  "skipped": null
+}
