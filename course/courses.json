@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "defaultCourse": "engines",
+  "wordsPerMinute": 200,
+  "courses": [
+    {
+      "id": "engines",
+      "title": "Engines",
+      "kicker": "Course",
+      "summary": "Follow a petrol engine from the turn of the key to the wheels and tailpipe, read its warning lights, and work out what is wrong when it clicks, cranks without firing, or overheats.",
+      "leadImage": "course/lead-engine.webp",
+      "leadImageAlt": "Cutaway view of a four-cylinder petrol engine showing the overhead camshaft, valves, glowing combustion in the fourth cylinder, pistons, crankshaft, starter gear and flywheel.",
+      "leadCaption": "Four-cylinder petrol engine, cut open on the power stroke.",
+      "lessons": [
+        {
+          "id": "petrol-engine",
+          "aliases": ["petrol-engines"],
+          "title": "One second inside an engine",
+          "href": "wings/engines/petrol-engines/lesson/index.html",
+          "storySrc": "course/sample-story.json",
+          "checks": {}
+        }
+      ]
+    }
+  ]
+}

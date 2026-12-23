@@ -1,0 +1,919 @@
+/* Lull Course page (course.html).
+   Phone-first at 390 px, widening to a book-like marginalia spread at 1280 px.
+   Inherits fonts and theme colours from observatory.css across all six Lull themes.
+   No gradients, no emoji, no identical card grids, no streaks or badges. */
+
+body.course-page {
+  background: var(--obs-navy);
+  color: var(--obs-ivory);
+}
+
+/* Keep the course page free of streaks from the shared bar. */
+body.course-page .obs-streak,
+body.course-page .obs-streak + svg {
+  display: none !important;
+}
+
+/* Quiet paper-like canvas: remove floating star glow on light themes and keep contrast calm. */
+body.course-page .obs-sky {
+  background: var(--obs-navy);
+}
+body.course-page .obs-sky:before,
+body.course-page .obs-sky:after {
+  opacity: 0;
+}
+
+/* Skip link for keyboard and screen-reader navigation. */
+.course-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--obs-gold);
+  color: var(--obs-on-gold);
+  font: 600 15px/1.2 var(--obs-sans);
+  text-decoration: none;
+}
+.course-skip:focus {
+  left: 12px;
+  top: 12px;
+  border-radius: 4px;
+  outline: 2px solid var(--obs-ivory);
+  outline-offset: 2px;
+}
+
+/* Main shell */
+.course-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px clamp(18px, 4.5vw, 40px) 84px;
+}
+.course-shell:focus {
+  outline: none;
+}
+.course-shell [hidden] {
+  display: none !important;
+}
+.course-shell h1,
+.course-shell h2,
+.course-shell h3 {
+  font-family: var(--obs-serif);
+  font-weight: var(--obs-display-weight);
+  color: var(--obs-ivory);
+  text-wrap: balance;
+}
+
+/* Quiet status notice (e.g. broken save recovery or unknown link fallback) */
+.course-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0 0 22px;
+  padding: 12px 16px;
+  border: 1px solid var(--obs-line-2);
+  border-left: 3px solid var(--obs-gold);
+  border-radius: 4px;
+  background: var(--obs-glass);
+  color: var(--obs-text-2);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.course-notice p {
+  margin: 0;
+  flex: 1 1 220px;
+}
+.course-notice button {
+  appearance: none;
+  border: 0;
+  padding: 6px 0;
+  background: none;
+  color: var(--obs-gold-2);
+  font: 600 14px/1.3 var(--obs-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Opening spread (Hero) ---------- */
+.course-hero {
+  display: grid;
+  gap: 24px;
+  padding: 6px 0 32px;
+}
+.course-kicker {
+  margin: 0 0 8px;
+  font: 600 12px/1.3 var(--obs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--obs-gold-2);
+}
+.course-hero h1 {
+  margin: 0;
+  font-size: clamp(36px, 8.5vw, 54px);
+  line-height: 1.06;
+  letter-spacing: var(--obs-display-spacing);
+}
+.course-summary {
+  margin: 14px 0 0;
+  max-width: 38em;
+  font-size: clamp(16.5px, 2vw, 18.5px);
+  line-height: 1.62;
+  color: var(--obs-text-2);
+}
+.course-continue-wrap {
+  margin-top: 22px;
+}
+
+/* Primary Continue control: flat solid colour, high contrast, generous tap target */
+.course-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 60px;
+  padding: 13px 20px;
+  border: 1px solid var(--obs-gold);
+  border-radius: 6px;
+  background: var(--obs-gold);
+  color: var(--obs-on-gold);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.course-continue:hover {
+  background: var(--obs-gold-2);
+  border-color: var(--obs-gold-2);
+}
+.course-continue:focus-visible {
+  outline: 2px solid var(--obs-ivory);
+  outline-offset: 3px;
+}
+.course-continue-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.course-continue-eyebrow {
+  font: 600 12px/1.25 var(--obs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--obs-on-gold);
+}
+.course-continue-title {
+  font: 600 18px/1.25 var(--obs-serif);
+  color: var(--obs-on-gold);
+}
+.course-continue-arrow {
+  flex: none;
+  font: 600 20px/1 var(--obs-sans);
+  color: var(--obs-on-gold);
+}
+
+/* Lead plate */
+.course-plate {
+  margin: 0;
+}
+.course-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--obs-line-2);
+  background: #0b1324;
+}
+.course-plate figcaption {
+  margin-top: 9px;
+  font: italic 14px/1.45 var(--obs-serif);
+  color: var(--obs-peri);
+}
+
+/* ---------- Quiet due recall line ---------- */
+.course-due {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--obs-line-2);
+  border-bottom: 1px solid var(--obs-line-2);
+  margin-bottom: 8px;
+}
+.course-due-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--obs-text-2);
+}
+.course-due-text strong {
+  color: var(--obs-ivory);
+  font-weight: 600;
+}
+.course-due-btn {
+  appearance: none;
+  padding: 8px 0;
+  min-height: 40px;
+  border: 0;
+  background: none;
+  color: var(--obs-gold-2);
+  font: 600 15px/1.3 var(--obs-sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.course-due-btn:hover {
+  color: var(--obs-ivory);
+}
+
+/* ---------- Book sections ---------- */
+.course-section {
+  display: grid;
+  gap: 18px;
+  padding: 28px 0 36px;
+  border-top: 1px solid color-mix(in srgb, var(--obs-ivory) 42%, transparent);
+  box-shadow: inset 0 3px 0 -2px color-mix(in srgb, var(--obs-ivory) 22%, transparent);
+}
+.course-sec-aside h2 {
+  margin: 0;
+  font-size: clamp(23px, 4vw, 27px);
+  line-height: 1.2;
+}
+.course-sec-sub {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--obs-text-2);
+}
+.course-sec-meta {
+  margin: 8px 0 0;
+  font: 500 13.5px/1.4 var(--obs-label);
+  color: var(--obs-peri);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Single path for chapters ---------- */
+.chapter-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chapter-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 0 14px;
+}
+.chapter-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 19px;
+}
+.chapter-rail:after {
+  content: '';
+  flex: 1;
+  width: 1px;
+  margin-top: 8px;
+  background: var(--obs-line-2);
+}
+.chapter-item:last-child .chapter-rail:after {
+  display: none;
+}
+.chapter-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--obs-line-3);
+  background: var(--obs-navy);
+  color: var(--obs-text-2);
+  font: 600 13px/1 var(--obs-mono);
+  font-variant-numeric: tabular-nums;
+}
+.chapter-item[data-status="started"] .chapter-dot {
+  border-color: var(--obs-gold);
+  background: var(--obs-accent-bg);
+  color: var(--obs-gold-2);
+}
+.chapter-item[data-status="finished"] .chapter-dot {
+  border-color: var(--obs-gold);
+  background: var(--obs-gold);
+  color: var(--obs-on-gold);
+}
+.chapter-item.is-current .chapter-dot {
+  border-width: 2px;
+  border-color: var(--obs-gold-2);
+}
+
+.chapter-link {
+  display: block;
+  padding: 15px 6px 20px 0;
+  border-top: 1px solid var(--obs-line);
+  text-decoration: none;
+  color: inherit;
+}
+.chapter-item:first-child .chapter-link {
+  border-top: 0;
+}
+.chapter-link:hover .entry-title,
+.entry-link:hover .entry-title {
+  color: var(--obs-gold-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.chapter-link:focus-visible,
+.entry-link:focus-visible,
+.course-due-btn:focus-visible,
+.course-notice button:focus-visible,
+.reader-btn:focus-visible,
+.recall-btn:focus-visible {
+  outline: 2px solid var(--obs-gold-2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Shared entry typography (chapters, cases, Use it) ---------- */
+.entry-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.entry-title {
+  margin: 0;
+  font: var(--obs-display-weight) clamp(20px, 3vw, 23px)/1.25 var(--obs-serif);
+  color: var(--obs-ivory);
+}
+.entry-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 500 13.5px/1.3 var(--obs-label);
+  color: var(--obs-peri);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.entry-status {
+  font-weight: 600;
+}
+.entry-status[data-status="started"] {
+  color: var(--obs-gold-2);
+}
+.entry-status[data-status="finished"] {
+  color: var(--obs-good);
+}
+.entry-hook {
+  margin: 6px 0 0;
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: var(--obs-text-2);
+}
+
+/* ---------- Cases & Use it ruled lists ---------- */
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.entry-row {
+  border-top: 1px solid var(--obs-line);
+}
+.entry-row:first-child {
+  border-top: 0;
+}
+.entry-link {
+  display: block;
+  width: 100%;
+  padding: 16px 6px 18px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.entry-case-num {
+  display: block;
+  margin-bottom: 3px;
+  font: 600 12px/1.2 var(--obs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--obs-peri);
+}
+.use-list .entry-title {
+  font-family: var(--obs-sans);
+  font-weight: 600;
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+.use-list .entry-hook {
+  font-size: 15px;
+  margin-top: 5px;
+}
+.use-drive {
+  display: inline-block;
+  margin-right: 8px;
+  font: 600 12.5px/1.2 var(--obs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--obs-bad);
+}
+.use-drive[data-drive="stop soon"] {
+  color: var(--obs-gold-2);
+}
+
+.course-foot {
+  margin: 8px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--obs-line);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--obs-peri);
+}
+
+/* ---------- Simple Reader Dialog (when lesson page is absent or offline) ---------- */
+.course-reader,
+.course-recall {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--obs-navy);
+  color: var(--obs-text-2);
+  font: 16px/1.6 var(--obs-sans);
+}
+html:has(.course-reader[open]),
+html:has(.course-recall[open]) {
+  overflow: hidden;
+}
+.reader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) max(18px, calc(50% - 340px)) 10px;
+  border-bottom: 1px solid var(--obs-line-2);
+  background: var(--obs-navy);
+}
+.reader-bar-title {
+  margin: 0;
+  font: 500 14px/1.3 var(--obs-label);
+  color: var(--obs-peri);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reader-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--obs-line-3);
+  border-radius: 6px;
+  background: var(--obs-glass);
+  color: var(--obs-ivory);
+  font: 600 15px/1.2 var(--obs-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.reader-btn:hover {
+  border-color: var(--obs-gold);
+  color: var(--obs-gold-2);
+}
+.reader-btn.primary {
+  border-color: var(--obs-gold);
+  background: var(--obs-gold);
+  color: var(--obs-on-gold);
+}
+.reader-btn.primary:hover {
+  border-color: var(--obs-gold-2);
+  background: var(--obs-gold-2);
+  color: var(--obs-on-gold);
+}
+.reader-btn.quiet {
+  border: 0;
+  background: none;
+  padding: 0 6px;
+  color: var(--obs-gold-2);
+}
+.reader-btn.quiet:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.reader-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 28px clamp(18px, 4.5vw, 28px) calc(64px + env(safe-area-inset-bottom));
+}
+.reader-edition-note {
+  margin: 0 0 22px;
+  padding: 11px 14px;
+  border-left: 2px solid var(--obs-gold);
+  background: var(--obs-glass);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--obs-text-2);
+}
+.reader-kicker {
+  margin: 0 0 6px;
+  font: 600 12px/1.3 var(--obs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--obs-gold-2);
+}
+.reader-page h2 {
+  margin: 0;
+  font: var(--obs-display-weight) clamp(30px, 6vw, 44px)/1.12 var(--obs-serif);
+  color: var(--obs-ivory);
+  text-wrap: balance;
+}
+.reader-meta {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--obs-peri);
+}
+.reader-prose {
+  max-width: 35em;
+  margin: 26px 0 0;
+  font-size: 17.5px;
+  line-height: 1.72;
+  color: var(--obs-text-2);
+}
+.reader-prose p {
+  margin: 0 0 1.15em;
+  text-wrap: pretty;
+}
+.reader-prose h3 {
+  margin: 1.7em 0 0.55em;
+  font: var(--obs-display-weight) 22px/1.25 var(--obs-serif);
+  color: var(--obs-ivory);
+}
+
+/* Interactive case clues & causes inside simple reader */
+.case-checks {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--obs-line);
+}
+.case-checks li {
+  border-bottom: 1px solid var(--obs-line);
+}
+.case-checks details {
+  padding: 12px 0;
+}
+.case-checks summary {
+  font-weight: 500;
+  color: var(--obs-ivory);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+.case-checks summary::-webkit-details-marker {
+  display: none;
+}
+.case-checks summary:after {
+  content: 'Check';
+  flex: none;
+  font: 600 13.5px/1.2 var(--obs-label);
+  color: var(--obs-gold-2);
+}
+.case-checks details[open] summary:after {
+  content: 'Hide';
+}
+.case-checks .check-result {
+  margin: 10px 0 2px;
+  padding-left: 14px;
+  border-left: 2px solid var(--obs-line-3);
+  color: var(--obs-text-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.case-causes {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+}
+.case-cause-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--obs-line-3);
+  border-radius: 6px;
+  background: var(--obs-glass);
+  color: var(--obs-ivory);
+  font: 500 16px/1.4 var(--obs-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.case-cause-btn:hover {
+  border-color: var(--obs-gold);
+}
+.case-cause-btn[data-picked="right"] {
+  border-color: var(--obs-good);
+}
+.case-cause-btn[data-picked="wrong"] {
+  border-color: var(--obs-bad);
+}
+.case-cause-why {
+  margin: 8px 0 0;
+  padding: 10px 14px;
+  border-left: 2px solid var(--obs-gold);
+  background: var(--obs-glass);
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: var(--obs-text-2);
+}
+.case-explain {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--obs-line-2);
+}
+
+/* Use-it field note inside simple reader */
+.use-note-dl {
+  margin: 22px 0 0;
+  border-top: 1px solid var(--obs-line);
+}
+.use-note-dl dt {
+  margin: 18px 0 4px;
+  font: 600 12px/1.3 var(--obs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--obs-gold-2);
+}
+.use-note-dl dd {
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--obs-line);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--obs-text-2);
+}
+
+.reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--obs-line-2);
+}
+.reader-status-msg {
+  width: 100%;
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--obs-good);
+}
+
+/* ---------- Recall Check Dialog (Stage 3) ---------- */
+.recall-page {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 28px clamp(18px, 4.5vw, 28px) calc(64px + env(safe-area-inset-bottom));
+}
+.recall-part-meta {
+  margin: 0 0 8px;
+  font: 600 12px/1.3 var(--obs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--obs-gold-2);
+}
+.recall-prompt {
+  margin: 0;
+  font: var(--obs-display-weight) clamp(24px, 4.8vw, 31px)/1.28 var(--obs-serif);
+  color: var(--obs-ivory);
+  text-wrap: balance;
+}
+.recall-hint {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  color: var(--obs-peri);
+}
+.recall-input {
+  width: 100%;
+  min-height: 96px;
+  margin-top: 18px;
+  padding: 13px 15px;
+  border: 1px solid var(--obs-line-3);
+  border-radius: 6px;
+  background: var(--obs-glass);
+  color: var(--obs-ivory);
+  font: 400 16px/1.55 var(--obs-sans);
+  resize: vertical;
+}
+.recall-input::placeholder {
+  color: var(--obs-peri);
+}
+.recall-input:focus {
+  outline: 2px solid var(--obs-gold-2);
+  outline-offset: 2px;
+}
+
+/* Chain-of-events ordering exercise */
+.order-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--obs-line-2);
+}
+.order-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--obs-line-2);
+}
+.order-num {
+  font: 600 14px/1 var(--obs-mono);
+  color: var(--obs-gold-2);
+  font-variant-numeric: tabular-nums;
+}
+.order-text {
+  font-size: 16px;
+  line-height: 1.48;
+  color: var(--obs-ivory);
+}
+.order-controls {
+  display: inline-flex;
+  gap: 6px;
+}
+.order-move {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--obs-line-3);
+  border-radius: 6px;
+  background: var(--obs-glass);
+  color: var(--obs-ivory);
+  font: 600 13.5px/1 var(--obs-sans);
+  cursor: pointer;
+}
+.order-move:hover:not(:disabled) {
+  border-color: var(--obs-gold);
+  color: var(--obs-gold-2);
+}
+.order-move:disabled {
+  border-color: var(--obs-line);
+  color: var(--obs-peri);
+  cursor: default;
+}
+.order-result-tag {
+  font: 600 13px/1.2 var(--obs-label);
+  color: var(--obs-good);
+}
+.order-result-tag.is-moved {
+  color: var(--obs-bad);
+}
+
+.recall-reveal-box {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--obs-line-2);
+  border-left: 3px solid var(--obs-gold);
+  border-radius: 4px;
+  background: var(--obs-glass);
+}
+.recall-reveal-label {
+  margin: 0 0 6px;
+  font: 600 12px/1.2 var(--obs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--obs-gold-2);
+}
+.recall-answer-text {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: var(--obs-ivory);
+}
+.recall-correct-chain {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--obs-ivory);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.recall-correct-chain li {
+  margin-bottom: 6px;
+}
+.recall-grade-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.recall-btn {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--obs-line-3);
+  border-radius: 6px;
+  background: var(--obs-glass-2);
+  color: var(--obs-ivory);
+  font: 600 15px/1.2 var(--obs-sans);
+  cursor: pointer;
+}
+.recall-btn:hover {
+  border-color: var(--obs-gold);
+  color: var(--obs-gold-2);
+}
+.recall-btn.is-primary {
+  border-color: var(--obs-gold);
+  background: var(--obs-gold);
+  color: var(--obs-on-gold);
+}
+.recall-btn.is-primary:hover {
+  border-color: var(--obs-gold-2);
+  background: var(--obs-gold-2);
+  color: var(--obs-on-gold);
+}
+.recall-summary-box {
+  margin-top: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--obs-line-2);
+}
+.recall-summary-box p {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--obs-text-2);
+}
+.recall-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 20px;
+}
+
+/* ---------- Wider screens (desktop 900px / 1280px) ---------- */
+@media (min-width: 860px) {
+  .course-shell {
+    padding-top: 34px;
+  }
+  .course-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 44px;
+    align-items: center;
+    padding: 10px 0 42px;
+  }
+  .course-continue {
+    width: auto;
+    min-width: 310px;
+    max-width: 100%;
+  }
+  .course-section {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 0 44px;
+    align-items: start;
+    padding: 34px 0 44px;
+  }
+  .course-sec-aside {
+    position: sticky;
+    top: calc(var(--obs-nav-h) + 20px);
+  }
+}
+
+/* Light paper themes (Museum & Atlas, Old Atlas) */
+html[data-lull-scheme="light"] .course-plate img {
+  border-color: var(--obs-line-3);
+}
+html[data-lull-scheme="light"] .course-continue {
+  font-style: normal;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body.course-page *,
+  body.course-page *:before,
+  body.course-page *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

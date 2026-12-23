@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1324">
+<title>Engines · Course · Lull Encyclopedia</title>
+<meta name="description" content="A calm course frame for Lull Encyclopedia: pick up right where you left off through chapters, real cases, roadside notes and quiet recall checks.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="observatory.css">
+<link rel="stylesheet" href="course/course.css">
+</head>
+<body class="obs-page course-page">
+<a class="course-skip" href="#main">Skip to course content</a>
+<script src="observatory-nav.js"></script>
+
+<main class="course-shell" id="main" tabindex="-1">
+  <div id="course-notice" class="course-notice" role="status" aria-live="polite" hidden></div>
+
+  <header class="course-hero" id="course-hero" aria-labelledby="course-title">
+    <div class="course-hero-copy">
+      <p class="course-kicker" id="course-kicker">Course</p>
+      <h1 id="course-title">Engines</h1>
+      <p class="course-summary" id="course-summary"></p>
+      <div class="course-continue-wrap" id="course-continue-wrap"></div>
+    </div>
+    <figure class="course-plate" id="course-plate">
+      <img id="course-lead-img" src="course/lead-engine.webp" width="736" height="540" alt="Cutaway view of a four-cylinder petrol engine showing the overhead camshaft, valves, glowing combustion in the fourth cylinder, pistons, crankshaft, starter gear and flywheel.">
+      <figcaption id="course-lead-caption"></figcaption>
+    </figure>
+  </header>
+
+  <section class="course-due" id="course-due" aria-label="Recall check" hidden></section>
+
+  <section class="course-section" id="section-chapters" aria-labelledby="heading-chapters">
+    <div class="course-sec-aside">
+      <h2 id="heading-chapters">Chapters</h2>
+      <p class="course-sec-sub" id="chapters-lesson-title"></p>
+      <p class="course-sec-meta" id="chapters-meta"></p>
+    </div>
+    <div class="course-sec-body">
+      <ol class="chapter-path" id="chapter-list"></ol>
+    </div>
+  </section>
+
+  <section class="course-section" id="section-cases" aria-labelledby="heading-cases">
+    <div class="course-sec-aside">
+      <h2 id="heading-cases">Work out what is wrong</h2>
+      <p class="course-sec-sub">Three faults from the same day, traced from what the car shows and sounds like.</p>
+      <p class="course-sec-meta" id="cases-meta"></p>
+    </div>
+    <div class="course-sec-body">
+      <ol class="entry-list" id="case-list"></ol>
+    </div>
+  </section>
+
+  <section class="course-section" id="section-use" aria-labelledby="heading-use">
+    <div class="course-sec-aside">
+      <h2 id="heading-use">Use it</h2>
+      <p class="course-sec-sub">What to notice, what it means, and what to tell a mechanic.</p>
+      <p class="course-sec-meta" id="use-meta"></p>
+    </div>
+    <div class="course-sec-body">
+      <ol class="entry-list use-list" id="use-list"></ol>
+    </div>
+  </section>
+
+  <p class="course-foot" id="course-foot"></p>
+</main>
+
+<dialog class="course-reader" id="course-reader" aria-labelledby="reader-title"></dialog>
+<dialog class="course-recall" id="course-recall" aria-labelledby="recall-title"></dialog>
+
+<script src="course/course.js"></script>
+</body>
+</html>
