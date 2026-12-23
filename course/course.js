@@ -275,7 +275,8 @@
     markOpen(item.id);
     renderAll();
 
-    if (item.kind === 'chapter' && state.lessonAvailable && !opts.forceReader) {
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    if (item.kind === 'chapter' && state.lessonAvailable && online && !opts.forceReader) {
       location.href = lessonHref(state.lesson, item);
       return;
     }
@@ -318,16 +319,20 @@
 
     const bodyNodes = [];
 
-    if (!state.lessonAvailable && item.kind === 'chapter') {
+    const offlineNow = typeof navigator !== 'undefined' && navigator.onLine === false;
+    if ((!state.lessonAvailable || offlineNow) && item.kind === 'chapter') {
       bodyNodes.push(el('p', {
         class: 'reader-edition-note',
-        text: 'The interactive lesson page is not available here or you are offline, so this chapter is open in the plain reader.'
+        text: offlineNow
+          ? 'You appear to be offline, so this chapter is open in the built-in plain reader.'
+          : 'The interactive lesson page is not available here yet, so this chapter is open in the built-in plain reader.'
       }));
     }
 
+    const readerHeading = el('h2', { id: 'reader-title', tabindex: '-1', text: item.title });
     bodyNodes.push(
       el('p', { class: 'reader-kicker', text: barLabel }),
-      el('h2', { id: 'reader-title', text: item.title }),
+      readerHeading,
       el('p', { class: 'reader-meta', text: formatMinutes(item.minutes) + ' · ' + statusLabel(status) })
     );
 
@@ -458,7 +463,7 @@
     dlg.replaceChildren(bar, page);
     dlg.scrollTop = 0;
     if (!dlg.open) dlg.showModal();
-    closeBtn.focus({ preventScroll: true });
+    readerHeading.focus({ preventScroll: true });
   }
 
   /* ---------- Stage 3: Recall checks ---------- */
@@ -501,9 +506,10 @@
 
       const page = el('div', { class: 'recall-page' });
       const kindLabel = part.kind === 'order' ? 'Put in order' : 'Explain or predict';
+      const promptHeading = el('h2', { id: 'recall-title', class: 'recall-prompt', tabindex: '-1', text: part.prompt });
       page.append(
         el('p', { class: 'recall-part-meta', text: 'Part ' + (partIdx + 1) + ' of ' + total + ' · ' + kindLabel }),
-        el('h2', { id: 'recall-title', class: 'recall-prompt', text: part.prompt })
+        promptHeading
       );
 
       const gradeWrap = el('div', { hidden: true });
@@ -540,13 +546,14 @@
 
         const list = el('ol', { class: 'order-list' });
         const revealBox = el('div', { class: 'recall-reveal-box', hidden: true });
+        const actionRow = el('div', { class: 'recall-action-row' });
         const checkBtn = el('button', {
           type: 'button',
           class: 'reader-btn primary',
           text: 'Check order',
           onclick: () => {
             checked = true;
-            checkBtn.hidden = true;
+            actionRow.hidden = true;
             drawOrderList();
             const exact = order.every((stepIdx, pos) => stepIdx === pos);
             revealBox.hidden = false;
@@ -560,6 +567,7 @@
             if (firstGrade) firstGrade.focus({ preventScroll: true });
           }
         });
+        actionRow.append(checkBtn);
 
         function drawOrderList(focusMove) {
           list.replaceChildren(...order.map((stepIdx, pos) => {
@@ -617,36 +625,38 @@
         }
 
         drawOrderList();
-        page.append(list, el('div', { class: 'reader-actions' }, checkBtn), revealBox, gradeWrap);
+        page.append(list, actionRow, revealBox, gradeWrap);
       } else {
         const inputId = 'recall-note-' + part.id;
         const input = el('textarea', {
           id: inputId,
           class: 'recall-input',
-          rows: '3',
+          rows: '2',
           placeholder: 'Optional: jot a few words before revealing…'
         });
         const revealBox = el('div', { class: 'recall-reveal-box', hidden: true },
           el('p', { class: 'recall-reveal-label', text: 'From ' + chapterTitle }),
           el('p', { class: 'recall-answer-text', text: part.answer })
         );
+        const actionRow = el('div', { class: 'recall-action-row' });
         const revealBtn = el('button', {
           type: 'button',
           class: 'reader-btn primary',
           text: 'Reveal answer',
           onclick: () => {
-            revealBtn.hidden = true;
+            actionRow.hidden = true;
             revealBox.hidden = false;
             renderGradeControls();
             const firstGrade = gradeWrap.querySelector('button');
             if (firstGrade) firstGrade.focus({ preventScroll: true });
           }
         });
+        actionRow.append(revealBtn);
 
         page.append(
           el('label', { class: 'recall-hint', for: inputId, text: 'Think through your answer, or jot a few words below, then reveal.' }),
           input,
-          el('div', { class: 'reader-actions' }, revealBtn),
+          actionRow,
           revealBox,
           gradeWrap
         );
@@ -655,7 +665,7 @@
       dlg.replaceChildren(bar, page);
       dlg.scrollTop = 0;
       if (!dlg.open) dlg.showModal();
-      barClose.focus({ preventScroll: true });
+      promptHeading.focus({ preventScroll: true });
     }
 
     function renderSummary() {

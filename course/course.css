@@ -1,11 +1,22 @@
 /* Lull Course page (course.html).
    Phone-first at 390 px, widening to a book-like marginalia spread at 1280 px.
    Inherits fonts and theme colours from observatory.css across all six Lull themes.
+   Uses rem units so browser large-text settings scale the entire page cleanly.
    No gradients, no emoji, no identical card grids, no streaks or badges. */
 
 body.course-page {
+  --course-good: var(--obs-good);
+  --course-bad: var(--obs-bad);
   background: var(--obs-navy);
   color: var(--obs-ivory);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Strengthen semantic green/red on light paper themes so contrast stays well above 4.5:1. */
+html[data-lull-scheme="light"] body.course-page {
+  --course-good: #255a3c;
+  --course-bad: #8e2c1a;
 }
 
 /* Keep the course page free of streaks from the shared bar. */
@@ -14,7 +25,7 @@ body.course-page .obs-streak + svg {
   display: none !important;
 }
 
-/* Quiet paper-like canvas: remove floating star glow on light themes and keep contrast calm. */
+/* Flat, quiet book-page background with no gradients or floating overlays. */
 body.course-page .obs-sky {
   background: var(--obs-navy);
 }
@@ -29,15 +40,15 @@ body.course-page .obs-sky:after {
   left: -9999px;
   top: 0;
   z-index: 100;
-  padding: 12px 18px;
+  padding: 0.75rem 1.125rem;
   background: var(--obs-gold);
   color: var(--obs-on-gold);
-  font: 600 15px/1.2 var(--obs-sans);
+  font: 600 0.9375rem/1.2 var(--obs-sans);
   text-decoration: none;
 }
 .course-skip:focus {
-  left: 12px;
-  top: 12px;
+  left: 0.75rem;
+  top: 0.75rem;
   border-radius: 4px;
   outline: 2px solid var(--obs-ivory);
   outline-offset: 2px;
@@ -45,9 +56,9 @@ body.course-page .obs-sky:after {
 
 /* Main shell */
 .course-shell {
-  max-width: 980px;
+  max-width: 61.25rem;
   margin: 0 auto;
-  padding: 20px clamp(18px, 4.5vw, 40px) 84px;
+  padding: 0.875rem clamp(1.125rem, 4.5vw, 2.5rem) 5.5rem;
 }
 .course-shell:focus {
   outline: none;
@@ -64,34 +75,35 @@ body.course-page .obs-sky:after {
   text-wrap: balance;
 }
 
-/* Quiet status notice (e.g. broken save recovery or unknown link fallback) */
+/* Quiet status notice (broken save recovery or unknown link fallback) */
 .course-notice {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px 16px;
-  margin: 0 0 22px;
-  padding: 12px 16px;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.375rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--obs-line-2);
   border-left: 3px solid var(--obs-gold);
   border-radius: 4px;
   background: var(--obs-glass);
   color: var(--obs-text-2);
-  font-size: 14.5px;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 .course-notice p {
   margin: 0;
-  flex: 1 1 220px;
+  flex: 1 1 14rem;
 }
 .course-notice button {
   appearance: none;
   border: 0;
-  padding: 6px 0;
+  min-height: 2.5rem;
+  padding: 0.375rem 0;
   background: none;
   color: var(--obs-gold-2);
-  font: 600 14px/1.3 var(--obs-sans);
+  font: 600 0.9375rem/1.3 var(--obs-sans);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -100,31 +112,31 @@ body.course-page .obs-sky:after {
 /* ---------- Opening spread (Hero) ---------- */
 .course-hero {
   display: grid;
-  gap: 24px;
-  padding: 6px 0 32px;
+  gap: 1.125rem;
+  padding: 0.125rem 0 1.25rem;
 }
 .course-kicker {
-  margin: 0 0 8px;
-  font: 600 12px/1.3 var(--obs-label);
+  margin: 0 0 0.375rem;
+  font: 600 0.75rem/1.3 var(--obs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--obs-gold-2);
 }
 .course-hero h1 {
   margin: 0;
-  font-size: clamp(36px, 8.5vw, 54px);
+  font-size: clamp(2.125rem, 8.2vw, 3.375rem);
   line-height: 1.06;
   letter-spacing: var(--obs-display-spacing);
 }
 .course-summary {
-  margin: 14px 0 0;
+  margin: 0.625rem 0 0;
   max-width: 38em;
-  font-size: clamp(16.5px, 2vw, 18.5px);
-  line-height: 1.62;
+  font-size: clamp(1rem, 2vw, 1.15625rem);
+  line-height: 1.56;
   color: var(--obs-text-2);
 }
 .course-continue-wrap {
-  margin-top: 22px;
+  margin-top: 1.0625rem;
 }
 
 /* Primary Continue control: flat solid colour, high contrast, generous tap target */
@@ -132,10 +144,10 @@ body.course-page .obs-sky:after {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 1.125rem;
   width: 100%;
-  min-height: 60px;
-  padding: 13px 20px;
+  min-height: 3.875rem;
+  padding: 0.875rem 1.25rem;
   border: 1px solid var(--obs-gold);
   border-radius: 6px;
   background: var(--obs-gold);
@@ -155,22 +167,22 @@ body.course-page .obs-sky:after {
 }
 .course-continue-text {
   display: grid;
-  gap: 2px;
+  gap: 0.1875rem;
   min-width: 0;
 }
 .course-continue-eyebrow {
-  font: 600 12px/1.25 var(--obs-label);
+  font: 600 0.75rem/1.25 var(--obs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--obs-on-gold);
 }
 .course-continue-title {
-  font: 600 18px/1.25 var(--obs-serif);
+  font: 600 1.125rem/1.28 var(--obs-serif);
   color: var(--obs-on-gold);
 }
 .course-continue-arrow {
   flex: none;
-  font: 600 20px/1 var(--obs-sans);
+  font: 600 1.25rem/1 var(--obs-sans);
   color: var(--obs-on-gold);
 }
 
@@ -187,8 +199,8 @@ body.course-page .obs-sky:after {
   background: #0b1324;
 }
 .course-plate figcaption {
-  margin-top: 9px;
-  font: italic 14px/1.45 var(--obs-serif);
+  margin-top: 0.5625rem;
+  font: italic 0.875rem/1.45 var(--obs-serif);
   color: var(--obs-peri);
 }
 
@@ -196,18 +208,18 @@ body.course-page .obs-sky:after {
 .course-due {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px 20px;
-  padding: 14px 0;
+  gap: 0.25rem 1rem;
+  padding: 0.625rem 0;
   border-top: 1px solid var(--obs-line-2);
-  border-bottom: 1px solid var(--obs-line-2);
-  margin-bottom: 8px;
+  margin-bottom: 0.25rem;
 }
 .course-due-text {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
+  flex: 1 1 12rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
   color: var(--obs-text-2);
 }
 .course-due-text strong {
@@ -216,12 +228,14 @@ body.course-page .obs-sky:after {
 }
 .course-due-btn {
   appearance: none;
-  padding: 8px 0;
-  min-height: 40px;
+  flex: none;
+  white-space: nowrap;
+  padding: 0.375rem 0;
+  min-height: 2.75rem;
   border: 0;
   background: none;
   color: var(--obs-gold-2);
-  font: 600 15px/1.3 var(--obs-sans);
+  font: 600 0.9375rem/1.3 var(--obs-sans);
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
@@ -233,25 +247,25 @@ body.course-page .obs-sky:after {
 /* ---------- Book sections ---------- */
 .course-section {
   display: grid;
-  gap: 18px;
-  padding: 28px 0 36px;
+  gap: 1.125rem;
+  padding: 1.75rem 0 2.25rem;
   border-top: 1px solid color-mix(in srgb, var(--obs-ivory) 42%, transparent);
   box-shadow: inset 0 3px 0 -2px color-mix(in srgb, var(--obs-ivory) 22%, transparent);
 }
 .course-sec-aside h2 {
   margin: 0;
-  font-size: clamp(23px, 4vw, 27px);
+  font-size: clamp(1.4375rem, 4vw, 1.75rem);
   line-height: 1.2;
 }
 .course-sec-sub {
-  margin: 6px 0 0;
-  font-size: 15px;
+  margin: 0.375rem 0 0;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--obs-text-2);
 }
 .course-sec-meta {
-  margin: 8px 0 0;
-  font: 500 13.5px/1.4 var(--obs-label);
+  margin: 0.5rem 0 0;
+  font: 500 0.875rem/1.4 var(--obs-label);
   color: var(--obs-peri);
   font-variant-numeric: tabular-nums;
 }
@@ -265,21 +279,21 @@ body.course-page .obs-sky:after {
 .chapter-item {
   position: relative;
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 0 14px;
+  grid-template-columns: 2.125rem minmax(0, 1fr);
+  gap: 0 0.875rem;
 }
 .chapter-rail {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 19px;
+  padding-top: 1.1875rem;
 }
 .chapter-rail:after {
   content: '';
   flex: 1;
   width: 1px;
-  margin-top: 8px;
+  margin-top: 0.5rem;
   background: var(--obs-line-2);
 }
 .chapter-item:last-child .chapter-rail:after {
@@ -288,13 +302,13 @@ body.course-page .obs-sky:after {
 .chapter-dot {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 50%;
   border: 1.5px solid var(--obs-line-3);
   background: var(--obs-navy);
   color: var(--obs-text-2);
-  font: 600 13px/1 var(--obs-mono);
+  font: 600 0.8125rem/1 var(--obs-mono);
   font-variant-numeric: tabular-nums;
 }
 .chapter-item[data-status="started"] .chapter-dot {
@@ -314,7 +328,7 @@ body.course-page .obs-sky:after {
 
 .chapter-link {
   display: block;
-  padding: 15px 6px 20px 0;
+  padding: 0.9375rem 0.375rem 1.25rem 0;
   border-top: 1px solid var(--obs-line);
   text-decoration: none;
   color: inherit;
@@ -334,33 +348,35 @@ body.course-page .obs-sky:after {
 .course-due-btn:focus-visible,
 .course-notice button:focus-visible,
 .reader-btn:focus-visible,
-.recall-btn:focus-visible {
+.recall-btn:focus-visible,
+.order-move:focus-visible,
+.case-cause-btn:focus-visible,
+.case-checks summary:focus-visible {
   outline: 2px solid var(--obs-gold-2);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 /* ---------- Shared entry typography (chapters, cases, Use it) ---------- */
+/* Phone-first: consistent vertical stack so metadata never jumps left/right mid-list. */
 .entry-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
 }
 .entry-title {
   margin: 0;
-  font: var(--obs-display-weight) clamp(20px, 3vw, 23px)/1.25 var(--obs-serif);
+  font: var(--obs-display-weight) clamp(1.25rem, 3vw, 1.4375rem)/1.25 var(--obs-serif);
   color: var(--obs-ivory);
 }
 .entry-meta {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
-  font: 500 13.5px/1.3 var(--obs-label);
+  gap: 0.25rem 0.5625rem;
+  font: 500 0.875rem/1.35 var(--obs-label);
   color: var(--obs-peri);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 .entry-status {
   font-weight: 600;
@@ -369,11 +385,11 @@ body.course-page .obs-sky:after {
   color: var(--obs-gold-2);
 }
 .entry-status[data-status="finished"] {
-  color: var(--obs-good);
+  color: var(--course-good);
 }
 .entry-hook {
-  margin: 6px 0 0;
-  font-size: 15.5px;
+  margin: 0.4375rem 0 0;
+  font-size: 0.96875rem;
   line-height: 1.56;
   color: var(--obs-text-2);
 }
@@ -393,7 +409,7 @@ body.course-page .obs-sky:after {
 .entry-link {
   display: block;
   width: 100%;
-  padding: 16px 6px 18px 0;
+  padding: 1rem 0.375rem 1.125rem 0;
   border: 0;
   background: none;
   color: inherit;
@@ -403,8 +419,8 @@ body.course-page .obs-sky:after {
 }
 .entry-case-num {
   display: block;
-  margin-bottom: 3px;
-  font: 600 12px/1.2 var(--obs-label);
+  margin-bottom: 0.1875rem;
+  font: 600 0.75rem/1.2 var(--obs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--obs-peri);
@@ -412,35 +428,35 @@ body.course-page .obs-sky:after {
 .use-list .entry-title {
   font-family: var(--obs-sans);
   font-weight: 600;
-  font-size: 16.5px;
-  line-height: 1.4;
+  font-size: 1.03125rem;
+  line-height: 1.42;
 }
 .use-list .entry-hook {
-  font-size: 15px;
-  margin-top: 5px;
+  font-size: 0.9375rem;
+  margin-top: 0.375rem;
 }
 .use-drive {
   display: inline-block;
-  margin-right: 8px;
-  font: 600 12.5px/1.2 var(--obs-label);
+  margin-right: 0.5rem;
+  font: 600 0.8125rem/1.2 var(--obs-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--obs-bad);
+  color: var(--course-bad);
 }
 .use-drive[data-drive="stop soon"] {
   color: var(--obs-gold-2);
 }
 
 .course-foot {
-  margin: 8px 0 0;
-  padding-top: 18px;
+  margin: 0.5rem 0 0;
+  padding-top: 1.125rem;
   border-top: 1px solid var(--obs-line);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--obs-peri);
 }
 
-/* ---------- Simple Reader Dialog (when lesson page is absent or offline) ---------- */
+/* ---------- Simple Reader & Recall Check Dialogs ---------- */
 .course-reader,
 .course-recall {
   width: 100%;
@@ -455,7 +471,7 @@ body.course-page .obs-sky:after {
   overscroll-behavior: contain;
   background: var(--obs-navy);
   color: var(--obs-text-2);
-  font: 16px/1.6 var(--obs-sans);
+  font: 1rem/1.6 var(--obs-sans);
 }
 html:has(.course-reader[open]),
 html:has(.course-recall[open]) {
@@ -466,33 +482,31 @@ html:has(.course-recall[open]) {
   top: 0;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: calc(10px + env(safe-area-inset-top)) max(18px, calc(50% - 340px)) 10px;
+  gap: 0.5rem 0.75rem;
+  padding: calc(0.625rem + env(safe-area-inset-top)) max(1.125rem, calc(50% - 21.25rem)) 0.625rem;
   border-bottom: 1px solid var(--obs-line-2);
   background: var(--obs-navy);
 }
 .reader-bar-title {
   margin: 0;
-  font: 500 14px/1.3 var(--obs-label);
+  font: 500 0.875rem/1.3 var(--obs-label);
   color: var(--obs-peri);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .reader-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
   border: 1px solid var(--obs-line-3);
   border-radius: 6px;
   background: var(--obs-glass);
   color: var(--obs-ivory);
-  font: 600 15px/1.2 var(--obs-sans);
+  font: 600 0.9375rem/1.25 var(--obs-sans);
   text-decoration: none;
   cursor: pointer;
 }
@@ -513,7 +527,7 @@ html:has(.course-recall[open]) {
 .reader-btn.quiet {
   border: 0;
   background: none;
-  padding: 0 6px;
+  padding: 0.5rem 0.375rem;
   color: var(--obs-gold-2);
 }
 .reader-btn.quiet:hover {
@@ -522,41 +536,45 @@ html:has(.course-recall[open]) {
 }
 
 .reader-page {
-  max-width: 700px;
+  max-width: 43.75rem;
   margin: 0 auto;
-  padding: 28px clamp(18px, 4.5vw, 28px) calc(64px + env(safe-area-inset-bottom));
+  padding: 1.75rem clamp(1.125rem, 4.5vw, 1.75rem) calc(4rem + env(safe-area-inset-bottom));
 }
 .reader-edition-note {
-  margin: 0 0 22px;
-  padding: 11px 14px;
+  margin: 0 0 1.375rem;
+  padding: 0.75rem 0.9375rem;
   border-left: 2px solid var(--obs-gold);
   background: var(--obs-glass);
-  font-size: 14px;
+  font-size: 0.90625rem;
   line-height: 1.5;
   color: var(--obs-text-2);
 }
 .reader-kicker {
-  margin: 0 0 6px;
-  font: 600 12px/1.3 var(--obs-label);
+  margin: 0 0 0.375rem;
+  font: 600 0.75rem/1.3 var(--obs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--obs-gold-2);
 }
 .reader-page h2 {
   margin: 0;
-  font: var(--obs-display-weight) clamp(30px, 6vw, 44px)/1.12 var(--obs-serif);
+  font: var(--obs-display-weight) clamp(1.875rem, 6vw, 2.75rem)/1.12 var(--obs-serif);
   color: var(--obs-ivory);
   text-wrap: balance;
 }
+.reader-page h2:focus,
+.recall-prompt:focus {
+  outline: none;
+}
 .reader-meta {
-  margin: 10px 0 0;
-  font-size: 14px;
+  margin: 0.625rem 0 0;
+  font-size: 0.90625rem;
   color: var(--obs-peri);
 }
 .reader-prose {
-  max-width: 35em;
-  margin: 26px 0 0;
-  font-size: 17.5px;
+  max-width: 36em;
+  margin: 1.625rem 0 0;
+  font-size: 1.09375rem;
   line-height: 1.72;
   color: var(--obs-text-2);
 }
@@ -566,14 +584,14 @@ html:has(.course-recall[open]) {
 }
 .reader-prose h3 {
   margin: 1.7em 0 0.55em;
-  font: var(--obs-display-weight) 22px/1.25 var(--obs-serif);
+  font: var(--obs-display-weight) 1.375rem/1.25 var(--obs-serif);
   color: var(--obs-ivory);
 }
 
 /* Interactive case clues & causes inside simple reader */
 .case-checks {
   list-style: none;
-  margin: 14px 0 0;
+  margin: 0.875rem 0 0;
   padding: 0;
   border-top: 1px solid var(--obs-line);
 }
@@ -581,7 +599,7 @@ html:has(.course-recall[open]) {
   border-bottom: 1px solid var(--obs-line);
 }
 .case-checks details {
-  padding: 12px 0;
+  padding: 0.75rem 0;
 }
 .case-checks summary {
   font-weight: 500;
@@ -590,7 +608,7 @@ html:has(.course-recall[open]) {
   list-style: none;
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 0.75rem;
   align-items: baseline;
 }
 .case-checks summary::-webkit-details-marker {
@@ -599,34 +617,34 @@ html:has(.course-recall[open]) {
 .case-checks summary:after {
   content: 'Check';
   flex: none;
-  font: 600 13.5px/1.2 var(--obs-label);
+  font: 600 0.875rem/1.2 var(--obs-label);
   color: var(--obs-gold-2);
 }
 .case-checks details[open] summary:after {
   content: 'Hide';
 }
 .case-checks .check-result {
-  margin: 10px 0 2px;
-  padding-left: 14px;
+  margin: 0.625rem 0 0.125rem;
+  padding-left: 0.875rem;
   border-left: 2px solid var(--obs-line-3);
   color: var(--obs-text-2);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
 }
 .case-causes {
   display: grid;
-  gap: 10px;
-  margin: 14px 0 0;
+  gap: 0.625rem;
+  margin: 0.875rem 0 0;
 }
 .case-cause-btn {
   width: 100%;
-  min-height: 48px;
-  padding: 12px 16px;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--obs-line-3);
   border-radius: 6px;
   background: var(--obs-glass);
   color: var(--obs-ivory);
-  font: 500 16px/1.4 var(--obs-sans);
+  font: 500 1rem/1.4 var(--obs-sans);
   text-align: left;
   cursor: pointer;
 }
@@ -634,43 +652,43 @@ html:has(.course-recall[open]) {
   border-color: var(--obs-gold);
 }
 .case-cause-btn[data-picked="right"] {
-  border-color: var(--obs-good);
+  border-color: var(--course-good);
 }
 .case-cause-btn[data-picked="wrong"] {
-  border-color: var(--obs-bad);
+  border-color: var(--course-bad);
 }
 .case-cause-why {
-  margin: 8px 0 0;
-  padding: 10px 14px;
+  margin: 0.5rem 0 0;
+  padding: 0.625rem 0.875rem;
   border-left: 2px solid var(--obs-gold);
   background: var(--obs-glass);
-  font-size: 15.5px;
+  font-size: 0.96875rem;
   line-height: 1.58;
   color: var(--obs-text-2);
 }
 .case-explain {
-  margin-top: 22px;
-  padding-top: 18px;
+  margin-top: 1.375rem;
+  padding-top: 1.125rem;
   border-top: 1px solid var(--obs-line-2);
 }
 
 /* Use-it field note inside simple reader */
 .use-note-dl {
-  margin: 22px 0 0;
+  margin: 1.375rem 0 0;
   border-top: 1px solid var(--obs-line);
 }
 .use-note-dl dt {
-  margin: 18px 0 4px;
-  font: 600 12px/1.3 var(--obs-label);
+  margin: 1.125rem 0 0.25rem;
+  font: 600 0.75rem/1.3 var(--obs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--obs-gold-2);
 }
 .use-note-dl dd {
-  margin: 0 0 16px;
-  padding-bottom: 16px;
+  margin: 0 0 1rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--obs-line);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--obs-text-2);
 }
@@ -679,41 +697,41 @@ html:has(.course-recall[open]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  margin-top: 32px;
-  padding-top: 22px;
+  gap: 0.75rem 1rem;
+  margin-top: 2rem;
+  padding-top: 1.375rem;
   border-top: 1px solid var(--obs-line-2);
 }
 .reader-status-msg {
   width: 100%;
   margin: 0;
-  font-size: 14.5px;
-  color: var(--obs-good);
+  font-size: 0.9375rem;
+  color: var(--course-good);
 }
 
-/* ---------- Recall Check Dialog (Stage 3) ---------- */
+/* ---------- Recall Check Dialog ---------- */
 .recall-page {
-  max-width: 660px;
+  max-width: 41.25rem;
   margin: 0 auto;
-  padding: 28px clamp(18px, 4.5vw, 28px) calc(64px + env(safe-area-inset-bottom));
+  padding: 1.25rem clamp(1.125rem, 4.5vw, 1.75rem) calc(3.5rem + env(safe-area-inset-bottom));
 }
 .recall-part-meta {
-  margin: 0 0 8px;
-  font: 600 12px/1.3 var(--obs-label);
+  margin: 0 0 0.375rem;
+  font: 600 0.75rem/1.3 var(--obs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--obs-gold-2);
 }
 .recall-prompt {
   margin: 0;
-  font: var(--obs-display-weight) clamp(24px, 4.8vw, 31px)/1.28 var(--obs-serif);
+  font: var(--obs-display-weight) clamp(1.4375rem, 4.6vw, 1.9375rem)/1.25 var(--obs-serif);
   color: var(--obs-ivory);
   text-wrap: balance;
 }
 .recall-hint {
   display: block;
-  margin: 10px 0 0;
-  font-size: 14.5px;
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
   color: var(--obs-peri);
 }
 .course-sr-only {
@@ -729,14 +747,14 @@ html:has(.course-recall[open]) {
 }
 .recall-input {
   width: 100%;
-  min-height: 96px;
-  margin-top: 18px;
-  padding: 13px 15px;
+  min-height: 4.5rem;
+  margin-top: 0.875rem;
+  padding: 0.75rem 0.9375rem;
   border: 1px solid var(--obs-line-3);
   border-radius: 6px;
   background: var(--obs-glass);
   color: var(--obs-ivory);
-  font: 400 16px/1.55 var(--obs-sans);
+  font: 400 1rem/1.5 var(--obs-sans);
   resize: vertical;
 }
 .recall-input::placeholder {
@@ -750,41 +768,41 @@ html:has(.course-recall[open]) {
 /* Chain-of-events ordering exercise */
 .order-list {
   list-style: none;
-  margin: 18px 0 0;
+  margin: 0.875rem 0 0;
   padding: 0;
   border-top: 1px solid var(--obs-line-2);
 }
 .order-item {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  gap: 8px 12px;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  gap: 0.375rem 0.75rem;
   align-items: center;
-  padding: 12px 0;
+  padding: 0.5625rem 0;
   border-bottom: 1px solid var(--obs-line-2);
 }
 .order-num {
-  font: 600 14px/1 var(--obs-mono);
+  font: 600 0.875rem/1 var(--obs-mono);
   color: var(--obs-gold-2);
   font-variant-numeric: tabular-nums;
 }
 .order-text {
-  font-size: 16px;
-  line-height: 1.48;
+  font-size: 0.96875rem;
+  line-height: 1.44;
   color: var(--obs-ivory);
 }
 .order-controls {
   display: inline-flex;
-  gap: 6px;
+  gap: 0.375rem;
 }
 .order-move {
-  min-width: 40px;
-  min-height: 40px;
-  padding: 0 10px;
+  min-width: 2.75rem;
+  min-height: 2.5rem;
+  padding: 0 0.625rem;
   border: 1px solid var(--obs-line-3);
   border-radius: 6px;
   background: var(--obs-glass);
   color: var(--obs-ivory);
-  font: 600 13.5px/1 var(--obs-sans);
+  font: 600 0.875rem/1 var(--obs-sans);
   cursor: pointer;
 }
 .order-move:hover:not(:disabled) {
@@ -797,58 +815,64 @@ html:has(.course-recall[open]) {
   cursor: default;
 }
 .order-result-tag {
-  font: 600 13px/1.2 var(--obs-label);
-  color: var(--obs-good);
+  font: 600 0.84375rem/1.2 var(--obs-label);
+  color: var(--course-good);
 }
 .order-result-tag.is-moved {
-  color: var(--obs-bad);
+  color: var(--course-bad);
 }
 
 .recall-reveal-box {
-  margin-top: 22px;
-  padding: 18px 20px;
+  margin-top: 1rem;
+  padding: 1rem 1.125rem;
   border: 1px solid var(--obs-line-2);
   border-left: 3px solid var(--obs-gold);
   border-radius: 4px;
   background: var(--obs-glass);
 }
+.recall-action-row {
+  margin-top: 1rem;
+}
+.recall-action-row[hidden] {
+  display: none;
+}
 .recall-reveal-label {
-  margin: 0 0 6px;
-  font: 600 12px/1.2 var(--obs-label);
+  margin: 0 0 0.375rem;
+  font: 600 0.75rem/1.2 var(--obs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--obs-gold-2);
 }
 .recall-answer-text {
   margin: 0;
-  font-size: 16.5px;
+  font-size: 1.03125rem;
   line-height: 1.62;
   color: var(--obs-ivory);
 }
 .recall-correct-chain {
-  margin: 12px 0 0;
-  padding-left: 20px;
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
   color: var(--obs-ivory);
-  font-size: 15.5px;
+  font-size: 0.96875rem;
   line-height: 1.55;
 }
 .recall-correct-chain li {
-  margin-bottom: 6px;
+  margin-bottom: 0.375rem;
 }
 .recall-grade-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.625rem;
+  margin-top: 1rem;
 }
 .recall-btn {
-  min-height: 48px;
-  padding: 10px 12px;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
   border: 1px solid var(--obs-line-3);
   border-radius: 6px;
   background: var(--obs-glass-2);
   color: var(--obs-ivory);
-  font: 600 15px/1.2 var(--obs-sans);
+  font: 600 0.9375rem/1.2 var(--obs-sans);
   cursor: pointer;
 }
 .recall-btn:hover {
@@ -866,48 +890,73 @@ html:has(.course-recall[open]) {
   color: var(--obs-on-gold);
 }
 .recall-summary-box {
-  margin-top: 16px;
-  padding: 20px 0;
+  margin-top: 1rem;
+  padding: 1.25rem 0;
   border-top: 1px solid var(--obs-line-2);
 }
 .recall-summary-box p {
-  margin: 0 0 14px;
-  font-size: 17px;
+  margin: 0 0 0.875rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--obs-text-2);
 }
 .recall-summary-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 16px;
-  margin-top: 20px;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
 }
 
-/* ---------- Wider screens (desktop 900px / 1280px) ---------- */
+/* ---------- Mid & wider screens ---------- */
+@media (min-width: 600px) {
+  /* Book table-of-contents alignment: title on left, reading time and status right-aligned cleanly. */
+  .entry-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1.25rem;
+    align-items: baseline;
+  }
+  .entry-meta {
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+}
+
 @media (min-width: 860px) {
   .course-shell {
-    padding-top: 34px;
+    padding-top: 2.125rem;
   }
   .course-hero {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 44px;
+    gap: 2.75rem;
     align-items: center;
-    padding: 10px 0 42px;
+    padding: 0.625rem 0 2.625rem;
   }
   .course-continue {
     width: auto;
-    min-width: 310px;
+    min-width: 19.5rem;
     max-width: 100%;
   }
   .course-section {
-    grid-template-columns: 230px minmax(0, 1fr);
-    gap: 0 44px;
+    grid-template-columns: 14.375rem minmax(0, 1fr);
+    gap: 0 2.75rem;
     align-items: start;
-    padding: 34px 0 44px;
+    padding: 2.125rem 0 2.75rem;
   }
   .course-sec-aside {
     position: sticky;
-    top: calc(var(--obs-nav-h) + 20px);
+    top: calc(var(--obs-nav-h) + 1.25rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .order-item {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+  .order-controls,
+  .order-result-tag {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0.25rem;
   }
 }
 

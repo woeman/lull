@@ -165,18 +165,11 @@
 
   function normalizeState(raw) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const isPlainObj = v => typeof v === 'object' && v !== null && !Array.isArray(v);
+    if (raw.items !== undefined && !isPlainObj(raw.items)) return null;
+    if (raw.checks !== undefined && !isPlainObj(raw.checks)) return null;
+    if (raw.last !== undefined && !isPlainObj(raw.last)) return null;
     const out = blank();
-    let hadInvalidRoot = false;
-    if (raw.items !== undefined && (typeof raw.items !== 'object' || raw.items === null || Array.isArray(raw.items))) {
-      hadInvalidRoot = true;
-    }
-    if (raw.checks !== undefined && (typeof raw.checks !== 'object' || raw.checks === null || Array.isArray(raw.checks))) {
-      hadInvalidRoot = true;
-    }
-    if (raw.last !== undefined && (typeof raw.last !== 'object' || raw.last === null || Array.isArray(raw.last))) {
-      hadInvalidRoot = true;
-    }
-    if (hadInvalidRoot && !raw.items && !raw.checks) return null;
 
     if (raw.items && typeof raw.items === 'object' && !Array.isArray(raw.items)) {
       for (const [k, rec] of Object.entries(raw.items)) {
