@@ -59,7 +59,7 @@ Joke about systems, jargon, money and absurd situations. Never joke about victim
 
 Make it in two steps: write it, then one strict edit that cuts dull or clichéd lines and anything the sources do not support. If the edit cuts a full draft under 300 words, keep the draft when the draft still passes. If the sources can fill 300 words and the read is still short, ask for a fuller one, and ask once more if it is still short. Then fact-check. If the long read fails, or has not been written yet, save the story without `long`.
 
-If the source says an approval happened last week, the summary must say last week. A weekday that is not in the source is removed before the story is checked, and a failed short draft may be rewritten twice. A fact check that only says a thinker or lens is absent is ignored. A fact check that names a news detail the source does not report still counts.
+If the source says an approval happened last week, the summary must say last week. A weekday that is not in the source is removed before the story is checked, and a failed short draft may be rewritten twice. West Australia is rewritten to Western Australia. A later run drops a saved short story that fails the source checks, and drops a long read that states a quoted figure as if it were a settled fact. A fact check that only says a thinker or lens is absent is ignored. A fact check that names a news detail the source does not report still counts.
 
 ## Pictures
 

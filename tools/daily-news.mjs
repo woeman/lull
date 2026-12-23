@@ -282,7 +282,10 @@ const US_TO_AU = {
   specialize: 'specialise', specializes: 'specialises', specialized: 'specialised', specializing: 'specialising',
   specialization: 'specialisation',
   utilize: 'utilise', utilizes: 'utilises', utilizing: 'utilising', utilized: 'utilised', utilization: 'utilisation',
-  authorize: 'authorise', authorizes: 'authorises', authorizing: 'authorising', authorized: 'authorised'
+  authorize: 'authorise', authorizes: 'authorises', authorizing: 'authorising', authorized: 'authorised',
+  visualization: 'visualisation', visualizations: 'visualisations', visualize: 'visualise',
+  skepticism: 'scepticism', skeptical: 'sceptical',
+  criticized: 'criticised', criticize: 'criticise', criticizing: 'criticising'
 };
 const US_SPELLING = new RegExp('\\b(' + Object.keys(US_TO_AU).join('|') + ')\\b', 'i');
 
@@ -294,7 +297,7 @@ const matchCase = (sample, replacement) => {
 
 export function australianise(text, sourceText = '') {
   const source = String(sourceText || '');
-  return String(text || '').replace(/https?:\/\/\S+/g, link => '\u0000' + link + '\u0000').split('\u0000').map((part, i) => {
+  return String(text || '').replace(/\bWest Australia\b/g, 'Western Australia').replace(/https?:\/\/\S+/g, link => '\u0000' + link + '\u0000').split('\u0000').map((part, i) => {
     if (i % 2) return part;
     return part.replace(/\b[A-Za-z]+\b/g, (word, offset, whole) => {
       const au = US_TO_AU[word.toLowerCase()];
@@ -329,6 +332,14 @@ function australianiseStory(story, sourceText) {
       block.positions[p.key] = Array.isArray(block.positions?.[p.key]) ? [text] : text;
     }
     if (lens.id === 'prism') block.takeaway = fix(block.takeaway || story.takeaway || story.why || '');
+  }
+  if (story.long?.paragraphs) {
+    story.long.paragraphs = story.long.paragraphs.map(p => ({
+      ...p,
+      heading: p.heading ? fix(p.heading) : p.heading,
+      text: fix(p.text)
+    }));
+    story.long.words = wordCount(story.long.paragraphs.map(p => [p.heading, p.text].filter(Boolean).join(' ')).join(' '));
   }
   return story;
 }
@@ -393,6 +404,18 @@ export function keepFactClaim(claim, sourceText) {
   const inventedNumber = [...numbersIn(paragraph)].some(n => !sourceNums.has(n) && !sourceNums.has(n.replace(/,/g, '')));
   if (inventedNumber) return true;
   return !(lensLine && frameworkOnly && thinkerComplaint && !newsComplaint);
+}
+export function quotedFigureAsFact(text, source) {
+  const names = sourceNames(source);
+  const sourceSentences = sentences(source);
+  for (const n of numbersIn(text)) {
+    const mentions = sourceSentences.filter(s => s.includes(n) || s.includes(n.replace(/,/g, '')));
+    if (!mentions.length) continue;
+    if (!mentions.every(s => /["“]/.test(s))) continue;
+    const used = sentences(text).filter(s => s.includes(n) || new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '-year', 'i').test(s));
+    if (used.some(s => !mentionsName(s, names))) return true;
+  }
+  return false;
 }
 export function lensNewsMissing(text, source) {
   const written = String(text || '');
@@ -1198,6 +1221,21 @@ export async function runDailyNews(opts = {}) {
       continue;
     }
     const kept = australianiseStory({ ...story, rank: Number(story.rank) || (story.lead ? 1 : i + 2) }, sourceText || story.summary);
+    if (sourceText) {
+      const shortErrors = checkStory({ ...kept, why: kept.why, reason: kept.why }, { text: sourceText, source: story.source, link: story.link }).filter(e => !/lens|prism|ethos|spotlight|lenses/.test(e));
+      if (shortErrors.length) {
+        log.error(story.id + ' was dropped because the saved short story failed checks: ' + shortErrors.join('; '));
+        continue;
+      }
+    }
+    if (sourceText && kept.long?.paragraphs?.length) {
+      const longErrors = checkLong(kept.long, { summary: kept.summary, sourceText, sad: isSadStory(sourceText + ' ' + kept.title + ' ' + kept.summary) });
+      if (quotedFigureAsFact(longText(kept.long), sourceText)) longErrors.push('long read states a quoted figure as fact');
+      if (longErrors.length) {
+        log.error(story.id + ' long read was dropped because it failed checks: ' + longErrors.join('; '));
+        delete kept.long;
+      }
+    }
     if (sourceText && kept.frameworks) {
       const lensText = storyBlob({ frameworks: kept.frameworks });
       const item = { text: sourceText, source: story.source, link: story.link };

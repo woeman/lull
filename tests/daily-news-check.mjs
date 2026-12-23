@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
+  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -538,6 +538,9 @@ check(repairSummary('The minister granted final approval today.', 'The minister 
 check(!watchLinkAllowed('https://www.abc.net.au/news/2026-12-23/wrong-link/1', [{ link: LINKS.insurance }]), 'a watch link that is not one of today\'s sources is refused');
 check(watchLinkAllowed(LINKS.insurance, [{ link: LINKS.insurance }]), 'a watch link from today\'s story is allowed');
 check(australianise('Builders specialize in Canberra homes.') === 'Builders specialise in Canberra homes.', 'specialize is rewritten to Australian spelling');
+check(australianise("West Australia's Environment Minister") === "Western Australia's Environment Minister", 'West Australia is rewritten to Western Australia');
+check(quotedFigureAsFact('The approved venture will dredge the seabed over a 15-year period.', 'Kununurra angler Brad Pasfield remains opposed. Brad Pasfield said "15 years is a very long time."'), 'a quoted figure told as a settled fact fails');
+check(!quotedFigureAsFact('Brad Pasfield said 15 years is a long time for the Cambridge Gulf.', 'Kununurra angler Brad Pasfield remains opposed. Brad Pasfield said "15 years is a very long time."'), 'a quoted figure named to its speaker passes');
 check(choosePicture(CATALOG, 'politics.webp', { topic: 'politics', sad: false, usedToday: new Set(), usedRecently: new Set(), storyText: 'A calm harbour note about trade.', exists: () => true }).file === 'spare.webp', 'a picture whose theme is absent gives way to a picture whose theme is in the story');
 check(choosePicture(CATALOG, 'politics.webp', { topic: 'politics', sad: false, usedToday: new Set(), usedRecently: new Set(), storyText: 'A harbour note with no picture theme.', exists: () => true }).file === 'politics.webp', 'a picture whose theme is absent stays if no better picture fits');
 check(!fitsTopic({ title: 'Molly Picklum claims surfing crown', body: 'She won at Pipeline.', topics: ['politics'] }, 'politics'), 'a sport story is not treated as politics');
