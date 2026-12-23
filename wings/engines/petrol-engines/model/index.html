@@ -83,7 +83,7 @@
   <section class="views-panel" aria-label="Camera and lesson views">
     <div class="views-head">
       <h2>Views</h2>
-      <p class="views-note">Step 1 views active · Step 2 views queued</p>
+      <p class="views-note">All 21 engine &amp; lesson views active via <code>showView(name)</code></p>
     </div>
     <div class="view-grid" id="view-grid"></div>
     <p class="stroke-desc" id="stroke-desc"></p>
@@ -91,7 +91,7 @@
 </main>
 
 <script type="module">
-import { mountEngine, STEP1_VIEWS } from './engine.js';
+import { mountEngine, VIEWS } from './engine.js';
 
 const ALL_VIEWS = [
   ['whole', 'Whole'],
@@ -155,6 +155,13 @@ function renderStrokeInfo(st) {
   }
 }
 
+const OVERLAY_VIEWS = new Set(['energy', 'dashboard', 'firing-order']);
+let currentPart = null;
+
+function updateTapPrompt(viewName) {
+  tapPrompt.hidden = Boolean(currentPart) || OVERLAY_VIEWS.has(viewName);
+}
+
 function syncUI(st) {
   btnPlay.setAttribute('aria-pressed', String(st.playing && !st.slowMotion));
   btnPause.setAttribute('aria-pressed', String(!st.playing));
@@ -165,13 +172,15 @@ function syncUI(st) {
   for (const b of viewGrid.querySelectorAll('.view-btn')) {
     b.setAttribute('aria-pressed', String(b.dataset.view === st.view));
   }
+  updateTapPrompt(st.view);
   renderStrokeInfo(st);
 }
 
 function showPart(part) {
+  currentPart = part;
   if (!part) {
     partCard.hidden = true;
-    tapPrompt.hidden = false;
+    updateTapPrompt(engine?.getState()?.view);
     return;
   }
   partName.textContent = part.name;
@@ -180,20 +189,15 @@ function showPart(part) {
   tapPrompt.hidden = true;
 }
 
-// Build buttons for every view (Step 1 active, Step 2 queued clearly)
+// Build buttons for all 21 views
 for (const [id, label] of ALL_VIEWS) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'view-btn';
   b.dataset.view = id;
   b.textContent = label;
-  if (STEP1_VIEWS[id]) {
-    b.setAttribute('aria-pressed', String(id === 'cut-open'));
-    b.addEventListener('click', () => engine?.showView(id));
-  } else {
-    b.disabled = true;
-    b.title = 'Coming in Step 2';
-  }
+  b.setAttribute('aria-pressed', String(id === 'cut-open'));
+  b.addEventListener('click', () => engine?.showView(id));
   viewGrid.append(b);
 }
 
@@ -209,7 +213,7 @@ globalThis.petrolEngine = engine;
 
 // Support ?view=<name> query parameter for direct testing & screenshots
 const initView = new URLSearchParams(location.search).get('view');
-if (initView && STEP1_VIEWS[initView]) {
+if (initView && VIEWS[initView]) {
   engine.showView(initView, { immediate: true });
 }
 

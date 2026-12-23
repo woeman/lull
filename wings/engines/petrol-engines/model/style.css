@@ -630,3 +630,173 @@ body {
     transition: none;
   }
 }
+
+/* ---------- Stage 2 Overlays (Dashboard Gauges, Energy Breakdown, Firing Strip) ---------- */
+.eng-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 14px;
+  z-index: 4;
+}
+.eng-overlays [hidden] {
+  display: none !important;
+}
+
+/* Dashboard precision analog gauges */
+.eng-dash {
+  margin: auto 0 2px;
+  padding: 12px 18px 10px;
+  border: 1px solid color-mix(in srgb, var(--gold) 44%, transparent);
+  border-radius: 18px;
+  background: rgba(10, 17, 33, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -24px #000;
+  max-width: min(410px, 100%);
+  width: 100%;
+}
+.eng-dash-dials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.eng-dial svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.eng-dash-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+  text-align: center;
+}
+
+/* Energy flow pack-numbers strip */
+.eng-energy {
+  width: min(560px, 100%);
+  padding: 11px 14px;
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+  border-radius: 14px;
+  background: rgba(11, 19, 36, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 16px 36px -20px #000;
+}
+.eng-energy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+}
+.eng-energy-head strong {
+  font: 500 15px/1.2 var(--serif);
+  color: var(--ivory);
+}
+.eng-energy-head span {
+  font: 500 11.5px/1 var(--mono);
+  color: var(--gold-2);
+}
+.eng-energy-bar {
+  display: flex;
+  height: 8px;
+  margin: 8px 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line);
+}
+.eng-energy-bar i.heat {
+  background: linear-gradient(90deg, #cf6832, #e5934c);
+}
+.eng-energy-bar i.wheels {
+  background: linear-gradient(90deg, #d4af6a, #f2d998);
+}
+.eng-energy-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+.eng-energy-keys strong {
+  color: var(--ivory);
+}
+.eng-energy-keys .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 0;
+}
+.eng-energy-keys .dot.heat { background: #e08242; }
+.eng-energy-keys .dot.wheels { background: #e8c987; }
+
+/* Firing order sequence strip */
+.eng-fire-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  border-radius: 999px;
+  background: rgba(11, 19, 36, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font: 500 12.5px/1 var(--sans);
+  color: var(--peri);
+}
+.eng-fire-strip i {
+  font-style: normal;
+  color: var(--line-2);
+}
+.eng-fire-step {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  font: 600 12px/1 var(--mono);
+  color: var(--text-2);
+}
+.eng-fire-step.on {
+  border-color: var(--amber);
+  background: rgba(226, 147, 75, 0.28);
+  color: #ffe8c8;
+}
+
+@media (max-width: 680px) {
+  .eng-overlays {
+    padding: 8px;
+  }
+  .eng-dash {
+    margin: auto 0 6px;
+    padding: 10px 10px 8px;
+  }
+  .eng-dash-dials {
+    gap: 8px;
+  }
+  .eng-dash-note {
+    font-size: 11px;
+  }
+  .eng-energy {
+    padding: 8px 10px;
+  }
+  .eng-energy-head strong {
+    font-size: 13.5px;
+  }
+  .eng-energy-keys {
+    font-size: 11px;
+  }
+}
+

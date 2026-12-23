@@ -461,7 +461,7 @@ function buildExhaustAndCatalytic(mats) {
   tagPart(catGroup, 'catalytic');
 
   root.add(upperHeadersGroup, portStubsGroup, lowerPipeGroup, catGroup);
-  return { group: root, upperHeadersGroup, catOuterShell, tailTipPos: new THREE.Vector3(-5.80, -0.58, 1.10) };
+  return { group: root, upperHeadersGroup, lowerPipeGroup, catGroup, catOuterShell, tailTipPos: new THREE.Vector3(-5.80, -0.58, 1.10) };
 }
 
 // ============================================================================

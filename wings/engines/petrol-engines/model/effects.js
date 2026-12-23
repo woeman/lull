@@ -307,9 +307,115 @@ export function createEngineEffects(mats, core, aux) {
   coolantPts.renderOrder = 5;
   root.add(coolantPts);
 
+  // ============================================================================
+  // 4. HIGH-VOLTAGE IGNITION COIL PULSES (40,000 V pulse zipping down each HT lead!)
+  // ============================================================================
+  const hvSprites = [];
+  for (let i = 0; i < 4; i++) {
+    const sm = new THREE.SpriteMaterial({
+      map: softTex,
+      color: 0xdceeff,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const sp = new THREE.Sprite(sm);
+    sp.scale.set(0.24, 0.24, 1);
+    sp.renderOrder = 8;
+    root.add(sp);
+    hvSprites.push({ sp, sm });
+  }
+
+  // ============================================================================
+  // 5. RADIATOR COOLING AIRFLOW & CATALYTIC CONVERTER TREATMENT STREAMS
+  // ============================================================================
+  const radAirPool = makePlume(48, 0.22, 0x7cb8d8, THREE.AdditiveBlending);
+  const catInPool = makePlume(36, 0.22, 0xb88668, THREE.NormalBlending);
+  const catOutPool = makePlume(36, 0.22, 0x9cc0cf, THREE.AdditiveBlending);
+
+  // ============================================================================
+  // 6. ENERGY FLOW LIGHT STREAMS (Stage 2 "energy" view: ~80-85% heat vs ~15-20% wheels)
+  // ============================================================================
+  const energyGroup = new THREE.Group();
+  energyGroup.visible = false;
+  root.add(energyGroup);
+
+  const energyExhaustCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.1, 1.38, 0.42),
+    new THREE.Vector3(0.0, 1.05, 0.96),
+    new THREE.Vector3(-1.4, 0.10, 1.24),
+    new THREE.Vector3(-2.5, -0.58, 1.16),
+    new THREE.Vector3(-3.88, -0.62, 1.16),
+    new THREE.Vector3(-5.85, -0.58, 1.10)
+  ]);
+  const energyCoolingCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.0, 1.20, -0.45),
+    new THREE.Vector3(1.4, 1.62, -0.60),
+    new THREE.Vector3(2.8, 1.78, -0.76),
+    new THREE.Vector3(4.18, 1.38, -0.50),
+    new THREE.Vector3(4.42, 0.50, 0.05),
+    new THREE.Vector3(4.85, 0.35, 0.20)
+  ]);
+  const energyDriveCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.1, 0.15, 0.0),
+    new THREE.Vector3(0.0, SPEC.Y_CRANK, 0.0),
+    new THREE.Vector3(-2.62, SPEC.Y_CRANK, 0.0),
+    new THREE.Vector3(-4.02, SPEC.Y_CRANK, 0.0),
+    new THREE.Vector3(-5.55, SPEC.Y_CRANK, 0.0),
+    new THREE.Vector3(-6.58, SPEC.Y_CRANK, 0.0),
+    new THREE.Vector3(-6.58, SPEC.Y_CRANK, 1.78)
+  ]);
+  const energyDriveCurveL = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-6.58, SPEC.Y_CRANK, 0.0),
+    new THREE.Vector3(-6.58, SPEC.Y_CRANK, -1.78)
+  ]);
+
+  // Subtle glowing guide tubes proportional to energy share (thick heat paths vs slim wheel path)
+  const makeFlowGuide = (curve, r, color, opacity) => {
+    const m = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 44, r, 12, false),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending })
+    );
+    m.renderOrder = 4;
+    energyGroup.add(m);
+    return m;
+  };
+  const energyGuides = [
+    makeFlowGuide(energyExhaustCurve, 0.115, 0xe87334, 0.36),
+    makeFlowGuide(energyCoolingCurve, 0.105, 0xea9148, 0.34),
+    makeFlowGuide(energyDriveCurve, 0.048, 0xf2d488, 0.44),
+    makeFlowGuide(energyDriveCurveL, 0.038, 0xf2d488, 0.38)
+  ];
+
+  // Animated luminous energy packets (proportional counts: 88 waste-heat packets vs 22 wheel-work packets!)
+  const makeEnergyStream = (count, size, color) => {
+    const positions = new Float32Array(count * 3);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const mat = new THREE.PointsMaterial({
+      size,
+      map: softTex,
+      color,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true
+    });
+    const pts = new THREE.Points(geo, mat);
+    pts.renderOrder = 6;
+    energyGroup.add(pts);
+    return { pts, geo, mat, positions, count };
+  };
+  const heatExStream = makeEnergyStream(48, 0.30, 0xef833a);
+  const heatCoolStream = makeEnergyStream(44, 0.28, 0xe89852);
+  const wheelStream = makeEnergyStream(26, 0.20, 0xf2d998);
+
   let coolantPhase = 0;
   let tailPhase = 0;
   let simTime = 0;
+  let modeFlags = { coolant: false, radiator: false, ignition: false, catalytic: false, energy: false };
   const tmpColor = new THREE.Color();
 
   // ============================================================================
@@ -505,12 +611,120 @@ export function createEngineEffects(mats, core, aux) {
     mats.setThermalGlow('cylinder-head', rpmHeat * 0.42 + maxPowerHeat * 0.14);
     mats.setThermalGlow('exhaust-valves', rpmHeat * 0.90 + maxPowerHeat * 0.18);
     mats.setThermalGlow('exhaust', rpmHeat * 1.05);
-    mats.setThermalGlow('catalytic', rpmHeat * 0.80);
+    mats.setThermalGlow('catalytic', rpmHeat * 0.80 + (modeFlags.catalytic ? 0.12 : 0));
+
+    // --- High-voltage pulses traveling down the 4 HT ignition leads ---
+    if (core.leadCurves) {
+      for (let i = 0; i < 4; i++) {
+        const phi = ((thetaDeg - SPEC.FIRE_OFFSETS[i]) % 720 + 720) % 720;
+        const hv = hvSprites[i];
+        // Pulse zips from coil pack (u=0) to spark plug top (u=1) across 332..364 deg
+        if (phi >= 332 && phi <= 368) {
+          const u = Math.min(1, Math.max(0, (phi - 332) / 32));
+          const p = core.leadCurves[i].getPointAt(u);
+          hv.sp.position.copy(p);
+          const env = Math.sin(u * Math.PI);
+          hv.sm.opacity = (modeFlags.ignition ? 0.98 : 0.45) * Math.max(0.25, env);
+          hv.sp.scale.setScalar(modeFlags.ignition ? 0.30 : 0.18);
+        } else {
+          hv.sm.opacity = 0;
+        }
+      }
+    }
+
+    // --- Radiator cooling airflow drawn across fins by the fan ---
+    if (modeFlags.radiator || modeFlags.coolant) {
+      radAirPool.mat.opacity = modeFlags.radiator ? 0.42 : 0.20;
+      for (let i = 0; i < radAirPool.count; i++) {
+        const u = ((i * 0.6180339 + tailPhase * 1.4) % 1);
+        const row = (i % 6) / 5 - 0.5;
+        const col = (Math.floor(i / 6) % 8) / 7 - 0.5;
+        radAirPool.positions[i * 3] = aux.cooling.radX + 0.72 - u * 1.65;
+        radAirPool.positions[i * 3 + 1] = aux.cooling.radY + row * 1.55;
+        radAirPool.positions[i * 3 + 2] = col * 1.75;
+      }
+      radAirPool.geo.attributes.position.needsUpdate = true;
+    } else {
+      radAirPool.mat.opacity = 0;
+    }
+
+    // --- Catalytic converter treatment flow (raw smoky exhaust in -> cleaner pale mist out) ---
+    if (modeFlags.catalytic) {
+      catInPool.mat.opacity = 0.52;
+      catOutPool.mat.opacity = 0.46;
+      for (let i = 0; i < catInPool.count; i++) {
+        const u = ((i * 0.6180339 + tailPhase * 1.5) % 1);
+        const ang = i * 2.4 + u * 5.0;
+        const r = 0.05 + (1 - Math.abs(u - 0.5) * 1.4) * 0.14;
+        catInPool.positions[i * 3] = -2.65 - u * 1.15;
+        catInPool.positions[i * 3 + 1] = -0.62 + Math.sin(ang) * r;
+        catInPool.positions[i * 3 + 2] = 1.16 + Math.cos(ang) * r;
+
+        catOutPool.positions[i * 3] = -3.95 - u * 1.95;
+        catOutPool.positions[i * 3 + 1] = -0.60 + Math.sin(ang) * (r * 0.85) + u * 0.12;
+        catOutPool.positions[i * 3 + 2] = 1.14 + Math.cos(ang) * (r * 0.85);
+      }
+      catInPool.geo.attributes.position.needsUpdate = true;
+      catOutPool.geo.attributes.position.needsUpdate = true;
+    } else {
+      catInPool.mat.opacity = 0;
+      catOutPool.mat.opacity = 0;
+    }
+
+    // --- Energy flow light streams (Stage 2 "energy" view) ---
+    energyGroup.visible = modeFlags.energy;
+    if (modeFlags.energy) {
+      const ep = (simTime * 0.28 * speedFactor) % 1;
+      for (let i = 0; i < heatExStream.count; i++) {
+        const u = (i / heatExStream.count + ep) % 1;
+        const p = energyExhaustCurve.getPointAt(u);
+        const a = i * 2.4 + simTime * 2.0;
+        heatExStream.positions[i * 3] = p.x + Math.cos(a) * 0.06;
+        heatExStream.positions[i * 3 + 1] = p.y + Math.sin(a) * 0.06;
+        heatExStream.positions[i * 3 + 2] = p.z + Math.cos(a * 0.7) * 0.06;
+      }
+      heatExStream.geo.attributes.position.needsUpdate = true;
+
+      for (let i = 0; i < heatCoolStream.count; i++) {
+        const u = (i / heatCoolStream.count + ep * 0.92) % 1;
+        const p = energyCoolingCurve.getPointAt(u);
+        const a = i * 2.1 + simTime * 1.8;
+        const fanOut = u > 0.7 ? (u - 0.7) * 1.4 : 0.05;
+        heatCoolStream.positions[i * 3] = p.x + Math.cos(a) * 0.05;
+        heatCoolStream.positions[i * 3 + 1] = p.y + Math.sin(a) * fanOut;
+        heatCoolStream.positions[i * 3 + 2] = p.z + Math.cos(a * 0.8) * fanOut;
+      }
+      heatCoolStream.geo.attributes.position.needsUpdate = true;
+
+      for (let i = 0; i < wheelStream.count; i++) {
+        const u = (i / wheelStream.count + ep * 1.05) % 1;
+        const useLeft = i % 5 === 0 && u > 0.74;
+        const p = useLeft
+          ? energyDriveCurveL.getPointAt((u - 0.74) / 0.26)
+          : energyDriveCurve.getPointAt(u);
+        wheelStream.positions[i * 3] = p.x;
+        wheelStream.positions[i * 3 + 1] = p.y;
+        wheelStream.positions[i * 3 + 2] = p.z;
+      }
+      wheelStream.geo.attributes.position.needsUpdate = true;
+    }
+  }
+
+  function setViewEffects(flags = {}) {
+    modeFlags = {
+      coolant: Boolean(flags.coolant),
+      radiator: Boolean(flags.radiator),
+      ignition: Boolean(flags.ignition),
+      catalytic: Boolean(flags.catalytic),
+      energy: Boolean(flags.energy)
+    };
+    coolantMat.opacity = modeFlags.coolant ? 0.95 : modeFlags.radiator ? 0.82 : 0.48;
+    coolantMat.size = modeFlags.coolant ? 0.22 : modeFlags.radiator ? 0.19 : 0.14;
+    energyGroup.visible = modeFlags.energy;
   }
 
   function setCoolantEmphasis(boost) {
-    coolantMat.opacity = boost ? 0.90 : 0.50;
-    coolantMat.size = boost ? 0.20 : 0.145;
+    setViewEffects({ ...modeFlags, coolant: boost });
   }
 
   function dispose() {
@@ -523,7 +737,9 @@ export function createEngineEffects(mats, core, aux) {
       fx.sparkArc.traverse(c => { if (c.isMesh) c.geometry.dispose(); });
       fx.sparkArcMat.dispose();
     }
-    for (const pool of [mistPool, intakeVapor, exhaustSmoke, tailPool]) {
+    for (const hv of hvSprites) hv.sm.dispose();
+    for (const g of energyGuides) { g.geometry.dispose(); g.material.dispose(); }
+    for (const pool of [mistPool, intakeVapor, exhaustSmoke, tailPool, radAirPool, catInPool, catOutPool, heatExStream, heatCoolStream, wheelStream]) {
       pool.geo.dispose();
       pool.mat.dispose();
     }
@@ -531,5 +747,5 @@ export function createEngineEffects(mats, core, aux) {
     coolantMat.dispose();
   }
 
-  return { group: root, update, setCoolantEmphasis, dispose };
+  return { group: root, update, setCoolantEmphasis, setViewEffects, dispose };
 }

@@ -1492,6 +1492,7 @@ function buildIgnitionCoil(mats) {
 
   // 4 high-voltage output towers + smooth curved silicone HT leads to each spark plug top!
   const leadMeshes = [];
+  const leadCurves = [];
   SPEC.CYL_X.forEach((cx, i) => {
     const towerX = 0.04 + (i % 2) * 0.10;
     const towerZ = -0.06 + Math.floor(i / 2) * 0.12;
@@ -1505,6 +1506,7 @@ function buildIgnitionCoil(mats) {
     const p3 = new THREE.Vector3(cx, 2.66, 0);
     const p4 = new THREE.Vector3(cx, 2.52, 0);
     const curve = new THREE.CatmullRomCurve3([p0, p1, p2, p3, p4]);
+    leadCurves.push(curve);
 
     const lead = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.024, 10, false), dark);
     group.add(lead);
@@ -1518,7 +1520,7 @@ function buildIgnitionCoil(mats) {
 
   group.add(coilBase);
   tagPart(group, 'ignition-coil');
-  return { group, leadMeshes };
+  return { group, leadMeshes, leadCurves };
 }
 
 // ============================================================================
@@ -1911,6 +1913,7 @@ export function buildCoreEngine(mats) {
     camEx,
     valves: valves.assemblies,
     sparkTips: sparkPlugs.tipPositions,
+    leadCurves: ignitionCoil.leadCurves,
     nozzleTips: injectors.nozzleTips,
     throttlePivot: intake.throttlePivot,
     timing,
