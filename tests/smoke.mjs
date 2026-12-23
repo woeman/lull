@@ -1,4 +1,4 @@
-// Smoke test for the research deck. Run with `npm test` after `npm install`
+// Smoke test for Lull Encyclopedia. Run with `npm test` after `npm install`
 // (and `npx playwright install chromium` the first time).
 // Set CHROME_PATH to use an installed Chrome instead of Playwright's browser.
 import { chromium } from 'playwright';
@@ -17,14 +17,6 @@ const server = createServer(async (req, res) => {
 const base = 'http://localhost:' + server.address().port;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
-// The plain view is the default. Most checks drive the illustrated view, so each context starts
-// there unless a test passes plainDefault (or ?view=plain, which wins and is remembered).
-const launchContext = browser.newContext.bind(browser);
-browser.newContext = async (options = {}) => {
-  const { plainDefault, ...rest } = options, ctx = await launchContext(rest);
-  if (!plainDefault) await ctx.addInitScript(() => { try { if (!localStorage.getItem('lull.view')) localStorage.setItem('lull.view', 'illustrated'); } catch {} });
-  return ctx;
-};
 const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
 const watch = page => { const errors = []; page.on('pageerror', e => errors.push(e.message)); return errors; };
@@ -34,8 +26,8 @@ try {
   { // Every station opens, and the Earth atlas is fetched only when the globe opens.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
     const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
-    await page.goto(base + '/index.html', { waitUntil: 'load' });
-    check(await page.locator('#hologram').count() === 1, 'anatomy hologram on first load');
+    await page.goto(base + '/index.html?stations', { waitUntil: 'load' });
+    check(await page.locator('#hologram').count() === 1, 'anatomy model on first load');
     check(!loaded.has('earth-atlas.js') && !loaded.has('boundaries-1.js'), 'Earth atlas not downloaded with the page');
     for (const tab of ['chemistry', 'physics', 'anatomy']) { await page.click('#tab-' + tab); await page.waitForTimeout(800); }
     await page.click('#tab-geography'); await globe(page);
@@ -49,70 +41,66 @@ try {
   }
   { // Stations are grouped into bays, and the arrow keys still move through every station.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
-    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    await page.goto(base + '/index.html?stations', { waitUntil: 'load' });
     const bays = await page.$$eval('.tab-bay', bays => bays.map(b => b.querySelector('.bay-label').textContent + ':' + [...b.querySelectorAll('[role=tab]')].map(t => t.dataset.mode).join(',')));
     check(bays[0].startsWith('Life:anatomy,biology') && bays[1].startsWith('Matter & Energy:chemistry,physics') && bays[2].startsWith('Earth & Space:geography,geology,astronomy') && bays[3].startsWith('Reason:mathematics,philosophy') && bays[4].startsWith('Society:history,economics'), 'stations grouped by science: ' + bays.join(' | '));
     await page.focus('#tab-anatomy'); await page.keyboard.press('End'); await page.keyboard.press('ArrowRight');
     check(await page.evaluate("document.activeElement.id") === 'tab-anatomy', 'tab keys wrap across bays');
     await ctx.close();
   }
-  { // An investigation can send the globe to a site before the atlas has arrived.
+  { // An experiment can send the globe to a site before the atlas has arrived.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
     await page.goto(base + '/index.html#noon-shadow', { waitUntil: 'load' }); await page.waitForTimeout(1000);
-    await page.getByText('Inspect site on Earth').first().click(); await globe(page);
-    check(errors.length === 0, 'Noon Shadow opens the globe' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await page.getByText('See this place on the globe').first().click(); await globe(page);
+    check(errors.length === 0, 'the noon shadow experiment opens the globe' + (errors.length ? ': ' + errors.join('; ') : ''));
     await page.evaluate("geographyMode='flags'; showModule('anatomy'); showModule('geography'); visitPlace('FRA',true)");
     await page.waitForTimeout(2500);
     check((await page.locator('#atlas-record').innerText()).includes('France'), 'flag quiz travels to the answer');
     await ctx.close();
   }
-  { // The plain view has no ship artwork, story or themed wording, and every station still opens.
+  { // No story wording anywhere: every station, every experiment, the notebook and the other pages.
+    const story = /quen(?![a-z])|spaceship|starship|aliens?\b|terran|hologram|shipboard|aboard|on board|vessel.s travels|amber signal|quiet buoy|prudence|uplink|intergram|(lull|quen) observatory/i;
+    // An old saved "illustrated" choice must not bring the ship back.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
-    await page.goto(base + '/index.html?view=plain#amber-signal', { waitUntil: 'load' });
-    check(await page.evaluate("document.documentElement.dataset.view") === 'plain', 'plain view chosen from the address');
-    check(await page.evaluate("getComputedStyle(document.querySelector('.room-motion')).display") === 'none' && !(await page.locator('.room-menu').isVisible()) && !(await page.locator('.shelf-port').isVisible()), 'plain view hides the room, room menu and bookshelf');
-    check(await page.locator('.signal-entry:visible').count() === 0, 'plain view does not open the investigations');
-    for (const tab of await page.$$eval('[role=tab][data-mode]', t => t.map(x => x.dataset.mode))) { await page.click('#tab-' + tab); await page.waitForTimeout(tab === 'geography' ? 4000 : 1500); }
-    const text = await page.evaluate("document.body.innerText + document.title");
-    check(!/quen|vessel|terran|hologram|shipboard/i.test(text), 'no themed wording in the plain view');
-    await page.click('.field-journal-port');
-    check(await page.locator('[data-field="journal-cases"]').count() === 0 && await page.locator('[data-field="journal-progress"]').count() === 1, 'plain journal keeps benches and progress only');
-    await page.keyboard.press('Escape');
-    await Promise.all([page.waitForEvent('load'), page.click('.view-switch')]);
-    check(await page.evaluate("!document.documentElement.dataset.view"), 'switch returns to the illustrated view');
-    check(errors.length === 0, 'no script errors in the plain view' + (errors.length ? ': ' + errors.join('; ') : ''));
-    await ctx.close();
-  }
-  { // A first visit opens the plain view, and the switch works both ways with a station in the address.
-    const ctx = await browser.newContext({ serviceWorkers: 'block', plainDefault: true }), page = await ctx.newPage(), errors = watch(page);
-    await page.goto(base + '/index.html#geography', { waitUntil: 'load' });
-    check(await page.evaluate("document.documentElement.dataset.view") === 'plain', 'plain view is the default');
-    await Promise.all([page.waitForEvent('load'), page.click('.view-switch')]);
-    check(await page.evaluate("!document.documentElement.dataset.view"), 'switch opens the illustrated view from #geography');
-    await Promise.all([page.waitForEvent('load'), page.click('.view-switch')]);
-    check(await page.evaluate("document.documentElement.dataset.view") === 'plain', 'switch goes back to the plain view');
-    check(errors.length === 0, 'no script errors switching views' + (errors.length ? ': ' + errors.join('; ') : ''));
+    await ctx.addInitScript(() => { try { localStorage.setItem('lull.view', 'illustrated'); localStorage.setItem('lull-theme', 'archive'); } catch {} });
+    const seen = async name => { const text = await page.evaluate("document.body.innerText + document.title"), hit = text.match(story); check(!hit, 'no story wording: ' + name + (hit ? ' (' + hit[0] + ')' : '')); };
+    await page.goto(base + '/index.html?view=illustrated', { waitUntil: 'load' });
+    check(/Lull Encyclopedia/.test(await page.title()), 'the stations page is called Lull Encyclopedia');
+    for (const tab of await page.$$eval('[role=tab][data-mode]', t => t.map(x => x.dataset.mode))) { await page.click('#tab-' + tab); await page.waitForTimeout(tab === 'geography' ? 4000 : 1500); await seen(tab); }
+    // Links to the experiments keep their first addresses.
+    for (const key of ['amber-signal', 'quiet-buoy', 'missing-moon', 'noon-shadow', 'listening-cabinet', 'torn-ensign', 'borrowed-note', 'white-fragment', 'third-tremor']) {
+      await page.goto(base + '/index.html?p=' + key + '#' + key, { waitUntil: 'load' }); await page.waitForTimeout(700);
+      check((await page.locator('#dossier h2').innerText()).endsWith('?'), key + ' opens as a plain question');
+      await seen(key);
+    }
+    await page.click('.field-journal-port'); await page.click('[data-field="journal-cases"]');
+    check(await page.locator('.field-journal .field-file').count() === 9, 'the notebook lists nine experiments');
+    await seen('notebook');
+    for (const file of ['home', 'stations', 'learn', 'profile']) { await page.goto(base + '/' + file + '.html', { waitUntil: 'load' }); await page.waitForTimeout(1500); await seen(file); }
+    await page.goto(base + '/bookshelf.html', { waitUntil: 'load' }); await page.waitForURL('**/home.html');
+    check(true, 'the old bookshelf address goes to Home');
+    check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
   { // A failed download offers a retry.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
     let block = true; await page.route('**/elevation.js*', r => block ? r.abort() : r.continue());
-    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    await page.goto(base + '/index.html?stations', { waitUntil: 'load' });
     await page.click('#tab-geography'); await page.getByText('Try again').waitFor({ timeout: 60000 });
     block = false; await page.getByText('Try again').click(); await globe(page);
     check(true, 'retry after a failed atlas download');
     await ctx.close();
   }
-  { // The Progress page records study and counts investigations saved before it existed.
+  { // The Progress page records study and counts experiments saved before it existed.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
     await ctx.addInitScript(() => { if (!localStorage.getItem('lull.field.noon-shadow')) localStorage.setItem('lull.field.noon-shadow', '{"complete":true}'); });
-    await page.goto(base + '/index.html', { waitUntil: 'load' });
+    await page.goto(base + '/index.html?stations', { waitUntil: 'load' });
     await page.click('#tab-chemistry'); await page.waitForTimeout(800);
     await page.selectOption('#element-select', '10'); await page.waitForTimeout(500);
     await page.click('.field-journal-port'); await page.click('[data-field="journal-progress"]');
     const text = await page.locator('.field-journal').innerText();
     check(/elements studied\s*2 \/ 118/.test(text), 'progress counts studied elements');
-    check(/Investigations filed\s*1 \/ 9/.test(text), 'progress counts an investigation filed before tracking');
+    check(/Experiments done\s*1 \/ 9/.test(text), 'progress counts an experiment done before tracking');
     await page.locator('.profile-recent .field-file', { hasText: 'Sodium' }).click(); await page.waitForTimeout(500);
     check(await page.evaluate("mode") === 'chemistry' && (await page.locator('#element-select').inputValue()) === '10', 'recently explored link returns to the element');
     await page.reload({ waitUntil: 'load' });
@@ -120,7 +108,7 @@ try {
     check(errors.length === 0, 'no script errors on the Progress page' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
-  { // The mass spectrometer sweeps a sample, reads its base peak, and the sample register accepts the right compound.
+  { // The mass spectrometer sweeps a sample, reads its base peak, and the answer check accepts the right compound.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
     await page.goto(base + '/index.html#mass-spectrometer', { waitUntil: 'load' }); await page.waitForTimeout(1000);
     check(await page.locator('[data-experiment="massspec"][aria-pressed="true"]').count() === 1, 'mass spectrometer opens from its address');
@@ -129,7 +117,7 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll('.physics-meter dd')].some(d => d.textContent === 'm/z 18'), null, { timeout: 20000 }).catch(() => {});
     check(await page.evaluate(() => [...document.querySelectorAll('.physics-meter dd')].some(d => d.textContent === 'm/z 18')), 'water sample has its base peak at m/z 18');
     await page.selectOption('.field-finding select', 'water'); await page.click('[data-field="mass-check"]');
-    check((await page.locator('.field-finding .signal-result').innerText()).includes('Logged'), 'sample register accepts water');
+    check((await page.locator('.field-finding .signal-result').innerText()).includes('Right'), 'sample check accepts water');
     check(errors.length === 0, 'no script errors on the mass spectrometer' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
@@ -137,7 +125,7 @@ try {
     for (const query of ['', '?renderer=canvas']) {
       const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
       const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
-      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.goto(base + '/index.html' + (query || '?stations'), { waitUntil: 'load' });
       const early = loaded.has('astronomy.js') || loaded.has('astronomy-data.js');
       await page.click('#tab-astronomy'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
       check(!early && loaded.has('astronomy-data.js'), 'astronomy data loads only when the station opens' + query);
@@ -157,7 +145,7 @@ try {
     for (const query of ['', '?renderer=canvas']) {
       const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
       const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
-      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.goto(base + '/index.html' + (query || '?stations'), { waitUntil: 'load' });
       const early = loaded.has('geology.js') || loaded.has('geology-data.js');
       await page.click('#tab-geology'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
       check(!early && loaded.has('geology-data.js') && await page.evaluate("stationSession.webgl") === !query, 'geology loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
@@ -179,7 +167,7 @@ try {
     for (const query of ['', '?renderer=canvas']) {
       const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
       const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
-      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.goto(base + '/index.html' + (query || '?stations'), { waitUntil: 'load' });
       const early = loaded.has('biology.js');
       await page.click('#tab-biology'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
       check(!early && loaded.has('biology.js') && await page.evaluate("stationSession.webgl") === !query, 'biology loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
@@ -200,7 +188,7 @@ try {
     for (const query of ['', '?renderer=canvas']) {
       const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
       const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
-      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.goto(base + '/index.html' + (query || '?stations'), { waitUntil: 'load' });
       const early = loaded.has('mathematics.js');
       await page.click('#tab-mathematics'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
       check(!early && loaded.has('mathematics.js') && await page.evaluate("stationSession.webgl") === !query, 'mathematics loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
@@ -220,7 +208,7 @@ try {
     for (const query of ['', '?renderer=canvas']) {
       const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
       const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
-      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.goto(base + '/index.html' + (query || '?stations'), { waitUntil: 'load' });
       const early = loaded.has('history-data.js');
       await page.click('#tab-history'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
       check(!early && loaded.has('history-data.js') && await page.evaluate("stationSession.webgl") === !query, 'history loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
@@ -240,7 +228,7 @@ try {
     for (const query of ['', '?renderer=canvas']) {
       const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
       const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
-      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.goto(base + '/index.html' + (query || '?stations'), { waitUntil: 'load' });
       const early = loaded.has('economics-data.js');
       await page.click('#tab-economics'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
       check(!early && loaded.has('economics-data.js') && await page.evaluate("stationSession.webgl") === !query, 'economics loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
@@ -269,7 +257,7 @@ try {
     for (const query of ['', '?renderer=canvas']) {
       const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
       const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
-      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.goto(base + '/index.html' + (query || '?stations'), { waitUntil: 'load' });
       const early = loaded.has('philosophy-data.js');
       await page.click('#tab-philosophy'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
       check(!early && loaded.has('philosophy-data.js') && await page.evaluate("stationSession.webgl") === !query, 'philosophy loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
@@ -302,7 +290,7 @@ try {
     for (const query of ['', '?renderer=canvas']) {
       const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
       const loaded = new Set(); page.on('request', r => loaded.add(new URL(r.url()).pathname.slice(1)));
-      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.goto(base + '/index.html' + (query || '?stations'), { waitUntil: 'load' });
       const early = loaded.has('politics-thinkers.js');
       await page.click('#tab-politics'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
       check(!early && loaded.has('politics-thinkers.js') && await page.evaluate("stationSession.webgl") === !query, 'politics loads on first open with ' + (query ? 'Canvas 2D' : 'WebGL'));
@@ -331,26 +319,20 @@ try {
       await ctx.close();
     }
   }
-  { // The room menu switches rooms, the ship artwork can be faded and is remembered, and flat diagrams zoom.
+  { // Flat diagrams zoom.
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = watch(page);
-    await page.goto(base + '/index.html', { waitUntil: 'load' });
-    check(!(await page.locator('[data-style="pulp"]').isVisible()), 'room choices stay tucked away until asked for');
-    await page.click('.room-menu summary'); await page.click('[data-style="pulp"]');
-    check(await page.evaluate("document.documentElement.dataset.theme") === 'pulp' && (await page.locator('.room-current').innerText()).includes('Pulp'), 'room menu switches room');
-    await page.click('.room-menu summary'); await page.click('[data-quiet="plain"]');
-    await page.reload({ waitUntil: 'load' });
-    check(await page.evaluate("document.documentElement.dataset.quiet") === 'plain', 'faded ship artwork is remembered');
+    await page.goto(base + '/index.html?stations', { waitUntil: 'load' });
     await page.click('#tab-geology'); await page.waitForFunction("stationSession", null, { timeout: 60000 });
     await page.click('[data-geology="time"]'); await page.waitForTimeout(900);
     await page.click('.station-zoom button[aria-label="Zoom in"]'); await page.waitForTimeout(300);
     check(await page.locator('.station-zoom').isVisible(), 'flat diagrams have zoom controls');
-    check(errors.length === 0, 'no script errors with the room menu and zoom' + (errors.length ? ': ' + errors.join('; ') : ''));
+    check(errors.length === 0, 'no script errors with the zoom' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
   { // The globe relief is drawn with WebGL and matches the Canvas 2D fallback.
     const pixels = async query => {
       const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 }), page = await ctx.newPage(), errors = watch(page);
-      await page.goto(base + '/index.html' + query, { waitUntil: 'load' });
+      await page.goto(base + '/index.html' + (query || '?stations'), { waitUntil: 'load' });
       await page.click('#tab-geography'); await globe(page);
       await page.evaluate("globeState.autoSpin=false; terrainSettings.live=false; Object.assign(globeState,{lon:86.925,lat:27.988,zoom:240}); earthViewer.redraw()");
       await page.waitForTimeout(6000); await page.evaluate('earthViewer.redraw()'); await page.waitForTimeout(500);
@@ -365,7 +347,7 @@ try {
   }
   { // Learn: every lesson is well formed, a lesson teaches then checks, a missed answer comes back,
     // a quiz scores and saves mistakes, and Progress on the deck shows the lessons.
-    const ctx = await browser.newContext({ serviceWorkers: 'block', plainDefault: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await ctx.newPage(), errors = watch(page);
     await page.goto(base + '/learn.html', { waitUntil: 'load' });
     const shape = await page.evaluate(() => {
@@ -414,12 +396,12 @@ try {
     await page.keyboard.press('Escape');
     await page.goto(base + '/index.html#anatomy', { waitUntil: 'load' });
     await page.click('.field-journal-port'); await page.click('text=Progress');
-    check(/Lessons completed/.test(await page.textContent('.field-journal')), 'deck Progress shows lessons');
+    check(/Lessons completed/.test(await page.textContent('.field-journal')), 'notebook Progress shows lessons');
     check(errors.length === 0, 'no script errors in Learn' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
   { // On a phone the stations sit in one sideways row, so the station starts near the top.
-    const ctx = await browser.newContext({ serviceWorkers: 'block', plainDefault: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await ctx.newPage();
     await page.goto(base + '/index.html#politics', { waitUntil: 'load' }); await page.waitForTimeout(1500);
     const box = await page.locator('.console-head').boundingBox();
@@ -431,7 +413,7 @@ try {
     await ctx.close();
   }
   { // Observatory look: bare address opens Home, Today redirects, 4-item menu, Home folds, Stations and Profile work.
-    const ctx = await browser.newContext({ serviceWorkers: 'block', plainDefault: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     await ctx.addInitScript(() => {
       try {
         localStorage.setItem('lull.learn', JSON.stringify({ v: 1, lessons: { 'physics-1': { done: true }, 'physics-2': { done: true } }, quizzes: { physics: { best: 80, runs: 1 } }, history: [], missed: ['physics.q1'], days: ['2025-01-10', '2025-01-11'] }));
@@ -494,14 +476,14 @@ try {
     check(errors.length === 0, 'no script errors on Home, Stations or Profile' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();
   }
-  { // After one visit the deck and the atlas work offline.
+  { // After one visit the stations and the atlas work offline.
     const ctx = await browser.newContext(), page = await ctx.newPage(), errors = watch(page);
-    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.goto(base + '/index.html#anatomy', { waitUntil: 'load' });
     await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(3000);
     await page.click('#tab-geography'); await globe(page); await page.waitForTimeout(2000);
     await ctx.setOffline(true);
     await page.reload({ waitUntil: 'load' });
-    check(await page.locator('#hologram').count() === 1, 'deck reloads offline');
+    check(await page.locator('#hologram').count() === 1, 'stations reload offline');
     await page.click('#tab-geography'); await globe(page);
     check(errors.length === 0, 'globe opens offline' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();

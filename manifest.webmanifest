@@ -1,7 +1,7 @@
 {
-  "name": "LULL",
-  "short_name": "LULL",
-  "description": "A calm daily liberal-arts check-in and twelve hands-on learning stations: the globe, the human body, the elements, the sky, history, philosophy, economics and politics.",
+  "name": "Lull Encyclopedia",
+  "short_name": "Lull",
+  "description": "A calm daily read and eighteen hands-on subjects, from the human body, the elements and the globe to history, philosophy, economics, art and film.",
   "start_url": "./home.html",
   "scope": "./",
   "display": "standalone",
@@ -36,7 +36,7 @@
   "shortcuts": [
     {
       "name": "Stations",
-      "description": "All twelve learning stations",
+      "description": "All eighteen learning stations",
       "url": "./stations.html",
       "icons": [
         {

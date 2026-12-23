@@ -1,4 +1,4 @@
-# LULL design
+# Lull Encyclopedia design
 
 ## Themes
 
@@ -15,10 +15,10 @@ the device (`lull.look`). Each theme is three things:
 
 | Theme | Art | Source |
 | --- | --- | --- |
-| Observatory at Night (default) | `assets/observatory/` | Direction B mock-ups, `tools/extract-observatory-art.py` |
-| Museum & Atlas | `assets/museum/` | Direction A mock-ups, `tools/extract-museum-art.py` (the globe is the Observatory globe redrawn as sepia ink) |
+| Night Sky (default; id `observatory`) | `assets/observatory/` | Direction B mock-ups, `tools/extract-observatory-art.py` |
+| Museum & Atlas | `assets/museum/` | Direction A mock-ups, `tools/extract-museum-art.py` (the globe is the Night Sky globe redrawn as sepia ink) |
 
-LULL uses **Observatory at Night**, Direction B of the concept art in Will's Google Drive
+Lull uses **Night Sky** (first called Observatory at Night), Direction B of the concept art in Will's Google Drive
 (`LULL > Concept art`, with the notes in the `LULL UI directions` doc). The mock-ups are kept in
 [`concept-art/`](concept-art/) at 60% size for reference. Directions A (Museum & Atlas) and C (Modern
 Minimal Lab) are kept too, in case a light theme is wanted later.
@@ -57,7 +57,7 @@ so they work offline.
 ## Where it is used
 
 - `observatory.css`: the tokens, fonts, shared bar and the Home, Stations and Profile pages. It also
-  re-tints the stations (plain view), Learn and Today through their own colour variables.
+  re-tints the stations, Learn and Today through their own colour variables.
 - `observatory-nav.js`: the shared bar (Home, Stations, Learn, Today, Profile; date and streak). On a phone it
   becomes the bottom tab bar.
 - `home.html` + `home.js`, `stations.html` + `stations.js`, `profile.html` + `profile-page.js`.

@@ -1,6 +1,6 @@
 // Mass spectrometer bench: a 90° magnetic-sector instrument in four stations
-// (ion source, accelerator, magnet, detector). Unknown samples from the Quen
-// vessel's travels are identified by comparing their spectra with a Terran
+// (ion source, accelerator, magnet, detector). Unknown everyday
+// and industrial samples are identified by comparing their spectra with a
 // reference library. Loaded before research-deck.js and mounted as a Physics
 // bench through massSpectrometer(panel), which draws in the shared 300 × 204
 // instrument plate and uses the deck's bench helpers (physRange, caseState…).
@@ -94,20 +94,20 @@ const massSpec=(()=>{
       for(const [f,share,extra,z=1] of c.ions)for(const [m,p] of pattern(f))c.peaks.push({mz:m/z,z,ion:f,share:share/sum*p,extra});}
   }
 
-  // Unknown samples brought aboard the Quen vessel. mix: [library key, relative amount].
+  // Unknown samples. The ids are saved with progress, so they stay as first published. mix: [library key, relative amount].
   // A faint residue of water and nitrogen always lingers in the vacuum (added in mount).
   const SAMPLES=[
-    {id:'glass',title:'Condensate on the observation glass',from:'Wiped from the inside of the forward port as the vessel left the cold deck. Start here: it is the simplest spectrum aboard.',mix:[['water',1]],answer:'water'},
-    {id:'coolant',title:'Boil-off from an unlabelled coolant tank',from:'Hauled aboard with the quiet buoy. The tank vents a sharp-smelling gas when it warms.',mix:[['ammonia',1],['water',.05]],answer:'ammonia'},
-    {id:'tender',title:'Seep from a derelict tender’s hull',from:'A heavy, sweet-smelling liquid beading on the hull plates of a drifting tender.',mix:[['dichloromethane',1]],answer:'dichloromethane'},
-    {id:'flare',title:'Fumes from a sealed signal flare',from:'The flare never fired. Its casing hissed when the seal was cut.',mix:[['dibromomethane',1]],answer:'dibromomethane'},
-    {id:'vent',title:'Vent gas from a volcanic moon',from:'Collected over a fumarole on a small moon with a thin, sour atmosphere.',mix:[['sulfurDioxide',1],['hydrogenSulfide',.15]],answer:'sulfurDioxide'},
-    {id:'beacon',title:'Fill gas from a dead beacon lamp',from:'The lamp still glowed faintly blue-white when its envelope was punctured.',mix:[['xenon',1]],answer:'xenon'},
-    {id:'switchgear',title:'Gas from a ruptured switchgear casing',from:'An insulating gas, heavy enough to pool in the bilge below the breakers.',mix:[['sulfurHexafluoride',1]],answer:'sulfurHexafluoride'},
-    {id:'reactor',title:'A bead from a crashed reactor loop',from:'A silver liquid bead, warmed in the inlet until it evaporates.',mix:[['mercury',1]],answer:'mercury'},
-    {id:'galley',title:'Ampoule from the galley medical kit',from:'A colourless solvent with a paint-like smell, sealed in glass.',mix:[['toluene',1]],answer:'toluene'},
-    {id:'thruster',title:'Residue from a spent thruster',from:'A fuming gas scraped from a nozzle that once burned something more exotic than hydrogen.',mix:[['boronTrifluoride',1]],answer:'boronTrifluoride'},
-    {id:'hold',title:'Air from a sealed cargo hold',from:'Most of this is air. Something else leaked out of a crate marked only with a warning sign.',mix:[['nitrogen',1],['oxygen',.27],['argon',.012],['water',.03],['carbonTetrachloride',.35]],answer:'carbonTetrachloride'}
+    {id:'glass',title:'Drops from a cold window',from:'Wiped from the inside of a window on a frosty morning. Start here: it is the simplest spectrum of the eleven.',mix:[['water',1]],answer:'water'},
+    {id:'coolant',title:'Gas from an industrial fridge',from:'Many large cold stores and ice rinks still use this sharp-smelling gas to carry heat away.',mix:[['ammonia',1],['water',.05]],answer:'ammonia'},
+    {id:'tender',title:'Liquid from an old tin of paint stripper',from:'A heavy, sweet-smelling solvent that evaporates quickly. Many countries now restrict it.',mix:[['dichloromethane',1]],answer:'dichloromethane'},
+    {id:'flare',title:'Liquid from an unlabelled lab bottle',from:'Found at the back of a chemistry store. It is clear, and about two and a half times as dense as water.',mix:[['dibromomethane',1]],answer:'dibromomethane'},
+    {id:'vent',title:'Gas from a volcanic vent',from:'Collected at a fumarole, a steaming vent on the side of a volcano. It smells of struck matches, with a hint of rotten eggs.',mix:[['sulfurDioxide',1],['hydrogenSulfide',.15]],answer:'sulfurDioxide'},
+    {id:'beacon',title:'Gas from a cinema projector lamp',from:'The gas that fills the bright white arc lamps used in film projectors.',mix:[['xenon',1]],answer:'xenon'},
+    {id:'switchgear',title:'Gas from high-voltage switchgear',from:'An insulating gas used in electricity substations. It is about five times as heavy as air.',mix:[['sulfurHexafluoride',1]],answer:'sulfurHexafluoride'},
+    {id:'reactor',title:'A bead from an old thermometer',from:'A silver liquid bead, warmed in the inlet until it evaporates.',mix:[['mercury',1]],answer:'mercury'},
+    {id:'galley',title:'Liquid from a tin of paint thinner',from:'A colourless solvent with a sweet, paint-like smell.',mix:[['toluene',1]],answer:'toluene'},
+    {id:'thruster',title:'Gas from a chemical plant',from:'Used as a catalyst to speed up reactions. It fumes in moist air.',mix:[['boronTrifluoride',1]],answer:'boronTrifluoride'},
+    {id:'hold',title:'Air near an antique fire extinguisher',from:'Most of this is air. Something else leaked out of a glass and brass extinguisher from the early 1900s.',mix:[['nitrogen',1],['oxygen',.27],['argon',.012],['water',.03],['carbonTetrachloride',.35]],answer:'carbonTetrachloride'}
   ];
   const RESIDUE=[['water',.008],['nitrogen',.006]];
 
@@ -169,16 +169,16 @@ function massSpectrometer(panel){
   function snap(mz){let m=-1,at=mz;for(let i=binOf(mz-.6);i<=binOf(mz+.6);i++)if(i>=0&&i<NBIN&&data[i]>m){m=data[i];at=binMz(i);}return m>12?Math.round(at*20)/20:Math.round(mz*2)/2;}
   const hasData=()=>scanned!==null;
 
-  // ---- Terminal (the dossier panel) ----
+  // ---- Controls and readings (the side panel) ----
   fieldQuestion(panel,'What is in the sample?');
-  fieldGuide(panel,'Ionise the sample, accelerate the ions and bend them in a magnet. Only ions with the right mass-to-charge ratio (m/z) curve onto the detector slit, so sweeping the field draws the spectrum. Then match its peaks against the Terran reference library.');
+  fieldGuide(panel,'Ionise the sample, accelerate the ions and bend them in a magnet. Only ions with the right mass-to-charge ratio (m/z) curve onto the detector slit, so sweeping the field draws the spectrum. Then match its peaks against the reference library.');
   const meter=physMeter(panel,['Magnet','On the slit','Peak width','Base peak']);
   const pick=instrumentSelect(panel,'Sample',SAMPLES.map((x,i)=>[String(i),(solved.has(x.id)?'✓ ':'')+x.title]),String(s.sample),v=>{s.sample=+v;save();rebuild();clear();showSample();});
   const lore=box('p','physics-note');panel.append(lore);
   function showSample(){lore.textContent=sample().from;}
   showSample();
   const controls={};
-  function station(n,name,tip){panel.append(box('small','signal-date','Station '+n+' · '+name));if(tip)panel.append(box('p','physics-note',tip));}
+  function station(n,name,tip){panel.append(box('small','signal-date','Part '+n+' · '+name));if(tip)panel.append(box('p','physics-note',tip));}
   function dial(name,label,min,max,step,value,fmtv,change){physRange(panel,label,min,max,step,value,fmtv,v=>{change(v);focus=name;focusAt=performance.now();lastChange=focusAt;if(hasData())stale=true;save();update();});controls[name]=panel.lastElementChild.querySelector('input');}
   station(1,'Ion source','A beam of electrons knocks an electron off each molecule. Reference spectra are recorded at 70 eV. Lower energies break fewer molecules apart and leave the whole-molecule ion; below about 9–16 eV nothing ionises.');
   dial('source','Electron energy',5,120,1,s.ee,v=>v+' eV',v=>{s.ee=v;rebuild();});
@@ -195,7 +195,7 @@ function massSpectrometer(panel){
   const inspect=physMeter(panel,['m/z','Of base peak','M+1','M+2']);
   const carbon=box('p','physics-note');panel.append(carbon);
 
-  panel.append(box('small','signal-date','Reference library · Terran, 70 eV'));
+  panel.append(box('small','signal-date','Reference library · 70 eV'));
   const libraryKeys=Object.keys(LIBRARY).sort((a,b)=>LIBRARY[a].name.localeCompare(LIBRARY[b].name));
   instrumentSelect(panel,'Overlay a reference',[['','None'],...libraryKeys.map(k=>[k,LIBRARY[k].name+' · '+pretty(LIBRARY[k].formula)])],s.ref,v=>{s.ref=v;save();update();});
   const clues=box('div','physics-note');
@@ -206,17 +206,17 @@ function massSpectrometer(panel){
   const form=box('div','field-finding'),flabel=box('label','signal-field','Identify the sample'),answer=box('select','');
   answer.add(new Option('Choose a compound',''));for(const k of libraryKeys)answer.add(new Option(LIBRARY[k].name+' · '+pretty(LIBRARY[k].formula),k));flabel.append(answer);
   const result=box('p','signal-result');result.setAttribute('role','status');
-  const check=fieldButton('File identification','mass-check',()=>{
+  const check=fieldButton('Check answer','mass-check',()=>{
     if(!answer.value)return;
     const smp=sample(),guess=LIBRARY[answer.value],truth=LIBRARY[smp.answer];
-    if(!hasData()){result.textContent='Scan the sample first, so the register has a spectrum to file.';return;}
+    if(!hasData()){result.textContent='Scan the sample first, so there is a spectrum to compare.';return;}
     if(answer.value===smp.answer){
       solved.add(smp.id);s.solved=[...solved].join(',');save();
       pick.options[s.sample].text='✓ '+smp.title;
-      result.innerHTML='<b>Logged in the sample register.</b> '+truth.name+' ('+pretty(truth.formula)+'). '+solved.size+' of '+SAMPLES.length+' samples identified.';
+      result.innerHTML='<b>Right.</b> It is '+truth.name.toLowerCase()+' ('+pretty(truth.formula)+'). '+solved.size+' of '+SAMPLES.length+' samples identified.';
     }else{
       const sticks=M.referenceSticks(answer.value),gb=sticks.reduce((a,b)=>b[1]>a[1]?b:a),base=basePeak();
-      result.textContent='The register disagrees. '+guess.name+'’s tallest reference peak is at m/z '+gb[0]+(base?'; your sample’s tallest peak is at m/z '+fmtMz(base)+'.':'.')+(smp.answer==='carbonTetrachloride'?' Remember that most of this sample is air.':'');
+      result.textContent='Not quite. '+guess.name+'’s tallest reference peak is at m/z '+gb[0]+(base?'; your sample’s tallest peak is at m/z '+fmtMz(base)+'.':'.')+(smp.answer==='carbonTetrachloride'?' Remember that most of this sample is air.':'');
     }
   },'signal-primary');
   answer.onchange=()=>{check.disabled=!answer.value;};check.disabled=true;
@@ -244,7 +244,7 @@ function massSpectrometer(panel){
   }
   function focusControl(name){const c=controls[name];if(!c)return;c.scrollIntoView({block:'center',behavior:'smooth'});c.focus({preventScroll:true});focus=name;focusAt=performance.now();}
 
-  // ---- Hologram ----
+  // ---- The drawing ----
   const X0=-134,X1=138,YB=76,YT=2,X=mz=>X0+(mz-AXIS[0])/(AXIS[1]-AXIS[0])*(X1-X0),MZ=x=>AXIS[0]+(x-X0)/(X1-X0)*(AXIS[1]-AXIS[0]);
   const LX0=6,LX1=142,LY0=-94,LY1=-24,LOUPE=6;
   // Schematic geometry: ions leave the source along y = EY, enter the magnet at EX

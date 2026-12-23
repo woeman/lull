@@ -1,34 +1,44 @@
-# LULL
+# Lull Encyclopedia
 
-[Open LULL](https://woeman.github.io/lull/) · [Stations](https://woeman.github.io/lull/stations.html) · [Learn](https://woeman.github.io/lull/learn.html) · [Profile](https://woeman.github.io/lull/profile.html) · [Open the Bookshelf](https://woeman.github.io/lull/bookshelf.html)
+[Open Lull](https://woeman.github.io/lull/) · [Stations](https://woeman.github.io/lull/stations.html) · [Learn](https://woeman.github.io/lull/learn.html) · [Profile](https://woeman.github.io/lull/profile.html)
 
-LULL wears six switchable themes (Observatory at Night by default, plus Museum & Atlas, Museum After Hours, Deep Ocean, Blueprint and Old Atlas). **Home** is the single daily page: one interesting thing to read (today's story from Cedent, or a built-in reading offline), followed behind clear headings by one word, idiom, quote or poem, philosopher, economist and politics idea, the word in eight languages, On this day, the mantra and the reflection, plus Sky, Time and Place. **Stations** groups every subject under Sciences, Mathematics, Humanities, Arts & Culture and Language & Literature. **Learn** holds step-by-step lessons, subject and quick 5-question quizzes, Who's who and optional Due for review practice. **Profile** brings together the knowledge map, the Who's who night sky (Me) and Daily goals & habits. One bar links Home, Stations, Learn and Profile; on a phone it is a tab bar at the bottom. Old links to `today.html` redirect to `home.html`. See [design/README.md](design/README.md) for the palette, fonts and where the art came from. The original ship view is still available from the stations page's **Illustrated view** button.
+Lull Encyclopedia is a sensible, everyday reference and learning app. Nothing in it is fiction dressed as fact: no story, ship or aliens. It wears six switchable themes (Night Sky by default, plus Museum & Atlas, Museum After Hours, Deep Ocean, Blueprint and Old Atlas). **Home** is the single daily page: one interesting thing to read (today's story from Cedent, or a built-in reading offline), followed behind clear headings by one word, idiom, quote or poem, philosopher, economist and politics idea, the word in eight languages, On this day, the mantra and the reflection, plus Sky, Time and Place. **Stations** groups every subject under Sciences, Mathematics, Humanities, Arts & Culture and Language & Literature. **Learn** holds step-by-step lessons, subject and quick 5-question quizzes, Who's who and optional Due for review practice. **Profile** brings together the knowledge map, the Who's who night sky (Me) and Daily goals & habits. One bar links Home, Stations, Learn and Profile; on a phone it is a tab bar at the bottom. Old links to `today.html` redirect to `home.html`. See [design/README.md](design/README.md) for the palette, fonts and where the art came from.
 
 The stations are grouped by science: **Life** (Anatomy, Biology), **Matter & Energy** (Chemistry, Physics) and **Earth & Space** (Geography, Geology, Astronomy).
 
-Aboard the Quen Research Vessel, explore a touch-rotatable anatomy atlas, all 118 chemical elements, a holographic Earth, and nine physics benches. Five illustrated rooms share a single projection deck.
+Explore a touch-rotatable anatomy atlas, all 118 chemical elements, a globe of the Earth, and nine physics benches.
 
-On a phone, open the research deck link in your browser. The first visit loads the illustrated rooms and the anatomy atlas (about 25 MB). The Earth atlas (about 30 MB, plus about 30 MB of regional boundaries as you zoom in) downloads the first time you open the globe, and realistic specimens are fetched in small groups of up to about 2 MB as you explore. Everything the deck has loaded is kept for offline use, so stations you have visited keep working without a connection. You can also add LULL to your home screen as an app. The separate Bookshelf is a much smaller entry point.
+On a phone, open the link in your browser. The first visit to the stations loads the anatomy atlas (about 22 MB). The Earth atlas (about 30 MB, plus about 30 MB of regional boundaries as you zoom in) downloads the first time you open the globe, and realistic specimens are fetched in small groups of up to about 2 MB as you explore. Everything already loaded is kept for offline use, so stations you have visited keep working without a connection. You can also add Lull to your home screen as an app.
 
-To run a local copy, download and extract the repository, then open `index.html` in a modern browser. Keep the companion files together. Drag a finger to turn the anatomy model, tap a structure to identify it, or open Projection settings for a detailed view of the face or hands. Drag the globe to rotate it and pinch with two fingers to zoom.
+To run a local copy, download and extract the repository, then open `index.html` in a modern browser. Keep the companion files together. Drag a finger to turn the anatomy model, tap a structure to identify it, or open View settings for a detailed view of the face or hands. Drag the globe to rotate it and pinch with two fingers to zoom.
 
 Browse bones and muscles by region and organs by system. In Chemistry, tap the nucleus for isotopes or an outer shell for bonding. Use the spectroscope to magnify individual lines, the Matter panel to change sample temperature, and the Bonding panel to rotate a compound. Calcium and several other elements link directly to structures in Anatomy.
 
 In the [Physics lab](https://woeman.github.io/lull/#physics), touch the moon, drag in the direction of travel, and release to launch. The spectroscopy bench uses the element selected in Chemistry. In the wave tank, drag the two sources to change the interference pattern. In the gas piston, drag the brass handle or adjust the temperature to see the pressure change.
 
-In [The Amber Signal](https://woeman.github.io/lull/#amber-signal), resolve an unknown optical signal, measure its peaks, and test an element from Chemistry against both wavelengths. File your finding in the Quen observation log or download a copy. Progress and field notes stay in your browser.
+Nine **experiments** each ask one plain question. The page addresses are the first ones they were published under, so old links and saved progress still work:
 
-The [Quen field journal](https://woeman.github.io/lull/#field-journal) opens all nine investigations. Start with [The Quiet Buoy](https://woeman.github.io/lull/#quiet-buoy) to test wave cancellation. Reconstruct four timed sightings in The Missing Moon, measure an equinox shadow and inspect candidate sites on Earth in The Noon Shadow, or follow the three left middle-ear bones in The Listening Cabinet. Pin the current instrument plate from any case and add a reflection. The journal stores one plate per case in the current browser.
+| Address | Question | What it teaches |
+| --- | --- | --- |
+| [`#amber-signal`](https://woeman.github.io/lull/#amber-signal) | Which element makes this light? | Split an unlabelled lamp's light and match its two lines |
+| [`#quiet-buoy`](https://woeman.github.io/lull/#quiet-buoy) | How can two waves cancel out? | Wave interference in a ripple tank |
+| [`#missing-moon`](https://woeman.github.io/lull/#missing-moon) | Can you predict a moon's path? | Orbits from three timed photographs |
+| [`#noon-shadow`](https://woeman.github.io/lull/#noon-shadow) | What can a noon shadow tell you? | Latitude from an equinox shadow |
+| [`#listening-cabinet`](https://woeman.github.io/lull/#listening-cabinet) | How does sound cross the middle ear? | The three middle-ear bones |
+| [`#torn-ensign`](https://woeman.github.io/lull/#torn-ensign) | Where did this flag fly? | Telling two flags apart, then using latitude |
+| [`#borrowed-note`](https://woeman.github.io/lull/#borrowed-note) | Can you name a metal by its sound? | Pitch, tension and density |
+| [`#white-fragment`](https://woeman.github.io/lull/#white-fragment) | Is this fragment tooth or bone? | Enamel and bone under the microscope |
+| [`#third-tremor`](https://woeman.github.io/lull/#third-tremor) | Where did the earthquake start? | Locating an epicentre from P and S waves |
 
-Start [The Torn Ensign](https://woeman.github.io/lull/#torn-ensign) to compare a scrap of cloth with the Terran flags and plot four candidate ports. In The Borrowed Note, identify a wire using pitch and density. In The White Fragment, compare mineral composition with ground sections of bone and enamel. In The Third Tremor, measure three seismograms and plot their distance bands on Earth. The journal’s Benches tab also opens the string bench, optics rail, induction bench, echo sounder and mass spectrometer. Each accepts a pin and a field note. The seismic and sounding records are simulated.
+The [**Notebook**](https://woeman.github.io/lull/#field-journal) lists the experiments, opens the string bench, optics rail, induction bench, echo sounder and mass spectrometer, and keeps one saved view per experiment with an optional note, all in the current browser. The seismic, sounding and light measurements are simulated and labelled so.
 
-On the [mass spectrometer](https://woeman.github.io/lull/#mass-spectrometer), identify eleven unknown samples gathered on the vessel's travels. Tune the four stations (electron energy at the ion source, accelerating voltage, the magnet's sweep time and the detector slit), sweep the magnet and watch the spectrum draw as the ions land. Bad settings smear or cut off the peaks. Tap a peak to read its isotope ratios, overlay any of 29 reference spectra, and file your identification in the sample register. The instrument is a simulated 90° magnetic sector: m/z = r²B²e ÷ 2V, with Poisson counting noise. Reference patterns are simplified from 70 eV spectra in the NIST Chemistry WebBook.
+On the [mass spectrometer](https://woeman.github.io/lull/#mass-spectrometer), identify eleven unknown everyday and industrial samples. Tune the four parts (electron energy at the ion source, accelerating voltage, the magnet's sweep time and the detector slit), sweep the magnet and watch the spectrum draw as the ions land. Bad settings smear or cut off the peaks. Tap a peak to read its isotope ratios, overlay any of 29 reference spectra, and check your answer. The instrument is a simulated 90° magnetic sector: m/z = r²B²e ÷ 2V, with Poisson counting noise. Reference patterns are simplified from 70 eV spectra in the NIST Chemistry WebBook.
 
-The journal’s **Progress** page keeps a private learner profile on this device: structures inspected, elements studied on a small periodic table, places looked up, lifetime flag quiz results, instruments used, investigations filed, active study time per station and the days studied. Its recently explored list returns you to anything you looked at. Add an optional name, download a backup of every LULL save to move it to another device, restore it there, or clear the tracking without touching investigations and pinned evidence. Nothing is sent anywhere.
+The notebook’s **Progress** page keeps a private learner profile on this device: structures inspected, elements studied on a small periodic table, places looked up, lifetime flag quiz results, instruments used, experiments done, active study time per station and the days studied. Its recently explored list returns you to anything you looked at. Add an optional name, download a backup of every LULL save to move it to another device, restore it there, or clear the tracking without touching experiments and saved views. Nothing is sent anywhere.
 
 [Examine the heart](https://woeman.github.io/lull/#heart-specimen) in the realistic Anatomy view. Choose a structure, isolate it and drag to rotate. Tap **Parts** on the display to search the atlas or inspect a specimen. Choose **Open cutaway** to expose the inner surfaces, or choose an individual component to isolate it. Tap a surface to read its name and function. The on-display **−**, **+** and **Reset** controls change magnification or return to the whole figure.
 
-[Open an eye cutaway](https://woeman.github.io/lull/#eye-specimen) to explore 23 named surfaces, including the retina, iris and lens. All 206 bones, 78 organ entries, 535 muscle entries and 28 teeth have specimen studies. The HuBMAP organ models include valves, airway branches and renal pyramids. The Z-Anatomy attachment export adds origin or insertion footprints to 284 muscle entries and selected bone landmarks. Parts also includes landmark notes and labelled tissue schematics. Individual 3D selection depends on the source segmentation. Tissue colours are illustrative. The Hologram switch restores the Quen projection.
+[Open an eye cutaway](https://woeman.github.io/lull/#eye-specimen) to explore 23 named surfaces, including the retina, iris and lens. All 206 bones, 78 organ entries, 535 muscle entries and 28 teeth have specimen studies. The HuBMAP organ models include valves, airway branches and renal pyramids. The Z-Anatomy attachment export adds origin or insertion footprints to 284 muscle entries and selected bone landmarks. Parts also includes landmark notes and labelled tissue schematics. Individual 3D selection depends on the source segmentation. Tissue colours are illustrative. The See-through switch shows the translucent model instead.
 
 In [Biology](https://woeman.github.io/lull/#biology), turn 3D animal and plant cells and tap their structures. DNA and genes shows a double helix built from the start of the human haemoglobin gene (HBB): step along it codon by codon through messenger RNA to the protein, and switch on the single-letter change behind sickle-cell disease. The Food web follows energy through a kelp forest, and removing the sea otters shows a trophic cascade.
 
@@ -46,11 +56,9 @@ In [Economics](https://woeman.github.io/lull/#economics), scrub a globe of incom
 
 In [Politics](https://woeman.github.io/lull/#politics), explore a timeline of 126 political thinkers from Solon and Confucius to the present, linked by influence; browse boards of 31 ideologies, 61 key ideas and 28 systems of government and voting; and watch 44 landmark documents and turning points appear on a globe as time moves forward.
 
-Flat diagrams sit on a solid board with zoom buttons. The **Room** menu under the stations switches the ship’s room and can fade the ship artwork to *Faded* or *Plain*; the choice is saved on the device.
+Flat diagrams sit on a solid board with zoom buttons.
 
-The Bookshelf opens Intergram, Oddly Enough and the Prudence literary archive. Each is an independently maintained publication.
-
-Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history, economics, politics and philosophy credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain and the three bookshelf destinations use the internet.
+Anatomy, biology, map, flag, terrain, geology, astronomy, mathematics, history, economics, politics and philosophy credits and licences are included in the app. Star positions and constellation figures come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause), which draws on XHIP and the IAU. Plate boundaries are PB2002 (Bird 2003) via [fraxen/tectonicplates](https://github.com/fraxen/tectonicplates) (Open Data Commons Attribution). Optional live terrain uses the internet.
 
 ## Learn
 
@@ -62,12 +70,12 @@ question, no timer, an explanation after each answer), and missed questions are 
 until they are answered correctly. Philosophy, Economics and Politics quizzes also draw on the thinkers data
 the stations already use ("Who wrote…?", "Which school…?").
 
-- **Where it is linked.** **Learn** sits in the header of both views, every station has a *Start lessons*
+- **Where it is linked.** **Learn** sits in the top bar, every station has a *Start lessons*
   link under the station bar, Today's Quizzes page links to it, and the installed app has a Learn shortcut.
 - **Content.** Lessons and questions live in `learn-courses.js`, in a compact format described at the top of
   that file. Lesson and question ids are saved against, so keep them stable once published.
 - **Progress.** Saved under `lull.learn` (lessons done and first-try scores, quiz bests and history, mistakes,
-  days). The Progress page in the Field journal shows a *Lessons and quizzes* section, counts Learn days in
+  days). The Progress page in the Notebook shows a *Lessons and quizzes* section, counts Learn days in
   *Days studied*, and its backup already includes `lull.learn`.
 
 On phones the station bar is one row that scrolls sideways, so a station starts near the top of the screen.
@@ -108,7 +116,7 @@ keep working.
 
 ## Development
 
-LULL is a static site with no build step. Files loaded with a `?v=` content hash in `index.html` (the first 12 characters of the file's SHA-256) are cached permanently by the service worker (`sw.js`), so update the hash whenever such a file changes. The Earth atlas files are listed in `lullDataGroups` in `index.html`. The learner profile lives in `profile.js`, which loads before `research-deck.js`; the deck reports activity to it through `learner()` and connects totals and navigation in `connectLearnerProfile()`. It stores its own record in `lull.profile` and reads investigation progress from the existing `lull.field.*` and `lull.quen.*` saves.
+LULL is a static site with no build step. Files loaded with a `?v=` content hash in `index.html` (the first 12 characters of the file's SHA-256) are cached permanently by the service worker (`sw.js`), so run `node tools/bump-hashes.mjs` whenever such a file changes. The Earth atlas files are listed in `lullDataGroups` in `index.html`. The learner profile lives in `profile.js`, which loads before `research-deck.js`; the deck reports activity to it through `learner()` and connects totals and navigation in `connectLearnerProfile()`. It stores its own record in `lull.profile` and reads experiment progress from the existing `lull.field.*` and `lull.quen.*` saves (an old storage name, kept so nobody loses progress).
 
 The mass spectrometer bench lives in `mass-spec.js`, which loads before `research-deck.js` and is mounted as a Physics bench (`massSpectrometer(panel)`) using the deck's shared bench helpers.
 
