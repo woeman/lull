@@ -19,14 +19,24 @@ Keep the safety rules: blocked subjects, a readable article only, facts only fro
 
 The day file is `data/daily/YYYY-MM-DD.json`. Old files with no `stories` list still work. The lead fills the old top-level fields: title, summary, reason, takeaway, source, link, topic and frameworks. `reason` and `takeaway` are the lead's why line.
 
-`stories` holds up to four, lead first. The lead is the biggest of the four. If the lead fails, the next one becomes the lead. If a topic fails, save the others. Save no story file only when all four fail. Never put an old story in place of a missing one.
+`stories` holds up to four, lead first. The lead is the biggest of the four. If the lead fails, the next one becomes the lead. If a topic fails, save the others. Save no story file only when all four fail. Never put an old story in place of a missing one. A later run keeps the saved lead and story order. `rank` may be saved so that order stays stable.
+
+The day is written in stages, and each finished stage is saved before the next Gemini call:
+
+1. One call chooses the stories. One call writes the short part of every story still missing: title, summary, why, picture, source and link. A fact check follows. The day file is saved even if the long reads and lenses are still missing.
+2. The long read is written for each story, lead first, and the file is saved after each one.
+3. The eight lenses are written in one call per story, and the file is saved after each one.
+
+A story with no long read or no lenses is still valid. Home shows the short story and leaves out the full-story button and the lenses button until those parts exist.
+
+`complete` is true only when every saved story has its short part, its long read and all eight lenses. `missing` lists what is still absent, such as `tech.long` or `insurance.lenses`. A later run fills only the missing parts. It does not stop just because today's file exists, and it does not rewrite a finished part. If Google's free limit is reached, the run saves what passed and finishes without an error.
 
 Each story has:
 
 - `id`: markets, politics, tech or insurance
 - `topic`, `title` (under 70 characters), `summary` (one sentence), `why` (one sentence, 25 words or fewer)
-- `spotlight`: `{lens, position, text, fits}`. `text` is 35 words or fewer. Two stories may share a lens.
-- `frameworks`: all eight lenses
+- `spotlight`: `{lens, position, text, fits}`, once the lenses exist. `text` is 35 words or fewer. Two stories may share a lens.
+- `frameworks`: all eight lenses, once that stage has passed. A story may be saved before then.
 - `art`: `{file, alt, width, height}`. Alt describes the drawing only.
 - `source`, `link`, `lead`
 - `long`, when the longer read passes: `{paragraphs, sources, words}`
@@ -47,7 +57,7 @@ Voice: a witty magazine columnist talking to a smart friend. Dry humour, vivid v
 
 Joke about systems, jargon, money and absurd situations. Never joke about victims, a person's looks, or any group of people, and take no side in politics. If the story involves deaths, injuries or people losing their homes, drop the humour and write plainly and warmly. No "buckle up", "in a world where", "only time will tell", "game changer", rhetorical questions one after another, or exclamation marks.
 
-Make it in two steps: write it, then one strict edit that cuts dull or clichéd lines and anything the sources do not support. Then fact-check. If the long read fails, save the story without `long`.
+Make it in two steps: write it, then one strict edit that cuts dull or clichéd lines and anything the sources do not support. Then fact-check. If the long read fails, or has not been written yet, save the story without `long`.
 
 ## Pictures
 
