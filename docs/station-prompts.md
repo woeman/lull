@@ -143,6 +143,44 @@ No ship, no Quen, no aliens, no made-up plots.
 Run node tools/stations.mjs check overheating and fix what it says, including the "look" notes. Commit and push. Do not merge and do not open a pull request. Then give me the branch link and anything the pack was missing.
 ```
 
+### Round 4: brake noises, tyres and servicing, one Grok prompt
+
+The three packs are checked and on `claude/lull-rulebook-g7dbcr`. One prompt covers all three stations, on one branch.
+
+```
+Repo: github.com/woeman/lull. Read docs/station-rulebook.md and docs/lesson-rules.md on the branch claude/lull-rulebook-g7dbcr first, and follow them. You are the writer.
+
+Create the branch grok/stations-round-4 from claude/lull-rulebook-g7dbcr. Write three stations, one after the other. Each has five lessons with four questions each (20 questions a station). Add these three files and touch nothing else:
+1. Brake noises: wings/car-problems/brake-noises/lessons.json (theory: physics-1, physics-3, physics-7)
+2. Tyres: wings/car-problems/tyres/lessons.json (theory: physics-1, physics-7, chemistry-7)
+3. Servicing: wings/car-problems/servicing/lessons.json (theory: physics-1, chemistry-3, physics-3)
+
+Facts
+- Use only the facts in the pack.json beside each file, and list the fact ids on every step and question. Many facts hold three or four points, so use one or two in a step and leave the rest.
+- Read each pack's left_out list too, and don't put anything from it back in.
+- When a fact names a club, carmaker, agency or state, name it in your sentence. One club's advice is not a rule for everyone.
+- No more than two numbers in a step.
+
+Writing
+- Start each lesson with something the reader has seen, heard or used, then explain it in plain English for someone who has never opened a bonnet.
+- Explain every car word the first time each lesson uses it, in a few words in the same sentence: caliper, rotor, master cylinder, hydraulic, contact patch, sidewall, aspect ratio, aquaplaning, crankshaft, viscosity, lien and the rest. Readers can open any lesson first, so explain it again in a later lesson.
+- Plain wording. Write "have it towed to a mechanic" or "book it in with a mechanic", never "take it in".
+- No ship, no Quen, no aliens, no made-up plots.
+
+Questions
+- Ask only about something that lesson teaches in its steps.
+- Wrong answers must be believable to a newcomer, about as long as the right one, and still clearly wrong. No silly ones. Don't let the right answer stand out as the longest or most careful.
+
+Safety
+- Every warning says three things: what the danger is, why it happens, and what to do.
+- Explain how things work, never how to repair, lift or change anything. No repair steps at all.
+- Brakes: weak, soft or sinking brakes mean don't drive the car, have it towed to a mechanic. Keep two pieces of advice apart: with working ABS in a hard stop, hold the pedal down and steer, and don't pump; pumping is only for a pedal that has failed. Keep the brake failure advice whole and in order: pump, handbrake gradually, lower gear, then stop and don't drive on.
+- Tyres: a bulge, deep cut or showing cords means the tyre must be replaced at a tyre shop. In a blowout: firm grip, ease off the accelerator, no sudden braking. Don't teach wheel changing or using a jack. Name the state when you give a tread rule, and give 1.5 mm as the legal minimum, never as a safe target.
+- Servicing: never get under a car held up only by a jack, and never open a hot radiator cap. High-voltage work is for trained technicians only. The lesson on quotes and bills is general information, not legal advice: say so in the lesson, say which agency or state says each thing, and end at the reader's state consumer protection agency.
+
+Run node tools/stations.mjs check brake-noises tyres servicing and fix what it says, including the "look" notes. Commit after each station, then push. Do not merge and do not open a pull request. Then give me the branch link and anything the packs were missing.
+```
+
 ## 3. Check: Gemini, a fresh chat that did none of the research
 
 In round 1 Grok wrote each station on its own branch, so Claude gathered the lessons on its branch and the check starts there.
