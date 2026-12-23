@@ -285,10 +285,10 @@
   let longStep = false;   // true while the phone's back button should close the story
   function openLong(s, long) {
     const d = $('#reader'), back = () => h('button', { type: 'button', class: 'obs-btn', text: 'Back to the news', onclick: () => d.close() });
-    const when = new Date((day?.dateISO || TODAY) + 'T12:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+    const when = new Date((day?.dateISO || TODAY) + 'T12:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'long' });
     d.setAttribute('aria-label', s.title);
-    d.replaceChildren(h('div', { class: 'reader-bar' }, back(), h('span', { class: 'small', text: long.minutes + ' min read' })),
-      h('article', { class: 'reader-page' }, h('span', { class: 'obs-kicker', text: topicName(s) + ', ' + when }), h('h2', { text: s.title }), plate(s.art, true),
+    d.replaceChildren(h('div', { class: 'reader-bar' }, back(), h('span', { class: 'small', text: when + ' · ' + long.minutes + ' min read' })),
+      h('article', { class: 'reader-page' }, h('span', { class: 'obs-kicker', text: topicName(s) }), h('h2', { text: s.title }), plate(s.art, true),
         h('div', { class: 'reader-text' }, long.parts.map(p => [p.heading ? h('h3', { text: p.heading }) : null, h('p', { text: p.text })]).flat()),
         h('footer', { class: 'reader-foot' }, long.sources.length ? h('h3', { text: 'Where it comes from' }) : null,
           long.sources.length ? h('ul', null, long.sources.map(x => h('li', null, /^https?:/.test(x.link || '') ? ext(x.link, x.name || x.link) : x.name))) : null,
