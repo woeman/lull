@@ -2,7 +2,7 @@
   "id": "petrol-engines",
   "intro": "A petrol engine burns fuel and air in its cylinders, then shafts, gears and a cooling system carry that power to the wheels.",
   "theory": ["physics-3", "physics-7", "chemistry-3"],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "petrol-engines-1",
@@ -194,7 +194,7 @@
         },
         {
           "heading": "When premium petrol is needed",
-          "text": "In nineteen ninety-seven, the US Federal Trade Commission said cars do not need premium petrol unless the manual recommends it or the engine is knocking. If knocking continues, see a mechanic.",
+          "text": "In 1997, the US Federal Trade Commission said cars do not need premium petrol unless the manual recommends it or the engine is knocking. If knocking continues, see a mechanic.",
           "facts": ["F26"]
         },
         {
@@ -252,7 +252,7 @@
     },
     {
       "id": "petrol-engines-4",
-      "title": "Where the energy goes: heat, losses and the cooling system",
+      "title": "Where the energy goes, and the hot radiator cap",
       "steps": [
         {
           "heading": "Heat after a drive",
@@ -271,7 +271,7 @@
         },
         {
           "heading": "Ten litres of petrol",
-          "text": "Suppose ten litres of petrol. At the lower figure of 32 megajoules a litre, those ten litres hold 320 megajoules of chemical energy.",
+          "text": "Suppose you have ten litres of petrol. At the lower figure of 32 megajoules a litre, those ten litres hold 320 megajoules of chemical energy.",
           "facts": ["F32", "F33"]
         },
         {
@@ -348,8 +348,8 @@
         },
         {
           "heading": "Other gases in the exhaust",
-          "text": "The exhaust also carries harmful pollutants. Unburned hydrocarbons are leftover fuel, and nitrogen oxides are gases made when nitrogen and oxygen join in the heat.",
-          "facts": ["F41"]
+          "text": "The exhaust also carries harmful gases. Carbon monoxide, from incomplete burning, takes oxygen's place in the blood. Unburned hydrocarbons are leftover fuel. Nitrogen oxides form when nitrogen and oxygen join in the heat.",
+          "facts": ["F41", "F46", "F47"]
         },
         {
           "heading": "The catalytic converter",
@@ -363,8 +363,8 @@
         },
         {
           "heading": "Carbon monoxide in a garage",
-          "text": "Carbon monoxide binds to haemoglobin, which carries oxygen in the blood. Never leave a petrol car running in a garage, even with the door open. Gas can build up and can kill within minutes.",
-          "facts": ["F46", "F47", "F48"]
+          "text": "Carbon monoxide is a poison you cannot see, smell or taste. Never leave a petrol car running in a garage, even with the door open. The gas can build up and kill within minutes.",
+          "facts": ["F46", "F48"]
         }
       ],
       "check": [

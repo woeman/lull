@@ -1,6 +1,7 @@
 {
   "checked_by": "Gemini, fresh chat",
   "date": "2026-12-23",
+  "claude_read": "2026-12-23",
   "facts": {
     "F1": "ok",
     "F2": "ok",
@@ -134,14 +135,14 @@
       "where": "pack.json F33",
       "problem": "The second cited source (NSW Government apartment EV page) opened cleanly (HTTP 200) but does not contain the quoted sentence 'All electrical work must be carried out by a licensed electrician.' or the word 'licensed'. F33 itself is marked 'ok' because the other two Australian government sources (energy.gov.au and wa.gov.au) both opened and confirm the fact.",
       "evidence": "https://www.energy.nsw.gov.au/households/transport/electric-vehicles/apartment",
-      "answer": "needs pack: the NSW source link does not contain the quoted licensed-electrician sentence. The lesson was left alone."
+      "answer": "fixed: Claude took the NSW source off F33. The other two government sources hold the fact."
     },
     {
       "id": "C14",
       "where": "pack.json F16 and F40",
       "problem": "Both facts are marked 'ok' because another opened source confirms each fact (energy.gov.au for F16; ATSB RO-2025-005 for F40), but a secondary cited URL in the pack returns HTTP 404 Not Found (energy.gov/node/915956 on F16, and atsb.gov.au/.../ro-2018-011_final.pdf on F40).",
       "evidence": "HTTP 404 Not Found: https://www.energy.gov/node/915956 and https://atsb.gov.au/sites/default/files/media/5778580/ro-2018-011_final.pdf",
-      "answer": "needs pack: secondary source links for F16 and F40 return HTTP 404. The lesson was left alone."
+      "answer": "fixed: Claude took the dead links off F16 and F40, and off F41 and F42, which used the same page. Each fact keeps another source."
     },
     {
       "id": "C15",

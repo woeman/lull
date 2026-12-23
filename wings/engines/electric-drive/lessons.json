@@ -2,7 +2,7 @@
   "id": "electric-drive",
   "intro": "How electric motors, batteries, charging and overhead wires move cars, trains and trams.",
   "theory": ["physics-3", "physics-5"],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "electric-drive-1",
@@ -345,7 +345,7 @@
         },
         {
           "heading": "Queensland's higher overhead voltage",
-          "text": "Queensland Rail uses 25,000 volts of alternating current, which reverses direction. That figure is an Australian overhead voltage, different from the Melbourne lines.",
+          "text": "Queensland Rail uses 25,000 volts of alternating current, which keeps reversing direction. That is many times the voltage on Melbourne's tram and train lines.",
           "facts": ["F42"]
         },
         {

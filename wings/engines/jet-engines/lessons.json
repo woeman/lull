@@ -2,7 +2,7 @@
   "id": "jet-engines",
   "intro": "How a jet engine pushes an aeroplane by speeding air backwards, from the roar on take-off to the fan you can see.",
   "theory": ["physics-1", "physics-7"],
-  "live": false,
+  "live": true,
   "lessons": [
     {
       "id": "jet-engines-1",
@@ -363,7 +363,7 @@
         },
         {
           "heading": "The take-off decision speed",
-          "text": "V1 is the decision speed on take-off. Below that speed the crew can still stop on the runway. Past it, a multi-engine airliner can keep climbing if one engine fails.",
+          "text": "V1 is the decision speed on take-off. Below that speed the crew can still stop on the runway. Past it, a multi-engine airliner is certified to keep climbing if one engine fails.",
           "facts": ["F47"]
         }
       ],
