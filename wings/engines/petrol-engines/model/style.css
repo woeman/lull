@@ -1,0 +1,632 @@
+/* Lull Petrol Engine 3D Museum Cutaway · Test Page Styles
+   Built on Lull's Night Sky palette (#0b1324, #141f38, #f0ece1, #d4af6a)
+   and Lull's self-hosted offline fonts. Smooth at 390px phone width. */
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../../../../assets/fonts/fraunces-latin-wght-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(../../../../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url(../../../../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');
+}
+
+:root {
+  --navy: #0b1324;
+  --navy-deep: #080e1c;
+  --glass: #141f38;
+  --glass-2: #1a2745;
+  --ivory: #f0ece1;
+  --text-2: #c3ccd8;
+  --peri: #94a3b8;
+  --gold: #d4af6a;
+  --gold-2: #e8c987;
+  --gold-dim: #7f6b40;
+  --on-gold: #141007;
+  --teal: #5ea3b8;
+  --amber: #e2934b;
+  --line: #26365a;
+  --line-2: #34476e;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--navy);
+  color: var(--ivory);
+  font: 15px/1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background:
+    radial-gradient(960px 640px at 30% 18%, #16264a 0%, transparent 62%),
+    radial-gradient(760px 520px at 85% 8%, #12203d 0%, transparent 68%),
+    var(--navy);
+}
+
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(10px, 1.8vw, 20px) clamp(12px, 2.4vw, 28px) 24px;
+}
+
+/* ---------- Header ---------- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 18px;
+  margin-bottom: 10px;
+}
+.kicker {
+  display: block;
+  font: 600 11px/1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.topbar h1 {
+  margin: 2px 0 0;
+  font: 400 clamp(24px, 3vw, 34px)/1.12 var(--serif);
+  letter-spacing: 0.015em;
+  color: var(--ivory);
+}
+.topbar-sub {
+  margin: 3px 0 0;
+  color: var(--peri);
+  font-size: 13.5px;
+}
+.keys-hint {
+  display: none;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--peri);
+}
+.keys-hint kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--glass) 75%, transparent);
+  font: 500 11.5px/1.6 var(--mono);
+  text-align: center;
+  color: var(--ivory);
+}
+@media (hover: hover) and (pointer: fine) {
+  .keys-hint { display: block; }
+}
+
+/* ---------- Main Museum Stage ---------- */
+.stage-card {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #13213e 0%, #0b1324 72%, #080e1c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 236, 225, 0.06),
+    0 28px 60px -34px #000;
+}
+
+.stage-area {
+  position: relative;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 56vh, 550px);
+  overflow: hidden;
+}
+.eng-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -3px;
+}
+.eng-canvas:active { cursor: grabbing; }
+.eng-canvas:focus-visible { outline: 2px solid var(--gold); }
+
+/* WebGL Fallback Still Image */
+.eng-fallback {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+}
+.eng-fallback img {
+  width: 100%;
+  height: calc(100% - 36px);
+  object-fit: contain;
+  display: block;
+}
+.eng-fallback figcaption {
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: var(--peri);
+  text-align: center;
+}
+
+/* Live Museum HUD Overlay (Real HTML text, subtle & non-obstructive) */
+.hud-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.stroke-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  border-radius: 12px;
+  background: rgba(11, 19, 36, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.stroke-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stroke-label {
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--peri);
+}
+.stroke-name {
+  font: 500 16px/1.1 var(--serif);
+  color: var(--ivory);
+}
+.stroke-pips {
+  display: flex;
+  gap: 5px;
+}
+.stroke-pips i {
+  font-style: normal;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font: 500 10.5px/1.2 var(--sans);
+  color: var(--peri);
+}
+.stroke-pips i.on-intake {
+  border-color: var(--teal);
+  background: rgba(94, 163, 184, 0.22);
+  color: #cfe8f2;
+}
+.stroke-pips i.on-compression {
+  border-color: #82c4f0;
+  background: rgba(130, 196, 240, 0.22);
+  color: #e4f3ff;
+}
+.stroke-pips i.on-power {
+  border-color: var(--amber);
+  background: rgba(226, 147, 75, 0.24);
+  color: #ffe2c0;
+}
+.stroke-pips i.on-exhaust {
+  border-color: #a69c92;
+  background: rgba(166, 156, 146, 0.22);
+  color: #e6dfd7;
+}
+
+.telemetry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--line-2) 85%, transparent);
+  border-radius: 12px;
+  background: rgba(11, 19, 36, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font: 500 12px/1.2 var(--mono);
+  color: var(--text-2);
+}
+.telemetry-rpm {
+  color: var(--gold-2);
+  font-size: 13px;
+}
+.firing-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--peri);
+}
+.firing-row span {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  font: 600 10px/1 var(--mono);
+  color: var(--peri);
+}
+.firing-row span.fire {
+  border-color: var(--amber);
+  background: rgba(226, 147, 75, 0.26);
+  color: #ffe3c2;
+}
+
+/* Part Readout Card (Bottom-left overlay on desktop, clean card below viewport on mobile) */
+.part-card {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  max-width: min(420px, calc(100% - 28px));
+  padding: 12px 15px;
+  border: 1px solid color-mix(in srgb, var(--gold) 52%, transparent);
+  border-radius: 14px;
+  background: rgba(13, 22, 41, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 16px 36px -20px #000;
+}
+.part-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.part-card h2 {
+  margin: 0;
+  font: 400 20px/1.2 var(--serif);
+  color: var(--gold-2);
+}
+.part-card p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ivory);
+}
+.part-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--peri);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.part-close:hover {
+  border-color: var(--gold);
+  color: var(--ivory);
+}
+
+.tap-prompt {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--line-2) 70%, transparent);
+  background: rgba(11, 19, 36, 0.74);
+  font-size: 12.5px;
+  color: var(--peri);
+  pointer-events: none;
+}
+
+/* ---------- Controls Dock ---------- */
+.controls-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 13px 16px;
+  border-top: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
+  background: linear-gradient(180deg, rgba(20, 31, 56, 0.92), rgba(14, 24, 46, 0.96));
+}
+
+.ctrl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--glass-2) 72%, transparent);
+  color: var(--ivory);
+  font: 500 13.5px/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+.btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 600;
+}
+.btn:focus-visible,
+.view-btn:focus-visible,
+.speed-wrap input:focus-visible,
+.part-close:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 2px;
+}
+
+/* Cut Open Switch */
+.cut-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--glass-2) 75%, transparent);
+  color: var(--ivory);
+  font: 500 13.5px/1 var(--sans);
+  cursor: pointer;
+}
+.cut-switch .track {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  background: var(--line-2);
+  transition: background 0.18s;
+}
+.cut-switch .track i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ivory);
+  transition: transform 0.18s;
+}
+.cut-switch[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 15%, var(--glass-2));
+  color: var(--gold-2);
+}
+.cut-switch[aria-pressed="true"] .track {
+  background: var(--gold);
+}
+.cut-switch[aria-pressed="true"] .track i {
+  transform: translateX(15px);
+  background: var(--on-gold);
+}
+
+/* Engine Speed Slider */
+.speed-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  min-width: 210px;
+}
+.speed-wrap label {
+  font-size: 13px;
+  color: var(--peri);
+  white-space: nowrap;
+}
+.speed-wrap input[type="range"] {
+  flex: 1;
+  min-width: 100px;
+  height: 28px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.speed-wrap output {
+  min-width: 72px;
+  text-align: right;
+  font: 500 12.5px/1 var(--mono);
+  color: var(--gold-2);
+}
+
+/* ---------- Views Section ---------- */
+.views-panel {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(26, 39, 69, 0.72), rgba(20, 31, 56, 0.76));
+}
+.views-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+.views-head h2 {
+  margin: 0;
+  font: 600 11.5px/1 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.views-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--peri);
+}
+.view-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.view-btn {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgba(11, 19, 36, 0.55);
+  color: var(--text-2);
+  font: 500 13px/1 var(--sans);
+  cursor: pointer;
+}
+.view-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--ivory);
+}
+.view-btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+  color: var(--gold-2);
+  font-weight: 600;
+}
+.view-btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+  border-style: dashed;
+}
+
+/* Stroke caption bar */
+.stroke-desc {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  font-size: 14px;
+  color: var(--text-2);
+}
+.stroke-desc strong {
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+/* ---------- Mobile 390px Polish (Zero Horizontal Scroll) ---------- */
+@media (max-width: 680px) {
+  .page {
+    padding: 10px 10px 24px;
+  }
+  .topbar {
+    margin-bottom: 10px;
+  }
+  .topbar-sub {
+    font-size: 12.5px;
+  }
+  .viewport {
+    height: 360px;
+  }
+  .hud-top {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+  .stroke-badge {
+    padding: 7px 9px;
+  }
+  .stroke-name {
+    font-size: 14px;
+  }
+  .stroke-pips {
+    display: none;
+  }
+  .telemetry {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+  .firing-row span {
+    width: 16px;
+    height: 16px;
+    font-size: 9.5px;
+  }
+  .tap-prompt {
+    left: 8px;
+    bottom: 8px;
+    font-size: 11.5px;
+    padding: 5px 10px;
+  }
+  /* On narrow phones, sit the tapped part card cleanly below the canvas instead of covering the engine */
+  .part-card {
+    position: static;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+    border-radius: 0;
+    box-shadow: none;
+    background: rgba(13, 22, 41, 0.96);
+  }
+  .controls-dock {
+    padding: 11px 10px;
+    gap: 8px;
+  }
+  .ctrl-group {
+    width: 100%;
+    gap: 6px;
+  }
+  .btn, .cut-switch {
+    min-height: 40px;
+    padding: 0 11px;
+    font-size: 13px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .speed-wrap {
+    width: 100%;
+    margin-left: 0;
+    min-width: 0;
+  }
+  .views-panel {
+    padding: 12px;
+  }
+  .view-btn {
+    min-height: 38px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cut-switch .track, .cut-switch .track i {
+    transition: none;
+  }
+}

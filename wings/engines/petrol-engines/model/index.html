@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1324">
+<title>Petrol engine · 3D Museum Cutaway · Lull</title>
+<link rel="icon" href="../../../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="topbar">
+    <div>
+      <span class="kicker">Engineering · Engines</span>
+      <h1>Four-cylinder petrol engine</h1>
+      <p class="topbar-sub">Four-stroke Otto cycle cutaway · firing order 1–3–4–2 · 2:1 crankshaft-to-camshaft drive</p>
+    </div>
+    <p class="keys-hint">Drag to turn · Scroll or pinch to zoom · <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> to orbit · Tap any part</p>
+  </header>
+
+  <section class="stage-card" aria-label="3D petrol engine display">
+    <div class="stage-area">
+      <div class="viewport" id="viewport"></div>
+
+      <div class="hud-top" aria-hidden="true">
+        <div class="stroke-badge">
+          <div class="stroke-row">
+            <span class="stroke-label">Cylinder 1</span>
+            <strong class="stroke-name" id="stroke-name">Power</strong>
+          </div>
+          <div class="stroke-pips" id="stroke-pips">
+            <i data-stroke="intake">Intake</i>
+            <i data-stroke="compression">Compression</i>
+            <i data-stroke="power">Power</i>
+            <i data-stroke="exhaust">Exhaust</i>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <span class="telemetry-rpm" id="rpm-readout">750 RPM · 386°</span>
+          <div class="firing-row" id="firing-row" title="Firing order 1-3-4-2">
+            Firing
+            <span data-cyl="1">1</span>
+            <span data-cyl="3">3</span>
+            <span data-cyl="4">4</span>
+            <span data-cyl="2">2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tap-prompt" id="tap-prompt">Tap any part to identify it</div>
+
+      <article class="part-card" id="part-card" hidden aria-live="polite">
+        <div class="part-card-head">
+          <h2 id="part-name"></h2>
+          <button type="button" class="part-close" id="part-close" aria-label="Close part note">×</button>
+        </div>
+        <p id="part-sentence"></p>
+      </article>
+    </div>
+
+    <div class="controls-dock" role="toolbar" aria-label="Engine controls">
+      <div class="ctrl-group">
+        <button type="button" class="btn" id="btn-play" aria-pressed="true">Play</button>
+        <button type="button" class="btn" id="btn-pause" aria-pressed="false">Pause</button>
+        <button type="button" class="btn" id="btn-slow" aria-pressed="false">Slow motion</button>
+        <button type="button" class="btn" id="btn-step">Next stroke</button>
+        <button type="button" class="cut-switch" id="btn-cut" aria-pressed="true">
+          <span>Cut open</span>
+          <span class="track" aria-hidden="true"><i></i></span>
+        </button>
+      </div>
+
+      <div class="speed-wrap">
+        <label for="speed-slider">Engine speed</label>
+        <input type="range" id="speed-slider" min="150" max="3000" step="50" value="750">
+        <output for="speed-slider" id="speed-out">750 RPM</output>
+      </div>
+    </div>
+  </section>
+
+  <section class="views-panel" aria-label="Camera and lesson views">
+    <div class="views-head">
+      <h2>Views</h2>
+      <p class="views-note">Step 1 views active · Step 2 views queued</p>
+    </div>
+    <div class="view-grid" id="view-grid"></div>
+    <p class="stroke-desc" id="stroke-desc"></p>
+  </section>
+</main>
+
+<script type="module">
+import { mountEngine, STEP1_VIEWS } from './engine.js';
+
+const ALL_VIEWS = [
+  ['whole', 'Whole'],
+  ['cut-open', 'Cut open'],
+  ['intake', 'Intake'],
+  ['compression', 'Compression'],
+  ['spark', 'Spark'],
+  ['power', 'Power'],
+  ['exhaust-stroke', 'Exhaust'],
+  ['starter', 'Starter'],
+  ['valves', 'Valves'],
+  ['crankshaft', 'Crankshaft'],
+  ['firing-order', 'Firing order'],
+  ['flywheel', 'Flywheel'],
+  ['throttle', 'Throttle'],
+  ['ignition-coil', 'Ignition coil'],
+  ['coolant', 'Coolant'],
+  ['radiator', 'Radiator'],
+  ['energy', 'Energy'],
+  ['gears', 'Gears'],
+  ['differential', 'Differential'],
+  ['catalytic', 'Catalytic'],
+  ['dashboard', 'Dashboard']
+];
+
+const $ = id => document.getElementById(id);
+const viewport = $('viewport');
+const strokeName = $('stroke-name');
+const strokePips = $('stroke-pips');
+const rpmReadout = $('rpm-readout');
+const firingRow = $('firing-row');
+const tapPrompt = $('tap-prompt');
+const partCard = $('part-card');
+const partName = $('part-name');
+const partSentence = $('part-sentence');
+const strokeDesc = $('stroke-desc');
+const btnPlay = $('btn-play');
+const btnPause = $('btn-pause');
+const btnSlow = $('btn-slow');
+const btnStep = $('btn-step');
+const btnCut = $('btn-cut');
+const speedSlider = $('speed-slider');
+const speedOut = $('speed-out');
+const viewGrid = $('view-grid');
+
+let engine = null;
+
+function renderStrokeInfo(st) {
+  if (!st || !st.stroke) return;
+  strokeName.textContent = st.stroke.name;
+  for (const el of strokePips.querySelectorAll('i')) {
+    el.className = el.dataset.stroke === st.stroke.id ? 'on-' + st.stroke.id : '';
+  }
+  rpmReadout.textContent = st.rpm + ' RPM · ' + st.angle + '°';
+  for (const el of firingRow.querySelectorAll('span[data-cyl]')) {
+    el.classList.toggle('fire', Number(el.dataset.cyl) === st.firingCylinder);
+  }
+  const strokeEntry = engine?.stationData?.strokes?.find(s => s.id === st.stroke.id);
+  if (strokeEntry) {
+    strokeDesc.innerHTML = '<strong>Cylinder 1 · ' + strokeEntry.name + ':</strong> ' + strokeEntry.short;
+  }
+}
+
+function syncUI(st) {
+  btnPlay.setAttribute('aria-pressed', String(st.playing && !st.slowMotion));
+  btnPause.setAttribute('aria-pressed', String(!st.playing));
+  btnSlow.setAttribute('aria-pressed', String(st.playing && st.slowMotion));
+  btnCut.setAttribute('aria-pressed', String(st.cutOpen));
+  speedSlider.value = String(st.rpm);
+  speedOut.textContent = st.rpm + ' RPM';
+  for (const b of viewGrid.querySelectorAll('.view-btn')) {
+    b.setAttribute('aria-pressed', String(b.dataset.view === st.view));
+  }
+  renderStrokeInfo(st);
+}
+
+function showPart(part) {
+  if (!part) {
+    partCard.hidden = true;
+    tapPrompt.hidden = false;
+    return;
+  }
+  partName.textContent = part.name;
+  partSentence.textContent = part.sentence;
+  partCard.hidden = false;
+  tapPrompt.hidden = true;
+}
+
+// Build buttons for every view (Step 1 active, Step 2 queued clearly)
+for (const [id, label] of ALL_VIEWS) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'view-btn';
+  b.dataset.view = id;
+  b.textContent = label;
+  if (STEP1_VIEWS[id]) {
+    b.setAttribute('aria-pressed', String(id === 'cut-open'));
+    b.addEventListener('click', () => engine?.showView(id));
+  } else {
+    b.disabled = true;
+    b.title = 'Coming in Step 2';
+  }
+  viewGrid.append(b);
+}
+
+engine = await mountEngine(viewport, {
+  preserveDrawingBuffer: /[?&]shot=1\b/.test(location.search),
+  onState: syncUI,
+  onSelect: showPart
+});
+
+// Expose showView(name) and engine controller cleanly for console/lesson/test hooks
+globalThis.showView = (name, opts) => engine.showView(name, opts);
+globalThis.petrolEngine = engine;
+
+// Support ?view=<name> query parameter for direct testing & screenshots
+const initView = new URLSearchParams(location.search).get('view');
+if (initView && STEP1_VIEWS[initView]) {
+  engine.showView(initView, { immediate: true });
+}
+
+btnPlay.addEventListener('click', () => engine.play());
+btnPause.addEventListener('click', () => engine.pause());
+btnSlow.addEventListener('click', () => engine.setSlowMotion(true));
+btnStep.addEventListener('click', () => engine.stepStroke());
+btnCut.addEventListener('click', () => engine.setCutOpen(!engine.getState().cutOpen));
+speedSlider.addEventListener('input', () => engine.setSpeed(speedSlider.value));
+$('part-close').addEventListener('click', () => engine.selectPart(null));
+</script>
+</body>
+</html>
