@@ -1,0 +1,1029 @@
+{
+  "station": "roof",
+  "wing": "building-a-house",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Rain on a tin roof",
+      "idea": "Roofs are sloped and shaped to guide rainwater off the house into gutters and downpipes, and roof plumbing is regulated trade work.",
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Tiles or steel",
+      "idea": "Tiles rely on heavy overlapping units while coated steel relies on long, lightweight sheets, and older asbestos cement roofs carry serious health and fall hazards.",
+      "facts": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "What's above the ceiling",
+      "idea": "Modern roofs rely on engineered, triangulated trusses that must never be cut or overloaded, and roofs and ceiling spaces carry lethal fall and electrical hazards.",
+      "facts": [
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "The hot bedroom",
+      "idea": "Heat crosses a roof by radiation, conduction and convection, managed through insulation R-values, roof colour, sarking and ventilation while keeping insulation clear of hot downlights.",
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "The brown stain on the ceiling",
+      "idea": "Leaks often travel far from damaged flashings or blocked gutters, and Australian roofs in bushfire and cyclone regions need specialised ember protection and continuous wind tie-downs.",
+      "facts": [
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Roofs are sloped so gravity drains rainwater off the building rather than letting it pool, and steeper pitches shed dirt and water more readily and need smaller overlaps between roofing pieces.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Slating, Tiling and Roof Plumbing",
+          "publisher": "Heritage Victoria",
+          "url": "https://www.heritage.vic.gov.au/__data/assets/pdf_file/0027/505269/Slating-tiling-and-roof-plumbing.pdf",
+          "words": "The sloping surfaces of a roof direct rainwater to the ground, usually first collecting it in gutters"
+        },
+        {
+          "title": "Maintenance Series: Corrugated Roofing",
+          "publisher": "Heritage Council of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2023-12/her-corrugated-roofing-2019-web.pdf",
+          "words": "Steeply pitched sections are straightforward, as dirt and water run off readily. This is why steep pitches last longer."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "A gable roof has straight slopes falling away from a central ridge to the eaves, forming a triangular wall section at the side or front of the building.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Roof styles",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/01_roof_styles/page_001.htm",
+          "words": "triangle on the side or front of the facade, which is formed by the straight slope declining from the ridge to eave."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "A hipped roof slopes down on every side with eaves all round, an L- or U-shaped house creates an internal valley where two roof slopes meet, and a Dutch gable combines a hipped roof with a gable end.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Roof styles",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/01_roof_styles/page_001.htm",
+          "words": "This type of roof has an even roof to wall junction for the whole house and eaves on all sides."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "A skillion roof is a single pitched plane whose rafters run straight from one wall across to another.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Roof styles",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/01_roof_styles/page_001.htm",
+          "words": "This is a single pitched roof with rafters running from one wall to another."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Eaves gutters collect runoff from the sloping roof and carry it to downpipes that discharge water away from the base of the house so it does not cause rising damp or settlement cracking; rainwater heads at the top of downpipes slow horizontal flow so gravity drives water down the pipe.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Slating, Tiling and Roof Plumbing",
+          "publisher": "Heritage Victoria",
+          "url": "https://www.heritage.vic.gov.au/__data/assets/pdf_file/0027/505269/Slating-tiling-and-roof-plumbing.pdf",
+          "words": "The purpose of the rainwater head is to provide a large catchment area to slow and dissipate the energy of the horizontally moving water"
+        },
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "A poorly performing roof can damage ceilings, discharge water over walls and at the base of the building, leading to rising damp and settlement cracking."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Box gutters sitting within a roof are critical drainage points because any failure allows large volumes of water directly inside the building, while eaves gutters and rainwater heads rely on overflow openings to spill excess rain away from walls and roof spaces during blockages or downpours.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Slating, Tiling and Roof Plumbing",
+          "publisher": "Heritage Victoria",
+          "url": "https://www.heritage.vic.gov.au/__data/assets/pdf_file/0027/505269/Slating-tiling-and-roof-plumbing.pdf",
+          "words": "The most critical areas of a roof are box gutters, because their failure will allow large volumes of water inside the building."
+        },
+        {
+          "title": "Reduce the rain driven by wind entering your house",
+          "publisher": "National Emergency Management Agency",
+          "url": "https://www.nema.gov.au/our-work/resilience/national-resilience-action-library/reduce-rain-driven-wind-entering-your-house",
+          "words": "When your roof gutters overflow, it is likely that water will flow into your eaves, inside your ceilings and internal walls causing considerable damage."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Different roofing materials suit different slopes: roof tiles need steeper pitches so wind cannot push rain up under their overlaps, whereas each metal sheet profile has a designed pitch range and interlocking ribbed metal profiles can cover near-flat roofs.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Profiles and materials",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/11_roof_cladding_metal_roof_sheeting/page_001.htm",
+          "words": "each particular profile has a particular range of roof pitches in which it is most efficient."
+        },
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "the side ribs of adjacent sheets interlocked and did not require additional fastening making it especially suitable for near-flat roofs."
+        },
+        {
+          "title": "Tile materials",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/10_roof_cladding_tiles/page_001.htm",
+          "words": "Roof tiles can generally be used on roofs of 15º or greater pitch, however, some materials and methods of manufacture require 25º or greater pitch."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Roof plumbing covers installing, repairing and maintaining gutters, downpipes, flashings and metal roof coverings, and is licensed trade work regulated by each state: as of June 2026 in New South Wales a contractor licence is required for residential roof plumbing valued over $5,000 (including labour, materials and GST), while as of July 2026 in Victoria only licensed plumbers (or supervised registered plumbers) may legally perform stormwater roofing work and a compliance certificate is required above $750.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Roof plumbing work",
+          "publisher": "NSW Government (Building Commission NSW)",
+          "url": "https://www.nsw.gov.au/business-and-economy/licences-and-credentials/building-and-trade-licences-and-registrations/roof-plumbing-work",
+          "words": "contractor licence to do any residential building or trade work, including roof plumbing, which is valued at more than $5000"
+        },
+        {
+          "title": "Activities to minimise harms - unregistered and unlicensed practitioners",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/about-bpc/regulatory-priorities/activities-to-minimise-harms-unregistered-and-unlicensed-practitioners",
+          "words": "can legally perform specific plumbing work such as water connections, gas fitting, roofing (stormwater), and underground drainage."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Tiled roofs shed water through rows of small overlapping units that are lapped far enough to stop wind driving rain back up the slope, and common Australian interlocking terracotta tiles such as the Marseilles pattern hook over roof battens and lock into neighbouring tiles.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "Watertightness is achieved by overlapping the small units, the overlap needing to be sufficient to cope with water being driven up the roof by wind."
+        },
+        {
+          "title": "Slating, Tiling and Roof Plumbing",
+          "publisher": "Heritage Victoria",
+          "url": "https://www.heritage.vic.gov.au/__data/assets/pdf_file/0027/505269/Slating-tiling-and-roof-plumbing.pdf",
+          "words": "Terracotta tiles were usually shaped to hook over battens and interlock with one another, so that less overlapping was required."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Modern corrugated and ribbed steel roofs can be rolled into long sheets that span a roof in a single run, removing horizontal overlap joins where moisture causes crevice rust, while zinc galvanising or an aluminium-zinc alloy coating protects the underlying steel by corroding slowly in its place.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Maintenance Series: Corrugated Roofing",
+          "publisher": "Heritage Council of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2023-12/her-corrugated-roofing-2019-web.pdf",
+          "words": "most roofs can be covered in a single row of sheets, eliminating the need for overlapping joins which are a major source of corrosion."
+        },
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "The zinc corrodes slowly and, in the process, produces a relatively non-porous and stable protective coating to the steel."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Mixing incompatible metals on a roof or letting rainwater run from one metal onto another — such as from aluminium-zinc coated steel onto standard galvanised gutters, or from copper onto steel or aluminium — triggers galvanic corrosion that rapidly eats through the metal.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Cladding systems",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/materials/cladding-systems",
+          "words": "some commonly used metals can accelerate the corrosion of other metals if they come into contact, or if water flows from one to another."
+        },
+        {
+          "title": "Maintenance Series: Corrugated Roofing",
+          "publisher": "Heritage Council of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2023-12/her-corrugated-roofing-2019-web.pdf",
+          "words": "rainwater runs from (inert) Zincalume onto small areas of zinc coating such as gutters."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Clay and concrete roof tiles are substantially heavier than metal roof sheeting: replacing a heavy tiled roof with lighter sheet metal increases net wind uplift and can require upgraded tie-downs to stop the roof blowing away, while switching to a heavier cover can require extra structural support.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Changing your roof cover? Things you need to know",
+          "publisher": "Department of Mines, Industry Regulation and Safety (Western Australia)",
+          "url": "https://www.wa.gov.au/system/files/2024-10/changing_your_roof_cover_factsheet.pdf",
+          "words": "Changing to a lighter roof covering (cladding) may involve upgraded tie-downs to prevent the roof from blowing away."
+        },
+        {
+          "title": "Cyclone Resilient Building Guidance for Queensland Homes",
+          "publisher": "Queensland Reconstruction Authority",
+          "url": "https://www.qra.qld.gov.au/sites/default/files/2019-12/cyclone_resilience_building_guidelines_-_dec19.pdf",
+          "words": "Sheet metal roofs are lighter than tile roofs so the net uplift is greater."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "RMIT University's BuildRight guide states that fired terracotta tiles have a roof life greater than 50 years in most environments (though salt air can cause premature fretting) and modern concrete tiles have roof lives approaching terracotta, while Queensland heritage guidance notes terracotta tiles frequently outlast their fastening systems.",
+      "kind": "claim",
+      "who": "RMIT University Learning Lab (BuildRight)",
+      "from": [],
+      "sources": [
+        {
+          "title": "Tile materials",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/10_roof_cladding_tiles/page_001.htm",
+          "words": "Terracotta tiles have a roof life greater than 50 years in most environments, however, salt atmospheres sometimes cause premature fretting."
+        },
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "Terracotta tiles frequently outlast their fastening systems."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "The lifespan of coated steel roofing depends on its protective coating and environment: thicker zinc coatings last longer, aluminium-zinc alloy coatings have much greater life expectancy than standard zinc of the same thickness, and maintaining a sound paint film prolongs the sheet's life.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Maintenance Series: Corrugated Roofing",
+          "publisher": "Heritage Council of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2023-12/her-corrugated-roofing-2019-web.pdf",
+          "words": "The greater durability of the aluminium–zinc alloy gives Zincalume much greater life expectancy than zinc coatings of the same thickness."
+        },
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "Maintaining a sound paint film prolongs the life of corrugated roofing even when much of the zinc coating has been lost from the sheet."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Corrugated galvanised iron and steel became widely used across Australia from about 1850 because corrugating makes a thin sheet rigid enough to span between battens while staying lightweight, easy to transport over long distances, economical to frame and well suited to collecting rainwater.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Maintenance Series: Corrugated Roofing",
+          "publisher": "Heritage Council of Western Australia",
+          "url": "https://www.wa.gov.au/system/files/2023-12/her-corrugated-roofing-2019-web.pdf",
+          "words": "Since about 1850 corrugated galvanised iron and steel have been widely used in Australia for roofs and wall cladding"
+        },
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "comparatively light, easy to transport and requires only basic framing for support. It provides a good surface for collecting water"
+        },
+        {
+          "title": "Glenn Murcutt",
+          "publisher": "National Museum of Australia",
+          "url": "https://www.nma.gov.au/defining-moments/resources/glenn-murcutt",
+          "words": "one of the thinnest, most economic, rigid materials that could be carried and fixed by one person in a single sheet."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Danger — asbestos cement roofs: homes built before 1990 may have corrugated asbestos cement roofing (such as fibro or Super Six), which becomes brittle with age so people can fall straight through it, and releases inhaled asbestos fibres that cause asbestosis, lung cancer and mesothelioma when weathered, cracked or disturbed; never walk on, cut, drill or disturb suspected asbestos roofing, and engage a licensed asbestos assessor or removalist.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The dangers of asbestos cement roofs",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency",
+          "url": "https://www.asbestossafety.gov.au/about-asbestos/understanding-asbestos/dangers-asbestos-cement-roofs",
+          "words": "As asbestos roofs age, they also become brittle, increasing the risk of breakage and even collapse."
+        },
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "Inhaled asbestos fibres are a proven cause of life threatening illnesses including Asbestosis, lung cancer, and Mesothelioma."
+        },
+        {
+          "title": "Managing asbestos in emergencies and disasters",
+          "publisher": "NSW Environment Protection Authority (Asbestos in NSW)",
+          "url": "https://www.asbestos.nsw.gov.au/safety/managing-asbestos-in-emergencies-and-disasters",
+          "words": "asbestos-containing materials can be found in many parts of homes built before 1990 including roofing, ceilings and internal walls"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Danger — pressure-cleaning asbestos roofs: it is illegal in every Australian state to use high-pressure water sprays or compressed air on asbestos cement roofs because the jet destroys the cement binding matrix and spreads carcinogenic asbestos fibres over the property, neighbouring yards, footpaths and stormwater systems; never pressure-wash, dry-sweep or use power tools on suspected asbestos roofing, and engage a licensed asbestos professional.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The dangers of asbestos cement roofs",
+          "publisher": "Asbestos and Silica Safety and Eradication Agency",
+          "url": "https://www.asbestossafety.gov.au/about-asbestos/understanding-asbestos/dangers-asbestos-cement-roofs",
+          "words": "It is illegal in every state of Australia to use high pressure water spray or compressed air on asbestos materials."
+        },
+        {
+          "title": "High-pressure water cleaning on an asbestos roof",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/news-and-events/alerts/incident-alerts/2026/high-pressure-water-cleaning-on-an-asbestos-roof",
+          "words": "high-pressure water spray equipment can destroy the binding matrix of asbestos containing material (ACM), resulting in cement debris, airborne asbestos fibres and widespread contamination."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Older roofs were commonly built on site as conventional coupled frames using individual rafters, ridgeboards, underpurlins, struts, collar ties and ceiling joists, whereas modern Australian house construction mostly uses off-site prefabricated roof trusses.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Conventional roof framing",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/02_conventional_roof_framing/page_001.htm",
+          "words": "It uses ceiling joists, hanging beams, strutting beams, struts, underpurlins, collar ties, rafters and ridgeboards."
+        },
+        {
+          "title": "Lightweight framing",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "Roof construction can use prefabricated trusses or more rarely these days, conventional framing."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "A roof truss is a rigid, triangulated web of thin timber or steel chords and webs joined by factory-pressed metal connector plates; because triangles carry loads mainly by push and pull along each member rather than bending, trusses span wide rooms and transfer roof weight to external load-bearing walls so internal walls are usually non-load-bearing.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Raising the roof: A guide to roof truss safety",
+          "publisher": "Consumer and Business Services (South Australia)",
+          "url": "https://www.cbs.sa.gov.au/documents/roof-truss-safety-guide9156.pdf",
+          "words": "A trussed roof contains a series of two dimensional, triangulated structural frames that support the roof load and transfer it to load bearing walls"
+        },
+        {
+          "title": "Roof trusses - General",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/04_roof_trusses_general/page_001.htm",
+          "words": "Manufactured timber roof trusses provide a structurally efficient alternative to timber beams. They place greater emphasis on axial loading of members and less on bending."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "Factory-built trusses are often made with a calculated slight upward curve called camber so they flatten straight once loaded with tiles and ceiling linings, while roof bracing and ceiling attachments stop the thin chords from buckling sideways and transfer forces into the walls below.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "The camber in trusses",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/04_roof_trusses_general/page_006.htm",
+          "words": "The calculations are designed to ensure the truss eventually flattens out to provide straight chords once it is fully loaded."
+        },
+        {
+          "title": "Roof trusses - Bracing",
+          "publisher": "RMIT University Learning Lab",
+          "url": "https://learninglab.rmit.edu.au/Toolbox/buildright/content/bcgbc4010a/12_roof_systems/05_roof_trusses_bracing/page_001.htm",
+          "words": "Roof bracing stabilises the three-dimensional roof structure. It also transfers forces down to the structure below."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Prefabricated roof trusses are engineered for a specific building and load, so cutting or drilling truss members, removing bracing, using the truss space as attic storage, or adding extra loads such as solar panels, hot water units, air conditioners or attached carports without written approval from the manufacturer or a structural engineer can cause roof failure or collapse.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Raising the roof: A guide to roof truss safety",
+          "publisher": "Consumer and Business Services (South Australia)",
+          "url": "https://www.cbs.sa.gov.au/documents/roof-truss-safety-guide9156.pdf",
+          "words": "No on-site modification of roof trusses, without written design approval from the manufacturer and approving authority, is permitted."
+        },
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "become the home of a variety of installations deemed necessary for everyday life and which the structure was not designed to support."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Structural roof alterations and changes to a roof covering of different weight or shape require registered builders and approvals under state law: as of July 2026 in Victoria, homeowners must hire a registered builder for projects involving structural changes or domestic building work over $10,000, while Western Australian guidance (2024) notes that a building permit is generally needed and permit work over $20,000 requires a registered builder or owner-builder approval.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Activities to minimise harms - unregistered and unlicensed practitioners",
+          "publisher": "Building and Plumbing Commission (Victoria)",
+          "url": "https://www.bpc.vic.gov.au/about-bpc/regulatory-priorities/activities-to-minimise-harms-unregistered-and-unlicensed-practitioners",
+          "words": "For domestic building work over $10,000 or projects involving structural changes (e.g., home extensions, renovations), homeowners must hire a registered builder."
+        },
+        {
+          "title": "Changing your roof cover? Things you need to know",
+          "publisher": "Department of Mines, Industry Regulation and Safety (Western Australia)",
+          "url": "https://www.wa.gov.au/system/files/2024-10/changing_your_roof_cover_factsheet.pdf",
+          "words": "Building work over $20,000 that requires a building permit must be carried out by a registered builder or have an owner-builder approval."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Danger — falls from roofs and through ceilings: falls from height are the leading cause of death and serious injury during roof work, because roof edges are unprotected, slopes and tiles can be slippery, and skylights, plastic sheeting, corroded metal, asbestos sheets and plasterboard ceilings can break without warning — causing fractures, spinal injury, brain damage or death even from low heights; stay off roofs and out of ceiling spaces, and hire licensed trades equipped with proper fall prevention.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Safe Work on Roofs: Information Sheet",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/system/files/documents/1702/safe-work-roofs-information-sheet.pdf",
+          "words": "Falls from height are the major cause of death and injury when working on roofs."
+        },
+        {
+          "title": "Roof falls",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/news-and-events/alerts/incident-alerts/2020/roof-falls",
+          "words": "There may also be additional risk when working on or near fragile roof surfaces."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Danger — overhead powerlines and roof service lines: overhead powerlines and the service line entering a house at the roofline can electrocute anyone who touches them or brings a ladder, gutter or metal sheet close enough for electricity to arc, and ageing service-line insulation can become brittle and expose live wires if knocked; keep well clear of all overhead lines and arrange for the electricity distributor to isolate supply before any qualified trade works nearby.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Powerlines and underground cables",
+          "publisher": "Electrical Safety Office (Queensland)",
+          "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-outside-home/powerlines-and-underground-cables",
+          "words": "the insulation may become brittle with age and a simple knock may cause it to break away and expose live wires."
+        },
+        {
+          "title": "Working near overhead electrical service lines (5 February 2024)",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/compliance-and-prosecutions/incident-information-releases/construction/working-near-overhead-electrical-service-lines-5-february-2024",
+          "words": "you eliminate the risk by arranging for the electricity supply authority to isolate the electricity supply for the duration of the work"
+        },
+        {
+          "title": "Safe Work on Roofs: Information Sheet",
+          "publisher": "Safe Work Australia",
+          "url": "https://www.safeworkaustralia.gov.au/system/files/documents/1702/safe-work-roofs-information-sheet.pdf",
+          "words": "Conductive material such as guttering, roof sheeting or metal battens can become live if they come close enough or in contact with overhead electrical wiring"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "Danger — rooftop solar panels and live ceiling cables: solar panels continue generating electrical voltage during daylight even when the main power switch is turned off or the system is shut down, so the supply cables running from the roof panels through the ceiling space to the inverter remain live and can cause fatal electric shock; never touch solar components or ceiling wiring yourself, and leave all solar inspection, shutdown of damaged systems and repairs to a licensed electrician or accredited solar installer.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Solar PV systems",
+          "publisher": "Building and Energy (Western Australian Government)",
+          "url": "https://www.wa.gov.au/government/multi-step-guides/Electrical%20safety%20at%20home%20/solar-pv-systems",
+          "words": "Solar panels will continue to generate electrical voltage during the day, even if the main power has been disconnected"
+        },
+        {
+          "title": "Solar power system electrical safety",
+          "publisher": "Electrical Safety Office (Queensland)",
+          "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2020-09/Solar-power-system-electrical-safety-brochure.pdf",
+          "words": "even if you turn off all the main power switches at the switchboard first, the cables from the solar power system going to the inverter"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Heat moves through a roof from warmer to cooler areas — downwards into rooms on a hot summer day and upwards out of the house in winter — via radiation from the sun, conduction through solid building parts, and convection in moving air.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Insulation",
+          "publisher": "NSW Department of Planning and Environment (BASIX)",
+          "url": "https://www.planningportal.nsw.gov.au/basix-thermal-comfort/design-principles/insulation",
+          "words": "In summer heat flows down through the roof and up through suspended floors whereas in winter it flows up through the roof"
+        },
+        {
+          "title": "Insulation",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/insulation",
+          "words": "Insulation is used to reduce heat inside the home from escaping in winter, and to reduce heat outside the home from entering in summer."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "An R-value measures how strongly a material or roof assembly resists heat flow, so a higher R-value gives greater insulation; Total R-value adds every layer and air gap together, roofs have separate 'up' (winter) and 'down' (summer) ratings, and Australian metric R-values cannot be compared directly with United States figures.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Insulation",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/insulation",
+          "words": "How well an insulation product resists heat flow is known as its R-value. The higher the R-value, the higher the level of insulation."
+        },
+        {
+          "title": "Insulation",
+          "publisher": "NSW Department of Planning and Environment (BASIX)",
+          "url": "https://www.planningportal.nsw.gov.au/basix-thermal-comfort/design-principles/insulation",
+          "words": "The effectiveness of insulation is related to its thermal resistance, called R‑Value, and is measured in m².K/W."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Bulk insulation (such as glass wool, mineral wool, polyester or cellulose) traps pockets of still air to slow conduction and convection equally in either direction, whereas reflective foil insulation resists radiant heat using shiny, low-emissivity surfaces that require an adjacent still air space to work.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Insulation",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/insulation",
+          "words": "Bulk insulation uses pockets of air trapped within its structure to resist the transfer of heat by conduction and convection."
+        },
+        {
+          "title": "Insulation",
+          "publisher": "NSW Department of Planning and Environment (BASIX)",
+          "url": "https://www.planningportal.nsw.gov.au/basix-thermal-comfort/design-principles/insulation",
+          "words": "Reflective insulation acts primarily by reducing heat transfer by radiation. Use reflective insulation at roof-level and in walls, especially in hot climates."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Compressing bulk insulation squeezes out the trapped air that provides its resistance, small gaps let heat bypass the insulated layer, and structural frames — especially conductive steel frames — act as thermal bridges that carry heat and cold past insulation unless separated by thermal breaks.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Lightweight framing",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/materials/lightweight-framing",
+          "words": "bulk insulation performance is reduced if it is compressed, because it is the trapped air that insulates, not the material."
+        },
+        {
+          "title": "Condensation",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/condensation",
+          "words": "Thermal bridges are pathways through floor, walls, windows and roof components where heat and cold can bypass insulation."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Lighter roof colours reflect solar heat while darker colours absorb and hold it, increasing summer cooling demand and warming surrounding suburbs through the urban heat island effect; light-coloured cool roofs keep rooms and neighbouring air cooler and help rooftop solar panels run more efficiently.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Hot arid living",
+          "publisher": "energy.gov.au (Australian Government)",
+          "url": "https://www.energy.gov.au/households/household-guides/energy-saving-guide-northern-australia/hot-arid-living",
+          "words": "Lighter colours reflect heat and darker colours absorb it."
+        },
+        {
+          "title": "If you've got a dark roof, you're spending almost $700 extra a year to keep your house cool",
+          "publisher": "CSIRO Australian Housing Data (republished from The Conversation)",
+          "url": "https://ahd.csiro.au/if-youve-got-a-dark-roof-youre-spending-almost-700-extra-a-year-to-keep-your-house-cool/",
+          "words": "When suburbs are full of dark coloured roofs, the whole area heats up."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "In an April 2024 analysis, researchers Sebastian Pfautsch of Western Sydney University and Riccardo Paolini of UNSW Sydney reported that compared with an average New South Wales electricity bill of $1,827 the previous year, households with a lighter-coloured cool roof in Sydney could pay up to $694 less a year due to lower cooling needs.",
+      "kind": "claim",
+      "who": "Sebastian Pfautsch (Western Sydney University) and Riccardo Paolini (UNSW Sydney)",
+      "from": [],
+      "sources": [
+        {
+          "title": "If you've got a dark roof, you're spending almost $700 extra a year to keep your house cool",
+          "publisher": "CSIRO Australian Housing Data (republished from The Conversation)",
+          "url": "https://ahd.csiro.au/if-youve-got-a-dark-roof-youre-spending-almost-700-extra-a-year-to-keep-your-house-cool/",
+          "words": "average household in New South Wales paid A$1827 in electricity. But those with a lighter-coloured cool roof can pay up to $694 less"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Roof sarking is a strong, pliable membrane laid directly under roof tiles or metal sheeting that acts as a second line of defence against wind-driven rain and dust, reflects radiant heat when foil-faced, and drains condensation from the underside of roofing safely away from building frames.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Reduce the rain driven by wind entering your house",
+          "publisher": "National Emergency Management Agency",
+          "url": "https://www.nema.gov.au/our-work/resilience/national-resilience-action-library/reduce-rain-driven-wind-entering-your-house",
+          "words": "Roof sarking is a strong and pliable membrane that can be installed under tiled and metal roofs."
+        },
+        {
+          "title": "Condensation",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/condensation",
+          "words": "vapour permeable and installed to direct any condensation that forms on the underside of the roofing clear of the structure."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Condensation forms on the underside of roofing whenever humid air meets a surface cooled below its dew point, risking damp, mould and timber rot; ventilating a cold roof space with eaves vents and roof ventilators such as whirlybirds removes moisture and hot air, though excessive wind moving through ceiling batts can reduce insulation performance.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Condensation",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/condensation",
+          "words": "Condensation can form on the underside of all roofing materials to varying degrees at all times of the year"
+        },
+        {
+          "title": "Passive cooling",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/passive-cooling",
+          "words": "Ventilators such as whirlybirds can reduce the temperature differential across ceiling insulation, increasing its effectiveness."
+        },
+        {
+          "title": "Design for your climate and keep cool",
+          "publisher": "energy.gov.au (Australian Government)",
+          "url": "https://www.energy.gov.au/households/household-guides/energy-saving-guide-northern-australia/design-your-climate-and-keeping-cool",
+          "words": "Insulate and ventilate the roof space, taking care to manage for condensation."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Danger — insulation near recessed downlights and wiring: halogen and non-IC recessed downlights run extremely hot, so covering them with ceiling insulation traps heat and can ignite a roof-cavity fire, while surrounding electrical cables with insulation can also cause overheating; only downlights marked IC or IC-4 are designed to be covered with insulation, so have a licensed electrician inspect wiring and replace unsafe fittings before any insulation is installed.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Halogen Downlights",
+          "publisher": "Fire and Rescue NSW",
+          "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/topics/halogen-downlights",
+          "words": "The heat from the lights can cause the insulation to smoulder or ignite."
+        },
+        {
+          "title": "2.6 Fire hazards in ceiling spaces",
+          "publisher": "Energy Victoria (Department of Energy, Environment and Climate Action)",
+          "url": "https://www.energy.vic.gov.au/victorian-energy-upgrades/installers/insulation-requirements-for-industry/veu-ceiling-insulation-technical-guidance-series/2.6-fire-hazards-in-ceiling-spaces",
+          "words": "Downlights without an IC-4 marking are not safe to cover with insulation. These downlights create significant amounts of heat"
+        },
+        {
+          "title": "Insulation",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/passive-design/insulation",
+          "words": "Before insulation is installed in an existing home, have the electrical wiring and fittings assessed by a licensed electrician."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "A brown stain on a ceiling often appears well away from where the roof actually failed, because water entering a roof can travel some distance along roof sheeting, boarding or cavities before pooling on plasterboard, soaking insulation or running down through light fittings and walls.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Technical Note: Conserving Roofs",
+          "publisher": "Queensland Department of Environment and Heritage Protection",
+          "url": "https://www.qld.gov.au/__data/assets/pdf_file/0024/67119/technical-note-roofing.pdf",
+          "words": "Leaks will not necessarily be apparent directly under the damaged metal as the water may travel between the metal and the boarding"
+        },
+        {
+          "title": "Cyclone Resilient Building Guidance for Queensland Homes",
+          "publisher": "Queensland Reconstruction Authority",
+          "url": "https://www.qra.qld.gov.au/sites/default/files/2019-12/cyclone_resilience_building_guidelines_-_dec19.pdf",
+          "words": "Water that comes into the roof space can pool on the ceiling or soak into insulation."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Roof flashings are water-resistant metal strips fitted at roof-to-wall junctions, valleys, chimneys and roof penetrations such as skylights and flues to channel rain back into drainage; defective flashing is one of the top ten building defects identified by Queensland Building and Construction Commission inspectors, and lifted or torn flashings let wind-driven rain wet and potentially collapse plasterboard ceilings.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Roof flashings",
+          "publisher": "Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/news/roof-flashings",
+          "words": "Inadequate construction of roof flashing is a major cause of leaking roofs. It remains in the top ten defects"
+        },
+        {
+          "title": "Reduce the rain driven by wind entering your house",
+          "publisher": "National Emergency Management Agency",
+          "url": "https://www.nema.gov.au/our-work/resilience/national-resilience-action-library/reduce-rain-driven-wind-entering-your-house",
+          "words": "Where flashings tear or are lifted from the building, then wind-driven rain can enter the building."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Blocked gutters and downpipes filled with leaves and debris force rainwater to overflow into eaves, ceilings and internal walls, while damp organic build-up also forms weak acids and salts that accelerate gutter corrosion.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Reduce the rain driven by wind entering your house",
+          "publisher": "National Emergency Management Agency",
+          "url": "https://www.nema.gov.au/our-work/resilience/national-resilience-action-library/reduce-rain-driven-wind-entering-your-house",
+          "words": "Leaves and other vegetation can build up in gutters. During a cyclone, blocked gutters can allow rainwater to overflow into eaves."
+        },
+        {
+          "title": "Slating, Tiling and Roof Plumbing",
+          "publisher": "Heritage Victoria",
+          "url": "https://www.heritage.vic.gov.au/__data/assets/pdf_file/0027/505269/Slating-tiling-and-roof-plumbing.pdf",
+          "words": "Gutters are particularly susceptible to corrosion due to build-up of leaves, bird droppings and air pollutants."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Danger — storm-damaged roofs and wet wiring: when a storm damages or leaks through a roof, stay off the roof and away from fallen trees or powerlines; call Triple Zero (000) for life-threatening emergencies or the State Emergency Service on 132 500 for temporary emergency make-safe help (confirmed across NSW and Queensland SES guidance as of 2025–2026), arrange permanent repairs through an insurer or licensed trades, and have a licensed electrician inspect wiring if water entered ceiling spaces or light fittings.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Contact the NSW SES",
+          "publisher": "NSW State Emergency Service",
+          "url": "https://www.ses.nsw.gov.au/contact-nsw-ses",
+          "words": "NSW SES volunteers undertake temporary emergency measures to make your home and the situation safe."
+        },
+        {
+          "title": "Frequently Asked Questions",
+          "publisher": "Queensland State Emergency Service",
+          "url": "https://www.ses.qld.gov.au/ses-assistance-faq",
+          "words": "Storm & flood assistance: 132 500 Life-threatening emergency: 000"
+        },
+        {
+          "title": "Cyclone Resilient Building Guidance for Queensland Homes",
+          "publisher": "Queensland Reconstruction Authority",
+          "url": "https://www.qra.qld.gov.au/sites/default/files/2019-12/cyclone_resilience_building_guidelines_-_dec19.pdf",
+          "words": "Contact a licensed electrician to check electrical wiring if water has come through light fittings or penetrated the roof space or wall cavities."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Ember attack — burning twigs, leaves and debris blown ahead of a bushfire front — is the most common way Australian homes are damaged or destroyed in bushfires, because embers lodge on roofs, ignite leaf litter in gutters, or blow into roof cavities through small gaps.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Bushfire protection",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/live-adapt/bushfire-protection",
+          "words": "Ember attack is the most common cause of building damage or destruction from bushfires."
+        },
+        {
+          "title": "Fire resistant home improvements",
+          "publisher": "Country Fire Authority (Victoria)",
+          "url": "https://www.cfa.vic.gov.au/fire-safety/outside-your-home/fire-resistant-home-improvements",
+          "words": "Embers are the main reason homes catch fire during a bushfire. Embers are small pieces of burning twigs, leaves and debris."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "In designated bushfire-prone areas, homes are assessed for a Bushfire Attack Level (BAL) under Australian Standard AS 3959, and bushfire-resilient roofs rely on simple rooflines without debris-trapping valleys, non-combustible materials for framing, fascias and gutter mesh, and sealing external openings and screens to gaps of 2 millimetres or less.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Bushfire protection",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/live-adapt/bushfire-protection",
+          "words": "simplifying your roof line and house outline, to reduce the opportunity for debris and embers to build up"
+        },
+        {
+          "title": "Roofs – Bushfire best practice guide",
+          "publisher": "CSIRO",
+          "url": "https://research.csiro.au/bushfire/new-builds/roofs/",
+          "words": "Using mesh with an aperture of less than 2mm and tightly fixed to the gutter line and roof"
+        },
+        {
+          "title": "Additional Information - Building on bush fire prone land",
+          "publisher": "NSW Rural Fire Service",
+          "url": "https://www.rfs.nsw.gov.au/plan-and-prepare/building-on-bush-fire-prone-land/additional-information",
+          "words": "Australian Standard 3959, Construction of buildings in bushfire-prone areas, sets out the construction specifications for each BAL."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "During a cyclone or severe windstorm, wind pushes inward on the windward wall while creating strong upward suction across the roof; if wind-borne debris breaks a window or door on the windward side, high internal air pressure builds inside and pushes upward on the underside of the roof, adding to the external suction.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Cyclone Resilient Building Guidance for Queensland Homes",
+          "publisher": "Queensland Reconstruction Authority",
+          "url": "https://www.qra.qld.gov.au/sites/default/files/2019-12/cyclone_resilience_building_guidelines_-_dec19.pdf",
+          "words": "The internal pressures push upwards on the underside of the roof, which adds to the upward forces caused by suctions on the external roof surfaces."
+        },
+        {
+          "title": "Reduce the rain driven by wind entering your house",
+          "publisher": "National Emergency Management Agency",
+          "url": "https://www.nema.gov.au/our-work/resilience/national-resilience-action-library/reduce-rain-driven-wind-entering-your-house",
+          "words": "Debris can break glass windows and doors and create an opening in your building envelope. This opening can increase the internal pressure of your home"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Because wind uplift forces increase in proportion to the square of wind speed, cyclone-resistant roofs rely on a continuous tie-down chain connecting roof cladding to battens, battens to trusses or rafters, trusses to walls, and walls to the floor slab or footings, where failure of a single link can cause the whole roof to lift off.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Wind Tie-Down Connections – Getting It Right",
+          "publisher": "Timber Queensland / Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/2021-10/guide-wind-tie-down-connections.pdf",
+          "words": "Wind uplift forces increase in proportion to the square of the velocity of the wind"
+        },
+        {
+          "title": "Cyclone Resilient Building Guidance for Queensland Homes",
+          "publisher": "Queensland Reconstruction Authority",
+          "url": "https://www.qra.qld.gov.au/sites/default/files/2019-12/cyclone_resilience_building_guidelines_-_dec19.pdf",
+          "words": "Structural elements carry wind loads to the ground through a continuous chain of structural links provided by strong connections between each part of the home."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "In Australian cyclonic regions, metal sheet roofing systems must pass cyclic wind-pressure testing under the National Construction Code and high-wind tiled roofs require every tile to be mechanically fixed rather than relying on mortar bedding; Queensland houses built after stronger wind standards were introduced in the 1980s have generally fared better than older homes, provided corroded fasteners and rotted timbers are maintained.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Wind Tie-Down Connections – Getting It Right",
+          "publisher": "Timber Queensland / Queensland Building and Construction Commission",
+          "url": "https://www.qbcc.qld.gov.au/sites/default/files/2021-10/guide-wind-tie-down-connections.pdf",
+          "words": "the NCC – BCA requires sheet metal roofing systems (sheeting, sheet fixings, battens and batten fixings) to comply with the 'high-low-high' cyclic loading"
+        },
+        {
+          "title": "Cyclone Resilient Building Guidance for Queensland Homes",
+          "publisher": "Queensland Reconstruction Authority",
+          "url": "https://www.qra.qld.gov.au/sites/default/files/2019-12/cyclone_resilience_building_guidelines_-_dec19.pdf",
+          "words": "If your home was constructed after the mid-1980s, it should have been designed and built for the wind speed specific to its particular location."
+        },
+        {
+          "title": "Beyond the storm",
+          "publisher": "James Cook University (Cyclone Testing Station)",
+          "url": "https://www.jcu.edu.au/research/research-priority-areas/disaster-and-climate-resilience/climate-resilient-infrastructure/beyond-the-storm",
+          "words": "newer houses, built after stronger Queensland building requirements were introduced in the 1980s, generally performed better than older housing."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact typical weights in kilograms per square metre for terracotta tiles, concrete tiles and corrugated steel roof sheeting: could not confirm matching per-square-metre figures across two open Australian government or university sources (qualitative weight comparison and its tie-down consequences are covered in F12).",
+    "Exact typical service-life ranges in years for modern coated steel roofing (such as Zincalume or Colorbond) across different Australian coastal and inland environments: no two independent open Australian government or university sources gave a single comparable year range, as steel life depends heavily on coating thickness, alloy, roof pitch and distance from salt spray (qualitative durability factors are covered in F14).",
+    "Exact maximum operating temperature of halogen downlights (370 °C) and exact percentage heating/cooling bill savings from ceiling insulation (45%): each figure appeared in only one opened authoritative source (Fire and Rescue NSW for 370 °C; YourHome for 45%), so both numbers were omitted to maintain two-source verification for factual figures.",
+    "Exact minimum roof pitch numbers in degrees for metal roof profiles and roof tiles in F7: RMIT BuildRight gave 15°/25° for tiles and YourHome gave 5° for flat-roof membrane substrates, each from a single opened page, so F7 states the pitch relationship qualitatively.",
+    "Roof plumbing and structural building licence thresholds for Queensland, South Australia, Tasmania, the ACT and the Northern Territory: Queensland's QBCC homeowner page returned an access block when opened, so dated state-specific licensing thresholds are given for New South Wales, Victoria and Western Australia only.",
+    "Fixing details, fastener sizes, batten spacings, truss dimensions and step-by-step repair or roof-access methods: deliberately omitted because structural building and roof plumbing are licensed work in Australia and readers should never be advised to climb onto roofs or into ceiling spaces."
+  ]
+}
