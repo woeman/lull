@@ -432,6 +432,21 @@ export function embedPlaceWrong(text, source) {
 export function longAddsOutlook(text, source) {
   return /\b(public trust|future campaign rules|what happens next)\b/i.test(text || '') && !/\b(public trust|future campaign rules|what happens next)\b/i.test(source || '');
 }
+export function giftPartyWrong(text, source) {
+  if (!/\bLiberal Party\b/i.test(source || '')) return false;
+  return /\b(Kogan|Little)\b[^.!?]{0,90}\bCoalition\b/i.test(text || '') && !/\b(Kogan|Little)\b[^.!?]{0,90}\bCoalition\b/i.test(source || '');
+}
+export function inventedRules(text, source) {
+  return /\bemergency ground rules\b/i.test(text || '') && !/\bemergency ground rules\b/i.test(source || '');
+}
+export function spotlightNewsMissing(text, source) {
+  const written = String(text || '');
+  const src = String(source || '');
+  if (/\bbypass\w*\b/i.test(written) && /\bconsent\b/i.test(written) && !/\bbypass\w*.{0,48}consent|consent.{0,48}bypass/i.test(src)) return true;
+  if (/\bmultinational\b/i.test(written) && !/\bmultinational\b/i.test(src)) return true;
+  if (/\blucrative\b/i.test(written) && !/\blucrative\b/i.test(src)) return true;
+  return lensNewsMissing(written, src) || quotedFigureAsFact(written, src);
+}
 export function quotedFigureAsFact(text, source) {
   const names = sourceNames(source);
   const sourceSentences = sentences(source);
@@ -626,6 +641,8 @@ export function checkLong(long, opts = {}) {
   }
   if (sourceText && copiedLongSentence(text, sourceText)) errors.push('long read copied a sentence from the source');
   if (sourceText && longAddsOutlook(text, sourceText)) errors.push('long read adds an outlook the source does not report');
+  if (sourceText && giftPartyWrong(text, sourceText)) errors.push('long read names the wrong party for a gift');
+  if (sourceText && inventedRules(text, sourceText)) errors.push('long read invents rules the source does not name');
   if (sourceText && embedPlaceWrong(text, sourceText)) errors.push('long read names the wrong place for an embedding');
   if (sourceText && finderWrong(text, sourceText)) errors.push('long read names the wrong finder');
   if (opts.sad && LONG_JOKE.test(text)) errors.push('long read jokes about a sad story');
@@ -1102,6 +1119,7 @@ async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiK
       'Shape: the hook, what happened, how it got here, who wins and who pays, what to watch, and a last line worth reading.',
       '300 to 450 words. If the sources cannot honestly fill 300, write less. Never pad, and never repeat the summary.',
       'Every fact, figure, name and quote must come from the sources. Never invent a scene, a quote, a thought or a detail. No "imagine" passages told as real.',
+      'If a source says a donor gave to the Liberal Party, do not say that donor gave to the Coalition. If the source says researchers were embedded at Anthropic, say that.',
       'Put everything in your own words, with at most one short quote, named to its speaker. Do not copy a sentence from a source. Where sources disagree, say so.',
       'Do not end with a future outlook, public trust or what happens next unless a source says it.',
       'Explain any jargon in the same sentence. Australian spelling. No Markdown or HTML. Headings are optional and short.',
@@ -1186,7 +1204,7 @@ async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiK
       const fixed = await gemini.generate([
         'Rewrite this long read so every sentence is supported by the sources. Remove or correct each failed claim. Use your own words. Do not copy a sentence. Australian spelling. No exclamation marks.',
         'Stay at 450 words or fewer. Keep 300 to 450 words if the sources can fill that. Do not add an outlook the sources do not report.',
-        'If the source says researchers were embedded at a named organisation, name that organisation. Do not add commentary the sources do not report.',
+        'If the source says researchers were embedded at a named organisation, name that organisation. Do not say they were embedded at the evaluator. Do not add commentary the sources do not report.',
         sad ? 'Keep the humour out. This is a sad story.' : 'Keep the dry humour.',
         'FAILED CLAIMS:',
         JSON.stringify(claims),
@@ -1315,10 +1333,16 @@ export async function runDailyNews(opts = {}) {
     if (sourceText && kept.long?.paragraphs?.length) {
       const longErrors = checkLong(kept.long, { summary: kept.summary, sourceText, sad: isSadStory(sourceText + ' ' + kept.title + ' ' + kept.summary) });
       if (quotedFigureAsFact(longText(kept.long), sourceText)) longErrors.push('long read states a quoted figure as fact');
+      if (giftPartyWrong(longText(kept.long), sourceText)) longErrors.push('long read names the wrong party for a gift');
+      if (inventedRules(longText(kept.long), sourceText)) longErrors.push('long read invents rules the source does not name');
       if (longErrors.length) {
         log.error(story.id + ' long read was dropped because it failed checks: ' + longErrors.join('; '));
         delete kept.long;
       }
+    }
+    if (sourceText && kept.spotlight && spotlightNewsMissing([kept.spotlight.text, kept.spotlight.fits].join(' '), sourceText)) {
+      log.error(story.id + ' spotlight was dropped because it states a news detail the source does not report.');
+      delete kept.spotlight;
     }
     if (sourceText && kept.frameworks) {
       const lensText = storyBlob({ frameworks: kept.frameworks });
@@ -1343,6 +1367,7 @@ export async function runDailyNews(opts = {}) {
       const story = savedStories.find(s => s.id === topic.id);
       if (!shortDone(story)) { missing.push(topic.id); continue; }
       if (!story.long?.paragraphs?.length) missing.push(topic.id + '.long');
+      if (!story.spotlight?.text) missing.push(topic.id + '.spotlight');
       if (!lensesDone(story)) missing.push(topic.id + '.lenses');
     }
     return missing;
@@ -1763,6 +1788,7 @@ export async function runDailyNews(opts = {}) {
           }, sourceText);
           const item = { text: sourceText, source: story.source, link: story.link };
           const errors = checkStory(next, item, { lenses: true });
+          if (spotlightNewsMissing([next.spotlight.text, next.spotlight.fits].join(' '), sourceText)) errors.push('spotlight states a news detail the source does not report');
           if (errors.length) {
             lastErrors = errors;
             log.error(story.id + ' lenses failed checks: ' + errors.join('; '));
@@ -1776,7 +1802,7 @@ export async function runDailyNews(opts = {}) {
           'Also flag a cost, cancellation, radio network, contract or other news detail the source does not report.',
             'Return JSON with a claims array. Empty if every claim is supported or is clearly an opinion.',
             'SOURCE TEXT:', sourceText,
-            'DRAFT:', JSON.stringify(next.frameworks)
+            'DRAFT:', JSON.stringify({ frameworks: next.frameworks, spotlight: next.spotlight })
           ].join('\n'), {
             type: 'object',
             properties: { claims: { type: 'array', items: { type: 'object', properties: { paragraph: { type: 'string' }, problem: { type: 'string' } }, required: ['paragraph', 'problem'] } } },

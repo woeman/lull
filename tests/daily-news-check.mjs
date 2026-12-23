@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
+  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, giftPartyWrong, inventedRules, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, spotlightNewsMissing, watchLinkAllowed, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -548,6 +548,12 @@ check(australianise("West Australia's Environment Minister") === "Western Austra
 check(quotedFigureAsFact('The approved venture will dredge the seabed over a 15-year period.', 'Kununurra angler Brad Pasfield remains opposed. Brad Pasfield said "15 years is a very long time."'), 'a quoted figure told as a settled fact fails');
 check(!quotedFigureAsFact('Brad Pasfield said 15 years is a long time for the Cambridge Gulf.', 'Kununurra angler Brad Pasfield remains opposed. Brad Pasfield said "15 years is a very long time."'), 'a quoted figure named to its speaker passes');
 check(quotedFigureAsFact('The dredging will run for a fifteen-year period in the Cambridge Gulf.', 'Kununurra angler Brad Pasfield remains opposed. Brad Pasfield said "15 years is a very long time."'), 'a spelled quoted duration told as fact fails');
+check(spotlightNewsMissing('Multinational dredging firms control lucrative seabed resources, bypassing grassroots consent for private gain.', 'Boskalis plans to dredge sand. The sign-off led to further consultation with traditional owner groups.'), 'a spotlight that says consent was bypassed fails');
+check(!spotlightNewsMissing('The minister approved the Cambridge Gulf sand plan last week.', 'Environment Minister Matthew Swinbourn gave the final go-ahead last week.'), 'a spotlight that stays with the source passes');
+check(giftPartyWrong('Ruslan Kogan gave the Coalition the maximum contribution.', 'Ruslan Kogan donated the maximum $5,190 to the Liberal Party.'), 'a long read that gives a Liberal Party gift to the Coalition fails');
+check(!giftPartyWrong('Ruslan Kogan donated the maximum to the Liberal Party.', 'Ruslan Kogan donated the maximum $5,190 to the Liberal Party.'), 'a long read that keeps the Liberal Party gift passes');
+check(inventedRules('The campaign operated under emergency ground rules.', 'The High Court ruling required new legislation ahead of the November election.'), 'a long read that invents emergency ground rules fails');
+check(checkLong({ paragraphs: [{ text: 'Ruslan Kogan gave the Coalition the maximum contribution after emergency ground rules.' }], sources: [{ name: 'ABC News Australia', link: LINKS.politics }], words: 12 }, { sourceText: 'Ruslan Kogan donated the maximum $5,190 to the Liberal Party.' }).some(e => e.includes('wrong party') || e.includes('invents rules')), 'a long read with a wrong party or invented rules fails');
 check(choosePicture(CATALOG, 'politics.webp', { topic: 'politics', sad: false, usedToday: new Set(), usedRecently: new Set(), storyText: 'A calm harbour note about trade.', exists: () => true }).file === 'spare.webp', 'a picture whose theme is absent gives way to a picture whose theme is in the story');
 check(choosePicture(CATALOG, 'politics.webp', { topic: 'politics', sad: false, usedToday: new Set(), usedRecently: new Set(), storyText: 'A harbour note with no picture theme.', exists: () => true }).file === 'politics.webp', 'a picture whose theme is absent stays if no better picture fits');
 check(!fitsTopic({ title: 'Molly Picklum claims surfing crown', body: 'She won at Pipeline.', topics: ['politics'] }, 'politics'), 'a sport story is not treated as politics');
