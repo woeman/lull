@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Lull Home with sample news</title>
+<!-- Shows home.html with the made-up news in tests/samples/daily/, at any width.
+     ?w=390 sets the width, ?h=844 the height, ?theme=museum the theme, ?go=visualise the tab, ?y=600 scrolls. -->
+<style>body{margin:0;background:#888}iframe{display:block;border:0;background:#fff}</style>
+<script>
+const q = new URLSearchParams(location.search);
+fetch('../home.html').then(r => r.text()).then(html => {
+  const f = document.createElement('iframe'); f.width = q.get('w') || innerWidth; f.height = q.get('h') || innerHeight; document.body.append(f);
+  const shim = `<base href="${new URL('..', location.href).href}"><script>
+    ${q.get('theme') ? `localStorage.setItem('lull.look','${q.get('theme').replace(/\W-/g, '')}');` : ''}
+    window.__errors = []; addEventListener('error', e => __errors.push(e.message)); addEventListener('unhandledrejection', e => __errors.push(String(e.reason)));
+    const real = fetch; window.fetch = async (u, o) => { u = String(u); if (!u.startsWith('data/daily/')) return real(u, o); const r = await real(u.replace('data/daily/', 'tests/samples/daily/'), o); return new Response((await r.text()).replaceAll('"art/', '"data/../tests/samples/daily/art/'), { status: r.status }); };
+  <\/script>`;
+  const d = f.contentDocument; d.open(); d.write(html.replace('<head>', '<head>' + shim)); d.close();
+  f.contentWindow.addEventListener('load', () => setTimeout(() => { if (q.get('go')) f.contentDocument.querySelector('[data-go=' + q.get('go') + ']').click(); if (q.get('view')) f.contentDocument.querySelector('[data-view=' + q.get('view') + ']').click(); f.contentWindow.scrollTo(0, +q.get('y') || 0); }, 600));
+});
+</script>
