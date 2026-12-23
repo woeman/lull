@@ -6,7 +6,10 @@
       "topic": "insurance",
       "source": "ABC News Australia",
       "topics": [
-        "insurance"
+        "insurance",
+        "markets",
+        "politics",
+        "tech"
       ]
     }
   ]
