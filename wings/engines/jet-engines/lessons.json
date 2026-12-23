@@ -415,5 +415,204 @@
       ]
     }
   ],
-  "more": []
+  "more": [
+    {
+      "ask": "What forward force must a jet engine produce to keep an aeroplane moving through the air?",
+      "right": "Thrust, which overcomes the drag of the air",
+      "wrong": [
+        "Lift, which is made only by the engine nozzle",
+        "Drag, which is the force that pushes the plane on",
+        "Weight, which the engines cancel by burning fuel"
+      ],
+      "why": "Thrust is the forward force that overcomes aerodynamic drag and moves the aeroplane through the air.",
+      "facts": [
+        "F1"
+      ]
+    },
+    {
+      "ask": "Why can a jet engine not keep running in outer space?",
+      "right": "There is no surrounding air for it to use",
+      "wrong": [
+        "Space is too cold for the fuel to burn anywhere",
+        "A jet needs the ground to push against",
+        "The turbine can spin only inside thick cloud"
+      ],
+      "why": "A gas turbine relies on surrounding air, so it cannot work in outer space where there is no air.",
+      "facts": [
+        "F7"
+      ]
+    },
+    {
+      "ask": "An airliner needs high thrust without a huge jump in exhaust speed. What does it move?",
+      "right": "A large amount of air, sped up only modestly",
+      "wrong": [
+        "A tiny amount of air, sped up as much as possible",
+        "No air at all, only stored rocket oxygen",
+        "Cabin air, without changing the speed of any gas"
+      ],
+      "why": "One efficient way to make high thrust is to move a large amount of air and change its speed only modestly.",
+      "facts": [
+        "F9"
+      ]
+    },
+    {
+      "ask": "In cruising flight, what does the engine inlet do to the air before the front blades?",
+      "right": "It slows the incoming airstream",
+      "wrong": [
+        "It speeds the air to the exhaust speed at once",
+        "It removes all the oxygen before combustion",
+        "It splits the air into addressed packets"
+      ],
+      "why": "In cruising flight, the inlet slows the air stream as it is brought to the compressor face.",
+      "facts": [
+        "F11"
+      ]
+    },
+    {
+      "ask": "As air moves through later compressor stages, what happens to the blades and the air?",
+      "right": "The blades get smaller, and pressure and temperature rise",
+      "wrong": [
+        "The blades get larger, and the air cools and expands",
+        "The blades stop turning, and the pressure falls",
+        "The air skips the compressor and enters the nozzle"
+      ],
+      "why": "Each later compressor stage uses smaller blades and raises both the pressure and the temperature of the air.",
+      "facts": [
+        "F13"
+      ]
+    },
+    {
+      "ask": "On a two-spool turbofan, where does the fan shaft sit?",
+      "right": "It passes through the core shaft",
+      "wrong": [
+        "It sits outside the engine, beside the wing",
+        "It replaces the turbine, so no shaft is needed",
+        "It joins the nozzle directly to the fuel tank"
+      ],
+      "why": "In a two-spool layout, the fan shaft passes through the core shaft.",
+      "facts": [
+        "F17"
+      ]
+    },
+    {
+      "ask": "Why can a ducted turbofan fan work efficiently faster than an open propeller?",
+      "right": "It has many blades enclosed inside an inlet duct",
+      "wrong": [
+        "It has one blade and no duct around it",
+        "It burns no fuel in the core at any speed",
+        "It turns only when the aeroplane is parked"
+      ],
+      "why": "Many blades inside an inlet duct let the fan operate efficiently at higher speeds than a simple propeller.",
+      "facts": [
+        "F23"
+      ]
+    },
+    {
+      "ask": "What do many high-speed fighter engines use to gain extra thrust?",
+      "right": "Afterburners that burn extra fuel in the exhaust",
+      "wrong": [
+        "A larger cabin fan that cools the passengers",
+        "An open propeller with no duct around it",
+        "A clutch that stops the core during cruise"
+      ],
+      "why": "Afterburners inject and burn extra fuel in the oxygen-rich exhaust to produce additional thrust.",
+      "facts": [
+        "F25"
+      ]
+    },
+    {
+      "ask": "Rolls-Royce states a bypass figure for the Trent 1000. What does a higher bypass ratio mean?",
+      "right": "More of the air goes around the core than through it",
+      "wrong": [
+        "More of the air goes through the core than around it",
+        "The fan is removed and the core makes all the thrust",
+        "The exhaust leaves more slowly only if the fan stops"
+      ],
+      "why": "Bypass ratio compares air sent around the core with air sent through the core.",
+      "facts": [
+        "F21",
+        "F26"
+      ]
+    },
+    {
+      "ask": "Why are the hottest turbine stages not made from the same titanium used in cooler parts?",
+      "right": "Titanium is replaced by nickel superalloys in that heat",
+      "wrong": [
+        "Titanium melts only in the cool compressor stages",
+        "Nickel alloys are used only on the outside paint",
+        "The hottest blades are made of rubber to flex"
+      ],
+      "why": "Titanium suits cooler sections, but the hottest turbine stages use nickel-based superalloys.",
+      "facts": [
+        "F31"
+      ]
+    },
+    {
+      "ask": "How can a turbine blade survive gas hotter than the metal's melting point?",
+      "right": "Cooling air and coatings keep the metal cooler than the gas",
+      "wrong": [
+        "The gas is always cooler than the melting point",
+        "The blades stop spinning whenever the gas is hot",
+        "Titanium alone can sit in gas above its melting point"
+      ],
+      "why": "Cooling air and ceramic coatings let blades run in gas hotter than the metal's own limit.",
+      "facts": [
+        "F29",
+        "F35",
+        "F37"
+      ]
+    },
+    {
+      "ask": "What extra stress do high-pressure turbine blades face besides the heat?",
+      "right": "Heavy load from spinning faster than 10,000 turns a minute",
+      "wrong": [
+        "A steady pull from sitting still inside the engine",
+        "Cooling to well below the outside air temperature",
+        "A slow turn of less than 10 turns each minute"
+      ],
+      "why": "High-pressure turbine blades rotate at more than 10,000 revolutions per minute, which stresses the metal.",
+      "facts": [
+        "F30"
+      ]
+    },
+    {
+      "ask": "Why is reverse thrust less forceful than the engine's normal forward thrust?",
+      "right": "The reversed airflow leaves at an angle, not straight ahead",
+      "wrong": [
+        "The engines are switched off before the reversers open",
+        "Reverse thrust uses only the cabin air fans",
+        "The wheels lock, so the engines produce no force"
+      ],
+      "why": "Reversers send the airflow forward at an angle, so reverse thrust is less forceful than forward thrust.",
+      "facts": [
+        "F43"
+      ]
+    },
+    {
+      "ask": "The fan tips are meeting the incoming air faster than sound. What noise can that make?",
+      "right": "A harsh inlet sound called buzz-saw noise",
+      "wrong": [
+        "A silent inlet, because supersonic tips make no sound",
+        "Only the hum of the auxiliary power unit",
+        "A low rumble that happens only after shutdown"
+      ],
+      "why": "Buzz-saw noise occurs when the air meeting the spinning fan blade tips is supersonic.",
+      "facts": [
+        "F42"
+      ]
+    },
+    {
+      "ask": "During take-off, the aeroplane is still slower than V1. What can the crew do?",
+      "right": "They can reject the take-off and stop on the runway",
+      "wrong": [
+        "They must continue, even if an engine has failed",
+        "They must switch on reverse thrust before lifting off",
+        "They must shut down both engines and leave the runway"
+      ],
+      "why": "Below V1 a crew can safely reject the take-off and stop on the remaining runway.",
+      "facts": [
+        "F47"
+      ]
+    }
+  ]
 }

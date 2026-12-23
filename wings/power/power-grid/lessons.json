@@ -415,5 +415,203 @@
       ]
     }
   ],
-  "more": []
+  "more": [
+    {
+      "ask": "A magnet is moved faster past a coil of wire. What happens to the induced voltage?",
+      "right": "The induced voltage becomes larger",
+      "wrong": [
+        "The induced voltage falls to zero",
+        "The coil stops needing a magnetic field",
+        "The voltage stays the same at every speed"
+      ],
+      "why": "Faster relative motion between a magnet and a coil induces a larger voltage in the coil.",
+      "facts": [
+        "F1"
+      ]
+    },
+    {
+      "ask": "In a coal power station, what does the steam do before electricity is made?",
+      "right": "It pushes turbine blades that spin the generator shaft",
+      "wrong": [
+        "It lights the coal so the panels can absorb photons",
+        "It turns the station's output into steady direct current",
+        "It cools the generator so the coils stop spinning"
+      ],
+      "why": "In a thermal station, steam pushes turbine blades and spins the shaft connected to the generator.",
+      "facts": [
+        "F3"
+      ]
+    },
+    {
+      "ask": "The main switch is off, but sunlight is still falling on rooftop solar panels. What is true?",
+      "right": "The panels can still be electrically energised",
+      "wrong": [
+        "The panels are dead until the main switch is on",
+        "The panels switch to alternating current by themselves",
+        "The panels stop making any current on a cloudy day"
+      ],
+      "why": "Rooftop solar panels stay electrically energised whenever light falls on them, even with mains power off.",
+      "facts": [
+        "F9"
+      ]
+    },
+    {
+      "ask": "Why does a transmission line waste less energy when it carries the same power at a higher voltage?",
+      "right": "The current is lower, and heat loss rises with current squared",
+      "wrong": [
+        "The current is higher, and heat loss falls as current rises",
+        "The wire resistance becomes zero at high voltage",
+        "High voltage stops the current from entering the wire"
+      ],
+      "why": "Heat loss depends on the square of the current, so carrying the same power with less current cuts that loss.",
+      "facts": [
+        "F10",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "ask": "About how far do the transmission lines of the National Electricity Market run?",
+      "right": "Around 40,000 kilometres",
+      "wrong": [
+        "Around 400 kilometres",
+        "Around 4,000 kilometres",
+        "Around 400,000 kilometres"
+      ],
+      "why": "The National Electricity Market spans around 40,000 kilometres of transmission lines and cables.",
+      "facts": [
+        "F15"
+      ]
+    },
+    {
+      "ask": "What do the glass or porcelain fittings on a transmission tower do?",
+      "right": "They insulate the live wires from the tower and ground",
+      "wrong": [
+        "They step the line voltage down for nearby houses",
+        "They spin in the wind to generate extra current",
+        "They store spare electricity for the evening peak"
+      ],
+      "why": "Insulators stop electricity leaking from the overhead conductors into the tower and down to the ground.",
+      "facts": [
+        "F17"
+      ]
+    },
+    {
+      "ask": "A transformer has twice as many turns on the secondary coil as on the primary. What happens to the voltage?",
+      "right": "The output voltage is higher than the input voltage",
+      "wrong": [
+        "The output voltage is lower than the input voltage",
+        "The output voltage stays exactly the same",
+        "The transformer stops working on alternating current"
+      ],
+      "why": "Output voltage compared with input voltage follows the secondary turns compared with the primary turns.",
+      "facts": [
+        "F20"
+      ]
+    },
+    {
+      "ask": "Why will a transformer not work if it is fed steady direct current?",
+      "right": "Steady current makes no changing magnetic field",
+      "wrong": [
+        "Direct current melts the shared iron core at once",
+        "Direct current doubles the turns on both coils",
+        "Direct current can only travel on overhead lines"
+      ],
+      "why": "A transformer needs alternating current, because steady direct current induces no voltage in the secondary coil.",
+      "facts": [
+        "F22"
+      ]
+    },
+    {
+      "ask": "What is the last voltage step before electricity reaches most Australian homes?",
+      "right": "A local transformer steps it down to 230 volts",
+      "wrong": [
+        "A zone substation steps it up to 330 kilovolts",
+        "The meter box steps it up to 500 kilovolts",
+        "A switching station steps it down to 11 volts"
+      ],
+      "why": "Local distribution transformers make the final step down to the low-voltage supply used by homes.",
+      "facts": [
+        "F24"
+      ]
+    },
+    {
+      "ask": "On a mild afternoon, rooftop solar output rises above the power people are using. What happens to grid frequency?",
+      "right": "The frequency rises above its usual level",
+      "wrong": [
+        "The frequency falls toward a blackout at once",
+        "The frequency stays fixed, whatever the balance",
+        "The frequency changes only in Western Australia"
+      ],
+      "why": "When supply exceeds demand, grid frequency rises; when demand exceeds supply, frequency drops.",
+      "facts": [
+        "F30"
+      ]
+    },
+    {
+      "ask": "Why do heavy spinning generators help the grid during a sudden disturbance?",
+      "right": "Their spinning mass slows how fast frequency can change",
+      "wrong": [
+        "They disconnect every house before frequency moves",
+        "They turn the grid from alternating to direct current",
+        "They store a full day of electricity in the rotors"
+      ],
+      "why": "Heavy turbines and rotors give the system inertia, which slows how rapidly frequency shifts.",
+      "facts": [
+        "F31"
+      ]
+    },
+    {
+      "ask": "What happened in South Australia on 28 September 2016?",
+      "right": "Severe weather led to a state-wide black system",
+      "wrong": [
+        "The state joined the National Electricity Market",
+        "Rooftop solar was switched off for the whole year",
+        "The grid frequency was permanently raised above 50 hertz"
+      ],
+      "why": "Severe weather damaged the network and a supply imbalance shut the remaining generators down.",
+      "facts": [
+        "F35"
+      ]
+    },
+    {
+      "ask": "In a single-phase Australian home, which wires carry the normal appliance current?",
+      "right": "The active and neutral wires",
+      "wrong": [
+        "The earth wire and the metal water pipe only",
+        "The meter display and the solar inverter only",
+        "The safety-switch test button and the earth stake"
+      ],
+      "why": "Active and neutral wires carry normal appliance current, while the earth wire is for fault protection.",
+      "facts": [
+        "F37"
+      ]
+    },
+    {
+      "ask": "Why do Australian appliance plugs have insulation part-way up the pins?",
+      "right": "To reduce the chance of touching live metal",
+      "wrong": [
+        "To raise the plug voltage above 230 volts",
+        "To let the plug fit a transmission line socket",
+        "To turn the appliance current into direct current"
+      ],
+      "why": "Insulated pin sleeves reduce the chance of touching live metal while plugging in or unplugging a cord.",
+      "facts": [
+        "F38"
+      ]
+    },
+    {
+      "ask": "A home with solar has a digital smart meter. What can that meter track besides household use?",
+      "right": "Electricity the home exports to the grid",
+      "wrong": [
+        "The exact voltage on every street transformer",
+        "The temperature of the overhead transmission lines",
+        "The octane rating of fuel sold near the house"
+      ],
+      "why": "In a home with solar, a smart meter also tracks electricity exported to the grid.",
+      "facts": [
+        "F43"
+      ]
+    }
+  ]
 }

@@ -403,5 +403,203 @@
       ]
     }
   ],
-  "more": []
+  "more": [
+    {
+      "ask": "A torch has a battery and a globe, but the switch is open. Why is the globe dark?",
+      "right": "The open switch breaks the path, so current stops",
+      "wrong": [
+        "The battery stops making any voltage at all",
+        "The globe stores the unused current until later",
+        "The plastic coating starts carrying the current"
+      ],
+      "why": "Opening a switch breaks the continuous loop, so current cannot flow anywhere in that circuit.",
+      "facts": [
+        "F2"
+      ]
+    },
+    {
+      "ask": "What carries the electric current inside a metal torch wire?",
+      "right": "Free electrons moving through the metal",
+      "wrong": [
+        "Positive charges jumping across the plastic",
+        "Light stored in the battery until needed",
+        "Air gaps between the strands of the wire"
+      ],
+      "why": "In metal wires, current is carried by negatively charged free electrons.",
+      "facts": [
+        "F4"
+      ]
+    },
+    {
+      "ask": "What job does a torch battery do while the globe is lit?",
+      "right": "It keeps a voltage that pushes current around",
+      "wrong": [
+        "It turns the torch current into mains current",
+        "It cools the globe so the thin wire can glow",
+        "It opens the switch whenever the torch is tilted"
+      ],
+      "why": "A battery uses chemical reactions to keep a voltage difference that pushes current around the circuit.",
+      "facts": [
+        "F7"
+      ]
+    },
+    {
+      "ask": "If resistance stays the same and the voltage rises, what happens to the current?",
+      "right": "The current through the part increases",
+      "wrong": [
+        "The current through the part falls to zero",
+        "The resistance of the part doubles at once",
+        "The current reverses direction every second"
+      ],
+      "why": "Ohm's law says current equals voltage divided by resistance, so a higher voltage pushes more current.",
+      "facts": [
+        "F12"
+      ]
+    },
+    {
+      "ask": "Why can a long, thin lead lose more energy as heat than a short, thick one?",
+      "right": "Its resistance is higher, so more energy becomes heat",
+      "wrong": [
+        "Its plastic coating turns the current into light",
+        "Its extra length lowers resistance and cools it",
+        "Heat appears only when the lead is tightly coiled"
+      ],
+      "why": "A wire's resistance rises when it is longer or thinner, and that wasted energy leaves as heat.",
+      "facts": [
+        "F13"
+      ]
+    },
+    {
+      "ask": "In most of Australia, what mains range is accepted around the nominal 230 volts?",
+      "right": "From 216 volts up to 253 volts",
+      "wrong": [
+        "From 100 volts up to 110 volts",
+        "From 400 volts up to 415 volts",
+        "From 12 volts up to 24 volts"
+      ],
+      "why": "The nominal 230 volt household supply may sit anywhere from 216 volts to 253 volts.",
+      "facts": [
+        "F15"
+      ]
+    },
+    {
+      "ask": "Why can two torch cells in series give a higher voltage than one cell?",
+      "right": "Cells in series add their voltages together",
+      "wrong": [
+        "Cells in series cancel each other's voltage",
+        "Each cell is forced onto its own separate switch",
+        "Series wiring drops the voltage below one cell"
+      ],
+      "why": "Connecting battery cells in series combines their voltages into a higher total.",
+      "facts": [
+        "F21"
+      ]
+    },
+    {
+      "ask": "In a series circuit, what is true of the current through each part?",
+      "right": "The same current flows through every part",
+      "wrong": [
+        "Each part takes a different share of current",
+        "Current stops as soon as it leaves the first part",
+        "Current travels only in the plastic coating"
+      ],
+      "why": "Series parts sit on one path, so the same current flows through every component.",
+      "facts": [
+        "F18"
+      ]
+    },
+    {
+      "ask": "What happens to the supply current if another lamp is added in parallel?",
+      "right": "The total current drawn from the supply rises",
+      "wrong": [
+        "The total current drawn from the supply falls to zero",
+        "Each lamp already on loses all of its voltage",
+        "The supply voltage is shared out and cut in half"
+      ],
+      "why": "An extra parallel branch lowers the overall resistance, so the supply delivers more total current.",
+      "facts": [
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "ask": "Damaged wires touch inside a heater and current surges. What is this fault called?",
+      "right": "A short circuit, an unintended low-resistance path",
+      "wrong": [
+        "A parallel branch that shares the mains voltage",
+        "An open switch that stops all current flowing",
+        "A series string that shares voltage between lamps"
+      ],
+      "why": "A short circuit is an unintended low-resistance path that can heat, melt or ignite nearby materials.",
+      "facts": [
+        "F27"
+      ]
+    },
+    {
+      "ask": "If a fault makes a metal appliance case live, what is the earth wire for?",
+      "right": "It gives fault current a path so protection can trip",
+      "wrong": [
+        "It raises the appliance voltage above the mains",
+        "It stores spare current for the next power cut",
+        "It turns the mains current into battery current"
+      ],
+      "why": "Earthing gives fault current a low-resistance path to ground so a protective device can trip.",
+      "facts": [
+        "F33"
+      ]
+    },
+    {
+      "ask": "Who is allowed to install fixed wiring or a switchboard in an Australian house?",
+      "right": "A licensed electrician, not the householder",
+      "wrong": [
+        "Any adult who owns or rents the house",
+        "The shop that sold the cable and fittings",
+        "A neighbour, if the main switch is turned off"
+      ],
+      "why": "Fixed electrical wiring and switchboard work must be carried out by a licensed electrician.",
+      "facts": [
+        "F34"
+      ]
+    },
+    {
+      "ask": "An appliance label gives its power in watts. What does one watt measure?",
+      "right": "One joule of energy used each second",
+      "wrong": [
+        "One volt of push on each unit of charge",
+        "One amp of charge stored inside a battery",
+        "One ohm of resistance in a length of wire"
+      ],
+      "why": "A watt measures power, the rate of energy use, and one watt equals one joule per second.",
+      "facts": [
+        "F35"
+      ]
+    },
+    {
+      "ask": "Why can a heater and a toaster overload one powerboard more easily than two lamps?",
+      "right": "Heating appliances use far more power than small devices",
+      "wrong": [
+        "Heating appliances use less power than a television",
+        "Powerboards ignore the watt labels on appliances",
+        "Heaters draw no current once they feel warm"
+      ],
+      "why": "Heaters, toasters and hair dryers use far more power than low-power items such as televisions.",
+      "facts": [
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "ask": "What do Australian fire services advise for a high-wattage heater?",
+      "right": "Plug it straight into a wall powerpoint",
+      "wrong": [
+        "Plug it into a double adaptor on a powerboard",
+        "Join two powerboards so they share the load",
+        "Use any board, even one with no overload protection"
+      ],
+      "why": "Fire services advise plugging high-wattage appliances into wall sockets and using protected powerboards.",
+      "facts": [
+        "F42"
+      ]
+    }
+  ]
 }
