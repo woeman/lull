@@ -59,7 +59,12 @@
     'harbour-of-rio-de-janeiro': 'The granite dome of Sugarloaf Mountain and steep coastal peaks rising from the twilight waters of Guanabara Bay, dotted with tiny sailboats and soft shore lights.',
     'mount-everest': 'Mount Everest’s dark pyramidal summit and blowing plume of snow glowing in rose-gold alpenglow above the icy shadow of the Khumbu valley and Nuptse.',
     'northern-lights-aurora': 'Luminous emerald and violet curtains of the northern lights rippling across a starry sky above snowy Norwegian fjord peaks, with one warm cabin window by the water.',
-    'paricutin-volcano': 'The half-buried stone church ruin of San Juan Parangaricutiro rising from dark cooled lava rock beneath the quiet cinder cone of Parícutin volcano at dusk.'
+    'paricutin-volcano': 'The half-buried stone church ruin of San Juan Parangaricutiro rising from dark cooled lava rock beneath the quiet cinder cone of Parícutin volcano at dusk.',
+    'victoria-falls': 'The wide curtain of Victoria Falls plunging into a narrow basalt chasm beneath a full moon, with billowing plumes of mist and a faint lunar rainbow.',
+    'gobekli-tepe': 'The excavated stone ring of Göbekli Tepe in low golden morning light, with two tall carved T-shaped limestone pillars at the centre and shorter T-pillars around the wall.',
+    'stonehenge': 'The weathered ring of standing stones and lintels at Stonehenge catching amber sunrise light through low morning mist on Salisbury Plain.',
+    'abu-simbel': 'The rock-cut facade of Abu Simbel at Nubian desert dawn, with four colossal seated statues of Ramesses II flanking the portal and the second statue’s fallen head resting below.',
+    'parthenon': 'The honey-coloured marble ruins of the Parthenon atop the rocky Acropolis at deep-blue dusk, showing its eight front Doric columns and broken pediment.'
   };
   const wantedWonder = (new URLSearchParams(location.search).get('wonder') || '').trim().toLowerCase();
   const forcedWonder = wantedWonder ? WONDERS.findIndex(w => wonderSlug(w[0]) === wantedWonder) : -1;
