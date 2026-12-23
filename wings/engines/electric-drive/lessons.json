@@ -20,12 +20,12 @@
         },
         {
           "heading": "A field that turns",
-          "text": "In an induction motor, alternating current in the stator, the stationary outer frame, creates a rotating magnetic field. That field's pull and push speed up the rotor.",
+          "text": "An induction motor uses alternating current, which reverses direction. Wire windings in the stator, the still outer frame, make a turning magnetic field that speeds up the rotor, the spinning inner part.",
           "facts": ["F3", "F4"]
         },
         {
           "heading": "From battery current to motor current",
-          "text": "The battery supplies direct current. An inverter between the battery and the motor converts it to alternating current. Power electronics then regulate voltage and current.",
+          "text": "The battery supplies direct current, which flows one way. An inverter changes it to alternating current. Power electronics, the controls, set voltage and current to control speed and torque.",
           "facts": ["F5", "F6"]
         },
         {
@@ -70,7 +70,7 @@
             "It rubs on the wheels to make heat",
             "It spins while the outer frame stays still"
           ],
-          "why": "Alternating current in the stator windings creates the rotating magnetic field.",
+          "why": "Wire windings in the stator create the rotating magnetic field.",
           "facts": ["F3"]
         },
         {
@@ -96,29 +96,29 @@
           "facts": ["F11"]
         },
         {
-          "heading": "Ions moving inside a cell",
-          "text": "While a lithium-ion cell supplies power, lithium ions move from the anode to the cathode. A separator stops those two sides from touching. Charging drives the ions back.",
+          "heading": "Charged particles inside a cell",
+          "text": "Lithium ions are charged particles of lithium. While the cell supplies power, they move from the anode to the cathode, the two sides of the cell. A separator keeps those sides from touching.",
           "facts": ["F12", "F13"]
         },
         {
           "heading": "Energy counted in kilowatt-hours",
-          "text": "Battery capacity is measured in kilowatt-hours, the energy the pack can store. One kilowatt-hour is 1,000 watts of power used for one hour.",
+          "text": "Battery capacity is the energy the pack can store, measured in kilowatt-hours. One kilowatt-hour is 1,000 watts of power used for one hour.",
           "facts": ["F15", "F16"]
         },
         {
           "heading": "Suppose a round example",
-          "text": "Suppose an electric car uses 20 kilowatt-hours of energy to travel 100 kilometres. The worked sum starts from this example pair.",
+          "text": "Suppose an electric car uses 20 kilowatt-hours to travel 100 kilometres. 100 divided by 20 is 5 kilometres for each kilowatt-hour.",
           "facts": ["F17", "F18"]
         },
         {
           "heading": "From each kilowatt-hour to range",
-          "text": "Dividing those example figures gives 5 kilometres for each kilowatt-hour. Suppose sixty usable. Multiplied by five, that is 300 kilometres.",
+          "text": "Suppose a usable charge of 60 kilowatt-hours. Each kilowatt-hour moves the car 5 kilometres, so 60 times 5 gives 300 kilometres.",
           "facts": ["F18"]
         },
         {
           "heading": "High voltage stays with trained people",
-          "text": "Work on high-voltage car parts is only for suitably trained and qualified technicians. A damaged cell can enter thermal runaway, releasing heat, toxic gases and flammable vapours.",
-          "facts": ["F19", "F20"]
+          "text": "Work on the high-voltage electrical parts of an electric car is only for suitably trained and qualified technicians. A driver should leave that work to them.",
+          "facts": ["F19"]
         }
       ],
       "check": [
@@ -145,7 +145,7 @@
           "facts": ["F15"]
         },
         {
-          "ask": "In the suppose example, how far does each kilowatt-hour move the car?",
+          "ask": "In this example, how far does each kilowatt-hour move the car?",
           "right": "5 kilometres",
           "wrong": ["20 kilometres", "60 kilometres", "100 kilometres"],
           "why": "Dividing 100 kilometres by 20 kilowatt-hours gives 5 kilometres.",
@@ -184,9 +184,9 @@
           "facts": ["F25", "F26"]
         },
         {
-          "heading": "City traffic and a slow crawl",
-          "text": "Regenerative braking has little effect in steady highway driving, but it can help much more in city traffic. At low speed it also loses stopping power.",
-          "facts": ["F24", "F27"]
+          "heading": "City traffic and efficiency",
+          "text": "Regenerative braking has little effect on efficiency in steady highway driving. In city traffic, with more slowing, it can improve efficiency much more.",
+          "facts": ["F24"]
         },
         {
           "heading": "Why friction brakes stay",
@@ -195,7 +195,7 @@
         },
         {
           "heading": "A braking train can share power",
-          "text": "On an electrified railway, a braking train can send recovered energy to another train speeding up nearby, or back to the grid through a reversible substation.",
+          "text": "A braking train can send recovered energy to another train speeding up nearby. It can also send that energy back to the grid through a substation, a site that handles the supply.",
           "facts": ["F29"]
         }
       ],
@@ -208,7 +208,7 @@
             "They store it in the motor until the next start",
             "They pass it to another car on the same road"
           ],
-          "why": "Friction brakes convert kinetic energy into waste heat that escapes into the air.",
+          "why": "Friction brakes turn motion energy into heat that escapes into the air.",
           "facts": ["F21"]
         },
         {
@@ -252,27 +252,27 @@
       "steps": [
         {
           "heading": "A car beside a power point",
-          "text": "Level 1 charging uses a standard household power point. It supplies alternating current at a maximum of 2.4 kilowatts, and the car's onboard charger turns that into direct current.",
+          "text": "In Australia, a household power point can charge a car. The battery needs direct current, which flows one way. The point supplies alternating current, which reverses, at most 2.4 kilowatts.",
           "facts": ["F30", "F31"]
         },
         {
           "heading": "A dedicated home charger",
-          "text": "A dedicated home charger can supply up to 7 kilowatts on single-phase power, or 22 kilowatts on three-phase power. Installing one is a job for a licensed electrician.",
+          "text": "In Australia, a dedicated home charger can supply up to 7 kilowatts on single-phase power, one alternating supply. A licensed electrician installs it.",
           "facts": ["F32", "F33"]
         },
         {
           "heading": "Fast chargers and the battery",
-          "text": "A DC fast charger sends direct current more directly to the battery. It bypasses the car's onboard charger, and it is the fastest way to charge.",
+          "text": "A fast charger sends direct current more directly to the battery. It bypasses the car's own charger, the part that turns alternating current into direct current.",
           "facts": ["F34"]
         },
         {
           "heading": "The last part of a fast charge",
-          "text": "During fast charging, batteries generally reduce charging power at 80 percent. Filling from there up to 100 percent is therefore slower.",
+          "text": "During fast charging, batteries generally reduce charging power at 80 per cent. Filling from there up to 100 per cent is therefore slower.",
           "facts": ["F35"]
         },
         {
           "heading": "Cold weather and the battery",
-          "text": "In the cold, the battery electrolyte begins to freeze and carries ions less well. Stored energy also goes to heating the pack and cabin, so driving range falls.",
+          "text": "In the cold, the electrolyte, the liquid inside the battery, begins to freeze. It then carries ions, charged particles, less well, and driving range falls because energy heats the pack.",
           "facts": ["F37", "F38"]
         },
         {
@@ -290,14 +290,14 @@
             "The onboard charger replaces the friction brakes",
             "Household power points already supply direct current"
           ],
-          "why": "The battery recharges with direct current, so incoming alternating current must be converted.",
+          "why": "The battery needs direct current, so incoming alternating current must be converted.",
           "facts": ["F30"]
         },
         {
-          "ask": "What is the maximum Level 1 charging power from a standard power point?",
+          "ask": "What is the maximum charging power from a standard Australian power point?",
           "right": "2.4 kilowatts",
           "wrong": ["7 kilowatts", "22 kilowatts", "80 kilowatts"],
-          "why": "A standard household power point supplies alternating current at a maximum of 2.4 kilowatts.",
+          "why": "In Australia, a standard household power point supplies at most 2.4 kilowatts.",
           "facts": ["F31"]
         },
         {
@@ -308,18 +308,18 @@
             "Any adult who can reach the switchboard",
             "The car maker, during a normal service visit"
           ],
-          "why": "Installing a dedicated home charger is a job for a licensed electrician.",
+          "why": "In Australia, installing a dedicated home charger is a job for a licensed electrician.",
           "facts": ["F33"]
         },
         {
-          "ask": "What usually happens to fast charging after 80 percent?",
+          "ask": "What usually happens to fast charging after 80 per cent?",
           "right": "Charging power drops, so the last part is slower",
           "wrong": [
             "Charging power rises until the battery is full",
             "The onboard charger takes over and speeds up",
             "The car switches from direct current to petrol"
           ],
-          "why": "Batteries generally reduce charging power once they reach 80 percent capacity.",
+          "why": "Batteries generally reduce charging power once they reach 80 per cent.",
           "facts": ["F35"]
         }
       ]
@@ -340,23 +340,23 @@
         },
         {
           "heading": "Different voltages on different lines",
-          "text": "Melbourne trams use 600 volts of direct current. Melbourne metropolitan trains use 1,500 volts of direct current from overhead wires.",
+          "text": "Melbourne trams use 600 volts of direct current, which flows one way. Melbourne trains use 1,500 volts of direct current. A volt is the unit of that electrical push.",
+          "facts": ["F42"]
+        },
+        {
+          "heading": "Queensland's higher overhead voltage",
+          "text": "Queensland Rail uses 25,000 volts of alternating current, which reverses direction. That figure is an Australian overhead voltage, different from the Melbourne lines.",
           "facts": ["F42"]
         },
         {
           "heading": "Why some lines use higher voltage",
-          "text": "Queensland Rail uses 25,000 volts alternating current. Higher voltage lowers the current needed, while tram voltage drops quickly over distance.",
-          "facts": ["F42", "F43"]
+          "text": "Stepping up alternating-current voltage lowers the current needed to carry power. Tram lines use lower-voltage direct current, so their voltage drops quickly over distance.",
+          "facts": ["F43"]
         },
         {
           "heading": "Overhead wires stay live",
           "text": "Overhead railway wires carry dangerous high voltage and are always treated as live. Electricity can jump across an air gap, so a shock does not need direct contact.",
           "facts": ["F44"]
-        },
-        {
-          "heading": "Hybrids that share the driving",
-          "text": "A hybrid uses a fuel engine and an electric motor, and cannot be plugged in. A plug-in hybrid charges from outside, then switches to its engine.",
-          "facts": ["F45", "F49"]
         }
       ],
       "check": [
@@ -368,7 +368,7 @@
             "The onboard charger inside an electric car",
             "A friction brake used only in an emergency"
           ],
-          "why": "A pantograph on the roof draws traction power from the overhead contact wire.",
+          "why": "A pantograph on the roof draws power from the overhead wire.",
           "facts": ["F40"]
         },
         {
@@ -390,7 +390,7 @@
             "25,000 volts alternating current",
             "2.4 volts alternating current"
           ],
-          "why": "Melbourne trams use 600 volts direct current on their overhead wires.",
+          "why": "Melbourne trams use 600 volts of direct current on their overhead wires.",
           "facts": ["F42"]
         },
         {
@@ -401,7 +401,7 @@
             "As live only if someone is touching them",
             "As harmless because the rails carry the current"
           ],
-          "why": "Overhead wires must always be treated as live, because electricity can arc across an air gap.",
+          "why": "Overhead wires must always be treated as live, because electricity can jump across an air gap.",
           "facts": ["F44"]
         }
       ]

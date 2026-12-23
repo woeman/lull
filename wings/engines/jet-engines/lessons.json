@@ -48,7 +48,7 @@
             "The balloon follows the air in the same direction",
             "The balloon pushes only on the ground beneath it"
           ],
-          "why": "When the opening is released, air escapes and the balloon is propelled in the opposite direction.",
+          "why": "When the opening is released, air escapes and the balloon is pushed the opposite way.",
           "facts": ["F2"]
         },
         {
@@ -59,7 +59,7 @@
             "It pulls the aeroplane forward with a vacuum",
             "It burns fuel without moving any gas"
           ],
-          "why": "The engine accelerates gas to the rear, and thrust is generated in the opposite direction.",
+          "why": "The engine speeds gas towards the rear, and the aeroplane is pushed forward.",
           "facts": ["F4"]
         },
         {
@@ -70,7 +70,7 @@
             "From the fuel alone, with no air needed",
             "From compressed air stored before take-off only"
           ],
-          "why": "Unlike a rocket, which carries its oxygen, a gas turbine takes oxygen from the surrounding air.",
+          "why": "A jet takes the oxygen it needs for burning fuel from the surrounding air.",
           "facts": ["F6"]
         },
         {
@@ -81,7 +81,7 @@
             "Only the speed of the aeroplane on the ground",
             "Only the amount of fuel left in the tanks"
           ],
-          "why": "Thrust depends on the amount of gas accelerated and on the increase in its speed from entry to exit.",
+          "why": "Thrust depends on how much gas is sped up, and on how much its speed increases.",
           "facts": ["F8"]
         }
       ]
@@ -97,27 +97,27 @@
         },
         {
           "heading": "The inlet slows the air",
-          "text": "In cruising flight, the inlet slows the incoming air before it reaches that front stage. That first stage is the largest in diameter and has the biggest blades.",
+          "text": "In cruising flight, the inlet, the opening at the front, slows the incoming air before it reaches the front blades. Those blades are the largest you can see.",
           "facts": ["F11"]
         },
         {
           "heading": "Spinning blades, then fixed vanes",
-          "text": "An axial compressor sends air along the engine axis. Rotating blades, called rotors, alternate with fixed vanes, called stators, and each stage squeezes the air to a higher pressure and temperature.",
+          "text": "An axial compressor squeezes air as it sends the air along the engine's length. Rotating blades, called rotors, alternate with fixed vanes, called stators, and each stage raises the pressure.",
           "facts": ["F12", "F13"]
         },
         {
           "heading": "Fuel burns in a ring",
-          "text": "In the ring-shaped combustion chamber, fuel sprays into the high-pressure air and burns at constant pressure. The amount of fuel injected controls the thrust.",
+          "text": "In the combustion chamber, the burning section, fuel sprays into the squeezed air and burns. The amount of fuel injected controls the thrust.",
           "facts": ["F14", "F15"]
         },
         {
           "heading": "The turbine turns the front",
-          "text": "Hot gas then spins the turbine, which turns a shaft that drives the compressor. On a turbofan, nested shafts called spools link matching compressor and turbine sections.",
+          "text": "Hot gas spins the turbine, a wheel of blades. The turbine turns a shaft that drives the compressor. Nested shafts, one inside another, link matching sections.",
           "facts": ["F16", "F17"]
         },
         {
           "heading": "The nozzle throws the gas out",
-          "text": "At the rear, the nozzle accelerates the remaining hot gas into the surrounding air. That fast exhaust produces thrust and sets how much air flows through the engine.",
+          "text": "At the rear, the nozzle speeds the remaining hot gas into the surrounding air. That fast exhaust produces thrust and sets how much air flows through the engine.",
           "facts": ["F18"]
         }
       ],
@@ -130,7 +130,7 @@
             "The jet never burns fuel once it is cruising",
             "The jet burns fuel only in the nozzle"
           ],
-          "why": "A gas turbine runs continuously, with intake, compression, combustion, expansion and exhaust happening together in different sections.",
+          "why": "A jet runs continuously, with each stage working at the same time.",
           "facts": ["F10"]
         },
         {
@@ -141,7 +141,7 @@
             "Stators spray the fuel and rotors store it",
             "Rotors cool the exhaust after it leaves"
           ],
-          "why": "An axial compressor sends air through alternating rotating blades and fixed stationary vanes.",
+          "why": "Rotating blades and fixed vanes alternate as the compressor squeezes the air.",
           "facts": ["F12"]
         },
         {
@@ -152,18 +152,18 @@
             "The length of the exhaust nozzle alone",
             "The temperature of the cabin air"
           ],
-          "why": "In a running jet engine, the amount of fuel injected into the combustion chamber controls the thrust.",
+          "why": "The amount of fuel injected into the combustion chamber controls the thrust.",
           "facts": ["F15"]
         },
         {
           "ask": "What does the nozzle at the rear of the engine do?",
-          "right": "It accelerates the remaining hot gas to produce thrust",
+          "right": "It speeds the remaining hot gas to produce thrust",
           "wrong": [
             "It slows the gas before the turbine",
             "It sends the exhaust back into the compressor",
             "It opens to dump unused fuel overboard"
           ],
-          "why": "The nozzle accelerates the remaining hot exhaust gas out into the surrounding air to produce thrust.",
+          "why": "The nozzle speeds the remaining hot gas out into the surrounding air.",
           "facts": ["F18"]
         }
       ]
@@ -173,19 +173,19 @@
       "title": "The big fan at the front",
       "steps": [
         {
-          "heading": "The wide fan on an airliner",
-          "text": "An airliner's wide front fan is a turbofan, used for thrust, fuel efficiency and lower noise. Fighters often add afterburners that burn extra exhaust fuel.",
-          "facts": ["F19", "F25"]
+          "heading": "The engine behind the wide fan",
+          "text": "An airliner's engine with a wide front fan is a turbofan. The fan is only the front part. Airliners use turbofans for thrust, fuel efficiency and lower noise.",
+          "facts": ["F19"]
         },
         {
           "heading": "Two paths for the incoming air",
-          "text": "The ducted fan splits the incoming air. Part enters the hot core, and the rest goes around it. Many blades in a duct can work efficiently faster than an open propeller.",
-          "facts": ["F20", "F23"]
+          "text": "The fan sits in a duct, a tube around it. It splits the incoming air. Part enters the hot core, the burning centre, and the rest goes around the outside.",
+          "facts": ["F20"]
         },
         {
           "heading": "What the bypass ratio compares",
-          "text": "Bypass ratio is air mass around the core divided by air mass through it. Rolls-Royce uses it for the Trent 1000, whose fan is 2.8 metres across.",
-          "facts": ["F21", "F26", "F27"]
+          "text": "Bypass ratio compares air going around the core with air going through it. Rolls-Royce states that its Trent 1000 has a fan 2.8 metres across.",
+          "facts": ["F21", "F27"]
         },
         {
           "heading": "Ten parts around, one through",
@@ -194,13 +194,13 @@
         },
         {
           "heading": "Most of the air misses the flame",
-          "text": "Rolls-Royce's ratio makes eleven parts in total. Ten of those eleven is about 90.9%, the share of air that never enters the combustion chamber.",
-          "facts": ["F21", "F26", "F28"]
+          "text": "Rolls-Royce's ratio makes 11 parts in total. Ten of those eleven is about 90.9 per cent, the share of air that never enters the combustion chamber.",
+          "facts": ["F26", "F28"]
         },
         {
           "heading": "More air, slower exhaust, less roar",
-          "text": "Bypass air adds thrust for nearly the same core fuel, and a slower exhaust cuts jet noise. Rolls-Royce states over 85% of Trent 1000 thrust comes from the fan.",
-          "facts": ["F22", "F24", "F27"]
+          "text": "A high-bypass turbofan moves more air around the core. For the same thrust, the exhaust can leave more slowly, which cuts jet noise compared with a pure turbojet.",
+          "facts": ["F22", "F24"]
         }
       ],
       "check": [
@@ -212,7 +212,7 @@
             "Into the fuel tanks in the wing",
             "Out through the cabin air vents only"
           ],
-          "why": "A turbofan's fan sends part of the air into the core and diverts the rest around the outside of the core.",
+          "why": "The fan sends part of the air into the core and the rest around the outside.",
           "facts": ["F20"]
         },
         {
@@ -223,18 +223,18 @@
             "Fan diameter with the length of the cabin",
             "Exhaust temperature with runway length"
           ],
-          "why": "Bypass ratio is the mass of air moved around the core divided by the mass of air moving through the core.",
+          "why": "Bypass ratio compares air going around the core with air going through it.",
           "facts": ["F21"]
         },
         {
           "ask": "On Rolls-Royce's 10 to 1 figure for the Trent 1000, about how much incoming air misses the combustion chamber?",
-          "right": "About 90.9%",
+          "right": "About 90.9 per cent",
           "wrong": [
-            "About 10%",
+            "About 10 per cent",
             "About half",
             "None of it"
           ],
-          "why": "With 10 parts around the core for every 1 through it, about 90.9% of the incoming air never passes through the combustion chamber.",
+          "why": "With 10 parts around the core for every 1 through it, about 90.9 per cent of the air misses the combustion chamber.",
           "facts": ["F26", "F28"]
         },
         {
@@ -243,9 +243,9 @@
           "wrong": [
             "It burns no fuel in the core at all",
             "It closes the inlet during cruise",
-            "It sends all the air through an afterburner"
+            "It sends all the air around an open propeller"
           ],
-          "why": "Moving a larger mass of air lets a turbofan produce the same thrust at lower exhaust velocities, which cuts jet noise.",
+          "why": "Moving more air lets a turbofan make the same thrust with a slower exhaust.",
           "facts": ["F24"]
         }
       ]
@@ -256,7 +256,7 @@
       "steps": [
         {
           "heading": "Heat you can see behind the engine",
-          "text": "Stand well back and the air behind a running jet shimmers with heat. Inside, the gas hitting the first turbine blades can be hotter than the melting point of the blade metal.",
+          "text": "Stand well back and the air behind a running jet shimmers with heat. The gas hitting the first turbine blades, the blades the hot gas spins, can be hotter than the metal's melting point.",
           "facts": ["F29"]
         },
         {
@@ -266,22 +266,22 @@
         },
         {
           "heading": "Different metals for different heat",
-          "text": "Cooler sections can use titanium alloys, which are strong for their low density. The hottest turbine stages use nickel-based superalloys instead, because titanium is not suited to that heat.",
+          "text": "Cooler sections can use titanium alloys, which are strong for their low weight. The hottest turbine stages use nickel-based superalloys, metals made to stay strong in that heat.",
           "facts": ["F31"]
         },
         {
           "heading": "One crystal, less slow stretch",
-          "text": "Hot spinning metal can slowly deform, called creep. A single crystal has no weak grain boundaries. The mould cools slowly from a hotter zone to a cooler one.",
-          "facts": ["F32", "F33", "F34"]
+          "text": "Hot spinning metal can slowly deform, called creep. Casting a blade as one crystal removes grain boundaries, the joins between metal grains. Those joins weaken the blade.",
+          "facts": ["F32", "F33"]
         },
         {
-          "heading": "Cooling air and a ceramic coat",
-          "text": "Hollow blades carry cooler compressor air inside. Film cooling blows air through tiny holes as a thin surface layer, and a ceramic coat slows heat reaching the metal.",
-          "facts": ["F35", "F36", "F37"]
+          "heading": "Cooling air through the blade",
+          "text": "The compressor is the section that squeezes incoming air. Hollow blades carry cooler air from the compressor. Film cooling blows that air through tiny holes as a thin layer on the surface.",
+          "facts": ["F35", "F36"]
         },
         {
           "heading": "What the blade rules require",
-          "text": "US and European rules require makers to show a broken blade is contained without a dangerous failure. The US rule requires engine tests. A blade can still break.",
+          "text": "Rules in the United States and the European Union require makers to show that a broken compressor or turbine blade stays inside the engine without a dangerous failure.",
           "facts": ["F38"]
         }
       ],
@@ -294,29 +294,29 @@
             "Exactly the same as cabin temperature",
             "Too cool to need any special metal"
           ],
-          "why": "The hot gas striking the first-stage turbine blades can be hotter than the melting point of the blade alloy.",
+          "why": "The hot gas on the first turbine blades can be hotter than the melting point of the blade metal.",
           "facts": ["F29"]
         },
         {
           "ask": "Why are some turbine blades cast as a single crystal?",
-          "right": "To remove grain boundaries that weaken creep resistance",
+          "right": "To remove grain boundaries that weaken the blade",
           "wrong": [
             "To make the blades hollow for storing fuel",
             "To let the blades melt and reset each flight",
             "To replace the need for any cooling air"
           ],
-          "why": "A single-crystal blade has no grain boundaries, which otherwise have weaker properties and can act as paths for creep.",
+          "why": "A single crystal removes grain boundaries, and those joins weaken the blade.",
           "facts": ["F33"]
         },
         {
           "ask": "What is film cooling on a turbine blade?",
-          "right": "A thin blanket of cooler air blown across the surface",
+          "right": "A thin layer of cooler air blown across the surface",
           "wrong": [
             "A coat of fuel sprayed on before take-off",
             "Cold water pumped through the cabin",
             "A fan that stops the blade from spinning"
           ],
-          "why": "Film cooling ejects air through tiny holes so a thin layer of cooler air lies across the blade surface.",
+          "why": "Film cooling blows cooler air through tiny holes as a thin layer on the blade.",
           "facts": ["F36"]
         },
         {
@@ -327,7 +327,7 @@
             "That passengers will feel no vibration at all",
             "That the broken blade repairs itself in flight"
           ],
-          "why": "US and European safety rules require makers to show that a broken blade is contained without a dangerous failure.",
+          "why": "Makers must show that a broken compressor or turbine blade stays inside without a dangerous failure.",
           "facts": ["F38"]
         }
       ]
@@ -348,23 +348,23 @@
         },
         {
           "heading": "The whine and the buzz-saw",
-          "text": "Spinning fan blades make the inlet whine, higher when they spin faster. If tip air is faster than sound, the fan adds a harsh buzz-saw noise.",
+          "text": "Spinning fan blades make a whine at the inlet, the front opening, and the pitch rises as they spin faster. Buzz-saw noise starts when air meets the blade tips faster than sound.",
           "facts": ["F41", "F42"]
         },
         {
           "heading": "Slowing down after landing",
-          "text": "Reversers turn engine air forward at about 45 degrees, so reverse thrust is weaker than forward thrust. Wheel brakes do the main stopping, helped on ice or snow.",
+          "text": "Thrust reversers turn engine air forward, so reverse thrust helps slow the aeroplane. Wheel brakes do the main stopping. Reverse thrust gives extra help on ice or snow.",
           "facts": ["F43", "F44"]
         },
         {
           "heading": "Birds, and a strike on the fan",
-          "text": "Bird strikes can happen in any phase of flight, but for aeroplanes they happen most at take-off and landing. Certified engines must pass a test that launches a bird at the front blades.",
+          "text": "Bird strikes can happen in any phase of flight, but for aeroplanes they happen most at take-off and landing. A certification test launches a dead bird at the front blades.",
           "facts": ["F45", "F46"]
         },
         {
-          "heading": "What the take-off rules require",
-          "text": "V1 is the decision speed. Past it, a multi-engine airliner is certified to keep climbing if one engine fails. Distant routes need EDTO or ETOPS approval.",
-          "facts": ["F47", "F48"]
+          "heading": "The take-off decision speed",
+          "text": "V1 is the decision speed on take-off. Below that speed the crew can still stop on the runway. Past it, a multi-engine airliner can keep climbing if one engine fails.",
+          "facts": ["F47"]
         }
       ],
       "check": [
@@ -387,7 +387,7 @@
             "To spin the wheels up for take-off",
             "To test the reverse-thrust doors"
           ],
-          "why": "The starter must turn the engine up to a speed that provides enough airflow for the fuel to be ignited.",
+          "why": "The starter spins the engine until there is enough airflow for the fuel to light.",
           "facts": ["F40"]
         },
         {
@@ -398,18 +398,18 @@
             "The auxiliary power unit",
             "Buzz-saw noise from the fan"
           ],
-          "why": "Wheel brakes are the primary means of stopping, while reverse thrust assists deceleration.",
+          "why": "Wheel brakes do the main stopping, and reverse thrust helps.",
           "facts": ["F44"]
         },
         {
           "ask": "What does V1 mean during take-off?",
-          "right": "The speed past which the aeroplane is committed to flying",
+          "right": "The decision speed, below which the crew can still stop",
           "wrong": [
             "The speed at which reverse thrust is switched on",
             "The idle speed after the engines start",
             "The speed of sound at the fan blade tips"
           ],
-          "why": "Below V1 a crew can reject the take-off; past V1 a multi-engine airliner is certified to continue even if an engine fails.",
+          "why": "V1 is the decision speed, and below V1 the crew can still stop on the runway.",
           "facts": ["F47"]
         }
       ]

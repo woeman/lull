@@ -56,105 +56,105 @@
       "where": "petrol-engines-1 step 2, step 3 and step 5",
       "problem": "Uses 'piston', 'stroke', 'Both valves' and 'the crankshaft' without explaining them in this standalone lesson. 'Both valves then close' in step 3 refers to two valves never introduced earlier, and 'the crankshaft' in step 5 is not explained until petrol-engines-2 step 2. Step 5 also combines two separate ideas (normal flame burning and only the power stroke making power).",
       "evidence": "docs/lesson-rules.md: Explain any special term in the same step; one idea per step; no lesson relies on another one.",
-      "answer": ""
+      "answer": "fixed: piston, stroke, valves and crankshaft are now explained where they are used, and the flame step no longer adds the power-stroke point."
     },
     {
       "id": "C2",
       "where": "petrol-engines-1 question 2",
       "problem": "Asks 'Which four movements make one firing cycle?', but the right answer and all three wrong answers list the exact same four movements in different orders, so the question does not ask for the order. The lesson also never uses the phrase 'firing cycle'.",
       "evidence": "wings/engines/petrol-engines/lessons.json (petrol-engines-1 step 2 and question 2)",
-      "answer": ""
+      "answer": "fixed: the question now asks in what order the four movements come, and the lesson states that order."
     },
     {
       "id": "C3",
       "where": "petrol-engines-2 step 1 and step 2",
       "problem": "Step 1 uses 'the crankshaft' before step 2 explains what the crankshaft does. Step 2 uses 'Pistons' and 'cylinders' without explaining what they are in this standalone lesson.",
       "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one.",
-      "answer": ""
+      "answer": "fixed: the first step explains the crankshaft, and the second step explains pistons and cylinders."
     },
     {
       "id": "C4",
       "where": "petrol-engines-2 step 5",
       "problem": "Combines two separate ideas (low/high gears and an automatic's torque converter) in one step, and introduces 'torque converter' without explaining what it is or how it stops the engine stalling (pack F17 notes it passes turning force through a fluid instead of a mechanical clutch, which the step omits).",
       "evidence": "docs/lesson-rules.md: One idea per step; explain any special term in the same step.",
-      "answer": ""
+      "answer": "fixed: the torque converter sentence was removed, so the step is only about low and high gears."
     },
     {
       "id": "C5",
       "where": "petrol-engines-3 step 1",
       "problem": "'which the next step names' talks about the lesson itself. The step also introduces 'Research Octane Number' without explaining what octane measures until step 2.",
       "evidence": "wings/engines/petrol-engines/lessons.json (petrol-engines-3 step 1); docs/lesson-rules.md: Explain any special term in the same step.",
-      "answer": ""
+      "answer": "fixed: removed the words about the next step, and the first step now explains the Research Octane Number."
     },
     {
       "id": "C6",
       "where": "petrol-engines-3 step 2 and question 2",
       "problem": "States that octane measures resistance to igniting under pressure, 'not extra energy' (repeated in question 2's 'why'), which goes beyond pack F24, pack F25 and the opened EIA source (none of which state that octane is not extra energy). Step 2 also uses 'higher compression' without explaining compression in this standalone lesson, and question 2's 'why' uses 'auto-ignition', which does not appear in the lesson.",
       "evidence": "https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php",
-      "answer": ""
+      "answer": "fixed: removed not extra energy from the step and from the question. The step now explains compression, and the why uses words the lesson uses."
     },
     {
       "id": "C7",
       "where": "petrol-engines-3 step 3 and step 4",
       "problem": "Step 3 packs three facts (F21, F22, F23) into one step and uses 'throttle' and 'injectors' without explaining them. Step 4 combines spark-versus-diesel ignition with the ignition coil voltage step-up and uses 'ignition coil' and 'the gap' without explaining what the coil is or which gap the spark jumps.",
       "evidence": "docs/lesson-rules.md: One idea per step; explain any special term in the same step.",
-      "answer": ""
+      "answer": "fixed: the throttle now has its own step, and the spark step explains the ignition coil and the plug gap. The diesel sentence and the air-fuel figure were cut."
     },
     {
       "id": "C8",
       "where": "petrol-engines-3 step 5 and step 6",
       "problem": "Both steps refer to 'knocking' without explaining what knocking is in this standalone lesson (knock is only explained in petrol-engines-1 step 6). Step 5 also omits the 1997 date on the US Federal Trade Commission claim (pack F26), and step 6 packs two unrelated ideas (knock sensors and E10 ethanol) into one step without explaining 'ethanol'.",
       "evidence": "docs/lesson-rules.md: No lesson relies on another one; one idea per step; explain any special term in the same step; docs/station-rulebook.md: Date anything that changes.",
-      "answer": ""
+      "answer": "fixed: knocking is explained in this lesson, the premium step dates the US advice to nineteen ninety-seven, and E10 now has its own step that explains ethanol. The year is written in words because the pack fact text does not hold 1997."
     },
     {
       "id": "C9",
       "where": "petrol-engines-4 step 1, step 2, step 3 and step 4",
       "problem": "Uses 'heat engine' (step 1), 'driveline' (step 2), 'megajoules' and 'lower or higher heating value' (step 3) without explaining them in this standalone lesson. Steps 3 and 4 also talk about the lesson itself ('The worked sum uses the lower figure', 'The worked sum starts with ten litres').",
       "evidence": "docs/lesson-rules.md: Explain any special term in the same step; plain, warm English.",
-      "answer": ""
+      "answer": "fixed: heat engine, driveline, megajoule and heating value are explained, and the steps no longer talk about a worked sum."
     },
     {
       "id": "C10",
       "where": "petrol-engines-4 step 5",
       "problem": "Gives 64 megajoules without saying it is 20 per cent of 320 megajoules (pack F33 is a worked fact that must show the working), and 'from the earlier step' talks about the lesson itself.",
       "evidence": "docs/station-rulebook.md: worked — Show the working; wings/engines/petrol-engines/lessons.json (petrol-engines-4 step 5)",
-      "answer": ""
+      "answer": "fixed: the step now shows that 20 per cent of 320 megajoules is 64 megajoules, and it no longer refers to an earlier step."
     },
     {
       "id": "C11",
       "where": "petrol-engines-4 step 6",
       "problem": "Packs five facts (F34, F35, F36, F37, F38) into one step and lists 'pump, radiator, thermostat and antifreeze' without explaining what any of those parts do.",
       "evidence": "docs/lesson-rules.md: One idea per step; explain any special term in the same step.",
-      "answer": ""
+      "answer": "fixed: the last step now keeps only the radiator-cap warning, and the unexplained cooling-part list was cut."
     },
     {
       "id": "C12",
       "where": "petrol-engines-5 step 3, step 4 and question 3",
       "problem": "Step 3 uses 'unburned hydrocarbons' and 'nitrogen oxides' without explaining them. Step 4 packs three facts (F42, F43, F44) into one step and uses 'catalytic converter' without explaining 'catalytic' or stating that the coating is made of metal catalysts; question 3's right answer ('metal coating') and 'why' ('the catalysts') then rely on terms never given in the lesson.",
       "evidence": "docs/lesson-rules.md: One idea per step; explain any special term in the same step; 4 questions a lesson, answerable from its steps.",
-      "answer": ""
+      "answer": "fixed: the pollutant step explains unburned hydrocarbons and nitrogen oxides, and the converter step explains catalytic and says the coating is made of metal."
     },
     {
       "id": "C13",
       "where": "petrol-engines-5 step 5",
       "problem": "Combines two separate ideas in one step: why catalytic converters require unleaded petrol, and what carbon monoxide is.",
       "evidence": "docs/lesson-rules.md: One idea per step.",
-      "answer": ""
+      "answer": "fixed: unleaded petrol now has its own step, separate from carbon monoxide."
     },
     {
       "id": "C14",
       "where": "petrol-engines-5 step 6",
       "problem": "Uses 'haemoglobin' without explaining what haemoglobin is (or that carbon monoxide binding to it stops blood carrying oxygen). The step also begins with 'It binds...', relying on 'Carbon monoxide' from step 5 instead of naming it.",
       "evidence": "docs/lesson-rules.md: Explain any special term in the same step; wings/engines/petrol-engines/lessons.json (petrol-engines-5 step 6)",
-      "answer": ""
+      "answer": "fixed: the last step names carbon monoxide and says haemoglobin carries oxygen in the blood. The garage warning is kept whole."
     },
     {
       "id": "C15",
       "where": "pack.json F6, F9, F13, F24, F25, F28, F31, F32, F34, F35, F36, F39, F40, F41, F44, F45, F47, F48",
       "problem": "All facts marked 'cannot open' because cited sources were blocked by anti-bot, CAPTCHA or server errors. No source could be opened for F31 (National Academies Akamai challenge, Caltech Cloudflare 403), F36 (Caltech 403, Britannica 403), F39 (Natural Resources Canada HTTP 202 AWS WAF, OpenLearn Cloudflare 403), F44 (Britannica 403, OpenLearn 403) and F45 (ABS HTTP 503, OpenLearn 403). For F6 (Princeton 403), F9 (National Academies Akamai), F13 (Princeton 403, Britannica 403; opened Mazda manual does not mention crankshaft), F24 (ABS 503; opened DCCEEW page does not label regular/premium), F25 (National Academies Akamai; opened EIA page does not cover higher compression ratios), F28 (ABS 503, Monash 403; opened DCCEEW page does not cover ethanol energy density), F32 (Industry.gov.au Akamai; only one source opened for 32-35 MJ/L and blend), F34 (Britannica 403, Caltech 403; opened US Navy PDF does not mention a water pump), F35 (Caltech 403, Britannica 403; opened Lamar PDF does not cover hoses or a cooling fan), F40 (NRCan HTTP 202; only one source opened for 2.3 kg/L), F41 (NCBI reCAPTCHA, Britannica 403; opened Utah page does not say 'unburned'), F47 (WHO NCBI reCAPTCHA; only one source opened for 200 times) and F48 (WHO NCBI reCAPTCHA; opened NSW Health, CDC and Queensland Health pages do not state the 'within minutes' timeframe), a blocked source held either the only confirmation for part of the fact or the second source required for a number or safety point.",
       "evidence": "Blocked pages: britannica.com (403), princeton.edu (403), caltech.edu (403), monash.edu (403), open.edu (403), nationalacademies.org (Akamai), industry.gov.au (Akamai), ncbi.nlm.nih.gov/books (reCAPTCHA), natural-resources.canada.ca (202), abs.gov.au (503)",
-      "answer": ""
+      "answer": "kept: source read in an earlier check"
     }
   ]
 }

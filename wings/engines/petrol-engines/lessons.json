@@ -14,13 +14,13 @@
           "facts": ["F1"]
         },
         {
-          "heading": "Four movements, one cycle",
-          "text": "Four piston movements make one cycle: intake, compression, power and exhaust. This is the Otto cycle. Nikolaus Otto built such an engine in 1876.",
-          "facts": ["F2", "F3"]
+          "heading": "Four movements, in this order",
+          "text": "A piston, a plug that slides in a cylinder, makes four movements in order: intake, compression, power and exhaust. Each slide is a stroke.",
+          "facts": ["F2"]
         },
         {
           "heading": "Suck, then squeeze",
-          "text": "On the intake stroke the piston moves down and pulls fuel and air in. Both valves then close, and the rising piston compresses the trapped mixture.",
+          "text": "On the intake stroke the piston moves down and pulls fuel and air in. Valves are flaps that open and close. Both valves then close, and the rising piston squeezes the mixture.",
           "facts": ["F4"]
         },
         {
@@ -30,8 +30,8 @@
         },
         {
           "heading": "A flame, not a blast",
-          "text": "In normal running, a flame starts at the spark plug and burns steadily across the cylinder. Only the power stroke makes usable power, once every two turns of the crankshaft.",
-          "facts": ["F6", "F7"]
+          "text": "In normal running, a flame starts at the spark plug and burns steadily across the cylinder. The mixture does not explode all at once.",
+          "facts": ["F7"]
         },
         {
           "heading": "When the burn goes wrong",
@@ -52,14 +52,14 @@
           "facts": ["F1"]
         },
         {
-          "ask": "Which four movements make one firing cycle?",
+          "ask": "In what order do the four movements come?",
           "right": "Intake, compression, power and exhaust",
           "wrong": [
             "Intake, exhaust, power and compression",
             "Compression, intake, exhaust and power",
             "Power, compression, intake and exhaust"
           ],
-          "why": "A four-stroke engine repeats intake, compression, power and exhaust.",
+          "why": "The four movements come in the order intake, compression, power and exhaust.",
           "facts": ["F2"]
         },
         {
@@ -92,12 +92,12 @@
       "steps": [
         {
           "heading": "The rev counter",
-          "text": "The rev counter on the dashboard shows how fast the crankshaft is spinning. It reads in thousands of revolutions per minute, often marked as rpm.",
+          "text": "The rev counter on the dashboard shows how fast the crankshaft is spinning. The crankshaft is the shaft that turns engine motion into spin. The dial reads in revolutions per minute.",
           "facts": ["F13"]
         },
         {
           "heading": "From up-and-down to spin",
-          "text": "Pistons move straight up and down. The crankshaft turns that motion into spin. In an engine with several cylinders, the cylinders fire one at a time, in a set order.",
+          "text": "Pistons are plugs that slide up and down inside cylinders, the tubes they move in. The crankshaft turns that sliding into spin. Several cylinders fire one at a time, in a set order.",
           "facts": ["F10", "F11"]
         },
         {
@@ -107,13 +107,13 @@
         },
         {
           "heading": "The clutch and the gearbox",
-          "text": "In a manual car, pressing the clutch pedal interrupts power between the engine and the gearbox. The gearbox changes the speed ratio so the engine can spin faster for power or slower to cruise.",
+          "text": "In a manual car, pressing the clutch pedal interrupts power between the engine and the gearbox, the set of gears. Those gears let the engine spin faster for power or slower to cruise.",
           "facts": ["F14", "F15"]
         },
         {
-          "heading": "Low gears, high gears, automatics",
-          "text": "A low gear turns the wheels slowly with more torque, the turning force. A high gear turns them faster with less torque. An automatic's torque converter lets the car stop without stalling.",
-          "facts": ["F16", "F17"]
+          "heading": "Low gears and high gears",
+          "text": "A low gear turns the wheels slowly with more torque, the turning force. A high gear turns them faster with less torque. Low gears help a car start or climb.",
+          "facts": ["F16"]
         },
         {
           "heading": "Why a corner needs a differential",
@@ -130,7 +130,7 @@
             "The temperature of the coolant",
             "How much fuel is left in the tank"
           ],
-          "why": "The rev counter shows crankshaft speed in revolutions per minute.",
+          "why": "The rev counter shows how fast the crankshaft is spinning.",
           "facts": ["F13"]
         },
         {
@@ -141,7 +141,7 @@
             "It lets the two driving wheels turn at different speeds",
             "It interrupts power when the clutch pedal is pressed"
           ],
-          "why": "The crankshaft converts the pistons' straight motion into rotary motion.",
+          "why": "The crankshaft turns the pistons' sliding motion into spin.",
           "facts": ["F10"]
         },
         {
@@ -174,33 +174,33 @@
       "steps": [
         {
           "heading": "The number on the bowser",
-          "text": "At an Australian bowser, regular unleaded petrol is marked 91. That number is the Research Octane Number. Premium grades use higher numbers, which the next step names.",
+          "text": "At an Australian bowser, regular unleaded petrol is marked 91. That number is the Research Octane Number, a rating of how the petrol behaves under pressure.",
           "facts": ["F24"]
         },
         {
           "heading": "What octane measures",
-          "text": "Premium petrol is marked 95 or 98. Octane measures resistance to igniting under pressure, not extra energy. A higher rating can allow higher compression.",
+          "text": "Premium petrol is marked 95 or 98. Octane measures how much pressure petrol can take before it ignites on its own. A higher rating can allow a harder squeeze.",
           "facts": ["F24", "F25"]
         },
         {
-          "heading": "The accelerator and the injectors",
-          "text": "Pressing the accelerator opens a throttle that sets how much air and fuel enter. Injectors spray petrol as a fine mist. Complete burning needs about 14.7 kilograms of air for each kilogram of petrol.",
-          "facts": ["F21", "F22", "F23"]
+          "heading": "The accelerator and the throttle",
+          "text": "Pressing the accelerator opens a throttle, a valve that sets how much air and fuel enter the cylinders. More air and fuel let the engine make more power.",
+          "facts": ["F22"]
         },
         {
           "heading": "The spark that lights the mixture",
-          "text": "A spark plug lights the petrol mixture. Diesel engines ignite fuel by compression instead. The ignition coil steps the battery's 12 volts up to about 40,000 volts so the spark can jump the gap.",
+          "text": "A spark plug lights the petrol mixture. The ignition coil, a coil that raises voltage, steps the battery's 12 volts up to about 40,000 volts so the spark can jump the plug gap.",
           "facts": ["F19", "F20"]
         },
         {
           "heading": "When premium petrol is needed",
-          "text": "The US Federal Trade Commission says cars do not need premium petrol unless the owner's manual recommends it or the engine is knocking. If knocking continues, take it to a mechanic.",
+          "text": "In nineteen ninety-seven, the US Federal Trade Commission said cars do not need premium petrol unless the manual recommends it or the engine is knocking. If knocking continues, see a mechanic.",
           "facts": ["F26"]
         },
         {
           "heading": "E10 at the same bowser",
-          "text": "Many engines have knock sensors that delay the spark if knocking starts. Some bowsers sell E10, capped at ten per cent ethanol. Ethanol holds less energy, so more fuel is needed for the same trip.",
-          "facts": ["F27", "F28"]
+          "text": "Some bowsers sell E10, capped at 10 per cent ethanol. Ethanol is a plant-based fuel mixed into petrol. It holds less energy, so more fuel is needed for the same trip.",
+          "facts": ["F28"]
         }
       ],
       "check": [
@@ -223,7 +223,7 @@
             "A finer mist from the fuel injectors",
             "A higher voltage at the spark plug"
           ],
-          "why": "Octane rating measures resistance to auto-ignition, not extra energy.",
+          "why": "Octane measures how much pressure the petrol can take before it ignites on its own.",
           "facts": ["F25"]
         },
         {
@@ -234,16 +234,16 @@
             "The catalytic converter lights the mixture",
             "The fuel ignites as soon as the injector sprays it"
           ],
-          "why": "Petrol engines use a spark plug, while diesel engines ignite fuel by compression.",
+          "why": "A spark plug inside the cylinder makes the spark that lights the mixture.",
           "facts": ["F19"]
         },
         {
           "ask": "Why can E10 use more fuel for the same trip?",
-          "right": "Ethanol has a lower energy density than petrol",
+          "right": "Ethanol holds less energy than petrol",
           "wrong": [
             "E10 raises the octane number above the premium grades",
             "Ethanol stops the spark plug from firing",
-            "E10 makes the catalytic converter run colder"
+            "E10 makes the exhaust pipe run colder"
           ],
           "why": "Ethanol holds less energy than petrol, so a larger volume is needed.",
           "facts": ["F28"]
@@ -256,33 +256,33 @@
       "steps": [
         {
           "heading": "Heat after a drive",
-          "text": "After a drive, the bonnet is warm and the exhaust is hot. A petrol engine is a heat engine, and it cannot turn all of the fuel's heat into useful work.",
-          "facts": ["F29", "F31"]
+          "text": "After a drive, the bonnet is warm and the exhaust is hot. A petrol engine is a heat engine: it turns heat from burning fuel into work, and it cannot use all of that heat.",
+          "facts": ["F29"]
         },
         {
           "heading": "How much reaches the wheels",
-          "text": "In real driving, only about 15 to 20 per cent of the energy in petrol reaches the wheels. The rest is lost in the engine and driveline, or used by accessories.",
+          "text": "In real driving, only about 15 to 20 per cent of the energy in petrol reaches the wheels. The rest is lost in the engine and driveline, the shafts and gears, or used by accessories.",
           "facts": ["F30"]
         },
         {
           "heading": "Two measures of petrol's energy",
-          "text": "One litre of petrol holds about 32 to 35 megajoules. The range comes from the blend and from two measuring methods, lower or higher heating value. The worked sum uses the lower figure.",
+          "text": "One litre of petrol holds about 32 to 35 megajoules, a unit of energy. The range comes from the blend and from a lower or higher heating value.",
           "facts": ["F32"]
         },
         {
           "heading": "Ten litres of petrol",
-          "text": "The worked sum starts with ten litres. At the lower figure of 32 megajoules a litre, those ten litres hold 320 megajoules of chemical energy.",
+          "text": "Suppose ten litres of petrol. At the lower figure of 32 megajoules a litre, those ten litres hold 320 megajoules of chemical energy.",
           "facts": ["F32", "F33"]
         },
         {
           "heading": "What reaches the wheels",
-          "text": "At the top of the real-driving range from the earlier step, 64 megajoules move the car. The other 256 megajoules leave as waste heat and other losses.",
+          "text": "At 20 per cent, the top of the real-driving range, 20 per cent of 320 megajoules is 64 megajoules at the wheels. The rest leaves as waste heat and other losses.",
           "facts": ["F30", "F33"]
         },
         {
-          "heading": "Cooling, and a hot radiator cap",
-          "text": "A pump, radiator, thermostat and antifreeze carry heat away. The system is pressurised. Never remove the radiator cap until the engine has cooled, or hot fluid and steam can spray out and cause severe scalds.",
-          "facts": ["F34", "F35", "F36", "F37", "F38"]
+          "heading": "A hot radiator cap",
+          "text": "The cooling system is pressurised. Never remove the radiator cap until the engine has cooled, or hot fluid and steam can spray out and cause severe scalds.",
+          "facts": ["F38"]
         }
       ],
       "check": [
@@ -294,7 +294,7 @@
             "Yes, once the engine has fully warmed up",
             "Yes, in a high gear on a flat road"
           ],
-          "why": "No heat engine can convert all of the heat from its fuel into useful work.",
+          "why": "No heat engine can turn all of the heat from its fuel into useful work.",
           "facts": ["F29"]
         },
         {
@@ -305,7 +305,7 @@
             "About half of the fuel energy",
             "Almost all of the fuel energy"
           ],
-          "why": "Most of the energy is lost before it reaches the wheels.",
+          "why": "Only about 15 to 20 per cent of the energy in petrol reaches the wheels.",
           "facts": ["F30"]
         },
         {
@@ -314,9 +314,9 @@
           "wrong": [
             "Premium petrol always holds the higher figure",
             "The figure rises after the engine warms up",
-            "Ethanol is counted only in the lower figure"
+            "The lower figure is used only after a long trip"
           ],
-          "why": "The range depends on the blend and on lower or higher heating value.",
+          "why": "The range depends on the blend and on a lower or higher heating value.",
           "facts": ["F32"]
         },
         {
@@ -348,22 +348,22 @@
         },
         {
           "heading": "Other gases in the exhaust",
-          "text": "The exhaust also carries harmful pollutants: carbon monoxide, unburned hydrocarbons and nitrogen oxides. These leave with the carbon dioxide and water.",
+          "text": "The exhaust also carries harmful pollutants. Unburned hydrocarbons are leftover fuel, and nitrogen oxides are gases made when nitrogen and oxygen join in the heat.",
           "facts": ["F41"]
         },
         {
           "heading": "The catalytic converter",
-          "text": "A catalytic converter sends exhaust through a coated ceramic honeycomb. The coating turns pollutants into carbon dioxide, water and nitrogen. It does little until exhaust heat warms it, including on short trips.",
-          "facts": ["F42", "F43", "F44"]
+          "text": "A catalytic converter sends exhaust through a coated ceramic honeycomb. Catalytic means the coating helps the reaction. The coating is made of metal catalysts that treat the exhaust.",
+          "facts": ["F42", "F43"]
         },
         {
-          "heading": "Unleaded petrol, and carbon monoxide",
-          "text": "The converter needs unleaded petrol, because lead poisons its coating. Carbon monoxide, from incomplete burning, is a poison you cannot see, smell or taste.",
-          "facts": ["F45", "F46"]
+          "heading": "Why the converter needs unleaded petrol",
+          "text": "The converter needs unleaded petrol, because lead poisons the metal coating. Once that coating is poisoned, it can no longer treat the exhaust gases.",
+          "facts": ["F45"]
         },
         {
           "heading": "Carbon monoxide in a garage",
-          "text": "It binds to haemoglobin at least 200 times as strongly as oxygen. Never leave a petrol car running in a garage, even with the door open. Gas can build up and can kill within minutes.",
+          "text": "Carbon monoxide binds to haemoglobin, which carries oxygen in the blood. Never leave a petrol car running in a garage, even with the door open. Gas can build up and can kill within minutes.",
           "facts": ["F46", "F47", "F48"]
         }
       ],
@@ -376,7 +376,7 @@
             "Petrol vapour and oxygen",
             "Nitrogen oxides and unburned fuel only"
           ],
-          "why": "Complete burning of petrol with oxygen mainly produces carbon dioxide and water.",
+          "why": "When petrol burns with oxygen, the main products are carbon dioxide and water.",
           "facts": ["F39"]
         },
         {
@@ -398,7 +398,7 @@
             "Unleaded petrol is the only fuel that makes carbon dioxide",
             "Lead cools the converter below its working heat"
           ],
-          "why": "Lead contaminates the catalysts and stops them treating the exhaust.",
+          "why": "Lead poisons the metal coating, so the converter can no longer treat the exhaust.",
           "facts": ["F45"]
         },
         {
@@ -407,7 +407,7 @@
           "wrong": [
             "Yes, because an open door clears the gas at once",
             "Yes, because carbon monoxide can be smelled first",
-            "Yes, if the catalytic converter is already warm"
+            "Yes, if the engine has already warmed up"
           ],
           "why": "Carbon monoxide can build up in a garage even with the door open, and it can kill.",
           "facts": ["F48"]
