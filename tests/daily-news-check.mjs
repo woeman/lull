@@ -523,6 +523,7 @@ await withRoot(async root => {
 check(checkLong({ ...base, paragraphs: [{ text: sourceText.split('. ')[0] + '.' }], words: 12 }, { sourceText }).some(e => e.includes('copied')), 'a long read that copies a source sentence fails');
 check(monthOnWrongEvent('Independent evaluators revealed in November that agents hid evidence.', 'The report comes weeks after the IPO in November valued the company.'), 'a summary that dates a report by another event\'s month fails');
 check(!monthOnWrongEvent('The commission released the returns in December.', 'The commission released the returns in December after the November election.'), 'a summary month that matches the source event passes');
+check(checkLong({ ...base, paragraphs: [{ text: 'The Canberra team spent three months embedded at the local evaluator checking the 12 homes.' }], words: 14 }, { sourceText: sourceText + ' Five researchers spent three months embedded at Anthropic.' }).some(e => e.includes('wrong place')), 'a long read that names the wrong host for an embedding fails');
 }
 
 check(!keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask who pays.', problem: 'Karl Marx is not mentioned in the source text.' }, ARTICLE), 'a fact check that only rejects a lens opinion is ignored');

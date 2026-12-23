@@ -419,6 +419,11 @@ export function copiedLongSentence(text, source) {
   const sourceSentences = new Set(sentences(source).map(s => s.toLowerCase()));
   return sentences(text).some(s => sourceSentences.has(s.toLowerCase()));
 }
+export function embedPlaceWrong(text, source) {
+  const host = String(source || '').match(/\bembedded at ([A-Z][A-Za-z]+)/);
+  if (!host) return false;
+  return String(text || '').split(/(?<=[.!?])\s+/).some(s => /\bembedded\b/i.test(s) && !new RegExp('\\b' + host[1] + '\\b').test(s));
+}
 export function longAddsOutlook(text, source) {
   return /\b(public trust|future campaign rules|what happens next)\b/i.test(text || '') && !/\b(public trust|future campaign rules|what happens next)\b/i.test(source || '');
 }
@@ -608,6 +613,7 @@ export function checkLong(long, opts = {}) {
   }
   if (sourceText && copiedLongSentence(text, sourceText)) errors.push('long read copied a sentence from the source');
   if (sourceText && longAddsOutlook(text, sourceText)) errors.push('long read adds an outlook the source does not report');
+  if (sourceText && embedPlaceWrong(text, sourceText)) errors.push('long read names the wrong place for an embedding');
   if (opts.sad && LONG_JOKE.test(text)) errors.push('long read jokes about a sad story');
   if (long.words != null && long.words !== words) errors.push('long read word count is wrong');
   return errors;
@@ -1165,7 +1171,8 @@ async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiK
       log.error(story.id + ' long read failed the fact check: ' + claims.map(c => c.problem || c.sentence).join('; '));
       const fixed = await gemini.generate([
         'Rewrite this long read so every sentence is supported by the sources. Remove or correct each failed claim. Use your own words. Do not copy a sentence. Australian spelling. No exclamation marks.',
-        'Keep 300 to 450 words if the sources can fill that. Do not add an outlook the sources do not report.',
+        'Stay at 450 words or fewer. Keep 300 to 450 words if the sources can fill that. Do not add an outlook the sources do not report.',
+        'If the source says researchers were embedded at a named organisation, name that organisation. Do not add commentary the sources do not report.',
         sad ? 'Keep the humour out. This is a sad story.' : 'Keep the dry humour.',
         'FAILED CLAIMS:',
         JSON.stringify(claims),
