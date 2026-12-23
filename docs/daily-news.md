@@ -25,9 +25,10 @@ The day is written in stages, and each finished stage is saved before the next G
 
 1. One call chooses the stories. One call writes the short part of every story still missing: title, summary, why, picture, source and link. Each story gets at most 6,000 characters of source text and at most 12 fitting pictures. If a draft fails a check, only the failed stories are rewritten. A fact check follows, and each claim names its topic. A claim blocks only that story, which then gets one rewrite and a second check. The day file is saved even if the long reads and lenses are still missing.
 2. The long read is written for each story, lead first, and the file is saved after each one.
-3. The eight lenses are written in one call per story, and the file is saved after each one. If that reply fails a check or the fact check, the same story is asked once more. A later run drops saved lenses that state a news detail the source does not report, then writes them again.
+3. The eight lenses are written four at a time, so two calls a story, and the file is saved after each story. Lens writing and the lens fact check use `GEMINI_IMAGE_KEY` when that paid key is present, and the free key when it is missing. Each position is 60 to 90 words. Each lens keeps a summary and adds `misses`. If a reply fails a check, only the failed lenses are rewritten. At most 30 paid lens calls a day, counted in `data/daily/lens-calls.json` before each call. When that limit is reached, the run saves what passed and stops.
+4. After the stories are saved, one picture is drawn for each story that is not sad, and, when the comic is switched on, one three-panel comic is drawn if a light story remains. If drawing fails, the page keeps the saved engraving.
 
-A story with no long read or no lenses is still valid. Home shows the short story and leaves out the full-story button and the lenses button until those parts exist.
+A story with no long read or no lenses is still valid. Home shows the short story and leaves out the full-story button. If a story has no lenses, Home shows nothing in their place.
 
 `complete` is true only when every saved story has its short part, its long read and all eight lenses. `missing` lists what is still absent, such as `tech.long` or `insurance.lenses`. A later run fills only the missing parts. It does not stop just because today's file exists, and it does not rewrite a finished part. If Google's free limit is reached, the run saves what passed and finishes without an error.
 
@@ -36,7 +37,7 @@ Each story has:
 - `id`: markets, politics, tech or insurance
 - `topic`, `title` (under 70 characters), `summary` (one sentence), `why` (one sentence, 25 words or fewer)
 - `spotlight`: `{lens, position, text, fits}`, once the lenses exist. `text` is 35 words or fewer. Two stories may share a lens.
-- `frameworks`: all eight lenses, once that stage has passed. A story may be saved before then.
+- `frameworks`: all eight lenses, once that stage has passed. Each lens has `summary`, `misses` and `positions`. A story may be saved before then. Old files with shorter positions and no `misses` still open.
 - `art`: `{file, alt, width, height}`. Alt describes the drawing only.
 - `source`, `link`, `lead`
 - `long`, when the longer read passes: `{paragraphs, sources, words}`
@@ -63,11 +64,37 @@ If the source says an approval happened last week, the summary must say last wee
 
 ## Pictures
 
-Use only the Cedent drawings in `data/daily/art/`, listed in `data/daily/art/index.json`. Each entry has file, width, height, alt, topics, themes and mood (calm, tense or bright). A joke drawing is marked so a sad story cannot use it. Each topic has at least 12 pictures. Files are WebP, at most 900 pixels wide and under 120 KB.
+Each story is first given a Cedent drawing from `data/daily/art/`, listed in `data/daily/art/index.json`. Each entry has file, width, height, alt, topics, themes and mood (calm, tense or bright). A joke drawing is marked so a sad story cannot use it. Each topic has at least 12 pictures. Files are WebP, at most 900 pixels wide and under 120 KB.
 
 Gemini picks a picture by themes and mood. The code checks that the file exists. No picture repeats within one day, or within ten days while another fit remains. If nothing fits, use a calm general picture for that topic. Deaths, injuries or lost homes: calm pictures only.
 
-To add a picture, copy a Cedent engraving into `data/daily/art/` as WebP, look at it, and add a row to the index. Leave out any drawing that shows words, a brand, a price or a real person. Never make a new picture, and never take one from a news site.
+To add a picture, copy a Cedent engraving into `data/daily/art/` as WebP, look at it, and add a row to the index. Leave out any drawing that shows words, a brand, a price or a real person. Never take a picture from a news site.
+
+After the stories are saved, a last stage may draw a new picture for each story that is not sad. The writing key stays `GEMINI_API_KEY`. Pictures and picture checks use `GEMINI_IMAGE_KEY`. Checks use the Flash-Lite model. If a check call fails, it is tried again up to twice on the same picture. A picture is redrawn only when a check says something is wrong. If no check ever answers, that picture is not published and drawing stops for this run. If the picture key is missing, the stage is skipped and the page keeps the saved engravings. The image model is `gemini-3.1-flash-image` at 1K. A pictures-only run uses the newest saved day that has stories if today's file is not there, and saves the pictures under that day's date.
+
+Send two Cedent engravings with every story picture as style references. The new picture is one strong idea in big shapes, wide, saved as `data/daily/art/YYYY-MM-DD-<topic>.webp` at 900 by 507 and under 150 KB. Then that story's `art` and `alt` are updated. Sad stories keep a calm saved engraving.
+
+Never more than 10 pictures a day, counting redraws, retries and both morning runs. The count is saved in `data/daily/pictures.json` before each image-model call. A 429 or 503 is not charged, so that count is given back. The 8:17 run draws only what is missing.
+
+No picture may contain lettering, numbers, logos, flags of parties, or the likeness of a real person. The picture key looks at each finished picture with Flash-Lite. If it shows lettering, a real likeness, extra limbs or the wrong character, it is redrawn once. If it still fails, the story keeps its saved engraving.
+
+Drawn files older than 60 days are deleted, and those old stories are pointed back to a saved engraving.
+
+Home credits the pictures as drawn by AI. The comic is saved in the day file and is not shown in Lull.
+
+## Comic
+
+The comic is switched off for now. No scripts are written and no panels are drawn, and stories still get their drawings. To turn it on, open `tools/daily-pictures.mjs` and change `export const COMIC_ON = false;` to `true`. The test named "the daily comic is switched off" in `tests/daily-news-check.mjs` then needs the same change. The rest of this section describes the comic when it is on.
+
+The character sheet is `data/daily/comic-reference/characters.webp`. It is sent with every panel, and panel 1 is sent with panels 2 and 3. The comic checker gets the same pictures, and the prompt says which picture is which.
+
+The style is ink and wash on cream paper, with natural proportions, real faces and muted colours. The characters are the Gaffer (flat cap, moustache, waxed jacket), the young woman in the mustard jumper, and the greyhound.
+
+The writing key first writes a three-panel script, one short line each, 14 words at most, about the lightest story of the day. The joke comes from the news, with a turn in panel 3. Joke about systems, jargon and money, never about victims, a real person, someone's looks or any group, and take no side in politics. If every story is sad, there is no comic.
+
+One strict check asks whether the script is true to the story, kind and funny. If it fails, rewrite once. If it still fails, there is no comic.
+
+Panels are saved as `data/daily/art/YYYY-MM-DD-comic-1.webp` to `-3.webp`, 1080 by 930, with the top quarter left empty for words. The day file keeps `"comic": {"title", "story", "panels": [{"file", "alt", "who", "says"}]}`. The words are never drawn in the picture. If a panel fails its picture check after one redraw, the comic is left out.
 
 ## Numbers
 
@@ -96,4 +123,6 @@ To add a feed, open it, open one article without a login, then add the name, URL
 
 ## Limits
 
-At most 40 Gemini calls a run. The job may take 45 minutes. The models are `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. A per-minute limit waits for the delay Google gives, up to 65 seconds, and tries the same model again at most three times. A per-day limit marks that model used up and moves to the next model. The run stops only when every model is used up for the day, then saves what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time.
+At most 40 Gemini calls a run for the stories. The job may take 45 minutes. The models are `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. A per-minute limit waits for the delay Google gives, up to 65 seconds, and tries the same model again at most three times. A per-day limit marks that model used up and moves to the next model. The run stops only when every model is used up for the day, then saves what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time.
+
+The picture stage has its own limit of 10 pictures a day. A manual run may tick **pictures only**, which leaves the stories alone. That run is for `grok/daily-pictures` and never saves to `main`. Start the job with `node tools/run-daily-news.mjs`.
