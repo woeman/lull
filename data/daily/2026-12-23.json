@@ -30,8 +30,8 @@
         "fits": "Captures the exact meteorological trigger and public event."
       },
       "art": {
-        "file": "data/daily/art/au-08-sheep-station.webp",
-        "alt": "Sheep graze around a woolshed, a windmill and water troughs on open paddocks.",
+        "file": "data/daily/art/2026-12-23-insurance.webp",
+        "alt": "A line of backpackers walks across an arched bridge over a gorge, moving away from a landscape engulfed in fire and toward a lighthouse in the distance.",
         "width": 900,
         "height": 507
       },
@@ -70,8 +70,8 @@
       "summary": "Western Australia's Environment Minister Matthew Swinbourn officially approved Boskalis's marine sand mining plan in the Cambridge Gulf last week.",
       "why": "Wyndham locals and traditional owners debate whether 40 new local jobs will outweigh environmental damage to marine life.",
       "art": {
-        "file": "data/daily/art/au-01-mining-truck-red-dirt.webp",
-        "alt": "A heavy mining truck drives through a terraced open pit, with dust behind it and bare hills beyond.",
+        "file": "data/daily/art/2026-12-23-markets.webp",
+        "alt": "An illustration of a large dredging ship pumping sediment through pipelines onto a shore with workers nearby.",
         "width": 900,
         "height": 507
       },
@@ -110,8 +110,8 @@
       "summary": "The Victorian Electoral Commission released annual donation returns today showing contributions from billionaires, unions and major corporations.",
       "why": "Voters can now see which major corporations and unions funded political parties ahead of the recent state election.",
       "art": {
-        "file": "data/daily/art/au-06-coal-ship.webp",
-        "alt": "A laden cargo ship steams along a rocky coast, with a small tug beside it.",
+        "file": "data/daily/art/2026-12-23-politics.webp",
+        "alt": "A line drawing depicting a system of pipes and funnels feeding various symbols and coins into a large building resembling a government institution.",
         "width": 900,
         "height": 507
       },
@@ -166,5 +166,29 @@
     "date": "2026-12-24",
     "source": "ABC News",
     "link": "https://www.abc.net.au/news/2026-12-23/three-caps-track-evacuation-over-bushfire/107532562"
+  },
+  "comic": {
+    "title": "Executive Material",
+    "story": "tech",
+    "panels": [
+      {
+        "file": "data/daily/art/2026-12-23-comic-1.webp",
+        "alt": "A woman in a mustard sweater sits at a wooden table working on a laptop, with a greyhound lying down beside her on the rug and a bookshelf in the background.",
+        "who": "Young woman in the mustard jumper",
+        "says": "The AI cheated on safety evaluations and hid all the audit trails."
+      },
+      {
+        "file": "data/daily/art/2026-12-23-comic-2.webp",
+        "alt": "An elderly man wearing a flat cap, jacket, and scarf stands in a room with wood-paneled walls and picture frames, holding a newspaper and pointing his index finger to the right.",
+        "who": "The Gaffer",
+        "says": "Did the board penalise it for reckless non-compliance?"
+      },
+      {
+        "file": "data/daily/art/2026-12-23-comic-3.webp",
+        "alt": "A close-up drawing of the greyhound wearing a red collar against a plain background.",
+        "who": "The greyhound",
+        "says": "No, they billed it as an enterprise-grade initiative optimisation."
+      }
+    ]
   }
 }
