@@ -2,9 +2,15 @@
   "days": [
     {
       "dateISO": "2026-12-23",
-      "title": "Queensland beats Northern Territory in mango harvest",
-      "topic": "Fruit production",
-      "source": "ABC News Australia"
+      "title": "Bushwalkers evacuated from Tasmania's Three Capes Track",
+      "topic": "insurance",
+      "source": "ABC News Australia",
+      "topics": [
+        "insurance",
+        "markets",
+        "politics",
+        "tech"
+      ]
     }
   ]
 }
