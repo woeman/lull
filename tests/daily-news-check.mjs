@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, createGemini, quickReadWords,
+  FRAMEWORKS, MAX_CALLS, australianise, checkDay, checkLong, checkStory, createGemini, keepFactClaim, quickReadWords,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -452,6 +452,9 @@ await withRoot(async root => {
   check(checkLong({ ...base, paragraphs: [{ text: 'What a joke the Canberra flood was for the 12 homes.' }], words: 12 }, { sourceText, sad: true }).some(e => e.includes('jokes')), 'a long read with a joke on a sad story fails');
   check(checkLong({ ...base, sources: [] }, { sourceText }).some(e => e.includes('needs sources')), 'a long read with no sources fails');
 }
+
+check(!keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask who pays.', problem: 'Karl Marx is not mentioned in the source text.' }, ARTICLE), 'a fact check that only rejects a lens opinion is ignored');
+check(keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask about 999 homes.', problem: '999 is not in the source.' }, ARTICLE), 'a lens paragraph with a figure the source does not contain still fails');
 
 await withRoot(async root => {
   const script = [pickReply()];
