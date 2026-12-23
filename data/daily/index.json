@@ -1,3 +1,13 @@
 {
-  "days": []
+  "days": [
+    {
+      "dateISO": "2026-12-23",
+      "title": "Bushwalkers evacuated from Tasmania's Three Capes Track",
+      "topic": "insurance",
+      "source": "ABC News Australia",
+      "topics": [
+        "insurance"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,361 @@
+{
+  "dateISO": "2026-12-23",
+  "date": "Wednesday 23 December 2026",
+  "title": "Bushwalkers evacuated from Tasmania's Three Capes Track",
+  "summary": "Authorities evacuated 170 bushwalkers and staff from the Three Capes Track due to a bushfire on Tuesday.",
+  "reason": "Emergency services and tourism operators responded to protect hikers as dry lightning sparked fires across Tasmania.",
+  "takeaway": "Emergency services and tourism operators responded to protect hikers as dry lightning sparked fires across Tasmania.",
+  "source": "ABC News Australia",
+  "link": "https://www.abc.net.au/news/2026-12-23/three-caps-track-evacuation-over-bushfire/107532562",
+  "topic": "insurance",
+  "complete": false,
+  "missing": [
+    "markets",
+    "politics",
+    "tech"
+  ],
+  "stories": [
+    {
+      "id": "insurance",
+      "topic": "insurance",
+      "title": "Bushwalkers evacuated from Tasmania's Three Capes Track",
+      "summary": "Authorities evacuated 170 bushwalkers and staff from the Three Capes Track due to a bushfire on Tuesday.",
+      "why": "Emergency services and tourism operators responded to protect hikers as dry lightning sparked fires across Tasmania.",
+      "spotlight": {
+        "lens": "signal",
+        "position": "Event",
+        "text": "About 1,000 dry lightning strikes sparked Tasmanian bushfires on Tuesday, forcing the public evacuation of 170 walkers from the Three Capes Track.",
+        "fits": "Captures the exact meteorological trigger and public event."
+      },
+      "frameworks": {
+        "spectrum": {
+          "summary": "This lens examines how public safety resources and land stewardship are managed during Tasmanian bushfire emergencies.",
+          "positions": {
+            "Far left": [
+              "Private commercial operators and public agencies like DPFEM ultimately control the rescue equipment, boats, and helicopters deployed during the evacuation of the Three Capes Track. Critics might argue that natural wilderness resources and emergency responses should be completely decommodified and democratically managed to protect all citizens equally without private charter influence."
+            ],
+            "Centre-left": [
+              "Taxpayers and public agencies bear the financial and logistical costs of orchestrating emergency evacuations for stranded bushwalkers. Public policy could share these costs differently by introducing mandatory safety levies on commercial tourism operators or ensuring that high-risk recreational ventures contribute directly to regional fire mitigation funds."
+            ],
+            "Centre": [
+              "Pragmatic evidence suggests that a balanced compromise between commercial tourism and environmental safety can be achieved through coordinated emergency services. When dry lightning strikes ignite remote Tasmanian forests, swift rescue operations supported by both public authorities and private skippers effectively safeguard human lives while respecting nature."
+            ],
+            "Centre-right": [
+              "Commercial tourism enterprises like Pennicott Wilderness Journeys rely heavily on stable institutional frameworks and clear liability rules during crises. Unpredictable bushfires and sudden evacuations test enterprise resilience, highlighting how essential robust emergency infrastructure is for maintaining tourist confidence and protecting regional economic incentives in Tasmania."
+            ],
+            "Far right": [
+              "An argument framed around national sovereignty might emphasise domestic emergency preparedness, self-reliance, and the protection of iconic national landscapes from natural threats. Protecting Tasmanian wilderness areas from destructive dry lightning fires reinforces the state's paramount duty to secure its borders, infrastructure, and citizens against external environmental perils."
+            ]
+          }
+        },
+        "prism": {
+          "summary": "This lens analyses how specialised rescue services, information flows, and economic incentives coordinate during a crisis.",
+          "positions": {
+            "Smith": [
+              "Specialisation and market competition shape how commercial tourism operators and emergency services efficiently coordinate complex helicopter and boat rescues. Skipper Tim Cunningham and aviation crews demonstrate how division of labour allows skilled professionals to rapidly deploy resources when unexpected bushfires threaten the popular Three Capes Track."
+            ],
+            "Marx": [
+              "Private tourism operators extract surplus value from the Tasmanian wilderness by marketing the Three Capes Track to paying walkers. When a bushfire strikes, the state steps in to rescue the vulnerable proletariat and tourists, absorbing the crisis costs while capital owners preserve their underlying commercial interests."
+            ],
+            "Keynes": [
+              "Uncertainty surrounding severe weather conditions and unpredictable winds can temporarily depress consumer spending on tourism and leisure activities. When sudden bushfire threats disrupt itineraries on the Three Capes Track, prospective travellers may hesitate, prompting a temporary drop in regional demand for multi-day walking adventures."
+            ],
+            "Hayek": [
+              "Remote wilderness areas naturally suffer from a severe lack of mobile phone coverage, obscuring vital local information from stranded hikers. Prices and institutional warnings conveyed by park rangers become critical substitutes for decentralised data, helping walkers navigate evacuation huts safely amidst chaotic bushfire conditions."
+            ],
+            "Friedman": [
+              "Sudden environmental crises and emergency evacuations can sharply alter consumer expectations regarding the safety and viability of remote tourism. When bushfires disrupt trips like the Three Capes Track, anticipated future travel patterns shift, influencing how adventurers assess climate risks in regional Tasmanian economies."
+            ],
+            "North": [
+              "Formal rules and informal institutions, such as TFS emergency protocols and park ranger communication channels, strictly govern evacuation decisions. The absence of mobile phone coverage in remote Tasmanian regions forces reliance on established hierarchical structures to coordinate safe outcomes for stranded bushwalkers."
+            ],
+            "Buchanan": [
+              "Public officials and organised interests navigate complex incentives during natural disasters, balancing public safety mandates against economic tourism pressures. Acting fire commissioner Matt Lowe must strategically triage dry lightning strikes, weighing political accountability and resource allocation to prevent future catastrophic bushfires across Tasmania."
+            ]
+          },
+          "focus": "Smith",
+          "takeaway": "Emergency services and tourism operators responded to protect hikers as dry lightning sparked fires across Tasmania."
+        },
+        "ethos": {
+          "summary": "This lens evaluates the moral duties, distributive consequences, and virtues required when managing bushfire evacuations.",
+          "positions": {
+            "Duties": [
+              "Emergency services and park rangers hold an absolute moral obligation to protect human life, deploying helicopters and boats to evacuate 172 bushwalkers from the Three Capes Track regardless of the immense logistical cost, adverse weather, or operational danger involved in the rescue mission."
+            ],
+            "Consequences": [
+              "Evacuating 170 bushwalkers and staff prevents severe physical harm and loss of life, though it imposes emotional stress on nervous flyers like Katie Cain's mother and financial disruption on stranded tourists whose holiday itineraries were abruptly terminated near Port Arthur."
+            ],
+            "Virtues": [
+              "Good judgement requires decision-makers like acting commissioner Matt Lowe and skippers such as Tim Cunningham to exhibit calm courage, prudence, and empathetic leadership when navigating unpredictable weather, fierce winds, and the daunting threat of underground burning Tasmanian bushfires."
+            ]
+          },
+          "weights": {
+            "Duties": 0.4,
+            "Consequences": 0.4,
+            "Virtues": 0.2
+          }
+        },
+        "signal": {
+          "summary": "This lens tracks the initial weather triggers, communication channels, and vulnerable populations affected by the Tasmanian bushfires.",
+          "positions": {
+            "Event": [
+              "The crisis began when approximately 1,000 dry lightning strikes hit dry Tasmanian forests on Tuesday, culminating in a bushfire near Cape Pillar that forced emergency services to publicly announce the evacuation of the Three Capes Track."
+            ],
+            "Transmission": [
+              "Information and physical rescue travelled through emergency radio networks, park ranger directives, and hired transport contracts, utilizing Pennicott Wilderness Journeys boats and DPFEM helicopters to ferry stranded walkers from Munro Hut and Surveyors Cove to safety."
+            ],
+            "Exposure": [
+              "Household budgets of holidaymakers like Emily Ferrier and Sean Anderson absorbed the shock of abruptly cut-short itineraries, while public sector balance sheets absorbed the heavy operational costs of deploying extensive aerial and maritime firefighting resources."
+            ]
+          }
+        },
+        "macro": {
+          "summary": "This lens examines how sudden natural disasters impact regional economic demand, supply capacity, and policy responses.",
+          "positions": {
+            "Demand": [
+              "Regional tourism consumption and leisure investment drop immediately when popular attractions like the Three Capes Track close unexpectedly due to severe bushfires, forcing holidaymakers to cancel accommodation and alter travel plans across the Tasman Peninsula region."
+            ],
+            "Supply": [
+              "Dry lightning strikes and active bushfires temporarily destroy productive capacity in Tasmania's tourism sector, while increasing the future cost of insurance, trail maintenance, and comprehensive wildfire prevention measures across vulnerable remote forest ecosystems."
+            ],
+            "Policy response": [
+              "Policymakers and fire authorities can enhance early warning systems and increase aerial firefighting funding, though operational delays persist when severe weather grounds helicopters and prevents immediate suppression of underground burning root systems."
+            ]
+          }
+        },
+        "geopol": {
+          "summary": "This lens analyses the control, competing interests, and institutional constraints governing regional emergency management.",
+          "positions": {
+            "Actors": [
+              "Tasmania Fire Service authorities, emergency commissioners like Matt Lowe, commercial tourism operators, and park rangers control the critical decisions, rescue vessels, and remote territory involved in managing the Three Capes Track bushfire crisis."
+            ],
+            "Interests": [
+              "Emergency authorities prefer swift, orderly evacuations to zero casualties, while commercial operators desire rapid containment to resume profitable tourism walks, and stranded bushwalkers prioritise personal safety and the preservation of their planned holidays."
+            ],
+            "Constraints": [
+              "Severe weather conditions, unpredictable winds, rugged terrain, and a complete lack of mobile phone coverage severely limit the tactical choices available to rescue teams operating in remote Tasmanian national parks."
+            ]
+          }
+        },
+        "game": {
+          "summary": "This lens models the strategic interactions between emergency authorities and tourists during a bushfire evacuation.",
+          "positions": {
+            "Both cooperate": [
+              "When bushwalkers heed park ranger warnings and cooperate fully with rescue teams, both parties achieve a seamless evacuation, ensuring zero casualties and validating the effectiveness of Tasmania's emergency management protocols during severe weather."
+            ],
+            "A acts alone": [
+              "If emergency authorities act unilaterally to evacuate the Three Capes Track without waiting for tourists to panic, they secure public safety efficiently, though individual walkers may experience frustration over abruptly terminated holidays."
+            ],
+            "B acts alone": [
+              "If stranded bushwalkers attempt self-evacuation without waiting for authorized boats or helicopters, they risk becoming lost in hazardous terrain, complicating rescue efforts and undermining the coordinated safety plans established by park rangers."
+            ],
+            "Both defect": [
+              "If authorities fail to coordinate rescues and walkers ignore safety directives, both sides face catastrophic outcomes, resulting in trapped tourists, severe injuries, immense loss of life, and catastrophic reputational damage to Tasmania's remote tourism industry."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "This lens explores the psychological biases influencing how tourists and officials perceive bushfire risks.",
+          "positions": {
+            "Anchoring": [
+              "Walkers finishing day three of the Three Capes Track might anchor their safety expectations on the glorious weather they experienced initially, making the sudden 40-degree heat and helicopter evacuation an extreme psychological shock."
+            ],
+            "Loss aversion": [
+              "Walkers felt intense disappointment about losing the final days of their hike, reacting strongly to the perceived loss of their holiday experience despite the overriding necessity of escaping the dangerous bushfire."
+            ],
+            "Herding": [
+              "Sheltering in huts with about 50 other people encouraged herding behaviour, where anxious walkers relied entirely on park ranger instructions and followed group consensus rather than evaluating independent fire data."
+            ],
+            "Availability": [
+              "A vivid recent memory of towering smoke plumes and dry lightning striking Tasman Island heavily influenced how quickly nervous flyers accepted emergency helicopter rides out of Surveyors Cove."
+            ]
+          }
+        }
+      },
+      "art": {
+        "file": "data/daily/art/au-08-sheep-station.webp",
+        "alt": "Sheep graze around a woolshed, a windmill and water troughs on open paddocks.",
+        "width": 900,
+        "height": 507
+      },
+      "source": "ABC News Australia",
+      "link": "https://www.abc.net.au/news/2026-12-23/three-caps-track-evacuation-over-bushfire/107532562",
+      "lead": true,
+      "rank": 9,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "A Change in the Itinerary",
+            "text": "A helicopter flight is rarely part of a standard bushwalking itinerary, particularly for a nervous flyer, but a nearby bushfire quickly rearranges priorities. With temperatures approaching 40 degrees Celsius on Tuesday, frequent dry lightning strikes hit parched forest across the Tasman Peninsula. Pennicott Wilderness Journeys skipper Tim Cunningham was navigating local waters when he spotted smoke rising behind him. Having watched numerous strikes, including one hitting Tasman Island, he considered a blaze inevitable in such hot and dry conditions. Near Cape Pillar, unpredictable winds soon fanned the flames, prompting authorities to evacuate 172 bushwalkers and staff from Tasmania's popular Three Capes Track as a precaution."
+          },
+          {
+            "heading": "Huts, Boats and Choppers",
+            "text": "The operation developed into what Mr Cunningham described as a well-oiled machine, despite the disappointment felt by those abandoning their hike. Helicopters airlifted the majority on Tuesday evening, while Mr Cunningham was called in to collect about 50 walkers from a rocky shoreline at Surveyors Cove. A remaining 66 people were walked out on Wednesday afternoon due to challenging weather conditions. For Emily Ferrier and Sean Anderson, the flight followed an exhausting third day on the track. Blustery evening conditions meant it was unclear when an evacuation could proceed, though rangers reassured them that huts were the safest place in the national park. As Ms Ferrier noted, having completed day three, they had apparently already seen the best of it."
+          },
+          {
+            "heading": "Waiting for Conditions to Ease",
+            "text": "For Katie Cain, waiting in a hut with about 50 others without mobile phone coverage meant relying on park rangers for guidance. Boarding a helicopter with her mother, who was a nervous flyer, proved scary initially but offered a view of the landscape not usually seen from the top. Difficult weather on Wednesday kept aerial units from attacking the fire, which burnt about 21 hectares. About 1,000 dry lightning strikes hit the state on Tuesday, mostly across the south-east. TFS acting fire and emergency services commissioner Matt Lowe noted teams would triage the strikes before wind and heat rose early next week. Due to local vegetation, fires can burn underground for extended periods, raising concerns strikes could pop out later. Conditions were expected to ease on Thursday, allowing crews to assess and contain the fire."
+          }
+        ],
+        "sources": [
+          {
+            "name": "ABC News Australia",
+            "link": "https://www.abc.net.au/news/2026-12-23/three-caps-track-evacuation-over-bushfire/107532562"
+          }
+        ],
+        "words": 374
+      }
+    }
+  ],
+  "frameworks": {
+    "spectrum": {
+      "summary": "This lens examines how public safety resources and land stewardship are managed during Tasmanian bushfire emergencies.",
+      "positions": {
+        "Far left": [
+          "Private commercial operators and public agencies like DPFEM ultimately control the rescue equipment, boats, and helicopters deployed during the evacuation of the Three Capes Track. Critics might argue that natural wilderness resources and emergency responses should be completely decommodified and democratically managed to protect all citizens equally without private charter influence."
+        ],
+        "Centre-left": [
+          "Taxpayers and public agencies bear the financial and logistical costs of orchestrating emergency evacuations for stranded bushwalkers. Public policy could share these costs differently by introducing mandatory safety levies on commercial tourism operators or ensuring that high-risk recreational ventures contribute directly to regional fire mitigation funds."
+        ],
+        "Centre": [
+          "Pragmatic evidence suggests that a balanced compromise between commercial tourism and environmental safety can be achieved through coordinated emergency services. When dry lightning strikes ignite remote Tasmanian forests, swift rescue operations supported by both public authorities and private skippers effectively safeguard human lives while respecting nature."
+        ],
+        "Centre-right": [
+          "Commercial tourism enterprises like Pennicott Wilderness Journeys rely heavily on stable institutional frameworks and clear liability rules during crises. Unpredictable bushfires and sudden evacuations test enterprise resilience, highlighting how essential robust emergency infrastructure is for maintaining tourist confidence and protecting regional economic incentives in Tasmania."
+        ],
+        "Far right": [
+          "An argument framed around national sovereignty might emphasise domestic emergency preparedness, self-reliance, and the protection of iconic national landscapes from natural threats. Protecting Tasmanian wilderness areas from destructive dry lightning fires reinforces the state's paramount duty to secure its borders, infrastructure, and citizens against external environmental perils."
+        ]
+      }
+    },
+    "prism": {
+      "summary": "This lens analyses how specialised rescue services, information flows, and economic incentives coordinate during a crisis.",
+      "positions": {
+        "Smith": [
+          "Specialisation and market competition shape how commercial tourism operators and emergency services efficiently coordinate complex helicopter and boat rescues. Skipper Tim Cunningham and aviation crews demonstrate how division of labour allows skilled professionals to rapidly deploy resources when unexpected bushfires threaten the popular Three Capes Track."
+        ],
+        "Marx": [
+          "Private tourism operators extract surplus value from the Tasmanian wilderness by marketing the Three Capes Track to paying walkers. When a bushfire strikes, the state steps in to rescue the vulnerable proletariat and tourists, absorbing the crisis costs while capital owners preserve their underlying commercial interests."
+        ],
+        "Keynes": [
+          "Uncertainty surrounding severe weather conditions and unpredictable winds can temporarily depress consumer spending on tourism and leisure activities. When sudden bushfire threats disrupt itineraries on the Three Capes Track, prospective travellers may hesitate, prompting a temporary drop in regional demand for multi-day walking adventures."
+        ],
+        "Hayek": [
+          "Remote wilderness areas naturally suffer from a severe lack of mobile phone coverage, obscuring vital local information from stranded hikers. Prices and institutional warnings conveyed by park rangers become critical substitutes for decentralised data, helping walkers navigate evacuation huts safely amidst chaotic bushfire conditions."
+        ],
+        "Friedman": [
+          "Sudden environmental crises and emergency evacuations can sharply alter consumer expectations regarding the safety and viability of remote tourism. When bushfires disrupt trips like the Three Capes Track, anticipated future travel patterns shift, influencing how adventurers assess climate risks in regional Tasmanian economies."
+        ],
+        "North": [
+          "Formal rules and informal institutions, such as TFS emergency protocols and park ranger communication channels, strictly govern evacuation decisions. The absence of mobile phone coverage in remote Tasmanian regions forces reliance on established hierarchical structures to coordinate safe outcomes for stranded bushwalkers."
+        ],
+        "Buchanan": [
+          "Public officials and organised interests navigate complex incentives during natural disasters, balancing public safety mandates against economic tourism pressures. Acting fire commissioner Matt Lowe must strategically triage dry lightning strikes, weighing political accountability and resource allocation to prevent future catastrophic bushfires across Tasmania."
+        ]
+      },
+      "focus": "Smith",
+      "takeaway": "Emergency services and tourism operators responded to protect hikers as dry lightning sparked fires across Tasmania."
+    },
+    "ethos": {
+      "summary": "This lens evaluates the moral duties, distributive consequences, and virtues required when managing bushfire evacuations.",
+      "positions": {
+        "Duties": [
+          "Emergency services and park rangers hold an absolute moral obligation to protect human life, deploying helicopters and boats to evacuate 172 bushwalkers from the Three Capes Track regardless of the immense logistical cost, adverse weather, or operational danger involved in the rescue mission."
+        ],
+        "Consequences": [
+          "Evacuating 170 bushwalkers and staff prevents severe physical harm and loss of life, though it imposes emotional stress on nervous flyers like Katie Cain's mother and financial disruption on stranded tourists whose holiday itineraries were abruptly terminated near Port Arthur."
+        ],
+        "Virtues": [
+          "Good judgement requires decision-makers like acting commissioner Matt Lowe and skippers such as Tim Cunningham to exhibit calm courage, prudence, and empathetic leadership when navigating unpredictable weather, fierce winds, and the daunting threat of underground burning Tasmanian bushfires."
+        ]
+      },
+      "weights": {
+        "Duties": 0.4,
+        "Consequences": 0.4,
+        "Virtues": 0.2
+      }
+    },
+    "signal": {
+      "summary": "This lens tracks the initial weather triggers, communication channels, and vulnerable populations affected by the Tasmanian bushfires.",
+      "positions": {
+        "Event": [
+          "The crisis began when approximately 1,000 dry lightning strikes hit dry Tasmanian forests on Tuesday, culminating in a bushfire near Cape Pillar that forced emergency services to publicly announce the evacuation of the Three Capes Track."
+        ],
+        "Transmission": [
+          "Information and physical rescue travelled through emergency radio networks, park ranger directives, and hired transport contracts, utilizing Pennicott Wilderness Journeys boats and DPFEM helicopters to ferry stranded walkers from Munro Hut and Surveyors Cove to safety."
+        ],
+        "Exposure": [
+          "Household budgets of holidaymakers like Emily Ferrier and Sean Anderson absorbed the shock of abruptly cut-short itineraries, while public sector balance sheets absorbed the heavy operational costs of deploying extensive aerial and maritime firefighting resources."
+        ]
+      }
+    },
+    "macro": {
+      "summary": "This lens examines how sudden natural disasters impact regional economic demand, supply capacity, and policy responses.",
+      "positions": {
+        "Demand": [
+          "Regional tourism consumption and leisure investment drop immediately when popular attractions like the Three Capes Track close unexpectedly due to severe bushfires, forcing holidaymakers to cancel accommodation and alter travel plans across the Tasman Peninsula region."
+        ],
+        "Supply": [
+          "Dry lightning strikes and active bushfires temporarily destroy productive capacity in Tasmania's tourism sector, while increasing the future cost of insurance, trail maintenance, and comprehensive wildfire prevention measures across vulnerable remote forest ecosystems."
+        ],
+        "Policy response": [
+          "Policymakers and fire authorities can enhance early warning systems and increase aerial firefighting funding, though operational delays persist when severe weather grounds helicopters and prevents immediate suppression of underground burning root systems."
+        ]
+      }
+    },
+    "geopol": {
+      "summary": "This lens analyses the control, competing interests, and institutional constraints governing regional emergency management.",
+      "positions": {
+        "Actors": [
+          "Tasmania Fire Service authorities, emergency commissioners like Matt Lowe, commercial tourism operators, and park rangers control the critical decisions, rescue vessels, and remote territory involved in managing the Three Capes Track bushfire crisis."
+        ],
+        "Interests": [
+          "Emergency authorities prefer swift, orderly evacuations to zero casualties, while commercial operators desire rapid containment to resume profitable tourism walks, and stranded bushwalkers prioritise personal safety and the preservation of their planned holidays."
+        ],
+        "Constraints": [
+          "Severe weather conditions, unpredictable winds, rugged terrain, and a complete lack of mobile phone coverage severely limit the tactical choices available to rescue teams operating in remote Tasmanian national parks."
+        ]
+      }
+    },
+    "game": {
+      "summary": "This lens models the strategic interactions between emergency authorities and tourists during a bushfire evacuation.",
+      "positions": {
+        "Both cooperate": [
+          "When bushwalkers heed park ranger warnings and cooperate fully with rescue teams, both parties achieve a seamless evacuation, ensuring zero casualties and validating the effectiveness of Tasmania's emergency management protocols during severe weather."
+        ],
+        "A acts alone": [
+          "If emergency authorities act unilaterally to evacuate the Three Capes Track without waiting for tourists to panic, they secure public safety efficiently, though individual walkers may experience frustration over abruptly terminated holidays."
+        ],
+        "B acts alone": [
+          "If stranded bushwalkers attempt self-evacuation without waiting for authorized boats or helicopters, they risk becoming lost in hazardous terrain, complicating rescue efforts and undermining the coordinated safety plans established by park rangers."
+        ],
+        "Both defect": [
+          "If authorities fail to coordinate rescues and walkers ignore safety directives, both sides face catastrophic outcomes, resulting in trapped tourists, severe injuries, immense loss of life, and catastrophic reputational damage to Tasmania's remote tourism industry."
+        ]
+      }
+    },
+    "behav": {
+      "summary": "This lens explores the psychological biases influencing how tourists and officials perceive bushfire risks.",
+      "positions": {
+        "Anchoring": [
+          "Walkers finishing day three of the Three Capes Track might anchor their safety expectations on the glorious weather they experienced initially, making the sudden 40-degree heat and helicopter evacuation an extreme psychological shock."
+        ],
+        "Loss aversion": [
+          "Walkers felt intense disappointment about losing the final days of their hike, reacting strongly to the perceived loss of their holiday experience despite the overriding necessity of escaping the dangerous bushfire."
+        ],
+        "Herding": [
+          "Sheltering in huts with about 50 other people encouraged herding behaviour, where anxious walkers relied entirely on park ranger instructions and followed group consensus rather than evaluating independent fire data."
+        ],
+        "Availability": [
+          "A vivid recent memory of towering smoke plumes and dry lightning striking Tasman Island heavily influenced how quickly nervous flyers accepted emergency helicopter rides out of Surveyors Cove."
+        ]
+      }
+    }
+  },
+  "watch": {
+    "text": "Weather conditions are expected to ease on Thursday, 2026-12-24, allowing fire crews to assess and contain the bushfire near Tasmania's Three Capes Track.",
+    "date": "2026-12-24",
+    "source": "ABC News",
+    "link": "https://www.abc.net.au/news/2026-12-23/bushwalkers-evacuated-from-tasmanias-three-capes-track/104758522"
+  }
+}
