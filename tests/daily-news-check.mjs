@@ -3,7 +3,7 @@
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { FRAMEWORKS, MAX_CALLS, checkStory, createGemini, readArticle, runDailyNews, sydneyDate, wordCount } from '../tools/daily-news.mjs';
+import { FRAMEWORKS, MAX_CALLS, australianise, checkStory, createGemini, readArticle, runDailyNews, sydneyDate, wordCount } from '../tools/daily-news.mjs';
 
 const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
@@ -78,14 +78,17 @@ function goodReading(extra = {}) {
 
 function mockGemini(script) {
   let i = 0;
+  const prompts = [];
   return {
-    generate: async () => {
+    generate: async prompt => {
+      prompts.push(String(prompt || ''));
       const step = script[Math.min(i, script.length - 1)];
       i++;
       if (step instanceof Error) throw step;
       return typeof step === 'function' ? step() : step;
     },
-    calls: () => i
+    calls: () => i,
+    prompts: () => prompts
   };
 }
 
@@ -117,7 +120,7 @@ const pick = { link: LINK, topic: 'housing' };
 const quiet = { log() {}, error() {} };
 
 check(wordCount(ARTICLE) >= 120, 'the made-up article is long enough to count as source text');
-check(MAX_CALLS === 8, 'the daily Gemini call cap is 8');
+check(MAX_CALLS === 10, 'the daily Gemini call cap is 10');
 
 {
   const item = sourceItem();
@@ -126,7 +129,8 @@ check(MAX_CALLS === 8, 'the daily Gemini call cap is 8');
   check(checkStory({ ...goodReading(), source: item.source, link: item.link }, { ...item, text: FEED_TEXT }).some(e => e.includes('120 words')), 'source text shorter than 120 words fails');
   check(checkStory({ ...goodReading({ title: 'A modest homes target this year' }), source: item.source, link: item.link }, item).some(e => e.includes('title must name')), 'a title with no source name fails');
   check(checkStory({ ...goodReading({ summary: 'Twelve homes will be finished this year under a new building plan.' }), source: item.source, link: item.link }, item).some(e => e.includes('summary must name')), 'a summary with no source name fails');
-  check(checkStory({ ...goodReading({ title: 'Canberra housing plan names 12 homes' }), source: item.source, link: item.link }, item).some(e => e.includes('title must say when')), 'a title with no day or date fails');
+  check(checkStory({ ...goodReading({ title: 'Canberra housing plan names 12 homes' }), source: item.source, link: item.link }, item).length === 0, 'a title with no day or date still passes');
+  check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished under a new housing plan.' }), source: item.source, link: item.link }, item).some(e => e.includes('summary must say when')), 'a summary with no day or date fails');
   const bare = goodReading();
   bare.frameworks.spectrum.summary = 'This lens asks how a building plan would land for people who rent or build.';
   for (const key of Object.keys(bare.frameworks.spectrum.positions)) bare.frameworks.spectrum.positions[key] = words(30);
@@ -136,6 +140,10 @@ check(MAX_CALLS === 8, 'the daily Gemini call cap is 8');
   check(checkStory({ ...stock, source: item.source, link: item.link }, item).some(e => e.includes('stock phrase')), 'a stock phrase fails');
   const us = goodReading({ reason: 'A slow build leaves renters waiting while the defense of the official target stays small.' });
   check(checkStory({ ...us, source: item.source, link: item.link }, item).some(e => e.includes('US spelling')), 'US spelling fails');
+  check(australianise('Growers are organizing a defense of the crop.', '') === 'Growers are organising a defence of the crop.', 'US spelling is changed to Australian spelling');
+  check(australianise('Organizing starts in Canberra.', '') === 'Organising starts in Canberra.', 'a capitalised US spelling keeps its capital');
+  check(australianise('The Department of Defense met in Canberra.', 'The Department of Defense met in Canberra.') === 'The Department of Defense met in Canberra.', 'a proper name is left alone');
+  check(australianise('See https://example.com/organizing/defense for the note.', '') === 'See https://example.com/organizing/defense for the note.', 'a link is left alone');
 }
 
 {
@@ -152,7 +160,7 @@ check(MAX_CALLS === 8, 'the daily Gemini call cap is 8');
 await withRoot(async root => {
   const result = await runDailyNews({
     root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
-    gemini: mockGemini([pick, goodReading()]),
+    gemini: mockGemini([pick, goodReading(), { claims: [] }]),
     feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -196,7 +204,7 @@ await withRoot(async root => {
   const result = await runDailyNews({
     root, now: NOW, dateISO: DATE, log: quiet,
     fetchImpl: mockFetch({ dead: 'guardian' }),
-    gemini: mockGemini([pick, goodReading()]),
+    gemini: mockGemini([pick, goodReading(), { claims: [] }]),
     feeds: [
       { name: 'Guardian Australia', url: 'https://example.test/guardian' },
       { name: 'ABC News Australia', url: 'https://example.test/abc' }
@@ -237,7 +245,7 @@ await withRoot(async root => {
   };
   const result = await runDailyNews({
     root, now: NOW, dateISO: DATE, log: quiet, fetchImpl,
-    gemini: mockGemini([pick, goodReading()]),
+    gemini: mockGemini([pick, goodReading(), { claims: [] }]),
     feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
   });
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
@@ -316,13 +324,86 @@ await withRoot(async root => {
     fetchImpl: async () => ({ ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' })
   });
   let stopped = '';
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try { await gemini.generate('pick', { type: 'object' }); }
     catch (e) { stopped = String(e.message || e); }
   }
-  check(gemini.calls() === 8, 'busy models may use all 8 calls');
-  check(stopped.includes('stopped after 8 Gemini calls'), 'a ninth Gemini call is refused by our own cap');
+  check(gemini.calls() === 10, 'busy models may use all 10 calls');
+  check(stopped.includes('stopped after 10 Gemini calls'), 'an eleventh Gemini call is refused by our own cap');
 }
+
+await withRoot(async root => {
+  const reading = goodReading({ reason: 'A slow build leaves renters in Canberra waiting while the official target is still organizing.' });
+  const result = await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini: mockGemini([pick, reading, { claims: [] }]),
+    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(result.status === 'saved', 'a US spelling is corrected before the checks');
+  check(saved.reason.includes('organising') && !saved.reason.includes('organizing'), 'the saved story uses Australian spelling');
+});
+
+await withRoot(async root => {
+  const gemini = mockGemini([
+    pick,
+    goodReading({ title: 'A modest homes target' }),
+    { title: 'Canberra housing plan names 12 homes' },
+    { claims: [] }
+  ]);
+  const result = await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini,
+    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(result.status === 'saved' && saved.title === 'Canberra housing plan names 12 homes', 'a title with no source name is replaced on its own');
+  check(saved.summary === goodReading().summary, 'a title-only retry leaves the rest of the reading unchanged');
+  check(gemini.prompts().some(p => p.includes('Write one new title')), 'the retry asks for a new title only');
+  check(gemini.calls() === 4, 'a title-only retry uses one extra Gemini call before the fact check');
+});
+
+await withRoot(async root => {
+  const fixed = para('Canberra renters are still waiting on those 12 homes.');
+  const gemini = mockGemini([
+    pick,
+    goodReading(),
+    { claims: [{ paragraph: 'Macro / Demand', problem: 'The source does not say shoppers bought cheaper homes.' }] },
+    { replacements: [{ paragraph: 'Macro / Demand', text: fixed }] },
+    { claims: [] }
+  ]);
+  const result = await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini,
+    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
+  });
+  const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(result.status === 'saved', 'a fact-check rewrite can still save');
+  check(saved.frameworks.macro.positions.Demand[0] === fixed, 'only the named paragraph is rewritten');
+  check(saved.title === goodReading().title, 'a fact-check rewrite leaves the title unchanged');
+  check(gemini.prompts().some(p => p.includes('List every claim the source does not support')), 'the fact check asks for unsupported claims');
+});
+
+await withRoot(async root => {
+  await writeFile(join(root, 'data/daily/2026-12-21.json'), JSON.stringify({ title: 'Yesterday stays', dateISO: '2026-12-21' }, null, 2));
+  await writeFile(join(root, 'data/daily/index.json'), JSON.stringify({ days: [{ dateISO: '2026-12-21', title: 'Yesterday stays', topic: 'housing', source: 'ABC News Australia' }] }, null, 2));
+  const result = await runDailyNews({
+    root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
+    gemini: mockGemini([
+      pick,
+      goodReading(),
+      { claims: [{ paragraph: 'summary', problem: 'The source does not say this.' }] },
+      { replacements: [{ paragraph: 'summary', text: 'A minister in Canberra says 12 homes will be finished this year under a new housing plan.' }] },
+      { claims: [{ paragraph: 'summary', problem: 'The source still does not say this.' }] }
+    ]),
+    feeds: [{ name: 'ABC News Australia', url: 'https://example.test/abc' }]
+  });
+  const yesterday = JSON.parse(await readFile(join(root, 'data/daily/2026-12-21.json'), 'utf8'));
+  let today = true;
+  try { await readFile(join(root, 'data/daily', DATE + '.json')); } catch { today = false; }
+  check(result.status === 'fact-failed', 'a fact check that still fails saves nothing');
+  check(!today && yesterday.title === 'Yesterday stays', 'a failed fact check keeps the previous story');
+});
 
 if (failures.length) {
   console.error('\n' + failures.length + ' check(s) failed');
