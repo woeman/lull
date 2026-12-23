@@ -125,7 +125,7 @@
     if (stories.length > 1) box.append(h('div', { class: 'news-rows', 'data-count': stories.length - 1 }, stories.slice(1).map(nextStory)));
     const w = day.watch;
     if (w?.text && !(w.date && w.date < TODAY)) box.append(h('p', { class: 'news-watch' }, h('b', { text: 'Coming up' }), w.text + ' ', /^https?:/.test(w.link || '') ? ext(w.link, w.source || 'Source') : null));
-    if (day.kind === 'daily') box.append(h('p', { class: 'fine', text: 'Summaries written by AI from the linked reports.' + (stories.some(s => s.art?.file) ? ' Engravings from The Cedent.' : '') }));
+    if (day.kind === 'daily') box.append(h('p', { class: 'fine', text: 'Summaries written by AI from the linked reports.' + (stories.some(s => s.art?.file) ? ' Pictures drawn by AI.' : '') }));
   }
 
   // ---------- Market numbers ----------

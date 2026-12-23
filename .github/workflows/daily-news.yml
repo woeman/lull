@@ -5,6 +5,11 @@ on:
     - cron: '17 19 * * *'
     - cron: '17 21 * * *'
   workflow_dispatch:
+    inputs:
+      pictures_only:
+        description: Draw pictures only and leave the stories alone
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -12,7 +17,7 @@ permissions:
 
 jobs:
   daily-news:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/grok/daily-news'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/grok/daily-news' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/grok/daily-pictures')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -26,6 +31,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Use ffmpeg for WebP pictures
+        run: ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
       - name: Stop if GEMINI_API_KEY is missing
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -38,18 +46,28 @@ jobs:
       - name: Write today's stories and market numbers
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_KEY: ${{ secrets.GEMINI_IMAGE_KEY }}
+          PICTURES_ONLY: ${{ inputs.pictures_only }}
         run: node tools/daily-news.mjs
 
       - name: Commit today's files
         run: |
           DATE=$(TZ=Australia/Sydney date +%F)
           BRANCH="${{ github.ref_name }}"
-          if [ "$BRANCH" != "main" ] && [ "$BRANCH" != "grok/daily-news" ]; then
+          if [ "$BRANCH" != "main" ] && [ "$BRANCH" != "grok/daily-news" ] && [ "$BRANCH" != "grok/daily-pictures" ]; then
             echo "Refusing to commit on $BRANCH."
             exit 1
           fi
           if [ "$BRANCH" = "main" ] && [ "${{ github.event_name }}" = "push" ]; then
             echo "Refusing to save a test push onto main."
+            exit 1
+          fi
+          if [ "$BRANCH" = "main" ] && [ "${{ inputs.pictures_only }}" = "true" ]; then
+            echo "Pictures only saves to grok/daily-pictures, never to main."
+            exit 1
+          fi
+          if [ "$BRANCH" = "grok/daily-pictures" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "grok/daily-pictures saves only from the manual button."
             exit 1
           fi
           git config user.name "github-actions[bot]"

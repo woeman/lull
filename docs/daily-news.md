@@ -26,6 +26,7 @@ The day is written in stages, and each finished stage is saved before the next G
 1. One call chooses the stories. One call writes the short part of every story still missing: title, summary, why, picture, source and link. Each story gets at most 6,000 characters of source text and at most 12 fitting pictures. If a draft fails a check, only the failed stories are rewritten. A fact check follows, and each claim names its topic. A claim blocks only that story, which then gets one rewrite and a second check. The day file is saved even if the long reads and lenses are still missing.
 2. The long read is written for each story, lead first, and the file is saved after each one.
 3. The eight lenses are written in one call per story, and the file is saved after each one. If that reply fails a check or the fact check, the same story is asked once more. A later run drops saved lenses that state a news detail the source does not report, then writes them again.
+4. After the stories are saved, one picture is drawn for each story that is not sad, and one three-panel comic is drawn when a light story remains. If drawing fails, the page keeps the saved engraving.
 
 A story with no long read or no lenses is still valid. Home shows the short story and leaves out the full-story button and the lenses button until those parts exist.
 
@@ -63,11 +64,35 @@ If the source says an approval happened last week, the summary must say last wee
 
 ## Pictures
 
-Use only the Cedent drawings in `data/daily/art/`, listed in `data/daily/art/index.json`. Each entry has file, width, height, alt, topics, themes and mood (calm, tense or bright). A joke drawing is marked so a sad story cannot use it. Each topic has at least 12 pictures. Files are WebP, at most 900 pixels wide and under 120 KB.
+Each story is first given a Cedent drawing from `data/daily/art/`, listed in `data/daily/art/index.json`. Each entry has file, width, height, alt, topics, themes and mood (calm, tense or bright). A joke drawing is marked so a sad story cannot use it. Each topic has at least 12 pictures. Files are WebP, at most 900 pixels wide and under 120 KB.
 
 Gemini picks a picture by themes and mood. The code checks that the file exists. No picture repeats within one day, or within ten days while another fit remains. If nothing fits, use a calm general picture for that topic. Deaths, injuries or lost homes: calm pictures only.
 
-To add a picture, copy a Cedent engraving into `data/daily/art/` as WebP, look at it, and add a row to the index. Leave out any drawing that shows words, a brand, a price or a real person. Never make a new picture, and never take one from a news site.
+To add a picture, copy a Cedent engraving into `data/daily/art/` as WebP, look at it, and add a row to the index. Leave out any drawing that shows words, a brand, a price or a real person. Never take a picture from a news site.
+
+After the stories are saved, a last stage may draw a new picture for each story that is not sad. The writing key stays `GEMINI_API_KEY`. Pictures use `GEMINI_IMAGE_KEY` only. If that picture key is missing, the stage is skipped and the page keeps the saved engravings. The image model is `gemini-3.1-flash-image` at 1K.
+
+Send two Cedent engravings with every story picture as style references. The new picture is one strong idea in big shapes, wide, saved as `data/daily/art/YYYY-MM-DD-<topic>.webp` at 900 by 507 and under 150 KB. Then that story's `art` and `alt` are updated. Sad stories keep a calm saved engraving.
+
+Never more than 10 pictures a day, counting redraws and both morning runs. The count is saved in `data/daily/pictures.json` before each picture call. The 8:17 run draws only what is missing.
+
+No picture may contain lettering, numbers, logos, flags of parties, or the likeness of a real person. The writing key looks at each finished picture. If it shows lettering, a real likeness, extra limbs or the wrong character, it is redrawn once. If it still fails, the story keeps its saved engraving.
+
+Drawn files older than 60 days are deleted, and those old stories are pointed back to a saved engraving.
+
+Home credits the pictures as drawn by AI. The comic is saved in the day file and is not shown in Lull.
+
+## Comic
+
+The character sheet is `data/daily/comic-reference/characters.webp`. It is sent with every panel, and panel 1 is sent with panels 2 and 3.
+
+The style is ink and wash on cream paper, with natural proportions, real faces and muted colours. The characters are the Gaffer (flat cap, moustache, waxed jacket), the young woman in the mustard jumper, and the greyhound.
+
+The writing key first writes a three-panel script, one short line each, 14 words at most, about the lightest story of the day. The joke comes from the news, with a turn in panel 3. Joke about systems, jargon and money, never about victims, a real person, someone's looks or any group, and take no side in politics. If every story is sad, there is no comic.
+
+One strict check asks whether the script is true to the story, kind and funny. If it fails, rewrite once. If it still fails, there is no comic.
+
+Panels are saved as `data/daily/art/YYYY-MM-DD-comic-1.webp` to `-3.webp`, 1080 by 930, with the top quarter left empty for words. The day file keeps `"comic": {"title", "story", "panels": [{"file", "alt", "who", "says"}]}`. The words are never drawn in the picture. If a panel fails its picture check after one redraw, the comic is left out.
 
 ## Numbers
 
@@ -96,4 +121,6 @@ To add a feed, open it, open one article without a login, then add the name, URL
 
 ## Limits
 
-At most 40 Gemini calls a run. The job may take 45 minutes. The models are `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. A per-minute limit waits for the delay Google gives, up to 65 seconds, and tries the same model again at most three times. A per-day limit marks that model used up and moves to the next model. The run stops only when every model is used up for the day, then saves what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time.
+At most 40 Gemini calls a run for the stories. The job may take 45 minutes. The models are `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. A per-minute limit waits for the delay Google gives, up to 65 seconds, and tries the same model again at most three times. A per-day limit marks that model used up and moves to the next model. The run stops only when every model is used up for the day, then saves what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time.
+
+The picture stage has its own limit of 10 pictures a day. A manual run may tick **pictures only**, which leaves the stories alone. That run is for `grok/daily-pictures` and never saves to `main`.

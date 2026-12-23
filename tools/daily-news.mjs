@@ -651,10 +651,13 @@ export function checkDay(day, opts = {}) {
     }
     const file = String(story.art?.file || '').replace(/^.*\//, '');
     const picture = catalog.find(p => p.file === file);
-    if (!file || (opts.files && !opts.files.has(file)) || (catalog.length && !picture)) errors.push(story.id + ' picture does not exist');
+    const drawn = /^\d{4}-\d{2}-\d{2}-(markets|politics|tech|insurance)\.webp$/.test(file);
+    if (!file || (!drawn && ((opts.files && !opts.files.has(file)) || (catalog.length && !picture)))) errors.push(story.id + ' picture does not exist');
+    if (drawn && opts.files && !opts.files.has(file) && opts.requireDrawnFiles) errors.push(story.id + ' picture does not exist');
     if (used.has(file)) errors.push('picture repeated in one day');
     used.add(file);
     const sad = opts.sad?.[story.id] ?? isSadStory([story.title, story.summary, story.why, opts.sources?.[story.link]].join(' '));
+    if (sad && drawn) errors.push(story.id + ' uses a drawn picture on a sad story');
     if (sad && picture && (picture.joke || picture.mood !== 'calm')) errors.push(story.id + ' uses a joke picture on a sad story');
     if (story.art?.alt && picture && story.art.alt !== picture.alt) {
       // alt must describe the drawing; a mismatched event caption is refused when the catalog is present
@@ -1291,8 +1294,37 @@ export async function runDailyNews(opts = {}) {
   const fetchImpl = opts.fetchImpl || fetch;
   const log = opts.log || console;
   const apiKey = opts.apiKey !== undefined ? opts.apiKey : process.env.GEMINI_API_KEY;
+  const imageKey = opts.imageKey !== undefined ? opts.imageKey : process.env.GEMINI_IMAGE_KEY;
+  const picturesOnly = Boolean(opts.picturesOnly);
   const gemini = opts.gemini || createGemini({ apiKey, fetchImpl, log });
   const feeds = opts.feeds || FEEDS;
+  const path = join(root, 'data/daily', dateISO + '.json');
+
+  const drawPictures = async day => {
+    if (!day) return day;
+    try {
+      const { runDailyPictures } = await import('./daily-pictures.mjs');
+      const drawn = await runDailyPictures({
+        root, dateISO, log, apiKey, imageKey, fetchImpl, catalog: opts.catalog || await loadCatalog(root),
+        gemini: opts.gemini || (apiKey ? null : gemini), look: opts.look, drawImage: opts.drawImage
+      });
+      return drawn.day || day;
+    } catch (e) {
+      log.error('Picture stage skipped. ' + String(e.message || e).split(apiKey || '___').join('[key]').split(imageKey || '___').join('[key]'));
+      return day;
+    }
+  };
+
+  if (picturesOnly) {
+    let existingDay = null;
+    try { existingDay = JSON.parse(await readFile(path, 'utf8')); } catch {}
+    if (!existingDay?.stories?.length) {
+      log.error('Pictures only: today\'s stories are not saved yet.');
+      return { status: 'no-stories', dateISO };
+    }
+    const day = await drawPictures(existingDay);
+    return { status: 'partial', dateISO, story: day, picturesOnly: true };
+  }
 
   let markets = null;
   if (!opts.skipMarkets) {
@@ -1301,7 +1333,6 @@ export async function runDailyNews(opts = {}) {
   }
 
   const index = await loadIndex(root);
-  const path = join(root, 'data/daily', dateISO + '.json');
   let existing = null;
   try { existing = JSON.parse(await readFile(path, 'utf8')); } catch {}
 
@@ -1393,6 +1424,7 @@ export async function runDailyNews(opts = {}) {
     };
     if (lead.frameworks && lensesDone(lead)) day.frameworks = lead.frameworks;
     if (watch?.text) day.watch = watch;
+    if (existing?.comic) day.comic = existing.comic;
     return day;
   };
 
@@ -1421,6 +1453,10 @@ export async function runDailyNews(opts = {}) {
       return null;
     }
     const files = new Set(catalog.map(p => p.file));
+    for (const story of day.stories) {
+      const file = String(story.art?.file || '').replace(/^.*\//, '');
+      if (/^\d{4}-\d{2}-\d{2}-(markets|politics|tech|insurance)\.webp$/.test(file)) files.add(file);
+    }
     const dayErrors = checkDay(day, { catalog, files, sources, markets });
     if (dayErrors.length) {
       log.error('Day file failed checks: ' + dayErrors.join('; '));
@@ -2019,13 +2055,15 @@ export async function runDailyNews(opts = {}) {
     log.log(callLine);
     return { status: markets?.items?.length ? 'markets-only' : (quota ? 'quota' : 'check-failed'), dateISO, markets, calls: gemini.calls?.() || 0 };
   }
-  log.log(callLine + ' Complete: ' + day.complete + '.');
-  return { status: day.complete ? 'saved' : 'partial', dateISO, story: day, markets, calls: gemini.calls?.() || 0, quota };
+  const pictured = await drawPictures(day);
+  log.log(callLine + ' Complete: ' + pictured.complete + '.');
+  return { status: pictured.complete ? 'saved' : 'partial', dateISO, story: pictured, markets, calls: gemini.calls?.() || 0, quota };
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
-  const result = await runDailyNews();
+  const picturesOnly = process.argv.includes('--pictures-only') || process.env.PICTURES_ONLY === 'true' || process.env.PICTURES_ONLY === '1';
+  const result = await runDailyNews({ picturesOnly });
   if (result.status === 'exists' || result.status === 'saved' || result.status === 'partial' || result.status === 'markets-only' || result.status === 'quota') process.exit(0);
   process.exit(1);
 }
