@@ -285,7 +285,8 @@ const US_TO_AU = {
   authorize: 'authorise', authorizes: 'authorises', authorizing: 'authorising', authorized: 'authorised',
   visualization: 'visualisation', visualizations: 'visualisations', visualize: 'visualise',
   skepticism: 'scepticism', skeptical: 'sceptical',
-  criticized: 'criticised', criticize: 'criticise', criticizing: 'criticising'
+  criticized: 'criticised', criticize: 'criticise', criticizing: 'criticising',
+  paralyze: 'paralyse', paralyzed: 'paralysed', paralyzing: 'paralysing'
 };
 const US_SPELLING = new RegExp('\\b(' + Object.keys(US_TO_AU).join('|') + ')\\b', 'i');
 
@@ -438,8 +439,17 @@ export function quotedFigureAsFact(text, source) {
     const mentions = sourceSentences.filter(s => s.includes(n) || s.includes(n.replace(/,/g, '')));
     if (!mentions.length) continue;
     if (!mentions.every(s => /["“]/.test(s))) continue;
+    const speakers = sourceNames(mentions.join(' '));
     const used = sentences(text).filter(s => s.includes(n) || new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '-year', 'i').test(s));
-    if (used.some(s => !mentionsName(s, names))) return true;
+    if (used.some(s => !mentionsName(s, speakers.size ? speakers : names))) return true;
+  }
+  if (/\bfifteen[- ]years?\b/i.test(text || '') && /\bfifteen years\b|\b15 years\b/i.test(source || '')) {
+    const mentions = sentences(source).filter(s => /\bfifteen years\b|\b15 years\b/i.test(s));
+    if (mentions.length && mentions.every(s => /["“]/.test(s))) {
+      const speakers = sourceNames(mentions.join(' '));
+      const used = String(text || '').split(/(?<=[.!?])\s+/).filter(s => /\bfifteen[- ]years?\b|\b15[- ]years?\b/i.test(s));
+      if (used.some(s => !mentionsName(s, speakers.size ? speakers : names))) return true;
+    }
   }
   return false;
 }
@@ -1314,7 +1324,7 @@ export async function runDailyNews(opts = {}) {
       const lensText = storyBlob({ frameworks: kept.frameworks });
       const item = { text: sourceText, source: story.source, link: story.link };
       const lensErrors = checkStory({ ...kept, title: kept.title, summary: kept.summary, why: kept.why }, item, { lenses: true }).filter(e => /lens|prism|ethos|number |US spelling|stock phrase|copied/.test(e));
-      if (lensNewsMissing(lensText, sourceText) || lensErrors.length) {
+      if (lensNewsMissing(lensText, sourceText) || quotedFigureAsFact(lensText, sourceText) || lensErrors.length) {
         log.error(story.id + ' lenses were dropped because they state a news detail the source does not report.');
         delete kept.frameworks;
       }
@@ -1773,7 +1783,7 @@ export async function runDailyNews(opts = {}) {
             required: ['claims']
           });
           const claims = Array.isArray(fact?.claims) ? fact.claims.filter(c => c && c.paragraph && c.problem && keepFactClaim(c, sourceText)) : [{ paragraph: 'lenses', problem: 'fact check returned no claim list' }];
-          if (lensNewsMissing(JSON.stringify(next.frameworks), sourceText)) claims.push({ paragraph: 'lenses', problem: 'a news detail is not in the source' });
+          if (lensNewsMissing(storyBlob({ frameworks: next.frameworks }), sourceText) || quotedFigureAsFact(storyBlob({ frameworks: next.frameworks }), sourceText)) claims.push({ paragraph: 'lenses', problem: 'a news detail is not in the source' });
           if (claims.length) {
             lastErrors = claims.map(c => c.problem);
             log.error(story.id + ' lenses failed the fact check: ' + lastErrors.join('; '));
