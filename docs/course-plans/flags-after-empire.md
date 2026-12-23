@@ -135,3 +135,27 @@ Leaves open: The ideas course asks how a vote is counted when nobody wins half t
 - Why the bin is not full: both follow a shock and a slow aftermath. A harvest takes years. A new state inherits borders and debts.
 - Steam that never left: both are history inside a present machine or map. Steam still spins turbines. Empire still shows in borders.
 - Lull already has history-8, the world map snapshots, and the empire timeline. politics-3 holds rights and voting landmarks.
+
+## Sources
+
+Flags: history, and disputed aftermath. Economic dependence after independence is still argued. Do not treat one country's handover as every country's. Death and displacement figures, if used, need their own sources. This plan does not add a death toll.
+
+### Chapter 1. A globe in 1945
+- Many African and Asian independence dates fall after 1945. Checked in Lull: `learn-courses.js`, history-8.
+- The History map can be set to 1945 and stepped forward. Checked in Lull: history-8 see line, and the History station.
+- After World War II, European powers generally lacked the wealth and political support to suppress revolts, and faced US and Soviet opposition to colonialism. Needs checking, page opened: https://www.britannica.com/topic/decolonization . This is context, not a claim that every colony left for the same reason.
+
+### Chapter 2. South Asia, August 1947
+- British rule ended in August 1947; India and Pakistan became independent; partition drove millions from their homes. Checked in Lull: history-8, and `docs/lesson-sources.md`, history-8.
+
+### Chapter 3. Ghana, 6 March 1957
+- Gold Coast became Ghana on 6 March 1957, led by Kwame Nkrumah; first colony in sub-Saharan Africa to win independence from European rule. Checked in Lull: history-8.
+
+### Chapter 4. The Year of Africa
+- 1960, many African colonies independent, including Nigeria, Senegal and many French territories. Flags did not all bring the same politics. Checked in Lull: history-8.
+
+### Chapter 5. What the flag did not settle
+- Independence ended formal colonial rule. Borders, debts and Cold War pressure still shaped new states. Disagreement remains about economic dependence. Checked in Lull: history-8, and lesson-sources, which records that disagreement.
+
+### Chapter 6. A date on a passport
+- Independence dates explain national holidays, museum labels and some family stories. Checked in Lull: history-8. The passport example is the lesson's own illustration, not a sourced statistic.

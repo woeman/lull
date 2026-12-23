@@ -136,3 +136,31 @@ Leaves open: The next body course follows a different chain: air in, oxygen to a
 - A graze that swells: a break in a barrier, then a cascade. In the body the cascade is repair. In the forest it is collapse.
 - Why the bin is not full: both follow a shortage. In the forest the shortage is kelp. In the shop it is a crop.
 - Lull already has biology-3, biology-8, and the kelp forest food web with Remove sea otters.
+
+## Sources
+
+Flags: the web is simplified. biology.js says each species has more links. The orca note is a station claim tied to the Aleutian Islands in the 1990s. Do not generalise it to every coast.
+
+### Chapter 1. A forest under the water
+- Giant kelp is a brown alga that forms underwater forests sheltering many species. Checked in Lull: `biology.js`, Giant kelp.
+- An ecosystem is the living things plus their non-living surroundings. Checked in Lull: `learn-courses.js`, biology-8.
+- Producers make food from sunlight. Kelp is an alga, not a rooted plant. Checked in Lull: `learn-courses.js`, biology-3, and `biology.js`.
+
+### Chapter 2. Who eats whom
+- Urchins eat kelp. Otters eat urchins, abalone and crabs. Checked in Lull: `biology.js`, species notes, and `learn-courses.js`, biology-3.
+- Food chains join into webs. Checked in Lull: `learn-courses.js`, biology-3.
+
+### Chapter 3. Held in check
+- Otters keep urchin numbers down and so protect the kelp. Checked in Lull: `learn-courses.js`, biology-3, and `biology.js`.
+
+### Chapter 4. The slide after the otters leave
+- Remove otters and urchins multiply and strip the forest. Trophic cascade. Checked in Lull: `learn-courses.js`, biology-3, and `biology.js` Remove sea otters.
+- Aleutian studies in the 1970s: kelp forests with otters, urchin barrens without. Checked in Lull: `biology.js`, food-web note. The station cites Estes and Palmisano (1974), Science 185:1058. That paper was not reopened for this plan.
+
+### Chapter 5. A hunter further up
+- In the Aleutian Islands, orcas that began eating sea otters in the 1990s let urchins spread and kelp decline. Checked in Lull: `biology.js`, Orca note. Keep the place and the decade. Do not say orcas ate the kelp.
+
+### Chapter 6. Energy, and a forest that fed more than otters
+- About a tenth of the energy at one level passes to the next. Checked in Lull: `learn-courses.js`, biology-3. Disputed as a universal figure: OpenStax Biology 2e, opened at https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems , gives a Silver Springs transfer of about 14.48 per cent between the first two levels. The course should say "about a tenth is the usual school figure, and real transfers vary."
+- Decomposers return nutrients. Checked in Lull: `learn-courses.js`, biology-3, and `biology.js`.
+- Fish shelter in the kelp. Checked in Lull: `biology.js`, Rockfish, and biology-8.

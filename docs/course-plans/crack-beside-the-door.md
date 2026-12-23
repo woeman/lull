@@ -135,3 +135,30 @@ Leaves open: The machines course asks a different home mystery: how steam that o
 - Flags raised after empire: both ask what a visible change does not settle. A new flag is not a settled economy. A painted crack is not a settled footing.
 - Why the Moon changes shape: both teach you not to trust the first tidy explanation. Earth's shadow is the wrong story for phases. Cheap plaster is often the wrong story for this crack.
 - Lull already has the slab pack. Geology holds clay and soils only in passing. The house packs are the checked source.
+
+## Sources
+
+Flags: structural and legal. How movement works, not how to repair. Wide cracks, distorted frames, broken pipes or leaning walls need a professional. Building and plumbing work is licensed in the states the pack names. Site classes are from AS 2870 as recorded in the pack. Do not invent a class for a real house.
+
+### Chapter 1. The door that sticks
+- Uneven ground movement cracks a house, often at doors and windows. Checked in Lull: `wings/building-a-house/slab/pack.json`, F3.
+- Doors and windows can stick slightly with minor movement. Checked in Lull: slab pack, F40 source words from CSIRO, recorded in the pack.
+
+### Chapter 2. Clay drinks and shrinks
+- Clay swells when wet and shrinks when dry. Swelling heaves footings; shrinking removes support. Checked in Lull: slab pack, F1, F2.
+- Sand and rock usually move far less. Checked in Lull: slab pack, F4.
+- Footings pass the house's weight into the soil. Checked in Lull: slab pack, F11.
+
+### Chapter 3. Uneven movement
+- One part of the ground moving more than another causes cracks at weak points. Checked in Lull: slab pack, F3.
+
+### Chapter 4. Trees, leaks and the dry side
+- Tree roots can dry clay and cause subsidence. A small leak can soak clay and cause swelling. Checked in Lull: slab pack, F5, F6.
+
+### Chapter 5. The site is classed first
+- A soil report classifies expected movement. AS 2870 classes A, S, M, H1, H2, E. Class P needs a special engineering solution. Checked in Lull: slab pack, F7, F8, F9.
+- A slab on ground is the most common modern floor base. Checked in Lull: slab pack, F28. The course should not say every Australian house is a slab.
+
+### Chapter 6. Hairline, and the signs that are not hairline
+- Cracks under 5 mm, easily filled, are generally normal minor movement under AS 2870-2011. Checked in Lull: slab pack, F40.
+- Cracks wider than 5 mm, distorted frames, fractured pipes, leaning or bulging walls need professional investigation. Checked in Lull: slab pack, F41.

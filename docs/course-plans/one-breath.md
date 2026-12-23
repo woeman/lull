@@ -135,3 +135,34 @@ Leaves open: The next body course starts where the skin is broken, and follows w
 - When the otters leave: both are chains where one missing link changes the end of the story.
 - Steam that never left: both move a gas that does work. Steam pushes a turbine. Breath carries oxygen.
 - Lull already has anatomy-2, the heart specimen and cutaway, organ entries for lungs and airways, and the listening-cabinet experiment for a different path of air, in the ear.
+
+## Sources
+
+Flags: medical. General information only. Breathlessness, chest pain, or trouble breathing needs proper help. The course does not diagnose. No doses.
+
+### Chapter 1. The chest gets bigger
+- The diaphragm flattens and air rushes in. Checked in Lull: `learn-courses.js`, anatomy-2.
+- Air enters because the chest volume rises and pressure in the lungs falls below atmospheric pressure. Needs checking, page opened: https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing "This increase in volume leads to a decrease in intra-alveolar pressure... drives air into the lungs."
+- The lungs themselves are passive. Same page.
+
+### Chapter 2. Down to the thin sacs
+- Air reaches alveoli; oxygen passes into the blood and carbon dioxide passes out. Checked in Lull: `learn-courses.js`, anatomy-2.
+- Exchange is at the respiratory membrane, where alveolar and capillary walls meet. Needs checking, page opened: https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange
+
+### Chapter 3. Two loops, one pump
+- Four chambers, valves as one-way doors, right side to the lungs, left side to the body. Checked in Lull: `learn-courses.js`, anatomy-2.
+- Heart specimen and cutaway. Checked in Lull: Anatomy station, as the anatomy-2 see line says.
+
+### Chapter 4. Out of the capillary
+- Arteries away from the heart, veins back, capillaries where oxygen and food pass to cells. Checked in Lull: `learn-courses.js`, anatomy-2.
+- Red blood cells carry oxygen, packed with haemoglobin. Checked in Lull: `learn-courses.js`, anatomy more question.
+- Internal respiration: oxygen leaves the capillary for the tissue; carbon dioxide enters the blood. Needs checking, page opened: https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange
+
+### Chapter 5. The cell spends the oxygen
+- Cellular respiration uses oxygen and produces carbon dioxide. Needs checking, page opened: https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange "oxygen is continuously used for cellular respiration" and "cellular respiration continuously produces carbon dioxide."
+- Lull's biology-1 cell lesson was not used as a source for this chemistry. Do not claim the cell model shows it until the station is checked.
+
+### Chapter 6. The pulse is the pump, felt downstream
+- Arteries carry blood away from the heart. Checked in Lull: `learn-courses.js`, anatomy-2.
+- The pulse is the expansion and recoil of arteries after blood is ejected, felt at the radial artery in the wrist. Needs checking, page opened: https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance
+- A pulse shows the heart's beat. It is not, on that page, a measure of blood oxygen. The course should not invent a pulse-oximeter claim.

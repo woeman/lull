@@ -137,3 +137,31 @@ Leaves open: The money course leaves machines and asks why a price can rise when
 - One breath: both follow a gas that expands or crosses a boundary. Steam pushes. Breath carries oxygen.
 - Why the Moon changes shape: both correct a thing everyone thinks they see. The white cloud is not steam. The dark part of the Moon is not Earth's shadow.
 - Lull already has the steam-engines pack and lessons, the power-grid pack, and physics lessons on energy and heat.
+
+## Sources
+
+Flags: safety and licensed high-risk work. Boiler operation needs a licence. Explosions are history and principle. Efficiency figures disagree between sources. The course must not pick one percentage as the world's figure. Steam-engine "bang" language does not belong here: this chain is expansion and condensation, not an explosion, except when a boiler fails.
+
+### Chapter 1. The cloud is not the steam
+- Water boils at 100 °C at ordinary sea-level pressure. Pure steam is invisible; the white cloud is mist. Checked in Lull: `wings/engines/steam-engines/pack.json`, F1, F5.
+
+### Chapter 2. Water that takes up more room
+- Molecules separate into gas. Steam expands to roughly 1,600 to 1,700 times the liquid volume. Expanding steam pushes. Checked in Lull: steam pack, F2, F3, F4.
+
+### Chapter 3. Newcomen's vacuum
+- Watt did not invent the steam engine. Newcomen built a practical mine pump around 1712. Condensing steam let air pressure push the piston. The kettle story is a myth. Checked in Lull: steam pack, F9, F10, F11.
+
+### Chapter 4. Keep the cylinder hot
+- Watt repaired a Newcomen model in 1763-64, conceived the separate condenser in 1765, patented in 1769. Less coal, and engines could work away from mines. Checked in Lull: steam pack, F12, F13, F14, F16.
+- The pack's "two-thirds less coal" is one museum figure. Keep it tied to that source when the lesson is written.
+
+### Chapter 5. A boiler with nowhere to vent
+- A closed boiler raises pressure; trapped steam can tear it apart. A safety valve opens before the safe limit. Checked in Lull: steam pack, F7, F26, F30.
+- Higher pressure raises the boiling point. Checked in Lull: steam pack, F7.
+- Operating a boiler is high-risk licensed work, over 18. Checked in Lull: steam pack, F33. Safety and legal.
+
+### Chapter 6. The turbine, and the heat that leaves
+- A steam turbine spins a generator. Stations condense steam and boil it again. Checked in Lull: steam pack, F34, F36. Also `wings/power/power-grid/pack.json`, F3.
+- Steam turbines generate most of the world's electricity, EIA 2023, as recorded in the pack. Checked in Lull: steam pack, F35. Date the claim when writing.
+- Nuclear, combined-cycle gas, solar thermal and most geothermal plants use steam turbines. Checked in Lull: steam pack, F37, F38, F39.
+- No heat engine turns all heat into work. Coal-plant efficiency figures in the pack disagree: DOE near 33 per cent, OpenStax usual 42 per cent. Checked in Lull: steam pack, F40, F41, F42. Disputed range. Do not collapse it to one number.

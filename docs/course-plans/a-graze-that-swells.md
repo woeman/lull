@@ -40,7 +40,7 @@ Question: Why does the bleeding stop, if nothing has been pressed on the graze?
 Chain:
 
 1. Blood vessels at the break are open.
-2. Blood carries cells and proteins that help a clot form. Learn already notes that platelets are among the blood cells, in the anatomy quiz bank.
+2. Platelets gather and help a clot form. Lull's quiz bank mentions platelets, but the clotting steps themselves are not yet a Learn lesson.
 3. The clot plugs the leak.
 4. A scab is the dried surface of that seal. It is not the whole repair.
 
@@ -102,7 +102,7 @@ Chain:
 
 1. After a first infection, or a vaccine that trains the same system, a later meeting with that microbe is often faster and milder.
 2. Ordinary early redness and swelling can be the chain in chapters 3 and 5.
-3. Spreading redness, fever, pus, or a wound that is getting worse are reasons to seek proper medical help. This course does not diagnose.
+3. Healthdirect lists signs of infection that need a doctor: redness or swelling around the wound, fever, pus, heat, worsening pain, or a wound not healing after about five days. Ordinary grazes can also look red and swollen, so this course does not diagnose. Medical.
 4. Intact skin remains the first defence. The later chapters only run because that defence was broken.
 
 Wrong idea: A vaccine puts a mild version of every future graze into the body, or home swelling can be judged safely from a lesson.
@@ -136,3 +136,35 @@ Leaves open: The money course asks a different question: why a price can rise ev
 - When the otters leave: remove a check, and a population grows. In the graze, a broken barrier lets microbes in.
 - Numbering every box: both ask you to tell an ordinary process from a failure. In voting, an exhausted preference. In a graze, ordinary swelling versus a warning.
 - Lull already has anatomy-7, anatomy-8, Skin, Spleen and Thymus, and the white-fragment experiment for tooth and bone, which this course does not need.
+
+## Sources
+
+Flags: medical. General information only. No treatment steps for one person, even though Healthdirect describes home care for minor wounds. A graze over a joint, bleeding that will not stop, or signs of infection need a doctor or nurse. In an emergency, Triple Zero.
+
+### Chapter 1. The barrier opens
+- Intact skin keeps many microbes out; a cut opens a way in. Checked in Lull: `learn-courses.js`, anatomy-8.
+- Skin keeps water in and microbes out. Checked in Lull: `learn-courses.js`, anatomy-7.
+- A graze is a surface injury to the upper layer of skin. Needs checking, page opened: https://www.healthdirect.gov.au/accidents-and-injuries/wounds-cuts-and-grazes
+
+### Chapter 2. Blood slows and seals
+- Platelets help blood clot. Checked in Lull: `play-games.js`, question "What do platelets do?"
+- Haemostasis: vascular spasm, platelet plug, coagulation into a fibrin clot. Needs checking, page opened: https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis
+- As a wound heals it may form a scab. Needs checking, Healthdirect page above.
+
+### Chapter 3. Red, warm and swollen
+- Inflammation brings redness and swelling and more immune cells. Phagocytes engulf microbes. Checked in Lull: `learn-courses.js`, anatomy-8.
+- A healing wound at first feels warm and looks red, after vessels expand. White blood cells destroy microbes. Needs checking, page opened: https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/wounds-how-to-care-for-them
+- Healthdirect also says ordinary wounds can be swollen, painful, red and bleeding. Redness alone is not a diagnosis. Page opened above.
+
+### Chapter 4. A slower, aimed defence
+- Adaptive immunity, lymphocytes, antibodies from plasma cells, T cells, lymph nodes, spleen, thymus. Checked in Lull: `learn-courses.js`, anatomy-8, and `docs/lesson-sources.md`, anatomy-8.
+
+### Chapter 5. The surface closes
+- Skin cells multiply and grow across the wound. Collagen later strengthens the repair. Scars fade with time. Needs checking, Better Health page above.
+- All wounds can scar. Needs checking, Healthdirect page above.
+- The plan's step "new tissue forms underneath" stays general. No dressing protocol in the course.
+
+### Chapter 6. Memory, and when to get help
+- A vaccine trains immune memory; a later meeting can be faster and milder. Checked in Lull: `learn-courses.js`, anatomy-8. Not advice on anyone's vaccination.
+- Infection signs: redness or swelling around the wound, fever, not healing after about five days, pus, worsening pain, heat. Needs checking, Healthdirect page opened. Medical.
+- Better Health also says see a doctor for bleeding, increasing pain, pus or discharge, or fever. Page opened above.

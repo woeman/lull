@@ -135,3 +135,30 @@ Leaves open: The history course asks what changed when new flags rose after 1945
 - Flags raised after empire: both follow a shock, then ask what did not return to the old state at once.
 - Numbering every box: both are rules for how a result is reached. A price is a meeting. A seat is a count of preferences.
 - Lull already has economics-2, economics-4, the coffee supply-and-demand market, and economics-5 on inflation, which is a different rise: the whole basket, not one crop.
+
+## Sources
+
+Flags: money, general information, not advice to buy or sell. The 1975 figures are historical and source-bound. Café arithmetic in economics-4 is invented and must stay labelled. Elasticity estimates disagree. The exchange rate can move a local coffee price; economics-8 says a weaker Australian dollar usually raises import prices. That is a second cause, not the frost chain.
+
+### Chapter 1. A higher ticket, a stocked shelf
+- Price settles where supply meets demand. Checked in Lull: `learn-courses.js`, economics-2.
+- A shelf can still hold stock while price rises. This is the course's reasoning from the shortage mechanism, not a quoted supermarket fact. Needs checking against the equilibrium page: if price is below the new equilibrium after supply falls, quantity demanded exceeds quantity supplied. Opened: https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services
+
+### Chapter 2. Buyers at a higher price
+- Demand, and a higher price usually means people buy less. Checked in Lull: `learn-courses.js`, economics-2.
+- Demand is more elastic with close substitutes. Checked in Lull: `learn-courses.js`, economics-4.
+
+### Chapter 3. Sellers at a higher price
+- Supply, and a higher price usually means sellers offer more. Checked in Lull: economics-2.
+- A frost cuts supply. Checked in Lull: economics-2 and economics-4.
+
+### Chapter 4. Where the two sides meet
+- Equilibrium price where supply equals demand. Checked in Lull: economics-2.
+- Above equilibrium, surplus. Below equilibrium, shortage. Needs checking, OpenStax page opened above. economics-2 does not use the words shortage and surplus.
+
+### Chapter 5. A frost, and buyers who barely cut back
+- Brazil frost on 17 July 1975; next crop from 23 million bags to 9.6 million; US import price path; quantity and price moves used as an illustration, not a measured elasticity. Checked in Lull: `learn-courses.js`, economics-4, and `docs/lesson-sources.md`, economics-4.
+- Published coffee elasticities disagree. Checked in Lull: economics-4. Disputed estimates. Do not present one elasticity as the coffee elasticity.
+
+### Chapter 6. A tree that needs years
+- Coffee trees first flower in the third year; production profitable from the fifth. Checked in Lull: economics-4, citing FAO. The lesson-sources URL is https://www.fao.org/4/x6939e/X6939e01.htm . That page was not reopened for this plan; the fact is already held in Lull.

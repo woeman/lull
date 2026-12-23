@@ -136,3 +136,25 @@ Leaves open: You can now read a count. The other nine courses are different chai
 - Why the bin is not full: both are rules for a result. A price settles where two sides meet. A seat settles when one candidate has a majority after preferences.
 - A graze that swells: both ask you not to stop at the first sign. A red graze is not automatically infection. A first-preference lead is not automatically a win.
 - Lull already has politics-5, the Politics station notes on preferential voting, the Senate system and compulsory voting, and politics-3 on rights and voting.
+
+## Sources
+
+Flags: legal and disputed. Compulsory voting is a legal duty in federal elections, and people disagree about it. The course gives both sides and does not tell anyone how to vote. Senate counting is more complex than the House count; do not pretend the House steps are the Senate count.
+
+### Chapter 1. A green paper, not a tick
+- House ballot is green. Number every candidate. A formal vote needs every box numbered. Checked in Lull: `learn-courses.js`, politics-5, and `docs/lesson-sources.md`, politics-5.
+
+### Chapter 2. First preferences
+- If no candidate has more than half after first preferences, the count continues. Checked in Lull: politics-5.
+
+### Chapter 3. The last candidate is knocked out
+- The last candidate is excluded and those votes pass to the next preference still in the race, until someone has a majority. Checked in Lull: politics-5.
+
+### Chapter 4. A later preference still counts
+- If the first choice cannot win, a later preference can still help decide the seat. A how-to-vote card can matter. Checked in Lull: politics-5. Describe the card. Do not recommend one.
+
+### Chapter 5. The Senate's different job
+- Senate uses ranked voting in seats with several members; single transferable vote; designed to be more proportional than a single-member contest. Checked in Lull: politics-5.
+
+### Chapter 6. A duty, and a disagreement
+- Compulsory voting since 1924. Belgium and Brazil also treat voting as a legal duty. Supporters stress turnout. Critics say freedom includes not voting. Checked in Lull: politics-5, and lesson-sources. Disputed.

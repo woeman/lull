@@ -136,3 +136,33 @@ Leaves open: The home course that follows asks why a crack can open beside a doo
 - Steam that never left: the grid still mostly spins turbines to make the electricity that reaches the meter.
 - One breath: both are supply chains. Break the path, and the far end stops, even if the source is fine.
 - Lull already has the house-wiring pack, the circuits pack and lessons, and the power-grid station. Wiring work stays licensed.
+
+## Sources
+
+Flags: licensed work and safety. How it works only. Fixed wiring is illegal to do yourself. Street cables can stay live when the main switch is off. Solar and batteries can stay live. No reset steps.
+
+### Chapter 1. Two things that cannot both be true
+- Lights and power points are on separate circuits, so a fault on one can leave the other on. Checked in Lull: `wings/building-a-house/house-wiring/pack.json`, F10.
+
+### Chapter 2. From the street to the meter
+- Supply enters by overhead lines or underground cable. Point of supply. Meter measures use. Switchboard distributes supply and holds the main switch. Checked in Lull: house-wiring pack, F1, F2, F3, F4.
+- Main switch off does not make incoming street cables safe. Checked in Lull: house-wiring pack, F5.
+
+### Chapter 3. Separate circuits
+- The switchboard splits supply into circuits for lighting, power points and fixed appliances. Checked in Lull: house-wiring pack, F9.
+- Household lights and appliances are wired in parallel, so one failed globe does not black out the rest. Checked in Lull: `wings/electrical/circuits/pack.json`, F25.
+- Lights often share more than one safety switch. State rules differ. Checked in Lull: house-wiring pack, F11. Legal detail varies by state. Flag.
+
+### Chapter 4. What a trip is for
+- Overload and short circuit can overheat wiring. Checked in Lull: circuits pack, F26, F27.
+- A breaker trips on short circuit or overload and can be reset once the fault is cleared. Checked in Lull: circuits pack, F29. The course still gives no reset steps.
+- Fuses and breakers protect cables, not people, from shock. Checked in Lull: house-wiring pack, F26, and circuits pack, F30.
+
+### Chapter 5. Earth, and why a metal case matters
+- Current flows out on the active and returns on the neutral. Checked in Lull: house-wiring pack, F17.
+- Earthing gives a fault path so protection can operate. Checked in Lull: circuits pack, F33.
+- A safety switch cuts power on leakage to earth, and does not stop every shock. Checked in Lull: circuits pack, F31, and house-wiring pack, F29.
+- Fixed wiring must be done by a licensed electrician. Checked in Lull: house-wiring pack, F7, and circuits pack, F34.
+
+### Chapter 6. The roof that stays live
+- Solar or a battery adds another source. Warning signs. Panels stay live in light. Batteries hold energy with mains off. Checked in Lull: house-wiring pack, F40, F41, F42, F43.

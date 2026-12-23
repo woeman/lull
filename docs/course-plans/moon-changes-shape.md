@@ -137,3 +137,33 @@ Leaves open: You can now read the shape. The next nature course asks what happen
 - One breath: the Moon course stays outside the body. Breath is the first body chain.
 - Steam that never left: both follow energy from a source to an effect you can see. Steam is heat. Moonlight is reflected sunlight.
 - Lull already has astronomy-2, the Moon phases view, the Solar system orrery, and the northern and southern switch.
+
+## Sources
+
+Flags: none medical, legal or safety, beyond ordinary looking at the sky. The 5 degree tilt and the southern-hemisphere view are easy to get wrong. They are checked below.
+
+### Chapter 1. A lamp, not a fire
+- The Moon makes no light of its own and shines by reflecting sunlight. Checked in Lull: `learn-courses.js`, astronomy-2.
+- Half the Moon is always lit by the Sun. Checked in Lull: `learn-courses.js`, astronomy-2, check text.
+- Same point, opened: https://science.nasa.gov/moon/moon-phases/ "The Moon does not make its own light."
+
+### Chapter 2. Half lit, all the time
+- The Sun always lights half the Moon; the other half is dark; how much of the lit half we see changes as the Moon orbits. Needs checking, page opened: https://science.nasa.gov/moon/moon-phases/
+- The monthly shape is not Earth's shadow. Lunar eclipse is Earth's shadow on the Moon, and only at full Moon. Needs checking, page opened: https://science.nasa.gov/moon/eclipses/
+
+### Chapter 3. The orbit changes the view
+- Phases from new Moon through full and back, cycle about 29.5 days. Checked in Lull: `learn-courses.js`, astronomy-2.
+- The Moon spins once per orbit, so the same side faces Earth. Checked in Lull: `learn-courses.js`, astronomy-2.
+- NASA gives the orbit as about 27.3 days and the phase cycle as about 29.5 days. The course should keep those two numbers apart. Needs checking, page opened: https://science.nasa.gov/moon/moon-phases/
+
+### Chapter 4. Why eclipses are rare
+- Solar eclipse: Moon between Sun and Earth. Lunar eclipse: Earth's shadow on the Moon. Checked in Lull: `learn-courses.js`, astronomy-2.
+- Orbit tilted about 5 degrees, so eclipses are not monthly. Checked in Lull: `astronomy.js`, Moon phases note. Also opened: https://science.nasa.gov/moon/eclipses/
+
+### Chapter 5. The same Moon, upside down from the north
+- From the Southern Hemisphere a waxing Moon is lit on the left. Checked in Lull: `astronomy.js`, Moon phases note.
+- Same point, opened: https://www.rasnz.org.nz/in-the-sky/lunar-phases-1 "before full moon the left side of the Moon (for Southern hemisphere viewers) is the lit side."
+
+### Chapter 6. The pull you can stand in
+- The Moon's gravity raises the tides. Checked in Lull: `learn-courses.js`, astronomy-2. The same lesson's check says the Sun helps too.
+- Spring tides at new and full Moon, neap tides near quarter Moon. Needs checking, page opened: https://science.nasa.gov/moon/tides/ The course must not say a crescent Moon barely pulls.
