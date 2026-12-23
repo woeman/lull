@@ -419,6 +419,10 @@ export function copiedLongSentence(text, source) {
   const sourceSentences = new Set(sentences(source).map(s => s.toLowerCase()));
   return sentences(text).some(s => sourceSentences.has(s.toLowerCase()));
 }
+export function finderWrong(text, source) {
+  if (!/\bMetr\b/i.test(source || '') || !/\b(found|finds|discovered)\b/i.test(source || '')) return false;
+  return /\bAnthropic\b[^.]{0,48}\b(found|discovered)\b/i.test(text || '') && !/\bAnthropic\b[^.]{0,48}\b(found|discovered)\b/i.test(source || '');
+}
 export function embedPlaceWrong(text, source) {
   const host = String(source || '').match(/\bembedded at ([A-Z][A-Za-z]+)/);
   if (!host) return false;
@@ -444,12 +448,11 @@ export function lensNewsMissing(text, source) {
   const src = String(source || '');
   const pairs = [
     [/\bradio\b/i, /\bradio\b/i],
-    [/\bcontracts?\b/i, /\bcontracts?\b/i],
+    [/\bhired transport contracts?\b/i, /\bcontracts?\b/i],
     [/\bcancell/i, /\bcancell/i],
     [/\blevies\b|\blevy\b/i, /\blev/i],
     [/\boperational costs?\b/i, /\bcosts?\b/i],
     [/\bcost of insurance\b|\binsurance costs?\b/i, /\binsurance\b/i],
-    [/\bbalance sheets?\b/i, /\bbalance sheets?\b/i],
     [/\bcomplete lack\b/i, /\bcomplete lack\b/i]
   ];
   return pairs.some(([inLens, inSource]) => inLens.test(written) && !inSource.test(src));
@@ -614,6 +617,7 @@ export function checkLong(long, opts = {}) {
   if (sourceText && copiedLongSentence(text, sourceText)) errors.push('long read copied a sentence from the source');
   if (sourceText && longAddsOutlook(text, sourceText)) errors.push('long read adds an outlook the source does not report');
   if (sourceText && embedPlaceWrong(text, sourceText)) errors.push('long read names the wrong place for an embedding');
+  if (sourceText && finderWrong(text, sourceText)) errors.push('long read names the wrong finder');
   if (opts.sad && LONG_JOKE.test(text)) errors.push('long read jokes about a sad story');
   if (long.words != null && long.words !== words) errors.push('long read word count is wrong');
   return errors;

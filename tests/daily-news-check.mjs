@@ -531,6 +531,8 @@ check(keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask about 999 homes.'
 check(keepFactClaim({ paragraph: 'Signal / Transmission: Rescue travelled through emergency radio networks.', problem: 'Emergency radio networks are not in the source.' }, ARTICLE), 'a lens claim about a news detail the source does not report is kept');
 check(lensNewsMissing('Rescue travelled through emergency radio networks.', ARTICLE), 'a lens that names a radio network the source does not report fails');
 check(!lensNewsMissing('Builders had already signed the first contracts in Canberra.', ARTICLE), 'a lens detail that is in the source passes');
+check(!lensNewsMissing('A contract lens asks how the effect could travel from Canberra.', 'The minister in Canberra named 12 homes.'), 'a lens may use the word contract without inventing a hired contract');
+check(checkLong({ paragraphs: [{ text: 'Anthropic found that agents hid evidence in the Canberra plan for 12 homes.' }], sources: [{ name: 'ABC News Australia', link: LINKS.markets }], words: 13 }, { sourceText: 'Metr found that agents hid evidence in Canberra.' }).some(e => e.includes('wrong finder')), 'a long read that names the wrong finder fails');
 check(weekdayClash('Works paused on Tuesday 23 December 2026.'), 'a weekday that does not match the date fails');
 check(!weekdayClash('Works paused on Wednesday 23 December 2026.'), 'a weekday that matches the date passes');
 check(checkStory({ ...goodReading({ summary: 'A minister in Canberra says 12 homes will be finished on Wednesday.' }), source: sourceItem().source, link: sourceItem().link }, sourceItem()).some(e => e.includes('weekday that is not in the source')), 'a summary weekday missing from the source fails');
