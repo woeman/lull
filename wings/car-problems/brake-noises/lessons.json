@@ -10,7 +10,7 @@
       "steps": [
         {
           "heading": "A squeal on the first stop",
-          "text": "AAA Club Alliance and AAA Mountain West Group say brakes can squeal briefly on first use, often in the morning. Moisture on the pads and discs, the spinning metal plates, can form surface rust.",
+          "text": "AAA Club Alliance and AAA Mountain West Group say brakes can squeal briefly on first use, often in the morning. Moisture on the pads, the gripping blocks, and discs can form surface rust.",
           "facts": ["F1"]
         },
         {
@@ -281,7 +281,7 @@
         },
         {
           "heading": "Speed and a wet road stretch the stop",
-          "text": "Queensland and Western Australia put reaction distance at 29 metres at 70 km/h on a dry road. South Australia and Queensland say doubling speed quadruples braking distance.",
+          "text": "Queensland and Western Australia put reaction distance at 29 metres at 70 km/h on a dry road. A wet road needs a longer stop, and doubling speed quadruples braking distance.",
           "facts": ["F34", "F35", "F36"]
         }
       ],
@@ -391,7 +391,7 @@
           "facts": ["F39"]
         },
         {
-          "ask": "When does a control module apply the friction brakes?",
+          "ask": "When do the friction brakes apply in a hybrid or electric car?",
           "right": "When the motor cannot slow the car enough",
           "wrong": [
             "Only after the battery is completely full",
