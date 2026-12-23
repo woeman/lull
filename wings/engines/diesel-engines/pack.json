@@ -1,0 +1,1077 @@
+{
+  "station": "diesel-engines",
+  "wing": "engines",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "The ute with no spark plugs",
+      "idea": "A diesel engine has no spark plugs; it squeezes air alone so hard that the air heats up enough to ignite fuel the moment it is sprayed in.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
+    },
+    {
+      "n": 2,
+      "title": "The rattle and the pull",
+      "idea": "Abrupt combustion after a brief ignition delay creates the classic diesel rattle, while high compression, denser fuel and strong low-speed torque make diesels the workhorses of heavy transport.",
+      "facts": ["F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18"]
+    },
+    {
+      "n": 3,
+      "title": "Squeezing in more air",
+      "idea": "Turbochargers recover exhaust energy to pack extra air into the cylinders, intercoolers chill that air so more fits, and ultra-high-pressure common-rail injectors spray finely atomised fuel in multiple timed pulses.",
+      "facts": ["F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27"]
+    },
+    {
+      "n": 4,
+      "title": "The black smoke and the blue tank",
+      "idea": "Diesel exhaust carries carcinogenic soot and harmful nitrogen oxides, so modern diesels rely on ultra-low-sulphur fuel, particulate filters, AdBlue catalytic systems and strict emissions enforcement.",
+      "facts": ["F28", "F29", "F30", "F31", "F32", "F33", "F34", "F35", "F36", "F37"]
+    },
+    {
+      "n": 5,
+      "title": "The wrong pump",
+      "idea": "Diesel is heavier, oilier and less volatile than petrol, so misfuelling can wreck a diesel fuel system, cold mornings can wax the fuel, and biodiesel and renewable diesel offer two very different renewable options.",
+      "facts": ["F38", "F39", "F40", "F41", "F42", "F43", "F44", "F45", "F46", "F47"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Like a petrol engine, a four-stroke diesel engine moves pistons through intake, compression, power and exhaust strokes in the same order, using the same basic arrangement of connecting rods, valves and a crankshaft.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "The intake, compression, power, and exhaust strokes occur in the same order."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Unlike a petrol engine, which relies on a spark plug, a diesel engine is a compression-ignition engine and does not use an external spark to light the fuel.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Unified Engineering Thermodynamics: 3.6 Diesel Cycle",
+          "publisher": "Massachusetts Institute of Technology",
+          "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node27.html",
+          "words": "The Diesel cycle is a compression ignition (rather than spark ignition) engine."
+        },
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "The diesel engine is known as a compression-ignition engine, while the gasoline engine is a spark-ignition engine."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "During the compression stroke, a diesel engine squeezes only air—not a fuel-air mixture—so there is no risk of fuel detonating or auto-igniting too early while the piston rises.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Unified Engineering Thermodynamics: 3.6 Diesel Cycle",
+          "publisher": "Massachusetts Institute of Technology",
+          "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node27.html",
+          "words": "This cycle can operate with a higher compression ratio than the Otto cycle because only air is compressed and there is no risk of auto-ignition"
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "Unlike gasoline engines there is no danger of detonation and/or pre-ignition in diesels since it is only air that is being compressed."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Because only air is compressed, automotive diesel engines run at much higher compression ratios than petrol engines—typically around 14:1 to 20:1 in road diesels.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "HyperPhysics: The Diesel Engine",
+          "publisher": "Georgia State University",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/thermo/diesel.html",
+          "words": "In the diesel engine, air is compressed adiabatically with a compression ratio typically between 15 and 20."
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "Typical modern CMR diesels run with CRs of 14:1 to 18:1 which is almost twofold of the equivalent petrol engines."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Squeezing air to such high pressure heats it above the ignition temperature of diesel fuel, so fuel sprayed into the hot compressed air ignites spontaneously.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "HyperPhysics: The Diesel Engine",
+          "publisher": "Georgia State University",
+          "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/thermo/diesel.html",
+          "words": "This compression raises the temperature to the ignition temperature of the fuel mixture which is formed by injecting fuel once the air is compressed."
+        },
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "When the fuel oil enters the cylinder, it will ignite because of the high temperatures."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Unlike a petrol engine, which controls output by throttling incoming air, a diesel engine is unthrottled and controls speed and power by changing how much fuel is injected into the cylinders.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "The speed of a diesel engine is controlled by the amount of fuel injected into the cylinders."
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "Unlike Otto engines, diesels are not throttable and so their efficiency does not decrease appreciably at lower power settings."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Because a diesel engine operates with excess air across all speeds and loads, every diesel uses a governor that senses engine speed and load to regulate fuel delivery from idle up to maximum rated speed.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "A governor is a device that senses engine speed and load, and changes fuel delivery accordingly. All diesel engines use some sort of governor"
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "Because compression ignition relies on heat inside the cylinders, commercial diesel engines fit heating elements called glow plugs as part of their cold-starting system to help start the engine in cold weather.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Study of Utilization of Automotive Diesel Glow Plug as an IR Source",
+          "publisher": "The Ohio State University Knowledge Bank",
+          "url": "https://kb.osu.edu/items/b249a18e-0733-5c6e-b3ce-5773107effc2",
+          "words": "Glow plugs are used in commercially available Diesel engines to assist in cold weather starting."
+        },
+        {
+          "title": "FAQs: In cold weather, my diesel car will stall",
+          "publisher": "RAC Western Australia",
+          "url": "https://rac.com.au/faq/cm_car_doctor_cold_stalling",
+          "words": "related to the vehicle's cold starting system, which could mean problems with a number of components. These could include the glow plugs"
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "German engineer Rudolf Diesel patented his compression-ignition engine design in 1892 and ran his first successful test engine in 1897.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Energy Kids: Diesel fuel",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/kids/energy-sources/diesel-fuel/",
+          "words": "The inventor of the diesel engine, German engineer Rudolf Diesel, patented his original design in 1892."
+        },
+        {
+          "title": "Rudolf Diesel",
+          "publisher": "Lemelson-MIT Program",
+          "url": "https://lemelson.mit.edu/resources/rudolf-diesel",
+          "words": "Diesel worked on an idea for an efficient thermal engine in his free time, completing a design by 1892 for which he received a patent"
+        },
+        {
+          "title": "Biofuels explained: Biodiesel, renewable diesel, and other biofuels",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php",
+          "words": "Rudolf Diesel, the inventor of the diesel engine in 1897, experimented with using vegetable oil as fuel in his engines."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "The characteristic rattling or knocking sound of a diesel engine comes from the brief ignition delay after fuel is injected, followed by sudden combustion onset and sharp cylinder pressure spikes.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "the characteristic “knocking” sound of diesel engines caused by sudden combustion onset and cylinder pressure spikes following the main injection event."
+        },
+        {
+          "title": "Fuel Quality Program: Additional Information",
+          "publisher": "Missouri Department of Agriculture",
+          "url": "https://agriculture.mo.gov/weights/fuel/additional-testing.html",
+          "words": "A long ignition delay (low cetane) in a diesel engine will result in rapid pressure rise that can cause undesirable audible knock"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "Diesel engines require heavier, sturdier construction than petrol engines to withstand high compression pressures, which raises upfront cost but helps diesel engines last longer.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "These advantages are partially offset by higher initial cost, heavier construction needed for its high compression pressures"
+        },
+        {
+          "title": "Chapter 10: Heavy-Duty Engines & Vehicles",
+          "publisher": "US Department of Energy",
+          "url": "https://www.energy.gov/documents/chapter10-hdengines-vehiclespdf",
+          "words": "The majority of trucks are powered by diesel engines, which are both more efficient and longer lasting than gasoline engines."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Diesel engines are prized for strong pulling power (torque) at low engine speeds and are less likely to stall under load than petrol engines.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Why your diesel ute or SUV is blowing black smoke",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/why-diesel-car-engine-blowing-black-smoke.html",
+          "words": "Valued for their strong pulling power at low revs and good fuel economy, diesel engines are often considered more capable and reliable than petrol"
+        },
+        {
+          "title": "Energy Kids: Diesel fuel",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/kids/energy-sources/diesel-fuel/",
+          "words": "Diesel engines are also less likely to stall than gasoline-fueled engines."
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "Older diesels featured long- and slow-strokes also due to slower burning diesel fuel producing massive torques at low RPMs."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Because diesel engines operate at higher compression ratios and without an intake air throttle, they achieve higher efficiency than petrol engines—reaching 40% to 50% in modern large diesel engines.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Unified Engineering Thermodynamics: 3.6 Diesel Cycle",
+          "publisher": "Massachusetts Institute of Technology",
+          "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node27.html",
+          "words": "because the Diesel engine can be operated to higher compression ratio, the engine can actually have higher efficiency than an Otto cycle"
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "An actual gasoline engine has practical total efficiency of 30-33% at best, while diesel engine may have efficiencies in the range 40-50%."
+        },
+        {
+          "title": "Technology Assessment: Freight Locomotives",
+          "publisher": "California Air Resources Board",
+          "url": "https://ww2.arb.ca.gov/sites/default/files/classic/msprog/tech/techreport/final_rail_tech_assessment_11282016.pdf",
+          "words": "The newest diesel-electric freight interstate line haul locomotives can have engine efficiencies of up to 40 to 50 percent."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Diesel fuel has a higher energy density by volume than petrol, so a fuel tank of the same size holds more usable energy and gives greater driving range.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Energy Kids: Diesel fuel",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/kids/energy-sources/diesel-fuel/",
+          "words": "Diesel fuel also has a greater energy density than other liquid fuels, so it provides more useful energy per unit of volume."
+        },
+        {
+          "title": "Alternative Fuels Data Center: Fuel Properties Comparison",
+          "publisher": "US Department of Energy",
+          "url": "https://afdc.energy.gov/fuels/properties",
+          "words": "1 gallon of diesel has 113% of the energy in 1 GGE due to the higher energy density of diesel fuel."
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "longer range as the fixed volume of fuel tanks basically carries more energy"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "Most heavy trucks, farm tractors and construction machines use diesel engines because they are more fuel-efficient and longer-lasting than petrol engines in heavy-duty work.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Energy Kids: Diesel fuel",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/kids/energy-sources/diesel-fuel/",
+          "words": "Most of the products we use are transported by trucks and trains with diesel engines, and most construction, farming, and military vehicles and equipment"
+        },
+        {
+          "title": "Chapter 10: Heavy-Duty Engines & Vehicles",
+          "publisher": "US Department of Energy",
+          "url": "https://www.energy.gov/documents/chapter10-hdengines-vehiclespdf",
+          "words": "The majority of trucks are powered by diesel engines, which are both more efficient and longer lasting than gasoline engines."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Freight and non-electrified passenger trains typically use diesel-electric locomotives, where a diesel engine drives an electrical generator or alternator that powers electric traction motors at the wheels.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Technology Assessment: Freight Locomotives",
+          "publisher": "California Air Resources Board",
+          "url": "https://ww2.arb.ca.gov/sites/default/files/classic/msprog/tech/techreport/final_rail_tech_assessment_11282016.pdf",
+          "words": "a diesel engine that drives an electrical generator or alternator. The generator provides electricity to the traction motors, which in turn drive the locomotive wheels."
+        },
+        {
+          "title": "California Code of Regulations Title 13, § 2299",
+          "publisher": "Cornell Law School Legal Information Institute",
+          "url": "https://www.law.cornell.edu/regulations/california/13-CCR-2299",
+          "words": "electric power provided by a diesel engine that drives a generator or alternator; the electrical power produced then drives the wheels using electric motors."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Most ocean-going merchant ships are powered by massive, low-speed two-stroke diesel engines because they deliver very high efficiency and can burn economical heavy fuel oil.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Performance Analysis and Optimization of a Series Heat Exchangers Organic Rankine Cycle Utilizing Multi-Heat Sources from a Marine Diesel Engine",
+          "publisher": "Entropy (National Library of Medicine PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8304669/",
+          "words": "seagoing vessels use two-stroke low-speed diesel engines as their main propulsion because the diesel engine can burn the economical heavy fuel oil"
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "The biggest and the most powerful IC engines today are the 2-stroke marine diesels"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "Diesel fuel is less volatile and less flammable than petrol, reducing the risk of fire or explosion in heavy equipment, vessels and military vehicles.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Energy Kids: Diesel fuel",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/kids/energy-sources/diesel-fuel/",
+          "words": "The U.S. military uses diesel fuel in tanks and trucks because diesel fuel is less flammable and less explosive than other fuels."
+        },
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "has lower fuel consumption per horsepower per hour, and presents less of a fire hazard."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "A turbocharger uses the energy of hot exhaust gases leaving the cylinders to spin a turbine, which turns a connecting shaft to drive a compressor that pressurises fresh intake air.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Summary of Turbocharging as a Waste Heat Recovery System for a Variable Altitude Internal Combustion Engine",
+          "publisher": "ACS Omega (National Library of Medicine PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10413373/",
+          "words": "The exhaust enthalpy is changed into mechanical energy, and the compressor impeller is driven by the connecting shaft to work on the fresh air"
+        },
+        {
+          "title": "U.S. EPR Final Safety Analysis Report, Section 9.5.8: Diesel Generator Air Intake and Exhaust System",
+          "publisher": "US Nuclear Regulatory Commission",
+          "url": "https://www.nrc.gov/docs/ML1307/ML13073A704.pdf",
+          "words": "The turbocharger is operated by the kinetic energy of the exhaust gas and compresses the combustion air"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "Unlike a crankshaft-driven mechanical supercharger that draws power directly from the engine, an exhaust turbocharger—pioneered for diesel engines by Swiss scientist Alfred Büchi—recovers waste exhaust energy to raise intake pressure and engine power.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Summary of Turbocharging as a Waste Heat Recovery System for a Variable Altitude Internal Combustion Engine",
+          "publisher": "ACS Omega (National Library of Medicine PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10413373/",
+          "words": "Alfred Buchi, a Swiss scientist, achieved a high intake pressure by using diesel exhaust to drive a compressor."
+        },
+        {
+          "title": "U.S. EPR Final Safety Analysis Report, Section 9.5.8: Diesel Generator Air Intake and Exhaust System",
+          "publisher": "US Nuclear Regulatory Commission",
+          "url": "https://www.nrc.gov/docs/ML1307/ML13073A704.pdf",
+          "words": "The power of the diesel engine is raised by compression of the combustion air in the engine-mounted turbocharger before the air enters the cylinders."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Compressing intake air heats it up, so turbocharged diesel engines route the hot pressurised air through a heat exchanger called an intercooler; cooling the air lets more air pack into each cylinder and boosts power.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "U.S. EPR Final Safety Analysis Report, Section 9.5.8: Diesel Generator Air Intake and Exhaust System",
+          "publisher": "US Nuclear Regulatory Commission",
+          "url": "https://www.nrc.gov/docs/ML1307/ML13073A704.pdf",
+          "words": "The cooled compressed air forces more air into each cylinder during the intake portion of the combustion cycle, increasing the horsepower of the engine."
+        },
+        {
+          "title": "Summary of Turbocharging as a Waste Heat Recovery System for a Variable Altitude Internal Combustion Engine",
+          "publisher": "ACS Omega (National Library of Medicine PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10413373/",
+          "words": "A traditional exhaust gas turbocharging system is composed of a turbine, a compressor, a drive shaft, an intercooler"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "Simple turbochargers can suffer from low-speed turbo lag before exhaust flow builds up, so modern diesel engines use designs such as variable-geometry turbochargers (VGT), two-stage systems or electric-assisted compressors to sharpen low-rev response.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Summary of Turbocharging as a Waste Heat Recovery System for a Variable Altitude Internal Combustion Engine",
+          "publisher": "ACS Omega (National Library of Medicine PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10413373/",
+          "words": "At low engine speed, EC2T is expected to improve the boost response and reduce the fuel consumption of the engine."
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "Custom made VGTs with no turbo-lag are used to flatten the torque-curve, widen naturally narrow power band of diesels"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "A failing turbocharger or boost leak in intake hoses, pipes or the intercooler cuts the supply of pressurised air to the cylinders, leaving excess fuel that burns incompletely and can cause black exhaust smoke.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Why your diesel ute or SUV is blowing black smoke",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/why-diesel-car-engine-blowing-black-smoke.html",
+          "words": "leaks in other air induction components such as hoses, pipes or the intercooler could also impact the supply of pressurised air into the combustion chamber."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Nearly all modern diesel engines use direct injection, spraying fuel directly into an open combustion chamber between the piston and cylinder head for higher efficiency than older indirect-injection designs.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "The fuel is injected directly into an open combustion chamber formed by the piston and cylinder head."
+        },
+        {
+          "title": "Common Rail Fuel Injection Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/AuE835_Projects_2009/lorico_project.html",
+          "words": "The common-rail injection diesel systems build upon direct-injection technology which allows fuel to be injected directly into the combustion chamber."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "A common-rail diesel system stores fuel in a high-pressure tube shared across all cylinders at pressures above 2,000 bar (about 30,000 psi), feeding individual electronically controlled injectors.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Common Rail Fuel Injection Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/AuE835_Projects_2009/lorico_project.html",
+          "words": "Common-rail injection systems use a rail to store the fuel at pressures in excess of 2,000 bar. This rail is shared between all cylinders"
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "A CMR system utilizes common HP tube/pipe that delivers fuel under extremely high pressures of 2,000+ bar (30,000+ psi) to individual solenoid or piezoelectric injectors."
+        },
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "Direct injection systems operate at very high pressures of up to 30,000 psi."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Unlike older engine-driven pumps whose injection pressure fell at low revs, a common rail maintains steady high pressure independent of engine speed so injectors spray finely atomised droplets that mix and burn cleanly from idle to full power.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Common Rail Fuel Injection Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/AuE835_Projects_2009/lorico_project.html",
+          "words": "The common rail allows a steady high-pressure supply of fuel independent of engine speed."
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "the atomization process always delivers finely dispersed tiny fuel droplets that mix with hot air completely and burn spontaneously and efficiently"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Modern electronically controlled common-rail injectors can deliver up to five separate pulses per combustion stroke—including tiny pilot or pre-injections before the main pulse—to shorten ignition delay and cut diesel knock, vibration and soot.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Common Rail Fuel Injection Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/AuE835_Projects_2009/lorico_project.html",
+          "words": "Such accurate control allows for up to 5 fuel injections per combustion stroke (\"pilot\", \"pre\", \"main\", \"after\", and \"post\" injections)."
+        },
+        {
+          "title": "Diesel engines for light-to-medium helicopters and airplanes",
+          "publisher": "Embry-Riddle Aeronautical University (International Journal of Aviation, Aeronautics, and Aerospace)",
+          "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1023&context=ijaaa",
+          "words": "Some advanced CMR CDI diesels deliver up to five discrete injections per stroke/per cylinder."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Diesel exhaust is a mix of fine carbon soot particles—visible as black smoke when fuel does not burn completely—and toxic gases including nitrogen oxides (NOx), which irritate airways and worsen asthma.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Why your diesel ute or SUV is blowing black smoke",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/why-diesel-car-engine-blowing-black-smoke.html",
+          "words": "Black smoke emitted from the tailpipe usually indicates that the fuel isn't burning completely."
+        },
+        {
+          "title": "Reducing exposure to diesel/petrol exhaust emissions in the agriculture industry fact sheet",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/resource-library/agriculture,-forestry-and-fishing-publications/farming-publications/reducing-exposure-to-diesel-and-petrol-exhaust-emissions-in-agriculture-fact-sheet/reducing-exposure-to-dieselpetrol-exhaust-emissions-in-the-agriculture-industry-fact-sheet",
+          "words": "Diesel exhaust is a mixture of fine carbon particles (soot) and a number of toxic gases and chemicals."
+        },
+        {
+          "title": "What is AdBlue?",
+          "publisher": "RAC Western Australia",
+          "url": "https://rac.com.au/horizons/drive/what-is-adblue",
+          "words": "irritation and inflammation of the respiratory system, exacerbation of asthma, and reduced immunity to respiratory infections."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "Warning: the World Health Organization's International Agency for Research on Cancer (IARC) classifies diesel exhaust as carcinogenic to humans (Group 1), because tiny soot particles penetrate deep into the lungs and long-term exposure raises the risk of heart and lung disease and cancer; limit idling, switch engines off when not in use, and avoid running diesels in enclosed or poorly ventilated spaces.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Reducing exposure to diesel/petrol exhaust emissions in the agriculture industry fact sheet",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/resource-library/agriculture,-forestry-and-fishing-publications/farming-publications/reducing-exposure-to-diesel-and-petrol-exhaust-emissions-in-agriculture-fact-sheet/reducing-exposure-to-dieselpetrol-exhaust-emissions-in-the-agriculture-industry-fact-sheet",
+          "words": "In June 2012, the International Agency for Research on Cancer (IARC) classified diesel engine exhaust fumes as carcinogenic to humans (Group 1 carcinogen)."
+        },
+        {
+          "title": "Controlling the risk of exposure to diesel exhaust",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/controlling-risk-exposure-diesel-exhaust",
+          "words": "The International Agency for Research on Cancer, which is part of the World Health Organization, classifies diesel exhaust as carcinogenic to humans (Group 1)."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Modern diesel vehicles fit a Diesel Particulate Filter (DPF) in the exhaust to trap soot and periodically burn it off into carbon dioxide and water vapour (regeneration), which normally requires periodic highway-speed driving to prevent the filter from blocking.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Toyota undertakes to improve consumer guarantees compliance",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/media-release/toyota-undertakes-to-improve-consumer-guarantees-compliance",
+          "words": "a Diesel Particulate Filter designed to capture particulate matter and transform it into carbon dioxide and water vapour through a process referred to as regeneration."
+        },
+        {
+          "title": "Why your diesel ute or SUV is blowing black smoke",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/why-diesel-car-engine-blowing-black-smoke.html",
+          "words": "Late-model diesels need to be driven at high speeds periodically so the system can 'burn off' foreign particles in these filters."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Warning: during DPF regeneration, exhaust components get hot enough to ignite dry grass or vegetation caught around the underbody or exhaust, risking a grass fire and injury to bystanders; avoid stopping over dry vegetation and follow the owner's manual on keeping the underbody clear.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Recall REC-001303: Toyota Motor Corporation Australia Limited — LandCruiser 2016-2020",
+          "publisher": "Australian Government Vehicle Recalls",
+          "url": "https://www.vehiclerecalls.gov.au/recalls/rec-001303",
+          "words": "If the vegetation combusts, there is a risk of vegetation fire, which may increase the risk of injury to bystanders or damage to property."
+        },
+        {
+          "title": "Safe use of high-temperature exhaust systems when transporting explosives",
+          "publisher": "Queensland Government (Business Queensland)",
+          "url": "https://www.business.qld.gov.au/industries/mining-energy-water/explosives-fireworks/requirements/transporting/exhaust-systems",
+          "words": "The risk of the exhaust system coming into contact with combustible materials creates the potential to start a fire under the vehicle."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Australia reduced the maximum allowable sulphur content in diesel fuel to 10 parts per million (ppm) to cut exhaust pollution and support modern emission-control systems.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Safe use of high-temperature exhaust systems when transporting explosives",
+          "publisher": "Queensland Government (Business Queensland)",
+          "url": "https://www.business.qld.gov.au/industries/mining-energy-water/explosives-fireworks/requirements/transporting/exhaust-systems",
+          "words": "Since 2003, Australian standards for fuel have also been tightened, with sulphur levels for diesel fuel reducing from 500ppm to 10ppm."
+        },
+        {
+          "title": "Sulphur content and diesel exhaust",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/car/eco-driving/sulphur-content-and-diesel-exhaust",
+          "words": "In 2009 the Australian limit of sulphur content in diesel was 10 ppm, a massive drop from 5000ppm in the early 2000's."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "Many modern diesels carry a separate tank of AdBlue—also known as Diesel Exhaust Fluid (DEF), a solution of urea and purified water—which is sprayed into the exhaust over a Selective Catalytic Reduction (SCR) catalyst to convert nitrogen oxides into harmless nitrogen and water.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Selective Catalytic Reduction (SCR)",
+          "publisher": "Transport for NSW",
+          "url": "https://www.transport.nsw.gov.au/operations/freight-hub/towards-net-zero-emissions-freight-policy/knowledge-hub/selective-catalytic",
+          "words": "A liquid called Diesel Exhaust Fluid (DEF) is sprayed onto exhaust gases flowing out of the engine (e.g., AdBlue)."
+        },
+        {
+          "title": "Adblue additive explained",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/adblue-additive-explained",
+          "words": "Adblue, or diesel exhaust fluid (DEF), is an almost colourless solution of urea and de-ionised water that is stored in a separate tank"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "If an SCR-equipped diesel vehicle runs out of AdBlue, it may enter reduced-power 'limp mode' or refuse to start until topped up—and filling the tank with plain water will not fool the system.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What is AdBlue?",
+          "publisher": "RAC Western Australia",
+          "url": "https://rac.com.au/horizons/drive/what-is-adblue",
+          "words": "Without it, your vehicle may not start, or 'limp mode' may be activated, causing the vehicle to lose power"
+        },
+        {
+          "title": "Adblue additive explained",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/adblue-additive-explained",
+          "words": "The car won't start if the system is 'dry' and won't be fooled into working if it runs out by filling with water"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "Warning: AdBlue is corrosive and is not a fuel additive, so pouring it into the diesel fuel tank can cause expensive fuel-system damage; if that happens, do not start the engine or turn on the ignition, wipe up any spills, and have a qualified technician drain and check the fuel system.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What is AdBlue?",
+          "publisher": "RAC Western Australia",
+          "url": "https://rac.com.au/horizons/drive/what-is-adblue",
+          "words": "never be added directly to a diesel vehicle's fuel tank; if it is, do not drive the vehicle or even turn on the ignition."
+        },
+        {
+          "title": "Adblue additive explained",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/adblue-additive-explained",
+          "words": "Adblue is not a fuel additive, is only required for vehicles with SCR systems and most definitely must not be put into the fuel tank"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "In September 2015, US regulators notified Volkswagen that affected diesel vehicles carried illegal 'defeat device' software that detected laboratory tests and switched full emissions controls on only during testing, while emitting up to 40 times the legal nitrogen oxides limit on the road.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Learn About Volkswagen Violations",
+          "publisher": "US Environmental Protection Agency",
+          "url": "https://www.epa.gov/vw/learn-about-volkswagen-violations",
+          "words": "meet emissions standards in the laboratory or testing station, but during normal operation, emit nitrogen oxides at levels up to 40 times the standard."
+        },
+        {
+          "title": "EPA, California Notify Volkswagen of Clean Air Act Violations",
+          "publisher": "California Air Resources Board",
+          "url": "https://ww2.arb.ca.gov/es/news/epa-california-notify-volkswagen-clean-air-act-violations",
+          "words": "detects when the car is undergoing official emissions testing, and turns full emissions controls on only during the test."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "In Australia, Volkswagen AG was ordered by the Federal Court to pay a $125 million penalty—standing after the High Court refused leave to appeal in November 2021—for importing more than 57,000 diesel vehicles fitted with two-mode emissions software between 2011 and 2015.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "High Court denies Volkswagen leave to appeal $125 million penalty",
+          "publisher": "Australian Competition and Consumer Commission",
+          "url": "https://www.accc.gov.au/media-release/high-court-denies-volkswagen-leave-to-appeal-125-million-penalty",
+          "words": "The High Court has dismissed Volkswagen AG's application for special leave to appeal the $125 million penalty ordered by the Federal Court in December 2019"
+        },
+        {
+          "title": "Volkswagen to pay $125 million for cheating emission regulations in Australia",
+          "publisher": "Drive",
+          "url": "https://www.drive.com.au/news/volkswagen-to-pay-125-million-for-cheating-emission-regulations-in-australia/",
+          "words": "In Australia, the company imported more than 57,000 vehicles between 2011 and 2015 fitted with the deceptive software."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Diesel is refined from heavier crude oil fractions than petrol, making it less volatile and oilier—an important property because high-pressure diesel fuel pumps and injectors rely on the diesel fuel itself for lubrication.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "Diesel fuel is heavier than gasoline because it is obtained from the residue of the crude oil after the more volatile fuels have been removed."
+        },
+        {
+          "title": "I put the wrong fuel in my car! What should I do?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/fuel/wrong-fuel-in-car",
+          "words": "A diesel fuel pump operates on very fine tolerance at high pressures and is lubricated by diesel fuel."
+        },
+        {
+          "title": "Fuel Quality Program: Additional Information",
+          "publisher": "Missouri Department of Agriculture",
+          "url": "https://agriculture.mo.gov/weights/fuel/additional-testing.html",
+          "words": "Diesel fuel injection equipment has some reliance on lubricating properties of the diesel fuel."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Because diesel is denser and holds more carbon per litre than petrol, burning one litre of diesel releases about 2.7 kg of carbon dioxide, compared with about 2.3 kg per litre of petrol.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Measures of Australia's Progress, 2010: Fuel consumption and emissions",
+          "publisher": "Australian Bureau of Statistics",
+          "url": "https://www.abs.gov.au/ausstats/abs@.nsf/2f762f95845417aeca25706c00834efa/5c9180c568d1da9cca25779e001c471a!OpenDocument",
+          "words": "For every litre of petrol used, 2.3kg of carbon dioxide is released. For diesel, this figures rises to 2.7kg"
+        },
+        {
+          "title": "Auto$mart: Learn the facts — Fuel consumption and CO2",
+          "publisher": "Natural Resources Canada",
+          "url": "https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/oee/pdf/transportation/fuel-efficient-technologies/autosmart_factsheet_6_e.pdf",
+          "words": "Denser hydrocarbon fuels, such as diesel, contain more carbon and will therefore produce more CO2 for a given volume of fuel."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "Diesel is rated by its cetane number—the opposite principle to petrol's octane rating—because a higher cetane number means the fuel self-ignites more easily when injected, giving smoother combustion and easier cold starts.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "However, the higher the cetane rating, the easier the fuel will ignite once injected into the diesel combustion chamber."
+        },
+        {
+          "title": "Fuel Quality Program: Additional Information",
+          "publisher": "Missouri Department of Agriculture",
+          "url": "https://agriculture.mo.gov/weights/fuel/additional-testing.html",
+          "words": "A long ignition delay (low cetane) in a diesel engine will result in rapid pressure rise that can cause undesirable audible knock"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Warning: putting petrol into a diesel vehicle can severely damage the high-pressure fuel pump, injectors and engine, because petrol acts as a solvent that strips diesel's lubrication and can cause uncontrolled detonation under high compression; do not turn on the ignition or start the engine, do not try to siphon the tank, and call roadside assistance for a tow—or, if already driving, stop safely and switch off immediately.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "I put the wrong fuel in my car! What should I do?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/fuel/wrong-fuel-in-car",
+          "words": "When petrol is added to diesel it reduces its lubrication properties, which can damage the fuel pump through metal-to-metal contact and create metal particles"
+        },
+        {
+          "title": "What to do if you put the wrong fuel in your car",
+          "publisher": "RAC Western Australia",
+          "url": "https://rac.com.au/horizons/drive/wrong-fuel-car",
+          "words": "If petrol, which is a solvent, enters the fuel system of a diesel engine, it significantly reduces the lubrication abilities of the diesel fuel"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Warning: diesel bowser nozzles are deliberately wider than petrol nozzles so they will not easily fit into most petrol filler necks, but if diesel does enter a petrol tank, running the engine can cause rough operation and heavy white smoke; do not start or drive the vehicle, and arrange roadside assistance to tow it for safe fuel draining.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "I put the wrong fuel in my car! What should I do?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/fuel/wrong-fuel-in-car",
+          "words": "Diesel bowser nozzles are deliberately larger than petrol ones, so won't fit into the filler neck of most petrol cars."
+        },
+        {
+          "title": "What to do if you put the wrong fuel in your car",
+          "publisher": "RAC Western Australia",
+          "url": "https://rac.com.au/horizons/drive/wrong-fuel-car",
+          "words": "If you start the engine, you might find it won't run as smoothly and, more noticeably, there could be a significant amount of white smoke"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "Cold mornings are harder for diesels not only because cold cylinders resist compression ignition, but also because paraffin wax naturally present in regular diesel crystallises ('waxes') at low temperatures, blocking fuel filters and lines and stopping the engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Extreme weather",
+          "publisher": "Transport for NSW",
+          "url": "https://www.transport.nsw.gov.au/roadsafety/road-users/drivers/extreme-weather",
+          "words": "Diesel 'waxes' at low temperatures, which will block the fuel system and immobilise the vehicle."
+        },
+        {
+          "title": "Fuel Quality Program: Additional Information",
+          "publisher": "Missouri Department of Agriculture",
+          "url": "https://agriculture.mo.gov/weights/fuel/additional-testing.html",
+          "words": "cloud point helps to determine the temperature at which paraffin crystals will begin to block fuel filters and lines and cause starting and stalling problems"
+        },
+        {
+          "title": "Chapter 5: Diesel Fuel Systems (NAVEDTRA 14264A)",
+          "publisher": "United States Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655897/-1/-1/1/140620-N-ZZ182-6546.pdf",
+          "words": "Cloud point is the temperature at which wax crystals in the fuel (paraffin base) begin to settle out"
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "When travelling into sub-zero snowfields, Australian road authorities and motoring clubs advise refuelling diesel vehicles with winter-formulated 'Alpine Diesel' to prevent the fuel from waxing.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Extreme weather",
+          "publisher": "Transport for NSW",
+          "url": "https://www.transport.nsw.gov.au/roadsafety/road-users/drivers/extreme-weather",
+          "words": "ensure you use fuel that's formulated for use in cold conditions, such as 'Alpine Diesel'."
+        },
+        {
+          "title": "Our top 10 tips for driving in the snow",
+          "publisher": "RAA South Australia",
+          "url": "https://samove.raa.com.au/our-top-10-tips-for-driving-in-the-snow/",
+          "words": "if you're travelling in sub-zero temperatures and your vehicle is a diesel, it must be fuelled with alpine diesel fuel"
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "Biodiesel is a renewable fuel made from plant oils, animal fats or recycled cooking grease through a chemical process called transesterification (esterification), and is covered by its own fuel standard in Australia.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regulating Australian fuel quality",
+          "publisher": "Australian Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.dcceew.gov.au/climate-change/emissions-reduction/regulating-fuel-quality",
+          "words": "The biodiesel fuel standard describes diesel obtained from esterification of oil derived from plant and/or animal material."
+        },
+        {
+          "title": "Biofuels explained: Biodiesel, renewable diesel, and other biofuels",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php",
+          "words": "Biodiesel is produced by transesterification of vegetable oils and animal fats."
+        },
+        {
+          "title": "Alternative Fuels Data Center: Biodiesel Fuel Basics",
+          "publisher": "US Department of Energy",
+          "url": "https://afdc.energy.gov/fuels/biodiesel-basics",
+          "words": "Biodiesel is a renewable, biodegradable fuel manufactured domestically from vegetable oils, animal fats, or recycled restaurant grease."
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "says": "Biodiesel is commonly blended with petroleum diesel—raising the fuel's cetane number and improving lubricity—but drivers should check the vehicle manufacturer's warranty before using higher blends, which also gel more readily in cold weather.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Alternative Fuels Data Center: Diesel Vehicles Using Biodiesel",
+          "publisher": "US Department of Energy",
+          "url": "https://afdc.energy.gov/vehicles/diesel",
+          "words": "Biodiesel raises the cetane number of the fuel and improves fuel lubricity."
+        },
+        {
+          "title": "Alternative Fuels Data Center: Biodiesel Blends",
+          "publisher": "US Department of Energy",
+          "url": "https://afdc.energy.gov/fuels/biodiesel-blends",
+          "words": "Users should always consult their vehicle and engine warranty statements before using biodiesel."
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "says": "Renewable diesel—regulated in Australia under the paraffinic diesel standard—is also made from fats and oils, but uses hydrotreating (hydrogenation) to produce a hydrocarbon chemically equivalent to petroleum diesel that can be used neat or blended in any ratio.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Alternative Fuels Data Center: Renewable Diesel",
+          "publisher": "US Department of Energy",
+          "url": "https://afdc.energy.gov/fuels/renewable-diesel",
+          "words": "Renewable diesel and biodiesel are not the same fuel. Renewable diesel is a hydrocarbon produced most often by hydrotreating"
+        },
+        {
+          "title": "Biofuels explained: Biodiesel, renewable diesel, and other biofuels",
+          "publisher": "US Energy Information Administration",
+          "url": "https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php",
+          "words": "Renewable diesel is a hydrocarbon that is chemically equivalent to petroleum diesel"
+        },
+        {
+          "title": "Regulating Australian fuel quality",
+          "publisher": "Australian Department of Climate Change, Energy, the Environment and Water",
+          "url": "https://www.dcceew.gov.au/climate-change/emissions-reduction/regulating-fuel-quality",
+          "words": "The paraffinic diesel fuel standard describes paraffinic diesel, including renewable diesel."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "Exact cylinder air temperature at the end of the compression stroke (e.g. °C range): US Navy NAVEDTRA 14264A states 800 °F to 1200 °F, but the second university PDF source had OCR corruption on its Celsius figures, so the heating effect is stated qualitatively instead.",
+    "Exact percentage NOx reduction from SCR / AdBlue systems (e.g. 70–90%): Transport for NSW cites 70–90%, but a second independent page opened during this session did not verify the same general percentage range across all vehicles, so the NOx conversion is described qualitatively.",
+    "Exact temperature at which ordinary Australian diesel begins to wax (e.g. -6 °C): RAA South Australia mentions around -6 °C, while Transport for NSW and fuel quality authorities note that cloud point varies with regional seasonal formulations and did not confirm a single universal waxing temperature.",
+    "Exact diesel volumetric energy content figures (38.6 GJ/kL gross in Australia; 113% of a US petrol-E10 gallon): ASIC (citing DCCEEW 2025 NGA Factors) lists 38.6 GJ/kL and US DOE AFDC lists 113%, but DCCEEW's 2026 NGA PDF truncated before the diesel table when opened, so diesel's higher energy density per litre is stated without relying on a single-source number.",
+    "Exact DPF regeneration surface and soot-burn temperatures (>300 °C and >600 °C): Business Queensland gives those figures, while Australian Government Vehicle Recalls confirms the dry-vegetation fire risk without exact temperatures, so the fire warning omits single-source temperatures.",
+    "Step-by-step servicing or repair instructions (such as siphoning misfuelled tanks, bleeding high-pressure fuel lines, cleaning DPFs or replacing glow plugs): omitted under the no-repair-steps rule and Australian motoring-club advice to call roadside assistance or a qualified technician."
+  ]
+}
