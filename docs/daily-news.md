@@ -142,3 +142,5 @@ At most 40 Gemini calls a run for the stories. The job may take 45 minutes. The 
 After each run Lull checks itself and saves `data/daily/news-check.json`: the date, each gap with its reason, the paid calls and pictures used, and every candidate left out and why. A missing story, long read, lens or comic is a gap. No comic on a day of only sad stories is not. The outside timer reads that file at about 7:30 AM, emails Will if there is a gap or no file for today, and asks for one more run.
 
 The picture stage has its own limit of 10 pictures a day. A manual run may tick **pictures only**, which leaves the stories alone. That run is for `grok/daily-pictures` and never saves to `main`. Start the job with `node tools/run-daily-news.mjs`.
+
+Bubble Gauge is written after all of this, by its own steps, with up to six more calls on the free key. See [docs/bubble-gauge.md](bubble-gauge.md).
