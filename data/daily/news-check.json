@@ -1,12 +1,194 @@
 {
-  "dateISO": "2026-12-24",
-  "checkedAt": "2026-12-24T01:31:24.706Z",
-  "ok": true,
+  "dateISO": "2026-12-25",
+  "checkedAt": "2026-12-24T23:55:55.880Z",
+  "ok": false,
   "stories": 4,
-  "gaps": [],
+  "gaps": [
+    {
+      "what": "No full story for markets",
+      "why": "It failed the writing or fact checks."
+    },
+    {
+      "what": "No full story for politics",
+      "why": "It failed the writing or fact checks."
+    },
+    {
+      "what": "No full story for tech",
+      "why": "It failed the writing or fact checks."
+    }
+  ],
   "used": {
-    "paidLensCalls": 22,
-    "pictures": 10
+    "paidLensCalls": 26,
+    "pictures": 7
   },
-  "leftOut": []
+  "leftOut": [
+    {
+      "topic": "politics",
+      "title": "Airbnb, Sportsbet donated to Victorian Labor ahead of disastrous election",
+      "source": "ABC politics",
+      "why": "Lull already ran it on Wednesday 23 December."
+    },
+    {
+      "topic": "politics",
+      "title": "Helicopter, boats called in to evacuate Three Capes bushwalkers",
+      "source": "ABC politics",
+      "why": "Lull already ran it on Wednesday 23 December."
+    },
+    {
+      "topic": "tech",
+      "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
+      "source": "Guardian technology",
+      "why": "Lull already ran it on Thursday 24 December."
+    },
+    {
+      "topic": "tech",
+      "title": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
+      "source": "Guardian technology",
+      "why": "Lull already ran it on Wednesday 23 December."
+    },
+    {
+      "topic": "insurance",
+      "title": "Insurance rising at twice the rate of other costs forcing Australian car owners to downgrade or go without",
+      "source": "Guardian Australia business",
+      "why": "Lull already ran it on Thursday 24 December."
+    },
+    {
+      "topic": "markets",
+      "title": "Shoppers flock for seafood, last-minute presents on Christmas Eve",
+      "source": "ABC business",
+      "why": "Gemini: Human-interest Christmas shopping story, not primarily about economic data."
+    },
+    {
+      "topic": "markets",
+      "title": "Canadian banks seek to ease cash shortage concerns after cyber-attack warning",
+      "source": "BBC World",
+      "why": "Gemini: Concerns banking logistics and cyber warning, not financial market movements."
+    },
+    {
+      "topic": "markets",
+      "title": "‘Sixty litres of custard’: Woolworths’ ‘weird’ Christmas Eve bargains after weeks of cyber-attack drama",
+      "source": "Guardian Australia",
+      "why": "Gemini: About supermarket inventory chaos following a hack, not wider markets."
+    },
+    {
+      "topic": "markets",
+      "title": "Sale of Meta smart glasses banned in Netherlands",
+      "source": "BBC World",
+      "why": "Gemini: Product regulatory ban on smart glasses, not financial markets."
+    },
+    {
+      "topic": "markets",
+      "title": "Giant airship company goes into administration",
+      "source": "BBC business",
+      "why": "Gemini: Single company insolvency without broader market impact details."
+    },
+    {
+      "topic": "markets",
+      "title": "US says trade truce with China extended, but Beijing is silent",
+      "source": "ABC business",
+      "why": "Gemini: Trade policy diplomacy story rather than market data or prices."
+    },
+    {
+      "topic": "politics",
+      "title": "Australian survivor of Pakistan terror attack forced to hide in bathroom for hours",
+      "source": "ABC News Australia",
+      "why": "Gemini: Personal survivor account requesting terror declaration, not an official political decision."
+    },
+    {
+      "topic": "politics",
+      "title": "PM and opposition leader wish Australians a Merry Christmas",
+      "source": "ABC politics",
+      "why": "Gemini: Routine ceremonial Christmas greetings, not a political decision or law."
+    },
+    {
+      "topic": "politics",
+      "title": "Supré apologises to 32,000 online shoppers after hackers stole credit card details over six weeks",
+      "source": "Guardian Australia",
+      "why": "Gemini: Corporate cyber attack and data breach, not political governance."
+    },
+    {
+      "topic": "politics",
+      "title": "Anthony Albanese and Angus Taylor acknowledge cost-of-living pressures in Christmas messages",
+      "source": "Guardian Australian politics",
+      "why": "Gemini: Ceremonial Christmas messages rather than political policy decisions or votes."
+    },
+    {
+      "topic": "politics",
+      "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
+      "source": "BBC World",
+      "why": "Gemini: War ceasefire developments rather than a legislative or political election process."
+    },
+    {
+      "topic": "politics",
+      "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
+      "source": "BBC World",
+      "why": "Gemini: Frontline military perspective during ceasefire, not political governance."
+    },
+    {
+      "topic": "politics",
+      "title": "Months after Trump's threat to 'take' Cuba, US starts military exercise",
+      "source": "ABC News Australia",
+      "why": "Gemini: Military training exercise, not a decision, vote, law or election."
+    },
+    {
+      "topic": "politics",
+      "title": "Christmas Eve storm bring flight chaos and flood warnings to US",
+      "source": "BBC World",
+      "why": "Gemini: Severe weather event causing travel disruption, not politics."
+    },
+    {
+      "topic": "tech",
+      "title": "How AI ‘bad bots’ are threatening public access to UK cultural archives",
+      "source": "Guardian technology",
+      "why": "Gemini: Broader analytical feature on data scraping rather than a breaking event."
+    },
+    {
+      "topic": "tech",
+      "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+      "source": "Guardian technology",
+      "why": "Gemini: Duplicate story about Meta smart glasses ban."
+    },
+    {
+      "topic": "tech",
+      "title": "Could placing datacenters at sea avoid the environmental harms they pose on land?",
+      "source": "Guardian technology",
+      "why": "Gemini: Speculative analysis piece on floating datacenters, not a new event."
+    },
+    {
+      "topic": "tech",
+      "title": "‘This is an urgent moment’: OpenAI chief Sam Altman calls for greater AI oversight",
+      "source": "Guardian technology",
+      "why": "Gemini: Social media opinion comments by CEO calling for oversight."
+    },
+    {
+      "topic": "tech",
+      "title": "Public warning needed as vulnerable people turn to AI chatbots, says Mind",
+      "source": "Guardian technology",
+      "why": "Gemini: Charity's public call for awareness, not a new tech event."
+    },
+    {
+      "topic": "tech",
+      "title": "‘Like cuddling an oversized fluffy teddy bear’: the best electric blankets and heated throws in the UK – tested",
+      "source": "Guardian technology",
+      "why": "Gemini: Product review of electric blankets, not tech news."
+    },
+    {
+      "topic": "insurance",
+      "title": "Happy holidays from Insurance Business: thank you, Australia",
+      "source": "Insurance Business Australia",
+      "why": "Gemini: Holiday greeting note to readers, not substantive insurance news."
+    },
+    {
+      "topic": "insurance",
+      "title": "Court approves $7.7 billion Steadfast takeover and business split",
+      "source": "Insurance Business Australia",
+      "why": "Gemini: Corporate acquisition and split of insurance broker, not insurance coverage."
+    },
+    {
+      "topic": "politics",
+      "title": "The Coalition wanted to pass six bills before Christmas. It managed three",
+      "source": "ABC News Australia",
+      "why": "It touches a subject Lull leaves out."
+    }
+  ]
 }

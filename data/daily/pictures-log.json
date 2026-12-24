@@ -1,41 +1,108 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "stories": [
     {
-      "id": "insurance",
-      "tried": false,
+      "id": "markets",
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
-      "id": "markets",
-      "tried": false,
+      "id": "insurance",
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "politics",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "tech",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     }
   ],
-  "panels": [],
-  "scripts": [],
-  "chosen": null,
+  "panels": [
+    {
+      "script": "Virtual Commute",
+      "panel": 1,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "Virtual Commute",
+      "panel": 2,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "Virtual Commute",
+      "panel": 3,
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "scripts": [
+    {
+      "title": "Double the Grid",
+      "lastLine": "The traffic is just as slow on both screens.",
+      "localErrors": [],
+      "scores": {
+        "funny": 5,
+        "clear": 8,
+        "kind": 9,
+        "total": 22
+      }
+    },
+    {
+      "title": "Virtual Commute",
+      "lastLine": "You still end up waiting in the rain.",
+      "localErrors": [],
+      "scores": {
+        "funny": 6,
+        "clear": 8,
+        "kind": 9,
+        "total": 23
+      }
+    },
+    {
+      "title": "Second Housing Market",
+      "lastLine": "You cannot sleep inside an open tab.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 8,
+        "kind": 8,
+        "total": 23
+      }
+    },
+    {
+      "title": "Radio Waves",
+      "lastLine": "Mute buttons are cheaper than noise-cancelling headphones.",
+      "localErrors": [],
+      "scores": {
+        "funny": 4,
+        "clear": 8,
+        "kind": 9,
+        "total": 21
+      }
+    },
+    {
+      "title": "Perfect Copy",
+      "lastLine": "At least the computer version has no parking meters.",
+      "localErrors": [],
+      "scores": {
+        "funny": 5,
+        "clear": 8,
+        "kind": 9,
+        "total": 22
+      }
+    }
+  ],
+  "chosen": "Virtual Commute",
   "skipped": null
 }
