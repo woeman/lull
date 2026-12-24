@@ -3,12 +3,22 @@
   "stories": [
     {
       "id": "insurance",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     },
     {
       "id": "markets",
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    },
+    {
+      "id": "politics",
       "tried": true,
       "passed": true,
       "reasons": []
@@ -16,68 +26,81 @@
   ],
   "panels": [
     {
+      "script": "The Mystery Bill",
       "panel": 1,
-      "passed": false,
-      "reasons": [
-        "lettering: S.L."
-      ]
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "The Mystery Bill",
+      "panel": 2,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "The Mystery Bill",
+      "panel": 3,
+      "passed": true,
+      "reasons": []
     }
   ],
   "scripts": [
     {
-      "title": "A Great Risk",
-      "lastLine": "No, it is a risk to their profits if they do not charge more.",
-      "localErrors": [
-        "panel 1 is over 14 words",
-        "the last line is over 12 words"
-      ],
-      "scores": null
-    },
-    {
-      "title": "The Formula",
-      "lastLine": "The computer simply likes having four hundred more dollars.",
+      "title": "Parked Risk",
+      "lastLine": "Sitting still costs more every year.",
       "localErrors": [],
       "scores": {
-        "funny": 8,
-        "clear": 9,
-        "kind": 9,
-        "total": 26
+        "funny": 6,
+        "clear": 8,
+        "kind": 8,
+        "total": 22
       }
     },
     {
-      "title": "Loyalty Discount",
-      "lastLine": "They charge you more because they know you will not leave.",
+      "title": "The Mystery Bill",
+      "lastLine": "The secret is just asking for more money.",
       "localErrors": [],
       "scores": {
         "funny": 8,
         "clear": 9,
-        "kind": 9,
-        "total": 26
+        "kind": 8,
+        "total": 25
       }
     },
     {
-      "title": "Safe Keeping",
-      "lastLine": "The car was safe, but their profit was not.",
+      "title": "Reward for Loyalty",
+      "lastLine": "Loyalty is an expensive hobby.",
       "localErrors": [],
       "scores": {
         "funny": 8,
         "clear": 9,
-        "kind": 9,
-        "total": 26
+        "kind": 8,
+        "total": 25
       }
     },
     {
-      "title": "Clear Explanations",
-      "lastLine": "It explains that you have the money and they want it.",
+      "title": "Safe and Sound",
+      "lastLine": "The car is safe, but your wallet is not.",
+      "localErrors": [],
+      "scores": {
+        "funny": 6,
+        "clear": 8,
+        "kind": 8,
+        "total": 22
+      }
+    },
+    {
+      "title": "Cost of Ownership",
+      "lastLine": "Then the insurance would finally be safe.",
       "localErrors": [],
       "scores": {
         "funny": 8,
-        "clear": 9,
-        "kind": 9,
-        "total": 26
+        "clear": 8,
+        "kind": 8,
+        "total": 24
       }
     }
   ],
-  "chosen": "The Formula",
-  "skipped": "comic panel 1 failed its check"
+  "chosen": "The Mystery Bill",
+  "skipped": null
 }
