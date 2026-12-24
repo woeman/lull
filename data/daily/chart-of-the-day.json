@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:55:12.265Z",
+ "updated": "2026-12-24T01:55:36.977Z",
  "days": [
   {
    "date": "2026-12-24",
@@ -492,8 +492,8 @@
    "date": "2027-01-21",
    "id": "hundred-beats-fifty",
    "chart": "banknotes",
-   "title": "The $100 note overtook the $50",
-   "fact": "There used to be more money in $50 notes than in $100 notes. Since June 2023 the hundreds have been ahead every month: $54.6 billion against $50.8 billion in November 2026.",
+   "title": "The $100 note pulls ahead of the $50",
+   "fact": "For years the two swapped places as the note holding the most money. Since June 2023 the hundreds have been ahead every month: $54.6 billion against $50.8 billion in November 2026.",
    "marks": [
     {
      "line": "hundreds",
