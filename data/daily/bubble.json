@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "dateISO": "2026-12-24",
+  "dateISO": "2026-12-25",
   "stage": "wobble",
   "name": "Wobble",
   "line": "Stretched, and some air is getting out.",
@@ -46,7 +46,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "Between July and September, Microsoft, Alphabet, Amazon and Meta spent US$1.15 on buildings and equipment for every dollar of cash their businesses made. The rest has to come from savings or new money. Only Microsoft has trimmed its plan for 2026, and it blamed late deliveries.",
+        "text": "On 28 October 2026, Microsoft said customers still want more than it can supply. In plans given in October 2026, it trimmed its 2026 plan from about US$175 billion to about US$170 billion, blaming late deliveries. Between July and September 2026, Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment, making US$175.5 billion in cash.",
         "by": "ai"
       },
       "links": [],
@@ -111,18 +111,10 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "New US export rules have cancelled some orders, and the chips are turning up secondhand. Thomas Malthus warned of a glut, when more is made than people will buy at a good price. This one started with a rule, not with buyers losing interest. In November Nvidia still expected its next quarter to beat its last.",
+        "text": "In the quarter to 25 October 2026, three buyers made up 36% of sales for Nvidia, creating a heavy reliance on very few firms. Even so, Nvidia sold US$115.8 billion in that quarter, which was 103% higher than a year earlier. Thomas Malthus argued that making more does not guarantee buyers, so whole industries can overbuild.",
         "by": "ai"
       },
-      "links": [
-        {
-          "kind": "story",
-          "id": "tech",
-          "title": "Nvidia chip glut hits resale market after US export curbs",
-          "from": "Guardian Australia business",
-          "dateISO": "2026-12-24"
-        }
-      ],
+      "links": [],
       "puffed": {
         "q": "Is it puffed up?",
         "rule": "Yes when a few very large buyers make up more than a third of Nvidia's sales.",
@@ -168,7 +160,7 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "The worried reading: in December OpenAI was reported to have cut its latest round from US$30 billion to as much as US$20 billion. The calm one: Anthropic's listing in November was the largest on record. John Maynard Keynes would see judges in a beauty contest, each guessing who the others will pick.",
+        "text": "Investors provide funding by giving cash to young businesses before they make regular profits. Robert Shiller describes a bubble as excitement that spreads from person to person, with rising prices as the news that spreads it. In November 2026, AI firms took about US$37 billion of the US$50 billion put into young companies, while Anthropic raised US$81.3 billion.",
         "by": "ai"
       },
       "links": [],
@@ -221,23 +213,16 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "Lenders charge extra when they are unsure of being paid back. For Oracle, that extra has more than doubled since June. Hyman Minsky's test was whether a borrower can pay from what it earns, or has to borrow more. Oracle has to raise money, though from July to September US banks kept their lending rules for larger firms about the same.",
+        "text": "Charles Kindleberger traced past manias from a real invention, to easy credit, to euphoria, to distress. In its quarter to 30 November 2026, Oracle spent US$24.4 billion more than its business made in cash. Between June and 18 December 2026, the extra interest on Oracle's 10-year debt, its credit spread, rose from about 1.6 points to about 3.56 points.",
         "by": "ai"
       },
       "links": [
         {
-          "kind": "story",
-          "id": "tech",
-          "title": "Nvidia chip glut hits resale market after US export curbs",
-          "from": "Guardian Australia business",
-          "dateISO": "2026-12-24"
-        },
-        {
           "kind": "market",
           "id": "us10y",
-          "title": "US 10-year yield: 5.03%, above its year average of 4.58%",
+          "title": "US 10-year yield: 5.04%, above its year average of 4.59%",
           "from": "US Department of the Treasury",
-          "dateISO": "2026-12-23"
+          "dateISO": "2026-12-24"
         }
       ],
       "puffed": {
@@ -285,7 +270,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "If AI sales never catch up with the building, shareholders and lenders would lose first. People who only use a chatbot would not. The two biggest labs sold at a pace of about US$131 billion a year by November, which is 16% of what the big four are spending on building.",
+        "text": "This gauge turns better if lab sales rise to match tech spending, but turns worse if building outpaces flat revenue. In October and November 2026, OpenAI and Anthropic together sold at a pace of about US$131 billion a year. That represents 16% of the about US$808 billion a year the big four built from July to September 2026.",
         "by": "ai"
       },
       "links": [],
@@ -337,33 +322,33 @@
     }
   ],
   "takeaway": {
-    "text": "AI looks stretched, and the first air is coming out, but this is not a shakeout. All five gauges are puffed up. Only the two about raising money are slipping, so the strain is on whoever has to raise money. Carlota Perez says a rush of overbuilding comes first and the years when most people gain come after. Watch for two things next: big tech cutting its building plans, and Nvidia expecting lower sales.",
-    "by": "ai"
+    "text": "5 of 5 gauges are puffed up and 2 of 5 are losing air. That is what the rules call a wobble. Joseph Schumpeter called it creative destruction: new industries grow by knocking over old ones, and some of the newcomers fall too.",
+    "by": "rule"
   },
   "economists": [
     {
       "name": "Thomas Malthus",
       "years": "1766 to 1834",
-      "says": "Thomas Malthus warned of a glut: more goods made than people will buy at a price that pays.",
+      "says": "Thomas Malthus argued that making more does not guarantee buyers, so whole industries can overbuild.",
       "link": "https://en.wikipedia.org/wiki/General_glut"
     },
     {
-      "name": "John Maynard Keynes",
-      "years": "1883 to 1946",
-      "says": "John Maynard Keynes likened markets to a beauty contest where you win by guessing who the other judges will pick.",
-      "link": "https://www.chicagobooth.edu/review/keyness-beauty-contest"
+      "name": "Robert Shiller",
+      "years": "born 1946",
+      "says": "Robert Shiller describes a bubble as excitement that spreads from person to person, with rising prices as the news that spreads it.",
+      "link": "https://www.nobelprize.org/prizes/economic-sciences/2013/shiller/lecture/"
     },
     {
-      "name": "Hyman Minsky",
-      "years": "1919 to 1996",
-      "says": "Hyman Minsky sorted borrowers into three: those who can repay in full, those who can only cover the interest, and those who must borrow more or sell something to cover either.",
-      "link": "https://levyweb.bard.edu/wp-content/uploads/2024/02/wp74.pdf"
+      "name": "Charles Kindleberger",
+      "years": "1910 to 2003",
+      "says": "Charles Kindleberger traced past manias from a real invention, to easy credit, to euphoria, to distress.",
+      "link": "https://www.progress.org/wiki/kindleberger-manias-panics-crashes/"
     },
     {
-      "name": "Carlota Perez",
-      "years": "born 1939",
-      "says": "Carlota Perez says a new technology goes through a rush of overbuilding first, and the years when most people gain from it come after.",
-      "link": "https://www.irishtimes.com/business/2025/08/23/brace-for-a-crash-before-the-golden-age-of-ai"
+      "name": "Joseph Schumpeter",
+      "years": "1883 to 1950",
+      "says": "Joseph Schumpeter called it creative destruction: new industries grow by knocking over old ones, and some of the newcomers fall too.",
+      "link": "https://www.econlib.org/library/Enc/CreativeDestruction.html"
     }
   ],
   "terms": [
