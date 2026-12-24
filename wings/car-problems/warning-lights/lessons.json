@@ -1,0 +1,419 @@
+{
+  "id": "warning-lights",
+  "intro": "Dashboard colours, red stop-now lights, the engine light, the charging light, and the safety lights for brakes, airbags and stability.",
+  "theory": ["physics-3", "physics-5", "chemistry-3"],
+  "live": true,
+  "lessons": [
+    {
+      "id": "warning-lights-1",
+      "title": "Red, amber, green or blue: reading the dashboard",
+      "steps": [
+        {
+          "heading": "A symbol that lights up",
+          "text": "A warning light on the dashboard is formally called a telltale. RACV says it appears when a sensor, a device that measures a condition such as tyre pressure, detects something outside normal limits.",
+          "facts": ["F1"]
+        },
+        {
+          "heading": "Red means stop safely",
+          "text": "Red warning lights signal the most urgent faults, such as low oil pressure, overheating or a brake problem. Red means stop safely as soon as you can.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "Amber means check it soon",
+          "text": "Amber, yellow or orange lights generally warn of a fault that needs prompt checking. RACV says red or flashing lights often mean an urgent problem.",
+          "facts": ["F3"]
+        },
+        {
+          "heading": "Green and blue are usually status lights",
+          "text": "Kia's guide says green lights usually confirm everyday systems such as dipped headlights are on. The same Kia guide says the high-beam indicator lights in blue when high beam is switched on.",
+          "facts": ["F4"]
+        },
+        {
+          "heading": "The brief light-up at start-up",
+          "text": "Most warning lights come on briefly when the ignition is switched on. RACV calls this a self-check, and the lights should switch off after a few seconds.",
+          "facts": ["F6"]
+        },
+        {
+          "heading": "A safety light that never appears",
+          "text": "An airbag, ABS or stability-control light that fails to come on at start-up is itself a fault. ABS means anti-lock brakes. A dead lamp cannot warn you, so have a mechanic check it.",
+          "facts": ["F8"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does a red warning light generally mean?",
+          "right": "An urgent fault: stop safely as soon as you can",
+          "wrong": [
+            "A system that is operating normally",
+            "A fault that can wait until the next service",
+            "That the high-beam headlights are switched on"
+          ],
+          "why": "Red means stop safely, because the light warns of an urgent or serious fault.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "How does RACV describe a flashing warning light?",
+          "right": "RACV says a flashing light often means an urgent problem",
+          "wrong": [
+            "RACV says a flashing light is always only a status lamp",
+            "RACV says a flashing light can wait until the next service",
+            "RACV says a flashing light means the system is working"
+          ],
+          "why": "RACV says red or flashing warning lights often mean an urgent or serious problem.",
+          "facts": ["F3"]
+        },
+        {
+          "ask": "Why do most warning lights come on briefly at start-up?",
+          "right": "As a self-check when the ignition is switched on",
+          "wrong": [
+            "To show that a serious fault is already present",
+            "To tell you the high beams are switched on",
+            "To warn that the engine oil pressure is low"
+          ],
+          "why": "RACV says most dashboard lights briefly illuminate at startup as a self-check.",
+          "facts": ["F6"]
+        },
+        {
+          "ask": "What does it mean if the airbag light fails to come on during the start-up check?",
+          "right": "That is itself a fault, so have a mechanic check it",
+          "wrong": [
+            "The airbags have already passed the check",
+            "The light is meant to stay dark until a crash",
+            "You can ignore it if the car still drives"
+          ],
+          "why": "A safety light that fails to illuminate at start-up is a fault, because a dead lamp cannot warn the driver.",
+          "facts": ["F8"]
+        }
+      ]
+    },
+    {
+      "id": "warning-lights-2",
+      "title": "Stop now: oil pressure, engine temperature and brakes",
+      "steps": [
+        {
+          "heading": "The oil film inside the engine",
+          "text": "An oil pump pushes engine oil under pressure from the sump, the oil store at the bottom of the engine. NRMA says the oil leaves a slippery film that cuts friction and carries heat away.",
+          "facts": ["F10"]
+        },
+        {
+          "heading": "The red oil-can light",
+          "text": "The red oil-can light means oil pressure is below a safe level. RACV says pull over and switch off the engine. Driving on can make the engine seize, meaning lock up.",
+          "facts": ["F11", "F12"]
+        },
+        {
+          "heading": "How coolant carries heat away",
+          "text": "Engine coolant is a mixture of water, antifreeze and corrosion inhibitors, chemicals that slow rust. Caltech says a water pump moves it, a thermostat regulates it, and the radiator cools it.",
+          "facts": ["F14"]
+        },
+        {
+          "heading": "The red thermometer light",
+          "text": "A red thermometer light warns that the engine is overheating. RACV says stop safely and turn the engine off. Driving on even a short distance can cause severe engine damage.",
+          "facts": ["F15"]
+        },
+        {
+          "heading": "Never open a hot radiator cap",
+          "text": "Never remove a hot radiator cap or coolant reservoir cap. The system is under pressure, so scalding liquid and steam can spray out and burn. Let the engine cool completely first.",
+          "facts": ["F16"]
+        },
+        {
+          "heading": "The red brake light",
+          "text": "If the red brake light stays on after the handbrake is released, stop safely. Mazda warns the brakes may not work at all, so have the car towed to a workshop.",
+          "facts": ["F18", "F19"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What should you do if the red oil-pressure light comes on while driving?",
+          "right": "Pull over safely and switch off the engine",
+          "wrong": [
+            "Keep driving until the next service station",
+            "Wait for the light to turn amber, then continue",
+            "Slow down and watch the light for a few kilometres"
+          ],
+          "why": "Low oil pressure is urgent, so pull over safely and switch off the engine.",
+          "facts": ["F11"]
+        },
+        {
+          "ask": "Why is it dangerous to keep driving with low oil pressure?",
+          "right": "Moving metal parts lose their protective oil film and can seize",
+          "wrong": [
+            "The battery stops charging, because oil pressure drives the alternator",
+            "Low oil pressure can lock the wheels under braking",
+            "The oil light means the coolant is about to boil"
+          ],
+          "why": "Without the oil film, friction and heat can cause severe engine damage or a seized engine.",
+          "facts": ["F10", "F12"]
+        },
+        {
+          "ask": "What should you do if the red engine-temperature light comes on?",
+          "right": "Pull over safely and turn the engine off",
+          "wrong": [
+            "Keep driving, because the light often goes out",
+            "Open the radiator cap as soon as you stop",
+            "Drive faster so more air cools the radiator"
+          ],
+          "why": "RACV says if the engine overheats, pull over safely and turn the engine off.",
+          "facts": ["F15"]
+        },
+        {
+          "ask": "If the red brake light stays on after the handbrake is released, what should you do?",
+          "right": "Stop safely and have the car towed to a workshop",
+          "wrong": [
+            "Keep driving if the pedal still feels firm",
+            "Pump the pedal until the light goes out",
+            "Drive slowly to the nearest workshop yourself"
+          ],
+          "why": "Mazda warns the brakes may not work at all, so stop safely and have the car towed.",
+          "facts": ["F19"]
+        }
+      ]
+    },
+    {
+      "id": "warning-lights-3",
+      "title": "The engine light: what it watches and how codes are read",
+      "steps": [
+        {
+          "heading": "The amber engine-shaped light",
+          "text": "The amber check engine light is formally the Malfunction Indicator Lamp. NRMA says it means the engine management computer, the computer that runs the engine, has detected a fault.",
+          "facts": ["F20"]
+        },
+        {
+          "heading": "What the light is watching",
+          "text": "The check engine light watches fuel, ignition and exhaust parts. RACV says causes can include misfires, when fuel fails to burn properly, faulty sensors, fuel problems or a loose fuel cap.",
+          "facts": ["F21"]
+        },
+        {
+          "heading": "Steady is not the same as flashing",
+          "text": "RACV says a steady check engine light may still allow careful driving, but the car should be checked soon. A flashing light can mean a fault that can damage the catalytic converter, which cleans exhaust.",
+          "facts": ["F22"]
+        },
+        {
+          "heading": "When a steady light still means stop",
+          "text": "Even a steady check engine light can come with trouble. RACV says if it appears with strange noises, smoke, loss of power or another warning light, pull over safely and call roadside assistance.",
+          "facts": ["F24"]
+        },
+        {
+          "heading": "A code is only a starting point",
+          "text": "The computer stores fault codes, short records of a detected fault. RACV says a fault code is only a starting point, and a mechanic must test the possible causes.",
+          "facts": ["F25", "F27"]
+        },
+        {
+          "heading": "Hiding the light does not fix the fault",
+          "text": "NRMA says switching off a warning light only treats the symptom. Mazda's CX-30 manual warns that disconnecting the battery while the check engine light is on can damage the engine and risk a fire.",
+          "facts": ["F28"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does a steady check engine light usually mean?",
+          "right": "The car may still be driven carefully, but it should be checked soon",
+          "wrong": [
+            "You must stop at once, even if the car drives normally",
+            "The light is only a reminder to fill the fuel tank",
+            "The fault will clear itself after a longer drive"
+          ],
+          "why": "RACV says a steady check engine light may still allow driving, but the car should be checked as soon as possible.",
+          "facts": ["F22"]
+        },
+        {
+          "ask": "What can a flashing check engine light warn of?",
+          "right": "A serious fault that can damage the catalytic converter",
+          "wrong": [
+            "A minor fault that can wait until the next service",
+            "A loose fuel cap that you can tighten and ignore",
+            "A warm-up reminder that clears once the engine is hot"
+          ],
+          "why": "A flashing check engine light signals an urgent fault that can damage the catalytic converter.",
+          "facts": ["F22"]
+        },
+        {
+          "ask": "What does a stored fault code tell a mechanic?",
+          "right": "It is a starting point that still needs further diagnosis",
+          "wrong": [
+            "It names the single part that must be replaced",
+            "It shows the fault has already been repaired",
+            "It means the warning light can be switched off"
+          ],
+          "why": "RACV says a fault code is merely a starting point towards a range of possible issues.",
+          "facts": ["F27"]
+        },
+        {
+          "ask": "Does switching off a warning light fix the fault behind it?",
+          "right": "No. It only hides the symptom, and the fault remains",
+          "wrong": [
+            "Yes, because the computer then forgets the fault",
+            "Yes, if the battery is disconnected overnight",
+            "Yes, once the light has been reset at a service"
+          ],
+          "why": "NRMA says removing a persistent warning light only treats the symptom and not the cause.",
+          "facts": ["F28"]
+        }
+      ]
+    },
+    {
+      "id": "warning-lights-4",
+      "title": "Battery and charging: the alternator behind the battery light",
+      "steps": [
+        {
+          "heading": "The battery starts the engine",
+          "text": "In a petrol or diesel car, the 12-volt starter battery stores chemical energy and turns it into direct current, electricity flowing one way. That burst feeds the starter motor, which cranks the engine.",
+          "facts": ["F29"]
+        },
+        {
+          "heading": "The alternator takes over",
+          "text": "Once the engine is running, the alternator, a generator the engine turns through a drive belt, takes over. RACV says it powers the lights and electronics and feeds current back into the battery.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "From spinning magnets to battery current",
+          "text": "An alternator makes alternating current, electricity that reverses direction, by spinning magnets past wire coils. Diodes, one-way electrical valves, convert that into direct current for the battery.",
+          "facts": ["F31"]
+        },
+        {
+          "heading": "The battery light is often a charging fault",
+          "text": "The red battery light looks like a battery, but RACV says it can point to the charging system. Common causes include a failing alternator, a broken drive belt or loose wiring.",
+          "facts": ["F32"]
+        },
+        {
+          "heading": "The car can stop without warning",
+          "text": "If charging fails, the car runs on the remaining battery charge, and the engine can stop. Mazda's CX-30 manual says do not continue driving. Carmakers differ on how the charging light behaves.",
+          "facts": ["F33", "F34"]
+        },
+        {
+          "heading": "High-voltage battery lights",
+          "text": "If a red high-voltage warning appears, stop safely, and get out if the handbook says so. A shock can kill, even with the car off, so never touch orange cables. Have a qualified technician check it.",
+          "facts": ["F37"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does the alternator do once the engine is running?",
+          "right": "It powers the car and keeps the battery charged",
+          "wrong": [
+            "It stores chemical energy while the engine is off",
+            "It cranks the engine in place of the starter motor",
+            "It turns the high-voltage pack into a 12-volt battery"
+          ],
+          "why": "RACV says the alternator charges the battery and powers the electrical systems.",
+          "facts": ["F30"]
+        },
+        {
+          "ask": "What can the red battery warning light point to?",
+          "right": "A charging-system fault, not merely a flat battery",
+          "wrong": [
+            "A battery that is simply low after a short trip",
+            "A charging system that is working normally",
+            "A starter motor that needs replacing soon"
+          ],
+          "why": "RACV says the battery light can point to the charging system rather than the battery itself.",
+          "facts": ["F32"]
+        },
+        {
+          "ask": "What can happen if the charging system fails while you are driving?",
+          "right": "The battery can drain, and the engine can stop",
+          "wrong": [
+            "The alternator will recharge the battery faster",
+            "The car will switch to a spare charging system",
+            "The lights will grow brighter as the battery drains"
+          ],
+          "why": "Once the remaining battery charge is used, the engine can stop.",
+          "facts": ["F33"]
+        },
+        {
+          "ask": "What should you do if a red or flashing high-voltage warning appears?",
+          "right": "Stop safely, and never touch the high-voltage parts",
+          "wrong": [
+            "Keep driving until the warning light goes out",
+            "Open the high-voltage battery cover to look inside",
+            "Wait beside the car until the warning clears"
+          ],
+          "why": "High-voltage systems can cause a fatal shock, so stop safely and never touch those parts.",
+          "facts": ["F37"]
+        }
+      ]
+    },
+    {
+      "id": "warning-lights-5",
+      "title": "The safety lights: ABS, airbags, stability control and tyre pressure",
+      "steps": [
+        {
+          "heading": "ABS keeps the wheels turning",
+          "text": "ABS, the anti-lock braking system, uses wheel-speed sensors to detect a wheel about to lock, meaning stop turning and skid. It pulses brake pressure so the driver keeps steering control.",
+          "facts": ["F38"]
+        },
+        {
+          "heading": "An ABS light on its own",
+          "text": "If the amber ABS light stays on by itself, the regular brakes still work, but anti-lock is off. Drive carefully and have a mechanic check it promptly.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "ABS and the red brake light together",
+          "text": "If the ABS light and the red brake light come on together, braking may not work normally. Rear wheels can lock quickly. Mazda's CX-30 manual says stop safely at once and have the car towed.",
+          "facts": ["F40"]
+        },
+        {
+          "heading": "The airbag light",
+          "text": "If the airbag light stays on, flashes or fails to appear at start-up, airbags may fail in a crash. Never tamper with them, because that can cause serious injury. Have a mechanic check it.",
+          "facts": ["F41"]
+        },
+        {
+          "heading": "Stability control on a slippery road",
+          "text": "Stability control compares steering with the car's path and can brake one wheel to help prevent a skid. A flashing light means it is working now. A steady light means it is off or faulty.",
+          "facts": ["F42", "F43"]
+        },
+        {
+          "heading": "The tyre-pressure light",
+          "text": "A steady tyre-pressure light means a tyre is under-inflated, which harms braking and can make the tyre fail. The system cannot spot sudden road damage, so still check your tyres with a gauge every month.",
+          "facts": ["F46", "F47"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "If the amber ABS light stays on by itself, what still works?",
+          "right": "The regular brakes, but not the anti-lock function",
+          "wrong": [
+            "Neither the regular brakes nor the anti-lock function",
+            "The anti-lock function, but not the regular brakes",
+            "Only the parking brake, not the foot brake"
+          ],
+          "why": "When the ABS light is on alone, the regular brakes still operate, but anti-lock is disabled.",
+          "facts": ["F39"]
+        },
+        {
+          "ask": "If the ABS light and the red brake light come on together, what does Mazda's CX-30 manual say?",
+          "right": "Stop safely at once, because braking may not work normally",
+          "wrong": [
+            "Keep driving, because ABS is only a helper",
+            "Brake hard to test whether the lights go out",
+            "Wait for the red light to go out before stopping"
+          ],
+          "why": "Mazda's CX-30 manual says stop in a safe place immediately if both lights come on.",
+          "facts": ["F40"]
+        },
+        {
+          "ask": "If the airbag warning light stays on, what should you do?",
+          "right": "Have a mechanic check it, and never tamper with airbag parts",
+          "wrong": [
+            "Keep driving, because the car still steers and brakes",
+            "Unplug the airbag fuse so the light goes out",
+            "Wait to see whether the light goes out on the next trip"
+          ],
+          "why": "Airbags may fail in a crash, so have a mechanic check the car and never tamper with the system.",
+          "facts": ["F41"]
+        },
+        {
+          "ask": "What does a flashing stability-control light mean?",
+          "right": "Stability control is working now to help prevent a skid",
+          "wrong": [
+            "Stability control has failed and must be switched off",
+            "The tyres are flat and the car should not be moved",
+            "The anti-lock brakes have switched themselves off"
+          ],
+          "why": "A flashing stability-control light means the system is actively helping to stabilise the car.",
+          "facts": ["F43"]
+        }
+      ]
+    }
+  ],
+  "more": []
+}

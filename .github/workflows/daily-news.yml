@@ -5,11 +5,17 @@ on:
     - cron: '17 19 * * *'
     - cron: '17 21 * * *'
   workflow_dispatch:
-  push:
-    branches:
-      - grok/daily-news
-    paths-ignore:
-      - 'data/daily/**'
+    inputs:
+      pictures_only:
+        description: Draw pictures only and leave the stories alone
+        type: boolean
+        default: false
+
+# One run at a time on each branch. A second start waits, then checks out what the
+# first one saved, so it only fills gaps and shares the same daily limits.
+concurrency:
+  group: daily-news-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -17,9 +23,9 @@ permissions:
 
 jobs:
   daily-news:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/grok/daily-news'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/grok/daily-news' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/grok/daily-pictures')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - name: Check out this branch
         uses: actions/checkout@v4
@@ -31,7 +37,11 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Use ffmpeg for WebP pictures
+        run: ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
       - name: Stop if GEMINI_API_KEY is missing
+        id: key
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -40,30 +50,27 @@ jobs:
             exit 1
           fi
 
-      - name: Stop if today's story already exists
-        id: today
-        run: |
-          DATE=$(TZ=Australia/Sydney date +%F)
-          echo "date=$DATE" >> "$GITHUB_OUTPUT"
-          if [ -f "data/daily/${DATE}.json" ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "Today's file data/daily/${DATE}.json already exists. Stopping."
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Write today's story
-        if: steps.today.outputs.exists != 'true'
+      - name: Write today's stories and market numbers
+        id: news
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node tools/daily-news.mjs
+          GEMINI_IMAGE_KEY: ${{ secrets.GEMINI_IMAGE_KEY }}
+          PICTURES_ONLY: ${{ inputs.pictures_only }}
+        run: node tools/run-daily-news.mjs
 
-      - name: Commit today's story
-        if: steps.today.outputs.exists != 'true'
+      # Free public figures, no key. It comes after the stories so the chart can join one, and it can never hold up the news.
+      - name: Refresh the charts and the chart of the day
+        if: always() && steps.key.outcome == 'success' && inputs.pictures_only != true
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node tools/daily-charts.mjs
+
+      - name: Commit today's files
+        if: always() && steps.key.outcome == 'success' && (steps.news.outcome == 'success' || steps.news.outcome == 'failure')
         run: |
-          DATE="${{ steps.today.outputs.date }}"
+          DATE=$(TZ=Australia/Sydney date +%F)
           BRANCH="${{ github.ref_name }}"
-          if [ "$BRANCH" != "main" ] && [ "$BRANCH" != "grok/daily-news" ]; then
+          if [ "$BRANCH" != "main" ] && [ "$BRANCH" != "grok/daily-news" ] && [ "$BRANCH" != "grok/daily-pictures" ]; then
             echo "Refusing to commit on $BRANCH."
             exit 1
           fi
@@ -71,8 +78,12 @@ jobs:
             echo "Refusing to save a test push onto main."
             exit 1
           fi
-          if [ ! -f "data/daily/${DATE}.json" ]; then
-            echo "No new story was saved. Yesterday's story stays on Home."
+          if [ "$BRANCH" = "main" ] && [ "${{ inputs.pictures_only }}" = "true" ]; then
+            echo "Pictures only saves to grok/daily-pictures, never to main."
+            exit 1
+          fi
+          if [ "$BRANCH" = "grok/daily-pictures" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "grok/daily-pictures saves only from the manual button."
             exit 1
           fi
           git config user.name "github-actions[bot]"
@@ -82,11 +93,26 @@ jobs:
             echo "Nothing to commit."
             exit 0
           fi
+          if [ ! -f "data/daily/${DATE}.json" ] && [ ! -f "data/daily/markets.json" ]; then
+            echo "No new story or market file was saved."
+            exit 1
+          fi
           git commit -m "Daily news: ${DATE}"
+          # If something else landed on this branch during the run, put today's save on top of it.
+          for TRY in 1 2 3; do
+            if git push origin "HEAD:${BRANCH}"; then exit 0; fi
+            echo "The branch moved while this ran. Putting today's save on top of it, try ${TRY}."
+            git fetch origin "$BRANCH"
+            if ! git rebase --onto FETCH_HEAD HEAD~1; then
+              git rebase --abort
+              echo "Someone else changed the same daily files. Nothing was overwritten."
+              exit 1
+            fi
+          done
           git push origin "HEAD:${BRANCH}"
 
       - name: Request a Pages build
-        if: steps.today.outputs.exists != 'true' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -96,3 +122,33 @@ jobs:
             -H "Authorization: Bearer ${GITHUB_TOKEN}" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds"
+
+      # Bubble Gauge comes last, after the news is saved and published, so nothing here can hold the news up.
+      # It uses the free writing key only. If it fails, the page keeps the last gauge with its own date.
+      - name: Write today's Bubble Gauge
+        id: bubble
+        if: always() && steps.key.outcome == 'success' && github.ref == 'refs/heads/main' && inputs.pictures_only != true
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node tools/bubble-gauge.mjs run
+
+      - name: Save Bubble Gauge
+        if: always() && steps.bubble.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily/bubble.json data/daily/bubble-log.json data/daily/bubble-ledger.json
+          if git diff --cached --quiet; then echo "Bubble Gauge is unchanged."; exit 0; fi
+          git commit -m "Bubble Gauge: $(TZ=Australia/Sydney date +%F)" -- data/daily/bubble.json data/daily/bubble-log.json data/daily/bubble-ledger.json
+          if ! git push origin HEAD:main; then
+            git fetch origin main
+            git rebase --onto FETCH_HEAD HEAD~1 || { git rebase --abort; echo "Not saved this time."; exit 1; }
+            git push origin HEAD:main
+          fi
+          curl -fsS -X POST -H "Accept: application/vnd.github+json" -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds"

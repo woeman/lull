@@ -1,0 +1,192 @@
+{
+"floors": [
+{"name": "Science", "wings": [
+ {"id": "life", "name": "Life", "bay": "Life", "stations": [
+  {"id": "anatomy", "name": "Anatomy", "existing": true},
+  {"id": "biology", "name": "Biology", "existing": true},
+  {"id": "genetics", "name": "Genetics"},
+  {"id": "medicines", "name": "Medicines and vaccines"},
+  {"id": "fermentation", "name": "Food and fermentation"},
+  {"id": "medical-scans", "name": "Medical scans"}
+ ]},
+ {"id": "matter-and-energy", "name": "Matter and energy", "bay": "Matter & Energy", "stations": [
+  {"id": "chemistry", "name": "Chemistry", "existing": true},
+  {"id": "physics", "name": "Physics", "existing": true},
+  {"id": "kitchen-chemistry", "name": "Everyday chemistry"},
+  {"id": "home-appliances", "name": "Home appliances"},
+  {"id": "flight", "name": "How things fly"},
+  {"id": "materials", "name": "What things are made of"}
+ ]},
+ {"id": "earth-and-space", "name": "Earth and space", "bay": "Earth & Space", "stations": [
+  {"id": "geography", "name": "Geography", "existing": true},
+  {"id": "geology", "name": "Geology", "existing": true},
+  {"id": "astronomy", "name": "Astronomy", "existing": true},
+  {"id": "weather", "name": "Weather"},
+  {"id": "oceans", "name": "Oceans"},
+  {"id": "space-travel", "name": "Space travel"}
+ ]},
+ {"id": "maths-and-reason", "name": "Maths and reason", "bay": "Reason", "stations": [
+  {"id": "mathematics", "name": "Mathematics", "existing": true},
+  {"id": "philosophy", "name": "Philosophy", "existing": true},
+  {"id": "chance", "name": "Chance and statistics"},
+  {"id": "logic", "name": "Logic"},
+  {"id": "money-maths", "name": "Money maths"},
+  {"id": "codes", "name": "Codes and computing"}
+ ]}
+]},
+{"name": "Engineering", "wings": [
+ {"id": "basics", "name": "The basics", "bay": "Engineering", "stations": [
+  {"id": "energy-at-work", "name": "Energy at work"},
+  {"id": "forces", "name": "Forces"},
+  {"id": "choosing-materials", "name": "Choosing a material"},
+  {"id": "mechanical-engineering", "name": "Mechanical engineering"},
+  {"id": "civil-engineering", "name": "Civil engineering"},
+  {"id": "chemical-engineering", "name": "Chemical engineering"}
+ ]},
+ {"id": "electrical", "name": "Electrical", "bay": "Engineering", "stations": [
+  {"id": "circuits", "name": "Circuits", "licensed": true},
+  {"id": "switches-and-safety", "name": "Switches and safety", "licensed": true},
+  {"id": "batteries", "name": "Batteries"},
+  {"id": "motors-and-generators", "name": "Motors and generators"},
+  {"id": "lights-and-heaters", "name": "Lights and heaters"},
+  {"id": "electronics", "name": "Electronics"}
+ ]},
+ {"id": "power", "name": "Power", "bay": "Engineering", "stations": [
+  {"id": "power-grid", "name": "The power grid", "licensed": true},
+  {"id": "coal-and-gas", "name": "Coal and gas power"},
+  {"id": "hydro", "name": "Hydro power"},
+  {"id": "wind-and-solar", "name": "Wind and solar", "licensed": true},
+  {"id": "nuclear", "name": "Nuclear power"},
+  {"id": "storing-power", "name": "Storing power"}
+ ]},
+ {"id": "signals", "name": "Signals", "bay": "Engineering", "stations": [
+  {"id": "sending-information", "name": "Sending information", "licensed": true},
+  {"id": "radio-and-tv", "name": "Radio and TV"},
+  {"id": "mobile-phones", "name": "Mobile phones"},
+  {"id": "internet", "name": "The internet"},
+  {"id": "satellites-and-gps", "name": "Satellites and GPS"},
+  {"id": "sound-gear", "name": "Microphones and speakers"}
+ ]},
+ {"id": "engines", "name": "Engines", "bay": "Engineering", "stations": [
+  {"id": "steam-engines", "name": "Steam engines"},
+  {"id": "petrol-engines", "name": "Petrol engines"},
+  {"id": "diesel-engines", "name": "Diesel engines"},
+  {"id": "two-stroke-engines", "name": "Two-stroke engines"},
+  {"id": "jet-engines", "name": "Jet engines"},
+  {"id": "electric-drive", "name": "Electric drive"}
+ ]},
+ {"id": "structures", "name": "Structures", "bay": "Engineering", "stations": [
+  {"id": "bridges", "name": "Bridges"},
+  {"id": "tall-buildings", "name": "Tall buildings"},
+  {"id": "dams", "name": "Dams"},
+  {"id": "tunnels", "name": "Tunnels"},
+  {"id": "gears-and-machines", "name": "Gears and machines"},
+  {"id": "aircraft-wings", "name": "Aircraft wings"}
+ ]}
+]},
+{"name": "Trades", "wings": [
+ {"id": "building-a-house", "name": "How a house is built", "bay": "Trades", "stations": [
+  {"id": "slab", "name": "The slab", "licensed": true},
+  {"id": "frame", "name": "The frame", "licensed": true},
+  {"id": "roof", "name": "The roof", "licensed": true},
+  {"id": "house-plumbing", "name": "Plumbing", "licensed": true},
+  {"id": "house-wiring", "name": "Wiring", "licensed": true},
+  {"id": "finishing", "name": "Finishing"}
+ ]},
+ {"id": "home-how-to", "name": "Home how-to", "bay": "Trades", "stations": [
+  {"id": "light-bulbs", "name": "Changing a light bulb"},
+  {"id": "running-toilet", "name": "A running toilet", "licensed": true},
+  {"id": "plasterboard", "name": "Patching plasterboard"},
+  {"id": "blocked-drain", "name": "A blocked drain", "licensed": true},
+  {"id": "painting", "name": "Painting a room"},
+  {"id": "hand-tools", "name": "Hand tools"}
+ ]},
+ {"id": "car-problems", "name": "Car problems", "bay": "Trades", "stations": [
+  {"id": "wont-start", "name": "A car that won't start"},
+  {"id": "warning-lights", "name": "Warning lights"},
+  {"id": "brake-noises", "name": "Brake noises", "takeItIn": true},
+  {"id": "overheating", "name": "Overheating"},
+  {"id": "tyres", "name": "Tyres"},
+  {"id": "servicing", "name": "Servicing"}
+ ]}
+]},
+{"name": "Business", "wings": [
+ {"id": "disciplines", "name": "The disciplines", "bay": "Business", "stations": [
+  {"id": "economics", "name": "Economics", "existing": true},
+  {"id": "marketing", "name": "Marketing"},
+  {"id": "management", "name": "Management"},
+  {"id": "finance", "name": "Finance"},
+  {"id": "accounting", "name": "Accounting"},
+  {"id": "operations", "name": "Operations"}
+ ]},
+ {"id": "run-a-cafe", "name": "Run a café", "bay": "Business", "stations": [
+  {"id": "site-and-rent", "name": "Site and rent"},
+  {"id": "menu-pricing", "name": "Menu pricing"},
+  {"id": "cafe-staff", "name": "Staff"},
+  {"id": "suppliers", "name": "Suppliers"},
+  {"id": "cafe-marketing", "name": "Finding customers"},
+  {"id": "the-books", "name": "The books"}
+ ]},
+ {"id": "your-money", "name": "Your own money", "bay": "Business", "stations": [
+  {"id": "payslips", "name": "Payslips"},
+  {"id": "tax-returns", "name": "Tax returns"},
+  {"id": "loans", "name": "Loans"},
+  {"id": "super", "name": "Super"},
+  {"id": "insurance", "name": "Insurance"},
+  {"id": "investing", "name": "Investing"}
+ ]}
+]},
+{"name": "Society", "wings": [
+ {"id": "history-and-power", "name": "History and power", "bay": "Society", "stations": [
+  {"id": "history", "name": "History", "existing": true},
+  {"id": "politics", "name": "Politics", "existing": true},
+  {"id": "wonders", "name": "Wonders of the World", "existing": true},
+  {"id": "voting", "name": "How voting works"},
+  {"id": "empires", "name": "Empires"},
+  {"id": "world-wars", "name": "The world wars"}
+ ]},
+ {"id": "law-and-rights", "name": "Law and your rights", "bay": "Society", "stations": [
+  {"id": "renting", "name": "Renting"},
+  {"id": "work-rights", "name": "Rights at work"},
+  {"id": "consumer-rights", "name": "Consumer rights"},
+  {"id": "contracts", "name": "Contracts"},
+  {"id": "courts", "name": "Courts"},
+  {"id": "making-laws", "name": "How laws are made"}
+ ]},
+ {"id": "everyday-health", "name": "Everyday health", "bay": "Society", "stations": [
+  {"id": "first-aid", "name": "First aid"},
+  {"id": "food-labels", "name": "Food labels"},
+  {"id": "sleep", "name": "Sleep"},
+  {"id": "exercise", "name": "Exercise"},
+  {"id": "common-illnesses", "name": "Common illnesses"},
+  {"id": "seeing-a-doctor", "name": "Seeing a doctor"}
+ ]}
+]},
+{"name": "Arts", "wings": [
+ {"id": "art-and-film", "name": "Art and film", "bay": "Arts & Culture", "stations": [
+  {"id": "art", "name": "Art & Architecture", "existing": true},
+  {"id": "film", "name": "Film", "existing": true},
+  {"id": "design", "name": "Design"},
+  {"id": "photography", "name": "Photography"},
+  {"id": "type", "name": "Type and lettering"},
+  {"id": "designing-buildings", "name": "How buildings are designed"}
+ ]},
+ {"id": "music", "name": "Music", "bay": "Arts & Culture", "stations": [
+  {"id": "music", "name": "Music", "existing": true},
+  {"id": "instruments", "name": "Instruments"},
+  {"id": "rhythm", "name": "Rhythm"},
+  {"id": "songwriting", "name": "Songwriting"},
+  {"id": "recording", "name": "Recording"},
+  {"id": "genres", "name": "Genres"}
+ ]},
+ {"id": "words-and-stories", "name": "Words and stories", "bay": "Arts & Culture", "stations": [
+  {"id": "literature", "name": "Literature & Poetry", "existing": true},
+  {"id": "mythology", "name": "Mythology & Religion", "existing": true},
+  {"id": "rhetoric", "name": "Rhetoric"},
+  {"id": "poetry", "name": "Poetry"},
+  {"id": "languages", "name": "Languages"},
+  {"id": "storytelling", "name": "Storytelling"}
+ ]}
+]}
+]
+}

@@ -1,0 +1,1444 @@
+{
+  "station": "warning-lights",
+  "wing": "car-problems",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Red, amber, green or blue: reading the dashboard",
+      "idea": "Dashboard lights—formally called telltales—use colours from green and blue (active features) to amber (check soon) and red (stop now), and briefly light up at start-up to test both the lamps and the systems behind them.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
+    },
+    {
+      "n": 2,
+      "title": "Stop now: oil pressure, engine temperature and brakes",
+      "idea": "Red oil pressure, engine temperature and brake lights warn of faults that can quickly destroy the engine or leave you without safe braking, so each requires stopping safely straight away.",
+      "facts": ["F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19"]
+    },
+    {
+      "n": 3,
+      "title": "The engine light: what it watches and how codes are read",
+      "idea": "The check engine light is driven by the car's On-Board Diagnostics computer watching engine and emissions sensors; steady means book a check soon, flashing warns of a fault that can damage the catalytic converter, and fault codes are only a starting point for a mechanic.",
+      "facts": ["F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28"]
+    },
+    {
+      "n": 4,
+      "title": "Battery and charging: the alternator behind the battery light",
+      "idea": "The battery starts the engine while the engine-driven alternator powers the car and recharges the battery on the move, so the red battery light warns of a charging fault that will soon drain the battery and stop the car.",
+      "facts": ["F29", "F30", "F31", "F32", "F33", "F34", "F35", "F36", "F37"]
+    },
+    {
+      "n": 5,
+      "title": "The safety lights: ABS, airbags, stability control and tyre pressure",
+      "idea": "Safety lights for ABS, airbags, stability control, steering and tyre pressure warn that a crash-avoidance or crash-protection system is degraded or off even when the car still drives, so each requires prompt inspection—or an immediate stop when paired with the red brake light.",
+      "facts": ["F38", "F39", "F40", "F41", "F42", "F43", "F44", "F45", "F46", "F47"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "Dashboard warning and status lights—formally called telltales (optical signals on the instrument panel that show when a device is switched on, working properly or faulty)—illuminate when a vehicle's electronic sensors (devices measuring conditions such as engine performance or tyre pressure) detect something outside normal limits.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "49 CFR § 571.101 — Standard No. 101; Controls and displays",
+          "publisher": "Electronic Code of Federal Regulations (U.S. National Highway Traffic Safety Administration)",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.101",
+          "words": "an optical signal that, when illuminated, indicates the actuation of a device, a correct or improper functioning or condition, or a failure to function."
+        },
+        {
+          "title": "Understanding dashboard warning lights",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/about-racv/newsroom/dashboard-warning-lights.html",
+          "words": "When a warning light appears, it's because a sensor has detected something operating outside normal parameters."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "Red warning lights signal the most urgent safety hazards or serious faults—such as low oil pressure, engine overheating or a brake problem—that require pulling over safely and stopping as soon as possible, and vehicle standards require mandatory red safety telltales to stay lit while the fault lasts.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Red dashboard lights usually indicate the most urgent problems and may require you to stop driving immediately."
+        },
+        {
+          "title": "What do the warning lights on my car dashboard mean?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-do-my-dashboard-warning-lights-mean",
+          "words": "A red warning light generally indicates a serious issue with your car. You should act quickly if your dashboard warning light is red"
+        },
+        {
+          "title": "49 CFR § 571.101 — Standard No. 101; Controls and displays",
+          "publisher": "Electronic Code of Federal Regulations (U.S. National Highway Traffic Safety Administration)",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.101",
+          "words": "for which the color red is required in table 1 to this section must not be cancelable while the underlying condition for their activation exists."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "Amber, yellow or orange dashboard lights generally warn of a less immediate fault that needs prompt checking—drivers can usually finish limited driving carefully, though ignoring them risks bigger mechanical or safety problems, and a flashing warning light is treated as urgent.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "red or flashing lights often mean you should stop driving immediately. amber lights usually allow limited driving but should be checked promptly."
+        },
+        {
+          "title": "What do the warning lights on my car dashboard mean?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-do-my-dashboard-warning-lights-mean",
+          "words": "As a rule, you may continue to drive a car with an orange dashboard warning light, but you should head to your local service centre"
+        },
+        {
+          "title": "Kia Dashboard Warning Lights",
+          "publisher": "Kia UK",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/uk/en/assets/static/owners/service-maintenance/Kia_Dashboard_Warning_Lights.pdf",
+          "words": "Amber may appear visually in Yellow or Orange on certain Kia models."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Green and blue dashboard lights normally provide status information rather than fault warnings: green confirms everyday systems such as dipped-beam headlights, front fog lights or cruise control are switched on, while blue shows that the high-beam headlights are active.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Green or blue lights - usually show a system is operating normally."
+        },
+        {
+          "title": "Kia Dashboard Warning Lights",
+          "publisher": "Kia UK",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/uk/en/assets/static/owners/service-maintenance/Kia_Dashboard_Warning_Lights.pdf",
+          "words": "When the high beam is switched on the High Beam Indicator will illuminate in blue."
+        },
+        {
+          "title": "Kia Dashboard Warning Lights",
+          "publisher": "Kia UK",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/uk/en/assets/static/owners/service-maintenance/Kia_Dashboard_Warning_Lights.pdf",
+          "words": "With the ignition switch in the ON position, the Low Beam Indicator illuminates in green when the light switch is in the Headlight position"
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "Dashboard symbols and colours differ between carmakers and even between models: Mazda's CX-5 owner's manual uses a blue thermometer indicator while the engine coolant is cold that turns off once warm, whereas Hyundai's Kona Hybrid Australian manual also uses white and grey icons for driver-assistance features in standby.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Dashboard lights can vary between manufacturers and even between models from the same manufacturer."
+        },
+        {
+          "title": "2019 Mazda CX-5 Owner's Manual: Low Engine Coolant Temperature Indicator Light (Blue)",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2019/cx5/contents/05020930.html",
+          "words": "The light illuminates continuously when the engine coolant temperature is low and turns off after the engine is warm."
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "Grey: When Lane Keeping Assist operating conditions are not satisfied."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Most dashboard warning lights illuminate briefly when the ignition is switched on as a built-in bulb check and system self-check—proving each lamp works and letting the car's electronic modules verify their readiness before the lights turn off.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Most dashboard lights briefly illuminate during startup as part of the vehicle's self-check system. They should switch off after a few seconds."
+        },
+        {
+          "title": "49 CFR § 571.101 — Standard No. 101; Controls and displays",
+          "publisher": "Electronic Code of Federal Regulations (U.S. National Highway Traffic Safety Administration)",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.101",
+          "words": "A telltale must not emit light except when identifying the malfunction or vehicle condition it is designed to indicate, or during a bulb check."
+        },
+        {
+          "title": "49 CFR § 571.126 — Standard No. 126; Electronic stability control systems",
+          "publisher": "Electronic Code of Federal Regulations (U.S. National Highway Traffic Safety Administration)",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.126",
+          "words": "each ESC malfunction telltale must be activated as a check of lamp function either when the ignition locking system is turned"
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "Start-up check timings differ by system and carmaker: in Hyundai's Kona Hybrid Australian manual, warning lights such as ABS, ESC and the engine light turn off after about 3 seconds while the airbag light stays on for 3 to 6 seconds, and Kia's K4 owner's manual similarly lists about 3 seconds for ABS and the engine light and about 6 seconds for the airbag light.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "It illuminates for 3-6 seconds and then goes off."
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "It illuminates for about 3 seconds and then goes off."
+        },
+        {
+          "title": "2025 Kia K4 Owner's Manual: Warning lights",
+          "publisher": "Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CL4/2025/en_US/topics/chapter4_17_1.html",
+          "words": "It appears for approximately 6 seconds and then goes off."
+        },
+        {
+          "title": "2025 Kia K4 Owner's Manual: Warning lights",
+          "publisher": "Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CL4/2025/en_US/topics/chapter4_17_1.html",
+          "words": "It appears for approximately 3 seconds and then goes off."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "A safety warning light such as the airbag, ABS or stability-control light that fails to illuminate at all during the ignition-on bulb check is itself a fault, just like a light that stays on after the engine starts, because a dead or disabled lamp cannot warn the driver when that system fails.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Brakes — Anti-lock braking and electronic control system (DVT 918)",
+          "publisher": "Department for Infrastructure (Northern Ireland)",
+          "url": "https://www.infrastructure-ni.gov.uk/articles/brakes-anti-lock-braking-and-electronic-control-system",
+          "words": "The ABS or ESC warning lamp: is missing MAJOR does not illuminate MAJOR"
+        },
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Air Bag/Seat Belt Pretensioner System Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68142100.html",
+          "words": "A problem in the system might be indicated under the following conditions. Have your vehicle inspected by an Authorized Mazda Dealer. Does not turn on"
+        },
+        {
+          "title": "Kia Dashboard Warning Lights",
+          "publisher": "Kia UK",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/uk/en/assets/static/owners/service-maintenance/Kia_Dashboard_Warning_Lights.pdf",
+          "words": "If the Airbag Warning light does not illuminate when the ignition switch is turned to the ON position"
+        },
+        {
+          "title": "10 CSR 10-5.381 On-Board Diagnostics Motor Vehicle Emissions Inspection",
+          "publisher": "U.S. Environmental Protection Agency",
+          "url": "https://www.epa.gov/sites/default/files/2017-09/documents/10-5381_0.pdf",
+          "words": "if the MIL is not illuminated while the key is in the on position and the engine is off (KOEO)."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "In some modern vehicles, serious faults trigger limp mode—a built-in protective computer setting that limits speed or engine power to minimise damage or danger—and drivers should pull over safely when an urgent light appears and check the owner's manual or consult a qualified mechanic rather than ignoring it.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do the warning lights on my car dashboard mean?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-do-my-dashboard-warning-lights-mean",
+          "words": "the vehicle going into ‘limp mode’, which can limit the vehicle’s top speed or its operating parameters in a bid to minimise damage"
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "the enhanced engine protection system that limits engine power is activated."
+        },
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "check whether the light is red, amber or flashing. If it is, pull over when safe to do so"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Inside a petrol or diesel engine, an oil pump pushes engine oil under pressure from the sump (the oil reservoir at the bottom of the engine) through internal passages, coating moving metal parts such as bearings and pistons in a slippery lubricating film that cuts friction and carries away heat.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How oil works in a car's engine",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-oil-works-in-a-car-engine",
+          "words": "As oil is pumped through the engine under pressure, it leaves behind it a special lubricating film (oil film) that creates a slippery surface"
+        },
+        {
+          "title": "How oil works in a car's engine",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-oil-works-in-a-car-engine",
+          "words": "Engine oil transfers heat away from lubricated engine components such as bearings, pistons, rings, valve stems and cylinder bores during operation."
+        },
+        {
+          "title": "Avoid a car breakdown",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/car/roadside-assistance/avoid-a-car-breakdown",
+          "words": "Your car’s oil is the most important fluid to keep on top of, as it lubricates the entire engine."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "The red oil-can warning light means engine oil pressure has dropped below a safe level—possible causes include low oil, oil leaks, a faulty oil pump or a blocked oil filter—so drivers must pull over safely and switch off the engine immediately.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If this light comes on while driving, pull over safely and switch off the engine as soon as possible."
+        },
+        {
+          "title": "How to check your engine oil",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/checking-engine-oil",
+          "words": "An illuminated oil-pressure warning light should be treated urgently. Stop somewhere safe and switch off the engine."
+        },
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Engine Oil Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68140800.html",
+          "words": "If the engine oil warning light turns on while driving, stop the vehicle in a safe place and stop the engine."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "Continuing to drive with low oil pressure removes the protective oil film between moving metal parts, causing rapid friction and heat that can lead to severe internal engine damage or a seized (locked-up) engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to check your engine oil",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/checking-engine-oil",
+          "words": "If the oil level becomes too low, increased friction and heat can cause severe engine damage or, in extreme cases, complete engine failure."
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "If the engine is not stopped immediately after the Engine Oil Pressure warning light is illuminated, severe damage could result."
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "it indicates that the oil pressure is too low, which may result in severe engine damage."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Some carmakers fit a separate oil-level warning light in addition to the red oil-pressure warning: Mazda's CX-30 manual includes an engine oil level warning light triggered around the minimum mark, and Kia's warning-lights guide notes a separate engine oil level warning light on diesel models.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Engine Oil Level Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68143700.html",
+          "words": "This warning light indicates that the engine oil level is around the MIN mark."
+        },
+        {
+          "title": "Kia Dashboard Warning Lights",
+          "publisher": "Kia UK",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/uk/en/assets/static/owners/service-maintenance/Kia_Dashboard_Warning_Lights.pdf",
+          "words": "Engine Oil level Warning Light (if equipped, on diesel vehicles only)* The Engine Oil Level Warning light will illuminate when the oil level is insufficient"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Engine coolant—a formulated mixture of water, antifreeze and corrosion inhibitors—is circulated through the engine by a water pump to absorb combustion heat, regulated by a temperature-controlled valve called a thermostat, and cooled by air passing through the radiator.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Question of the Week: Why Does an Engine Cooling System Have a Thermostat?",
+          "publisher": "California Institute of Technology",
+          "url": "https://www.caltech.edu/about/news/question-week-why-does-engine-cooling-system-have-thermostat-and-hos-does-it-relate-coolant",
+          "words": "This heat is transferred to the coolant being circulated through the engine by the water pump. Hoses carry the hot coolant to the radiator"
+        },
+        {
+          "title": "Question of the Week: Why Does an Engine Cooling System Have a Thermostat?",
+          "publisher": "California Institute of Technology",
+          "url": "https://www.caltech.edu/about/news/question-week-why-does-engine-cooling-system-have-thermostat-and-hos-does-it-relate-coolant",
+          "words": "The thermostat is like a valve that opens and closes as a function of its temperature"
+        },
+        {
+          "title": "How to check your car's coolant levels",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant",
+          "words": "a mixture of water and additives, including antifreeze and corrosion inhibitors, to help prevent overheating, freezing and internal corrosion."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "A red thermometer-in-liquid warning light—or a temperature gauge climbing into the red zone—warns that the engine is overheating (often from low coolant, a leak, a faulty radiator, a failed water pump or a broken drive belt); continuing to drive even a short distance can cause severe engine damage, while MG's ZS Australian handbook uses a flashing coolant lamp specifically to signal a coolant-temperature sensor fault.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "if the engine overheats, pull over safely and turn the engine off. Continuing to drive could cause severe engine damage."
+        },
+        {
+          "title": "What to do if your engine overheats",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/driving-tips/what-to-do-if-youre-engine-overheats",
+          "words": "The extent of engine damage and repair costs can be greatly increased by continuing to drive, even for a very short distance."
+        },
+        {
+          "title": "Why is my vehicle engine overheating?",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/faq/cm_autoservicing_why-is-my-vehicle-engine-overheating",
+          "words": "overheat due to water pump failure, leaks in the radiator or hoses, heater core failure, or on rare occasions the engines drive belt"
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "If this lamp flashes, it indicates that the coolant temperature sensor has a failure. Please stop the car as soon as safety permits."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "Because a car's cooling system operates under pressure, never remove the radiator cap or pressurised coolant reservoir cap while the engine is hot; scalding hot liquid and steam can spray out violently and cause severe burns, so the engine must cool completely before anyone inspects it.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to check your car's coolant levels",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant",
+          "words": "Never remove the radiator cap or coolant reservoir cap while the engine is hot. The cooling system can remain pressurised after driving"
+        },
+        {
+          "title": "How to check your car's coolant levels",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/how-to-check-coolant",
+          "words": "allow the engine to cool completely before opening the bonnet or inspecting the cooling system."
+        },
+        {
+          "title": "Federal Motor Vehicle Safety Standards; Radiator and Coolant Reservoir Caps (Proposed Rule, 2001)",
+          "publisher": "U.S. National Highway Traffic Safety Administration (Federal Register)",
+          "url": "https://www.federalregister.gov/documents/2001/06/01/01-13800/federal-motor-vehicle-safety-standards-radiator-and-coolant-reservoir-caps-venting-of-motor-vehicle",
+          "words": "A person close to the radiator may be sprayed with the hot fluid or steam that is ejected, and be scalded, possibly severely."
+        },
+        {
+          "title": "What to do if your engine overheats",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/driving-tips/what-to-do-if-youre-engine-overheats",
+          "words": "Never remove the radiator cap from a hot engine – it’s very dangerous as you could get scalded."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Car brakes use a hydraulic system (an enclosed liquid-filled network of cylinders and pipes): pressing the brake pedal pushes brake fluid through the sealed lines so pressure is transmitted evenly to apply stopping force at the wheels.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "College Physics 2e: 11.5 Pascal's Principle",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle",
+          "words": "a hydraulic system, which is an enclosed fluid system used to exert forces. The most common hydraulic systems are those that operate car brakes."
+        },
+        {
+          "title": "Antilock Braking Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/braking.html",
+          "words": "The main components of these systems include regular brake parts (such as the brake pedal, hydraulic cylinders and lines)"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "The red brake warning light—usually an exclamation mark inside a circle or the word \"BRAKE\"—turns on whenever the handbrake (parking brake) is engaged, and if it remains lit after the handbrake is fully released, or appears while driving, it signals low brake fluid or a braking system fault.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "The brake warning light may appear as an exclamation mark inside a circle or the word 'BRAKE'."
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "If the warning light illuminates with the parking brake released, it indicates the brake fluid level in the reservoir is low."
+        },
+        {
+          "title": "49 CFR § 571.135 — Standard No. 135; Light vehicle brake systems",
+          "publisher": "Electronic Code of Federal Regulations (U.S. National Highway Traffic Safety Administration)",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.135",
+          "words": "A drop in the level of the brake fluid in any master cylinder reservoir compartment to less than the recommended safe level"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "says": "Modern cars use a split (dual-circuit) hydraulic braking layout so one circuit can still slow two wheels if the other fails, but stopping takes harder pedal pressure, longer pedal travel and a much longer stopping distance—so if the red brake warning light stays on with the handbrake off, pull over safely and have a qualified workshop inspect or tow the car.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "With only one of the dual systems working, more than normal pedal travel and greater pedal force are required to stop the vehicle."
+        },
+        {
+          "title": "2025 Kia K4 Owner's Manual: Warning lights",
+          "publisher": "Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CL4/2025/en_US/topics/chapter4_17_1.html",
+          "words": "The vehicle will not stop in as short a distance with only a portion of the brake system working."
+        },
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Brake System Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68140200.html",
+          "words": "Driving with the brake system warning light illuminated is dangerous. It indicates that your brakes may not work at all"
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "If this lamp illuminates it indicates that the brake system has a failure, please stop the car as soon as safety permits"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "Formally called the Malfunction Indicator Lamp (MIL), the amber check engine light is driven by the car's On-Board Diagnostics (OBD-II) system—self-diagnostic software in the engine control module (the computer that runs the engine) that continuously checks components affecting emissions and engine operation.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "On-Board Diagnostic II (OBD II) Systems Fact Sheet",
+          "publisher": "California Air Resources Board",
+          "url": "https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet",
+          "words": "monitor virtually every component that can affect emission performance. Each component is checked by a diagnostic routine to verify that it is functioning properly."
+        },
+        {
+          "title": "On-Board Diagnostic Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/OBD.html",
+          "words": "The first way is via the \"check engine light\" or \"MIL\" (Malfunction Indicator Light) located on the dashboard display panel."
+        },
+        {
+          "title": "What do the warning lights on my car dashboard mean?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-do-my-dashboard-warning-lights-mean",
+          "words": "the engine management system – the computer that runs the engine – has detected a fault."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "The check engine light monitors parts across the fuel, ignition and exhaust systems—including oxygen sensors (which measure oxygen in the exhaust to keep the fuel–air mix efficient), spark and ignition parts, fuel-tank sealing such as a loose fuel cap, and the catalytic converter (an exhaust canister that removes toxic gases from car exhaust).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "This light can indicate a wide range of issues, including: engine misfires faulty sensors fuel system problems emissions issues a loose or damaged fuel cap."
+        },
+        {
+          "title": "Why your check engine light is on",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/why-your-check-engine-light-is-on",
+          "words": "This sensor determines the level of oxygen in the exhaust to assist the engine to run at maximum efficiency."
+        },
+        {
+          "title": "How U alumni helped invent the catalytic converter",
+          "publisher": "University of Utah",
+          "url": "https://attheu.utah.edu/facultystaff/alumni-catalytic-converter/",
+          "words": "The catalytic converter, which removes toxic gases from car exhaust, owes its invention partly to U alumni"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "A steady check engine light usually allows limited careful driving before booking a mechanic soon, even though fuel economy or driveability may be reduced, whereas a flashing check engine light signals an urgent fault—such as an active engine misfire (fuel failing to burn properly in a cylinder)—that can damage the catalytic converter.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If the light stays on steadily, the car may still be drivable, but it should be checked as soon as possible."
+        },
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If the light flashes, it could indicate a serious engine problem requiring immediate attention."
+        },
+        {
+          "title": "On-Board Diagnostic II (OBD II) Systems Fact Sheet",
+          "publisher": "California Air Resources Board",
+          "url": "https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet",
+          "words": "This indicates that a malfunction is occurring that could be damaging your catalytic converter."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "says": "Carmakers differ in how they split engine warnings: Hyundai's Kona Hybrid, Kia's K4 and Mazda's CX-30 manuals group engine, powertrain or transmission and emissions faults under a single Malfunction Indicator Lamp, while MG's ZS Australian handbook fits two separate lights—one for serious engine-performance faults and a second for engine-emissions faults that risk catalytic converter damage.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "Whenever there is a malfunction with either the emission control system or the engine or the vehicle powertrain."
+        },
+        {
+          "title": "2025 Kia K4 Owner's Manual: Warning lights",
+          "publisher": "Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CL4/2025/en_US/topics/chapter4_17_1.html",
+          "words": "Whenever there is a malfunction with either the emission control system or the engine or the vehicle powertrain."
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "it indicates that there are some faults that could seriously affect the engine performance."
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "After the vehicle is started, the light will illuminate to indicate an engine emission malfunction. Continuing to drive may cause damage to the catalytic converter."
+        },
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Check Engine Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68141600.html",
+          "words": "If any of the following problems occur, the check engine warning light turns on. There is a problem with the engine control system"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Even when the check engine light is steady rather than flashing, drivers should avoid high speeds—and pull over safely to call roadside assistance—if it appears alongside strange noises, smoke, loss of power or another warning light.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If the check engine light turns on in conjunction with other issues, such as strange noises, loss of power, smoke, or another warning light"
+        },
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Check Engine Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68141600.html",
+          "words": "If the check engine warning light remains turned-on/flashing, do not drive at high speed and have the vehicle inspected"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "When the OBD-II computer detects a fault, it records diagnostic data in memory; a mechanic connects an electronic scan tool to a standardised socket under the driver's side of the dashboard—called the Data Link Connector (DLC)—to read the stored fault information and diagnostic codes.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "On-Board Diagnostic Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/OBD.html",
+          "words": "an automotive technician can attach an OBD-II scan tool to the connector located under the dashboard on the driver side of the vehicle."
+        },
+        {
+          "title": "10 CSR 10-5.381 On-Board Diagnostics Motor Vehicle Emissions Inspection",
+          "publisher": "U.S. Environmental Protection Agency",
+          "url": "https://www.epa.gov/sites/default/files/2017-09/documents/10-5381_0.pdf",
+          "words": "The terminal required to be installed on all On-Board Diagnostics (OBD) equipped vehicles that allows communication with a vehicle’s OBD system."
+        },
+        {
+          "title": "On-Board Diagnostic II (OBD II) Systems Fact Sheet",
+          "publisher": "California Air Resources Board",
+          "url": "https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet",
+          "words": "The system will also store important information about any detected malfunction so that a repair technician can accurately find and fix the problem."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "A Diagnostic Trouble Code (DTC) is a standardised 5-character alphanumeric code stored by the OBD-II computer: powertrain codes begin with \"P\", with P0 codes shared generically across carmakers and other codes defined by individual manufacturers.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "10 CSR 10-5.381 On-Board Diagnostics Motor Vehicle Emissions Inspection",
+          "publisher": "U.S. Environmental Protection Agency",
+          "url": "https://www.epa.gov/sites/default/files/2017-09/documents/10-5381_0.pdf",
+          "words": "An alphanumeric code consisting of five (5) characters which is stored by a vehicle’s OBD system"
+        },
+        {
+          "title": "On-Board Diagnostic Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/OBD.html",
+          "words": "Diagnostic trouble codes for the powertrain have the form of \"Pxxxx\". P1xxx codes refer to manufacturer specific codes"
+        },
+        {
+          "title": "On-Board Diagnostic Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/OBD.html",
+          "words": "The most common diagnostic trouble codes for the powertrain begin with P0xxx."
+        },
+        {
+          "title": "40 CFR § 86.1806-17 — Onboard diagnostics",
+          "publisher": "Electronic Code of Federal Regulations (U.S. Environmental Protection Agency)",
+          "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-86/subpart-S/section-86.1806-17",
+          "words": "EVAP system very small leak (e.g., P0456, P04EE, or P04EF) or an equivalent manufacturer-specific DTC"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "A stored fault code does not automatically pinpoint a single broken part to replace; it is only a starting point that narrows down a range of possible causes that a qualified mechanic must test and diagnose properly.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "a fault code is merely a starting point towards a range of potential issues that will need further diagnosis."
+        },
+        {
+          "title": "Kia Dashboard Warning Lights",
+          "publisher": "Kia UK",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/uk/en/assets/static/owners/service-maintenance/Kia_Dashboard_Warning_Lights.pdf",
+          "words": "Information provided may only be used as a guide and may not be an accurate diagnosis of the actual fault or cause"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Simply switching off or clearing a warning light without fixing the fault only hides the symptom: modern OBD-II cars also keep Permanent Diagnostic Trouble Codes (PDTCs) that cannot be wiped by a scan tool or by disconnecting the battery and clear only after a real repair is verified, and Mazda's CX-30 manual warns that disconnecting battery cables while the check engine light is on or flashing can damage the engine and risk a fire.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do the warning lights on my car dashboard mean?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/driving/what-do-my-dashboard-warning-lights-mean",
+          "words": "simply removing persistent dashboard warning lights only treats the symptom and not the cause."
+        },
+        {
+          "title": "Permanent Diagnostic Trouble Codes (Spring 2019 Newsletter)",
+          "publisher": "California Bureau of Automotive Repair",
+          "url": "https://www.bar.ca.gov/arsc/newsletters/newsletter/spring-2019/permanent-diagnostic-trouble-codes",
+          "words": "they cannot be reset by disconnecting the vehicle’s battery or cleared using an On-Board Diagnostic (OBD) scan tool."
+        },
+        {
+          "title": "Permanent Diagnostic Trouble Codes (Spring 2019 Newsletter)",
+          "publisher": "California Bureau of Automotive Repair",
+          "url": "https://www.bar.ca.gov/arsc/newsletters/newsletter/spring-2019/permanent-diagnostic-trouble-codes",
+          "words": "The only way to clear a PDTC is to fix the underlying problem with the vehicle that originally caused"
+        },
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Check Engine Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68141600.html",
+          "words": "Do not disconnect the lead-acid battery cables when the check engine warning light is turned on/flashing."
+        },
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Check Engine Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68141600.html",
+          "words": "The engine may be damaged when reconnecting the lead-acid battery cables, which could result in a fire."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "In a petrol or diesel car, the 12-volt starter battery stores chemical energy as direct current (DC—electricity flowing steadily in one direction), providing the burst of electrical power to the starter motor that cranks the engine and running accessories while the engine is switched off.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "A chemical reaction between the lead and acid creates electrical energy, stored as direct current (DC). This energy flows to the car's starter motor"
+        },
+        {
+          "title": "Car battery myths – true or false?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-battery-myths",
+          "words": "The CCA rating indicates how many amps a 12-volt battery may support for 30 seconds"
+        },
+        {
+          "title": "Faraday's Law and Auto Ignition",
+          "publisher": "HyperPhysics, Georgia State University",
+          "url": "https://hyperphysics.gsu.edu/hbase/magnetic/ignition.html",
+          "words": "How do you obtain 40,000 volts across a sparkplug in an automobile when you have only 12 volts DC to start with?"
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Once the engine is running, the alternator (an electric generator powered by the engine through a drive belt) takes over, supplying electricity to run the car's lights and electronics while feeding current back into the battery to keep it charged.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "Once the car is running, the alternator takes over to charge the battery and power the electrical systems."
+        },
+        {
+          "title": "Car battery myths – true or false?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-battery-myths",
+          "words": "Your car’s alternator is effectively a magnetic coil powered by the engine, and it directs current into the battery to maintain its charge"
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "Like other electric generators, an alternator produces alternating current (AC—electricity that reverses direction back and forth) by spinning a magnetic field past wire coils, and built-in silicon diodes (one-way electrical valves working together as a rectifier) convert that AC into the direct current needed to charge the car battery.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Vehicle Alternator Diode",
+          "publisher": "Physics Museum, The University of Queensland",
+          "url": "https://physicsmuseum.uq.edu.au/vehicle-alternator-diode",
+          "words": "This is a PN Silicon half-wave power rectifier."
+        },
+        {
+          "title": "Vehicle Alternator Diode",
+          "publisher": "Physics Museum, The University of Queensland",
+          "url": "https://physicsmuseum.uq.edu.au/vehicle-alternator-diode",
+          "words": "Six of these diodes are used in a three-phase vehicle alternator to produce DC to charge the vehicle battery."
+        },
+        {
+          "title": "College Physics: 23.5 Electric Generators",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics/pages/23-5-electric-generators",
+          "words": "Electric generators induce an emf by rotating a coil in a magnetic field"
+        },
+        {
+          "title": "College Physics: 23.5 Electric Generators",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/college-physics/pages/23-5-electric-generators",
+          "words": "it now seems reasonable that AC voltage is sinusoidal."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "Although the dashboard icon looks like a battery, the red battery warning light actually warns of a charging-system malfunction—commonly a failing alternator, a loose or broken alternator drive belt, or loose wiring—not merely a flat battery.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Despite the name, this light can point to issues with the vehicle's charging system rather than the battery itself."
+        },
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Common causes include: failing alternator damaged battery loose wiring broken drive belt."
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "When there is a malfunction with either the alternator or electrical charging system."
+        },
+        {
+          "title": "2025 Kia K4 Owner's Manual: Warning lights",
+          "publisher": "Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CL4/2025/en_US/topics/chapter4_17_1.html",
+          "words": "When there is a malfunction with either the alternator or electrical charging system."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "If the charging system fails while driving, the car runs solely on remaining battery charge: lights can dim, wipers and power accessories can slow down, and once the battery drains the engine can suddenly stop—creating a crash hazard—and the car will not restart.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Charging System Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68140300.html",
+          "words": "Do not continue driving with the charging system warning light turned on. Otherwise, the engine may stop, which could result in an accident."
+        },
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If this light appears, your vehicle may continue running temporarily, but the battery could eventually lose power and stop the car from restarting."
+        },
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "dim lights, slow windscreen wipers, a silent radio or dead remote locks"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "Carmakers differ in how the charging light behaves: Mazda's CX-30 and Hyundai's Kona Hybrid manuals advise stopping safely immediately when the charging light comes on, whereas MG's ZS Australian handbook distinguishes a flashing low-voltage lamp (low battery voltage, where the car restricts or switches off some electrical appliances) from a steady lamp (a battery control system failure).",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Charging System Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68140300.html",
+          "words": "Park the vehicle in a safe place immediately and contact an Authorized Mazda Dealer."
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "Drive carefully to the nearest safe location and stop your vehicle."
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "If this lamp flashes, it indicates low battery voltage, the prompt message will appear in the instrument pack."
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "The system will then restrict operation or switch off some electrical appliances"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "A standard 12-volt lead-acid car battery typically lasts 3 to 5 years, and a professional battery test checks the battery cells, starter motor and charging system (including the alternator) together to isolate whether the fault is the battery or the charging circuit.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Car battery guide: how they work, when to replace them, and how to jump-start",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/car-battery-guide-how-to-know-if-it-needs-replacing.html",
+          "words": "A standard lead-acid battery usually lasts three to five years."
+        },
+        {
+          "title": "Warning Signs You Need Your Car Battery Tested",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/roadside-assistance/car-batteries/warning-signs-you-need-your-car-battery-tested",
+          "words": "The test checks the battery charge, the starter motor and the charging system, and picks up faulty cells."
+        },
+        {
+          "title": "Simple ways to help extend the life of your car battery",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/car-battery-maintenance-tips",
+          "words": "On average, car batteries last between three and five years."
+        },
+        {
+          "title": "Car battery myths – true or false?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-battery-myths",
+          "words": "The CCA rating indicates how many amps a 12-volt battery may support for 30 seconds"
+        },
+        {
+          "title": "Faraday's Law and Auto Ignition",
+          "publisher": "HyperPhysics, Georgia State University",
+          "url": "https://hyperphysics.gsu.edu/hbase/magnetic/ignition.html",
+          "words": "How do you obtain 40,000 volts across a sparkplug in an automobile when you have only 12 volts DC to start with?"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "Leaving electrical accessories on with the engine off drains the battery because the alternator is not running, and taking only short trips often does not give the alternator enough time to replace the energy used to start the engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Simple ways to help extend the life of your car battery",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/car-battery-maintenance-tips",
+          "words": "This is because your car’s alternator is shut down when the engine is switched off, so electronic accessories instead drain power from your car’s battery."
+        },
+        {
+          "title": "Car battery myths – true or false?",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/open-road/advice-and-how-to/car-maintenance/car-battery-myths",
+          "words": "Only driving short distances means the battery is drained with each start and doesn’t get properly replenished."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "Electric and hybrid vehicles have a separate high-voltage traction battery (powering the electric drive motor, distinct from the low-voltage starter battery) with dedicated dashboard alerts such as a high-voltage battery fault or reduced-power turtle light; because high-voltage systems carry severe electric-shock, arc-flash and fire risks, stop safely if a red or flashing high-voltage warning appears, leave the car if instructed by the handbook, never touch high-voltage parts, and take it in to a qualified technician.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "High-voltage battery warning - usually shown as a battery symbol with an exclamation mark, this indicates a fault with the main traction battery"
+        },
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Reduced power or turtle mode - a turtle icon indicates the vehicle has limited power to protect the battery or drivetrain."
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "and leave the vehicle immediately. Contact an MG Authorised Repairer at the earliest opportunity."
+        },
+        {
+          "title": "Electric vehicles",
+          "publisher": "SafeWork NSW",
+          "url": "https://www.safework.nsw.gov.au/hazards-a-z/electric-vehicles",
+          "words": "Workers and others may receive an electric shock if they come into contact with components of the electrical system."
+        },
+        {
+          "title": "Working on hybrid and electric vehicles safely",
+          "publisher": "WorkSafe Victoria",
+          "url": "https://www.worksafe.vic.gov.au/working-hybrid-and-electric-vehicles-safely",
+          "words": "stored battery energy with the potential for fires, explosions, arc flashes and electric shocks"
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "The Anti-lock Braking System (ABS) uses electronic wheel-speed sensors to detect when a wheel is about to lock during heavy or slippery braking, automatically pulsing hydraulic brake pressure so the tyres do not skid and the driver retains steering control.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Antilock Braking Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/braking.html",
+          "words": "ABS systems monitor the wheel speed in real time and regulate the brake pressure automatically in order to prevent wheel lockup"
+        },
+        {
+          "title": "Car safety features you should know about",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/car-safety-features",
+          "words": "the system prevents the wheels from locking when heavy brake pressure is applied. This gives the driver greater control over steering"
+        },
+        {
+          "title": "Vehicle safety features",
+          "publisher": "NSW Government (Transport for NSW)",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/safety-features",
+          "words": "ABS is an ESC system that controls braking force to prevent your tyres from skidding"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "When the amber ABS warning light stays on by itself, the car's regular hydraulic brakes still operate normally to slow and stop the vehicle, but the anti-lock function is disabled—meaning wheels can lock up in sudden braking—so drive carefully and take the car in to a qualified workshop promptly.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "The hydraulic braking system still operates even if there is a malfunction with the ABS."
+        },
+        {
+          "title": "2025 Kia K4 Owner's Manual: Warning lights",
+          "publisher": "Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CL4/2025/en_US/topics/chapter4_17_1.html",
+          "words": "The normal braking system will still be operational without the assistance of the anti-lock brake system"
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "If an ABS failure occurs while driving, the ABS function will be disabled while normal braking will still be available."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "If both the amber ABS light and the red brake warning light illuminate together while driving, Electronic Brake-Force Distribution (EBD—the electronic system balancing brake force between front and rear wheels) or the main brake system may have failed: rear wheels can lock more quickly under hard braking, so Mazda's CX-30 manual advises stopping safely immediately and Hyundai's and Kia's manuals warn to avoid abrupt braking and take the car in right away.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: ABS Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68141200.html",
+          "words": "If the brake system warning light and the ABS warning light turn on at the same time, stop the vehicle in a safe place immediately"
+        },
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: ABS Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68141200.html",
+          "words": "The rear wheels could lock more quickly in an emergency stop than under normal circumstances"
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "When both ABS and Parking Brake warning lights are on, the braking system does not work normally"
+        },
+        {
+          "title": "2025 Kia K4 Owner's Manual: Warning lights",
+          "publisher": "Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CL4/2025/en_US/topics/chapter4_17_1.html",
+          "words": "When both ABS and Parking Brake & Brake Fluid Warning Lights are on, the brake system will not work normally"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "Airbags and seatbelt pretensioners (devices that pull a seatbelt snug in a crash) form the Supplemental Restraint System (SRS), designed to work with seatbelts; if the airbag warning light stays on, flashes or fails to appear at start-up, the car still drives, but airbags or pretensioners may fail to work in a collision—never tamper with SRS components, and take the car in to a qualified workshop immediately.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "If this light stays on, there may be a fault with the airbag or seatbelt pretensioner system. In a crash, airbags may not deploy correctly."
+        },
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Air Bag/Seat Belt Pretensioner System Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68142100.html",
+          "words": "Never tamper with the air bag/pretensioner systems and always have an Authorized Mazda Dealer perform all servicing and repairs."
+        },
+        {
+          "title": "Vehicle safety features",
+          "publisher": "NSW Government (Transport for NSW)",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/safety-features",
+          "words": "Airbags are a supplementary restraining system (SRS). They are designed to work together with seatbelts."
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "There may be a risk that the SRS system or seat belt is not able to work properly if a crash accident occurs."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Electronic Stability Control (ESC)—also named ESP, DSC (as in MG's ZS handbook), VDC or VSC depending on the carmaker—compares where the driver is steering against where the car is actually heading, automatically braking individual wheels or reducing engine power to help prevent skids.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Vehicle safety features",
+          "publisher": "NSW Government (Transport for NSW)",
+          "url": "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/vehicle-safety-and-compliance/safety-features",
+          "words": "ESC systems help you keep your intended direction by detecting if your vehicle is not responding correctly to your steering."
+        },
+        {
+          "title": "Electronic Stability Control Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/stability_control.html",
+          "words": "Electronic Stability Control (ESC), also called Vehicle Dynamic Control (VDC), Dynamic Stability Control (DSC), Electronic Stability Program (ESP), Vehicle Stability Control (VSC)"
+        },
+        {
+          "title": "Car safety features you should know about",
+          "publisher": "RAC WA",
+          "url": "https://rac.com.au/horizons/drive/car-safety-features",
+          "words": "It can manipulate the delivery of engine power and control the brake pressure applied to each individual wheel"
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "it indicates that the dynamic stability control system/traction control system has failed."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "A flashing stability-control light means ESC is actively stepping in right now to stabilise the vehicle on a slippery road; a steady ESC light (or an \"ESC OFF\" light) means stability control is faulted or switched off—standard braking and ABS can still operate when ESC is switched off, though electronic skid correction is lost until the fault is fixed at a workshop.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "Whenever there is a malfunction with ESC system. If this occurs, we recommend that your vehicle be inspected"
+        },
+        {
+          "title": "2026 Hyundai Inster Australian Owner's Manual: Electronic Stability Control (ESC)",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/AXEV/2026/en_AU/id1a3d54a6050.html",
+          "words": "Turning ESC off does not affect ABS or standard brake system operation."
+        },
+        {
+          "title": "2026 Hyundai Inster Australian Owner's Manual: Electronic Stability Control (ESC)",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/AXEV/2026/en_AU/id1a3d54a6050.html",
+          "words": "The ESC OFF indicator light comes on when ESC is turned off."
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "If this lamp flashes while driving, it indicates that the system is operating to assist the driver."
+        },
+        {
+          "title": "49 CFR § 571.126 — Standard No. 126; Electronic stability control systems",
+          "publisher": "Electronic Code of Federal Regulations (U.S. National Highway Traffic Safety Administration)",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.126",
+          "words": "The manufacturer may use the ESC malfunction telltale in a flashing mode to indicate ESC operation."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "If the electric power steering warning light (a steering-wheel icon, called EPS by Mazda, MG and some Kia models, or MDPS by Hyundai and newer Kia models) turns on, electric steering assistance may be reduced or lost: the steering wheel can still physically turn the wheels, but with noticeably heavier effort—so stop safely if the light flashes or steering becomes hard, and take the car in to a qualified workshop.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "2025 Mazda CX-30 Owner's Manual: Electric Power Steering Warning Light",
+          "publisher": "Mazda",
+          "url": "https://www.mazdausa.com/static/manuals/2025/cx-30/contents/68141000.html",
+          "words": "In this case, the steering wheel can still be operated, however, the operation may feel heavy compared to normal."
+        },
+        {
+          "title": "Kia Dashboard Warning Lights",
+          "publisher": "Kia UK",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/uk/en/assets/static/owners/service-maintenance/Kia_Dashboard_Warning_Lights.pdf",
+          "words": "Power assistance may not be available under these circumstances and therefore a greater degree of effort will be required to operate the steering."
+        },
+        {
+          "title": "MG ZS Owner's Handbook (2024)",
+          "publisher": "MG Motor Australia",
+          "url": "https://mgmotor.com.au/brochures/MG_ZS_Owners_Handbook_2024.pdf",
+          "words": "If this lamp flashes, it indicates that the electric power steering system has a severe failure, making it hard to steer."
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "Whenever there is a malfunction with the Motor Driven Power Steering."
+        },
+        {
+          "title": "2025 Kia K4 Owner's Manual: Warning lights",
+          "publisher": "Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CL4/2025/en_US/topics/chapter4_17_1.html",
+          "words": "Motor Driven Power Steering (MDPS) warning light"
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "A Tyre Pressure Monitoring System (TPMS) detects under-inflated tyres in one of two ways: direct TPMS uses pressure sensors mounted inside each wheel that send radio signals, whereas indirect TPMS uses ABS wheel-speed sensors to spot a softer tyre spinning slightly faster because its effective diameter has shrunk.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How tyre pressure monitoring systems work",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/how-tyre-pressure-monitoring-systems-work",
+          "words": "TPMS operate in two main ways – by indirect and direct measurement."
+        },
+        {
+          "title": "How tyre pressure monitoring systems work",
+          "publisher": "RACQ",
+          "url": "https://www.racq.com.au/articles/car-maintenance/how-tyre-pressure-monitoring-systems-work",
+          "words": "A change in pressure on a wheel will change its effective diameter and thus its rotational speed relative to the other wheels"
+        },
+        {
+          "title": "Tire Pressure Monitoring Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/tpms.html",
+          "words": "Direct Systems attach a pressure sensor/transmitter to the vehicle's wheel inside the tire's air chamber."
+        },
+        {
+          "title": "Tire Pressure Monitoring Systems",
+          "publisher": "Clemson University Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/tpms.html",
+          "words": "Indirect Systems use the vehicle's antilock braking system's wheel speed sensors to compare the rotational speed"
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "says": "A steady tyre-pressure warning light (a flat-tyre outline with an exclamation mark) warns that one or more tyres are significantly under-inflated—which harms handling and braking and can cause a tyre to overheat and fail—whereas a TPMS light that flashes for about 60 seconds (or slightly longer in some models, such as Kia's K4 manual) before staying steadily lit signals a fault in the TPMS itself, meaning the tyres still roll normally but electronic low-pressure alerts may no longer work.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "49 CFR § 571.138 — Standard No. 138; Tire pressure monitoring systems",
+          "publisher": "Electronic Code of Federal Regulations (U.S. National Highway Traffic Safety Administration)",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.138",
+          "words": "Flashes for a period of at least 60 seconds but no longer than 90 seconds upon detection of any condition specified"
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "This warning light remains ON after blinking for about 60 seconds, or repeatedly blinks ON and OFF"
+        },
+        {
+          "title": "2025 Kia K4 Owner's Manual: Warning lights",
+          "publisher": "Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CL4/2025/en_US/topics/chapter4_17_1.html",
+          "words": "Continued driving or low pressure tires will cause the tires to overheat and fail."
+        },
+        {
+          "title": "Kia Dashboard Warning Lights",
+          "publisher": "Kia UK",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/uk/en/assets/static/owners/service-maintenance/Kia_Dashboard_Warning_Lights.pdf",
+          "words": "When the malfunction indicator is illuminated, the system may not be able to detect or signal low tyre pressure as intended."
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "says": "Many—but not all—new cars sold in Australia include TPMS, and TPMS cannot alert a driver to sudden severe tyre damage from road hazards; it does not replace checking cold tyre pressures manually with a gauge at least once a month against the car's tyre placard.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "What do my car dashboard warning lights mean?",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/cars/what-do-the-car-dashboard-symbols-mean-and-warning-lights.html",
+          "words": "Many, but not all, new cars sold in Australia have this feature. Even if your vehicle has it, it should not replace manual tyre checks."
+        },
+        {
+          "title": "2024 Hyundai Kona Hybrid Australian Owner's Manual: Warning and indicator lights",
+          "publisher": "Hyundai Motor Company Australia",
+          "url": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/en_AU/warning_indicator_lights.html",
+          "words": "The TPMS cannot alert you to severe and sudden tyre damage caused by external factors."
+        },
+        {
+          "title": "TyreSmart Community Leadership Kit",
+          "publisher": "Queensland Department of Transport and Main Roads",
+          "url": "https://www.tmr.qld.gov.au/_/media/communityandenvironment/environmental-management/tyresmartfinal.pdf?sc_lang=en&hash=FCEBD9DF79B1B53EC40268EF9112191B",
+          "words": "Tyre pressure should be measured with a good quality air-pressure gauge at least once a month."
+        },
+        {
+          "title": "49 CFR § 571.138 — Standard No. 138; Tire pressure monitoring systems",
+          "publisher": "Electronic Code of Federal Regulations (U.S. National Highway Traffic Safety Administration)",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.138",
+          "words": "Each tire, including the spare (if provided), should be checked monthly when cold and inflated to the inflation pressure recommended"
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "UN Regulation No. 121 (Controls, tell-tales and indicators) PDFs on unece.org and EUR-Lex: unece.org returned HTTP 403 Forbidden and EUR-Lex returned HTTP 202 anti-bot challenge pages when opened, so UN R121 colour-table clauses were omitted.",
+    "Australian Design Rules 18 and 31 migrated PDFs on infrastructure.gov.au: both opened as scanned image-only PDFs without extractable text, so specific ADR 18/31 clause wording was left out.",
+    "Carmaker manuals from Ford (fordservicecontent.com), Toyota (assets.sia.toyota.com), Volvo (volvocars.com) and Tesla (tesla.com), as well as nhtsa.gov, rac.co.uk, media.defense.gov and vicroads.vic.gov.au: all returned HTTP 403 Forbidden when opened, and raa.com.au returned a bot-check page, so none of those pages were cited.",
+    "Specific coolant overheating temperature threshold (above 120 +/- 3.0 °C in Kia's Dashboard Warning Lights guide) and pressurised coolant range (118 to 129 °C in NHTSA's 2001 Federal Register notice): omitted because each specific temperature figure appeared in only a single open source.",
+    "Specific FMVSS No. 138 low-tyre-pressure trigger threshold (25% below recommended cold inflation pressure) and 20-minute detection window: verified on eCFR 49 CFR § 571.138, but left out because no second open authoritative source confirmed those exact numbers.",
+    "Specific TPMS malfunction blink durations of 70 seconds (Kia K4 manual) and 90 seconds upper bound (49 CFR § 571.138): left out as exact numbers because only the 60-second / one-minute figure was confirmed across multiple open sources.",
+    "Specific OBD-II pin count (16-pin SAE J1962 connector), U.S. 1996 OBD-II mandate year and third-digit DTC sub-system numbering (such as 3 for ignition/misfire and P1 for manufacturer-specific codes in Clemson CVEL): omitted as numbers because each exact figure was not confirmed across two separate open sources, and Australian OBD mandate dates were not confirmed from two open Australian government sources.",
+    "Specific Australian adoption years for mandatory ABS and ESC, and BITRE's estimate that airbags cut light-vehicle fatalities by 17% (quoted by RACV): omitted because a second open authoritative source for each figure was not opened.",
+    "Specific resting battery voltage figures (12.6 V for 100% charge in RACV's guide; 12.4 to 12.8 V in RAC WA's guide), running alternator charging voltage (13.8 to 14.5 V) and NRMA's 20-minute short-trip threshold: omitted because each exact figure was not confirmed across two separate open sources.",
+    "RACV's claim that ignoring key warning lights accounts for approximately 40% of major breakdown callouts: single-sourced, so left out.",
+    "Specific engine-overheating damage mechanisms such as warped cylinder heads and blown head gaskets: widely cited in mechanic blogs, but not stated verbatim in two open motoring-club, government, university or carmaker manual pages we opened, so kept to the verified severe engine damage risk.",
+    "All DIY repair, topping-up, jump-starting, multimeter-testing, tyre-changing and warning-light resetting instructions found in motoring-club and carmaker pages: intentionally omitted under the station's safety rules.",
+    "Narrowed in Claude's source check: the rule that a lamp failing to light at start-up is itself a fault is sourced for the airbag, ABS, stability-control and check engine lights, not for every light."
+  ]
+}

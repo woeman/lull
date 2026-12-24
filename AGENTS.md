@@ -1,6 +1,6 @@
 # Lull: rules for AI coding agents
 
-Read [README.md](README.md) first.
+Read [README.md](README.md) first. Working on a new Learn station? Follow [docs/station-rulebook.md](docs/station-rulebook.md).
 
 ## Push your work, and never merge without Will's word
 

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-24",
+  "stories": [
+    {
+      "id": "insurance",
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    },
+    {
+      "id": "markets",
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    },
+    {
+      "id": "politics",
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    },
+    {
+      "id": "tech",
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    }
+  ],
+  "panels": [],
+  "scripts": [],
+  "chosen": null,
+  "skipped": null
+}

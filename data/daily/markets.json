@@ -1,0 +1,953 @@
+{
+  "updated": "2026-12-24T01:30:58.734Z",
+  "items": [
+    {
+      "id": "oil",
+      "name": "Brent crude",
+      "value": 93.05,
+      "unit": "US dollars a barrel",
+      "asOf": "2026-12-22",
+      "previous": {
+        "value": 92.01,
+        "date": "2026-12-21"
+      },
+      "change": 1.04,
+      "changePct": 1.13,
+      "yearAverage": 95.28,
+      "yearLow": 61.08,
+      "yearHigh": 138.21,
+      "level": "below",
+      "meaning": "Brent crude is below its average over the past year, which tends to ease fuel costs here.",
+      "year": [
+        {
+          "date": "2025-12-22",
+          "value": 62.22
+        },
+        {
+          "date": "2025-12-29",
+          "value": 63.1
+        },
+        {
+          "date": "2026-01-05",
+          "value": 63
+        },
+        {
+          "date": "2026-01-12",
+          "value": 65.4
+        },
+        {
+          "date": "2026-01-19",
+          "value": 66.91
+        },
+        {
+          "date": "2026-01-26",
+          "value": 67.7
+        },
+        {
+          "date": "2026-02-02",
+          "value": 67.72
+        },
+        {
+          "date": "2026-02-09",
+          "value": 71.19
+        },
+        {
+          "date": "2026-02-16",
+          "value": 70.81
+        },
+        {
+          "date": "2026-02-23",
+          "value": 71.9
+        },
+        {
+          "date": "2026-03-02",
+          "value": 77.24
+        },
+        {
+          "date": "2026-03-09",
+          "value": 94.35
+        },
+        {
+          "date": "2026-03-16",
+          "value": 101.04
+        },
+        {
+          "date": "2026-03-23",
+          "value": 103.79
+        },
+        {
+          "date": "2026-03-30",
+          "value": 121.88
+        },
+        {
+          "date": "2026-04-07",
+          "value": 138.21
+        },
+        {
+          "date": "2026-04-14",
+          "value": 118.69
+        },
+        {
+          "date": "2026-04-21",
+          "value": 106.14
+        },
+        {
+          "date": "2026-04-28",
+          "value": 117.62
+        },
+        {
+          "date": "2026-05-05",
+          "value": 114.51
+        },
+        {
+          "date": "2026-05-12",
+          "value": 111.37
+        },
+        {
+          "date": "2026-05-19",
+          "value": 114.64
+        },
+        {
+          "date": "2026-05-26",
+          "value": 102.75
+        },
+        {
+          "date": "2026-06-02",
+          "value": 98.49
+        },
+        {
+          "date": "2026-06-09",
+          "value": 94.15
+        },
+        {
+          "date": "2026-06-16",
+          "value": 80.5
+        },
+        {
+          "date": "2026-06-23",
+          "value": 75.69
+        },
+        {
+          "date": "2026-06-30",
+          "value": 70.46
+        },
+        {
+          "date": "2026-07-07",
+          "value": 71.78
+        },
+        {
+          "date": "2026-07-14",
+          "value": 83.69
+        },
+        {
+          "date": "2026-07-21",
+          "value": 93.85
+        },
+        {
+          "date": "2026-07-28",
+          "value": 85.51
+        },
+        {
+          "date": "2026-08-04",
+          "value": 86.47
+        },
+        {
+          "date": "2026-08-11",
+          "value": 93.26
+        },
+        {
+          "date": "2026-08-18",
+          "value": 95.29
+        },
+        {
+          "date": "2026-08-25",
+          "value": 88.24
+        },
+        {
+          "date": "2026-09-01",
+          "value": 96.02
+        },
+        {
+          "date": "2026-09-08",
+          "value": 106.12
+        },
+        {
+          "date": "2026-09-15",
+          "value": 130.8
+        },
+        {
+          "date": "2026-09-22",
+          "value": 114.89
+        },
+        {
+          "date": "2026-09-29",
+          "value": 113.96
+        },
+        {
+          "date": "2026-10-06",
+          "value": 125.44
+        },
+        {
+          "date": "2026-10-13",
+          "value": 125.78
+        },
+        {
+          "date": "2026-10-20",
+          "value": 115.22
+        },
+        {
+          "date": "2026-10-27",
+          "value": 123.1
+        },
+        {
+          "date": "2026-11-03",
+          "value": 107.03
+        },
+        {
+          "date": "2026-11-10",
+          "value": 90.16
+        },
+        {
+          "date": "2026-11-17",
+          "value": 92.94
+        },
+        {
+          "date": "2026-11-24",
+          "value": 91.8
+        },
+        {
+          "date": "2026-12-01",
+          "value": 98.28
+        },
+        {
+          "date": "2026-12-08",
+          "value": 101.36
+        },
+        {
+          "date": "2026-12-15",
+          "value": 83.33
+        },
+        {
+          "date": "2026-12-22",
+          "value": 93.05
+        }
+      ],
+      "source": "US Energy Information Administration, via FRED",
+      "link": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+      "big": false,
+      "why": ""
+    },
+    {
+      "id": "us10y",
+      "name": "US 10-year Treasury yield",
+      "value": 5.03,
+      "unit": "per cent",
+      "asOf": "2026-12-23",
+      "previous": {
+        "value": 5.02,
+        "date": "2026-12-22"
+      },
+      "change": 0.01,
+      "changePct": null,
+      "yearAverage": 4.58,
+      "yearLow": 3.97,
+      "yearHigh": 5.31,
+      "level": "above",
+      "meaning": "The US 10-year yield is above its average over the past year, which tends to keep world borrowing costs firmer.",
+      "year": [
+        {
+          "date": "2025-12-23",
+          "value": 4.18
+        },
+        {
+          "date": "2025-12-30",
+          "value": 4.14
+        },
+        {
+          "date": "2026-01-06",
+          "value": 4.18
+        },
+        {
+          "date": "2026-01-13",
+          "value": 4.18
+        },
+        {
+          "date": "2026-01-20",
+          "value": 4.3
+        },
+        {
+          "date": "2026-01-27",
+          "value": 4.24
+        },
+        {
+          "date": "2026-02-03",
+          "value": 4.28
+        },
+        {
+          "date": "2026-02-10",
+          "value": 4.16
+        },
+        {
+          "date": "2026-02-17",
+          "value": 4.05
+        },
+        {
+          "date": "2026-02-24",
+          "value": 4.04
+        },
+        {
+          "date": "2026-03-03",
+          "value": 4.06
+        },
+        {
+          "date": "2026-03-10",
+          "value": 4.15
+        },
+        {
+          "date": "2026-03-17",
+          "value": 4.2
+        },
+        {
+          "date": "2026-03-24",
+          "value": 4.39
+        },
+        {
+          "date": "2026-03-31",
+          "value": 4.3
+        },
+        {
+          "date": "2026-04-07",
+          "value": 4.33
+        },
+        {
+          "date": "2026-04-14",
+          "value": 4.26
+        },
+        {
+          "date": "2026-04-21",
+          "value": 4.3
+        },
+        {
+          "date": "2026-04-28",
+          "value": 4.36
+        },
+        {
+          "date": "2026-05-05",
+          "value": 4.43
+        },
+        {
+          "date": "2026-05-12",
+          "value": 4.46
+        },
+        {
+          "date": "2026-05-19",
+          "value": 4.67
+        },
+        {
+          "date": "2026-05-26",
+          "value": 4.5
+        },
+        {
+          "date": "2026-06-02",
+          "value": 4.46
+        },
+        {
+          "date": "2026-06-09",
+          "value": 4.53
+        },
+        {
+          "date": "2026-06-16",
+          "value": 4.43
+        },
+        {
+          "date": "2026-06-23",
+          "value": 4.5
+        },
+        {
+          "date": "2026-06-30",
+          "value": 4.44
+        },
+        {
+          "date": "2026-07-07",
+          "value": 4.55
+        },
+        {
+          "date": "2026-07-14",
+          "value": 4.58
+        },
+        {
+          "date": "2026-07-21",
+          "value": 4.63
+        },
+        {
+          "date": "2026-07-28",
+          "value": 4.61
+        },
+        {
+          "date": "2026-08-04",
+          "value": 4.63
+        },
+        {
+          "date": "2026-08-11",
+          "value": 4.7
+        },
+        {
+          "date": "2026-08-18",
+          "value": 4.71
+        },
+        {
+          "date": "2026-08-25",
+          "value": 4.64
+        },
+        {
+          "date": "2026-09-01",
+          "value": 4.79
+        },
+        {
+          "date": "2026-09-08",
+          "value": 4.8
+        },
+        {
+          "date": "2026-09-15",
+          "value": 5
+        },
+        {
+          "date": "2026-09-22",
+          "value": 4.96
+        },
+        {
+          "date": "2026-09-29",
+          "value": 5.26
+        },
+        {
+          "date": "2026-10-06",
+          "value": 5.27
+        },
+        {
+          "date": "2026-10-13",
+          "value": 5.21
+        },
+        {
+          "date": "2026-10-20",
+          "value": 5.12
+        },
+        {
+          "date": "2026-10-27",
+          "value": 4.99
+        },
+        {
+          "date": "2026-11-03",
+          "value": 4.95
+        },
+        {
+          "date": "2026-11-10",
+          "value": 4.98
+        },
+        {
+          "date": "2026-11-17",
+          "value": 5.1
+        },
+        {
+          "date": "2026-11-24",
+          "value": 4.91
+        },
+        {
+          "date": "2026-12-01",
+          "value": 5.06
+        },
+        {
+          "date": "2026-12-08",
+          "value": 5.01
+        },
+        {
+          "date": "2026-12-15",
+          "value": 4.84
+        },
+        {
+          "date": "2026-12-22",
+          "value": 5.02
+        },
+        {
+          "date": "2026-12-23",
+          "value": 5.03
+        }
+      ],
+      "source": "US Department of the Treasury",
+      "link": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+      "big": false,
+      "why": ""
+    },
+    {
+      "id": "btc",
+      "name": "Bitcoin",
+      "value": 47040,
+      "unit": "US dollars",
+      "asOf": "2026-12-24",
+      "previous": {
+        "value": 48022,
+        "date": "2026-12-23"
+      },
+      "change": -982,
+      "changePct": -2.04,
+      "yearAverage": 72103,
+      "yearLow": 43042,
+      "yearHigh": 96899,
+      "level": "below",
+      "meaning": "Bitcoin is below its average over the past year, so this volatile price is weaker than its recent year.",
+      "year": [
+        {
+          "date": "2025-12-25",
+          "value": 87589
+        },
+        {
+          "date": "2026-01-01",
+          "value": 87575
+        },
+        {
+          "date": "2026-01-08",
+          "value": 91286
+        },
+        {
+          "date": "2026-01-15",
+          "value": 96899
+        },
+        {
+          "date": "2026-01-22",
+          "value": 89454
+        },
+        {
+          "date": "2026-01-29",
+          "value": 89212
+        },
+        {
+          "date": "2026-02-05",
+          "value": 73059
+        },
+        {
+          "date": "2026-02-12",
+          "value": 67091
+        },
+        {
+          "date": "2026-02-19",
+          "value": 66427
+        },
+        {
+          "date": "2026-02-26",
+          "value": 67850
+        },
+        {
+          "date": "2026-03-05",
+          "value": 72752
+        },
+        {
+          "date": "2026-03-12",
+          "value": 70029
+        },
+        {
+          "date": "2026-03-19",
+          "value": 71220
+        },
+        {
+          "date": "2026-03-26",
+          "value": 71304
+        },
+        {
+          "date": "2026-04-02",
+          "value": 67960
+        },
+        {
+          "date": "2026-04-09",
+          "value": 70645
+        },
+        {
+          "date": "2026-04-16",
+          "value": 74826
+        },
+        {
+          "date": "2026-04-23",
+          "value": 78239
+        },
+        {
+          "date": "2026-04-30",
+          "value": 75785
+        },
+        {
+          "date": "2026-05-07",
+          "value": 81437
+        },
+        {
+          "date": "2026-05-14",
+          "value": 79289
+        },
+        {
+          "date": "2026-05-21",
+          "value": 77470
+        },
+        {
+          "date": "2026-05-28",
+          "value": 74336
+        },
+        {
+          "date": "2026-06-04",
+          "value": 64047
+        },
+        {
+          "date": "2026-06-11",
+          "value": 61480
+        },
+        {
+          "date": "2026-06-18",
+          "value": 64445
+        },
+        {
+          "date": "2026-06-25",
+          "value": 60990
+        },
+        {
+          "date": "2026-07-02",
+          "value": 59968
+        },
+        {
+          "date": "2026-07-09",
+          "value": 62247
+        },
+        {
+          "date": "2026-07-16",
+          "value": 64717
+        },
+        {
+          "date": "2026-07-23",
+          "value": 66077
+        },
+        {
+          "date": "2026-07-30",
+          "value": 63917
+        },
+        {
+          "date": "2026-08-06",
+          "value": 64609
+        },
+        {
+          "date": "2026-08-13",
+          "value": 63409
+        },
+        {
+          "date": "2026-08-20",
+          "value": 69291
+        },
+        {
+          "date": "2026-08-27",
+          "value": 79018
+        },
+        {
+          "date": "2026-09-03",
+          "value": 77297
+        },
+        {
+          "date": "2026-09-10",
+          "value": 78283
+        },
+        {
+          "date": "2026-09-17",
+          "value": 76147
+        },
+        {
+          "date": "2026-09-24",
+          "value": 84382
+        },
+        {
+          "date": "2026-10-01",
+          "value": 83576
+        },
+        {
+          "date": "2026-10-08",
+          "value": 83282
+        },
+        {
+          "date": "2026-10-15",
+          "value": 81604
+        },
+        {
+          "date": "2026-10-22",
+          "value": 84082
+        },
+        {
+          "date": "2026-10-29",
+          "value": 81274
+        },
+        {
+          "date": "2026-11-05",
+          "value": 80443
+        },
+        {
+          "date": "2026-11-12",
+          "value": 73974
+        },
+        {
+          "date": "2026-11-19",
+          "value": 62997
+        },
+        {
+          "date": "2026-11-26",
+          "value": 60374
+        },
+        {
+          "date": "2026-12-03",
+          "value": 58890
+        },
+        {
+          "date": "2026-12-10",
+          "value": 50425
+        },
+        {
+          "date": "2026-12-17",
+          "value": 43998
+        },
+        {
+          "date": "2026-12-24",
+          "value": 47040
+        }
+      ],
+      "source": "Powered by CoinGecko",
+      "link": "https://www.coingecko.com/en/coins/bitcoin",
+      "big": false,
+      "why": ""
+    },
+    {
+      "id": "audusd",
+      "name": "Australian dollar",
+      "value": 0.6475,
+      "unit": "US dollars for one Australian dollar",
+      "asOf": "2026-12-18",
+      "previous": {
+        "value": 0.6434,
+        "date": "2026-12-17"
+      },
+      "change": 0.0041,
+      "changePct": 0.64,
+      "yearAverage": 0.6975,
+      "yearLow": 0.6386,
+      "yearHigh": 0.7263,
+      "level": "below",
+      "meaning": "The Australian dollar is below its average over the past year, which tends to make imports and overseas trips dearer.",
+      "year": [
+        {
+          "date": "2025-12-18",
+          "value": 0.6619
+        },
+        {
+          "date": "2025-12-26",
+          "value": 0.671
+        },
+        {
+          "date": "2026-01-02",
+          "value": 0.6684
+        },
+        {
+          "date": "2026-01-09",
+          "value": 0.6684
+        },
+        {
+          "date": "2026-01-16",
+          "value": 0.6682
+        },
+        {
+          "date": "2026-01-23",
+          "value": 0.6878
+        },
+        {
+          "date": "2026-01-30",
+          "value": 0.6995
+        },
+        {
+          "date": "2026-02-06",
+          "value": 0.7014
+        },
+        {
+          "date": "2026-02-13",
+          "value": 0.7068
+        },
+        {
+          "date": "2026-02-20",
+          "value": 0.7082
+        },
+        {
+          "date": "2026-02-27",
+          "value": 0.7121
+        },
+        {
+          "date": "2026-03-06",
+          "value": 0.7022
+        },
+        {
+          "date": "2026-03-13",
+          "value": 0.7004
+        },
+        {
+          "date": "2026-03-20",
+          "value": 0.7033
+        },
+        {
+          "date": "2026-03-27",
+          "value": 0.689
+        },
+        {
+          "date": "2026-04-03",
+          "value": 0.6894
+        },
+        {
+          "date": "2026-04-10",
+          "value": 0.7078
+        },
+        {
+          "date": "2026-04-17",
+          "value": 0.7192
+        },
+        {
+          "date": "2026-04-24",
+          "value": 0.7154
+        },
+        {
+          "date": "2026-05-01",
+          "value": 0.7219
+        },
+        {
+          "date": "2026-05-08",
+          "value": 0.7242
+        },
+        {
+          "date": "2026-05-15",
+          "value": 0.7151
+        },
+        {
+          "date": "2026-05-22",
+          "value": 0.7132
+        },
+        {
+          "date": "2026-05-29",
+          "value": 0.7191
+        },
+        {
+          "date": "2026-06-05",
+          "value": 0.706
+        },
+        {
+          "date": "2026-06-12",
+          "value": 0.7047
+        },
+        {
+          "date": "2026-06-22",
+          "value": 0.7
+        },
+        {
+          "date": "2026-06-29",
+          "value": 0.6885
+        },
+        {
+          "date": "2026-07-06",
+          "value": 0.6944
+        },
+        {
+          "date": "2026-07-13",
+          "value": 0.6935
+        },
+        {
+          "date": "2026-07-20",
+          "value": 0.7004
+        },
+        {
+          "date": "2026-07-27",
+          "value": 0.6993
+        },
+        {
+          "date": "2026-08-03",
+          "value": 0.7001
+        },
+        {
+          "date": "2026-08-10",
+          "value": 0.7066
+        },
+        {
+          "date": "2026-08-17",
+          "value": 0.7113
+        },
+        {
+          "date": "2026-08-24",
+          "value": 0.7151
+        },
+        {
+          "date": "2026-08-31",
+          "value": 0.7166
+        },
+        {
+          "date": "2026-09-08",
+          "value": 0.7218
+        },
+        {
+          "date": "2026-09-15",
+          "value": 0.7128
+        },
+        {
+          "date": "2026-09-22",
+          "value": 0.7102
+        },
+        {
+          "date": "2026-09-29",
+          "value": 0.6979
+        },
+        {
+          "date": "2026-10-06",
+          "value": 0.6984
+        },
+        {
+          "date": "2026-10-13",
+          "value": 0.6984
+        },
+        {
+          "date": "2026-10-20",
+          "value": 0.7004
+        },
+        {
+          "date": "2026-10-27",
+          "value": 0.7037
+        },
+        {
+          "date": "2026-11-03",
+          "value": 0.6969
+        },
+        {
+          "date": "2026-11-10",
+          "value": 0.685
+        },
+        {
+          "date": "2026-11-17",
+          "value": 0.6741
+        },
+        {
+          "date": "2026-11-24",
+          "value": 0.6633
+        },
+        {
+          "date": "2026-12-01",
+          "value": 0.6635
+        },
+        {
+          "date": "2026-12-08",
+          "value": 0.6572
+        },
+        {
+          "date": "2026-12-15",
+          "value": 0.6442
+        },
+        {
+          "date": "2026-12-18",
+          "value": 0.6475
+        }
+      ],
+      "source": "Board of Governors of the Federal Reserve System, via FRED",
+      "link": "https://fred.stlouisfed.org/series/DEXUSAL",
+      "big": false,
+      "why": ""
+    }
+  ]
+}

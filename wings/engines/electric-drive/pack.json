@@ -1,0 +1,1009 @@
+{
+  "station": "electric-drive",
+  "wing": "engines",
+  "researched_by": "Gemini",
+  "date": "2026-12-23",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Magnets that chase each other",
+      "idea": "An electric motor turns a shaft by using changing magnetic fields to push and pull a rotor, with full twisting force even when it is barely turning.",
+      "facts": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"]
+    },
+    {
+      "n": 2,
+      "title": "The battery pack",
+      "idea": "An electric vehicle's battery pack links many lithium-ion cells whose stored energy is measured in kilowatt-hours, determining how far the vehicle can travel.",
+      "facts": ["F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20"]
+    },
+    {
+      "n": 3,
+      "title": "Slowing down makes power",
+      "idea": "Regenerative braking runs the electric motor as a generator to recover part of a vehicle's motion energy, but conversion losses and friction brakes mean it cannot recover everything.",
+      "facts": ["F21", "F22", "F24", "F25", "F26", "F27", "F28", "F29"]
+    },
+    {
+      "n": 4,
+      "title": "Plugging in",
+      "idea": "Electric vehicle batteries store direct current, so AC charging relies on an onboard converter while DC fast charging feeds the battery directly, slowing near full charge and in cold weather.",
+      "facts": ["F30", "F31", "F32", "F33", "F34", "F35", "F36", "F37", "F38", "F39"]
+    },
+    {
+      "n": 5,
+      "title": "Trains and trams",
+      "idea": "Electric trains and trams draw continuous power from an overhead wire and return it through the running rails, while hybrid cars share driving work between an electric motor and a fuel engine.",
+      "facts": ["F40", "F41", "F42", "F43", "F44", "F45", "F46", "F47", "F48", "F49"]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "says": "An electric motor converts electrical energy into mechanical motion to turn a shaft and propel a vehicle.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle batteries and motors",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/electric-vehicle-batteries-and-motors",
+          "words": "Electric motors convert the electrical energy stored in the battery into mechanical power, propelling your car forwards."
+        },
+        {
+          "title": "20.2 Motors, Generators, and Transformers - Physics",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/physics/pages/20-2-motors-generators-and-transformers",
+          "words": "Electric motors, which convert electrical energy into mechanical energy, are the most common application of magnetic force on current-carrying wires."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "says": "When electric current flows through wire loops inside a magnetic field, the magnetic field exerts a twisting force, called torque, that rotates a shaft.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "20.2 Motors, Generators, and Transformers - Physics",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/physics/pages/20-2-motors-generators-and-transformers",
+          "words": "When current is passed through the loops, the magnetic field exerts a torque on the loops, which rotates a shaft."
+        },
+        {
+          "title": "Electrical Tech Note 314: Induction Motor Characteristics",
+          "publisher": "Michigan State University",
+          "url": "https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf",
+          "words": "Torque is twisting force and the power provided at the shaft is proportional to the torque"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "says": "In an alternating-current induction motor, alternating current supplied to wire windings in the stationary outer frame, called the stator, creates a rotating magnetic field.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical Tech Note 314: Induction Motor Characteristics",
+          "publisher": "Michigan State University",
+          "url": "https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf",
+          "words": "stator of the motor are supplied with either single-phase or three-phase alternating current and those windings create a rotating magnetic field"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "says": "Magnetic attraction and repulsion from the stator's rotating magnetic field accelerate the spinning inner part of the motor, called the rotor.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electrical Tech Note 314: Induction Motor Characteristics",
+          "publisher": "Michigan State University",
+          "url": "https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf",
+          "words": "The magnetic attraction/repulsion of the rotating magnetic field in the stator will accelerate the rotor."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "says": "A power inverter sits electrically between the battery and the traction motor, converting direct current from the battery into alternating current for the motor.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Advanced Power Electronics and Electric Motors (APEEM) R&D Program Overview",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/sites/default/files/2014/03/f10/ape00a_rogers_2011_o.pdf",
+          "words": "Inverter – convert direct current (DC) to alternating current (AC) to provide phased power for vehicle traction motors and generators."
+        },
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "National Highway Traffic Safety Administration (U.S. Department of Transportation)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "The power inverter, placed electrically between the battery and the motor/generator, inverts the current to allow energy-flow between the battery and the electric motor."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "says": "Power electronics regulate the voltage and current flowing from the traction battery to control the electric motor's speed and torque.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle batteries and motors",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/electric-vehicle-batteries-and-motors",
+          "words": "This energy is then managed by the EV's power electronics, which regulate the voltage and current supplied to the motor."
+        },
+        {
+          "title": "How Do Plug-In Hybrid Electric Cars Work?",
+          "publisher": "U.S. Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-plug-in-hybrid-electric-cars-work",
+          "words": "manages the flow of electrical energy delivered by the traction battery, controlling the speed of the electric traction motor and the torque it produces."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "says": "An electric motor delivers its maximum torque even when it is turning very slowly, which is why electric cars are said to have \"instant torque\".",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle batteries and motors",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/electric-vehicle-batteries-and-motors",
+          "words": "A key characteristic of electric motors is their instant torque, which can provide more responsive acceleration from standstill."
+        },
+        {
+          "title": "Physics of automobile engines",
+          "publisher": "Rochester Institute of Technology",
+          "url": "http://spiff.rit.edu/classes/phys211/workshops/w10c/car_engine/car_engine.html",
+          "words": "The electric engine produces maximum torque even when the rotational velocity is very small."
+        },
+        {
+          "title": "Quick facts about EVs",
+          "publisher": "Let's Drive EVs (NSW Government)",
+          "url": "https://letsdriveevs.nsw.gov.au/quick-facts-about-evs/",
+          "words": "To be able to tow, a vehicle requires torque and EV's have instant torque."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "says": "In a conventional car engine, torque drops off rapidly at low rotational speeds and reaches its peak only when the engine is spinning rapidly.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Physics of automobile engines",
+          "publisher": "Rochester Institute of Technology",
+          "url": "http://spiff.rit.edu/classes/phys211/workshops/w10c/car_engine/car_engine.html",
+          "words": "At very low engine (rotational) speeds, the torque falls off rapidly. The peak torque occurs when the engine is spinning very rapidly."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "says": "Transmitting power from an electric motor to the wheels is mechanically simpler because it does not require a multi-speed set of gears.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Physics of automobile engines",
+          "publisher": "Rochester Institute of Technology",
+          "url": "http://spiff.rit.edu/classes/phys211/workshops/w10c/car_engine/car_engine.html",
+          "words": "Yes, that's right: an electric car doesn't need gears!"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "says": "Internal permanent magnet motors offer high power density and maintain strong performance across a large share of their operating range.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Research and Development for Advanced Motors and Electric Drives",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/cmei/vehicles/research-and-development-advanced-motors-and-electric-drives",
+          "words": "Internal permanent magnet (IPM) motors have high power density and maintain high performance over a high percentage of their operating range."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "says": "An electric vehicle's battery pack is made up of many connected battery cells, plus the hardware and software that manage them.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle batteries and motors",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/electric-vehicle-batteries-and-motors",
+          "words": "EV batteries are made up of many lithium-ion cells. These are grouped into modules and then assembled into a larger battery pack."
+        },
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "National Highway Traffic Safety Administration (U.S. Department of Transportation)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "the battery pack includes an array of physically connected battery cells and battery management hardware and software."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "says": "While a lithium-ion battery is supplying power, positively charged lithium ions move through the electrolyte from the anode to the cathode; charging drives them back in reverse.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Science 101: How Does a Lithium-Ion Battery Work?",
+          "publisher": "Argonne National Laboratory",
+          "url": "https://www.anl.gov/sites/www/files/2021-11/Science101_Batteries.pdf",
+          "words": "When the battery is in use, positively charged particles of lithium (ions) move through the electrolyte from the anode to cathode."
+        },
+        {
+          "title": "Batteries",
+          "publisher": "MIT Climate Portal",
+          "url": "https://climate.mit.edu/explainers/batteries",
+          "words": "In rechargeable batteries, a supply of electricity can also move both ions and electrons back to where they began, like water being pumped uphill."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "says": "Inside a lithium-ion cell, a separator prevents direct contact between the anode and the cathode.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Science 101: How Does a Lithium-Ion Battery Work?",
+          "publisher": "Argonne National Laboratory",
+          "url": "https://www.anl.gov/sites/www/files/2021-11/Science101_Batteries.pdf",
+          "words": "A separator that prevents contact between the anode and cathode."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "says": "Lithium iron phosphate (LFP) is a lithium-ion battery chemistry that uses lower-cost materials, offering moderate driving range and a longer cycle life.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "National Highway Traffic Safety Administration (U.S. Department of Transportation)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "Another lithium-ion chemistry, Lithium Iron Phosphate (LFP), uses less costly materials that offer a moderate range with a longer cycle life."
+        },
+        {
+          "title": "Electric vehicle batteries - Global EV Outlook 2026",
+          "publisher": "International Energy Agency",
+          "url": "https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries",
+          "words": "While LFP batteries benefit from structurally lower material costs"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "says": "A kilowatt-hour (kWh) is a unit of energy equal to 1 kilowatt (1,000 watts) of power used for 1 hour.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "13.2 Math and the Environment - Contemporary Mathematics",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/contemporary-mathematics/pages/13-2-math-and-the-environment",
+          "words": "kilowatt-hour (kWh) is a measurement of energy use, which is the amount of energy used by a 1,000-watt device to run for an hour."
+        },
+        {
+          "title": "Glossary of Terms - Energy Data Management Guide",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.eere.energy.gov/energydataguide/glossary.shtml",
+          "words": "Kilowatt-hour (kWh) Kilowatts (1,000 watts) of energy use in 1 hour of operation."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "says": "An electric vehicle's battery capacity is measured in kilowatt-hours (kWh), representing the amount of energy the battery pack can store.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle batteries and motors",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/electric-vehicle-batteries-and-motors",
+          "words": "An EV's battery capacity is measured in kilowatt-hours (kWh). This represents the amount of energy the battery can store."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "says": "Suppose an electric car uses 20 kilowatt-hours of energy to travel 100 kilometres.",
+      "kind": "hypothetical",
+      "who": "Our own round example, the same as the average that energy company AGL quotes",
+      "from": [],
+      "sources": [
+        {
+          "title": "How much electricity to charge an EV",
+          "publisher": "AGL",
+          "url": "https://www.agl.com.au/discover/sustainability/how-much-elec-to-charge-an-ev",
+          "words": "the most efficient EVs are sitting at 15kWh/100km while the average is 20kWh/100km."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "says": "At the example consumption rate of 20 kilowatt-hours per 100 kilometres, each 1 kilowatt-hour moves the car 5 kilometres (100 divided by 20), so an example usable charge of 60 kilowatt-hours gives 300 kilometres of travel (60 times 5).",
+      "kind": "worked",
+      "who": "",
+      "from": ["F15", "F17"],
+      "sources": []
+    },
+    {
+      "id": "F19",
+      "says": "Work on the high-voltage electrical parts of an electric vehicle must be carried out only by suitably trained and qualified technicians.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle guidance",
+          "publisher": "WorkSafe Queensland (Electrical Safety Office)",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/electric-vehicle-guidance",
+          "words": "Work on electrical parts of EVs must be performed by suitably qualified persons who are trained and competent"
+        },
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "National Highway Traffic Safety Administration (U.S. Department of Transportation)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "It is important that a qualified technician with specialized EV-specific high-voltage training service your electric vehicle."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "says": "If a lithium-ion battery cell is damaged or heats up uncontrollably, it can enter thermal runaway, releasing excessive heat, toxic gases, flammable vapours and an explosion risk.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle guidance",
+          "publisher": "WorkSafe Queensland (Electrical Safety Office)",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/electric-vehicle-guidance",
+          "words": "When a battery is damaged or heats up uncontrollably, this may lead to thermal runaway resulting in an uncontrolled explosion."
+        },
+        {
+          "title": "Operational Protocol: Electric Vehicle Incidents",
+          "publisher": "NSW Rural Fire Service",
+          "url": "https://www.rfs.nsw.gov.au/resources/publications/doctrine/operational-protocols/electric-vehicle-incidents",
+          "words": "Thermal runaway is a chemical reaction where a cell fails inside a battery, releasing excessive heat, toxic gases, and flammable vapours."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "says": "Conventional mechanical brakes slow a vehicle through friction, converting its kinetic energy into waste heat that escapes into the air.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Where does a car's energy go when it comes to a stop? The physics of regenerative braking in electric vehicles",
+          "publisher": "Northwestern University (CT-STEM Project)",
+          "url": "https://ct-stem.northwestern.edu/curriculum/preview/29/page/1/",
+          "words": "A mechanical brake applies a friction force to convert the kinetic energy of the vehicle into thermal energy which then dissipates into the atmosphere."
+        },
+        {
+          "title": "Types of Regenerative Braking",
+          "publisher": "California State Polytechnic University, Pomona",
+          "url": "https://www.cpp.edu/honorscollege/documents/research-posters/egr/me_hwe.pdf",
+          "words": "conventional braking, which converts the moving kinetic energy of a vehicle into wasted heat energy due to friction."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "says": "During regenerative braking, the electric motor acts as a generator: the rotating wheels turn the motor, slowing the vehicle and sending electricity back to the battery.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle batteries and motors",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/electric-vehicle-batteries-and-motors",
+          "words": "When the driver decelerates or goes downhill, the electric motor acts as a generator. It captures kinetic energy to charge the battery."
+        },
+        {
+          "title": "Full Hybrid: Braking",
+          "publisher": "U.S. Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/fueleconomy/animations/hybrids/fullhybrid/fullhybridbraking.html",
+          "words": "instead of using electricity to turn the wheels, the rotating wheels turn the motor and create electricity."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "says": "Regenerative braking has minimal impact during steady highway driving, but it can significantly improve efficiency in city traffic.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regenerative Braking",
+          "publisher": "Clemson University (Vehicular Electronics Laboratory)",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/regenerative_braking.html",
+          "words": "minimal impact on fuel economy during highway driving, but it can significantly improve the fuel economy of vehicles that are driven primarily in city traffic."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "says": "Regenerative braking cannot recover all of a vehicle's motion energy because energy is lost when the generator converts kinetic energy into electrical energy.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Types of Regenerative Braking",
+          "publisher": "California State Polytechnic University, Pomona",
+          "url": "https://www.cpp.edu/honorscollege/documents/research-posters/egr/me_hwe.pdf",
+          "words": "Energy loss occurs as the kinetic energy of the moving car is converted into electrical energy by the generator."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "says": "Further energy is lost when electrical energy from regenerative braking is converted into chemical energy for storage in the battery.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Types of Regenerative Braking",
+          "publisher": "California State Polytechnic University, Pomona",
+          "url": "https://www.cpp.edu/honorscollege/documents/research-posters/egr/me_hwe.pdf",
+          "words": "Further loss occurs as the electrical energy is converted into chemical energy as it is stored in the battery."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "says": "Regenerative braking loses stopping power and conversion efficiency at low vehicle speeds.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Regenerative Braking",
+          "publisher": "Clemson University (Vehicular Electronics Laboratory)",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/regenerative_braking.html",
+          "words": "Regenerative brakes also lose their stopping power and efficiency at lower speeds."
+        },
+        {
+          "title": "Integration of AI and ML in regenerative braking for electric vehicles: a review",
+          "publisher": "Frontiers in Artificial Intelligence (via PubMed Central / NIH)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507741/",
+          "words": "At low speeds, conversion efficiency drops significantly."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "says": "Electric and hybrid vehicles keep conventional friction brakes because regenerative braking cannot supply enough stopping force in an emergency stop and is limited when the battery is fully charged.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "National Highway Traffic Safety Administration (U.S. Department of Transportation)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "The vehicle still utilizes conventional brakes to slow the vehicle during some braking events, such as emergency braking or when the battery is fully charged."
+        },
+        {
+          "title": "Regenerative Braking",
+          "publisher": "Clemson University (Vehicular Electronics Laboratory)",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/regenerative_braking.html",
+          "words": "In emergency braking situations, regenerative systems can neither provide the necessary stopping power nor handle the amount of electricity generated from a maximum-deceleration stop."
+        },
+        {
+          "title": "Integration of AI and ML in regenerative braking for electric vehicles: a review",
+          "publisher": "Frontiers in Artificial Intelligence (via PubMed Central / NIH)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507741/",
+          "words": "its effectiveness is limited when the battery is fully charged or at low speeds."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "says": "On electrified railways, energy regenerated by a braking train can feed another train speeding up nearby on the same section of supply, or go back to the grid through a reversible substation.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Recuperation of Regenerative Braking Energy in Electric Rail Transit Systems",
+          "publisher": "arXiv (IEEE authors)",
+          "url": "https://arxiv.org/pdf/1808.05938",
+          "words": "Regenerative braking energy that is fed back to the third rail by a braking train can be utilized by neighboring trains"
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "says": "Because an electric vehicle battery recharges using direct current (DC), the vehicle has an onboard charger that converts incoming alternating current (AC) into DC.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle charging equipment",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/electric-vehicle-charging-equipment",
+          "words": "EVs have a built-in AC/DC rectifier which is also known as an on-board charger (OBC)."
+        },
+        {
+          "title": "How Do All-Electric Cars Work?",
+          "publisher": "U.S. Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work",
+          "words": "Onboard charger: Takes the incoming AC electricity supplied via the charge port and converts it to DC power for charging the traction battery."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "says": "In Australia, Level 1 charging plugs an electric vehicle into a standard household power point, supplying alternating current at a maximum of 2.4 kilowatts.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to charge your electric vehicle",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/how-charge-your-electric-vehicle",
+          "words": "the electricity flowing from a standard power point is relatively low – a maximum of 2.4 kilowatts (kW)."
+        },
+        {
+          "title": "Electric vehicles",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/energy/Electric-vehicles",
+          "words": "can deliver maximum power between 2.4 kW and 3.6 kW (10 A and 15 A socket, respectively)"
+        },
+        {
+          "title": "How to charge an electric vehicle",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/how-to-charge-an-electric-vehicle.html",
+          "words": "Standard power points can only deliver a maximum of 2.4kW of charging power"
+        },
+        {
+          "title": "Charging your electric vehicle",
+          "publisher": "Victorian Government",
+          "url": "https://www.energy.vic.gov.au/renewable-energy/zero-emission-vehicles/charging-your-electric-vehicle",
+          "words": "Power: 2.4kW"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "says": "In Australia, a dedicated Level 2 home charger supplies alternating current at up to 7 kilowatts on single-phase power or 22 kilowatts on three-phase power.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle charging equipment",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/electric-vehicle-charging-equipment",
+          "words": "Level 2 charging uses a dedicated EV charger. It can supply a higher amount of AC electricity, typically 7 to 22 kW."
+        },
+        {
+          "title": "Electric vehicles",
+          "publisher": "YourHome (Australian Government)",
+          "url": "https://www.yourhome.gov.au/energy/Electric-vehicles",
+          "words": "They can deliver power up to 7 kW (single phase) or 22 kW (three phase)"
+        },
+        {
+          "title": "How to charge an electric vehicle",
+          "publisher": "RACV",
+          "url": "https://www.racv.com.au/royalauto/transport/electric-vehicles/how-to-charge-an-electric-vehicle.html",
+          "words": "Most residential wall chargers in Australia deliver between 7kW (on single-phase power) and 22kW (three-phase)"
+        },
+        {
+          "title": "EV charging at home",
+          "publisher": "NRMA",
+          "url": "https://www.mynrma.com.au/electric-vehicles/charging/ev-at-home",
+          "words": "A three-phase wall charger can deliver up to 22kW, although not all EVs can accept that much AC power."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "says": "In Australia, installing a dedicated home charger for an electric vehicle is a job for a licensed electrician.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to charge your electric vehicle",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/how-charge-your-electric-vehicle",
+          "words": "A dedicated EV charger is directly connected to your home power supply and must be installed by a licensed electrician."
+        },
+        {
+          "title": "Preparing for your new EV",
+          "publisher": "Government of Western Australia",
+          "url": "https://www.wa.gov.au/service/environment/environment-information-services/preparing-your-new-ev",
+          "words": "If you need a new power point or a dedicated home charger, you will need to engage a licensed electrician."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "says": "DC fast chargers send direct current more directly to the battery, bypassing the car's own equipment for turning AC into DC. They are the fastest way to charge.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric vehicle charging equipment",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/electric-vehicle-charging-equipment",
+          "words": "Level 3 chargers (fast chargers) deliver DC power directly to the battery (bypassing the OBC) at significantly higher speeds than AC will allow."
+        },
+        {
+          "title": "Plug-in electric vehicle charging basics",
+          "publisher": "United States Environmental Protection Agency",
+          "url": "https://www.epa.gov/greenvehicles/plug-electric-vehicle-charging-basics",
+          "words": "supplying high levels of electricity more directly to your vehicle's battery and bypassing the equipment that normally converts alternating current (AC) to direct current (DC)"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "says": "During fast charging, electric vehicle batteries generally reduce charging power once they reach 80 percent capacity, making charging from 80 to 100 percent slower.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How to charge your electric vehicle",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/owning-electric-vehicle/how-charge-your-electric-vehicle",
+          "words": "Your vehicle may charge more slowly once the battery reaches 80% capacity and above."
+        },
+        {
+          "title": "Winterizing Your Electric Vehicle",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/articles/winterizing-your-electric-vehicle",
+          "words": "Most batteries reduce charging power during the 80 – 100 percent range during fast charging"
+        },
+        {
+          "title": "Plug-in electric vehicle charging basics",
+          "publisher": "United States Environmental Protection Agency",
+          "url": "https://www.epa.gov/greenvehicles/plug-electric-vehicle-charging-basics",
+          "words": "DC fast charging beyond 80% tends to be significantly slower"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "says": "High-current charging of a lithium-ion battery, especially at a high state of charge or in cold conditions, can cause lithium plating on the anode, lowering capacity and posing a fire risk.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "A clear view to better batteries",
+          "publisher": "Washington University in St. Louis",
+          "url": "https://source.washu.edu/2026/03/a-clear-view-to-better-batteries/",
+          "words": "Charging in cold conditions also can drive plating and, in addition to lowering the battery's lithium capacity, the superfluous metal could potentially cause a fire."
+        },
+        {
+          "title": "Integration of AI and ML in regenerative braking for electric vehicles: a review",
+          "publisher": "Frontiers in Artificial Intelligence (via PubMed Central / NIH)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507741/",
+          "words": "High current charging, especially at high temperatures or elevated state of charge (SOC), increases the risk of lithium plating and capacity loss."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "says": "In cold temperatures, the liquid carbonate electrolyte in a conventional lithium-ion battery begins to freeze and loses its ability to transport lithium ions into the anode during charging.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "An electric vehicle battery for all seasons",
+          "publisher": "Argonne National Laboratory",
+          "url": "https://www.anl.gov/article/an-electric-vehicle-battery-for-all-seasons",
+          "words": "the electrolyte with carbonate solvents begins to freeze. As a result, it loses the ability to transport lithium ions into the anode on charge."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "says": "Cold weather reduces an electric vehicle's effective driving range because stored battery energy must be spent heating the battery pack and cabin instead of moving the vehicle.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "National Highway Traffic Safety Administration (U.S. Department of Transportation)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "this can negatively affect your driving range since some of the battery's energy is used for thermal management instead of motor use."
+        },
+        {
+          "title": "Electric buses don't like the cold, study finds",
+          "publisher": "Cornell University (Cornell Chronicle)",
+          "url": "https://news.cornell.edu/stories/2025/05/electric-buses-dont-cold-study-finds",
+          "words": "half of the increased consumption in cold weather comes from the batteries' need to heat themselves."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "says": "Many electric vehicles offer a feature called preconditioning to warm the cabin and battery before driving in cold weather.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Winterizing Your Electric Vehicle",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/articles/winterizing-your-electric-vehicle",
+          "words": "Many EVs offer the ability to heat the cabin and battery before driving via “preconditioning.”"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "says": "An electric train draws traction power from an overhead contact wire using a roof-mounted apparatus called a pantograph.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Derailment of train TD1094, Clifton Hill, Victoria, on 13 July 2025 (RO-2025-005)",
+          "publisher": "Australian Transport Safety Bureau",
+          "url": "https://www.atsb.gov.au/sites/default/files/2025-10/RO-2025-005%20Preliminary.pdf",
+          "words": "A pantograph is an apparatus fixed to the roof of electric trains to draw power from the overhead supply."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "says": "After powering an electric train or tram, electric current passes through the wheels into the running rails to complete the electrical circuit back to the supply.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Brunswick West Tramway Substation including plant and equipment",
+          "publisher": "Heritage Victoria (Victorian Heritage Database)",
+          "url": "https://vhd.heritagecouncil.vic.gov.au/places/201776",
+          "words": "The DC current passed down the tram pole to the DC tram engine then into the rails completing the electrical circuit."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "says": "Australian electric rail and tram networks operate at different overhead voltages: Melbourne trams use 600 volts DC, Melbourne metropolitan trains use 1,500 volts DC, and Queensland Rail's electrified lines use 25 kilovolts (25,000 volts) AC.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Passenger rolling stock projections",
+          "publisher": "Australian Government (Department of Industry, Science and Resources)",
+          "url": "https://www.industry.gov.au/publications/national-rolling-stock-procurement-pipeline/passenger-rolling-stock-projections",
+          "words": "most common systems for heavy rail using either 1,500 V DC or 25 kV 50 Hz AC. Light rail systems use either 600 V DC"
+        },
+        {
+          "title": "Brunswick West Tramway Substation including plant and equipment",
+          "publisher": "Heritage Victoria (Victorian Heritage Database)",
+          "url": "https://vhd.heritagecouncil.vic.gov.au/places/201776",
+          "words": "The positive DC current passes to a 600V DC switchboard which contains circuit breakers and control gear and then out of the building"
+        },
+        {
+          "title": "Derailment of train TD1094, Clifton Hill, Victoria, on 13 July 2025 (RO-2025-005)",
+          "publisher": "Australian Transport Safety Bureau",
+          "url": "https://www.atsb.gov.au/sites/default/files/2025-10/RO-2025-005%20Preliminary.pdf",
+          "words": "The Melbourne metropolitan rail system is an electrified network. Trains were supplied 1500 V direct current (DC) by an overhead wire system."
+        },
+        {
+          "title": "Basic Electrical Safety Requirements (CIVIL-SR-003)",
+          "publisher": "Queensland Rail",
+          "url": "https://www.queenslandrail.com.au/business/Documents/CIVIL-SR-003.pdf",
+          "words": "Overhead line equipment is energised at 25,000 volts AC."
+        },
+        {
+          "title": "Substation to substation: Melbourne's tram power infrastructure",
+          "publisher": "Yarra Trams",
+          "url": "https://yarratrams.com.au/news/substation-to-substation-melbournes-tram-power-infrastructure",
+          "words": "Machines called Rectifiers then create Direct Current (600v DC) electricity which is fed to the overhead wires."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "says": "Stepping up alternating-current voltage proportionally lowers the current needed to carry power, whereas lower-voltage direct-current tram lines suffer rapid voltage drop over distance.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "20.2 Motors, Generators, and Transformers - Physics",
+          "publisher": "OpenStax (Rice University)",
+          "url": "https://openstax.org/books/physics/pages/20-2-motors-generators-and-transformers",
+          "words": "the voltage of the power plant is increased by a step-up transformer, that is stepped up, and the current decreases proportionally"
+        },
+        {
+          "title": "Brunswick West Tramway Substation including plant and equipment",
+          "publisher": "Heritage Victoria (Victorian Heritage Database)",
+          "url": "https://vhd.heritagecouncil.vic.gov.au/places/201776",
+          "words": "DC voltage drops quickly with distance and tram performance therefore suffers if the tram is much more than four kilometres from the power source."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "says": "Overhead railway power lines carry dangerous high voltage and must always be treated as live, because electricity can jump or arc across an air gap without direct contact.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Basic Electrical Safety Requirements (CIVIL-SR-003)",
+          "publisher": "Queensland Rail",
+          "url": "https://www.queenslandrail.com.au/business/Documents/CIVIL-SR-003.pdf",
+          "words": "All overhead line equipment (and associated electric traction infrastructure) must be treated as live and dangerous at all times."
+        },
+        {
+          "title": "Electrical safety in the rural industry",
+          "publisher": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/electricity/industry-specific-electrical-hazards/electrical-safety-in-the-rural-industry",
+          "words": "You don't need to come into direct contact with powerlines to receive an electric shock as electricity can 'jump' or arc across air gaps."
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "says": "A conventional hybrid electric vehicle (HEV) combines an internal combustion engine with one or more electric motors and cannot be plugged in; its battery recharges through regenerative braking and the engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "How Do Hybrid Electric Cars Work?",
+          "publisher": "U.S. Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
+          "words": "Hybrid electric vehicles are powered by an internal combustion engine and one or more electric motors, which uses energy stored in batteries."
+        },
+        {
+          "title": "Types of electric vehicles",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/types-electric-vehicles",
+          "words": "Unlike PHEVs, HEV batteries cannot be charged externally. Instead, the battery is charged through regenerative braking and by the internal combustion engine during operation."
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "says": "In a full hybrid car, the electric motor can drive the car by itself for short distances at low speeds, and the fuel engine can turn off when the car stops, to save fuel.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Electric and Hybrid Vehicles: Battery, Charging & Safety",
+          "publisher": "National Highway Traffic Safety Administration (U.S. Department of Transportation)",
+          "url": "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles",
+          "words": "Idle start-stop: When the vehicle comes to a stop, the HEV's engine temporarily turns off to save fuel."
+        },
+        {
+          "title": "Hybrid electric vehicles",
+          "publisher": "Alternative Fuels Data Center, US Department of Energy",
+          "url": "https://afdc.energy.gov/vehicles/electric-basics-hev",
+          "words": "can power the vehicle for short distances and at low speeds."
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "says": "Parallel hybrids connect both the internal combustion engine and the electric motor to the wheels through mechanical coupling.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Hybrid Electric Vehicles",
+          "publisher": "U.S. Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/electric-basics-hev",
+          "words": "Parallel hybrids—the most common HEV design—connect the engine and the electric motor to the wheels through mechanical coupling."
+        }
+      ]
+    },
+    {
+      "id": "F48",
+      "says": "In a series hybrid, only the electric motor drives the wheels. The fuel engine helps charge the battery instead of turning the wheels.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Hybrid Electric Vehicles",
+          "publisher": "U.S. Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/electric-basics-hev",
+          "words": "Series hybrids, which use only the electric motor to drive the wheels, are more commonly found in plug-in hybrid electric vehicles."
+        },
+        {
+          "title": "Hybrid electric vehicles",
+          "publisher": "Alternative Fuels Data Center, US Department of Energy",
+          "url": "https://afdc.energy.gov/vehicles/electric-basics-hev",
+          "words": "uses regenerative braking and the internal combustion engine to charge"
+        }
+      ]
+    },
+    {
+      "id": "F49",
+      "says": "A plug-in hybrid electric vehicle (PHEV) has an electric motor and a battery that charges from an external power connection, running on electricity until nearly depleted before switching automatically to its internal combustion engine.",
+      "kind": "fact",
+      "who": "",
+      "from": [],
+      "sources": [
+        {
+          "title": "Types of electric vehicles",
+          "publisher": "Australian Government (energy.gov.au)",
+          "url": "https://www.energy.gov.au/electric-vehicles/electric-vehicle-basics/types-electric-vehicles",
+          "words": "PHEVs have an electric motor and a battery that can be charged by an external connection."
+        },
+        {
+          "title": "How Do Plug-In Hybrid Electric Cars Work?",
+          "publisher": "U.S. Department of Energy (Alternative Fuels Data Center)",
+          "url": "https://afdc.energy.gov/vehicles/how-do-plug-in-hybrid-electric-cars-work",
+          "words": "The vehicle typically runs on electric power until the battery is nearly depleted, and then the car automatically switches over to use the ICE."
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    "A single percentage of kinetic energy recovered by regenerative braking in passenger electric cars, because published figures vary widely by drive cycle, vehicle model and test method (for example, U.S. DOE/EPA cites about 22% net recovery on a combined cycle while a single-car estimate quoted by Northwestern University CT-STEM from a Tesla engineer cites about 64%) and could not be confirmed as one general figure across two independent authoritative sources.",
+    "A single percentage drop in passenger electric car driving range in cold weather, because losses depend heavily on vehicle design, heating hardware, route and temperature, and the 2025 Cornell University study measured electric transit buses in New York State rather than passenger cars.",
+    "Car-maker-specific motor outputs, battery pack capacities and charging-curve times for individual models, because manufacturer claims about specific cars were avoided in favour of general operating principles and Australian and U.S. government standards.",
+    "Typical electric vehicle battery pack lifespan in years or kilometres, because longevity depends on chemistry, climate and charging habits and NHTSA notes predictive modelling rather than a single confirmed figure.",
+    "Step-by-step instructions for servicing high-voltage electric vehicle batteries or wiring home EV chargers, excluded for safety because both require trained, qualified or licensed personnel in Australia.",
+    "Regenerative braking reducing brake wear (was F23): the quoted sentence is not on the cited Transport for NSW page, which was its only source.",
+    "Changed in the check. F7 trimmed to what the pages that opened say.",
+    "Changed in the check. F11 trimmed: the grouping of cells into modules rested only on an energy.gov.au page that would not open in the check.",
+    "Changed in the check. F17 is now a plain \"suppose\": the YourHome page it named would not open in the check, so the example is no longer credited to the Australian Government.",
+    "Changed in the check. F29 rewritten from a rail engineering paper: the Transport for NSW standard it cited opens as an unreadable file.",
+    "Changed in the check. F38 keeps its two US sources: the sentence quoted from Transport for NSW is not on that page.",
+    "Changed in the check. F46 reworded to match the US Department of Energy page, because the YourHome page would not open.",
+    "Changed in the check. F48 trimmed: the part about extended-range cars rested only on the YourHome page.",
+    "Changed in the last read. Sources taken off F33 (the sentence is no longer on the NSW page) and off F16, F40, F41 and F42 (links that no longer open). Each fact keeps at least one other source."
+  ]
+}

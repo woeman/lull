@@ -1,0 +1,147 @@
+{
+  "checked_by": "Gemini, fresh chat",
+  "date": "2026-12-23",
+  "claude_read": "2026-12-23",
+  "facts": {
+    "F1": "ok",
+    "F2": "ok",
+    "F3": "ok",
+    "F4": "ok",
+    "F5": "ok",
+    "F6": "ok",
+    "F7": "ok",
+    "F8": "ok",
+    "F9": "ok",
+    "F10": "ok",
+    "F11": "ok",
+    "F12": "ok",
+    "F13": "ok",
+    "F14": "ok",
+    "F15": "ok",
+    "F16": "ok",
+    "F17": "ok",
+    "F18": "ok",
+    "F19": "ok",
+    "F20": "ok",
+    "F21": "ok",
+    "F22": "ok",
+    "F23": "ok",
+    "F24": "cannot open",
+    "F25": "ok",
+    "F26": "ok",
+    "F27": "ok",
+    "F29": "ok",
+    "F30": "ok",
+    "F31": "ok",
+    "F32": "ok",
+    "F33": "cannot open",
+    "F34": "ok",
+    "F35": "ok",
+    "F36": "ok",
+    "F37": "ok",
+    "F38": "cannot open",
+    "F39": "ok",
+    "F40": "ok",
+    "F41": "ok",
+    "F42": "cannot open",
+    "F43": "ok",
+    "F44": "ok",
+    "F45": "ok",
+    "F46": "ok",
+    "F47": "ok",
+    "F48": "ok"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "where": "jet-engines-2 step 3 and step 5",
+      "problem": "Step 3 uses 'axial compressor' and 'along the engine axis' without explaining 'axis' in plain words. Step 5 introduces 'turbofan' without explaining what a turbofan is in this standalone lesson (it is not explained until jet-engines-3), and 'nested shafts' is not explained for a newcomer.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one.",
+      "answer": "fixed: the compressor step explains the path along the engine, and the turbine step explains nested shafts. The turbofan name is explained in the fan lesson."
+    },
+    {
+      "id": "C2",
+      "where": "jet-engines-3 step 1",
+      "problem": "Calls the front fan itself a turbofan ('An airliner's wide front fan is a turbofan'), whereas a turbofan is the whole engine with a ducted front fan (pack F19, F20). It also says fighter afterburners 'burn extra exhaust fuel', which implies leftover fuel in the exhaust rather than injecting and burning extra fuel in the oxygen-rich exhaust (pack F25). The step also mixes two separate ideas (airliner turbofans and fighter afterburners).",
+      "evidence": "https://www.faa.gov/sites/faa.gov/files/14_amtp_glossary.pdf (pack F25); https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html (pack F19, F20)",
+      "answer": "fixed: the step now says a turbofan is the whole engine, not the fan. The fighter afterburner sentence was cut."
+    },
+    {
+      "id": "C3",
+      "where": "jet-engines-3 step 2 and step 5",
+      "problem": "Step 2 uses 'ducted', 'a duct' and 'the hot core' without explaining what they are in this standalone lesson. Step 5 then introduces 'the combustion chamber' without explaining that it is the burning section inside the core.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; no lesson relies on another one.",
+      "answer": "fixed: the fan lesson now explains duct, core and combustion chamber in plain words."
+    },
+    {
+      "id": "C4",
+      "where": "jet-engines-3 step 3",
+      "problem": "'Rolls-Royce uses it for the Trent 1000' makes bypass ratio sound like a feature specific to Rolls-Royce rather than a measurement used for any turbofan (pack F21). The same sentence states 'whose fan is 2.8 metres across' as plain fact rather than clearly attributing the figure as Rolls-Royce's claim (pack F27), and the step cites F26 without stating the 10:1 bypass ratio.",
+      "evidence": "docs/station-rulebook.md: claim — Name them in the sentence; wings/engines/jet-engines/pack.json (F21, F26, F27)",
+      "answer": "fixed: bypass ratio is explained as a general comparison, and the fan size is stated as a Rolls-Royce claim."
+    },
+    {
+      "id": "C5",
+      "where": "jet-engines-3 question 1 and question 4",
+      "problem": "Question 1 asks about 'a high-bypass turbofan', a term never used in the lesson. Question 4 asks why a turbofan makes the same thrust with less jet noise than 'a pure turbojet', with right answer 'It moves more air, so the exhaust can leave more slowly', but the lesson never mentions a pure turbojet and step 6 does not explain that moving more air lets the exhaust leave more slowly for the same thrust.",
+      "evidence": "docs/lesson-rules.md: 4 questions a lesson, answerable from its steps; wings/engines/jet-engines/lessons.json (jet-engines-3 steps 1-6)",
+      "answer": "fixed: the lesson now uses high-bypass turbofan and pure turbojet, and it says moving more air lets the exhaust leave more slowly."
+    },
+    {
+      "id": "C6",
+      "where": "jet-engines-4 step 1, step 3 and step 5",
+      "problem": "In this standalone lesson, 'turbine' (step 1), 'nickel-based superalloys' (step 3) and 'compressor' (step 5) are not explained. Step 5 also packs three facts (F35, F36, F37) into one step.",
+      "evidence": "docs/lesson-rules.md: Explain any special term in the same step; one idea per step; no lesson relies on another one.",
+      "answer": "fixed: turbine, superalloy and compressor are explained, and the cooling step no longer packs three facts together."
+    },
+    {
+      "id": "C7",
+      "where": "jet-engines-4 step 4 and question 2",
+      "problem": "Step 4 packs three facts (F32, F33, F34) into one step, uses 'grain boundaries' without explaining them, and writes 'The mould cools slowly from a hotter zone to a cooler one' without mentioning casting or molten metal (distorting pack F34, where the mould moves slowly from a hotter furnace zone to a cooler one). Question 2 then asks why blades are 'cast as a single crystal' with right answer 'To remove grain boundaries that weaken creep resistance', though step 4 never mentions casting and never states that grain boundaries weaken creep resistance.",
+      "evidence": "https://www.birmingham.ac.uk/research/centres-institutes/high-temperature-research/arcane/arcane-research; docs/lesson-rules.md: 4 questions a lesson, answerable from its steps.",
+      "answer": "fixed: the step now says casting a blade as one crystal removes grain boundaries, and the question uses those words."
+    },
+    {
+      "id": "C8",
+      "where": "jet-engines-4 question 4",
+      "problem": "Asks what engine makers must show if 'a compressor or turbine blade breaks off', whereas step 6 only says 'a broken blade' and the lesson's steps never mention a compressor blade or explain what a compressor is.",
+      "evidence": "wings/engines/jet-engines/lessons.json (jet-engines-4 step 6 and question 4)",
+      "answer": "fixed: the last step now says a broken compressor or turbine blade, and the lesson explains both."
+    },
+    {
+      "id": "C9",
+      "where": "jet-engines-5 step 3",
+      "problem": "Uses 'inlet' without explaining it, and 'If tip air is faster than sound' is unclear phrasing for incoming air meeting the spinning fan blade tips at supersonic relative speed (pack F42). It also adds 'harsh', which is not in pack F42 or the opened NASA report.",
+      "evidence": "https://ntrs.nasa.gov/api/citations/20050198876/downloads/20050198876.pdf; wings/engines/jet-engines/pack.json (F42)",
+      "answer": "fixed: the step explains the inlet and says buzz-saw noise starts when air meets the blade tips faster than sound. The word harsh was removed."
+    },
+    {
+      "id": "C10",
+      "where": "jet-engines-5 step 4",
+      "problem": "Uses 'Reversers' without naming or explaining thrust reversers, and 'Wheel brakes do the main stopping, helped on ice or snow' reads as if ice or snow helps the brakes rather than reverse thrust giving extra stopping help on icy or snow-covered runways (pack F44).",
+      "evidence": "https://engineering.purdue.edu/~propulsi/propulsion/jets/basics/reverse.html (pack F44)",
+      "answer": "fixed: the step now names thrust reversers, and it says reverse thrust gives extra help on ice or snow."
+    },
+    {
+      "id": "C11",
+      "where": "jet-engines-5 step 5",
+      "problem": "Says the certification test 'launches a bird at the front blades' without stating it is a bird carcass (dead bird), which is misleading; CASA's cited source explicitly says 'launching of a bird carcass'.",
+      "evidence": "https://www.flightsafetyaustralia.com/2014/09/100-things-that-make-safer-skies-91-100/ (pack F46)",
+      "answer": "fixed: the step now says the test launches a dead bird."
+    },
+    {
+      "id": "C12",
+      "where": "jet-engines-5 step 6 and question 4",
+      "problem": "Question 4's right answer uses 'committed to flying', which is not in the lesson, and its 'why' states 'Below V1 a crew can reject the take-off', which step 6 never mentions, leaving 'decision speed' unexplained. Step 6 also drops 'EDTO' and 'ETOPS' without explaining what either stands for or means, and says 'Distant routes' without explaining routes far from diversion airports.",
+      "evidence": "wings/engines/jet-engines/lessons.json (jet-engines-5 step 6 and question 4); docs/lesson-rules.md: Explain any special term in the same step; 4 questions a lesson, answerable from its steps.",
+      "answer": "fixed: the lesson now explains V1 and says that below it the crew can still stop. EDTO and ETOPS were cut, and the question uses the lesson's words."
+    },
+    {
+      "id": "C13",
+      "where": "pack.json F24, F33, F38, F42",
+      "problem": "All facts marked 'cannot open' because cited sources were blocked by anti-bot or access gates: for F24 (UCF STARS Cloudflare 403; opened NASA NTRS report confirms lower exhaust velocity cuts noise but does not state the same-thrust comparison with pure turbojets), F33 (Cambridge DoITPoMS HTTP 403; opened University of Birmingham page confirms single-crystal casting and weaker grain boundaries but does not link removing grain boundaries to creep resistance), F38 (EASA PDF blocked by Client Challenge; opened US 14 CFR 33.94 confirms the US blade-containment engine-test rule, leaving the European Union rule unverified) and F42 (University of Southampton ePrints Soton HTTP 401 proof-of-work gate; opened NASA NTRS report confirms buzz-saw noise at supersonic fan tip speeds, leaving the incoming-air relative-speed wording unverified).",
+      "evidence": "Blocked pages: stars.library.ucf.edu (403), doitpoms.ac.uk (403), easa.europa.eu (Client Challenge), eprints.soton.ac.uk (401)",
+      "answer": "kept: source read in an earlier check"
+    }
+  ]
+}

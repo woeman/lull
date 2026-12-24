@@ -1,0 +1,605 @@
+{
+  "id": "circuits",
+  "intro": "How a household torch, a wall socket and a powerboard depend on a closed path for electric current.",
+  "theory": ["physics-3"],
+  "live": true,
+  "lessons": [
+    {
+      "id": "circuits-1",
+      "title": "Why a torch lights",
+      "steps": [
+        {
+          "heading": "The torch in a drawer",
+          "text": "A torch globe lights only when there is a complete, unbroken closed path for electric current to flow around. A break in that path leaves the globe dark.",
+          "facts": ["F1"]
+        },
+        {
+          "heading": "The switch on the torch",
+          "text": "Closing the switch completes the loop so current can flow. Opening the switch breaks the continuous path and stops the current everywhere in that loop.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "Metal inside, covering outside",
+          "text": "Metals are conductors, so electric charge can move freely through the wires. Rubber and plastic are insulators that block charge and sheath the wires. Glass is also an insulator.",
+          "facts": ["F3"]
+        },
+        {
+          "heading": "Electrons and the diagram arrow",
+          "text": "In metal wires, free electrons carry the current from negative towards positive. Diagrams show conventional current from positive to negative, the way positive charges would move.",
+          "facts": ["F4", "F5"]
+        },
+        {
+          "heading": "The battery as a charge pump",
+          "text": "A battery acts as a charge pump. Chemical reactions with the electrolyte, the liquid or paste inside, keep a voltage, an electrical push, that drives current around the circuit.",
+          "facts": ["F7"]
+        },
+        {
+          "heading": "A torch battery and a wall lamp",
+          "text": "A battery gives direct current, flowing in one direction only. Australian mains supply alternating current, which reverses at a nominal 50 hertz. Nominal means the named value, and hertz means cycles each second.",
+          "facts": ["F8"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does a torch globe need before it can light?",
+          "right": "A complete, unbroken closed path for current",
+          "wrong": [
+            "An open gap anywhere in the path",
+            "Plastic insulation carrying the current",
+            "Alternating current only"
+          ],
+          "why": "The globe lights only when current has a complete closed path to flow around.",
+          "facts": ["F1"]
+        },
+        {
+          "ask": "What does opening a torch switch do?",
+          "right": "It breaks the path and stops current in that loop",
+          "wrong": [
+            "It lets current keep flowing the other way",
+            "It stops the globe while current stays in the wires",
+            "It turns the battery current into alternating current"
+          ],
+          "why": "Opening the switch breaks the continuous path, so current stops everywhere in that loop.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "What do rubber and plastic do on a wire?",
+          "right": "They insulate the wire and block charge flow",
+          "wrong": [
+            "They let charge move more freely than metal",
+            "They reverse the current many times a second",
+            "They pump charge the way a battery does"
+          ],
+          "why": "Rubber and plastic are insulators, so they block charge and are used to sheath wires.",
+          "facts": ["F3"]
+        },
+        {
+          "ask": "How does Australian mains current differ from a torch battery?",
+          "right": "Mains current reverses; a battery sends current one way",
+          "wrong": [
+            "Both send current in one direction only",
+            "A battery reverses direction and mains does not",
+            "Both reverse direction at the same nominal rate"
+          ],
+          "why": "Batteries give direct current one way, while Australian mains current reverses direction.",
+          "facts": ["F8"]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2",
+      "title": "Volts, amps and ohms",
+      "steps": [
+        {
+          "heading": "Batteries marked for a torch",
+          "text": "AAA, AA, C and D torch batteries all give a nominal voltage of about 1.5 volts, whatever their size. Nominal means the named value. A larger cell is not a higher-voltage cell.",
+          "facts": ["F14"]
+        },
+        {
+          "heading": "What a volt measures",
+          "text": "Voltage is the electrical energy for each unit of charge between two points, measured in volts. One volt is one joule, a unit of energy, for each coulomb, a unit of charge.",
+          "facts": ["F9"]
+        },
+        {
+          "heading": "How fast charge flows",
+          "text": "Electric current is how fast charge flows past a point, measured in amps. One amp is one coulomb, a unit of charge, passing each second.",
+          "facts": ["F10"]
+        },
+        {
+          "heading": "What resistance does",
+          "text": "Resistance is how strongly a wire or part opposes current, measured in ohms. One ohm equals one volt per amp, so a higher resistance lets less current through.",
+          "facts": ["F11"]
+        },
+        {
+          "heading": "Ohm's law",
+          "text": "If resistance stays constant, Ohm's law says current equals voltage divided by resistance. More voltage pushes more current, and higher resistance reduces the current.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "Australian mains and a worked sum",
+          "text": "In most of Australia, household mains is a nominal 230 volts. For example, a load whose resistance stays constant, drawing ten amps, has 23 ohms of resistance.",
+          "facts": ["F12", "F15", "F16", "F17"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What nominal voltage do AAA, AA, C and D torch batteries give?",
+          "right": "About 1.5 volts, whatever the size",
+          "wrong": [
+            "A higher voltage for each larger size",
+            "The same voltage as a household wall socket",
+            "About 1.5 volts only in the largest cell"
+          ],
+          "why": "Those household torch batteries are all about 1.5 volts, regardless of physical size.",
+          "facts": ["F14"]
+        },
+        {
+          "ask": "For a part whose resistance stays constant, what does Ohm's law say?",
+          "right": "Current equals voltage divided by resistance",
+          "wrong": [
+            "Current equals voltage times resistance",
+            "Resistance equals current divided by voltage",
+            "Voltage stays the same when resistance rises"
+          ],
+          "why": "Ohm's law says current equals voltage divided by resistance when resistance stays constant.",
+          "facts": ["F12"]
+        },
+        {
+          "ask": "In the worked example, what resistance does a 10 amp load have on 230-volt mains?",
+          "right": "23 ohms",
+          "wrong": ["10 ohms", "230 ohms", "20 ohms"],
+          "why": "The worked example divides 230 by 10 and gets 23 ohms.",
+          "facts": ["F12", "F15", "F16", "F17"]
+        },
+        {
+          "ask": "In most of Australia, what is the nominal household mains voltage?",
+          "right": "230 volts",
+          "wrong": ["1.5 volts", "10 volts", "23 volts"],
+          "why": "In most of Australia, the nominal household mains voltage is 230 volts.",
+          "facts": ["F15"]
+        }
+      ]
+    },
+    {
+      "id": "circuits-3",
+      "title": "Series and parallel",
+      "steps": [
+        {
+          "heading": "A string of lights gone dark",
+          "text": "A string of lights can go dark when one globe blows. Those lamps share one path, so a break anywhere stops current to every other lamp in the string.",
+          "facts": ["F19"]
+        },
+        {
+          "heading": "One path, the same current",
+          "text": "In a series circuit, components sit one after another on a single path. The same electric current flows through every component on that path.",
+          "facts": ["F18"]
+        },
+        {
+          "heading": "Shared voltage, added resistance",
+          "text": "Series components share the supply voltage, and their voltages add up to the source voltage. Their total resistance is the sum of the individual resistances.",
+          "facts": ["F20"]
+        },
+        {
+          "heading": "Cells lined up in a torch",
+          "text": "A torch that takes more than one cell connects those cells in series. Their voltages combine, which is how a multi-cell torch reaches the voltage it needs.",
+          "facts": ["F21"]
+        },
+        {
+          "heading": "Lights and powerpoints at home",
+          "text": "Household lights and appliances are wired in parallel, each on its own branch. Every branch gets the full mains voltage, so one blown globe does not black out the house.",
+          "facts": ["F22", "F25"]
+        },
+        {
+          "heading": "More branches, more current",
+          "text": "In parallel, current splits across the branches, and the supply current is the sum of those branch currents. Extra branches lower the overall resistance and raise the total current.",
+          "facts": ["F23", "F24"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "If one globe blows in a series string, what happens to the other lamps?",
+          "right": "They go dark, because the shared path is broken",
+          "wrong": [
+            "They stay lit, because each has its own branch",
+            "They glow brighter on the leftover voltage",
+            "Only the lamps after the blown globe go dark"
+          ],
+          "why": "In a series string the lamps share one path, so a break stops current to every other lamp.",
+          "facts": ["F19"]
+        },
+        {
+          "ask": "In a parallel circuit, what voltage does each branch receive?",
+          "right": "The full voltage of the supply",
+          "wrong": [
+            "A share of the supply voltage",
+            "The sum of the other branch voltages",
+            "No voltage until every branch is on"
+          ],
+          "why": "Parallel branches sit side by side, and each receives the full voltage of the supply.",
+          "facts": ["F22"]
+        },
+        {
+          "ask": "Why are household lights wired in parallel?",
+          "right": "So each can run on its own at full mains voltage",
+          "wrong": [
+            "So they share one path and the same current",
+            "So one blown globe switches off the rest",
+            "So each globe gets only part of the mains voltage"
+          ],
+          "why": "Parallel wiring lets each light operate independently, so one blown globe does not black out the rest.",
+          "facts": ["F25"]
+        },
+        {
+          "ask": "What happens when more parallel branches are added?",
+          "right": "Overall resistance falls and total current rises",
+          "wrong": [
+            "Overall resistance rises and total current falls",
+            "Total current stays the same on every branch",
+            "Each branch stops drawing its own current"
+          ],
+          "why": "Extra parallel paths lower the overall resistance, so the supply delivers more total current.",
+          "facts": ["F23", "F24"]
+        }
+      ]
+    },
+    {
+      "id": "circuits-4",
+      "title": "Short circuits and overloads",
+      "steps": [
+        {
+          "heading": "Too much on one circuit",
+          "text": "An overload happens when too many appliances run together on the same circuit. The wires then carry too much current, heat up, and become a fire hazard.",
+          "facts": ["F26"]
+        },
+        {
+          "heading": "Damaged wires inside an appliance",
+          "text": "A short circuit is an unintended low-resistance path, such as damaged wires touching inside an appliance. The surge of current can heat, melt or ignite nearby material.",
+          "facts": ["F27"]
+        },
+        {
+          "heading": "A fuse and a circuit breaker",
+          "text": "A fuse melts its metal link and permanently breaks the circuit when excess current overheats it. A circuit breaker trips open instead, and can be reset after the fault is cleared.",
+          "facts": ["F28", "F29"]
+        },
+        {
+          "heading": "Cables, not people",
+          "text": "Fuses and circuit breakers protect cables and fittings from overloads and fires. They do not protect people from electrocution, because a fatal shock current arrives before they operate.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "The safety switch on a board",
+          "text": "A safety switch, a residual current device, cuts power if current leaks to earth, such as through a person. It trips at no more than 30 milliamps, each a thousandth of an amp.",
+          "facts": ["F31", "F32"]
+        },
+        {
+          "heading": "Earth paths and licensed work",
+          "text": "Earthing gives fault current a low-resistance path to the ground, so a protective device can trip. Fixed wiring and switchboard work in Australia must be done by a licensed electrician.",
+          "facts": ["F33", "F34"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What is a circuit overload?",
+          "right": "Too many appliances on the same circuit, heating the wires",
+          "wrong": [
+            "One appliance drawing less current than usual",
+            "A safety switch cutting power after a leak to earth",
+            "Current taking the normal path through an appliance"
+          ],
+          "why": "An overload forces too much current through the wires and creates a heating and fire hazard.",
+          "facts": ["F26"]
+        },
+        {
+          "ask": "How does a fuse differ from a circuit breaker?",
+          "right": "A fuse breaks permanently; a breaker can be reset",
+          "wrong": [
+            "A fuse can be reset; a breaker melts for good",
+            "A fuse trips open and a breaker never opens",
+            "Both stay closed during a short circuit"
+          ],
+          "why": "A fuse melts and permanently breaks the circuit, while a breaker can be reset after the fault is cleared.",
+          "facts": ["F28", "F29"]
+        },
+        {
+          "ask": "What do fuses and circuit breakers not do?",
+          "right": "They do not protect people from electrocution",
+          "wrong": [
+            "They do not protect cables from an overload",
+            "They do not open during a short circuit",
+            "They do not respond to excess current"
+          ],
+          "why": "A fatal shock current is reached well before fuses or circuit breakers operate.",
+          "facts": ["F30"]
+        },
+        {
+          "ask": "When does a household safety switch cut the power?",
+          "right": "When current leaks to earth, at no more than 30 milliamps",
+          "wrong": [
+            "Whenever any appliance on the circuit is switched on",
+            "Only after a fuse on that circuit has already melted",
+            "Whenever current flows the normal way around the circuit"
+          ],
+          "why": "It cuts power if it detects current leaking to earth, and household switches are designed to trip at no more than 30 milliamps.",
+          "facts": ["F31", "F32"]
+        }
+      ]
+    },
+    {
+      "id": "circuits-5",
+      "title": "Watts and powerboards",
+      "steps": [
+        {
+          "heading": "The figure on the electricity bill",
+          "text": "An electricity bill charges for energy used over time, in kilowatt-hours. One kilowatt-hour is 1,000 watts used for one hour, so a bill is more than a watt rating.",
+          "facts": ["F37"]
+        },
+        {
+          "heading": "Watts, and watts from volts",
+          "text": "Power is how fast an appliance uses energy, measured in watts. One watt is one joule of energy each second. Power in watts equals voltage times current.",
+          "facts": ["F35", "F36"]
+        },
+        {
+          "heading": "The label on a heater",
+          "text": "An appliance's input power is usually printed on its label, packaging or manual. Heaters, toasters and hair dryers use far more power than televisions and stereos.",
+          "facts": ["F38"]
+        },
+        {
+          "heading": "The usual powerboard limit",
+          "text": "A standard Australian powerpoint or powerboard is typically designed for about 2,400 watts. Going over that limit can overload it and start a fire.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "A worked sum for the socket",
+          "text": "For example, 230 volts times ten amps gives 2,300 watts. That comes in just under the usual limit for a powerpoint or powerboard.",
+          "facts": ["F15", "F39", "F40"]
+        },
+        {
+          "heading": "Boards plugged into boards",
+          "text": "A double adaptor usually lacks overload protection, so it raises the risk of fire. Fire services and regulators advise a wall powerpoint for high-wattage appliances.",
+          "facts": ["F41", "F42"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does an electricity bill charge for?",
+          "right": "Energy used over time, in kilowatt-hours",
+          "wrong": [
+            "The watt rating printed on a powerboard",
+            "The voltage of each appliance in the house",
+            "The number of powerpoints on each circuit"
+          ],
+          "why": "Bills charge for total energy used over time, and one kilowatt-hour is 1,000 watts used for one hour.",
+          "facts": ["F37"]
+        },
+        {
+          "ask": "Where can you usually find an appliance's input power?",
+          "right": "On its label, packaging or manual",
+          "wrong": [
+            "Only on the household electricity bill",
+            "Only on the switchboard in the meter box",
+            "Only on the powerpoint it is plugged into"
+          ],
+          "why": "Input power in watts is usually printed on the appliance label, its packaging or its manual.",
+          "facts": ["F38"]
+        },
+        {
+          "ask": "In the worked example, what is 230 volts times 10 amps?",
+          "right": "2,300 watts",
+          "wrong": ["2,400 watts", "230 watts", "10 watts"],
+          "why": "The worked example multiplies 230 volts by 10 amps and gets 2,300 watts.",
+          "facts": ["F40"]
+        },
+        {
+          "ask": "Why is a double adaptor a fire risk on a powerpoint?",
+          "right": "It usually lacks overload protection",
+          "wrong": [
+            "It raises the mains voltage above the socket rating",
+            "It turns alternating current into direct current",
+            "It cuts the powerpoint limit to a few watts"
+          ],
+          "why": "Double adaptors usually lack overload protection, which raises the risk of overloading the supply.",
+          "facts": ["F41"]
+        }
+      ]
+    }
+  ],
+  "more": [
+    {
+      "ask": "A torch has a battery and a globe, but the switch is open. Why is the globe dark?",
+      "right": "The open switch breaks the path, so current stops",
+      "wrong": [
+        "The battery stops making any voltage at all",
+        "The globe stores the unused current until later",
+        "The plastic coating starts carrying the current"
+      ],
+      "why": "Opening a switch breaks the continuous loop, so current cannot flow anywhere in that circuit.",
+      "facts": [
+        "F2"
+      ]
+    },
+    {
+      "ask": "What carries the electric current inside a metal torch wire?",
+      "right": "Free electrons moving through the metal",
+      "wrong": [
+        "Positive charges jumping across the plastic",
+        "Whole metal atoms drifting along the wire",
+        "Air gaps between the strands of the wire"
+      ],
+      "why": "In metal wires, current is carried by negatively charged free electrons.",
+      "facts": [
+        "F4"
+      ]
+    },
+    {
+      "ask": "What job does a torch battery do while the globe is lit?",
+      "right": "It keeps a voltage that pushes current around",
+      "wrong": [
+        "It turns the torch current into mains current",
+        "It cools the globe so the thin wire can glow",
+        "It opens the switch whenever the torch is tilted"
+      ],
+      "why": "A battery uses chemical reactions to keep a voltage difference that pushes current around the circuit.",
+      "facts": [
+        "F7"
+      ]
+    },
+    {
+      "ask": "If resistance stays the same and the voltage rises, what happens to the current?",
+      "right": "The current through the part increases",
+      "wrong": [
+        "The current through the part falls to zero",
+        "The resistance of the part doubles at once",
+        "The current reverses direction every second"
+      ],
+      "why": "Ohm's law says current equals voltage divided by resistance, so a higher voltage pushes more current.",
+      "facts": [
+        "F12"
+      ]
+    },
+    {
+      "ask": "Why can a long, thin lead lose more energy as heat than a short, thick one?",
+      "right": "Its resistance is higher, so more energy becomes heat",
+      "wrong": [
+        "Its plastic coating turns the current into light",
+        "Its extra length lowers resistance and cools it",
+        "Heat appears only when the lead is tightly coiled"
+      ],
+      "why": "A wire's resistance rises when it is longer or thinner, and that wasted energy leaves as heat.",
+      "facts": [
+        "F13"
+      ]
+    },
+    {
+      "ask": "In most of Australia, what mains range is accepted around the nominal 230 volts?",
+      "right": "From 216 volts up to 253 volts",
+      "wrong": [
+        "From 100 volts up to 110 volts",
+        "From 400 volts up to 415 volts",
+        "From 12 volts up to 24 volts"
+      ],
+      "why": "The nominal 230 volt household supply may sit anywhere from 216 volts to 253 volts.",
+      "facts": [
+        "F15"
+      ]
+    },
+    {
+      "ask": "Why can two torch cells in series give a higher voltage than one cell?",
+      "right": "Cells in series add their voltages together",
+      "wrong": [
+        "Cells in series cancel each other's voltage",
+        "Each cell is forced onto its own separate switch",
+        "Series wiring drops the voltage below one cell"
+      ],
+      "why": "Connecting battery cells in series combines their voltages into a higher total.",
+      "facts": [
+        "F21"
+      ]
+    },
+    {
+      "ask": "In a series circuit, what is true of the current through each part?",
+      "right": "The same current flows through every part",
+      "wrong": [
+        "Each part takes a different share of current",
+        "Current stops as soon as it leaves the first part",
+        "Current travels only in the plastic coating"
+      ],
+      "why": "Series parts sit on one path, so the same current flows through every component.",
+      "facts": [
+        "F18"
+      ]
+    },
+    {
+      "ask": "What happens to the supply current if another lamp is added in parallel?",
+      "right": "The total current drawn from the supply rises",
+      "wrong": [
+        "The total current drawn from the supply falls to zero",
+        "Each lamp already on loses all of its voltage",
+        "The supply voltage is shared out and cut in half"
+      ],
+      "why": "An extra parallel branch lowers the overall resistance, so the supply delivers more total current.",
+      "facts": [
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "ask": "Damaged wires touch inside a heater and current surges. What is this fault called?",
+      "right": "A short circuit, an unintended low-resistance path",
+      "wrong": [
+        "A parallel branch that shares the mains voltage",
+        "An open switch that stops all current flowing",
+        "A series string that shares voltage between lamps"
+      ],
+      "why": "A short circuit is an unintended low-resistance path that can heat, melt or ignite nearby materials.",
+      "facts": [
+        "F27"
+      ]
+    },
+    {
+      "ask": "If a fault makes a metal appliance case live, what is the earth wire for?",
+      "right": "It gives fault current a path so protection can trip",
+      "wrong": [
+        "It raises the appliance voltage above the mains",
+        "It stores spare current for the next power cut",
+        "It turns the mains current into battery current"
+      ],
+      "why": "Earthing gives fault current a low-resistance path to ground so a protective device can trip.",
+      "facts": [
+        "F33"
+      ]
+    },
+    {
+      "ask": "Who is allowed to install fixed wiring or a switchboard in an Australian house?",
+      "right": "A licensed electrician, not the householder",
+      "wrong": [
+        "Any adult who owns or rents the house",
+        "The shop that sold the cable and fittings",
+        "A neighbour, if the main switch is turned off"
+      ],
+      "why": "Fixed electrical wiring and switchboard work must be carried out by a licensed electrician.",
+      "facts": [
+        "F34"
+      ]
+    },
+    {
+      "ask": "An appliance label gives its power in watts. What does one watt measure?",
+      "right": "One joule of energy used each second",
+      "wrong": [
+        "One volt of push on each unit of charge",
+        "One amp of charge stored inside a battery",
+        "One ohm of resistance in a length of wire"
+      ],
+      "why": "A watt measures power, the rate of energy use, and one watt equals one joule per second.",
+      "facts": [
+        "F35"
+      ]
+    },
+    {
+      "ask": "Why can a heater and a toaster overload one powerboard more easily than two lamps?",
+      "right": "Heating appliances use far more power than small devices",
+      "wrong": [
+        "Heating appliances use less power than a television",
+        "Powerboards ignore the watt labels on appliances",
+        "Heaters draw no current once they feel warm"
+      ],
+      "why": "Heaters, toasters and hair dryers use far more power than low-power items such as televisions.",
+      "facts": [
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "ask": "What do Australian fire services advise for a high-wattage heater?",
+      "right": "Plug it straight into a wall powerpoint",
+      "wrong": [
+        "Plug it into a double adaptor on a powerboard",
+        "Join two powerboards so they share the load",
+        "Use any board, even one with no overload protection"
+      ],
+      "why": "Fire services advise plugging high-wattage appliances into wall sockets and using protected powerboards.",
+      "facts": [
+        "F42"
+      ]
+    }
+  ]
+}

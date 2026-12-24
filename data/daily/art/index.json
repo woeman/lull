@@ -1,0 +1,900 @@
+{
+  "pictures": [
+    {
+      "file": "au-01-mining-truck-red-dirt.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A heavy mining truck drives through a terraced open pit, with dust behind it and bare hills beyond.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "mining",
+        "trade",
+        "commodities"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "au-02-wheat-field-silo.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A wheat field stretches toward a row of grain silos beside a railway line.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "farming",
+        "trade",
+        "commodities"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "au-03-house-seesaw.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A weatherboard house sits high on one end of a seesaw, balanced by books and weights, while a person watches.",
+      "topics": [
+        "markets",
+        "politics",
+        "insurance"
+      ],
+      "themes": [
+        "housing",
+        "rates"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "au-05-harbour-dawn.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "Two ferries cross a harbour beneath a steel arch bridge at dawn.",
+      "topics": [
+        "politics",
+        "markets"
+      ],
+      "themes": [
+        "australia",
+        "trade"
+      ],
+      "mood": "bright",
+      "joke": false
+    },
+    {
+      "file": "au-06-coal-ship.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A laden cargo ship steams along a rocky coast, with a small tug beside it.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "trade",
+        "commodities",
+        "energy"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "au-07-ute-boxes.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "An old ute is parked in a suburban street, its tray stacked high with tied boxes and a lamp.",
+      "topics": [
+        "politics",
+        "markets"
+      ],
+      "themes": [
+        "housing",
+        "household"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "au-08-sheep-station.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "Sheep graze around a woolshed, a windmill and water troughs on open paddocks.",
+      "topics": [
+        "politics",
+        "markets",
+        "insurance"
+      ],
+      "themes": [
+        "farming",
+        "drought",
+        "australia"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "cb-01-stern-clock-tower.webp",
+      "width": 880,
+      "height": 495,
+      "alt": "A stone clock tower rises above a columned public building under heavy clouds.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "rates",
+        "budget"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "cb-03-dam-spillway.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "Water pours through the open gates of a concrete dam between rocky banks.",
+      "topics": [
+        "markets",
+        "insurance",
+        "politics"
+      ],
+      "themes": [
+        "rates",
+        "floods",
+        "water"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "cb-04-captain-wheel.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A ship captain holds the wheel in a rain-streaked bridge, with rough seas outside.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "rates",
+        "trade"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "cb-05-pressure-gauge.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A round pressure gauge sits among a tangle of metal pipes, with a small jet of steam.",
+      "topics": [
+        "markets",
+        "tech"
+      ],
+      "themes": [
+        "rates",
+        "inflation",
+        "energy"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "cb-06-printing-press.webp",
+      "width": 880,
+      "height": 495,
+      "alt": "A large printing press spills blank sheets into tall stacks while a worker checks a page.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "rates",
+        "inflation"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "cb-07-lever-pulled.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A gloved hand pulls one lever in a long row of tall signal levers.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "rates",
+        "policy"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "cb-08-ladder-steps.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A person climbs a tall ladder from a grand staircase toward a cloud under a vaulted ceiling.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "rates",
+        "housing"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "markets-01-storm-floor.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "Traders with umbrellas crowd a grand hall while rain falls from a storm cloud under the glass roof.",
+      "topics": [
+        "markets",
+        "insurance"
+      ],
+      "themes": [
+        "markets",
+        "storm"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "markets-02-bull-bear-armwrestle.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A bull and a bear in waistcoats arm-wrestle at a polished table while onlookers watch.",
+      "topics": [
+        "markets"
+      ],
+      "themes": [
+        "markets"
+      ],
+      "mood": "tense",
+      "joke": true
+    },
+    {
+      "file": "markets-03-ticker-tape-tangle.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A ticker machine spills long ribbons of tape that tangle around a standing clerk.",
+      "topics": [
+        "markets",
+        "tech"
+      ],
+      "themes": [
+        "markets",
+        "data"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "markets-04-chart-rollercoaster.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A wooden rollercoaster rises and falls like a price chart, with a full car at the top.",
+      "topics": [
+        "markets"
+      ],
+      "themes": [
+        "markets"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "markets-05-chart-lighthouse.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A lighthouse beam crosses a stormy sea whose waves are drawn as rising and falling charts.",
+      "topics": [
+        "markets"
+      ],
+      "themes": [
+        "markets",
+        "storm"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "markets-06-tightrope-walker.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A suited man balances on a tightrope between tall city buildings, carrying two briefcases on a pole.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "markets",
+        "budget"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "markets-07-pond-ripple.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A still ornamental pond shows one set of circular ripples inside a stone balustrade.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "markets",
+        "calm"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "markets-08-stampede.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A herd of bulls charges down a paved street between stone buildings while a man steps aside.",
+      "topics": [
+        "markets"
+      ],
+      "themes": [
+        "markets"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "markets-09-deflating-balloon.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A striped hot-air balloon lies half collapsed in a field while two men talk beside the basket.",
+      "topics": [
+        "markets"
+      ],
+      "themes": [
+        "markets"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "markets-10-rocket-short-fuse.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A rocket on a wooden stand burns a short fuse while a man with a pocket watch stands nearby.",
+      "topics": [
+        "markets",
+        "tech"
+      ],
+      "themes": [
+        "markets",
+        "risk"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "tech-01-server-cathedral.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "Rows of tall server cabinets line a vaulted hall like a cathedral nave, with one person in the aisle.",
+      "topics": [
+        "tech"
+      ],
+      "themes": [
+        "data centres",
+        "chips",
+        "cyber"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "tech-02-datacentre-gold-rush.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A crowd with picks and pans hurries toward a huge walled building with cooling towers.",
+      "topics": [
+        "tech",
+        "markets"
+      ],
+      "themes": [
+        "data centres",
+        "energy"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "tech-03-robot-ledger.webp",
+      "width": 880,
+      "height": 495,
+      "alt": "A mechanical figure sits at a desk writing in a large ruled ledger under a lamp.",
+      "topics": [
+        "tech"
+      ],
+      "themes": [
+        "ai",
+        "chips"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "tech-04-long-power-cable.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A thick cable runs from a small stone shed across fields to a distant power station.",
+      "topics": [
+        "tech",
+        "insurance",
+        "markets"
+      ],
+      "themes": [
+        "data centres",
+        "energy",
+        "power lines"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "tech-05-cloud-scale.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A balance scale weighs a cloud on one side against metal weights on the other.",
+      "topics": [
+        "tech"
+      ],
+      "themes": [
+        "ai",
+        "data centres"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "tech-06-chip-pedestal.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A microchip rests on a cushion atop a pedestal in a round hall, watched by three visitors.",
+      "topics": [
+        "tech"
+      ],
+      "themes": [
+        "chips"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "tech-07-queue-shovels.webp",
+      "width": 880,
+      "height": 495,
+      "alt": "A long queue of men holding shovels waits outside a shop with a striped awning.",
+      "topics": [
+        "tech",
+        "markets"
+      ],
+      "themes": [
+        "chips",
+        "ai"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "tech-08-balloon-microchip.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A blue balloon floats above a table, its string tied to a small microchip.",
+      "topics": [
+        "tech"
+      ],
+      "themes": [
+        "chips",
+        "ai"
+      ],
+      "mood": "bright",
+      "joke": true
+    },
+    {
+      "file": "satire-01-bowler-tin-can.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A man in a bowler hat shouts into a tin can stretched on a string across an empty panelled room.",
+      "topics": [
+        "politics"
+      ],
+      "themes": [
+        "politics",
+        "speech"
+      ],
+      "mood": "bright",
+      "joke": true
+    },
+    {
+      "file": "satire-02-crystal-ball.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "Two suited men study a swirling crystal ball on a desk, with blank scrolls and a magnifying glass.",
+      "topics": [
+        "politics",
+        "markets"
+      ],
+      "themes": [
+        "politics",
+        "forecast"
+      ],
+      "mood": "tense",
+      "joke": true
+    },
+    {
+      "file": "satire-04-red-tape-maze.webp",
+      "width": 900,
+      "height": 507,
+      "alt": "A small figure with a briefcase walks through a maze built from stacked filing cabinets and blue tape.",
+      "topics": [
+        "politics",
+        "insurance"
+      ],
+      "themes": [
+        "regulation",
+        "politics"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "lead-rates-rise.webp",
+      "width": 900,
+      "height": 506,
+      "alt": "Robed officials strain to turn a giant iron wheel among gears while a crowd looks on.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "rates"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "lead-rates-cut.webp",
+      "width": 900,
+      "height": 506,
+      "alt": "Officials pour jugs into an overflowing fountain as a crowd reaches up with hats and cups.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "rates"
+      ],
+      "mood": "bright",
+      "joke": false
+    },
+    {
+      "file": "lead-inflation.webp",
+      "width": 900,
+      "height": 506,
+      "alt": "Giant blank price tags hang from the roof of a busy market hall above a small shopper.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "inflation",
+        "household"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "lead-currency-slump.webp",
+      "width": 900,
+      "height": 506,
+      "alt": "A huge coin slides down a greasy pole at a fair while people on ladders slip around it.",
+      "topics": [
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "currency",
+        "trade"
+      ],
+      "mood": "tense",
+      "joke": true
+    },
+    {
+      "file": "lead-government-budget.webp",
+      "width": 880,
+      "height": 495,
+      "alt": "An official wobbles on a tightrope across a packed debating chamber, juggling money bags.",
+      "topics": [
+        "politics",
+        "markets"
+      ],
+      "themes": [
+        "budget",
+        "politics"
+      ],
+      "mood": "tense",
+      "joke": true
+    },
+    {
+      "file": "lead-insurance-catastrophe.webp",
+      "width": 900,
+      "height": 506,
+      "alt": "A man in a top hat braces a broken umbrella against a storm on a seafront, clutching a ledger.",
+      "topics": [
+        "insurance"
+      ],
+      "themes": [
+        "storm",
+        "floods",
+        "insurance"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "lead-cyber-attack.webp",
+      "width": 900,
+      "height": 506,
+      "alt": "Clerks climb ladders around a towering filing cabinet as drawers fly open and papers scatter.",
+      "topics": [
+        "tech",
+        "insurance"
+      ],
+      "themes": [
+        "cyber",
+        "data"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "lead-gold-commodities.webp",
+      "width": 900,
+      "height": 506,
+      "alt": "Miners haul a giant gold nugget up a rocky mountain track with ropes and levers.",
+      "topics": [
+        "markets"
+      ],
+      "themes": [
+        "commodities",
+        "mining"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "lead-housing-market.webp",
+      "width": 880,
+      "height": 495,
+      "alt": "A small house sits on a tall stack of coins in a suburban street while a crowd bids below.",
+      "topics": [
+        "markets",
+        "politics",
+        "insurance"
+      ],
+      "themes": [
+        "housing",
+        "rates"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "lead-trade-war.webp",
+      "width": 880,
+      "height": 495,
+      "alt": "Two sailing ships fire crates, padlocks and cargo at each other across a choppy sea.",
+      "topics": [
+        "politics",
+        "markets"
+      ],
+      "themes": [
+        "trade"
+      ],
+      "mood": "tense",
+      "joke": true
+    },
+    {
+      "file": "waterline.webp",
+      "width": 900,
+      "height": 675,
+      "alt": "A person in a raincoat crouches in the rain and points to a dark mark on a brick wall.",
+      "topics": [
+        "insurance"
+      ],
+      "themes": [
+        "floods",
+        "insurance"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "wet-linen.webp",
+      "width": 900,
+      "height": 900,
+      "alt": "A woman wrings dripping cloth over a laundry basket beside an open linen cupboard.",
+      "topics": [
+        "insurance"
+      ],
+      "themes": [
+        "floods",
+        "insurance"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "glass-fracture.webp",
+      "width": 820,
+      "height": 820,
+      "alt": "A man shines a torch on a cracked window and holds a loose shard of glass.",
+      "topics": [
+        "insurance"
+      ],
+      "themes": [
+        "storm",
+        "insurance",
+        "glass"
+      ],
+      "mood": "tense",
+      "joke": false
+    },
+    {
+      "file": "roof-model.webp",
+      "width": 900,
+      "height": 900,
+      "alt": "A woman examines a small model of a roof through a magnifying glass at a desk.",
+      "topics": [
+        "insurance"
+      ],
+      "themes": [
+        "roof",
+        "insurance",
+        "housing"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "stormwater-outfall.webp",
+      "width": 900,
+      "height": 675,
+      "alt": "Water pours from a stone storm drain into a rocky creek beneath a small bridge.",
+      "topics": [
+        "insurance",
+        "politics"
+      ],
+      "themes": [
+        "floods",
+        "storm drain"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "power-corridor.webp",
+      "width": 900,
+      "height": 675,
+      "alt": "Electricity pylons and power lines cross a grassy field under a cloudy sky.",
+      "topics": [
+        "insurance",
+        "tech",
+        "markets"
+      ],
+      "themes": [
+        "power lines",
+        "energy"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "paddock-gauge.webp",
+      "width": 900,
+      "height": 675,
+      "alt": "A rain gauge on a wooden post stands in a wet paddock behind a barbed-wire fence.",
+      "topics": [
+        "insurance",
+        "markets"
+      ],
+      "themes": [
+        "floods",
+        "farming",
+        "rain"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "mortgage-key.webp",
+      "width": 880,
+      "height": 660,
+      "alt": "A key, a pen and a leafy branch rest on a closed folder.",
+      "topics": [
+        "insurance",
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "housing",
+        "insurance"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "budget-envelopes.webp",
+      "width": 900,
+      "height": 675,
+      "alt": "An older person counts coins into plain envelopes on a table beside a cup of tea.",
+      "topics": [
+        "insurance",
+        "markets",
+        "politics"
+      ],
+      "themes": [
+        "household",
+        "budget",
+        "premiums"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "committee-table.webp",
+      "width": 900,
+      "height": 675,
+      "alt": "Four people sit around a polished round table with blank papers and a glass carafe.",
+      "topics": [
+        "politics",
+        "markets",
+        "insurance"
+      ],
+      "themes": [
+        "policy",
+        "rates",
+        "regulation"
+      ],
+      "mood": "calm",
+      "joke": false
+    },
+    {
+      "file": "vault-door.webp",
+      "width": 900,
+      "height": 675,
+      "alt": "A heavy round vault door stands open on a room of small metal boxes.",
+      "topics": [
+        "markets",
+        "tech",
+        "insurance"
+      ],
+      "themes": [
+        "cyber",
+        "banking",
+        "insurance"
+      ],
+      "mood": "calm",
+      "joke": false
+    }
+  ]
+}

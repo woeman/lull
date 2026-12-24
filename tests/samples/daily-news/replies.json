@@ -1,0 +1,22 @@
+{
+  "fitNone": {
+    "stories": [
+      { "id": "markets", "link": "none" },
+      { "id": "politics", "link": "https://www.abc.net.au/news/2026-12-22/politics-homes/2" },
+      { "id": "tech", "link": "https://www.abc.net.au/news/2026-12-22/tech-homes/3" },
+      { "id": "insurance", "link": "none" }
+    ]
+  },
+  "quota": {
+    "error": {
+      "code": 429,
+      "message": "You exceeded your current quota",
+      "details": [
+        {
+          "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+          "violations": [{ "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }]
+        }
+      ]
+    }
+  }
+}

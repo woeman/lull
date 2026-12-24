@@ -104,10 +104,16 @@ keep working.
   (`data/news/desk.json`, or `data/news/desks/<edition>.json`) from woeman.github.io/oddly-enough, with
   raw GitHub as a fallback and the last 14 days cached in the browser. `today-picks.json` overrides any edition's
   picks. LULL's own daily news in `data/daily/` comes first when there is a file for the day.
+- **Charts and the chart of the day.** `charts.html` shows 28 charts of public figures from the Reserve Bank, the
+  Australian Bureau of Statistics, APRA, the US Bureau of Labor Statistics and the US Treasury, each explained in plain
+  English. One is the chart of the day on Home. They refresh with the morning news, with no AI and no key. See
+  [docs/daily-charts.md](docs/daily-charts.md).
 - **Home has three tabs**, one file each on top of `almanac.js` (shared helpers, sky maths, canvas stages, tabs):
   - *Today* (`almanac-today.js`): the news (up to four stories, each with one lens picked out and, when the file has
     `long`, a full story to open), four market numbers from `data/daily/markets.json`, then reading cards. Everyone
     chooses their cards, news topics and numbers. Nothing here asks a question.
+    Between the news and the numbers is Bubble Gauge (`bubble-gauge.js`): five gauges and a verdict on whether AI is in a
+    bubble. [docs/bubble-gauge.md](docs/bubble-gauge.md) has the rules and how to refresh a reading.
   - *Visualise* (`almanac-visualise.js`): the Earth as it is lit now with the wonders to visit
     (`assets/globe-relief.webp`, built by `tools/build-globe-relief.py`), tonight's sky, and deep time as layers of
     rock. All move by touch, mouse and I, J, K, L.

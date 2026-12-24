@@ -1,0 +1,535 @@
+{
+  "id": "servicing",
+  "intro": "Service stickers, what engine oil does, filters and belts, reading a quote, and what still needs care on an electric car.",
+  "theory": [
+    "physics-1",
+    "chemistry-3",
+    "physics-3"
+  ],
+  "live": true,
+  "lessons": [
+    {
+      "id": "servicing-1",
+      "title": "The sticker on the windscreen",
+      "steps": [
+        {
+          "heading": "Where the next service is written",
+          "text": "RACV says a reminder sticker inside the windscreen, the last stamp in the service booklet, or the owner's handbook can show when the next service is due.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "heading": "A service is not a repair",
+          "text": "RACV says servicing is preventative maintenance, done before parts fail. A repair fixes something that is already broken. The sticker is about the coming service.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "heading": "Time or distance, whichever comes first",
+          "text": "NRMA says a scheduled service is set by a time interval or by the kilometres travelled, whichever comes first. The car is due when either limit is reached.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "heading": "Low kilometres do not freeze wear",
+          "text": "Fewer kilometres do not guarantee less wear. NRMA says parts age through heating and cooling, and oil additives deplete. RACV says short trips can mean servicing sooner.",
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "heading": "Carmakers set different intervals",
+          "text": "Mazda Australia says petrol Mazdas built from December 2022 need service every 15,000 kilometres or once a year, whichever comes first.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "heading": "Another carmaker, another interval",
+          "text": "Toyota Australia says the HiLux Double-Cab needs a service every six months or 10,000 kilometres, whichever comes first. NRMA says a car's logbook shows what work is coming up, so check your own.",
+          "facts": [
+            "F6",
+            "F8"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Where does RACV say you can check when the next service is due?",
+          "right": "On the windscreen sticker or booklet",
+          "wrong": [
+            "Only on the tyre placard in the door",
+            "Only on the fuel filler flap label",
+            "Only in a text from the last mechanic"
+          ],
+          "why": "RACV says the windscreen sticker, the service booklet or the owner's handbook can show the due date.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "ask": "How does RACV describe servicing?",
+          "right": "Maintenance done before parts fail",
+          "wrong": [
+            "A repair of something already broken",
+            "A check required only after a breakdown",
+            "A wash and a tyre-pressure top-up"
+          ],
+          "why": "RACV says servicing is preventative maintenance carried out before parts fail.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "ask": "What sets the due date of a scheduled service, according to NRMA?",
+          "right": "Time or kilometres, whichever comes first",
+          "wrong": [
+            "Kilometres only, even if years have passed",
+            "Time only, even if the car is driven daily",
+            "Whichever limit the driver prefers to use"
+          ],
+          "why": "NRMA says a service is set by time or distance, whichever comes first.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "ask": "What does Mazda Australia say about newer petrol Mazdas?",
+          "right": "Service every 15,000 kilometres or once a year",
+          "wrong": [
+            "Service only when a warning light appears",
+            "Service every 15,000 kilometres with no time limit",
+            "Use the same interval as every other carmaker"
+          ],
+          "why": "Mazda Australia says those cars should be serviced every 15,000 kilometres or once a year, whichever comes first.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servicing-2",
+      "title": "What oil does",
+      "steps": [
+        {
+          "heading": "A film between moving metal",
+          "text": "Engine oil leaves a thin film between moving metal parts, which cuts friction and wear. It carries heat away, takes dirt to the oil filter, and helps protect the metal from rust.",
+          "facts": [
+            "F9",
+            "F10",
+            "F11"
+          ]
+        },
+        {
+          "heading": "Oil wears out as the engine runs",
+          "text": "Heat, oxygen and dirt turn oil into sludge, varnish and acids. Protective additives are gradually used up. RACV says poor or low oil can lead to major engine failure.",
+          "facts": [
+            "F12",
+            "F14"
+          ]
+        },
+        {
+          "heading": "The W on the bottle",
+          "text": "On a multigrade rating, W does not mean weight. Purdue University Extension says W stands for winter and shows cold viscosity, meaning how thick the oil flows when cold.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "heading": "Never open a hot coolant cap",
+          "text": "Never open the radiator cap or the coolant reservoir cap on a hot engine. Coolant is the liquid that carries engine heat. Pressure and steam can erupt and burn you.",
+          "facts": [
+            "F15"
+          ]
+        },
+        {
+          "heading": "A jack alone is not enough",
+          "text": "Never get under a car held up only by a jack, or put any body part under it. The ACCC and Consumer Protection WA say the car can fall and crush you.",
+          "facts": [
+            "F16"
+          ]
+        },
+        {
+          "heading": "Used oil can foul water",
+          "text": "Used motor oil is hazardous and toxic. One litre can contaminate up to one million litres of water, so take used oil to a council collection point.",
+          "facts": [
+            "F17"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does engine oil do between moving metal parts?",
+          "right": "It leaves a film that cuts friction",
+          "wrong": [
+            "It glues the parts so they cannot slide",
+            "It cools the parts by freezing the metal",
+            "It replaces the need for an oil filter"
+          ],
+          "why": "Oil makes a thin lubricating film that reduces friction and wear.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "ask": "What does the letter W mean in a multigrade oil rating?",
+          "right": "Winter, and the oil's cold viscosity",
+          "wrong": [
+            "Weight, and how heavy the oil is",
+            "Warm, and the oil's summer thickness",
+            "Water, and how much coolant is mixed in"
+          ],
+          "why": "W stands for winter and indicates the oil's cold-weather viscosity.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "ask": "Why must the radiator cap and the coolant reservoir cap stay closed on a hot engine?",
+          "right": "Pressure and steam can erupt and burn you",
+          "wrong": [
+            "The cap locks the engine until it cools",
+            "Opening it drains the oil from the engine",
+            "The coolant turns solid when the cap lifts"
+          ],
+          "why": "A hot cooling system stays pressurised, and steam or boiling coolant can cause severe burns.",
+          "facts": [
+            "F15"
+          ]
+        },
+        {
+          "ask": "What should you never do while a car is held up only by a jack?",
+          "right": "Get any body part under the car",
+          "wrong": [
+            "Stand beside it while the doors are shut",
+            "Read the service sticker on the windscreen",
+            "Check the tyre pressures with a gauge"
+          ],
+          "why": "A car held only by a jack can fall and crush anyone underneath.",
+          "facts": [
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servicing-3",
+      "title": "Filters, fluids, belts and plugs",
+      "steps": [
+        {
+          "heading": "The filter on the engine's air",
+          "text": "The engine air filter keeps dirt and sand out of the air drawn in. If it blocks, RAA says the engine can run roughly, use more fuel, and be damaged by dirt.",
+          "facts": [
+            "F18"
+          ]
+        },
+        {
+          "heading": "The filter for the cabin",
+          "text": "A cabin filter stops dust and pollen entering the car. When it blocks, cabin air worsens, heating and cooling weaken, and the windscreen demister blows less air.",
+          "facts": [
+            "F19"
+          ]
+        },
+        {
+          "heading": "The filter on the fuel",
+          "text": "A fuel filter catches dirt from the tank before it reaches the engine. If it blocks, the engine can be starved of fuel, performance drops, and the fuel pump works harder.",
+          "facts": [
+            "F20"
+          ]
+        },
+        {
+          "heading": "Brake fluid that has taken on water",
+          "text": "Brake fluid carries force from the pedal to the brakes. Moisture lowers its boiling point. If the fluid boils, vapour bubbles form and the brakes can fail, so the fluid is replaced on schedule.",
+          "facts": [
+            "F21",
+            "F22"
+          ]
+        },
+        {
+          "heading": "Spark plugs and gearbox fluid",
+          "text": "Petrol engines use spark plugs to ignite the compressed fuel with a spark. Diesel engines ignite fuel by compression and have no spark plugs. Worn plugs can cause hard starting and misfiring.",
+          "facts": [
+            "F23",
+            "F24"
+          ]
+        },
+        {
+          "heading": "Belts that keep the engine in time",
+          "text": "A timing belt keeps the valves opening in time with the pistons. If the belt snaps, the valves can hit the pistons and wreck the engine. Some engines use a timing chain instead.",
+          "facts": [
+            "F25",
+            "F26"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What can a blocked engine air filter do?",
+          "right": "Make the engine use more fuel",
+          "wrong": [
+            "Stop dust and pollen entering the cabin",
+            "Catch dirt coming from the fuel tank",
+            "Cool the transmission fluid after a trip"
+          ],
+          "why": "RAA says a blocked air filter can make the engine run less smoothly and use more fuel.",
+          "facts": [
+            "F18"
+          ]
+        },
+        {
+          "ask": "Why must brake fluid be replaced at scheduled intervals?",
+          "right": "Moisture can make the fluid boil",
+          "wrong": [
+            "Old fluid turns into engine oil over time",
+            "The fluid lights the fuel in a petrol engine",
+            "Brake fluid drives the cabin demister fan"
+          ],
+          "why": "Water in the brake fluid can make it boil, and boiling fluid can cause sudden brake failure.",
+          "facts": [
+            "F22"
+          ]
+        },
+        {
+          "ask": "Which engines use spark plugs?",
+          "right": "Petrol engines, to ignite the compressed fuel",
+          "wrong": [
+            "Diesel engines, which cannot use compression",
+            "Every engine, including a pure electric motor",
+            "Only engines that have no timing belt"
+          ],
+          "why": "Petrol engines use spark plugs, while diesel engines ignite fuel by compression.",
+          "facts": [
+            "F24"
+          ]
+        },
+        {
+          "ask": "What can happen if a worn timing belt snaps?",
+          "right": "Valves can hit the pistons",
+          "wrong": [
+            "Only the cabin filter stops cleaning the air",
+            "The fuel filter starts cleaning the cabin air",
+            "The spark plugs begin driving the alternator"
+          ],
+          "why": "If a timing belt snaps, the valves can hit the pistons and wreck the engine.",
+          "facts": [
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servicing-4",
+      "title": "Reading the quote and the bill",
+      "steps": [
+        {
+          "heading": "A quote on the counter",
+          "text": "A workshop may hand you a written quote for a service. This lesson is general information, not legal advice. Each point names the agency or state that published it.",
+          "facts": [
+            "F32"
+          ]
+        },
+        {
+          "heading": "A logbook service follows the carmaker",
+          "text": "RACV and NSW Fair Trading say a logbook service follows the carmaker's checks for that model. That helps keep the warranty valid and the service history complete.",
+          "facts": [
+            "F27"
+          ]
+        },
+        {
+          "heading": "An independent mechanic and the warranty",
+          "text": "The ACCC and NSW Fair Trading say an independent mechanic can usually do the service under warranty, if the work meets the carmaker's standards. Consumer Affairs Victoria adds that genuine parts and lubricants must be used.",
+          "facts": [
+            "F28"
+          ]
+        },
+        {
+          "heading": "Repair information for every workshop",
+          "text": "Since July 2022, the ACCC says carmakers must share service information with Australian repairers. The scheme covers passenger and light goods vehicles built from 2002.",
+          "facts": [
+            "F29"
+          ]
+        },
+        {
+          "heading": "A quote is not the same as an estimate",
+          "text": "Consumer Protection WA and NSW Fair Trading say an accepted quote or an agreed price is binding. Extra work needs your okay before it is done. An estimate is only an approximate price.",
+          "facts": [
+            "F32"
+          ]
+        },
+        {
+          "heading": "The bill, and where a dispute goes",
+          "text": "In Victoria and Western Australia you can ask for an itemised bill. NSW says a repairer can keep the car until you pay, called a lien. Disputes go to your state or territory consumer agency.",
+          "facts": [
+            "F33",
+            "F35"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What kind of information is this lesson on quotes and bills?",
+          "right": "General information, not legal advice",
+          "wrong": [
+            "A ruling on one workshop's quote",
+            "Legal advice for a single repair bill",
+            "A warranty decision for one carmaker"
+          ],
+          "why": "The lesson gives general information from named agencies, not legal advice.",
+          "facts": [
+            "F32"
+          ]
+        },
+        {
+          "ask": "If an independent mechanic does the service, what does Consumer Affairs Victoria say keeps the warranty?",
+          "right": "Using genuine parts and lubricants",
+          "wrong": [
+            "Having the dealer repeat the service",
+            "Asking the carmaker to approve the quote",
+            "Paying the bill before the work starts"
+          ],
+          "why": "Consumer Affairs Victoria says genuine parts and lubricants must be used for the warranty to stay valid.",
+          "facts": [
+            "F28"
+          ]
+        },
+        {
+          "ask": "What do Consumer Protection WA and NSW Fair Trading say about an accepted quote or agreed price?",
+          "right": "It is binding, and extra work needs your okay",
+          "wrong": [
+            "It lets the workshop add any extra work later",
+            "It turns the price into a rough estimate only",
+            "It cancels the need for the owner's approval"
+          ],
+          "why": "Those two offices say an accepted quote or agreed price is binding, and extra work needs authorisation.",
+          "facts": [
+            "F32"
+          ]
+        },
+        {
+          "ask": "Where should an unresolved servicing dispute go?",
+          "right": "To your state consumer protection agency",
+          "wrong": [
+            "To the tyre maker named on the sidewall",
+            "To the council used-oil collection point",
+            "To the workshop that printed the disclaimer"
+          ],
+          "why": "An unresolved dispute can go to your state or territory consumer protection agency.",
+          "facts": [
+            "F35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servicing-5",
+      "title": "Servicing an electric car or hybrid",
+      "steps": [
+        {
+          "heading": "Fewer parts under the bonnet",
+          "text": "A battery electric car has no engine oil, spark plugs or exhaust to service. RAC WA and the Australian Government say it has fewer moving parts and needs less routine maintenance.",
+          "facts": [
+            "F36"
+          ]
+        },
+        {
+          "heading": "A hybrid still has an engine",
+          "text": "Hybrids and plug-in hybrids still have an internal combustion engine, which burns fuel. Their routine servicing stays similar to a conventional car, even though the electric drive parts need little scheduled work.",
+          "facts": [
+            "F37"
+          ]
+        },
+        {
+          "heading": "Shared parts still wear",
+          "text": "RACV and the Australian Government say pure electric cars still need scheduled checks of tyres, brakes, brake fluid, suspension, steering, lights, wipers, cabin filters and air conditioning.",
+          "facts": [
+            "F38"
+          ]
+        },
+        {
+          "heading": "Brakes wear more slowly, and still need a look",
+          "text": "Regenerative braking, where the motor slows the car and returns energy, reduces brake wear. RACV says the brakes still need checking at a service, and the brake fluid may need replacing.",
+          "facts": [
+            "F39"
+          ]
+        },
+        {
+          "heading": "Heavier cars, and a battery check",
+          "text": "RAC WA and RACV say some electric cars wear tyres faster, because batteries make them heavier and the motors pull hard from rest. Services also include checks of battery health.",
+          "facts": [
+            "F40",
+            "F41"
+          ]
+        },
+        {
+          "heading": "High voltage is not a home job",
+          "text": "High voltage can cause shock, burns, fire or toxic battery gas. Only suitably qualified, trained and competent technicians may work on those parts. Transport WA says electric and hybrid cars built from 2019 need blue EV labels.",
+          "facts": [
+            "F42",
+            "F43",
+            "F44"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Why do battery electric cars need less routine maintenance?",
+          "right": "They have no engine oil or plugs",
+          "wrong": [
+            "They never wear tyres, brakes or wipers",
+            "They do not need any scheduled checks",
+            "They use engine oil that never wears out"
+          ],
+          "why": "Battery electric cars have no engine oil, spark plugs, fuel filter, air filter or exhaust to look after.",
+          "facts": [
+            "F36"
+          ]
+        },
+        {
+          "ask": "How does hybrid servicing compare with a conventional petrol car?",
+          "right": "It stays similar because the engine remains",
+          "wrong": [
+            "It drops every engine check a petrol car needs",
+            "It covers only the tyres and the wiper blades",
+            "It is needed only after the battery is replaced"
+          ],
+          "why": "Hybrids still have combustion engines, so routine servicing stays similar to conventional cars.",
+          "facts": [
+            "F37"
+          ]
+        },
+        {
+          "ask": "What does RACV say about brakes on an electric car?",
+          "right": "They still need checking at a service",
+          "wrong": [
+            "They never need brake fluid again",
+            "They wear out faster than petrol-car brakes",
+            "They can be left unchecked if regeneration works"
+          ],
+          "why": "RACV says the brakes still need checking at a service, and the brake fluid may need replacing.",
+          "facts": [
+            "F39"
+          ]
+        },
+        {
+          "ask": "Who may work on high-voltage parts in an electric or hybrid car?",
+          "right": "Qualified, trained, competent technicians",
+          "wrong": [
+            "Any owner who has read the handbook",
+            "Any mechanic who services petrol cars",
+            "Any driver once the blue EV label is fitted"
+          ],
+          "why": "High-voltage work must only be done by suitably qualified, trained and competent technicians.",
+          "facts": [
+            "F43"
+          ]
+        }
+      ]
+    }
+  ],
+  "more": []
+}

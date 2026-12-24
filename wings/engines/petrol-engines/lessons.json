@@ -1,0 +1,615 @@
+{
+  "id": "petrol-engines",
+  "intro": "A petrol engine burns fuel and air in its cylinders, then shafts, gears and a cooling system carry that power to the wheels.",
+  "theory": ["physics-3", "physics-7", "chemistry-3"],
+  "live": true,
+  "lessons": [
+    {
+      "id": "petrol-engines-1",
+      "title": "Suck, squeeze, bang, blow: inside a cylinder",
+      "steps": [
+        {
+          "heading": "The sound of a petrol engine",
+          "text": "Start a petrol car and the engine settles into a steady beat. Fuel and air burn inside the engine, turning stored chemical energy into movement and heat.",
+          "facts": ["F1"]
+        },
+        {
+          "heading": "Four movements, in this order",
+          "text": "A piston, a plug that slides in a cylinder, makes four movements in order: intake, compression, power and exhaust. Each slide is a stroke.",
+          "facts": ["F2"]
+        },
+        {
+          "heading": "Suck, then squeeze",
+          "text": "On the intake stroke the piston moves down and pulls fuel and air in. Valves are flaps that open and close. Both valves then close, and the rising piston squeezes the mixture.",
+          "facts": ["F4"]
+        },
+        {
+          "heading": "Bang, then blow",
+          "text": "Burning the mixture raises temperature and pressure, and the expanding gases drive the piston down. The rising piston then pushes exhaust gases out through an open valve.",
+          "facts": ["F5"]
+        },
+        {
+          "heading": "A flame, not a blast",
+          "text": "In normal running, a flame starts at the spark plug and burns steadily across the cylinder. The mixture does not explode all at once.",
+          "facts": ["F7"]
+        },
+        {
+          "heading": "When the burn goes wrong",
+          "text": "Knock is unburned fuel igniting on its own. Pre-ignition is fuel lighting before the spark. Both cause pressure spikes that can damage parts. If that happens, take it to a mechanic.",
+          "facts": ["F8", "F9"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Where do fuel and air burn in a petrol engine?",
+          "right": "Inside the engine itself",
+          "wrong": [
+            "In a boiler outside the cylinders",
+            "Only in the exhaust pipe",
+            "In the radiator, after the coolant heats up"
+          ],
+          "why": "A petrol engine burns fuel and air inside the engine, making movement and heat.",
+          "facts": ["F1"]
+        },
+        {
+          "ask": "In what order do the four movements come?",
+          "right": "Intake, compression, power and exhaust",
+          "wrong": [
+            "Intake, exhaust, power and compression",
+            "Compression, intake, exhaust and power",
+            "Power, compression, intake and exhaust"
+          ],
+          "why": "The four movements come in the order intake, compression, power and exhaust.",
+          "facts": ["F2"]
+        },
+        {
+          "ask": "In normal running, how does the fuel mixture burn?",
+          "right": "A flame starts at the spark plug and burns across the cylinder",
+          "wrong": [
+            "All the fuel explodes in the cylinder at once",
+            "The mixture burns only after it leaves the exhaust valve",
+            "The fuel ignites with no spark and no flame"
+          ],
+          "why": "Normal combustion is a steady flame from the spark plug, not a sudden blast.",
+          "facts": ["F7"]
+        },
+        {
+          "ask": "What should you do if the engine is knocking or pre-igniting?",
+          "right": "Take it to a mechanic",
+          "wrong": [
+            "Keep driving, because the spikes fade on their own",
+            "Open the radiator cap to release the pressure",
+            "Change to a higher gear and ignore the noise"
+          ],
+          "why": "Knock and pre-ignition cause pressure spikes that can damage engine parts.",
+          "facts": ["F8", "F9"]
+        }
+      ]
+    },
+    {
+      "id": "petrol-engines-2",
+      "title": "From bang to wheels: shafts, gears and the rev counter",
+      "steps": [
+        {
+          "heading": "The rev counter",
+          "text": "The rev counter on the dashboard shows how fast the crankshaft is spinning. The crankshaft is the shaft that turns engine motion into spin. The dial reads in revolutions per minute.",
+          "facts": ["F13"]
+        },
+        {
+          "heading": "From up-and-down to spin",
+          "text": "Pistons are plugs that slide up and down inside cylinders, the tubes they move in. The crankshaft turns that sliding into spin. Several cylinders fire one at a time, in a set order.",
+          "facts": ["F10", "F11"]
+        },
+        {
+          "heading": "The flywheel smooths the pulses",
+          "text": "Each firing is a pulse of power. A heavy flywheel on the crankshaft stores energy from those firings, so the engine runs more smoothly between them.",
+          "facts": ["F12"]
+        },
+        {
+          "heading": "The clutch and the gearbox",
+          "text": "In a manual car, pressing the clutch pedal interrupts power between the engine and the gearbox, the set of gears. Those gears let the engine spin faster for power or slower to cruise.",
+          "facts": ["F14", "F15"]
+        },
+        {
+          "heading": "Low gears and high gears",
+          "text": "A low gear turns the wheels slowly with more torque, the turning force. A high gear turns them faster with less torque. Low gears help a car start or climb.",
+          "facts": ["F16"]
+        },
+        {
+          "heading": "Why a corner needs a differential",
+          "text": "On a corner, the outer driving wheel travels farther than the inner one. A differential between the drive axles lets one driving wheel turn at a different speed from the other.",
+          "facts": ["F18"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What does the rev counter measure?",
+          "right": "How fast the crankshaft is spinning",
+          "wrong": [
+            "How fast the wheels are turning",
+            "The temperature of the coolant",
+            "How much fuel is left in the tank"
+          ],
+          "why": "The rev counter shows how fast the crankshaft is spinning.",
+          "facts": ["F13"]
+        },
+        {
+          "ask": "What does the crankshaft do?",
+          "right": "It turns the pistons' up-and-down motion into spin",
+          "wrong": [
+            "It stores fuel before the injectors spray it",
+            "It lets the two driving wheels turn at different speeds",
+            "It interrupts power when the clutch pedal is pressed"
+          ],
+          "why": "The crankshaft turns the pistons' sliding motion into spin.",
+          "facts": ["F10"]
+        },
+        {
+          "ask": "In a manual car, what does pressing the clutch pedal do?",
+          "right": "It interrupts power between the engine and the gearbox",
+          "wrong": [
+            "It locks both driving wheels to the same speed",
+            "It opens the throttle so more air enters",
+            "It sends coolant straight to the radiator"
+          ],
+          "why": "Pressing the clutch pedal interrupts the flow of power to the gearbox.",
+          "facts": ["F14"]
+        },
+        {
+          "ask": "Why does a car need a differential when it rounds a corner?",
+          "right": "The driving wheels need to turn at different speeds",
+          "wrong": [
+            "Both driving wheels must stay locked at one speed",
+            "The engine must stop while the car is turning",
+            "The flywheel must disconnect from the crankshaft"
+          ],
+          "why": "A differential lets one driving wheel turn faster than the other on a corner.",
+          "facts": ["F18"]
+        }
+      ]
+    },
+    {
+      "id": "petrol-engines-3",
+      "title": "The spark and the fuel: plugs, injectors and octane numbers",
+      "steps": [
+        {
+          "heading": "The number on the bowser",
+          "text": "At an Australian bowser, regular unleaded petrol is marked 91. That number is the Research Octane Number, a rating of how the petrol behaves under pressure.",
+          "facts": ["F24"]
+        },
+        {
+          "heading": "What octane measures",
+          "text": "Premium petrol is marked 95 or 98. Octane measures how much pressure petrol can take before it ignites on its own. A higher rating can allow a harder squeeze.",
+          "facts": ["F24", "F25"]
+        },
+        {
+          "heading": "The accelerator and the throttle",
+          "text": "Pressing the accelerator opens a throttle, a valve that sets how much air and fuel enter the cylinders. More air and fuel let the engine make more power.",
+          "facts": ["F22"]
+        },
+        {
+          "heading": "The spark that lights the mixture",
+          "text": "A spark plug lights the petrol mixture. The ignition coil, a coil that raises voltage, steps the battery's 12 volts up to about 40,000 volts so the spark can jump the plug gap.",
+          "facts": ["F19", "F20"]
+        },
+        {
+          "heading": "When premium petrol is needed",
+          "text": "In 1997, the US Federal Trade Commission said cars do not need premium petrol unless the manual recommends it or the engine is knocking. If knocking continues, see a mechanic.",
+          "facts": ["F26"]
+        },
+        {
+          "heading": "E10 at the same bowser",
+          "text": "Some bowsers sell E10, capped at 10 per cent ethanol. Ethanol is a plant-based fuel mixed into petrol. It holds less energy, so more fuel is needed for the same trip.",
+          "facts": ["F28"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "In Australia, what does the pump number 91 mean?",
+          "right": "Regular unleaded petrol, rated by Research Octane Number",
+          "wrong": [
+            "Premium petrol with more energy in each litre",
+            "Petrol that contains no ethanol at all",
+            "The litres of air needed to burn the fuel"
+          ],
+          "why": "Australian pump numbers are Research Octane Numbers, and 91 is regular unleaded.",
+          "facts": ["F24"]
+        },
+        {
+          "ask": "What does a higher octane rating measure?",
+          "right": "More resistance to igniting on its own under pressure",
+          "wrong": [
+            "More chemical energy in each litre of petrol",
+            "A finer mist from the fuel injectors",
+            "A higher voltage at the spark plug"
+          ],
+          "why": "Octane measures how much pressure the petrol can take before it ignites on its own.",
+          "facts": ["F25"]
+        },
+        {
+          "ask": "How does a petrol engine ignite the fuel and air?",
+          "right": "A spark plug makes a spark inside the cylinder",
+          "wrong": [
+            "Compression alone lights the fuel, as in a diesel",
+            "The catalytic converter lights the mixture",
+            "The fuel ignites as soon as the injector sprays it"
+          ],
+          "why": "A spark plug inside the cylinder makes the spark that lights the mixture.",
+          "facts": ["F19"]
+        },
+        {
+          "ask": "Why can E10 use more fuel for the same trip?",
+          "right": "Ethanol holds less energy than petrol",
+          "wrong": [
+            "E10 raises the octane number above the premium grades",
+            "Ethanol stops the spark plug from firing",
+            "E10 makes the exhaust pipe run colder"
+          ],
+          "why": "Ethanol holds less energy than petrol, so a larger volume is needed.",
+          "facts": ["F28"]
+        }
+      ]
+    },
+    {
+      "id": "petrol-engines-4",
+      "title": "Where the energy goes, and the hot radiator cap",
+      "steps": [
+        {
+          "heading": "Heat after a drive",
+          "text": "After a drive, the bonnet is warm and the exhaust is hot. A petrol engine is a heat engine: it turns heat from burning fuel into work, and it cannot use all of that heat.",
+          "facts": ["F29"]
+        },
+        {
+          "heading": "How much reaches the wheels",
+          "text": "In real driving, only about 15 to 20 per cent of the energy in petrol reaches the wheels. The rest is lost in the engine and driveline, the shafts and gears, or used by accessories.",
+          "facts": ["F30"]
+        },
+        {
+          "heading": "Two measures of petrol's energy",
+          "text": "One litre of petrol holds about 32 to 35 megajoules, a unit of energy. The range comes from the blend and from a lower or higher heating value.",
+          "facts": ["F32"]
+        },
+        {
+          "heading": "Ten litres of petrol",
+          "text": "Suppose you have ten litres of petrol. At the lower figure of 32 megajoules a litre, those ten litres hold 320 megajoules of chemical energy.",
+          "facts": ["F32", "F33"]
+        },
+        {
+          "heading": "What reaches the wheels",
+          "text": "At 20 per cent, the top of the real-driving range, 20 per cent of 320 megajoules is 64 megajoules at the wheels. The rest leaves as waste heat and other losses.",
+          "facts": ["F30", "F33"]
+        },
+        {
+          "heading": "A hot radiator cap",
+          "text": "The cooling system is pressurised. Never remove the radiator cap until the engine has cooled, or hot fluid and steam can spray out and cause severe scalds.",
+          "facts": ["F38"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "Can a petrol engine turn all of the fuel's heat into useful work?",
+          "right": "No, some heat must leave unused",
+          "wrong": [
+            "Yes, if the radiator is working well",
+            "Yes, once the engine has fully warmed up",
+            "Yes, in a high gear on a flat road"
+          ],
+          "why": "No heat engine can turn all of the heat from its fuel into useful work.",
+          "facts": ["F29"]
+        },
+        {
+          "ask": "In real driving, about how much petrol energy reaches the wheels?",
+          "right": "About 15 to 20 per cent",
+          "wrong": [
+            "About 32 to 35 per cent",
+            "About half of the fuel energy",
+            "Almost all of the fuel energy"
+          ],
+          "why": "Only about 15 to 20 per cent of the energy in petrol reaches the wheels.",
+          "facts": ["F30"]
+        },
+        {
+          "ask": "Why can one litre of petrol be listed as 32 or 35 megajoules?",
+          "right": "The blend and the heating-value method can differ",
+          "wrong": [
+            "Premium petrol always holds the higher figure",
+            "The figure rises after the engine warms up",
+            "The lower figure is used only after a long trip"
+          ],
+          "why": "The range depends on the blend and on a lower or higher heating value.",
+          "facts": ["F32"]
+        },
+        {
+          "ask": "When is it safe to remove the radiator cap?",
+          "right": "Only after the engine has cooled",
+          "wrong": [
+            "As soon as the engine is switched off",
+            "While the engine is idling, to release steam",
+            "Whenever the temperature gauge is in the middle"
+          ],
+          "why": "The cooling system is pressurised, and hot fluid or steam can cause severe scalds.",
+          "facts": ["F38"]
+        }
+      ]
+    },
+    {
+      "id": "petrol-engines-5",
+      "title": "What comes out of the exhaust: gases, catalytic converters and carbon monoxide",
+      "steps": [
+        {
+          "heading": "The pipe at the back",
+          "text": "Look under the back of a petrol car and you will see the exhaust pipe. When petrol burns with oxygen, the main products are carbon dioxide and water.",
+          "facts": ["F39"]
+        },
+        {
+          "heading": "Carbon dioxide from each litre",
+          "text": "Burning one litre of petrol produces about 2.3 kilograms of carbon dioxide. That gas is one of the main products of the burn, alongside water.",
+          "facts": ["F40"]
+        },
+        {
+          "heading": "Other gases in the exhaust",
+          "text": "The exhaust also carries harmful gases. Carbon monoxide, from incomplete burning, takes oxygen's place in the blood. Unburned hydrocarbons are leftover fuel. Nitrogen oxides form when nitrogen and oxygen join in the heat.",
+          "facts": ["F41", "F46", "F47"]
+        },
+        {
+          "heading": "The catalytic converter",
+          "text": "A catalytic converter sends exhaust through a coated ceramic honeycomb. Catalytic means the coating helps the reaction. The coating is made of metal catalysts that treat the exhaust.",
+          "facts": ["F42", "F43"]
+        },
+        {
+          "heading": "Why the converter needs unleaded petrol",
+          "text": "The converter needs unleaded petrol, because lead poisons the metal coating. Once that coating is poisoned, it can no longer treat the exhaust gases.",
+          "facts": ["F45"]
+        },
+        {
+          "heading": "Carbon monoxide in a garage",
+          "text": "Carbon monoxide is a poison you cannot see, smell or taste. Never leave a petrol car running in a garage, even with the door open. The gas can build up and kill within minutes.",
+          "facts": ["F46", "F48"]
+        }
+      ],
+      "check": [
+        {
+          "ask": "What are the main products when petrol burns with oxygen?",
+          "right": "Carbon dioxide and water",
+          "wrong": [
+            "Carbon monoxide and nitrogen only",
+            "Petrol vapour and oxygen",
+            "Nitrogen oxides and unburned fuel only"
+          ],
+          "why": "When petrol burns with oxygen, the main products are carbon dioxide and water.",
+          "facts": ["F39"]
+        },
+        {
+          "ask": "About how much carbon dioxide comes from burning one litre of petrol?",
+          "right": "About 2.3 kilograms",
+          "wrong": [
+            "About 1 kilogram",
+            "About 14.7 kilograms",
+            "About 32 kilograms"
+          ],
+          "why": "Burning one litre of petrol produces about 2.3 kilograms of carbon dioxide.",
+          "facts": ["F40"]
+        },
+        {
+          "ask": "Why does a catalytic converter need unleaded petrol?",
+          "right": "Lead poisons the metal coating that treats the exhaust",
+          "wrong": [
+            "Lead raises the octane number too far",
+            "Unleaded petrol is the only fuel that makes carbon dioxide",
+            "Lead cools the converter below its working heat"
+          ],
+          "why": "Lead poisons the metal coating, so the converter can no longer treat the exhaust.",
+          "facts": ["F45"]
+        },
+        {
+          "ask": "Is it safe to leave a petrol car running in a garage with the door open?",
+          "right": "No, carbon monoxide can still build up and kill",
+          "wrong": [
+            "Yes, because an open door clears the gas at once",
+            "Yes, because carbon monoxide can be smelled first",
+            "Yes, if the engine has already warmed up"
+          ],
+          "why": "Carbon monoxide can build up in a garage even with the door open, and it can kill.",
+          "facts": ["F48"]
+        }
+      ]
+    }
+  ],
+  "more": [
+    {
+      "ask": "In one four-stroke cycle, how often does the cylinder produce usable power?",
+      "right": "Once, on only one of the four strokes",
+      "wrong": [
+        "On every stroke, including intake and exhaust",
+        "Only while both valves stay fully open",
+        "Twice on each single turn of the crankshaft"
+      ],
+      "why": "Only the power stroke produces usable power, once every two turns of the crankshaft.",
+      "facts": [
+        "F6"
+      ]
+    },
+    {
+      "ask": "In normal running, where does the burn start, and how does it travel?",
+      "right": "It starts at the spark plug and spreads as a flame",
+      "wrong": [
+        "It starts at the exhaust valve and explodes at once",
+        "It starts in the fuel tank before the intake stroke",
+        "It starts only after the piston has finished rising"
+      ],
+      "why": "A controlled flame starts at the spark plug and burns steadily across the cylinder.",
+      "facts": [
+        "F7"
+      ]
+    },
+    {
+      "ask": "Who built a working four-stroke engine in 1876, giving the cycle its name?",
+      "right": "Nikolaus Otto, a German engineer",
+      "wrong": [
+        "A later designer of diesel compression engines",
+        "The inventor of the catalytic converter",
+        "The first maker of unleaded Australian petrol"
+      ],
+      "why": "The four-stroke petrol cycle is called the Otto cycle after Nikolaus Otto.",
+      "facts": [
+        "F3"
+      ]
+    },
+    {
+      "ask": "Several cylinders share one engine. Do they all fire at the same moment?",
+      "right": "No. They fire one at a time in a set order",
+      "wrong": [
+        "Yes. Every cylinder fires together on each stroke",
+        "No. Only the front cylinder ever fires",
+        "Yes, but only while the car is in a high gear"
+      ],
+      "why": "In a multi-cylinder engine the cylinders fire one at a time in a set firing order.",
+      "facts": [
+        "F11"
+      ]
+    },
+    {
+      "ask": "What does the heavy flywheel do between the separate power strokes?",
+      "right": "It stores spin and smooths the power pulses",
+      "wrong": [
+        "It disconnects the engine whenever the car stops",
+        "It changes low gear into a higher gear",
+        "It lets the two driving wheels turn at different speeds"
+      ],
+      "why": "The flywheel stores rotational energy from each firing to smooth out the power pulses.",
+      "facts": [
+        "F12"
+      ]
+    },
+    {
+      "ask": "Why does a low gear help a loaded car start on a steep hill?",
+      "right": "It turns the wheels slowly with more turning force",
+      "wrong": [
+        "It turns the wheels faster with less turning force",
+        "It stops the crankshaft from spinning at all",
+        "It sends exhaust heat straight to the radiator"
+      ],
+      "why": "Low gears trade wheel speed for extra torque, which helps a car start or climb.",
+      "facts": [
+        "F16"
+      ]
+    },
+    {
+      "ask": "What does pressing the accelerator change in a petrol engine?",
+      "right": "It opens a throttle that admits more air and fuel",
+      "wrong": [
+        "It raises the octane number of the petrol",
+        "It disconnects the flywheel from the crankshaft",
+        "It switches the spark plugs off until idle"
+      ],
+      "why": "The accelerator opens a throttle valve that regulates how much air and fuel enter the cylinders.",
+      "facts": [
+        "F22"
+      ]
+    },
+    {
+      "ask": "About how much air does complete burning need for each kilogram of petrol?",
+      "right": "About 14.7 kilograms of air",
+      "wrong": [
+        "About 1 kilogram of air",
+        "About 40 kilograms of air",
+        "About 91 kilograms of air"
+      ],
+      "why": "The ideal air-fuel ratio for complete combustion is about 14.7 kilograms of air per kilogram of petrol.",
+      "facts": [
+        "F23"
+      ]
+    },
+    {
+      "ask": "Knocking starts in a modern petrol engine. What can the engine computer do?",
+      "right": "It can delay the spark timing",
+      "wrong": [
+        "It can raise the radiator cap pressure",
+        "It can switch the car to diesel ignition",
+        "It can lock both driving wheels together"
+      ],
+      "why": "If a knock sensor detects knocking, the engine computer delays the spark timing.",
+      "facts": [
+        "F27"
+      ]
+    },
+    {
+      "ask": "Where does most of the energy from burning petrol end up?",
+      "right": "As waste heat in the exhaust and the cooling system",
+      "wrong": [
+        "As extra turning force stored in the flywheel",
+        "As chemical energy left unused in the fuel tank",
+        "As electrical energy stored in the spark plugs"
+      ],
+      "why": "Most of the fuel energy leaves as waste heat through the exhaust and the cooling system.",
+      "facts": [
+        "F31"
+      ]
+    },
+    {
+      "ask": "What does the thermostat do while a cold engine is warming up?",
+      "right": "It keeps coolant out of the radiator at first",
+      "wrong": [
+        "It opens fully so the radiator cools the cold engine",
+        "It stops the water pump until the car is moving",
+        "It mixes extra petrol into the coolant"
+      ],
+      "why": "The thermostat keeps coolant out of the radiator until the engine warms up, then varies the flow.",
+      "facts": [
+        "F36"
+      ]
+    },
+    {
+      "ask": "Why is antifreeze mixed with the water in engine coolant?",
+      "right": "It lowers the freezing point and raises the boiling point",
+      "wrong": [
+        "It raises the freezing point so the engine stays cold",
+        "It replaces the need for a radiator and fan",
+        "It lets the radiator cap be opened while boiling"
+      ],
+      "why": "Antifreeze such as ethylene glycol has a low freezing point and a high boiling point.",
+      "facts": [
+        "F37"
+      ]
+    },
+    {
+      "ask": "A petrol car has only just started on a short trip. How well does the catalytic converter work?",
+      "right": "It does little until the exhaust has heated it",
+      "wrong": [
+        "It works best while the engine is still cold",
+        "It works only if the petrol still contains lead",
+        "It treats the exhaust before the engine starts"
+      ],
+      "why": "Catalytic converters do little until exhaust heat raises them to operating temperature.",
+      "facts": [
+        "F44"
+      ]
+    },
+    {
+      "ask": "Can you rely on smell to notice carbon monoxide from a petrol engine?",
+      "right": "No. Carbon monoxide cannot be seen, smelled or tasted",
+      "wrong": [
+        "Yes. It always smells strongly of rotten eggs",
+        "Yes. It is visible as a green haze in the air",
+        "No, but it is harmless unless it can be tasted"
+      ],
+      "why": "Carbon monoxide is a poisonous gas you cannot see, smell or taste.",
+      "facts": [
+        "F46"
+      ]
+    },
+    {
+      "ask": "Why is carbon monoxide dangerous once it is breathed in?",
+      "right": "It binds to haemoglobin much more strongly than oxygen",
+      "wrong": [
+        "It turns into carbon dioxide once it reaches the blood",
+        "It coats the lungs with unleaded catalyst metal",
+        "It thins the blood, so oxygen passes through too quickly"
+      ],
+      "why": "Carbon monoxide binds to haemoglobin at least 200 times as strongly as oxygen does.",
+      "facts": [
+        "F47"
+      ]
+    }
+  ]
+}
