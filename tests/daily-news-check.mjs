@@ -1562,7 +1562,7 @@ await withRoot(async root => {
   const keyAt = workflow.indexOf('Stop if GEMINI_API_KEY is missing');
   const newsAt = workflow.indexOf('Write today\'s stories and market numbers');
   const commit = workflow.slice(commitAt, workflow.indexOf('Request a Pages build'));
-  const news = workflow.slice(newsAt, commitAt);
+  const news = workflow.slice(newsAt, workflow.indexOf('- name:', newsAt));
   check(keyAt >= 0 && newsAt > keyAt && commitAt > newsAt, 'the key check still runs before the news step and the commit');
   check(/id: key/.test(workflow.slice(keyAt, newsAt)) && /id: news/.test(news), 'the key check and the news step are named for the commit rule');
   check(/if: always\(\) && steps\.key\.outcome == 'success' && \(steps\.news\.outcome == 'success' \|\| steps\.news\.outcome == 'failure'\)/.test(commit), 'the commit step still runs when the news step fails');

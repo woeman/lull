@@ -210,13 +210,11 @@
       "link": "https://en.prothomalo.com/corporate/global/ql4k7h6w6p"
     },
     "loans": {
-      "say": "The wider loan market is calm. On FRED, the Chicago Fed's credit index was 0.008, where zero is average and higher means tighter.",
-      "when": "week to 11 December 2026",
-      "until": "2027-01-15",
-      "name": "Federal Reserve Bank of Chicago, via FRED",
-      "link": "https://fred.stlouisfed.org/series/NFCICREDIT",
-      "v": 0.008,
-      "asOf": "2026-12-11"
+      "say": "US banks kept their rules for lending to large and mid-sized firms about the same.",
+      "when": "July to September 2026",
+      "until": "2027-02-15",
+      "name": "US Federal Reserve, survey of bank loan officers",
+      "link": "https://www.federalreserve.gov/data/sloos/sloos-202610.htm"
     },
     "sales": {
       "say": "This leaves out AI sold inside big tech's own products, which they don't report separately. Google Cloud's sales rose 103% in a year.",

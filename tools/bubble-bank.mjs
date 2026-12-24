@@ -88,8 +88,7 @@ export const ANGLES = [
 
 // Words that get a plain explanation wherever they turn up. The app underlines the first one it meets; a tap explains it.
 export const TERMS = [
-  { term: 'FRED', match: '\\bFRED\\b', means: 'A free website of economic figures run by the Federal Reserve Bank of St. Louis, a branch of America\'s central bank. Anyone can look things up on it.' },
-  { term: 'Chicago Fed\'s credit index', match: 'Chicago Fed\'s credit index', means: 'A weekly score for how easy it is to borrow in the US. Zero is the long-run average. Above zero means loans are harder to get than usual.' },
+  { term: 'Federal Reserve', match: '\\bFederal Reserve\\b', means: 'America\'s central bank. It sets the main US interest rate and surveys banks about their lending.' },
   { term: 'Credit spread', match: 'credit spreads?', means: 'The extra interest a borrower pays on top of what the US government pays. Wider means lenders are more worried.' },
   { term: 'Points', match: '(?<=\\d )points?', means: 'Percentage points. If a loan goes from 5% to 6%, that is up one point.' },
   { term: 'Capex', match: 'capex|capital expenditure', means: 'Money spent on things that last, such as buildings, chips and power gear.' },

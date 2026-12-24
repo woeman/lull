@@ -234,13 +234,6 @@ async function refreshSpending(ledger, { fetchImpl, today }) {
   };
   return 'New company filings read, for the quarter to ' + long(end) + '.';
 }
-async function refreshCredit(ledger, { fetchImpl, today }) {
-  const rows = (await getText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCICREDIT', fetchImpl)).split(/\r?\n/).slice(1).map(l => l.split(',')).filter(r => isDay(r[0]) && r[1] && Number.isFinite(+r[1]));
-  const [date, raw] = rows.at(-1) || [], v = +(+raw).toFixed(3); if (!date || Math.abs(v) > 8 || dayNumber(today) - dayNumber(date) > 40) throw new Error('FRED gave no usable credit index');
-  const o = ledger.other.loans; if (date <= o.asOf && v === o.v) return '';
-  Object.assign(o, { v, asOf: date, say: `The wider loan market is ${v > 0.5 ? 'under strain too' : v > 0.1 ? 'a little tighter than usual' : 'calm'}. On FRED, the Chicago Fed's credit index was ${v}, where zero is average and higher means tighter.`, when: 'week to ' + long(date), until: new Date(Date.parse(date) + 35 * 864e5).toISOString().slice(0, 10) });
-  return 'New credit index read.';
-}
 
 /* ---------- The whole day ---------- */
 export function build({ dateISO, gauges, v, today, texts = {}, log }) {
@@ -278,7 +271,7 @@ export async function runBubbleGauge({ root = ROOT, dateISO, gemini = null, fetc
   const log = await readJSON(at('bubble-log.json'), { days: [] }), saved = await readJSON(at('bubble.json'), null);
   const same = saved?.dateISO === dateISO ? saved : null;
   if (same && [...same.gauges.map(g => g.today.by), same.takeaway.by].every(x => x === 'ai')) return { status: 'exists', file: same };
-  if (fetchImpl) for (const read of [refreshSpending, refreshCredit]) try { const said = await read(ledger, { fetchImpl, today: dateISO }); if (said) say.log?.('Bubble Gauge: ' + said); } catch (e) { say.error?.('Bubble Gauge kept its last reading. ' + (e.message || e)); }
+  if (fetchImpl) try { const said = await refreshSpending(ledger, { fetchImpl, today: dateISO }); if (said) say.log?.('Bubble Gauge: ' + said); } catch (e) { say.error?.('Bubble Gauge kept its last reading. ' + (e.message || e)); }
   const day = await readJSON(at(dateISO + '.json'), null), markets = await readJSON(at('markets.json'), null);
   const gauges = readGauges(ledger, dateISO), v = verdict(gauges), today = plan({ dateISO, gauges, links: findLinks(day, markets, dateISO), log });
   const note = { good: {}, faults: {}, stopped: '' };

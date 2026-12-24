@@ -127,6 +127,8 @@ Each item has id, name, value, unit, asOf, previous, change, changePct, yearAver
 
 If a source fails, keep its last value and old asOf. Reject a missing or wildly out-of-line value. Numbers save even when stories fail, and stories save even when numbers fail.
 
+The charts page and the chart of the day are refreshed by the same job, straight after the stories. See [daily-charts.md](daily-charts.md).
+
 ## Feeds
 
 ABC News, ABC business, ABC politics, Guardian Australia, Guardian Australia business, Guardian Australian politics, Guardian technology, BBC World, BBC business, BBC technology, SBS News, APRA, Insurance Business Australia, and Reserve Bank media releases. A feed is added only after it opens and its articles can be read without a login.

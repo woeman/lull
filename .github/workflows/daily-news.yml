@@ -58,6 +58,13 @@ jobs:
           PICTURES_ONLY: ${{ inputs.pictures_only }}
         run: node tools/run-daily-news.mjs
 
+      # Free public figures, no key. It comes after the stories so the chart can join one, and it can never hold up the news.
+      - name: Refresh the charts and the chart of the day
+        if: always() && steps.key.outcome == 'success' && inputs.pictures_only != true
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node tools/daily-charts.mjs
+
       - name: Commit today's files
         if: always() && steps.key.outcome == 'success' && (steps.news.outcome == 'success' || steps.news.outcome == 'failure')
         run: |

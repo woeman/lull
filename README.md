@@ -104,6 +104,10 @@ keep working.
   (`data/news/desk.json`, or `data/news/desks/<edition>.json`) from woeman.github.io/oddly-enough, with
   raw GitHub as a fallback and the last 14 days cached in the browser. `today-picks.json` overrides any edition's
   picks. LULL's own daily news in `data/daily/` comes first when there is a file for the day.
+- **Charts and the chart of the day.** `charts.html` shows 28 charts of public figures from the Reserve Bank, the
+  Australian Bureau of Statistics, APRA, the US Bureau of Labor Statistics and the US Treasury, each explained in plain
+  English. One is the chart of the day on Home. They refresh with the morning news, with no AI and no key. See
+  [docs/daily-charts.md](docs/daily-charts.md).
 - **Home has three tabs**, one file each on top of `almanac.js` (shared helpers, sky maths, canvas stages, tabs):
   - *Today* (`almanac-today.js`): the news (up to four stories, each with one lens picked out and, when the file has
     `long`, a full story to open), four market numbers from `data/daily/markets.json`, then reading cards. Everyone

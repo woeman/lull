@@ -32,14 +32,14 @@ Rules, economists, past booms, angles and plain-word meanings are all in `tools/
 
 `data/daily/bubble-ledger.json` holds the ten readings, plus a calmer-side line for each gauge (`other`). Each has its figures (`v`), a sentence (`say`), its period (`when`), the date it describes (`asOf`), its sources, and `until`, the last day it may be used. After that the gauge goes grey by itself. Nothing old is passed off as new.
 
-Two are read by the job: the four companies' spending and cash (from their filings at the US regulator, about three weeks after a quarter ends) and the Chicago Fed's credit index (weekly, from FRED). The other readings are checked by a person or by Claude, about once a month:
+One is read by the job: the four companies' spending and cash, from their filings at the US regulator, about three weeks after a quarter ends. The other readings are checked by a person or by Claude, about once a month:
 
 1. Run `node tools/bubble-gauge.mjs status`. It lists each reading and the day it runs out.
 2. Read the newest figure at its source: company results, Crunchbase's monthly count, and reports of a lab's fundraising, sales or borrowing costs.
 3. Change `v`, `say`, `when`, `asOf`, `until` and `sources` together. Monthly figures last about two and a half months, quarterly ones until about three weeks after the next results.
 4. Run `node tests/bubble-gauge-check.mjs`.
 
-Two spread series on FRED, from ICE and Moody's, may not be republished, so they are not used.
+Nothing is read from FRED. Its [terms](https://fred.stlouisfed.org/legal/) do not allow storing its content without written consent.
 
 ## The morning job
 
