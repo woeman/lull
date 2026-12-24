@@ -20,7 +20,8 @@
       ['history', 'History', 'The world’s borders from 2000 BC to today'],
       ['philosophy', 'Philosophy', '90 thinkers, big questions and thought experiments'],
       ['economics', 'Economics', 'Income, trade routes and 118 economists'],
-      ['politics', 'Politics', 'Thinkers, ideologies and landmark documents']
+      ['politics', 'Politics', 'Thinkers, ideologies and landmark documents'],
+      ['charts', 'Charts', 'Prices, pay, home loans and jobs, up to date', 'economics', 'charts.html']
     ]],
     ['Arts & Culture', [
       ['wonders', 'Wonders of the World', 'The ancient, new and natural wonders, side by side'],
