@@ -11,6 +11,12 @@ on:
         type: boolean
         default: false
 
+# One run at a time on each branch. A second start waits, then checks out what the
+# first one saved, so it only fills gaps and shares the same daily limits.
+concurrency:
+  group: daily-news-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pages: write
@@ -85,6 +91,17 @@ jobs:
             exit 1
           fi
           git commit -m "Daily news: ${DATE}"
+          # If something else landed on this branch during the run, put today's save on top of it.
+          for TRY in 1 2 3; do
+            if git push origin "HEAD:${BRANCH}"; then exit 0; fi
+            echo "The branch moved while this ran. Putting today's save on top of it, try ${TRY}."
+            git fetch origin "$BRANCH"
+            if ! git rebase --onto FETCH_HEAD HEAD~1; then
+              git rebase --abort
+              echo "Someone else changed the same daily files. Nothing was overwritten."
+              exit 1
+            fi
+          done
           git push origin "HEAD:${BRANCH}"
 
       - name: Request a Pages build

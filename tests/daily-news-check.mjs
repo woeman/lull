@@ -5,6 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm, copyFile } from 'node:fs/promi
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { COMIC_ON, IMAGE_MODEL, MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
 import {
   FRAMEWORKS, LENS_QUIET, MAX_CALLS, MAX_PAID_LENS_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, formatDate, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
@@ -623,6 +624,13 @@ await withRoot(async root => {
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   check(saved.stories.every((s, i) => s.title === before.stories[i].title), 'a later run does not rewrite a finished short story');
   check(result.status === 'saved' && saved.complete === true && saved.stories.every(s => s.long && s.frameworks), 'a later run fills only the missing long reads and lenses');
+
+  let calls = 0;
+  const counted = { generate: async () => { calls++; return { text: '', date: '', source: '', link: '' }; }, calls: () => calls };
+  await run(root, [], { gemini: counted });
+  const third = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
+  check(calls <= 1, 'a second start on a finished day writes no story, long read or lens again (' + calls + ' call)');
+  check(JSON.stringify(third.stories) === JSON.stringify(saved.stories), 'a second start on a finished day leaves the stories as they are');
 });
 
 await withRoot(async root => {
@@ -1731,6 +1739,54 @@ function commandEnv(extra = {}) {
   }
 }
 
+
+{
+  // The outside morning timer, and two starts on one morning.
+  const flow = await readFile(new URL('../.github/workflows/daily-news.yml', import.meta.url), 'utf8');
+  check(/^concurrency:\n  group: daily-news-\$\{\{ github\.ref \}\}\n  cancel-in-progress: false$/m.test(flow), 'only one daily news run works at a time, and a second one waits');
+  check(flow.includes('ref: ${{ github.ref_name }}'), 'a run that waited checks out the newest save');
+  check(flow.includes("cron: '17 19 * * *'") && flow.includes("cron: '17 21 * * *'"), 'the GitHub timer stays on as a backup');
+  check(!/push[^\n]*(--force|-f )/.test(flow), 'the daily save never force-pushes');
+
+  const code = await readFile(new URL('../tools/morning-timer/Code.gs', import.meta.url), 'utf8');
+  const timer = ({ token = 'made-up-key', status = 204, existing = [] } = {}) => {
+    const calls = [];
+    const made = [];
+    const removed = [];
+    const builder = {};
+    for (const name of ['timeBased', 'atHour', 'nearMinute', 'everyDays', 'inTimezone']) builder[name] = value => { made.at(-1)[name] = value ?? true; return builder; };
+    builder.create = () => { made.at(-1).created = true; };
+    const context = {
+      console: quiet,
+      PropertiesService: { getScriptProperties: () => ({ getProperty: key => (key === 'GITHUB_TOKEN' ? token : null) }) },
+      UrlFetchApp: { fetch: (url, options) => { calls.push({ url, options }); return { getResponseCode: () => status }; } },
+      ScriptApp: {
+        getProjectTriggers: () => existing.map(name => ({ getHandlerFunction: () => name })),
+        deleteTrigger: trigger => removed.push(trigger.getHandlerFunction()),
+        newTrigger: name => { made.push({ name }); return builder; }
+      }
+    };
+    vm.runInNewContext(code, context);
+    const attempt = fn => { try { context[fn](); return ''; } catch (e) { return String(e.message); } };
+    return { calls, made, removed, attempt };
+  };
+  const base = 'https://api.github.com/repos/woeman/lull/actions/workflows/daily-news.yml';
+
+  const set = timer({ existing: ['startMorningNews', 'somethingElse'] });
+  check(set.attempt('setUp') === '' && set.calls.length === 1 && set.calls[0].options.method === 'put' && set.calls[0].url === base + '/enable', 'setting up the timer tests the key without starting the news');
+  check(set.made.length === 1 && set.made[0].name === 'startMorningNews' && set.made[0].atHour === 6 && set.made[0].nearMinute === 17 && set.made[0].everyDays === 1 && set.made[0].inTimezone === 'Australia/Sydney' && set.made[0].created, 'the timer runs daily near 6:17 AM Sydney time');
+  check(set.removed.join() === 'startMorningNews', 'setting up twice replaces the old timer and touches no other');
+
+  const start = timer();
+  check(start.attempt('startMorningNews') === '' && start.calls.length === 1 && start.calls[0].url === base + '/dispatches' && start.calls[0].options.method === 'post' && start.calls[0].options.payload === '{"ref":"main"}', 'the timer starts one full news run on main');
+  check(timer({ status: 200 }).attempt('startMorningNews') === '', 'either success answer from GitHub counts');
+
+  const refused = timer({ status: 401 });
+  const why = refused.attempt('setUp');
+  check(why.includes('401') && !why.includes('made-up-key') && refused.made.length === 0, 'a refused key is explained, never printed, and sets no timer');
+  check(timer({ token: '' }).attempt('setUp').includes('GITHUB_TOKEN is missing'), 'a missing key is explained');
+  check(!/github_pat_|ghp_/.test(code), 'no key is written in the timer code');
+}
 
 if (failures.length) {
   console.error('\n' + failures.length + ' check(s) failed');
