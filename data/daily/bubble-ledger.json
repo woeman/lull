@@ -1,0 +1,229 @@
+{
+  "about": "The checked readings behind Bubble Gauge. docs/bubble-gauge.md says how to change one. Every reading keeps its source, its period and the day it goes out of date.",
+  "readings": {
+    "spending.puffed": {
+      "v": {
+        "spent": 201.9,
+        "cash": 175.5
+      },
+      "say": "Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment. After running costs, their businesses made US$175.5 billion in cash.",
+      "when": "July to September 2026",
+      "asOf": "2026-09-30",
+      "until": "2027-02-20",
+      "sources": [
+        {
+          "name": "Microsoft",
+          "link": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+        },
+        {
+          "name": "Alphabet",
+          "link": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+        },
+        {
+          "name": "Amazon",
+          "link": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+        },
+        {
+          "name": "Meta",
+          "link": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx"
+        }
+      ]
+    },
+    "spending.leak": {
+      "v": {
+        "cuts": 1,
+        "biggestCutPct": 2.9
+      },
+      "say": "One of the four has trimmed its plan for 2026. Microsoft went from about US$175 billion to about US$170 billion and blamed late deliveries.",
+      "when": "plans given in October 2026",
+      "asOf": "2026-10-29",
+      "until": "2027-02-20",
+      "sources": [
+        {
+          "name": "Microsoft",
+          "link": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+        },
+        {
+          "name": "FourWeekMBA, on the July and October plans",
+          "link": "https://fourweekmba.com/ai-big-tech-and-spacex-guide-q4-capex-up-to-270b-above-q3/"
+        }
+      ]
+    },
+    "chips.puffed": {
+      "v": {
+        "share": 36
+      },
+      "say": "Three buyers made up 36% of Nvidia's sales.",
+      "when": "Nvidia's quarter to 25 October 2026",
+      "asOf": "2026-10-25",
+      "until": "2027-03-10",
+      "sources": [
+        {
+          "name": "Nvidia",
+          "link": "https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Supplemental-Financial-Information-NVDA-2027-Q3.pdf"
+        }
+      ]
+    },
+    "chips.leak": {
+      "v": {
+        "last": 115.8,
+        "next": 130
+      },
+      "say": "Nvidia sold US$115.8 billion and expects about US$130 billion next, in a quarter that is one week longer.",
+      "when": "Nvidia's quarter to 25 October 2026",
+      "asOf": "2026-11-17",
+      "until": "2027-03-10",
+      "sources": [
+        {
+          "name": "Nvidia",
+          "link": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+        }
+      ]
+    },
+    "funding.puffed": {
+      "v": {
+        "ai": 37,
+        "total": 50
+      },
+      "say": "AI companies took about US$37 billion of the US$50 billion that investors put into young companies worldwide.",
+      "when": "November 2026",
+      "asOf": "2026-11-30",
+      "until": "2027-02-15",
+      "sources": [
+        {
+          "name": "Crunchbase News",
+          "link": "https://news.crunchbase.com/venture/november-2026-global-startup-funding-anthropic-ipo-numbers/"
+        }
+      ]
+    },
+    "funding.leak": {
+      "v": {
+        "cut": 1
+      },
+      "say": "OpenAI cut its latest round from US$30 billion to as much as US$20 billion, and its asking price from at least US$1.4 trillion to US$1.25 trillion.",
+      "when": "reported 1 December 2026",
+      "asOf": "2026-12-01",
+      "until": "2027-03-01",
+      "sources": [
+        {
+          "name": "CoinDesk, citing the Financial Times",
+          "link": "https://www.coindesk.com/markets/2026/12/01/openai-struggles-to-close-usd20-billion-round-after-cutting-valuation"
+        },
+        {
+          "name": "Fortune",
+          "link": "https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/"
+        }
+      ]
+    },
+    "loans.puffed": {
+      "v": {
+        "leftOver": -24.4
+      },
+      "say": "Oracle, which builds data centres for AI firms, spent US$24.4 billion more than its business made in cash, and is raising money to cover it.",
+      "when": "Oracle's quarter to 30 November 2026",
+      "asOf": "2026-11-30",
+      "until": "2027-03-25",
+      "sources": [
+        {
+          "name": "Oracle",
+          "link": "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/"
+        }
+      ]
+    },
+    "loans.leak": {
+      "v": {
+        "before": 1.6,
+        "now": 3.56
+      },
+      "say": "The extra interest on Oracle's 10-year debt, its credit spread, went from about 1.6 points to about 3.56 points.",
+      "when": "June to 18 December 2026",
+      "asOf": "2026-12-18",
+      "until": "2027-02-05",
+      "sources": [
+        {
+          "name": "Macro Roundup, summarising The Wall Street Journal",
+          "link": "https://www.edwardconard.com/macro-roundup/warning-signs-in-ai-debt-are-making-stock-investors-nervous/"
+        }
+      ]
+    },
+    "sales.puffed": {
+      "v": {
+        "pace": 131,
+        "spend": 808
+      },
+      "say": "OpenAI and Anthropic together sell at a pace of about US$131 billion a year. The big four are building at a pace of about US$808 billion a year.",
+      "when": "sales pace in October and November 2026, spending July to September 2026",
+      "asOf": "2026-11-30",
+      "until": "2027-03-01",
+      "sources": [
+        {
+          "name": "Fortune",
+          "link": "https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/"
+        },
+        {
+          "name": "Reuters, on The Wall Street Journal's OpenAI report",
+          "link": "https://whbl.com/2026/12/03/openai-trails-internal-fourth-quarter-revenue-targets-wsj-reports/"
+        }
+      ]
+    },
+    "sales.leak": {
+      "v": {
+        "before": 105,
+        "now": 131
+      },
+      "say": "Their combined pace is up from about US$105 billion in August. OpenAI, though, was reported flat at about US$50 billion from the end of September to the end of November.",
+      "when": "August to November 2026",
+      "asOf": "2026-11-30",
+      "until": "2027-03-01",
+      "sources": [
+        {
+          "name": "Epoch AI",
+          "link": "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number"
+        },
+        {
+          "name": "Reuters, on The Wall Street Journal's OpenAI report",
+          "link": "https://whbl.com/2026/12/03/openai-trails-internal-fourth-quarter-revenue-targets-wsj-reports/"
+        }
+      ]
+    }
+  },
+  "other": {
+    "spending": {
+      "say": "Microsoft says customers still want more than it can supply.",
+      "when": "28 October 2026",
+      "until": "2027-02-20",
+      "name": "Microsoft",
+      "link": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+    },
+    "chips": {
+      "say": "Nvidia's sales were 103% higher than a year earlier.",
+      "when": "quarter to 25 October 2026",
+      "until": "2027-03-10",
+      "name": "Nvidia",
+      "link": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+    },
+    "funding": {
+      "say": "Anthropic raised US$81.3 billion when it listed on the share market, the largest listing on record.",
+      "when": "November 2026",
+      "until": "2027-03-01",
+      "name": "Reuters",
+      "link": "https://en.prothomalo.com/corporate/global/ql4k7h6w6p"
+    },
+    "loans": {
+      "say": "The wider loan market is calm. The Chicago Fed's credit index was 0.008, where zero is average and higher means tighter.",
+      "when": "week to 11 December 2026",
+      "until": "2027-01-15",
+      "name": "Federal Reserve Bank of Chicago, via FRED",
+      "link": "https://fred.stlouisfed.org/series/NFCICREDIT",
+      "v": 0.008,
+      "asOf": "2026-12-11"
+    },
+    "sales": {
+      "say": "This leaves out AI sold inside big tech's own products, which they don't report separately. Google Cloud's sales rose 103% in a year.",
+      "when": "July to September 2026",
+      "until": "2027-02-20",
+      "name": "Alphabet",
+      "link": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+    }
+  }
+}
