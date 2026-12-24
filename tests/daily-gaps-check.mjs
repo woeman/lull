@@ -3,8 +3,9 @@
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
+import { FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, newNotes, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
 import { MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
+import { findGaps, selfCheck } from '../tools/daily-check.mjs';
 
 const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
@@ -380,6 +381,38 @@ await withRoot(async root => {
   check(day.comic?.panels?.length === 3 && pictures === 5 && (await read(root, 'pictures.json')).count === 9, 'second run: two drawings and the comic use 5 of the 6 pictures left');
   check((await read(root, 'lens-calls.json')).count === 9 + paid && paid <= 21 && result.status === 'saved', 'second run: ' + paid + ' of the 21 paid lens calls left are used, and ' + (g.calls() - paid) + ' story calls');
   check(checkDay(day, { catalog: PICTURES }).length === 0, 'second run: the finished day passes the day check');
+});
+
+// ---------- The self-check ----------
+await withRoot(async root => {
+  const notes = newNotes();
+  const f = basic({ Gadgets: { topics: ['tech'], items: [item('tech', 'Cowra', { status: 403 })] } });
+  const g = model(itemsOf(f));
+  await run(root, world(f), g, imageRun({ lensGemini: g, notes, look: async ({ prompt }) => /comic panel/.test(prompt) ? { ...LOOK_OK, ok: false, lettering: true, seenText: 'S.L.' } : LOOK_OK }));
+  const report = await selfCheck({ root, dateISO: DATE, notes, comicOn: true });
+  const saved = await read(root, 'news-check.json');
+  check(!report.ok && saved.dateISO === DATE && saved.stories === 3 && saved.gaps.map(x => x.what).join('|') === 'No tech story|No comic', 'the self-check names what is missing');
+  check(/could not be opened/.test(saved.gaps[0].why) && /lettering/.test(saved.gaps[1].why), 'the self-check says why, in plain words');
+  check(saved.leftOut.some(x => x.topic === 'tech' && /could not be read/.test(x.why)), 'the self-check lists the stories left out and the reasons');
+});
+await withRoot(async root => {
+  const notes = newNotes();
+  const f = basic();
+  const g = model(itemsOf(f));
+  await run(root, world(f), g, imageRun({ lensGemini: g, notes, look: async () => LOOK_OK }));
+  const report = await selfCheck({ root, dateISO: DATE, notes, comicOn: true });
+  check(report.ok && report.gaps.length === 0 && report.stories === 4, 'a full day has no gaps, so no alert');
+  const day = await readDay(root);
+  delete day.stories[0].frameworks.behav;
+  check(findGaps(day, {}, { comicOn: true }).map(x => x.what).join() === 'The Behav lens is missing on the markets story', 'one missing lens is a gap');
+  for (const s of day.stories) s.summary += ' Two people died.';
+  delete day.comic;
+  check(!findGaps(day, {}, { comicOn: true }).some(x => x.what === 'No comic'), 'a day of only sad stories is not told off for having no comic');
+});
+await withRoot(async root => {
+  const report = await selfCheck({ root, dateISO: DATE, notes: newNotes(), stopped: 'The run stopped with an error.', comicOn: true });
+  check(report.gaps.length === 5 && report.gaps.every(x => x.why), 'a run that crashed still reports every gap with a reason');
+  check(findGaps(real.day, {}, { comicOn: true }).map(x => x.what).join('|') === 'No politics story|No tech story|The Behav lens is missing on the insurance story|No comic', 'on 24 December the self-check would have named all four gaps');
 });
 
 if (failures.length) {
