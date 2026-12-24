@@ -341,8 +341,9 @@
     d.append(h('div', { class: 'sheet-head' }, h('h2', { text: 'Your Today page' }), h('button', { type: 'button', class: 'obs-btn solid', text: 'Done', onclick: () => d.close() })),
       group('Reading cards', CARDS.map(c => chip(c.name, isOn(c), v => { home.cards[c.id] = v; drawCards(); }))),
       group('News', TOPICS.map(([id, name]) => chip(name, topicOn(id), v => { home.topics[id] = v; drawNews(); note(); }))),
+      group('Bubble Gauge', [chip('Show Bubble Gauge', home.bubble !== false, v => { home.bubble = v; H.drawBubble?.(); })]),
       group('Market numbers', [chip('Show the numbers', home.numbers.strip !== false, v => { home.numbers.strip = v; drawMarkets(); }), chip('Chart of the day', home.numbers.chart !== false, v => { home.numbers.chart = v; drawChart(); }), ...NUMBERS.map(([id, name]) => chip(name, numberOn(id), v => { home.numbers[id] = v; drawMarkets(); }))]),
-      h('button', { type: 'button', class: 'plain', text: 'Back to the starting set', onclick: () => { home.cards = {}; home.topics = {}; home.numbers = {}; saveHome(); drawNews(); drawMarkets(); drawChart(); drawCards(); choose(); } }));
+      h('button', { type: 'button', class: 'plain', text: 'Back to the starting set', onclick: () => { home.cards = {}; home.topics = {}; home.numbers = {}; home.bubble = true; saveHome(); H.drawBubble?.(); drawNews(); drawMarkets(); drawChart(); drawCards(); choose(); } }));
     if (!d.open) d.showModal();
   }
   document.querySelectorAll('[data-choose]').forEach(b => b.addEventListener('click', choose));

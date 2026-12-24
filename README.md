@@ -112,6 +112,8 @@ keep working.
   - *Today* (`almanac-today.js`): the news (up to four stories, each with one lens picked out and, when the file has
     `long`, a full story to open), four market numbers from `data/daily/markets.json`, then reading cards. Everyone
     chooses their cards, news topics and numbers. Nothing here asks a question.
+    Between the news and the numbers is Bubble Gauge (`bubble-gauge.js`): five gauges and a verdict on whether AI is in a
+    bubble. [docs/bubble-gauge.md](docs/bubble-gauge.md) has the rules and how to refresh a reading.
   - *Visualise* (`almanac-visualise.js`): the Earth as it is lit now with the wonders to visit
     (`assets/globe-relief.webp`, built by `tools/build-globe-relief.py`), tonight's sky, and deep time as layers of
     rock. All move by touch, mouse and I, J, K, L.
