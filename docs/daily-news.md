@@ -17,9 +17,11 @@ How a story is found:
 
 1. Anything Lull ran in the last three days, and any event already used today, comes off the list first.
 2. The feeds take turns, so one busy feed can't fill the list. Gemini sees up to 10 candidates from the last 24 hours and 6 older ones for each topic.
-3. Gemini names up to four that truly fit, best first, and gives a reason for each one it refuses.
+3. Gemini names up to four that truly fit, best first, and gives a reason for each one it refuses. A story passed over without a reason gets one more look.
 4. The best one is opened and written. If it is a repeat, can't be opened, touches a blocked subject or fails a check, the next one is tried.
 5. If a topic is still empty, Lull looks again, up to twice more, at candidates it has not seen yet, then at fitting stories from any other feed. It stops looking when too few Gemini calls are left for the long reads.
+
+The writer and the fact check are both told the day the news site published the story, because the article often leaves it out. An event the article puts on another day must keep that day. The day is saved with the story as `published`.
 
 No check is relaxed to fill a topic. An empty topic is better than a wrong story. A bushfire is not insurance, and an insurance article must mention insurance. The log gives a plain reason for every candidate left out.
 
@@ -136,5 +138,7 @@ To add a feed, open it, open one article without a login, then add the name, URL
 ## Limits
 
 At most 40 Gemini calls a run for the stories. The job may take 45 minutes. The models are `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. A per-minute limit waits for the delay Google gives, up to 65 seconds, and tries the same model again at most three times. After one broken reply the main model is asked again before the lighter one is used, and the next call goes back to the main model. After a busy main model, the lighter one answers a few calls first. A per-day limit marks that model used up and moves to the next model. The run stops only when every model is used up for the day, then saves what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time. GitHub's timer can be late or miss a morning, so an outside timer can start the same run ([docs/morning-timer.md](morning-timer.md)). Only one run works at a time, and a second one waits and then fills only what is missing.
+
+After each run Lull checks itself and saves `data/daily/news-check.json`: the date, each gap with its reason, the paid calls and pictures used, and every candidate left out and why. A missing story, long read, lens or comic is a gap. No comic on a day of only sad stories is not. The outside timer reads that file at about 7:30 AM, emails Will if there is a gap or no file for today, and asks for one more run.
 
 The picture stage has its own limit of 10 pictures a day. A manual run may tick **pictures only**, which leaves the stories alone. That run is for `grok/daily-pictures` and never saves to `main`. Start the job with `node tools/run-daily-news.mjs`.

@@ -3,8 +3,9 @@
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
+import { FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, checkStory, newNotes, publishedLine, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
 import { MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
+import { findGaps, selfCheck } from '../tools/daily-check.mjs';
 
 const failures = [];
 const check = (ok, label) => { console.log((ok ? 'ok   ' : 'FAIL ') + label); if (!ok) failures.push(label); };
@@ -380,6 +381,85 @@ await withRoot(async root => {
   check(day.comic?.panels?.length === 3 && pictures === 5 && (await read(root, 'pictures.json')).count === 9, 'second run: two drawings and the comic use 5 of the 6 pictures left');
   check((await read(root, 'lens-calls.json')).count === 9 + paid && paid <= 21 && result.status === 'saved', 'second run: ' + paid + ' of the 21 paid lens calls left are used, and ' + (g.calls() - paid) + ' story calls');
   check(checkDay(day, { catalog: PICTURES }).length === 0, 'second run: the finished day passes the day check');
+});
+
+// ---------- What went wrong at 11:21 AM on 24 December ----------
+await withRoot(async root => {
+  // The article never gives its own date. The checker refuses any date it cannot see.
+  const undated = { ...item('tech', 'Cowra'), text: article('Cowra', 'tech').replace(' on Wednesday', '') };
+  const f = basic({ Gadgets: { topics: ['tech'], items: [undated] } });
+  const base = model(itemsOf(f));
+  const g = { ...base, generate: async prompt => {
+    const text = String(prompt), part = text.split('\nTOPIC ').find(x => x.startsWith('tech')) || '';
+    const answer = await base.generate(prompt);
+    if (/^Write the short part/.test(text)) for (const row of answer.stories) if (row.id === 'tech') row.summary = 'The council in Cowra said on 23 December that 12 people will work on new software and data.';
+    if (/^Check each short story/.test(text) && part && !part.includes('PUBLISHED: 23 December 2026')) return { claims: [{ topic: 'tech', problem: 'The source text does not mention the date 23 December.' }] };
+    return answer;
+  } };
+  const { day } = await run(root, world(f), g);
+  check(story(day, 'tech')?.summary.includes('23 December'), 'the fact check is told the day the news site gave, so an honest date is not refused');
+  const base2 = { title: 'Cowra plans new software', summary: 'The council in Cowra said on 23 December that work would start.', why: 'Families in Cowra are still waiting on the workers they were promised.', source: 'Gadgets', link: undated.link, published: '23 December 2026' };
+  const source2 = { source: 'Gadgets', link: undated.link, text: undated.text };
+  const nums = over => checkStory({ ...base2, ...over }, source2).filter(e => /^number/.test(e));
+  check(!nums({}).length && nums({ published: undefined }).length === 1, 'the published day may be written in a story, and only when the feed gave it');
+  check(nums({ summary: base2.summary.replace('23 December', '22 December') }).length === 1 && nums({ why: 'About 23 families in Cowra are waiting.' }).length === 1, 'any other day, or the same number used for something else, is still refused');
+  check(publishedLine({ published: Date.parse('2026-12-23T20:00:00Z') }) === 'PUBLISHED: 24 December 2026' && publishedLine({}) === '', 'the published day is in Sydney time, and left out when the feed gives none');
+});
+await withRoot(async root => {
+  const moved = item('markets', 'Lismore');
+  const f = basic({ Money: { topics: ['markets'], items: [moved] } });
+  const g = model(itemsOf(f), { bend: text => /^Check each short story/.test(text) && text.includes('Lismore plans') ? { claims: [{ topic: 'markets', problem: 'The source puts this event on another day.' }] } : undefined });
+  const { day } = await run(root, world(f), g);
+  check(!story(day, 'markets') && day.stories.length === 3, 'a date the fact check still objects to is refused as before');
+});
+await withRoot(async root => {
+  // The first answer passes over everything without a word, as the lighter model did.
+  const f = basic();
+  let asked = 0;
+  const g = model(itemsOf(f), { bend: text => /^Decide which/.test(text) && ++asked === 1 ? { stories: TOPICS.map(id => ({ id, links: id === 'tech' ? [] : itemsOf(f).filter(x => x.topic === id).map(x => x.link), refused: [] })) } : undefined });
+  const { day, lines } = await run(root, world(f), g);
+  check(story(day, 'tech')?.link === itemsOf(f).find(x => x.topic === 'tech').link && asked === 2, 'stories passed over without a reason get a second look');
+  check(lines.some(l => l.includes('passed over 1 without a reason')), 'the log says so');
+});
+await withRoot(async root => {
+  const f = basic();
+  let asked = 0;
+  const g = model(itemsOf(f), { bend: text => /^Decide which/.test(text) ? (asked++, { stories: TOPICS.map(id => ({ id, links: id === 'tech' ? [] : itemsOf(f).filter(x => x.topic === id).map(x => x.link), refused: [] })) }) : undefined });
+  const notes = newNotes();
+  const { day } = await run(root, world(f), g, { notes });
+  check(!story(day, 'tech') && asked === 2 && notes.turnedDown.some(x => x.topic === 'tech' && /gave no reason/.test(x.why)), 'a story passed over twice stays out, so the run cannot loop');
+});
+
+// ---------- The self-check ----------
+await withRoot(async root => {
+  const notes = newNotes();
+  const f = basic({ Gadgets: { topics: ['tech'], items: [item('tech', 'Cowra', { status: 403 })] } });
+  const g = model(itemsOf(f));
+  await run(root, world(f), g, imageRun({ lensGemini: g, notes, look: async ({ prompt }) => /comic panel/.test(prompt) ? { ...LOOK_OK, ok: false, lettering: true, seenText: 'S.L.' } : LOOK_OK }));
+  const report = await selfCheck({ root, dateISO: DATE, notes, comicOn: true });
+  const saved = await read(root, 'news-check.json');
+  check(!report.ok && saved.dateISO === DATE && saved.stories === 3 && saved.gaps.map(x => x.what).join('|') === 'No tech story|No comic', 'the self-check names what is missing');
+  check(/could not be opened/.test(saved.gaps[0].why) && /lettering/.test(saved.gaps[1].why), 'the self-check says why, in plain words');
+  check(saved.leftOut.some(x => x.topic === 'tech' && /could not be read/.test(x.why)), 'the self-check lists the stories left out and the reasons');
+});
+await withRoot(async root => {
+  const notes = newNotes();
+  const f = basic();
+  const g = model(itemsOf(f));
+  await run(root, world(f), g, imageRun({ lensGemini: g, notes, look: async () => LOOK_OK }));
+  const report = await selfCheck({ root, dateISO: DATE, notes, comicOn: true });
+  check(report.ok && report.gaps.length === 0 && report.stories === 4, 'a full day has no gaps, so no alert');
+  const day = await readDay(root);
+  delete day.stories[0].frameworks.behav;
+  check(findGaps(day, {}, { comicOn: true }).map(x => x.what).join() === 'The Behav lens is missing on the markets story', 'one missing lens is a gap');
+  for (const s of day.stories) s.summary += ' Two people died.';
+  delete day.comic;
+  check(!findGaps(day, {}, { comicOn: true }).some(x => x.what === 'No comic'), 'a day of only sad stories is not told off for having no comic');
+});
+await withRoot(async root => {
+  const report = await selfCheck({ root, dateISO: DATE, notes: newNotes(), stopped: 'The run stopped with an error.', comicOn: true });
+  check(report.gaps.length === 5 && report.gaps.every(x => x.why), 'a run that crashed still reports every gap with a reason');
+  check(findGaps(real.day, {}, { comicOn: true }).map(x => x.what).join('|') === 'No politics story|No tech story|The Behav lens is missing on the insurance story|No comic', 'on 24 December the self-check would have named all four gaps');
 });
 
 if (failures.length) {

@@ -2,7 +2,9 @@
 
 GitHub's own timer can start the Daily news late, or miss a morning. This adds a second timer on your Google account that tells GitHub to start at about 6:17 AM Sydney time. GitHub's timer stays on as a backup.
 
-It takes about ten minutes, on a computer. Do it after the change on this branch is on `main`, because that change stops two starts from running at once.
+It also checks the news at about 7:30 AM. If today's news is missing or has a gap, it emails you what is missing and why, and asks GitHub to try once more. If all is well, it sends nothing.
+
+It takes about ten minutes, on a computer.
 
 ## 1. Make the GitHub key
 
@@ -20,18 +22,19 @@ Never paste the key into a chat, a file or the code. It goes in one place, in th
 3. Open **Project Settings** (the cog on the left). Under **Script Properties**, press **Add script property**.
 4. Type `GITHUB_TOKEN` under **Property**, paste the key under **Value**, and press **Save script properties**.
 5. Go back to the **Editor**, choose **setUp** beside **Run**, and press **Run**.
-6. Google asks for permission to reach an outside service and to run when you are away. It may warn that the app isn't verified, because the script is your own. Read it, and allow it if you are happy with it.
+6. Google asks for permission to reach an outside service, to run when you are away, and to send email as you. It only ever emails you. It may warn that the app isn't verified, because the script is your own. Read it, and allow it if you are happy with it.
 7. The log should say **All set**. If it shows an error, the error says what to fix.
 
-`setUp` tests the key without starting the news, so it costs nothing. You can run it again at any time, and it never makes a second timer.
+`setUp` tests the key without starting the news or sending an email, so it costs nothing. It sets two timers: one starts the news, one checks it. You can run it again at any time, and it never makes extra ones.
 
 ## Good to know
 
-- **The time:** Google starts it within about 15 minutes of 6:17, and follows daylight saving.
+- **The time:** Google starts it within about 15 minutes of 6:17, checks it within about 15 minutes of 7:30, and follows daylight saving.
 - **The key:** it can only start and manage the workflows in Lull. It can't change Lull's files itself. It lasts a year, so make a new one before then and replace the value in Script Properties.
 - **Sharing:** don't share the Apps Script project, because anyone who can edit it can read the key.
 - **If it fails:** Apps Script's **Executions** page shows why.
-- **To stop it:** open **Triggers** (the clock on the left) and delete the timer. You can also [delete the key](https://github.com/settings/personal-access-tokens).
+- **The email:** it goes to the Google account that owns the script, and only on a morning with something missing. The extra try uses the same daily limits, so it can't run up more pictures or paid calls. If the news was only running late, the email may come and the news arrive soon after.
+- **To stop it:** open **Triggers** (the clock on the left) and delete both timers. You can also [delete the key](https://github.com/settings/personal-access-tokens).
 
 ## Two starts on one morning
 

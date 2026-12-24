@@ -1637,7 +1637,7 @@ async function pictureCommandRoot() {
   await mkdir(join(root, 'tools'), { recursive: true });
   await mkdir(join(root, 'data/daily/art'), { recursive: true });
   await mkdir(join(root, 'data/daily/comic-reference'), { recursive: true });
-  for (const file of ['daily-news.mjs', 'daily-pictures.mjs', 'daily-numbers.mjs', 'run-daily-news.mjs']) {
+  for (const file of ['daily-news.mjs', 'daily-pictures.mjs', 'daily-numbers.mjs', 'daily-check.mjs', 'run-daily-news.mjs']) {
     await copyFile(join(repo, 'tools', file), join(root, 'tools', file));
   }
   await copyFile(join(repo, 'data/daily/art/index.json'), join(root, 'data/daily/art/index.json'));
@@ -1749,17 +1749,21 @@ function commandEnv(extra = {}) {
   check(!/push[^\n]*(--force|-f )/.test(flow), 'the daily save never force-pushes');
 
   const code = await readFile(new URL('../tools/morning-timer/Code.gs', import.meta.url), 'utf8');
-  const timer = ({ token = 'made-up-key', status = 204, existing = [] } = {}) => {
+  const timer = ({ token = 'made-up-key', status = 204, existing = [], report = null, reportStatus = 200 } = {}) => {
     const calls = [];
     const made = [];
     const removed = [];
+    const mails = [];
     const builder = {};
     for (const name of ['timeBased', 'atHour', 'nearMinute', 'everyDays', 'inTimezone']) builder[name] = value => { made.at(-1)[name] = value ?? true; return builder; };
     builder.create = () => { made.at(-1).created = true; };
     const context = {
       console: quiet,
       PropertiesService: { getScriptProperties: () => ({ getProperty: key => (key === 'GITHUB_TOKEN' ? token : null) }) },
-      UrlFetchApp: { fetch: (url, options) => { calls.push({ url, options }); return { getResponseCode: () => status }; } },
+      UrlFetchApp: { fetch: (url, options) => { calls.push({ url, options }); return url.startsWith('https://woeman.github.io/') ? { getResponseCode: () => reportStatus, getContentText: () => (typeof report === 'string' ? report : JSON.stringify(report)) } : { getResponseCode: () => status }; } },
+      Utilities: { formatDate: () => '2026-12-25' },
+      Session: { getEffectiveUser: () => ({ getEmail: () => 'owner@example.test' }) },
+      MailApp: { sendEmail: (to, subject, body) => mails.push({ to, subject, body }) },
       ScriptApp: {
         getProjectTriggers: () => existing.map(name => ({ getHandlerFunction: () => name })),
         deleteTrigger: trigger => removed.push(trigger.getHandlerFunction()),
@@ -1768,13 +1772,14 @@ function commandEnv(extra = {}) {
     };
     vm.runInNewContext(code, context);
     const attempt = fn => { try { context[fn](); return ''; } catch (e) { return String(e.message); } };
-    return { calls, made, removed, attempt };
+    return { calls, made, removed, mails, attempt };
   };
   const base = 'https://api.github.com/repos/woeman/lull/actions/workflows/daily-news.yml';
 
   const set = timer({ existing: ['startMorningNews', 'somethingElse'] });
   check(set.attempt('setUp') === '' && set.calls.length === 1 && set.calls[0].options.method === 'put' && set.calls[0].url === base + '/enable', 'setting up the timer tests the key without starting the news');
-  check(set.made.length === 1 && set.made[0].name === 'startMorningNews' && set.made[0].atHour === 6 && set.made[0].nearMinute === 17 && set.made[0].everyDays === 1 && set.made[0].inTimezone === 'Australia/Sydney' && set.made[0].created, 'the timer runs daily near 6:17 AM Sydney time');
+  check(set.made.length === 2 && set.made[0].name === 'startMorningNews' && set.made[0].atHour === 6 && set.made[0].nearMinute === 17 && set.made[0].everyDays === 1 && set.made[0].inTimezone === 'Australia/Sydney' && set.made[0].created, 'the timer runs daily near 6:17 AM Sydney time');
+  check(set.made[1].name === 'checkMorningNews' && set.made[1].atHour === 7 && set.made[1].nearMinute === 30 && set.made[1].inTimezone === 'Australia/Sydney' && set.mails.length === 0, 'the check runs daily near 7:30 AM, and setting up sends no email');
   check(set.removed.join() === 'startMorningNews', 'setting up twice replaces the old timer and touches no other');
 
   const start = timer();
@@ -1784,6 +1789,17 @@ function commandEnv(extra = {}) {
   const refused = timer({ status: 401 });
   const why = refused.attempt('setUp');
   check(why.includes('401') && !why.includes('made-up-key') && refused.made.length === 0, 'a refused key is explained, never printed, and sets no timer');
+  const fine = timer({ report: { dateISO: '2026-12-25', gaps: [] } });
+  check(fine.attempt('checkMorningNews') === '' && fine.mails.length === 0 && fine.calls.length === 1, 'a morning with no gaps sends no email and starts no second run');
+  const gappy = timer({ report: { dateISO: '2026-12-25', gaps: [{ what: 'No tech story', why: '6 stories were looked at: 6 had run already.' }] } });
+  check(gappy.attempt('checkMorningNews') === '' && gappy.mails.length === 1 && gappy.mails[0].to === 'owner@example.test' && gappy.mails[0].body.includes('No tech story. 6 stories were looked at') && !gappy.mails[0].body.includes('made-up-key'), 'a gap sends the owner one email that says what is missing and why');
+  check(gappy.calls.filter(c => c.url.endsWith('/dispatches')).length === 1, 'a gap asks GitHub for one more try');
+  for (const [label, over] of [['old', { report: { dateISO: '2026-12-24', gaps: [] } }], ['missing', { reportStatus: 404 }], ['broken', { report: '<html>' }]]) {
+    const late = timer(over);
+    check(late.attempt('checkMorningNews') === '' && late.mails.length === 1 && late.mails[0].body.includes('isn\'t in Lull yet'), 'a run that never saved is reported too (' + label + ' check file)');
+  }
+  const stuck = timer({ status: 401, reportStatus: 404 });
+  check(stuck.attempt('checkMorningNews') === '' && stuck.mails.length === 1 && stuck.mails[0].body.includes('could not be asked to try again'), 'the email still goes out when the key has expired');
   check(timer({ token: '' }).attempt('setUp').includes('GITHUB_TOKEN is missing'), 'a missing key is explained');
   check(!/github_pat_|ghp_/.test(code), 'no key is written in the timer code');
 }
