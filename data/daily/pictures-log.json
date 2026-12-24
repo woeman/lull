@@ -27,9 +27,11 @@
     },
     {
       "id": "tech",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     }
   ],
   "panels": [],

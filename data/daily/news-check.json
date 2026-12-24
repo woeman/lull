@@ -1,6 +1,6 @@
 {
   "dateISO": "2026-12-24",
-  "checkedAt": "2026-12-24T00:52:09.649Z",
+  "checkedAt": "2026-12-24T01:31:24.706Z",
   "ok": true,
   "stories": 4,
   "gaps": [],
@@ -8,90 +8,5 @@
     "paidLensCalls": 22,
     "pictures": 10
   },
-  "leftOut": [
-    {
-      "topic": "tech",
-      "title": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
-      "source": "Guardian technology",
-      "why": "Lull already ran it on Wednesday 23 December."
-    },
-    {
-      "topic": "tech",
-      "title": "Why new US chip controls will be all but impossible to enforce",
-      "source": "BBC business",
-      "why": "Gemini: Analysis piece rather than a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
-      "source": "Guardian technology",
-      "why": "Gemini: Focuses on geopolitical trade policy rather than technology."
-    },
-    {
-      "topic": "tech",
-      "title": "Anthropic's internal AI agents could cheat safety controls, report says",
-      "source": "BBC World",
-      "why": "Gemini: Already ran in Lull."
-    },
-    {
-      "topic": "tech",
-      "title": "‘Felt like a benevolent sun’: the best Sad therapy lamps in the UK to beat the winter blues – tested",
-      "source": "Guardian technology",
-      "why": "Gemini: Product review guide rather than a tech news event."
-    },
-    {
-      "topic": "tech",
-      "title": "‘He certainly doesn’t fit the tech bro description’: who is the real Sam Altman?",
-      "source": "Guardian technology",
-      "why": "Gemini: Film profile piece rather than a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Christmas turkeys: the 11 worst films released in 2026",
-      "source": "Guardian technology",
-      "why": "Gemini: Film review list, not a tech story."
-    },
-    {
-      "topic": "tech",
-      "title": "Hidden gems and unexpected favourites: ​the best games of 2026 according to you",
-      "source": "Guardian technology",
-      "why": "Gemini: Reader game recommendations rather than a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Welcome to the ‘Vulnpocalypse’, where everything online – which is everything – can be maliciously remote-controlled | Anna Spargo-Ryan",
-      "source": "Guardian Australia",
-      "why": "Gemini: Opinion piece rather than a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "The UK and New Zealand are telling people to stockpile essentials. Why isn’t Australia doing the same?",
-      "source": "Guardian Australian politics",
-      "why": "Gemini: Opinion commentary rather than a new tech event."
-    },
-    {
-      "topic": "tech",
-      "title": "‘Otherwise you’ll get replaced’: how AI is forcing entry-level workers to ‘seniorize’",
-      "source": "Guardian technology",
-      "why": "Gemini: Feature article on workplace trends rather than a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Why TV prices are beating inflation",
-      "source": "BBC business",
-      "why": "Gemini: Consumer economics analysis rather than a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Major Xbox outage resolved after gamers were unable to log in and play games",
-      "source": "BBC technology",
-      "why": "Gemini: Older story left out because last 24 hours candidates fit."
-    },
-    {
-      "topic": "tech",
-      "title": "Australia’s summer of cyber-attacks: why there may be no end in sight for the hackpocalypse | Josh Taylor",
-      "source": "Guardian Australia",
-      "why": "Gemini: Analysis piece rather than a new event."
-    }
-  ]
+  "leftOut": []
 }
