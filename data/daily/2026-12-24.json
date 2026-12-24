@@ -10,7 +10,6 @@
   "topic": "insurance",
   "complete": false,
   "missing": [
-    "politics",
     "tech"
   ],
   "stories": [
@@ -22,9 +21,9 @@
       "why": "Motorists across Australia face tough choices as soaring prices from dominant firms like IAG and Suncorp push full vehicle cover out of reach.",
       "spotlight": {
         "lens": "behav",
-        "position": "Anchoring",
-        "text": "Long-term customer loyalty creates a mental anchor that blinds drivers to vastly cheaper market rates.",
-        "fits": "Explains why loyal customers accept unfair price hikes."
+        "position": "Loss aversion",
+        "text": "Motorists pay exorbitant premiums on low-value cars because the psychological sting of forfeiting replacement protection completely dwarfs the steady financial penalty of overpaying year after year.",
+        "fits": "Explains why loyal drivers keep paying steep premiums on aging cars."
       },
       "frameworks": {
         "spectrum": {
@@ -161,20 +160,20 @@
           }
         },
         "behav": {
-          "summary": "This story doesn't say much through this lens.",
-          "misses": "This story doesn't say much through this lens.",
+          "summary": "Motorists overpay because mental shortcuts, unexamined habits, and deep fear of loss prevent them from actively shopping around. Human biases allow insurers to exploit loyal policyholders through steep renewal hikes that outpace standard living costs.",
+          "misses": "This perspective overlooks how rising vehicle repair expenses, expensive replacement parts, and severe market concentration structurally drive up prices regardless of buyer psychology.",
           "positions": {
             "Anchoring": [
-              "This story doesn't say much through this lens."
+              "Initial figures trap our thinking before rational calculation even begins. In economics, anchoring happens when someone relies too heavily on the first number presented to them, treating it as a sensible baseline. When an insurer sends a renewal notice showing a jump, such as Bobby Tasevski’s quote leaping from $2,700 to $3,300, that higher number immediately frames what seems standard. Drivers measure value against last year’s billing rather than shopping around. Consequently, arbitrary starting quotes quietly dictate what people accept as normal expense across Australia."
             ],
             "Loss aversion": [
-              "This story doesn't say much through this lens."
+              "Fear of surrender governs choices far more intensely than the prospect of equivalent gains. Loss aversion describes the psychological tendency where the pain of forfeiting something feels roughly twice as sharp as the pleasure of winning it. Consider Robert Whitworth-Guy’s mother paying a comprehensive premium equal to one third of her car's value, simply to avoid being stranded if her $2,200 vehicle is wrecked. She is not anchored to numbers; she is terrified of an unhedged catastrophe. Motorists overpay precisely to ward off devastating future losses."
             ],
             "Herding": [
-              "This story doesn't say much through this lens."
+              "Crowd behaviour replaces independent investigation when consumers navigate confusing environments. Herding occurs when people copy the decisions of a larger group because following the pack feels safer than checking details alone. Four corporate giants control about 75% of Australia's general insurance, drawing millions into the same unexamined renewal habits for decades. Motorists do not study the 40% premium increase between 2019 and 2024 because everyone around them appears to accept identical price hikes. Shared complacency protects the dominant insurers, ensuring regular price walks pass without mass customer revolt."
             ],
             "Availability": [
-              "This story doesn't say much through this lens."
+              "Memorable incidents distort how motorists calculate real danger. Under the availability bias, people estimate the likelihood of events by how easily dramatic examples come to mind rather than looking at underlying statistical frequencies. When a Sydney teacher loses cover after an unexpected hailstorm, or sees his green slip rise by $200 annually over a parking zone fine, these vivid penalties magnify dread. Instead of treating freak storms as rare occurrences, drivers perceive disaster as imminent. Consequently, motorists pay exorbitant premiums purely to soothe anxieties inflated by memorable, isolated mishaps."
             ]
           }
         }
@@ -419,6 +418,205 @@
         ],
         "words": 352
       }
+    },
+    {
+      "id": "politics",
+      "topic": "politics",
+      "title": "Dejan Šoškić chosen as Serbia's prime minister-designate",
+      "summary": "Serbia's student movement selected economist Dejan Šoškić as prime minister-designate 23 December after weeks of wrangling.",
+      "why": "Australians may note how political instability and factory disasters impact international stability and global security supply chains.",
+      "spotlight": {
+        "lens": "geopol",
+        "position": "Interests",
+        "text": "Munitions manufacturing directly entangles Serbia in the war in Ukraine, where foreign powers compete over weapon deliveries while domestic leaders struggle to maintain internal stability.",
+        "fits": "War supply pressures and foreign intelligence rivalries drive the story."
+      },
+      "frameworks": {
+        "spectrum": {
+          "summary": "Political perspectives diverge over whether the Student List transition should prioritise deep institutional cleansing or cautious compromise amid security and legal crises.",
+          "misses": "The spectrum cannot account for the technical mechanics of monetary stabilization that an experienced central banker brings to day-to-day administrative management.",
+          "positions": {
+            "Far left": [
+              "Real power remains anchored in state assets and industrial machinery rather than parliamentary speeches. The deadly explosion at the Prva Iskra munitions plant in Baric, which killed 20 workers and injured 1,800, exposes how dangerous production facilities operate without democratic control by the labour force. Installing Dejan Soskic as prime minister-designate will alter cabinet personnel, yet genuine liberation requires placing vital industries directly into community hands rather than leaving strategic military factories exposed to geopolitical exploitation and elite industrial mismanagement."
+            ],
+            "Centre-left": [
+              "Vulnerable citizens are bearing the heaviest costs of the recent disasters and political delays. Thousands displaced by the Baric blast and families grieving the 16 deaths from the 2024 Novi Sad railway canopy collapse need immediate, funded state support. Outgoing interior minister Ivica Dacic managed disaster responses while politicians wrangled for eight weeks over cabinet posts. Public policy must reallocate state resources toward social protection, housing restitution, and transparent safety enforcement rather than allowing protracted coalition negotiations to stall urgent welfare relief."
+            ],
+            "Centre": [
+              "Pragmatic governance demands balancing popular demands for justice against the practical necessity of administrative stability. Selecting Dejan Soskic, a former central bank governor with executive experience, offers a steady compromise between 140 inexperienced Student List parliamentarians and the apparatus of state bureaucracy. With the 15 February deadline approaching to form a government, ministers must pursue credible investigations into the 13 people accused over Novi Sad while maintaining civil continuity, avoiding both complete institutional paralysis and disruptive political purges."
+            ],
+            "Centre-right": [
+              "Private enterprise and investor confidence hinge upon predictability, property rights, and institutional integrity rather than prolonged street upheaval. The arrest of Belgrade mayor Aleksandar Sapic over undeclared assets illustrates how systemic abuse undermines economic incentives when public office is exploited for personal gain. However, economic growth requires clear legal frameworks that protect commercial investment. Appointing an established economist provides the business community with steady regulatory expectations, helping restore operational certainty after months of costly administrative drift and legislative paralysis."
+            ],
+            "Far right": [
+              "National sovereignty is imperilled whenever domestic instability allows external powers to meddle in internal security. Allegations regarding 16 tonnes of pentrite explosives bound for a Czech buyer, alongside claims of foreign sabotage at Baric, show how international conflicts threaten domestic safety. Former ruler Alexander Vucic previously froze exports after foreign complaints, highlighting the danger of foreign entanglement. The state must defend its borders, purge foreign influence from intelligence services, and reject external interference from both eastern and western blocs to secure territorial independence."
+            ]
+          }
+        },
+        "prism": {
+          "summary": "Economic traditions evaluate Soskic's appointment through contrasting frameworks of institutional trust, industrial incentives, public spending needs, and political capture.",
+          "misses": "Economic models struggle to evaluate the sheer emotional grief and social rage that mobilised students following the Novi Sad canopy collapse.",
+          "positions": {
+            "Smith": [
+              "Specialised administrative capability and free commercial exchange remain vital for restoring public welfare after prolonged social disruption. Dejan Soskic possesses distinct technical expertise as a former governor of the National Bank of Serbia, contrasting sharply with the 140 inexperienced student legislators. Division of labour, where complex state management is delegated to qualified specialists rather than political activists, allows government to run efficiently. When experienced administrators oversee public offices, predictable governance fosters the competitive markets required to rebuild depleted industrial infrastructure safely."
+            ],
+            "Marx": [
+              "Capital accumulation and the control of productive apparatus drive political conflicts regardless of student victories. The Prva Iskra plant produced TNT and military assets for lucrative international trade, including contracts supplying European arms firms, while working people suffered 20 fatalities and 1,800 injuries in the resulting factory explosion. Wealthy figures like telecoms tycoon Boguljub Karic continue seeking executive power. True social transformation is impossible without transferring ownership of industrial assets away from elite oligarchs and ruling-class managers into the hands of the working majority."
+            ],
+            "Keynes": [
+              "Pervasive uncertainty paralyzes aggregate demand, the total level of spending across the economy, as households and firms postpone major commitments. Weeks of wrangling after ousting Alexander Vucic created an administrative vacuum that depressed consumer and business confidence. The devastating Baric blast displaced thousands, worsening regional economic output. Rapid formation of a competent cabinet under an established economist enables the state to initiate reconstruction spending, rebuild damaged municipal infrastructure, and inject fiscal stability to revive domestic private spending during this severe crisis."
+            ],
+            "Hayek": [
+              "Centralised political decrees consistently fail because no state ministry can gather the dispersed, local information that prices naturally convey in functioning markets. Government attempts to manage munitions production and arbitrarily freeze export contracts disrupted normal price signals across Serbia's industrial sector. Meanwhile, the legal vacuum following elections obscured accurate assessments of economic risk. Restoring decentralised price coordination, backed by honest judicial enforcement rather than state planning, ensures resources flow efficiently to community needs without top-down intervention causing further shortages or bureaucratic failures."
+            ],
+            "Friedman": [
+              "Predictable institutional rules and disciplined monetary policy, which manages the total money supply to ensure price stability, form the cornerstone of economic recovery. Dejan Soskic brings valuable institutional memory from his tenure leading the central bank, where steady management anchors public expectations. When political transitions linger for eight weeks without executive leadership, uncertainty risks destabilising the national currency. A technocratic prime minister must prioritise price stability and fiscal discipline, ensuring government expenditures do not ignite inflation while political factions struggle over assembly seats."
+            ],
+            "North": [
+              "Economic performance depends entirely upon durable formal rules, such as written constitutions, and informal conventions that constrain opportunism. Outspoken judge Miodrag Majic notes that public anger over the Novi Sad disaster, where 13 people face charges after two years without trial, reflects institutional rot. Furthermore, proposing extensive lustration to purge compromised judges risks undermining legal continuity if executed as political revenge. Establishing transparent, rule-of-law constraints remains the singular prerequisite for reducing transaction costs and achieving sustainable economic development across Serbia."
+            ],
+            "Buchanan": [
+              "Public officials and political factions inevitably act in their own rational self-interest rather than some romantic vision of public welfare. The eight-week dispute between 140 Student List parliamentarians and grassroots activists demonstrates classic rent-seeking, where groups fight over state authority and patronage rather than public benefit. Aleksandar Sapic's detention over undeclared assets shows how officeholders exploit regulatory power for private gain. Without strict constitutional limits on political discretion, incoming authorities will simply replace the previous regime's selective privileges with their own favoured beneficiaries."
+            ]
+          },
+          "focus": "North",
+          "takeaway": "Australians may note how political instability and factory disasters impact international stability and global security supply chains."
+        },
+        "ethos": {
+          "summary": "Ethical frameworks balance the duty of constitutional justice against the practical consequences of political vacuums and the virtue of administrative restraint.",
+          "misses": "Ethical analysis overlooks the international power dynamics and strategic intelligence calculations that dictate regional weapons trade and industrial sabotage.",
+          "positions": {
+            "Duties": [
+              "Public officials bear an absolute moral obligation to uphold justice and accountability, irrespective of the political or administrative inconvenience it causes. Leaving the Novi Sad disaster without a trial date after two years of criminal investigations represents a severe violation of duty toward the 16 deceased citizens. Similarly, authorities are morally bound to uncover the complete truth regarding the 20 fatalities at Baric. Legal duties cannot be diluted or postponed to appease political factions, protect former party elites, or smooth coalition negotiations."
+            ],
+            "Consequences": [
+              "Governance must be evaluated by its tangible outcomes, particularly the aggregate balance of safety and wellbeing for ordinary people. Prolonged political paralysis over eight weeks generated severe public impatience while 1,800 injured residents and thousands displaced from Baric waited for relief. Rapidly installing an experienced prime minister minimises economic harm and accelerates state support for displaced communities. Avoiding reckless purges reduces the threat of retaliatory social upheaval, securing the greatest practical stability and protection for a fragile population confronting winter."
+            ],
+            "Virtues": [
+              "Statesmanship requires temperance, prudence, and practical wisdom when exercising executive power during intense national crises. Judge Miodrag Majic rightly warns that legitimate accountability must not degenerate into political vengeance or revolutionary terror, which corrupts the character of the justice system. Selecting a measured academic and central banker demonstrates sober judgement over ideological passion. True civic excellence demands that leaders balance righteous popular anger with personal restraint, ensuring institutions operate with fairness, integrity, and careful deliberation rather than vindictive haste."
+            ]
+          },
+          "weights": {
+            "Duties": 0.35,
+            "Consequences": 0.4,
+            "Virtues": 0.25
+          }
+        },
+        "signal": {
+          "summary": "Market signals trace the transmission of political authority from parliamentary votes through state contracts down to vulnerable household and industrial balance sheets.",
+          "misses": "Market signaling cannot measure the quiet backroom negotiations between student factions that delayed the prime ministerial nomination for eight weeks.",
+          "positions": {
+            "Event": [
+              "Information entered the public domain on 23 December when the student movement selected Dejan Soskic as prime minister-designate after eight weeks of deadlock. This announcement occurred days ahead of a presidential election featuring chemist Radomir Saicic, former minister Ivica Dacic, and businessman Boguljub Karic. Public attention shifted rapidly toward state formation after weeks of paralysis following the 12 December Baric munitions blast that killed 20 people, establishing a definite timetable for assembly approval by 15 February."
+            ],
+            "Transmission": [
+              "Policy continuity and political risk will travel directly through state procurement agreements, judicial enforcement, and sovereign credit assessments. Soskic's nomination signals institutional competence to foreign lenders, directly affecting borrowing costs for municipal repairs. Meanwhile, judicial investigations into detained mayor Aleksandar Sapic and regulatory reviews of arms export contracts transmit expectations regarding anti-corruption enforcement. Whether parliament supports far-reaching administrative lustration will determine how contracts, judicial disputes, and state-owned corporate assets are legally administered across the wider Serbian economy."
+            ],
+            "Exposure": [
+              "Financial strain falls squarely upon municipal accounts, industrial operating budgets, and ordinary domestic households. Families displaced by the Baric munitions explosion and regional businesses face substantial property losses and medical costs while awaiting promised compensation. Concurrently, the operational balance sheet of Prva Iskra faces devastating physical destruction and disrupted export revenues. If prolonged political instability weakens public administration, delayed municipal funding and uncompensated losses will severely deplete household savings and strain municipal finances across Belgrade and surrounding communities."
+            ]
+          }
+        },
+        "macro": {
+          "summary": "Economic performance depends on steady state capacity, industrial output, and public confidence in administration. Disruption to munitions manufacturing and government delays threaten overall output and fiscal balance.",
+          "misses": "A purely macroeconomic perspective misses the deep institutional thirst for democratic accountability and justice among the student movement.",
+          "positions": {
+            "Demand": [
+              "Consumer confidence stumbles whenever political vacuums drag on. John Maynard Keynes argued that animal spirits, the spontaneous urge to take action and spend rather than stay idle, drive overall economic demand. In Serbia, two months of post-election wrangling followed by the Barič disaster that injured roughly 1,800 people have shaken ordinary households. When thousands are forced from their homes and public impatience grows, people save their money out of fear instead of spending it, shrinking total demand across the domestic economy."
+            ],
+            "Supply": [
+              "Production depends on working physical capital and safe industrial infrastructure. Classical supply-side theory stresses that an economy's potential output shrinks whenever key productive assets are destroyed or hobbled. The deadly blast at the Prva Iskra factory eliminated crucial facilities in one of the few European plants still making TNT. Losing that factory, along with a planned shipment of 16 tonnes of pentrite explosives, damages Serbia's specialised manufacturing capacity and interrupts lucrative export revenue while driving up operating costs for surrounding industries."
+            ],
+            "Policy response": [
+              "Government intervention must act quickly to stabilise shattered public trust and manage state obligations. Milton Friedman highlighted how policy transmission suffers from long implementation lags, meaning delays between recognising a crisis and enacting relief can worsen the downturn. Prime minister-designate Dejan Šoškić has until 15 February to establish a cabinet, yet every week lost under an interim administration postpones essential compensation for the Barič victims and defers a coherent fiscal response, leaving the broader economy without clear leadership during an emergency."
+            ]
+          }
+        },
+        "geopol": {
+          "summary": "Serbia sits directly between Western strategic interests in arming Ukraine and Moscow's pressure to maintain regional leverage. The explosive incident at Barič exposes how vulnerable domestic state control is to external rivalry.",
+          "misses": "Geopolitics overlooks the domestic administrative friction between inexperienced student activists and veteran state bureaucrats.",
+          "positions": {
+            "Actors": [
+              "Sovereign power belongs to whoever maintains physical authority over borders, arms, and state intelligence apparatuses. Realist theory, tracing back to Thomas Hobbes, reminds us that security requires undisputed domestic command over coercive force. The student movement controls 140 parliamentary seats and has nominated Dejan Šoškić, but military analysts urge purging up to 75% of domestic and military intelligence staff to strip away foreign influence. Until the new administration actually controls these security agencies, foreign operatives and entrenched officials will dictate events on Serbian soil."
+            ],
+            "Interests": [
+              "States inevitably pursue self-preservation and foreign influence above all else. Hans Morgenthau explained that nations define national interest in terms of power, seeking allies to bolster their strategic stance. While Moscow seeks to block arms supplies to Ukraine, Western partners want Serbian munitions flowing through firms like the Czech arms company STV. The Barič explosion halted 16 tonnes of pentrite explosives intended for that European pipeline, showing how external powers will aggressively protect their strategic objectives regardless of Serbia's local electoral outcome."
+            ],
+            "Constraints": [
+              "Diplomatic ties and international pressure tightly restrict what any incoming leader can choose to do. Interdependence theorists like Robert Keohane show how foreign entanglements prevent small states from acting entirely as they please. Although Alexander Vučić froze arms exports after Russian complaints, the Student List must now run a transparent inquiry into the Barič blast without alienating Russia or the European Union. Balancing Russian visits against Western partnerships restricts prime minister-designate Šoškić from charting an unconstrained foreign policy path."
+            ]
+          }
+        },
+        "game": {
+          "summary": "Strategic interactions between student reformers and entrenched state elites will decide Serbia's political future. Both factions face trade-offs between systemic purges and power-sharing stability.",
+          "misses": "Game theory fails to explain the sudden emotional waves of public anger that initially drove people onto the streets.",
+          "positions": {
+            "Both cooperate": [
+              "Shared compromise allows rival political factions to protect basic state stability during national crises. In game theory, the folk theorem demonstrates that repeated interactions encourage mutual cooperation because both sides fear long-term retaliation. If the 140 Student List parliamentarians and the remaining state officials unite to form a functioning cabinet by 15 February, they can stabilise public nerves after the Barič blast. Jointly organising a credible inquiry restores voter trust and prevents systemic governance collapse, leaving both groups far safer than persistent civil deadlock."
+            ],
+            "A acts alone": [
+              "Unilateral assertiveness allows an incoming political group to neutralise rivals before opposition gathers strength. First-mover advantage shows that striking boldly can fundamentally reset the rules of engagement. By arresting Belgrade mayor Aleksandar Šapić and pursuing lustration across the judiciary, the student movement seeks to dismantle the old power apparatus immediately. Stripping away Alexander Vučić's network before the presidential vote prevents old elites from regrouping, consolidating the newcomers' authority over state resources before their parliamentary rivals can organise a proper political defence."
+            ],
+            "B acts alone": [
+              "Entrenched elites gain leverage when they let inexperienced reformers take blame for mounting public disorder. The minimax strategy suggests minimising your own maximum loss by letting opponents exhaust themselves. Outgoing interior minister Ivica Dačić raised his own public visibility by leading the Barič emergency response while the student movement wrangled for eight weeks. By highlighting the students' administrative paralysis and boycotting elections over alleged persecution, the old guard positions itself as the only competent manager capable of handling disasters."
+            ],
+            "Both defect": [
+              "Mutual hostility creates zero-sum warfare that threatens to ruin both political camps. Thomas Schelling analysed escalation dynamics where retaliatory strikes cause mutual harm that neither party originally desired. If student reformers conduct sweeping dismissals across intelligence agencies while Alexander Vučić's party denounces the government as revolutionary terror, the political vacuum will widen dangerously. Paralyzing the state amid suspected sabotage and public impatience destroys economic stability, leaving neither the student movement nor the old establishment capable of governing Serbia."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "Voters and politicians process political turmoil through emotional shortcuts, past traumas, and social pressure. Public reactions to the Barič blast and cabinet delays reflect deep psychological biases.",
+          "misses": "Behavioural economics misses how formal legal rules and constitutional deadlines structure ministerial appointments.",
+          "positions": {
+            "Anchoring": [
+              "Initial reference figures distort how people evaluate subsequent timeframes and progress. Amos Tversky and Daniel Kahneman showed that people cling to an initial number when making estimates, even when circumstances change. Observers are judging prime minister-designate Dejan Šoškić against the eight weeks of wrangling since Alexander Vučić fell. Because that initial two-month delay anchors public expectations of incompetence, people overlook that he legally has until 15 February to present a cabinet, viewing necessary democratic negotiations through the lens of political paralysis."
+            ],
+            "Loss aversion": [
+              "Voters feel the sting of newly inflicted damage much more acutely than abstract prospective gains. Prospect theory demonstrates that people experience losses roughly twice as intensely as equivalent gains. The deadly explosion at Barič, which killed 20 people and injured 1,800, feels far more threatening than any institutional reform feels promising. Because citizens fear losing their personal safety and community stability right now, their anger over the disaster rapidly overshadows their prior enthusiasm for ousting the former government in recent elections."
+            ],
+            "Herding": [
+              "Social imitation frequently leads crowds to copy collective behaviour instead of assessing facts independently. Information cascades happen when individuals ignore their private knowledge to mirror the herd. Serbia's student uprising erupted after 16 people died in the Novi Sad railway canopy collapse, triggering mass street protests that ultimately toppled Vučić. Once joining the crowd became the dominant social signal, citizens rallied behind the Student List, swept along by shared public outrage rather than detailed scrutiny of how inexperienced student MPs would actually govern."
+            ],
+            "Availability": [
+              "Memories of recent disasters make similar threats feel far more probable than they are. The availability heuristic explains that people judge likelihood by how easily vivid instances come to mind. Following the Novi Sad canopy collapse, any fatal industrial incident instantly looks like deliberate state neglect or corruption. When 20 workers died at Barič, the public immediately suspected systemic malice or foreign sabotage, because two years of unresolved railway investigations made institutional failure the most readily imagined explanation for tragic accidents."
+            ]
+          }
+        }
+      },
+      "art": {
+        "file": "data/daily/art/2026-12-24-politics.webp",
+        "alt": "An engraving-style drawing of a large crowd marching towards a grand classical building, carrying a man on their shoulders who holds a blank banner.",
+        "width": 900,
+        "height": 507
+      },
+      "source": "BBC World",
+      "link": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
+      "lead": false,
+      "rank": 3,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "Tragedy at the munitions plant",
+            "text": "On 12 December, a catastrophic explosion shattered the Prva Iskra explosives plant in Barič, situated south-west of Belgrade. The installation was among the few remaining facilities across Europe still producing TNT. The tragedy claimed twenty lives, injured roughly 1,800 individuals, and displaced thousands of citizens from their homes. Serbian authorities have refrained from dismissing sabotage, whilst the Kremlin firmly rejected American media suggestions that Russian military intelligence orchestrated the catastrophe. According to former army chief of staff Zdravko Ponoš, sixteen tonnes of pentrite explosives were due to be transported from the site two days later to a Czech firm supplying Ukraine."
+          },
+          {
+            "heading": "A political movement's ascendancy",
+            "text": "The disaster struck amidst a protracted power transition following parliamentary elections that ousted Aleksandar Vučić and his Serbian Progressive Party after fourteen years. The victorious student-led coalition, holding 140 parliamentary seats, selected 59-year-old economist Dejan Šoškić as prime minister-designate. Having previously served as governor of the National Bank of Serbia, Šoškić is one of the rare figures within the movement possessing leadership experience at a major state organisation. The political force originally emerged from public outrage surrounding the November 2024 collapse of a railway station canopy in Novi Sad, an incident that killed sixteen people and resulted in criminal charges against thirteen suspects who have not yet faced trial."
+          },
+          {
+            "heading": "Scrutiny and impending ballots",
+            "text": "Šoškić faces a deadline of 15 February to establish a viable administration amidst growing public impatience over political delays. Meanwhile, legal pressure on the previous establishment has mounted, evidenced by the detention of Belgrade mayor Aleksandar Šapić regarding undeclared assets. Serbia is also holding a presidential ballot, where chemistry professor Radomir Saičić from the student movement competes against outgoing interior minister Ivica Dačić and wealthy businessman Boguljub Karić. As judicial reform is debated, Belgrade Court of Appeal judge Miodrag Majić urged caution to prevent figures facing accountability from being portrayed as victims of political retribution."
+          }
+        ],
+        "sources": [
+          {
+            "name": "BBC World",
+            "link": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss"
+          }
+        ],
+        "words": 318
+      }
     }
   ],
   "frameworks": {
@@ -556,22 +754,49 @@
       }
     },
     "behav": {
-      "summary": "This story doesn't say much through this lens.",
-      "misses": "This story doesn't say much through this lens.",
+      "summary": "Motorists overpay because mental shortcuts, unexamined habits, and deep fear of loss prevent them from actively shopping around. Human biases allow insurers to exploit loyal policyholders through steep renewal hikes that outpace standard living costs.",
+      "misses": "This perspective overlooks how rising vehicle repair expenses, expensive replacement parts, and severe market concentration structurally drive up prices regardless of buyer psychology.",
       "positions": {
         "Anchoring": [
-          "This story doesn't say much through this lens."
+          "Initial figures trap our thinking before rational calculation even begins. In economics, anchoring happens when someone relies too heavily on the first number presented to them, treating it as a sensible baseline. When an insurer sends a renewal notice showing a jump, such as Bobby Tasevski’s quote leaping from $2,700 to $3,300, that higher number immediately frames what seems standard. Drivers measure value against last year’s billing rather than shopping around. Consequently, arbitrary starting quotes quietly dictate what people accept as normal expense across Australia."
         ],
         "Loss aversion": [
-          "This story doesn't say much through this lens."
+          "Fear of surrender governs choices far more intensely than the prospect of equivalent gains. Loss aversion describes the psychological tendency where the pain of forfeiting something feels roughly twice as sharp as the pleasure of winning it. Consider Robert Whitworth-Guy’s mother paying a comprehensive premium equal to one third of her car's value, simply to avoid being stranded if her $2,200 vehicle is wrecked. She is not anchored to numbers; she is terrified of an unhedged catastrophe. Motorists overpay precisely to ward off devastating future losses."
         ],
         "Herding": [
-          "This story doesn't say much through this lens."
+          "Crowd behaviour replaces independent investigation when consumers navigate confusing environments. Herding occurs when people copy the decisions of a larger group because following the pack feels safer than checking details alone. Four corporate giants control about 75% of Australia's general insurance, drawing millions into the same unexamined renewal habits for decades. Motorists do not study the 40% premium increase between 2019 and 2024 because everyone around them appears to accept identical price hikes. Shared complacency protects the dominant insurers, ensuring regular price walks pass without mass customer revolt."
         ],
         "Availability": [
-          "This story doesn't say much through this lens."
+          "Memorable incidents distort how motorists calculate real danger. Under the availability bias, people estimate the likelihood of events by how easily dramatic examples come to mind rather than looking at underlying statistical frequencies. When a Sydney teacher loses cover after an unexpected hailstorm, or sees his green slip rise by $200 annually over a parking zone fine, these vivid penalties magnify dread. Instead of treating freak storms as rare occurrences, drivers perceive disaster as imminent. Consequently, motorists pay exorbitant premiums purely to soothe anxieties inflated by memorable, isolated mishaps."
         ]
       }
     }
+  },
+  "comic": {
+    "title": "The Mystery Bill",
+    "story": "insurance",
+    "panels": [
+      {
+        "file": "data/daily/art/2026-12-24-comic-1.webp",
+        "alt": "An elderly man and a younger woman sit at a wooden kitchen table with a greyhound, looking closely at some documents.",
+        "who": "Young woman",
+        "says": "They charged me extra this year and cannot tell me why.",
+        "scene": "The young woman, the Gaffer, and the greyhound are gathered around the kitchen table. The young woman points at a letter with an annoyed frown. Medium shot."
+      },
+      {
+        "file": "data/daily/art/2026-12-24-comic-2.webp",
+        "alt": "An elderly man in a flat cap and jacket looks down at a document while a woman points at it across the kitchen table, accompanied by a white dog on the right.",
+        "who": "The Gaffer",
+        "says": "It is a secret formula worked out by very expensive computers.",
+        "scene": "Same kitchen table. The Gaffer sips his mug of tea, raising an eyebrow skeptically. Medium shot."
+      },
+      {
+        "file": "data/daily/art/2026-12-24-comic-3.webp",
+        "alt": "An elderly man in a cap, a young woman, and a dog sitting together at a wooden table inside a rustic kitchen, looking at papers.",
+        "who": "Greyhound",
+        "says": "The secret is just asking for more money.",
+        "scene": "Same kitchen table. The greyhound rests its long snout on the edge of the timber table, eyes open and calm. Close-up."
+      }
+    ]
   }
 }
