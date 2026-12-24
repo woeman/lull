@@ -17,9 +17,11 @@ How a story is found:
 
 1. Anything Lull ran in the last three days, and any event already used today, comes off the list first.
 2. The feeds take turns, so one busy feed can't fill the list. Gemini sees up to 10 candidates from the last 24 hours and 6 older ones for each topic.
-3. Gemini names up to four that truly fit, best first, and gives a reason for each one it refuses.
+3. Gemini names up to four that truly fit, best first, and gives a reason for each one it refuses. A story passed over without a reason gets one more look.
 4. The best one is opened and written. If it is a repeat, can't be opened, touches a blocked subject or fails a check, the next one is tried.
 5. If a topic is still empty, Lull looks again, up to twice more, at candidates it has not seen yet, then at fitting stories from any other feed. It stops looking when too few Gemini calls are left for the long reads.
+
+The writer and the fact check are both told the day the news site published the story, because the article often leaves it out. An event the article puts on another day must keep that day. The day is saved with the story as `published`.
 
 No check is relaxed to fill a topic. An empty topic is better than a wrong story. A bushfire is not insurance, and an insurance article must mention insurance. The log gives a plain reason for every candidate left out.
 
