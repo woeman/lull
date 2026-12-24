@@ -3,7 +3,7 @@
   "private": true,
   "description": "Lull Encyclopedia. A static site: no build step is needed to run it.",
   "scripts": {
-    "test": "node tools/stations.mjs check && node tests/stations.mjs && node tests/smoke.mjs && node tests/culture.mjs && node tests/play.mjs && node tests/review.mjs && node tests/daily-news-check.mjs"
+    "test": "node tools/stations.mjs check && node tests/stations.mjs && node tests/smoke.mjs && node tests/culture.mjs && node tests/play.mjs && node tests/review.mjs && node tests/daily-news-check.mjs && node tests/daily-gaps-check.mjs"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

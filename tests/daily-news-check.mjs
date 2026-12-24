@@ -765,7 +765,7 @@ await withRoot(async root => {
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const markets = saved.stories.find(story => story.id === 'markets');
   check(Boolean(markets?.frameworks?.prism?.summary) && markets.frameworks.prism.summary !== LENS_QUIET, 'a good lens is kept when another lens fails');
-  check(markets?.frameworks?.spectrum?.summary === LENS_QUIET, 'a lens that still fails is saved with the quiet line');
+  check(markets?.frameworks && !markets.frameworks.spectrum && saved.missing.includes('markets.lenses'), 'a lens that still fails is left out, never shown as filler, and counts as missing');
 });
 
 await withRoot(async root => {
@@ -828,7 +828,7 @@ await withRoot(async root => {
   await run(root, script);
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const markets = saved.stories.find(story => story.id === 'markets');
-  check(markets?.frameworks?.spectrum?.summary === LENS_QUIET, 'a rewritten lens flagged by the fact check is saved with the quiet line');
+  check(markets?.frameworks && !markets.frameworks.spectrum && saved.missing.includes('markets.lenses'), 'a rewritten lens flagged by the fact check is left out and counts as missing');
   check(Boolean(markets?.frameworks?.prism?.summary) && markets.frameworks.prism.summary !== LENS_QUIET, 'a lens the fact check did not flag is kept');
 });
 
@@ -1375,7 +1375,7 @@ await withRoot(async root => {
     calls: () => paidCalls,
     tokens: () => ({ in: 10, out: 20, total: 30 })
   };
-  await writeFile(join(root, 'data/daily/lens-calls.json'), JSON.stringify({ dateISO: DATE, count: 29 }, null, 2));
+  await writeFile(join(root, 'data/daily/lens-calls.json'), JSON.stringify({ dateISO: DATE, count: 27 }, null, 2));
   const result = await runDailyNews({
     root, now: NOW, dateISO: DATE, log: quiet, fetchImpl: mockFetch(),
     gemini: mockGemini(script.concat([{ text: '', date: '', source: '', link: '' }])),
@@ -1384,7 +1384,7 @@ await withRoot(async root => {
   const saved = JSON.parse(await readFile(join(root, 'data/daily', DATE + '.json'), 'utf8'));
   const count = JSON.parse(await readFile(join(root, 'data/daily/lens-calls.json'), 'utf8'));
   check(count.count === 30, 'the paid lens count is saved before each call and stops at 30');
-  check(paidCalls === 1, 'a run at the paid limit makes only the calls that remain');
+  check(paidCalls === 3, 'a run at the paid limit makes only the calls that remain');
   check(saved.stories.some(story => story.frameworks) && saved.complete === false, 'a run that stops half way saves the lenses that passed');
   check(result.status === 'partial', 'a half-way lens stop leaves the day incomplete');
 });
