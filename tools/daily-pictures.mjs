@@ -466,9 +466,9 @@ async function drawChecked({ opts, count, prompt, images, aspectRatio, size, kin
   try { bytes = await draw({ prompt, images, aspectRatio }); }
   catch (e) {
     opts.log.error?.('Picture draw failed. ' + redact(e.message || e, opts.imageKey, opts.apiKey));
-    return e?.pictureLimit ? { stop: true } : null;
+    return e?.pictureLimit ? { stop: true, limit: true } : null;
   }
-  if (!bytes) return { stop: true };
+  if (!bytes) return { stop: true, limit: true };
   let encoded;
   try { encoded = await encodeWebp(bytes, size); }
   catch (e) {
@@ -480,15 +480,13 @@ async function drawChecked({ opts, count, prompt, images, aspectRatio, size, kin
   if (!verdict.answered) return { stop: true };
   if (lookPassed(verdict.look)) return { bytes: encoded, alt: String(verdict.look.alt).trim() };
   const firstReason = lookReason(verdict.look);
-  const redrawLead = kind === 'story' && label === 'tech'
-    ? '\nThe last picture failed its check because: ' + firstReason + '.' + (letteringFailed(verdict.look) ? ' Draw a scene with no screens, signs, papers or labels.' : '')
-    : '';
+  const redrawLead = '\nThe last picture failed its check because: ' + firstReason + '.' + (letteringFailed(verdict.look) ? ' Draw a scene with no screens, signs, papers, number plates, initials or labels.' : '');
   try { bytes = await draw({ prompt: prompt + redrawLead + '\nRedraw with no lettering, no real likeness, correct limbs and the same characters.', images, aspectRatio }); }
   catch (e) {
     opts.log.error?.('Picture redraw failed. ' + redact(e.message || e, opts.imageKey, opts.apiKey));
-    return e?.pictureLimit ? { stop: true } : null;
+    return e?.pictureLimit ? { stop: true, limit: true } : null;
   }
-  if (!bytes) return { stop: true };
+  if (!bytes) return { stop: true, limit: true };
   try { encoded = await encodeWebp(bytes, size); }
   catch { return null; }
   verdict = await lookPicture(opts, lookPrompt(kind, panel), checkImages ? checkImages(encoded) : [{ bytes: encoded, mime: 'image/webp' }]);
@@ -713,8 +711,27 @@ async function makeComic(opts, day, count, sheet, pictureLog) {
     pictureLog.skipped = 'no script scored at least 6 for funny, clear and kind';
     return null;
   }
-  const script = ready[best];
-  pictureLog.chosen = script.title;
+  // Best script first. When a panel fails, the next best one is drawn, as long as three pictures are left today.
+  const order = scores.map((row, i) => ({ ...row, i }))
+    .filter(row => row.funny >= 6 && row.clear >= 6 && row.kind >= 6)
+    .sort((a, b) => b.total - a.total || a.i - b.i)
+    .map(row => ready[row.i]);
+  for (const script of order) {
+    if (MAX_PICTURES_PER_DAY - count.count < 3) {
+      pictureLog.skipped = (pictureLog.skipped ? pictureLog.skipped + ', and ' : '') + 'too few of the day\'s ' + MAX_PICTURES_PER_DAY + ' pictures are left for a comic';
+      opts.log.error?.('Comic stopped. Too few pictures are left today.');
+      return null;
+    }
+    if (pictureLog.chosen) opts.log.log?.('Trying the next best comic script.');
+    pictureLog.chosen = script.title;
+    const drawn = await drawComic(opts, day, count, sheet, pictureLog, script, story);
+    if (drawn?.stop) return drawn;
+    if (drawn) { pictureLog.skipped = null; return drawn; }
+  }
+  return null;
+}
+
+async function drawComic(opts, day, count, sheet, pictureLog, script, story) {
   const panels = [];
   let firstBytes = null;
   for (let i = 0; i < 3; i++) {
@@ -734,15 +751,17 @@ async function makeComic(opts, day, count, sheet, pictureLog) {
       }
     });
     if (drawn?.stop) {
-      pictureLog.panels.push({ panel: i + 1, passed: false, reasons: ['picture check never answered'] });
+      const reason = drawn.limit ? 'the day\'s ' + MAX_PICTURES_PER_DAY + ' pictures ran out' : 'the picture check never answered';
+      pictureLog.panels.push({ script: script.title, panel: i + 1, passed: false, reasons: [reason] });
+      pictureLog.skipped = reason;
       return { stop: true };
     }
     if (!drawn || drawn.failed || !drawn.bytes) {
-      pictureLog.panels.push({ panel: i + 1, passed: false, reasons: [drawn?.reason || 'the panel could not be drawn'] });
-      pictureLog.skipped = 'comic panel ' + (i + 1) + ' failed its check';
+      pictureLog.panels.push({ script: script.title, panel: i + 1, passed: false, reasons: [drawn?.reason || 'the panel could not be drawn'] });
+      pictureLog.skipped = 'panel ' + (i + 1) + ' failed its picture check (' + (drawn?.reason || 'it could not be drawn') + ')';
       return null;
     }
-    pictureLog.panels.push({ panel: i + 1, passed: true, reasons: [] });
+    pictureLog.panels.push({ script: script.title, panel: i + 1, passed: true, reasons: [] });
     if (i === 0) firstBytes = drawn.bytes;
     const file = drawnComicFile(day.dateISO, i + 1);
     await writeFile(artPath(opts.root, file), drawn.bytes);
@@ -877,5 +896,5 @@ export async function runDailyPictures(opts = {}) {
 
   await saveJson(dayPath, day);
   await saveJson(join(root, 'data/daily/pictures-log.json'), pictureLog);
-  return { status: 'drawn', day, pictures: count.count };
+  return { status: 'drawn', day, pictures: count.count, log: pictureLog };
 }

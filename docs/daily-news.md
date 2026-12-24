@@ -4,7 +4,7 @@ Each Sydney morning Lull saves four short stories, four market numbers and one l
 
 ## Topics
 
-One story each, from the last 24 hours. Insurance may look back three days.
+One story each, from the last 24 hours where one fits, and from the last seven days where none does.
 
 - **markets:** financial markets and the economy
 - **politics:** Australian politics, or world politics that affects Australia
@@ -13,22 +13,34 @@ One story each, from the last 24 hours. Insurance may look back three days.
 
 Pick the most important story in each topic, not a filler. Ask how many people it affects, and how much. Four different events. Nothing covered in the last three days, unless something new has happened. If no honest why line can be written, the story is too small.
 
+How a story is found:
+
+1. Anything Lull ran in the last three days, and any event already used today, comes off the list first.
+2. The feeds take turns, so one busy feed can't fill the list. Gemini sees up to 10 candidates from the last 24 hours and 6 older ones for each topic.
+3. Gemini names up to four that truly fit, best first, and gives a reason for each one it refuses.
+4. The best one is opened and written. If it is a repeat, can't be opened, touches a blocked subject or fails a check, the next one is tried.
+5. If a topic is still empty, Lull looks again, up to twice more, at candidates it has not seen yet, then at fitting stories from any other feed. It stops looking when too few Gemini calls are left for the long reads.
+
+No check is relaxed to fill a topic. An empty topic is better than a wrong story. A bushfire is not insurance, and an insurance article must mention insurance. The log gives a plain reason for every candidate left out.
+
 Keep the safety rules: blocked subjects, a readable article only, facts only from the source, no copied sentences, Australian spelling, and the fact check that catches made-up or "what if" figures told as real.
 
 ## Story fields
 
 The day file is `data/daily/YYYY-MM-DD.json`. Old files with no `stories` list still work. The lead fills the old top-level fields: title, summary, reason, takeaway, source, link, topic and frameworks. `reason` and `takeaway` are the lead's why line.
 
-`stories` holds up to four, lead first. The lead is the biggest of the four. If the lead fails, the next one becomes the lead. If a topic fails, save the others. Save no story file only when all four fail. Never put an old story in place of a missing one. A later run keeps the saved lead and story order. `rank` may be saved so that order stays stable.
+`stories` holds up to four, lead first. The lead is the biggest of the four. If the lead fails, the next one becomes the lead. If a topic fails after all its tries, save the others. Save no story file only when all four fail. Never put an old story in place of a missing one. A later run keeps the saved lead and story order. `rank` may be saved so that order stays stable.
 
 The day is written in stages, and each finished stage is saved before the next Gemini call:
 
 1. One call chooses the stories. One call writes the short part of every story still missing: title, summary, why, picture, source and link. Each story gets at most 6,000 characters of source text and at most 12 fitting pictures. If a draft fails a check, only the failed stories are rewritten. A fact check follows, and each claim names its topic. A claim blocks only that story, which then gets one rewrite and a second check. The day file is saved even if the long reads and lenses are still missing.
 2. The long read is written for each story, lead first, and the file is saved after each one.
-3. The eight lenses are written four at a time, so two calls a story, and the file is saved after each story. Lens writing and the lens fact check use `GEMINI_IMAGE_KEY` when that paid key is present, and the free key when it is missing. Each position is 60 to 90 words. Each lens keeps a summary and adds `misses`. If a reply fails a check, only the failed lenses are rewritten. At most 30 paid lens calls a day, counted in `data/daily/lens-calls.json` before each call. When that limit is reached, the run saves what passed and stops.
+3. The eight lenses are written four at a time, so two calls a story, and the file is saved after each story. Lens writing and the lens fact check use `GEMINI_IMAGE_KEY` when that paid key is present, and the free key when it is missing. Each position is 60 to 90 words. Each lens keeps a summary and adds `misses`. If a reply fails a check, only the failed lenses are rewritten. A lens that still fails is left out, never shown as filler, and counts as missing. Once every story has had its turn, the missing lenses are tried up to twice more, and a later run tries again. Nothing is saved without its fact check. The main lens is always one that is written. At most 30 paid lens calls a day, retries included, counted in `data/daily/lens-calls.json` before each call. When that limit is reached, the run saves what passed and stops.
 4. After the stories are saved, one picture is drawn for each story that is not sad, and then one three-panel comic is drawn if a light story remains. If drawing fails, the page keeps the saved engraving.
 
 A story with no long read or no lenses is still valid. Home shows the short story and leaves out the full-story button. If a story has no lenses, Home shows nothing in their place.
+
+If the four stories and the numbers run past 350 words, the spotlight readings are left out first, last story first, then the watch line, so a story is not lost. Such a spotlight keeps `lens` and `position` and says `trimmed`. A summary aims for 30 words or fewer.
 
 `complete` is true only when every saved story has its short part, its long read and all eight lenses. `missing` lists what is still absent, such as `tech.long` or `insurance.lenses`. A later run fills only the missing parts. It does not stop just because today's file exists, and it does not rewrite a finished part. If Google's free limit is reached, the run saves what passed and finishes without an error.
 
@@ -92,9 +104,9 @@ The style is ink and wash on cream paper, with natural proportions, real faces a
 
 The writing key first writes five three-panel scripts, one short line each, 14 words at most and 12 for the last, about the lightest story of the day. The joke comes from the news, with a turn in panel 3. Joke about systems, jargon and money, never about victims, a real person, someone's looks or any group, and take no side in politics. If every story is sad, there is no comic.
 
-Each script that keeps to those limits is scored from 1 to 10 for funny, clear and kind. The highest total with at least 6 for all three is drawn. If fewer than two scripts keep to the limits, or none scores high enough, five new scripts are asked for once. If there is still no good one, there is no comic. `data/daily/pictures-log.json` keeps the last run's scripts, scores and picture checks.
+Each script that keeps to those limits is scored from 1 to 10 for funny, clear and kind. The highest total with at least 6 for all three is drawn. If one of its panels fails, the next best script is tried, as long as three of the day's 10 pictures are left. If fewer than two scripts keep to the limits, or none scores high enough, five new scripts are asked for once. If there is still no good one, there is no comic. `data/daily/pictures-log.json` keeps the last run's scripts, scores and picture checks.
 
-Panels are saved as `data/daily/art/YYYY-MM-DD-comic-1.webp` to `-3.webp`, 1080 by 930, with the top quarter left empty for words. The day file keeps `"comic": {"title", "story", "panels": [{"file", "alt", "who", "says"}]}`. The words are never drawn in the picture. If a panel fails its picture check after one redraw, the comic is left out.
+Panels are saved as `data/daily/art/YYYY-MM-DD-comic-1.webp` to `-3.webp`, 1080 by 930, with the top quarter left empty for words. The day file keeps `"comic": {"title", "story", "panels": [{"file", "alt", "who", "says"}]}`. The words are never drawn in the picture. If a panel fails its picture check after one redraw, the next script is tried. If none is left, there is no comic that run.
 
 ## Numbers
 
@@ -123,6 +135,6 @@ To add a feed, open it, open one article without a login, then add the name, URL
 
 ## Limits
 
-At most 40 Gemini calls a run for the stories. The job may take 45 minutes. The models are `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. A per-minute limit waits for the delay Google gives, up to 65 seconds, and tries the same model again at most three times. A per-day limit marks that model used up and moves to the next model. The run stops only when every model is used up for the day, then saves what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time. GitHub's timer can be late or miss a morning, so an outside timer can start the same run ([docs/morning-timer.md](morning-timer.md)). Only one run works at a time, and a second one waits and then fills only what is missing.
+At most 40 Gemini calls a run for the stories. The job may take 45 minutes. The models are `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. A per-minute limit waits for the delay Google gives, up to 65 seconds, and tries the same model again at most three times. After one broken reply the main model is asked again before the lighter one is used, and the next call goes back to the main model. After a busy main model, the lighter one answers a few calls first. A per-day limit marks that model used up and moves to the next model. The run stops only when every model is used up for the day, then saves what passed. The morning runs stay at 6:17 AM and 8:17 AM Sydney time. GitHub's timer can be late or miss a morning, so an outside timer can start the same run ([docs/morning-timer.md](morning-timer.md)). Only one run works at a time, and a second one waits and then fills only what is missing.
 
 The picture stage has its own limit of 10 pictures a day. A manual run may tick **pictures only**, which leaves the stories alone. That run is for `grok/daily-pictures` and never saves to `main`. Start the job with `node tools/run-daily-news.mjs`.
