@@ -239,6 +239,9 @@
     box.hidden = false;
   }
 
+  // The chart of the day (chart-day.js). It can be switched off under Choose cards.
+  function drawChart() { const box = $('#chart-day'); if (home.numbers.chart === false) { box.hidden = true; box.replaceChildren(); } else globalThis.lullChartDay?.day(box); }
+
   // ---------- Drawing a reading card ----------
   async function fillOnThisDay(box) {
     const [, mm, dd] = TODAY.split('-'), key = 'lull.today.otd.' + mm + dd;
@@ -338,8 +341,8 @@
     d.append(h('div', { class: 'sheet-head' }, h('h2', { text: 'Your Today page' }), h('button', { type: 'button', class: 'obs-btn solid', text: 'Done', onclick: () => d.close() })),
       group('Reading cards', CARDS.map(c => chip(c.name, isOn(c), v => { home.cards[c.id] = v; drawCards(); }))),
       group('News', TOPICS.map(([id, name]) => chip(name, topicOn(id), v => { home.topics[id] = v; drawNews(); note(); }))),
-      group('Market numbers', [chip('Show the numbers', home.numbers.strip !== false, v => { home.numbers.strip = v; drawMarkets(); }), ...NUMBERS.map(([id, name]) => chip(name, numberOn(id), v => { home.numbers[id] = v; drawMarkets(); }))]),
-      h('button', { type: 'button', class: 'plain', text: 'Back to the starting set', onclick: () => { home.cards = {}; home.topics = {}; home.numbers = {}; saveHome(); drawNews(); drawMarkets(); drawCards(); choose(); } }));
+      group('Market numbers', [chip('Show the numbers', home.numbers.strip !== false, v => { home.numbers.strip = v; drawMarkets(); }), chip('Chart of the day', home.numbers.chart !== false, v => { home.numbers.chart = v; drawChart(); }), ...NUMBERS.map(([id, name]) => chip(name, numberOn(id), v => { home.numbers[id] = v; drawMarkets(); }))]),
+      h('button', { type: 'button', class: 'plain', text: 'Back to the starting set', onclick: () => { home.cards = {}; home.topics = {}; home.numbers = {}; saveHome(); drawNews(); drawMarkets(); drawChart(); drawCards(); choose(); } }));
     if (!d.open) d.showModal();
   }
   document.querySelectorAll('[data-choose]').forEach(b => b.addEventListener('click', choose));
@@ -388,7 +391,7 @@
   H.openers.today = (detail, first) => {
     if (detail) visiting = detail;
     else if (first && forcedWonder >= 0 && !visiting) visiting = 'world';
-    if (first) { drawCards(); drawMarkets(); loadDay((location.hash.match(/^#today\/([\w-]+)/) || [])[1]); }
+    if (first) { drawCards(); drawMarkets(); drawChart(); loadDay((location.hash.match(/^#today\/([\w-]+)/) || [])[1]); }
     else if (detail) drawCards();
     if (detail) requestAnimationFrame(() => document.getElementById('card-' + detail)?.scrollIntoView({ block: 'center' }));
   };

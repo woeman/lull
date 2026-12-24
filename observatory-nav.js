@@ -103,7 +103,7 @@
     return wrap;
   }
 
-  const current = { 'home.html': 'home', 'stations.html': 'stations', 'index.html': 'stations', 'learn.html': 'learn', 'profile.html': 'profile' }[file] || '';
+  const current = { 'home.html': 'home', 'stations.html': 'stations', 'charts.html': 'stations', 'index.html': 'stations', 'learn.html': 'learn', 'profile.html': 'profile' }[file] || '';
 
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   function studyDays() {
