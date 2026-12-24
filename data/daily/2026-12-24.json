@@ -8,10 +8,8 @@
   "source": "Guardian Australia business",
   "link": "https://www.theguardian.com/australia-news/2026/dec/20/insurance-rising-at-twice-the-rate-of-other-costs-forcing-australian-car-owners-to-downgrade-or-go-without",
   "topic": "insurance",
-  "complete": false,
-  "missing": [
-    "tech"
-  ],
+  "complete": true,
+  "missing": [],
   "stories": [
     {
       "id": "insurance",
@@ -428,8 +426,7 @@
       "spotlight": {
         "lens": "geopol",
         "position": "Interests",
-        "text": "Munitions manufacturing directly entangles Serbia in the war in Ukraine, where foreign powers compete over weapon deliveries while domestic leaders struggle to maintain internal stability.",
-        "fits": "War supply pressures and foreign intelligence rivalries drive the story."
+        "trimmed": true
       },
       "frameworks": {
         "spectrum": {
@@ -616,6 +613,205 @@
           }
         ],
         "words": 318
+      }
+    },
+    {
+      "id": "tech",
+      "topic": "tech",
+      "title": "Nvidia chip glut hits resale market after US export curbs",
+      "summary": "A flood of secondhand artificial intelligence chips hit resale markets following new US trade restrictions on Nvidia, it was reported on 24 December.",
+      "why": "Billions in debt held by pension funds relies on Nvidia chip values staying high, putting everyday retirement savings at potential risk.",
+      "spotlight": {
+        "lens": "macro",
+        "position": "Policy response",
+        "trimmed": true
+      },
+      "frameworks": {
+        "spectrum": {
+          "summary": "The sudden diversion of high-tech computer chips into secondary resale markets highlights a clash between sovereign export controls and private financial interests. Observers divide over whether trade restrictions rightfully protect national borders or needlessly endanger pension investments collateralised by artificial intelligence hardware.",
+          "misses": "This spectrum overlooks the subtle decentralised mechanics of price formation on informal trading platforms.",
+          "positions": {
+            "Far left": [
+              "Capital concentrated in corporate boardrooms and speculative secondary exchanges exposes how private ownership jeopardises collective stability. Nvidia's advanced computing chips, which are critical productive tools for the artificial intelligence economy, are being gambled by middlemen on platforms like GPU Mart and social media. When private tech firms and lenders back billions of dollars in debt with hardware collateral, workers and retirement funds bear the systemic fallout. Society should collectively control these vital technological assets rather than leaving them to commercial brokers chasing short-term margins."
+            ],
+            "Centre-left": [
+              "Ordinary retirees and institutional pension funds shoulder the ultimate hazard when speculative markets stumble. Export curbs introduced by the Bureau of Industry and Security to block Chinese access have redirected vast volumes of Nvidia chips into chaotic secondary channels. Because companies like CoreWeave issue public debt backed by GPU collateral, any sudden devaluation directly imperils public retirement portfolios. Sound public policy must regulate collateral standards and monitor these shadow exchanges, ensuring that private tech windfalls do not leave workers to absorb catastrophic balance-sheet shocks."
+            ],
+            "Centre": [
+              "Evidence shows a functioning yet fragile market requiring measured administrative oversight rather than outright prohibition. Jack Duhamel's GPU Mart has successfully processed hundreds of millions of dollars in surplus stock, proving legitimate enterprise can absorb cancelled Chinese purchases without a complete collapse. However, the presence of fraudulent brokers on social media and the systemic risk flagged by asset managers justify introducing basic disclosure rules. A balanced approach would formalise exchange verification standards while allowing genuine commercial buyers to secure excess datacentre capacity and maintain liquidity."
+            ],
+            "Centre-right": [
+              "Private enterprise and flexible market mechanisms naturally adapt to regulatory interventions when permitted to clear surplus stock freely. American trade restrictions forced a sudden supply shock, yet innovative secondary brokers immediately sprang up to match displaced Nvidia inventory with domestic buyers and datacentres. Heavy-handed government intervention merely creates uncertainty for investors who fund technological infrastructure. Protecting strong commercial incentives, contract certainty, and private exchanges allows businesses like CoreWeave to navigate shifting supply chains efficiently, safeguarding market liquidity without demanding costly public bailouts or new bureaucratic hurdles."
+            ],
+            "Far right": [
+              "Sovereign security must always override corporate commercial sales and international commerce. The Bureau of Industry and Security acted correctly to restrict Nvidia from exporting sophisticated processors to Chinese firms, particularly after the chief executive's personal security breach with an alleged Chinese operative. Allowing foreign rivals access to artificial intelligence chips undermines territorial defence and technological independence. Even if cancelled orders trigger domestic secondary gluts and squeeze debt collateral, preserving absolute national sovereignty is an essential priority that eclipses the short-term profits of multinational technology companies."
+            ]
+          }
+        },
+        "ethos": {
+          "summary": "The ethical debate weighs the categorical duties of national defence against the tangible financial welfare of pension savers. It asks whether political discipline justifies destabilising collateral values across the wider economy.",
+          "misses": "Ethical evaluation cannot quantify the exact balance-sheet exposure carried by institutional debt instruments.",
+          "positions": {
+            "Duties": [
+              "Regulators and corporate executives bear strict moral duties to uphold national security and lawful governance, regardless of economic inconvenience. The Bureau of Industry and Security has an inescapable obligation to enforce technological controls once foreign espionage risks emerge. Corporate leaders similarly owe total transparency to the public regarding compromises that threaten national interests. Absorbing commercial disruption, declining collateral values, and cancelled contracts is the unavoidable cost of honouring these fundamental ethical mandates, which can never be sacrificed merely to preserve private company profits."
+            ],
+            "Consequences": [
+              "Moral evaluation must weigh the widespread economic harm caused by abrupt export bans against speculative security advantages. Cancelling substantial orders has dumped massive hardware gluts into chaotic secondary channels, threatening the solvency of companies like CoreWeave. If falling equipment valuations impair institutional loans, millions of ordinary retirees whose pension funds hold this debt will suffer tangible losses. Inflicting severe balance-sheet distress across innocent savers to prevent potential foreign chip purchases produces a deeply unequal distribution of harm that far outweighs any perceived strategic benefits."
+            ],
+            "Virtues": [
+              "Prudence requires leaders to exercise tempered foresight rather than reacting impulsively to sensational events. Nvidia's chief executive exhibited poor personal judgement that invited regulatory retaliation, while administrative officials acted rashly by imposing sweeping bans without considering fragile market ecosystems. A virtuous decision-maker would demonstrate measured restraint, balancing valid security considerations against the practical wellbeing of the wider economy. Sound governance seeks steady, proportionate remedies that preserve institutional integrity, steering clear of both reckless executive conduct and sudden, disruptive official edicts that panic financial markets."
+            ]
+          },
+          "weights": {
+            "Duties": 0.3,
+            "Consequences": 0.5,
+            "Virtues": 0.2
+          }
+        },
+        "signal": {
+          "summary": "Trade bans initiated after an executive scandal triggered cancelled sales that rapidly flooded secondary channels with high-end hardware. The resulting price discovery threatens institutional debt arrangements tied to physical collateral values.",
+          "misses": "A financial transmission model fails to track the personal relationships and strategic espionage concerns that sparked the initial embargo.",
+          "positions": {
+            "Event": [
+              "Regulatory changes occurred rapidly following personal controversy at the very top of Nvidia. The company's chief executive admitted to an affair with an alleged Chinese spy, prompting the United States Bureau of Industry and Security to immediately enforce strict export controls. The public announcement formally prohibited Chinese enterprises from acquiring advanced artificial intelligence hardware. This sudden policy enforcement abruptly halted major existing purchase contracts, stranding vast inventories of cutting-edge processors that suppliers had already prepared for shipment across the globe."
+            ],
+            "Transmission": [
+              "Disruption moves from cancelled cross-border sales directly into secondary exchange pricing. When prospective Chinese buyers were legally barred from completing transactions, suppliers redirected bulk computing stock toward alternative marketplaces such as GPU Mart. This rapid influx generated a local supply shock, forcing hardware liquidators to lower pricing expectations for datacentre inventory. As secondary values weaken, financial contracts collateralised by physical hardware experience reassessments, transmitting volatility into debt markets where lenders must evaluate whether loan-to-value ratios can withstand cheaper secondhand processors."
+            ],
+            "Exposure": [
+              "Institutional balance sheets and private investment funds absorb the primary financial impact of depreciating technology hardware. Specialised computing firms like CoreWeave, which supply capacity to organisations like OpenAI, carry billions of dollars in debt backed specifically by artificial intelligence processors. Pension funds and institutional investors purchased these publicly traded bonds under the assumption of durable asset values. If market saturation causes resale prices to drop, these institutions face severe asset write-downs, directly reducing the capital reserves available to retirees."
+            ]
+          }
+        },
+        "macro": {
+          "summary": "Sudden trade barriers alter aggregate supply and demand balances across cutting-edge technology sectors, creating secondary market surpluses. Falling asset prices threaten broader financial stability by eroding the value of collateral backing billions in corporate debt.",
+          "misses": "This perspective fails to capture the diplomatic motives and geopolitical rivalries that triggered the export bans in the first place.",
+          "positions": {
+            "Demand": [
+              "Aggregate spending faces an immediate contraction when major international buyers are abruptly locked out of key industrial transactions. When export controls prevented Chinese organisations from acquiring advanced Nvidia processors, massive purchase orders ceased immediately, shifting planned investment spending away from primary distributors. While alternative buyers still want these units, the loss of vast foreign buyers creates immediate revenue gaps. When overall expenditure suddenly falls behind existing production, manufacturers inevitably see excess stock accumulate across wholesale and secondhand channels."
+            ],
+            "Supply": [
+              "Productive capacity does not instantly evaporate simply because borders close, so stock simply shifts into secondary channels. When primary purchases were cancelled, merchants quickly rerouted those cutting-edge processors into resale markets like GPU Mart, which has brokered hundreds of millions of dollars in equipment. This unexpected surge creates an immediate supply shock, saturating resale exchanges with servers and datacentre hardware. Physical capital remains fully functional, meaning the immediate economic headache is an excess of goods rather than physical scarcity."
+            ],
+            "Policy response": [
+              "Government authorities can choke commerce overnight with administrative curbs, but financial regulators face dangerous delays when reacting to fallout. The Bureau of Industry and Security acted instantly to restrict chip shipments, yet monetary and prudential authorities cannot immediately rescue pension funds holding debt tied to falling chip values. If tech defaults trigger wider losses on billions in asset-backed bonds, systemic policy interventions will inevitably arrive far too late to prevent painful financial contractions across public capital markets."
+            ]
+          }
+        },
+        "geopol": {
+          "summary": "State power dictates international trade by asserting national security dominance over corporate commercial ambitions. Strategic technology controls disrupt private commercial contracts to prevent strategic rivals from gaining technological supremacy.",
+          "misses": "It ignores how unregulated secondary market brokers and rogue dealers easily bypass formal state trade restrictions.",
+          "positions": {
+            "Actors": [
+              "Sovereign power ultimately rests with state security agencies rather than multi-billion-dollar commercial chipmakers. The United States Bureau of Industry and Security stepped in firmly after Nvidia chief executive Jensen Huang admitted to an affair with an alleged Chinese spy, immediately halting hardware deliveries. Even the world's most dominant technological corporations discover that their sales and supply chains remain entirely subordinate to national security apparatuses when sovereign intelligence boundaries are perceived to have been breached."
+            ],
+            "Interests": [
+              "National governments strive to preserve technological superiority, whereas global corporations focus entirely on maximising their sales and shareholder returns. American security officials want to prevent Chinese entities from obtaining cutting-edge artificial intelligence infrastructure that could enhance foreign military power. Conversely, tech hardware producers want unconstrained access to Chinese commercial buyers to maximise turnover. These two goals directly oppose one another, ensuring that commercial priorities are ruthlessly sacrificed whenever sovereign strategic rivalries intensify on the world stage."
+            ],
+            "Constraints": [
+              "Domestic political pressure and complex security alliances severely restrict how much flexibility political leaders have when enforcing trade restrictions. With both China and the European Union voicing discontent regarding aggressive trade laws, American leaders cannot easily soften their position without appearing vulnerable to foreign espionage. Rising public scrutiny after counter-intelligence scandals forces trade regulators to impose strict curbs, even when doing so threatens Western financial markets, institutional investors, and domestic technology infrastructure firms holding debt backed by hardware."
+            ]
+          }
+        },
+        "game": {
+          "summary": "American authorities and international technology buyers face strategic choices between regulatory compliance and opportunistic evasion in the global computing hardware market.",
+          "misses": "Game theory assumes both sides hold clear, calculable payoffs, yet erratic personal disclosures and evolving security decrees introduce unpredictable outcomes.",
+          "positions": {
+            "Both cooperate": [
+              "Mutual adherence to trade rules provides predictability and secures long-term commercial investment for everyone involved. When regulators establish transparent export standards and international buyers willingly comply, businesses trade without fear of abrupt hardware seizures or cancelled consignments. Stable compliance safeguards the billions of dollars in processor-backed loans held by institutional investors and pension funds. By respecting shared boundaries, commercial enterprises protect their balance sheets, datacentres secure legitimate computing power, and state authorities maintain their desired oversight without sparking chaotic secondary market gluts."
+            ],
+            "A acts alone": [
+              "Unilateral regulatory intervention lets the state enforce national security priorities without granting concessions to foreign technology purchasers. By imposing swift export restrictions through the Bureau of Industry and Security, the American government immediately blocks rival foreign firms from securing advanced artificial intelligence processors. The state demonstrates geopolitical resolve and disciplines corporate behaviour after executive scandals emerge. Although this unilateral move displaces hundreds of millions of dollars in commercial orders, political officials successfully reassert regulatory supremacy over cross-border commercial transactions."
+            ],
+            "B acts alone": [
+              "Foreign purchasers gain vital computational capability by aggressively tapping alternative secondary channels while regulators struggle to monitor decentralised trading. When official consignments are halted, agile buyers utilise unvetted brokers or platforms like GPU Mart, which has moved hundreds of millions of dollars in displaced orders over recent months. Procuring cutting-edge Nvidia hardware enables these enterprises to power datacentres and advance artificial intelligence projects despite foreign embargoes. Circumventing official restrictions delivers immediate access to scarce computational capital while leaving distant regulatory agencies completely outmanoeuvred."
+            ],
+            "Both defect": [
+              "Widespread defiance coupled with heavy-handed enforcement destroys market integrity and destabilises the wider financial system. If regulatory authorities crack down aggressively while buyers flood unverified secondary forums like X with fake listings and illicit transactions, trustworthy commerce evaporates into a chaotic wild west. Legitimate lenders face terrifying risks as billions of dollars in debt secured by hardware lose transparent market valuation. Both sides suffer severe damage, as governments lose regulatory visibility while computing industries endure devastating asset write-downs and broken supply chains."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "Cognitive biases and herd psychology drive wild valuation swings across nascent technology markets during sudden structural shocks. Market actors swing between blind enthusiasm and panic, mispricing secondary assets that back substantial corporate debt.",
+          "misses": "Behavioural analysis overlooks the hard macroeconomic reality of debt servicing obligations tied to formal lending contracts.",
+          "positions": {
+            "Anchoring": [
+              "Market participants remain stubbornly fixated on peak historical prices when evaluating depreciating inventories of secondary hardware. Traders on exchanges like GPU Mart observe that secondhand processors previously traded near original retail prices, anchoring their expectations to previous scarcity rather than current surpluses. This mental anchor blinds investors to the sudden flood of cancelled shipments, leading fund managers to assume that underlying collateral values will remain stable even as warehouses fill with unsold servers looking for datacentre space."
+            ],
+            "Loss aversion": [
+              "Prospective sellers react with intense emotional panic when faced with writing off substantial capital investments as actual losses. Instead of cutting prices to clear cancelled orders quickly, dealers and brokers scramble to secure complex datacentre financing deals to avoid realising capital losses. Investors hate acknowledging that high-priced hardware has permanently lost value, prompting desperate holding strategies on online platforms that prolong inventory gluts and increase long-term insolvency risks across the broader technology credit system."
+            ],
+            "Herding": [
+              "Speculative traders mimic peer behaviour on social platforms, creating chaotic market swings driven entirely by social sentiment. Hundreds of unvetted brokers rushed to offer processors on X simply because other traders appeared to be making rapid fortunes in computing equipment. Rather than conducting rigorous balance-sheet due diligence, these actors follow the herd into unregulated trading, amplifying noise and deception until nine out of ten listings offer hardware they do not actually possess."
+            ],
+            "Availability": [
+              "Vivid memories of recent artificial intelligence booms cause market participants to downplay serious structural credit risks. Because high-profile groups like OpenAI drove explosive computing demand throughout recent news cycles, fund managers readily accept that debt collateralised by computer processors remains completely safe. This dramatic, easily recalled success story blinds institutional investors to warnings from analysts like Tony Trzcinka that tens of billions in collateral could rapidly become unsellable during broad insolvencies."
+            ]
+          }
+        },
+        "prism": {
+          "summary": "This situation reveals how sudden regulatory interventions in high-tech supply chains disrupt commercial valuations and distort asset-backed financial commitments.",
+          "misses": "This approach overlooks the geopolitical and national security calculations driving trade sanctions regardless of market efficiency.",
+          "positions": {
+            "Smith": [
+              "Specialised trade falls apart when administrative decrees block natural commerce. When buyers and sellers freely barter, market competition swiftly directs scarce goods to whoever values them most. Instead, sudden export barriers severed contracts for Nvidia processors, sparking an artificial glut across secondary channels. Platforms like GPU Mart sprang up because people naturally seek profit by resolving mismatches, moving hundreds of millions of dollars in gear. When governments choke regular commercial trade, spontaneous exchange must hastily step in to clear stranded stock."
+            ],
+            "Marx": [
+              "Control over productive assets dictates who captures wealth and who shoulders severe losses. High-end processors serve as capital goods, the physical machinery needed to generate artificial intelligence commodities. Giant infrastructure firms like CoreWeave leverage these scarce machines to secure billions in debt, offloading financial perils onto pension funds while retaining operational control. When trade barriers strand inventory, everyday investors face the hazards of devalued collateral. The owners of capital exploit high technology to extract speculative surpluses while transferring systemic insolvency downward."
+            ],
+            "Keynes": [
+              "Uncertainty paralyzes spending when future asset values become impossible to calculate. Investors depend on animal spirits, the spontaneous confidence to commit money today, but that mood curdles when sudden cancellations leave servers stranded. Debt backed by hardware relies entirely on expectations of steady future cash. If buyers suddenly fear that billions of dollars in hardware might be dumped on resale markets, demand could freeze overnight. Once doubt replaces unbridled optimism, hesitant institutions retreat, turning a narrow hardware backlog into wider financial stagnation."
+            ],
+            "Hayek": [
+              "Prices carry decentralised knowledge about relative scarcity that no central authority can ever coordinate. When export controls prevented overseas buyers from completing sales, the immediate price signals that guide production broke down completely. Secondary platforms like GPU Mart reveal local conditions, showing private sellers seeking datacentre space or unloading servers directly. Unofficial brokers on social media introduce noise and scams because bureaucratic shocks severed normal market feedback. Only organic bid prices across dispersed buyers can discover what these complex components are genuinely worth."
+            ],
+            "Friedman": [
+              "Sudden shifts in policy fuel erratic market behaviour and unstable price expectations. Stable money and dependable rules allow businesses to gauge real demand without building speculative bubbles on easy credit. Cheap funding allowed firms like CoreWeave to amass billions in hardware-backed debt, banking on perpetual scarcity. When the Bureau of Industry and Security abruptly blocked shipments, commercial calculations were upended, threatening sudden deflation in chip collateral. Unpredictable rule changes inject volatility into asset prices, proving that policy-driven turbulence inevitably distorts underlying capital valuations."
+            ],
+            "North": [
+              "Formal rules create the institutional framework that determines transaction costs and trade security. The Bureau of Industry and Security introduced explicit trade curbs, instantly voiding commercial contracts and throwing tech trade into an unregulated realm. Without dependable formal oversight, the secondary market became a wild west filled with dubious brokers on social media who do not even possess the chips they advertise. Where institutions fail to guarantee trustworthy enforcement, transaction costs soar and legitimate buyers must rely on private platform vetting."
+            ],
+            "Buchanan": [
+              "Public officials act on self-interested political motives rather than purely benevolent national interests. Bureaucrats inside state bodies like the Bureau of Industry and Security wield regulatory powers to expand their influence, seizing upon personal scandals like Huang's alleged affair to justify aggressive export curbs. The resulting economic disruptions, from devalued collateral to disrupted private contracts, are simply treated as someone else's problem. Concentrated political gains for regulators consistently outweigh the dispersed costs imposed on businesses and retail pension holders caught in the crossfire."
+            ]
+          },
+          "focus": "Hayek",
+          "takeaway": "Billions in debt held by pension funds relies on Nvidia chip values staying high, putting everyday retirement savings at potential risk."
+        }
+      },
+      "art": {
+        "file": "data/daily/art/2026-12-24-tech.webp",
+        "alt": "A giant hand pours computer processors from a cup onto a city street, while more chips spill out of a building window, with tiny people reacting in alarm.",
+        "width": 900,
+        "height": 507
+      },
+      "source": "Guardian Australia business",
+      "link": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
+      "published": "24 December 2026",
+      "lead": false,
+      "rank": 4,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "An awkward detour",
+            "text": "Geopolitical disruptions rarely trace back to personal indiscretions, yet international chip commerce shifted after Nvidia chief executive Jensen Huang confessed to an affair with an alleged Chinese operative. In response, the United States Bureau of Industry and Security enacted export curbs to prevent Chinese firms from obtaining premier graphics processing units. The sudden policy intervention meant numerous shipments of cutting-edge hardware could not be delivered, creating an unexpected supply shock across the emerging secondary market for artificial intelligence processors."
+          },
+          {
+            "heading": "The digital bazaar",
+            "text": "Unfinished purchases quickly redirected hardware into alternate trade networks. Jack Duhamel, who established the Los Angeles platform GPU Mart, has brokered hundreds of millions of dollars in diverted inventory, with listings featuring packed servers and rack reservations within air-cooled datacentres. While Duhamel screens sellers in what he described as a rapidly shifting frontier, unmonitored corners proved more chaotic. On X, San Francisco businessman Hang Huang remarked that nine in ten individuals offering hardware held no actual equipment, while Florida founder Ben Silone lamented that a potential purchaser switched during talks to requesting datacentre funding."
+          },
+          {
+            "heading": "Paper over silicon",
+            "text": "The fallout stretches well past chaotic middlemen. Institutional investors and pension funds have absorbed billions of dollars in debt backed by physical processors, including financing raised by operators such as CoreWeave, an equipment supplier to organisations like OpenAI. If artificial intelligence valuations tumble and the hardware fails to retain its price on the resale market, those bondholders could find themselves holding worthless debt. Although optimists highlight strong secondhand demand that nearly mirrors retail pricing, Tony Trzcinka, a portfolio manager at Impax Asset Management, noted that current pricing confidence stems from small-scale transactions. Annual secondary trading amounts to merely one billion dollars, Trzcinka highlighted, whereas single companies possess between twenty-five billion and fifty billion dollars in chips that would need to be liquidated in a corporate bankruptcy."
+          }
+        ],
+        "sources": [
+          {
+            "name": "Guardian Australia business",
+            "link": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market"
+          }
+        ],
+        "words": 308
       }
     }
   ],

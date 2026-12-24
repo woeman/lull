@@ -19,88 +19,21 @@
     },
     {
       "id": "politics",
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    },
+    {
+      "id": "tech",
       "tried": true,
       "passed": true,
       "reasons": []
     }
   ],
-  "panels": [
-    {
-      "script": "The Mystery Bill",
-      "panel": 1,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "script": "The Mystery Bill",
-      "panel": 2,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "script": "The Mystery Bill",
-      "panel": 3,
-      "passed": true,
-      "reasons": []
-    }
-  ],
-  "scripts": [
-    {
-      "title": "Parked Risk",
-      "lastLine": "Sitting still costs more every year.",
-      "localErrors": [],
-      "scores": {
-        "funny": 6,
-        "clear": 8,
-        "kind": 8,
-        "total": 22
-      }
-    },
-    {
-      "title": "The Mystery Bill",
-      "lastLine": "The secret is just asking for more money.",
-      "localErrors": [],
-      "scores": {
-        "funny": 8,
-        "clear": 9,
-        "kind": 8,
-        "total": 25
-      }
-    },
-    {
-      "title": "Reward for Loyalty",
-      "lastLine": "Loyalty is an expensive hobby.",
-      "localErrors": [],
-      "scores": {
-        "funny": 8,
-        "clear": 9,
-        "kind": 8,
-        "total": 25
-      }
-    },
-    {
-      "title": "Safe and Sound",
-      "lastLine": "The car is safe, but your wallet is not.",
-      "localErrors": [],
-      "scores": {
-        "funny": 6,
-        "clear": 8,
-        "kind": 8,
-        "total": 22
-      }
-    },
-    {
-      "title": "Cost of Ownership",
-      "lastLine": "Then the insurance would finally be safe.",
-      "localErrors": [],
-      "scores": {
-        "funny": 8,
-        "clear": 8,
-        "kind": 8,
-        "total": 24
-      }
-    }
-  ],
-  "chosen": "The Mystery Bill",
+  "panels": [],
+  "scripts": [],
+  "chosen": null,
   "skipped": null
 }
