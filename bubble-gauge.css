@@ -58,3 +58,4 @@
   .bub-panel,.bub-end{max-width:720px;margin-left:auto;margin-right:auto}.bub-panel{margin-top:22px}
   .bub-track li{font-size:14px}
 }
+@media(max-width:385px){.bub{padding-inline:10px}.bub-dials{gap:1px}.bub-dials button{padding-inline:0}.bub-track li{font-size:12px}}
