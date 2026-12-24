@@ -31,30 +31,30 @@
     box.replaceChildren(list); box.classList.add('ch-in'); return { range() {}, destroy() {} };
   }
 
-  // o: height, from (first date shown), marks, live (follow a finger or the mouse), onpoint(rows or null), small
+  // o: height, text (size of the lettering in pixels), from (first date shown), marks, live (follow a finger or the mouse), onpoint(rows or null), small
   function draw(box, c, o = {}) {
     box.classList.add('ch');
     if (c.kind === 'bars') return bars(box, c);
-    const id = 'ch' + (++count), two = c.lines.length > 1, step = c.kind === 'step', now = T(new Date().toISOString().slice(0, 10)); let from = o.from || '', width = 0, seen = still() || o.small, geo = null, at = -1;
+    const K = (o.text || 12) / 12, id = 'ch' + (++count), two = c.lines.length > 1, step = c.kind === 'step', now = T(new Date().toISOString().slice(0, 10)); let from = o.from || '', width = 0, seen = still() || o.small, geo = null, at = -1;
     const lines = () => c.lines.map(l => {
       let p = l.points; if (from) { const i = p.findIndex(q => q[0] >= from); p = i < 0 ? p.slice(-2) : step && i > 0 && p[i][0] > from ? [[from, p[i - 1][1]], ...p.slice(i)] : p.slice(i); }
       return { ...l, p: p.map(q => [T(q[0]), q[1], q[0]]) };
     });
     function paint() {
       width = Math.round(box.clientWidth); if (width < 40) return;
-      const H = o.height || 220, L = lines(), all = L.flatMap(l => l.p.map(p => p[1])), svg = s('svg', { viewBox: `0 0 ${width} ${H}`, width, height: H, role: 'img', 'aria-label': label(L), tabindex: o.live ? 0 : null });
+      const H = o.height || 220, L = lines(), all = L.flatMap(l => l.p.map(p => p[1])), svg = s('svg', { viewBox: `0 0 ${width} ${H}`, width, height: H, role: 'img', style: '--ch-k:' + K, 'aria-label': label(L), tabindex: o.live ? 0 : null });
       let lo = Math.min(...all), hi = Math.max(...all); const zero = !o.small && (lo < 0 || lo / (hi || 1) < .45 || ['million', 'million2', 'billion', 'usd'].includes(c.unit));
       if (zero) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
       const pad = (hi - lo || 1) * (o.small ? .06 : .1); hi += pad; if (lo < 0 || !zero) lo -= pad;
       const x0 = Math.min(...L.map(l => l.p[0][0])), xLast = Math.max(...L.map(l => l.p.at(-1)[0])), x1 = step ? Math.max(xLast, now) : xLast;
-      const m = o.small ? { l: 1, r: 5, t: 5, b: 3 } : { l: 0, r: 10, t: o.marks?.length ? 30 : 12, b: 24 }, X = t => m.l + (width - m.l - m.r) * (t - x0) / (x1 - x0 || 1), Y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo || 1));
+      const m = o.small ? { l: 1, r: 5, t: 5, b: 3 } : { l: 0, r: 10, t: o.marks?.length ? 30 * K : 12 * K, b: 24 * K }, X = t => m.l + (width - m.l - m.r) * (t - x0) / (x1 - x0 || 1), Y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo || 1));
       const path = l => l.p.map((p, i) => { const x = X(p[0]).toFixed(1), y = Y(p[1]).toFixed(1); return i ? (step ? 'H' + x + 'V' + y : 'L' + x + ' ' + y) : 'M' + x + ' ' + y; }).join('') + (step ? 'H' + X(x1).toFixed(1) : '');
       const defs = s('defs'), grad = s('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }); grad.append(s('stop', { offset: 0, class: 'ch-g1' }), s('stop', { offset: 1, class: 'ch-g2' })); defs.append(grad); svg.append(defs);
       if (!o.small) {
         const grid = s('g', { class: 'ch-grid' });
-        for (const v of ticks(lo, hi, H < 190 ? 3 : 4)) { const y = Y(v); if (y < m.t - 12 || y > H - m.b + 1) continue; grid.append(s('path', { d: `M0 ${y.toFixed(1)}H${width}`, class: v === 0 ? 'zero' : null }), s('text', { x: 0, y: (y - 5).toFixed(1) }, minus((short[c.unit] || String)(v)))); }
-        const y0 = new Date(x0).getUTCFullYear(), y1 = new Date(x1).getUTCFullYear(), span = y1 - y0, room = Math.max(2, Math.floor(width / 78)), every = [1, 2, 5, 10, 20, 25, 50].find(k => span / k <= room) || 50; let free = -99;
-        for (let y = Math.ceil(y0 / every) * every; y <= y1; y += every) { const x = X(Date.UTC(y, 0, 1)); if (x < 16 || x > width - 16 || x < free) continue; free = x + 44; grid.append(s('text', { x: x.toFixed(1), y: H - 6, class: 'year' }, String(y))); }
+        for (const v of ticks(lo, hi, H < 190 ? 3 : 4)) { const y = Y(v); if (y < m.t - 12 * K || y > H - m.b + 1) continue; grid.append(s('path', { d: `M0 ${y.toFixed(1)}H${width}`, class: v === 0 ? 'zero' : null }), s('text', { x: 0, y: (y - 5).toFixed(1) }, minus((short[c.unit] || String)(v)))); }
+        const y0 = new Date(x0).getUTCFullYear(), y1 = new Date(x1).getUTCFullYear(), span = y1 - y0, room = Math.max(2, Math.floor(width / (78 * K))), every = [1, 2, 5, 10, 20, 25, 50].find(k => span / k <= room) || 50; let free = -99;
+        for (let y = Math.ceil(y0 / every) * every; y <= y1; y += every) { const x = X(Date.UTC(y, 0, 1)); if (x < 16 * K || x > width - 16 * K || x < free) continue; free = x + 44 * K; grid.append(s('text', { x: x.toFixed(1), y: H - 6 * K, class: 'year' }, String(y))); }
         svg.append(grid);
       }
       L.forEach((l, i) => {
@@ -66,17 +66,17 @@
       const taken = [];
       for (const k of o.marks || []) {
         const i = L.findIndex(l => l.id === k.line), p = L[i]?.p.find(q => q[2] === k.date); if (!p) continue;
-        const x = X(p[0]), y = Y(p[1]), w = k.label.length * 7.1 + 18, g = s('g', { class: 'ch-mark l' + i }), lx = Math.max(w / 2 + 1, Math.min(width - w / 2 - 1, x)); let ly = y - 24;
-        const hit = v => v < 12 || v > H - m.b - 12 || taken.some(t => Math.abs(t[0] - lx) < (t[2] + w) / 2 + 4 && Math.abs(t[1] - v) < 25);
-        for (const v of [y - 24, y + 24, y - 50, y + 50, y - 76, y + 76]) if (!hit(v)) { ly = v; break; } ly = Math.max(12, Math.min(H - m.b - 12, ly));
+        const x = X(p[0]), y = Y(p[1]), w = (k.label.length * 7.1 + 18) * K, g = s('g', { class: 'ch-mark l' + i }), lx = Math.max(w / 2 + 1, Math.min(width - w / 2 - 1, x)); let ly = y - 24 * K;
+        const hit = v => v < 12 * K || v > H - m.b - 12 * K || taken.some(t => Math.abs(t[0] - lx) < (t[2] + w) / 2 + 4 && Math.abs(t[1] - v) < 25 * K);
+        for (const v of [-24, 24, -50, 50, -76, 76].map(d => y + d * K)) if (!hit(v)) { ly = v; break; } ly = Math.max(12 * K, Math.min(H - m.b - 12 * K, ly));
         taken.push([lx, ly, w]);
-        g.append(s('path', { d: `M${x.toFixed(1)} ${(y + (ly < y ? -6 : 6)).toFixed(1)}V${(ly + (ly < y ? 11 : -11)).toFixed(1)}` }), s('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 5.5 }), s('rect', { x: (lx - w / 2).toFixed(1), y: (ly - 11).toFixed(1), width: w.toFixed(1), height: 22, rx: 11 }), s('text', { x: lx.toFixed(1), y: (ly + 4.3).toFixed(1) }, k.label)); svg.append(g);
+        g.append(s('path', { d: `M${x.toFixed(1)} ${(y + (ly < y ? -6 : 6)).toFixed(1)}V${(ly + (ly < y ? 11 : -11) * K).toFixed(1)}` }), s('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 5.5 }), s('rect', { x: (lx - w / 2).toFixed(1), y: (ly - 11 * K).toFixed(1), width: w.toFixed(1), height: 22 * K, rx: 11 * K }), s('text', { x: lx.toFixed(1), y: (ly + 4.3 * K).toFixed(1) }, k.label)); svg.append(g);
       }
       const hair = s('g', { class: 'ch-hair', visibility: 'hidden' }); hair.append(s('path')); L.forEach((l, i) => hair.append(s('circle', { r: 5, class: 'l' + i }))); svg.append(hair);
       const had = box.querySelector('svg') === document.activeElement; box.querySelector('svg')?.remove(); box.prepend(svg); if (had) svg.focus({ preventScroll: true });
       geo = { L, X, Y, H, m, hair, svg, x0, x1 }; box.classList.toggle('ch-in', seen); if (o.live) follow(svg);
     }
-    const label = L => c.title + '. ' + L.map(l => `${two ? l.name + ': f' : 'F'}rom ${show(c.unit, l.p[0][1])} in ${when(c.every, l.p[0][2])} to ${show(c.unit, l.p.at(-1)[1])} in ${when(c.every, l.p.at(-1)[2])}.`).join(' ');
+    const label = L => c.title + '. ' + L.map(l => `${two ? l.name + ': f' : 'F'}rom ${show(c.unit, l.p[0][1])} (${when(c.every, l.p[0][2])}) to ${show(c.unit, l.p.at(-1)[1])} (${when(c.every, l.p.at(-1)[2])}).`).join(' ');
     function point(i) {
       const { L, X, Y, H, m, hair } = geo, a = L[0].p; at = i = Math.max(0, Math.min(a.length - 1, i)); const p = a[i], x = X(p[0]);
       hair.setAttribute('visibility', 'visible'); hair.firstChild.setAttribute('d', `M${x.toFixed(1)} ${m.t - 8}V${H - m.b}`);

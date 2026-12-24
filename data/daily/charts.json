@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:51:22.412Z",
+ "updated": "2026-12-24T01:54:54.110Z",
  "charts": [
   {
    "id": "inflation",
@@ -441,7 +441,7 @@
    "title": "Jobs going",
    "kind": "line",
    "unit": "thousand",
-   "every": "quarter",
+   "every": "month",
    "shows": "How many jobs employers were trying to fill on one day each quarter.",
    "matters": "When there are plenty, workers can be choosy and pay tends to rise. When there are few, bosses can be.",
    "terms": [],

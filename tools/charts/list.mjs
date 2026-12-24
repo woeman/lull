@@ -83,7 +83,7 @@ export const CHARTS = [
     matters: 'More part-time work and shorter weeks both pull it down, so it says as much about how people live as how hard they work.',
     source: absBy('H5'), ...TABLES,
     lines: [{ id: 'hours', name: 'Hours a week', table: 'h5-data', series: 'GLFMHWAV', owners: ABS, min: 15, max: 50, atLeast: 500 }] },
-  { id: 'vacancies', group: 'Jobs', title: 'Jobs going', unit: 'thousand', every: 'quarter',
+  { id: 'vacancies', group: 'Jobs', title: 'Jobs going', unit: 'thousand', every: 'month',
     shows: 'How many jobs employers were trying to fill on one day each quarter.',
     matters: 'When there are plenty, workers can be choosy and pay tends to rise. When there are few, bosses can be.',
     source: absBy('H5'), ...TABLES,

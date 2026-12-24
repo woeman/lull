@@ -1,5 +1,11 @@
 /* The charts page and the chart of the day. Every colour comes from the theme, so all six looks work. */
-.obs-page{--ch-line:var(--obs-gold);--ch-line-2:var(--obs-teal-2);--ch-ink:var(--obs-ivory);--ch-soft:var(--obs-peri);--ch-grid:color-mix(in srgb,var(--obs-ivory) 11%,transparent);--ch-paper:var(--obs-navy);--ch-font:var(--obs-sans)}
+.obs-page{--ch-line:var(--obs-gold);--ch-ink:var(--obs-ivory);--ch-soft:var(--obs-peri);--ch-grid:color-mix(in srgb,var(--obs-ivory) 11%,transparent);--ch-paper:var(--obs-navy);--ch-font:var(--obs-sans)}
+.obs-page{--ch-line-2:#6ea8ff}
+html[data-lull-theme=museum] .obs-page{--ch-line-2:#2f74a8}
+html[data-lull-theme=after-hours] .obs-page{--ch-line-2:#7fa8e0}
+html[data-lull-theme=ocean] .obs-page{--ch-line-2:#f0a05a}
+html[data-lull-theme=blueprint] .obs-page{--ch-line-2:#ffb84d}
+html[data-lull-theme=old-atlas] .obs-page{--ch-line-2:#1f6f94}
 .cx{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 72px}
 .cx [hidden]{display:none!important}
 .cx-head{padding:clamp(20px,4vh,40px) 0 clamp(16px,3vh,26px)}

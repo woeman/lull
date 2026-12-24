@@ -8,7 +8,7 @@
 .ch-g2{stop-color:var(--ch-line);stop-opacity:0}
 .ch-grid path{stroke:var(--ch-grid);stroke-width:1;fill:none}
 .ch-grid .zero{stroke:var(--ch-soft);opacity:.65}
-.ch-grid text{fill:var(--ch-soft);font:500 12px/1 var(--ch-font,system-ui,sans-serif);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--ch-paper);stroke-width:3px;stroke-linejoin:round}
+.ch-grid text{fill:var(--ch-soft);font:500 calc(12px*var(--ch-k,1))/1 var(--ch-font,system-ui,sans-serif);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--ch-paper);stroke-width:3px;stroke-linejoin:round}
 .ch-grid .year{text-anchor:middle}
 .ch-line{fill:none;stroke:var(--ch-line);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .ch-line.l1{stroke:var(--ch-line-2)}
@@ -18,7 +18,7 @@
 .ch-mark path{stroke:var(--ch-line);stroke-width:1.2;opacity:.7}
 .ch-mark rect{fill:var(--ch-paper);stroke:var(--ch-line);stroke-width:1.2}
 .ch-mark.l1 circle,.ch-mark.l1 path,.ch-mark.l1 rect{stroke:var(--ch-line-2)}
-.ch-mark text{fill:var(--ch-ink);font:700 12.5px/1 var(--ch-font,system-ui,sans-serif);text-anchor:middle;font-variant-numeric:tabular-nums}
+.ch-mark text{fill:var(--ch-ink);font:700 calc(12.5px*var(--ch-k,1))/1 var(--ch-font,system-ui,sans-serif);text-anchor:middle;font-variant-numeric:tabular-nums}
 .ch-hair path{stroke:var(--ch-ink);stroke-width:1;opacity:.5}
 .ch-hair circle{fill:var(--ch-line);stroke:var(--ch-paper);stroke-width:2}
 .ch-hair .l1{fill:var(--ch-line-2)}
