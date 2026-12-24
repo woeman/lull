@@ -28,7 +28,7 @@
 .bub-link:hover{border-color:var(--obs-gold)}
 .bub-link small{display:block;margin-bottom:2px;font-size:12.5px;color:var(--obs-gold-2)}
 .bub .bub-word{padding:11px 14px;border-radius:12px;background:color-mix(in srgb,var(--obs-ivory) 6%,transparent);font-size:15px}
-.bub b{color:var(--obs-ivory);font-weight:600}
+.bub b,.bub strong{color:var(--obs-ivory);font-weight:600}
 .bub-chip b{color:inherit}
 .bub-why{margin-top:10px;border-top:1px solid color-mix(in srgb,var(--obs-ivory) 14%,transparent)}
 .bub-why>summary{padding:12px 0;color:var(--obs-gold-2);font:600 15px/1.3 var(--obs-sans);cursor:pointer}

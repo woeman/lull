@@ -238,7 +238,7 @@ async function refreshCredit(ledger, { fetchImpl, today }) {
   const rows = (await getText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCICREDIT', fetchImpl)).split(/\r?\n/).slice(1).map(l => l.split(',')).filter(r => isDay(r[0]) && r[1] && Number.isFinite(+r[1]));
   const [date, raw] = rows.at(-1) || [], v = +(+raw).toFixed(3); if (!date || Math.abs(v) > 8 || dayNumber(today) - dayNumber(date) > 40) throw new Error('FRED gave no usable credit index');
   const o = ledger.other.loans; if (date <= o.asOf && v === o.v) return '';
-  Object.assign(o, { v, asOf: date, say: `The wider loan market is ${v > 0.5 ? 'under strain too' : v > 0.1 ? 'a little tighter than usual' : 'calm'}. The Chicago Fed's credit index was ${v}, where zero is average and higher means tighter.`, when: 'week to ' + long(date), until: new Date(Date.parse(date) + 35 * 864e5).toISOString().slice(0, 10) });
+  Object.assign(o, { v, asOf: date, say: `The wider loan market is ${v > 0.5 ? 'under strain too' : v > 0.1 ? 'a little tighter than usual' : 'calm'}. On FRED, the Chicago Fed's credit index was ${v}, where zero is average and higher means tighter.`, when: 'week to ' + long(date), until: new Date(Date.parse(date) + 35 * 864e5).toISOString().slice(0, 10) });
   return 'New credit index read.';
 }
 

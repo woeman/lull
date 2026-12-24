@@ -46,14 +46,16 @@ globalThis.BubbleArt = (() => {
   }
 
   // Text with its money words underlined. A tap opens the plain meaning under the paragraph.
-  function plain(text, terms, seen = new Set(), tag = 'p') {
-    const p = el(tag), box = el('div', 'bb-text'), hits = [];
+  // Names given in "bold" stand out, so the day's economists are easy to spot.
+  function plain(text, terms, seen = new Set(), bold = []) {
+    const p = el('p'), box = el('div', 'bb-text'), hits = [];
     for (const t of terms || []) { if (seen.has(t.term)) continue; let m; try { m = new RegExp(t.match, 'i').exec(text); } catch { continue; } if (!m) continue; const a = m.index, b = a + m[0].length; if (hits.some(h => a < h.b && b > h.a)) continue; hits.push({ a, b, t }); seen.add(t.term); }
+    for (const name of bold) { const a = text.indexOf(name), b = a + name.length; if (a >= 0 && !hits.some(h => a < h.b && b > h.a)) hits.push({ a, b }); }
     hits.sort((x, y) => x.a - y.a); let at = 0, open = null; const note = el('p', 'bb-note'); note.hidden = true; note.setAttribute('role', 'status');
     for (const { a, b, t } of hits) {
-      p.append(text.slice(at, a)); const w = el('button', 'bb-term', text.slice(a, b)); w.type = 'button'; w.setAttribute('aria-expanded', 'false'); w.setAttribute('aria-label', text.slice(a, b) + ', what this means');
+      p.append(text.slice(at, a)); at = b; if (!t) { p.append(el('strong', '', text.slice(a, b))); continue; } const w = el('button', 'bb-term', text.slice(a, b)); w.type = 'button'; w.setAttribute('aria-expanded', 'false'); w.setAttribute('aria-label', text.slice(a, b) + ', what this means');
       w.addEventListener('click', () => { const same = open === w; open?.setAttribute('aria-expanded', 'false'); open = same ? null : w; note.hidden = same; if (!same) { w.setAttribute('aria-expanded', 'true'); note.replaceChildren(el('b', '', t.term + '. '), t.means); } });
-      p.append(w); at = b;
+      p.append(w);
     }
     p.append(text.slice(at)); box.append(p, note); return box;
   }

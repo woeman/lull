@@ -7,6 +7,7 @@
   const chip = g => h('span', { class: 'bub-chip is-' + g.colour, text: g.label });
   const from = list => h('span', { class: 'bub-src' }, list.map((x, i) => [i ? ', ' : 'Source: ', ext(x.link, x.name)]).flat());
   let data = null, at = 0;
+  const names = () => data.economists.map(e => e.name);
 
   function side(a, terms) {
     return h('li', null, h('p', { class: 'bub-q' }, a.q + ' ', h('b', { text: a.yes === null ? 'No reading' : a.yes ? 'Yes' : 'No' })), a.yes === null ? h('p', { text: a.why }) : B.plain(a.say, terms), a.yes === null ? null : h('p', { class: 'small' }, a.when[0].toUpperCase() + a.when.slice(1) + '. ', from(a.sources)), h('p', { class: 'small bub-rule' }, h('b', { text: 'The rule: ' }), a.rule));
@@ -18,8 +19,8 @@
     out.setAttribute('aria-labelledby', 'bub-tab-' + at);
     out.replaceChildren(...[
       h('div', { class: 'bub-head' }, h('h3', { text: g.name }), chip(g)), h('p', { class: 'small bub-about', text: g.about + '.' }),
-      B.plain(g.text, data.terms, seen), g.links.length ? h('div', { class: 'bub-links' }, g.links.map(jump)) : null,
-      h('p', { class: 'bub-word' }, h('b', { text: g.word.term + '. ' }), g.word.means),
+      B.plain(g.text, data.terms, seen, names()), g.links.length ? h('div', { class: 'bub-links' }, g.links.map(jump)) : null,
+      h('p', { class: 'bub-word' }, 'Word to know: ', h('b', { text: g.word.term + '. ' }), g.word.means),
       h('details', { class: 'bub-why' }, h('summary', { text: g.colour === 'none' ? 'Why there is no reading' : 'Why it says ' + g.label }), h('ul', null, side(g.puffed, data.terms), side(g.leak, data.terms)),
         g.other ? h('div', { class: 'bub-other' }, h('p', { class: 'bub-q' }, h('b', { text: 'The other side' })), B.plain(g.other.say, data.terms), h('p', { class: 'small' }, g.other.when[0].toUpperCase() + g.other.when.slice(1) + '. ', from([g.other]))) : null,
         g.past ? h('p', { class: 'small' }, 'The past boom: ', from([g.past])) : null),
@@ -41,7 +42,7 @@
       tabs, h('div', { id: 'bub-panel', class: 'bub-panel', role: 'tabpanel' }),
       h('div', { class: 'bub-end', id: 'bub-end' }, h('h3', { text: 'So where are we?' }),
         here >= 0 ? h('ol', { class: 'bub-track' }, data.track.map((t, i) => h('li', { class: i === here ? 'on' : null, 'aria-current': i === here ? 'step' : null }, h('i', { 'aria-hidden': 'true' }), t.name))) : null,
-        h('p', { class: 'bub-verdict' }, h('b', { text: data.name + '. ' }), data.line), B.plain(data.takeaway, data.terms, seen),
+        h('p', { class: 'bub-verdict' }, h('b', { text: data.name + '. ' }), data.line), B.plain(data.takeaway, data.terms, seen, names()),
         data.next ? h('p', { class: 'bub-watch' }, h('b', { text: 'What would change it. ' }), data.next) : null, data.changed.length ? h('p', { class: 'bub-watch' }, h('b', { text: 'Since last time. ' }), data.changed.join(' ')) : null,
         h('details', { class: 'bub-why' }, h('summary', { text: 'How the verdict works' }),
           h('p', { text: 'Each gauge answers two questions. Is it puffed up? Is air coming out? No to both is Steady, yes to one is Watch, and yes to both is Warning. The rules are fixed, and an answer needs a dated figure with a source. A gauge with an old figure loses its colour.' }),

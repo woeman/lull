@@ -210,7 +210,7 @@
       "link": "https://en.prothomalo.com/corporate/global/ql4k7h6w6p"
     },
     "loans": {
-      "say": "The wider loan market is calm. The Chicago Fed's credit index was 0.008, where zero is average and higher means tighter.",
+      "say": "The wider loan market is calm. On FRED, the Chicago Fed's credit index was 0.008, where zero is average and higher means tighter.",
       "when": "week to 11 December 2026",
       "until": "2027-01-15",
       "name": "Federal Reserve Bank of Chicago, via FRED",

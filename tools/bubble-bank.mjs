@@ -91,7 +91,7 @@ export const TERMS = [
   { term: 'FRED', match: '\\bFRED\\b', means: 'A free website of economic figures run by the Federal Reserve Bank of St. Louis, a branch of America\'s central bank. Anyone can look things up on it.' },
   { term: 'Chicago Fed\'s credit index', match: 'Chicago Fed\'s credit index', means: 'A weekly score for how easy it is to borrow in the US. Zero is the long-run average. Above zero means loans are harder to get than usual.' },
   { term: 'Credit spread', match: 'credit spreads?', means: 'The extra interest a borrower pays on top of what the US government pays. Wider means lenders are more worried.' },
-  { term: 'Points', match: '\\d points?', means: 'Percentage points. If a loan goes from 5% to 6%, that is up one point.' },
+  { term: 'Points', match: '(?<=\\d )points?', means: 'Percentage points. If a loan goes from 5% to 6%, that is up one point.' },
   { term: 'Capex', match: 'capex|capital expenditure', means: 'Money spent on things that last, such as buildings, chips and power gear.' },
   { term: 'Data centres', match: 'data ?cent(?:re|er)s?', means: 'Warehouses full of computers. AI runs in them, and they use a great deal of power.' },
   { term: 'Round', match: 'latest round|funding rounds?|fundraising', means: 'One go at raising money, when a company sells new shares to investors.' },
