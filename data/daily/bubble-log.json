@@ -88,12 +88,12 @@
         "sales": "past"
       },
       "texts": {
-        "spending": "One of the four has trimmed its plan for 2026. Microsoft went from about US$175 billion to about US$170 billion and blamed late deliveries.",
-        "chips": "Companies buy AI chips from Nvidia, the main maker. Thomas Malthus warned of a glut, when more goods are made than people will buy at a price that pays. For its quarter to 25 October 2026, Nvidia sold US$115.8 billion, up 103% from a year earlier, though three buyers made up 36% of sales.",
+        "spending": "Four big tech firms spent US$201.9 billion on buildings and equipment while making US$175.5 billion in cash between July and September 2026, so they spent more than they made. On the calmer side, Microsoft said on 28 October 2026 that customers still want more than it can supply.",
+        "chips": "Nvidia sold US$115.8 billion and expects about US$130 billion next, in a quarter that is one week longer. Thomas Malthus warned of a glut: more goods made than people will buy at a price that pays.",
         "funding": "OpenAI cut its latest round from US$30 billion to as much as US$20 billion, and its asking price from at least US$1.4 trillion to US$1.25 trillion. John Maynard Keynes said investors often guess what others will pay next, instead of what a thing will earn.",
-        "loans": "This gauge turns worse if bank rules tighten or extra interest rises, and better if they ease. Hyman Minsky argued that long good times tempt people to borrow more, and that this is what makes good times end. From June to 18 December 2026, extra interest on Oracle debt over ten years went from about 1.6 points to about 3.56 points.",
-        "sales": "The Nasdaq share index peaked on 10 March 2000 and fell 78% by late 2002. In contrast, today's firms have large sales. In October and November 2026, OpenAI and Anthropic sold at a combined pace of about US$131 billion a year, though the big four built at a pace of about US$808 billion a year from July to September 2026.",
-        "end": "5 of 5 gauges are puffed up and 2 of 5 are losing air. That is what the rules call a wobble. Eugene Fama doubts that anyone can reliably spot a bubble before it ends, so treat every gauge like this one with care."
+        "loans": "The extra interest on Oracle's 10-year debt, its credit spread, went from about 1.6 points to about 3.56 points. Hyman Minsky argued that long good times tempt people to borrow more, and that this is what makes good times end.",
+        "sales": "Their combined pace is up from about US$105 billion in August. OpenAI, though, was reported flat at about US$50 billion from the end of September to the end of November.",
+        "end": "The verdict from the rules is a wobble, as AI looks stretched and some air is getting out. Five of five gauges are puffed up, and two of five are losing air, which are Funding and Loans. Eugene Fama doubts that anyone can reliably spot a bubble before it ends, so treat every gauge like this one with care."
       }
     }
   ]
