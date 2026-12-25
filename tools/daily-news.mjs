@@ -15,7 +15,10 @@ export const FLASH_MODEL = 'gemini-3.8-flash';
 export const FLASH_LITE_MODEL = 'gemini-3.5-flash-lite';
 export const MAX_CALLS = 40;
 export const MAX_PAID_LENS_CALLS = 30;
-export const LENS_MAX_OUTPUT_TOKENS = 8192;
+// Gemini's own thinking counts towards this. At 8192 the checks of about 150 sentences were cut off and had to be asked again.
+export const LENS_MAX_OUTPUT_TOKENS = 24576;
+// A long check needs longer than a short story does.
+export const LENS_TIMEOUT_MS = 150000;
 export const QUICK_READ_LIMIT = 350;
 const SUMMARY_WORDS = 30;
 const STAY_ON_BACKUP = 3;
@@ -841,7 +844,7 @@ function quotaDetails(raw) {
   return { perDay, perMinute, seconds };
 }
 
-export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_LITE_MODEL], log = console, retryDelayMs = 5000, maxOutputTokens = 16384, reserve = null }) {
+export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_LITE_MODEL], log = console, retryDelayMs = 5000, maxOutputTokens = 16384, timeoutMs = 90000, reserve = null }) {
   let calls = 0;
   let prefer = 0;
   let stayFor = 0;
@@ -888,7 +891,7 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
         const r = await fetchImpl('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-          signal: AbortSignal.timeout(90000),
+          signal: AbortSignal.timeout(timeoutMs),
           body: JSON.stringify({
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
             generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens }
@@ -917,7 +920,7 @@ export function createGemini({ apiKey, fetchImpl, models = [FLASH_MODEL, FLASH_L
                 const again = await fetchImpl('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
                   method: 'POST',
                   headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-                  signal: AbortSignal.timeout(90000),
+                  signal: AbortSignal.timeout(timeoutMs),
                   body: JSON.stringify({
                     contents: [{ role: 'user', parts: [{ text: prompt }] }],
                     generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens }
@@ -1736,7 +1739,7 @@ export async function runDailyNews(opts = {}) {
   const gemini = opts.gemini || createGemini({ apiKey, fetchImpl, log });
   const paidLenses = Boolean(opts.lensGemini || imageKey);
   const lensGemini = opts.lensGemini
-    || (imageKey && !opts.gemini ? createGemini({ apiKey: imageKey, fetchImpl, log, maxOutputTokens: LENS_MAX_OUTPUT_TOKENS, retryDelayMs: opts.retryDelayMs, reserve: () => reserveLensCall() }) : gemini);
+    || (imageKey && !opts.gemini ? createGemini({ apiKey: imageKey, fetchImpl, log, maxOutputTokens: LENS_MAX_OUTPUT_TOKENS, timeoutMs: LENS_TIMEOUT_MS, retryDelayMs: opts.retryDelayMs, reserve: () => reserveLensCall() }) : gemini);
   let reserveLensCall = async () => true;
   const lensCountsItself = Boolean(imageKey && !opts.gemini && !opts.lensGemini);
   const feeds = opts.feeds || FEEDS;

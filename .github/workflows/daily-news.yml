@@ -25,7 +25,7 @@ jobs:
   daily-news:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/grok/daily-news' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/grok/daily-pictures')
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - name: Check out this branch
         uses: actions/checkout@v4
@@ -52,6 +52,8 @@ jobs:
 
       - name: Write today's stories and market numbers
         id: news
+        # Stories are saved as they pass, so if this step runs out of time, the next steps still publish what it has.
+        timeout-minutes: 38
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_IMAGE_KEY: ${{ secrets.GEMINI_IMAGE_KEY }}
