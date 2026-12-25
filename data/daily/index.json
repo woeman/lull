@@ -35,6 +35,18 @@
         "politics",
         "tech"
       ]
+    },
+    {
+      "dateISO": "2026-12-26",
+      "title": "Peter Malinauskas faces tough SA political year",
+      "topic": "politics",
+      "source": "ABC News Australia",
+      "topics": [
+        "politics",
+        "markets",
+        "tech",
+        "insurance"
+      ]
     }
   ]
 }
