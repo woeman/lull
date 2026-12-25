@@ -1,17 +1,20 @@
-// Branch-only trial: runs the stricter lens check over today's saved lenses and prints the result. Saves nothing.
-import { readFile } from 'node:fs/promises';
-import { FRAMEWORKS, checkLenses, createGemini, readArticle } from './daily-news.mjs';
-const day = JSON.parse(await readFile(new URL('../data/daily/2026-12-25.json', import.meta.url), 'utf8'));
-const gemini = createGemini({ apiKey: process.env.GEMINI_API_KEY, fetchImpl: fetch, log: console });
-await Promise.all(day.stories.map(async story => {
-  const page = await readArticle(story.link, fetch);
-  if (!page.ok) { console.log('UNREAD ' + story.id + ' ' + page.reason); return; }
-  let used = 0;
-  const out = await checkLenses({
-    story, frameworks: story.frameworks, lenses: FRAMEWORKS, spotlight: story.spotlight?.trimmed ? null : story.spotlight,
-    sourceText: [story.title, page.text].join('\n'), callsLeft: () => 5 - used, log: console,
-    generate: (prompt, schema) => { used++; return gemini.generate(prompt, schema); }
-  });
-  console.log('RESULT ' + story.id + ' ' + Object.keys(out.frameworks).length + ' of 8 lenses kept, ' + used + ' calls ' + JSON.stringify(out.why));
-  console.log('JSON ' + story.id + ' ' + JSON.stringify({ frameworks: out.frameworks, spotlight: out.spotlight }));
-}));
+// Branch-only trial: puts the mended lenses in a copy of today's file, blanks all of insurance's and one of markets',
+// and lets the real news run write the blank ones again on the free key. Nothing is committed.
+import { readFile, writeFile } from 'node:fs/promises';
+import { newNotes, runDailyNews } from './daily-news.mjs';
+const dateISO = '2026-12-25';
+const path = new URL('../data/daily/' + dateISO + '.json', import.meta.url);
+const mended = JSON.parse(await readFile(new URL('./try-lenses-data.json', import.meta.url), 'utf8'));
+const day = JSON.parse(await readFile(path, 'utf8'));
+for (const story of day.stories) {
+  if (story.id === 'insurance') { delete story.frameworks; delete story.spotlight; } else story.frameworks = mended[story.id].frameworks;
+}
+day.complete = false;
+day.missing = ['markets.lenses', 'insurance.lenses'];
+await writeFile(path, JSON.stringify(day, null, 2) + '\n');
+const notes = newNotes();
+const result = await runDailyNews({ dateISO, now: new Date('2026-12-25T10:00:00Z'), imageKey: '', notes, comic: false });
+const after = JSON.parse(await readFile(path, 'utf8'));
+console.log('RESULT ' + result.status + ' missing ' + JSON.stringify(after.missing) + ' ' + JSON.stringify(notes.lens));
+for (const story of after.stories) console.log('RESULT ' + story.id + ' ' + Object.keys(story.frameworks || {}).length + ' lenses');
+for (const id of ['markets', 'insurance']) { const s = after.stories.find(x => x.id === id); console.log('JSON ' + id + ' ' + JSON.stringify({ frameworks: id === 'markets' ? { game: s.frameworks?.game } : s.frameworks, spotlight: s.spotlight })); }
