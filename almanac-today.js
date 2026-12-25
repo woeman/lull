@@ -119,7 +119,7 @@
     { id: 'reflection', name: 'Mantra and reflection', view: n => ({ mantra: at(X.mantras, n + 2), faith: at(X.faith, n + 4) }) }
   ];
   const isOn = c => home.cards[c.id] ?? !!c.on;
-  let visiting = '';   // a card opened from an old link shows for this visit even when it is switched off
+  let asPoem = false, visiting = '';   // a card opened from an old link shows for this visit even when it is switched off
 
   // ---------- News ----------
   const TOPICS = [['markets', 'Markets'], ['politics', 'Politics'], ['tech', 'AI & tech'], ['insurance', 'Insurance']];
@@ -320,7 +320,7 @@
   }
   function drawCards() {
     const list = CARDS.filter(c => isOn(c) || c.id === visiting);
-    $('#cards').replaceChildren(...list.map(c => drawCard(c)));
+    $('#cards').replaceChildren(...list.map(c => drawCard(c, c.id === 'quote' && asPoem ? Math.abs(dayNum % 2) : 0)));
     $('#cards-empty').hidden = !!list.length;
     note();
   }
@@ -390,6 +390,8 @@
     drawNews(); note();
   }
   H.openers.today = (detail, first) => {
+    // Quotes and poems share a card and take turns by day, so a link to the poem opens the nearest one.
+    asPoem = detail === 'poem'; if (asPoem) detail = 'quote';
     if (detail) visiting = detail;
     else if (first && forcedWonder >= 0 && !visiting) visiting = 'world';
     if (first) { drawCards(); drawMarkets(); drawChart(); loadDay((location.hash.match(/^#today\/([\w-]+)/) || [])[1]); }

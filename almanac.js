@@ -166,7 +166,7 @@
   // ---------- Tabs ----------
   const TABS = ['today', 'visualise', 'remember'];
   // Addresses from before the three tabs still land in the right place.
-  const OLD = { sky: ['visualise', 'sky'], time: ['visualise', 'time'], place: ['visualise', 'atlas'], words: ['today', 'word'], ideas: ['today', 'thinker'], languages: ['today', 'languages'], history: ['today', 'otd'], reflection: ['today', 'reflection'] };
+  const OLD = { sky: ['visualise', 'sky'], time: ['visualise', 'time'], place: ['visualise', 'atlas'], words: ['today', 'word'], poem: ['today', 'poem'], idiom: ['today', 'idiom'], ideas: ['today', 'thinker'], languages: ['today', 'languages'], history: ['today', 'otd'], reflection: ['today', 'reflection'] };
   const openers = {}, opened = new Set();
   let tab = '';
   function go(id, detail, { push = true, focus = false } = {}) {
