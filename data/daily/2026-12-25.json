@@ -10,8 +10,6 @@
   "topic": "markets",
   "complete": false,
   "missing": [
-    "markets.long",
-    "politics.long",
     "tech.long"
   ],
   "stories": [
@@ -190,7 +188,34 @@
       "link": "https://www.theguardian.com/business/2026/dec/25/property-house-prices-australia-falling-mortgage-interest-rates-sydney-melbourne-brisbane-adelaide-perth-hobart-darwin",
       "published": "25 December 2026",
       "lead": true,
-      "rank": 9
+      "rank": 9,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "Turning back the clock",
+            "text": "Australia's housing market has registered its sharpest downturn in roughly four decades, with median prices dropping over 10% since their April summit. Forecasters differ on how far the descent will run: AMP anticipates a peak-to-trough slide of 18%, an outcome that would merely return valuations to 2023 marks, whilst Commonwealth Bank projects a 14% fall and Westpac anticipates 13%. AMP chief economist Shane Oliver conceded that predicting the exact trajectory remains a bit of a guessing game, given the ongoing convergence of elevated rates, tax increases on investors, rising unemployment, and bruised consumer sentiment."
+          },
+          {
+            "heading": "The pandemic hangover",
+            "text": "Holiday playgrounds have not escaped the chill. Cotality analyst Gerard Burg observed that coastal communities that flourished during pandemic-era sea changes are sustaining sharper declines than more affordable inland locations, as prospective purchasers postpone non-essential relocations and second-home purchases. In the state capitals, Sydney, Brisbane, and Perth are enduring the steepest declines. Melbourne appears slightly sturdier, with Westpac forecasting a 3% uplift, while Hobart and Darwin remain the only capital cities where valuations stay marginally higher than twelve months prior."
+          },
+          {
+            "heading": "The crowded house",
+            "text": "Crippling living expenses are also putting an end to the spacious isolation of remote working. An investigation of workforce data by Grattan Institute researcher Matt Bowes revealed that home-sharing rates have surged well above pre-pandemic levels, as citizens squeeze under shared roofs to divide shelter expenses. Landlords have likewise retreated: new lending to property investors shrank at a record pace during 2026, and monthly investor credit growth decelerated to 0.22% in November, its weakest performance since 2023. Everyday homeowners show little enthusiasm to enter the fray either, with a Westpac survey revealing just 5.9% of consumers plan to sell in the coming year, alongside 10.6% intending to buy, both matching troughs not seen since 2019."
+          },
+          {
+            "heading": "Waiting on the Reserve Bank",
+            "text": "Any eventual revival rests on the Reserve Bank board. Independent economist Cameron Kusher warned that in the absence of a cash rate cut, property demand is unlikely to rebound before 2028. Even if official relief arrives, mortgage rates near 6% will curb any dramatic resurgence. Challenger chief economist Jonathan Kearns pointed out that there is no indication the ultra-cheap finance of the 2010s will make a comeback in the late 2020s."
+          }
+        ],
+        "sources": [
+          {
+            "name": "Guardian Australia",
+            "link": "https://www.theguardian.com/business/2026/dec/25/property-house-prices-australia-falling-mortgage-interest-rates-sydney-melbourne-brisbane-adelaide-perth-hobart-darwin"
+          }
+        ],
+        "words": 375
+      }
     },
     {
       "id": "insurance",
@@ -570,7 +595,34 @@
       "link": "https://www.theguardian.com/australia-news/2026/dec/24/victoria-coalition-ditch-gas-appliance-ban-politics-analysis",
       "published": "24 December 2026",
       "lead": false,
-      "rank": 10
+      "rank": 10,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "Disconnections and policy reversals",
+            "text": "During 2025, the number of Victorian homes disconnecting from the gas network exceeded new connections for the first time. However, the newly elected Coalition government under Premier Jess Wilson promptly scrapped planned prohibitions on domestic gas appliances. These scrapped measures had been designed to ban gas connections in newly constructed homes from January and require replacement water heaters to be electric from March. Describing its approach as a defence of gas and consumer choice aimed at reducing household expenses, the government mandated that all new dwellings possess the capacity for a gas connection."
+          },
+          {
+            "heading": "Dwindling reserves and rising prices",
+            "text": "Victoria’s deep dependence on gas began during the 1970s, sustained by low-cost extraction from Bass Strait fields that eventually connected roughly 2.2 million residences and businesses. Those historical reserves have become heavily depleted. Data from the Australian Energy Market Operator indicates that Victorian annual gas production will fall sharply from 242 petajoules in 2026 to 114 petajoules in 2030, before reaching merely nine petajoules by 2035. Melbourne energy analyst Tim Baxter pointed out that residential gas bills have climbed by more than 50 per cent across five years because the state is simply running out of gas."
+          },
+          {
+            "heading": "Financial pressures on consumers",
+            "text": "Kat Lucas-Healey of Environment Victoria warned that this policy forces home purchasers and developers to finance the continuing expansion of gas infrastructure managed by private companies. Grattan Institute analyst Hamish McKenzie observed that with residents already disconnecting, fixed network expenses are concentrated onto fewer remaining users, threatening a compounding cycle of rising tariffs. Grattan research indicated that Melbourne dwellings switching space heating, water heating, and cooking appliances from gas to electricity could save $13,900 over a decade, accounting for appliance replacements. Furthermore, separate modelling showed that fully electrifying properties while adding rooftop solar panels and batteries could trim power bills by 82 to 94 per cent."
+          },
+          {
+            "heading": "The broader transition",
+            "text": "Although state authorities intend to authorise additional gas exploration, specialists argue that such ventures remain speculative and incapable of solving the looming shortfall. Nationally, residential gas consumption has already dropped by 16 per cent since 2020 through voluntary household choices rather than legislative compulsion. McKenzie noted that other jurisdictions without direct access to Bass Strait gas routinely feature all-electric households, concluding that the exhaustion of cheap local gas makes Victoria’s transition away from the fuel unavoidable."
+          }
+        ],
+        "sources": [
+          {
+            "name": "Guardian Australia",
+            "link": "https://www.theguardian.com/australia-news/2026/dec/24/victoria-coalition-ditch-gas-appliance-ban-politics-analysis"
+          }
+        ],
+        "words": 388
+      }
     },
     {
       "id": "tech",
