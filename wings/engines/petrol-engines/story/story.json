@@ -1,0 +1,902 @@
+{
+  "title": "One second inside an engine",
+  "chapters": [
+    {
+      "id": "the-key",
+      "title": "The key",
+      "paragraphs": [
+        {
+          "text": "You turn the key on a cold morning, and the dashboard lights glow, then go out. That brief check is the car proving its lamps work. If no lights come on at all, the battery may already be flat, and the engine has not even been asked to turn. If the lights do come on, the car still has not started. Something has to turn the engine before petrol can burn and keep it running.",
+          "view": "dashboard",
+          "facts": [
+            "wont-start/F1"
+          ]
+        },
+        {
+          "text": "Why can't the first burn start the engine by itself? A petrol engine burns fuel and air inside closed cylinders to push pistons, the plugs that slide inside those cylinders, but the burns can continue only once the engine is already moving. The starter motor is the electric motor that turns the engine over for those first turns. It needs a large, brief burst of current, more than the lights ask for, and the battery is built to give that burst.",
+          "view": "starter",
+          "facts": [
+            "wont-start/F20",
+            "wont-start/F5",
+            "wont-start/F11"
+          ]
+        },
+        {
+          "text": "The key does not pour that burst straight into the starter. It sends a small current to a starter relay, a switch whose coil turns magnetic and closes the heavy circuit the starter needs. If the battery cannot supply enough voltage, you hear a click and the engine does not turn. The click is the starter being asked to work, and the battery failing to answer with enough current.",
+          "view": "starter",
+          "facts": [
+            "wont-start/F12",
+            "wont-start/F5"
+          ]
+        },
+        {
+          "text": "A cold morning makes that failure more likely, and it does so from two sides. Cold slows the chemical reactions inside the battery, so the battery supplies less power just when the starter asks for the most. Cold also thickens the engine oil, and thicker oil makes the engine harder to turn over. The starter is pulling against a heavier engine with a weaker battery, which is why a car that started on a warm evening can struggle now.",
+          "view": "whole",
+          "facts": [
+            "wont-start/F15",
+            "servicing/F9"
+          ]
+        },
+        {
+          "text": "Oil is doing a quieter job while this happens. It leaves a thin film between metal parts that slide against each other, so those parts are not grinding dry while the cold engine turns. If the red oil-pressure light stays on after the engine starts, that film may already be failing, and metal against metal can damage the engine quickly. A cold start that succeeds can still be hiding a fault the light is trying to show.",
+          "view": "cut-open",
+          "facts": [
+            "servicing/F9",
+            "warning-lights/F11",
+            "warning-lights/F12"
+          ]
+        },
+        {
+          "text": "Suppose the engine does catch. The battery is not finished, but it is no longer working alone. The alternator, a generator driven by the running engine, supplies the lights and pushes current back into the battery, replacing what the start used. Short trips leave the alternator too little time to do that, so a battery can manage yesterday's drive and still be too weak for the next cold morning.",
+          "view": "whole",
+          "facts": [
+            "wont-start/F13",
+            "wont-start/F18",
+            "wont-start/F6"
+          ]
+        },
+        {
+          "text": "The engine is turning under its own burns now, yet one cylinder still has to turn a breath of air into a push. What has to happen to that breath, and to the mist of petrol mixed with it, before the engine can keep going without the starter?",
+          "view": "cut-open",
+          "facts": [
+            "wont-start/F5",
+            "wont-start/F19",
+            "petrol-engines/F4"
+          ]
+        },
+        {
+          "text": "Before you touch anything, know what can hurt you. Battery acid can severely burn skin and eyes and cause blindness, because it is strongly corrosive sulfuric acid, so wear eye protection and gloves, keep children away, and if it splashes you flush at once with large amounts of clean water and seek urgent medical help. The battery can give off flammable hydrogen, especially while charging, and a spark, a flame, a cigarette or metal bridging the terminals can ignite that gas and make the battery explode, so never charge a battery that is cracked, leaking, smelling of rotten eggs, low on fluid or possibly frozen. Belts, the starter and the cooling fan can catch clothing or a cable, and the fan can keep spinning after the ignition is off, so keep your hands and clothing clear. A car held up only by a jack can fall and crush you, so never get under it.",
+          "view": "whole",
+          "facts": [
+            "wont-start/F29",
+            "wont-start/F30",
+            "wont-start/F32",
+            "overheating/F31",
+            "wont-start/F28",
+            "servicing/F16",
+            "servicing/F26"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-cylinder",
+      "title": "One cylinder",
+      "paragraphs": [
+        {
+          "text": "The starter is already turning the engine, and still the car has not caught. Why isn't turning enough? Because the engine cannot keep itself going until something inside it pushes. That push has to come from a burn in a cylinder, a closed metal chamber, and it has to move a piston, the plug that slides up and down inside. Until that first burn, the starter is only dragging the engine through a motion it cannot yet continue alone.",
+          "view": "cut-open",
+          "facts": [
+            "wont-start/F20",
+            "wont-start/F5",
+            "petrol-engines/F2"
+          ]
+        },
+        {
+          "text": "If one shove were the whole job, why does the piston keep sliding afterwards? Because a cylinder that has just pushed is full of burned gas, and the next burn needs a fresh breath. So the engine repeats four strokes. The piston draws fuel and air in, squeezes them, is driven down by the burn, and pushes the leftovers out. Leave one out, and the next burn has no fresh mixture sealed in, and no cleared cylinder waiting to receive it.",
+          "view": "cut-open",
+          "facts": [
+            "petrol-engines/F2",
+            "petrol-engines/F4",
+            "petrol-engines/F5"
+          ]
+        },
+        {
+          "text": "Where does that breath come from? On the intake stroke the piston moves down and pulls fuel and air in. Petrol arrives as a fine mist from the injectors, because mist meets air more evenly than a splash lying in the bottom of the chamber. Pressing the accelerator opens the throttle, a valve that regulates how much air and fuel the cylinders take, so the size of the breath follows your foot. Lift your foot, and less mixture comes in.",
+          "view": "intake",
+          "facts": [
+            "petrol-engines/F4",
+            "petrol-engines/F21",
+            "petrol-engines/F22"
+          ]
+        },
+        {
+          "text": "The cylinder is full, so why not light the mixture at once? Because an open chamber cannot hold the push the burn is about to make. Valves, the flaps that open and close the paths in and out, shut. Only then does the rising piston compress the trapped mixture. Leave a valve open and the rising piston shoves the mixture back out, and the burn would have nothing sealed in to press against.",
+          "view": "valves",
+          "facts": [
+            "petrol-engines/F4"
+          ]
+        },
+        {
+          "text": "Squeezing still does not light petrol. A diesel engine can ignite its fuel by compressing air until the air is hot enough, which is why it needs no spark plug for that job. A petrol engine lights the mixture with a spark instead. The battery offers 12 volts, and that is not enough to jump the gap in the plug, so an ignition coil steps the voltage up to about 40,000 volts at the moment the spark is needed. Without that jump, the squeezed mixture stays dark.",
+          "view": "ignition-coil",
+          "facts": [
+            "petrol-engines/F19",
+            "wont-start/F24",
+            "petrol-engines/F20",
+            "wont-start/F23"
+          ]
+        },
+        {
+          "text": "The spark itself is small, so why does the heavy piston move? Because the spark starts a flame, and the flame burns steadily across the cylinder instead of setting the whole mixture off at once. A gas flame travels across a stove burner in that same steady way. Burning the compressed mixture raises temperature and pressure, and the expanding gas drives the piston down. That shove is the power stroke. Fuel that lights on its own, ahead of the flame, is knock, and the pressure spike it makes can damage parts.",
+          "view": "spark",
+          "facts": [
+            "petrol-engines/F7",
+            "petrol-engines/F5",
+            "petrol-engines/F8",
+            "petrol-engines/F9"
+          ]
+        },
+        {
+          "text": "If the burn is the point of the cycle, why does the piston keep moving after the shove? Because only the power stroke produces usable power, and it comes once every two turns of the crankshaft, the shaft that turns the piston's up-and-down slide into spin. The other strokes fill the cylinder, squeeze the mixture and clear the burned gas. Without them, the next shove would have nothing fresh to burn, and the crankshaft would have nothing new to turn.",
+          "view": "power",
+          "facts": [
+            "petrol-engines/F6",
+            "petrol-engines/F10"
+          ]
+        },
+        {
+          "text": "The shove is over, and the cylinder is full of burned gas. The piston rises and pushes that gas out through an open valve, because a cylinder still packed with exhaust cannot take the next breath. Then the cycle begins again. One cylinder has pushed once and waited through the rest of its turns. How do several cylinders, each waiting like this, keep the crankshaft turning smoothly, and what is the rev counter counting while they do?",
+          "view": "exhaust-stroke",
+          "facts": [
+            "petrol-engines/F5",
+            "petrol-engines/F2",
+            "petrol-engines/F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cylinders-and-flywheel",
+      "title": "Several cylinders and a heavy wheel",
+      "paragraphs": [
+        {
+          "text": "One cylinder has pushed, and then it has to fill, squeeze and clear before it can push again. During those waiting strokes the crankshaft would slow, and the car would feel every gap. A multi-cylinder engine does not ask one cylinder to cover those gaps. The cylinders fire one at a time, in a set order, rather than all at once, so another cylinder can be on its power stroke while the first is getting ready.",
+          "view": "firing-order",
+          "facts": [
+            "petrol-engines/F6",
+            "petrol-engines/F11"
+          ]
+        },
+        {
+          "text": "Why not fire them all together and take one huge shove? Because a single shared burn would hit the crankshaft once and then leave it waiting through the same empty strokes. Firing in order spaces the power strokes out. The crankshaft still receives separate pushes. What changes is how often a push arrives, so the waits between shoves grow shorter and the spin grows less ragged.",
+          "view": "firing-order",
+          "facts": [
+            "petrol-engines/F11",
+            "petrol-engines/F6"
+          ]
+        },
+        {
+          "text": "Those pushes still arrive as straight slides, and a spinning crankshaft is what the rest of the car can use. Each piston moves up and down. The crankshaft converts that straight motion into rotary motion, the way a bicycle crank turns the up-and-down push of a foot into a circle. These pushes come from burning gas, and they arrive from more than one cylinder.",
+          "view": "crankshaft",
+          "facts": [
+            "petrol-engines/F10"
+          ]
+        },
+        {
+          "text": "Spaced pushes are still separate pushes. Between one firing and the next, the crankshaft would lose speed if nothing carried it across the gap. A heavy flywheel on the crankshaft stores rotational energy from each firing and smooths the pulses out. It is not making extra power. It holds some of the spin from one shove and gives that spin back while the next cylinder gets ready, which is why the engine can settle into a steady beat.",
+          "view": "flywheel",
+          "facts": [
+            "petrol-engines/F12"
+          ]
+        },
+        {
+          "text": "The rev counter is showing that beat, not the speed of the road. It measures how fast the crankshaft is spinning, in revolutions per minute, and the dial is marked in thousands. A higher reading means the crankshaft is turning faster. It does not, by itself, mean the car is travelling faster, because a later set of gears can change how that spin becomes wheel speed. For now the needle is counting engine turns.",
+          "view": "dashboard",
+          "facts": [
+            "petrol-engines/F13",
+            "petrol-engines/F15"
+          ]
+        },
+        {
+          "text": "The beat can quicken without becoming a different kind of burn. Pressing the accelerator opens the throttle, and more air and fuel enter the cylinders. More mixture, burned in the same way, lets the crankshaft speed up. The flywheel still smooths the pulses, but the pulses arrive more often because the whole cycle is repeating faster. The rising sound is that quicker beat.",
+          "view": "throttle",
+          "facts": [
+            "petrol-engines/F22",
+            "petrol-engines/F2",
+            "petrol-engines/F12"
+          ]
+        },
+        {
+          "text": "A smooth beat can still hide a missing shove. If fuel in one cylinder fails to burn properly, that cylinder misfires and misses its push. Worn spark plugs can cause that misfire, along with hard starting and rough running. The firing order is still there, but one shove is absent, and the flywheel cannot invent a push that never happened. The beat you hear as roughness is a gap the flywheel could not fill.",
+          "view": "spark",
+          "facts": [
+            "warning-lights/F22",
+            "servicing/F24",
+            "petrol-engines/F11",
+            "petrol-engines/F12"
+          ]
+        },
+        {
+          "text": "The crankshaft is now spinning smoothly, and the rev counter is counting those turns. The burn that made the spin also made heat, and the spin is only the smaller part of what the petrol gave up. If the rev counter shows how fast the engine is turning, where did the rest of the energy in that mist of petrol go?",
+          "view": "energy",
+          "facts": [
+            "petrol-engines/F1",
+            "petrol-engines/F13",
+            "petrol-engines/F31",
+            "petrol-engines/F30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-energy-goes",
+      "title": "Where the energy goes",
+      "paragraphs": [
+        {
+          "text": "The crankshaft is spinning, yet most of the petrol never becomes that spin. A heat engine working in a cycle cannot turn all its fuel heat into useful work, so some energy must leave as heat. That limit belongs to the machine, not to this car.",
+          "view": "energy",
+          "facts": [
+            "petrol-engines/F29",
+            "petrol-engines/F1"
+          ]
+        },
+        {
+          "text": "In real driving, only about 15% to 20% of the fuel's energy reaches the wheels. Roughly 80% to 85% is lost or used by accessories. Most of the burn becomes waste heat, and the exhaust and cooling system must carry it away or the metal will not stay within safe limits.",
+          "view": "energy",
+          "facts": [
+            "petrol-engines/F30",
+            "overheating/F9",
+            "petrol-engines/F31"
+          ]
+        },
+        {
+          "text": "At 32 megajoules a litre and 20% wheel efficiency, 10 litres hold 320 megajoules: 64 move the car, and 256 leave as waste through the exhaust and cooling system.",
+          "view": "energy",
+          "facts": [
+            "petrol-engines/F33",
+            "petrol-engines/F32",
+            "petrol-engines/F31"
+          ]
+        },
+        {
+          "text": "Heat left in the metal can damage it. Metal grows when heated, and a bolted part that cannot expand builds up force. Aluminium grows roughly twice as much as iron, so an alloy head on a cast-iron block can stress the joint, and extreme heat can warp it.",
+          "view": "cut-open",
+          "facts": [
+            "overheating/F35",
+            "overheating/F36",
+            "overheating/F37"
+          ]
+        },
+        {
+          "text": "The head gasket seals the cylinder head to the block and keeps oil and coolant apart. Overheating is the most common reason it fails. Without cooling, the engine can seize and stop turning.",
+          "view": "cut-open",
+          "facts": [
+            "overheating/F38",
+            "overheating/F39",
+            "overheating/F40"
+          ]
+        },
+        {
+          "text": "The engine carries heat away in coolant. The liquid mixes water with antifreeze, which lowers the freezing point and raises the boiling point. A water pump pushes it through passages around the chambers where fuel burns.",
+          "view": "coolant",
+          "facts": [
+            "overheating/F10",
+            "overheating/F11",
+            "petrol-engines/F37",
+            "petrol-engines/F34",
+            "overheating/F14"
+          ]
+        },
+        {
+          "text": "Hot coolant has to give its heat up in the radiator, where fins let passing air take it. When the car crawls, a fan forces air through those fins. A thermostat keeps coolant out of the radiator until the engine is warm, then holds the temperature steady.",
+          "view": "radiator",
+          "facts": [
+            "petrol-engines/F35",
+            "overheating/F16",
+            "overheating/F17",
+            "overheating/F25",
+            "petrol-engines/F36",
+            "overheating/F15"
+          ]
+        },
+        {
+          "text": "Pressure raises the coolant's boiling point, and an overflow bottle gives it room to expand. The temperature gauge shows how hot the coolant is. After a leak, that gauge can mislead if the sensor is no longer in liquid.",
+          "view": "dashboard",
+          "facts": [
+            "overheating/F18",
+            "overheating/F1",
+            "overheating/F2",
+            "overheating/F5"
+          ]
+        },
+        {
+          "text": "Never remove the radiator cap or the coolant reservoir cap while the engine is hot. The cooling system stays under high pressure, and the temperature can rise after the engine is switched off, so boiling coolant and steam can spray out and cause severe scalds. The pressure is what keeps very hot coolant liquid, and releasing it makes the coolant boil violently into steam. Do not open the bonnet while steam is escaping, because the steam can burn you, and keep hands and clothing clear of the cooling fan, which can keep spinning after the ignition is off. If someone is scalded, hold the burn under cool running water for 20 minutes, never use ice or creams, and call Triple Zero (000) for a severe or deep burn or a burn to the face, hands or airway.",
+          "view": "radiator",
+          "facts": [
+            "petrol-engines/F38",
+            "overheating/F29",
+            "overheating/F30",
+            "overheating/F31",
+            "overheating/F32",
+            "servicing/F15",
+            "overheating/F33"
+          ]
+        },
+        {
+          "text": "A red or flashing warning light means an urgent fault, such as low oil pressure, overheating or a brake problem, because those faults can damage the engine or leave the car unsafe to drive. Pull over safely and stop as soon as possible. If the red oil-pressure light stays on, switch the engine off immediately, because without oil pressure the metal parts can be damaged quickly. If the red brake warning light stays on after the handbrake is fully released, do not drive, because the brakes could fail. Continuing even a short distance with an overheating engine greatly increases the damage. Call roadside assistance or a mechanic. Adding water will not fix the cause.",
+          "view": "dashboard",
+          "facts": [
+            "wont-start/F2",
+            "warning-lights/F2",
+            "warning-lights/F11",
+            "warning-lights/F12",
+            "warning-lights/F15",
+            "wont-start/F7",
+            "overheating/F41",
+            "overheating/F27",
+            "overheating/F34"
+          ]
+        },
+        {
+          "text": "Ethylene glycol coolant is a sweet-tasting poison. The body can break it down into acids and crystals that damage the kidneys, and swallowing it can be fatal. In Australia, call the Poisons Information Centre on 13 11 26 at once if it may have been swallowed, or Triple Zero (000) if someone collapses, has a seizure or stops breathing. Pets are drawn to the sweet taste, and tiny amounts can cause fatal kidney failure, so clean spills up immediately and contact a vet straight away.",
+          "view": "coolant",
+          "facts": [
+            "overheating/F12",
+            "overheating/F13"
+          ]
+        },
+        {
+          "text": "The motion that remains still has to reach the wheels, and the burned gas still has to leave. How do gears finish the first journey, and why is an open garage door not enough?",
+          "view": "exhaust-stroke",
+          "facts": [
+            "petrol-engines/F30",
+            "petrol-engines/F16",
+            "petrol-engines/F48"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wheels-and-tailpipe",
+      "title": "To the wheels and out of the tailpipe",
+      "paragraphs": [
+        {
+          "text": "The crankshaft is spinning smoothly, but the wheels cannot simply copy its speed. At a cold crawl the engine needs to turn faster than the wheels, and on a steady road it can turn more slowly for the same road speed. The gearbox changes that ratio between engine and wheels. Without it, the engine would have to match the wheels at every speed, including the slow start of this morning.",
+          "view": "gears",
+          "facts": [
+            "petrol-engines/F15",
+            "petrol-engines/F30"
+          ]
+        },
+        {
+          "text": "Changing the ratio also changes the turning force, which is called torque. A low gear turns the wheels more slowly and gives them more torque, which helps when the car is starting or climbing. A high gear turns the wheels faster and gives less torque, which suits steady cruising. In a manual car the clutch breaks the flow of power while that change is made. An automatic uses a torque converter, which passes the turning force through fluid and lets the car stop without stalling the engine.",
+          "view": "gears",
+          "facts": [
+            "petrol-engines/F16",
+            "petrol-engines/F14",
+            "petrol-engines/F17"
+          ]
+        },
+        {
+          "text": "The spin then has to reach two driven wheels that do not always turn at the same speed. On a corner, one wheel needs to turn differently from the other. A differential sits between the drive axles and lets that happen. Without it, the two wheels would be tied to one speed while the corner asked for two.",
+          "view": "differential",
+          "facts": [
+            "petrol-engines/F18"
+          ]
+        },
+        {
+          "text": "While that spin travels out to the wheels, the burned gas is travelling out of the cylinders. Petrol burning with oxygen leaves mainly carbon dioxide and water, and burning 1 litre of petrol produces about 2.3 kilograms of carbon dioxide. The exhaust also carries carbon monoxide, unburned fuel and nitrogen oxides. Those leftovers are why the tailpipe is not just a vent for harmless steam, and why the gas needs treating before it leaves.",
+          "view": "exhaust-stroke",
+          "facts": [
+            "petrol-engines/F39",
+            "petrol-engines/F40",
+            "petrol-engines/F41"
+          ]
+        },
+        {
+          "text": "A catalytic converter treats some of those pollutants on the way out. Exhaust passes through a ceramic honeycomb coated with platinum, palladium and rhodium, and those metals help turn carbon monoxide, unburned fuel and nitrogen oxides into carbon dioxide, water and nitrogen. The converter does little while the engine is cold, until exhaust heat brings it up to temperature. It also needs unleaded petrol, because lead poisons the coating and stops the treatment.",
+          "view": "catalytic",
+          "facts": [
+            "petrol-engines/F42",
+            "petrol-engines/F43",
+            "petrol-engines/F44",
+            "petrol-engines/F45"
+          ]
+        },
+        {
+          "text": "Carbon monoxide is the pollutant that makes a closed garage deadly. It is produced when petrol burns incompletely, and you cannot see it, smell it or taste it. When it is breathed in, it competes with oxygen and binds to haemoglobin in the blood at least 200 times as strongly as oxygen, so the blood carries less oxygen. Never leave a petrol car running inside a garage, even with the garage door open. Carbon monoxide can build up there, and breathing it can kill within minutes. The converter cannot make that running car safe indoors.",
+          "view": "catalytic",
+          "facts": [
+            "petrol-engines/F46",
+            "petrol-engines/F47",
+            "petrol-engines/F48",
+            "petrol-engines/F44"
+          ]
+        },
+        {
+          "text": "A warning light can still interrupt the drive after the engine has caught. A steady check engine light usually allows limited careful driving before a mechanic is booked. A flashing check engine light is urgent, because it can mean a misfire, and unburned fuel can damage the catalytic converter. If the light comes with smoke, a strange noise or lost power, pull over safely and call roadside assistance.",
+          "view": "dashboard",
+          "facts": [
+            "warning-lights/F22",
+            "warning-lights/F24"
+          ]
+        },
+        {
+          "text": "It is still the cold morning. You turned the key, the battery fed the starter, and the starter turned an engine that could not yet keep itself going. One cylinder took in air and a mist of petrol, sealed the mixture, and burned it as a travelling flame. Other cylinders fired in turn, the flywheel smoothed the shoves, and most of the petrol's energy left as heat the coolant and the exhaust had to carry away. Gears sent the remaining spin to the wheels. The key starts all of that. The car has to be outside, in open air, before any of it is safe to leave running.",
+          "view": "whole",
+          "facts": [
+            "wont-start/F12",
+            "petrol-engines/F4",
+            "petrol-engines/F7",
+            "petrol-engines/F11",
+            "petrol-engines/F12",
+            "petrol-engines/F31",
+            "petrol-engines/F16",
+            "petrol-engines/F48"
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "only-clicks",
+      "title": "It only clicks",
+      "opening": "On a cold morning the dashboard lights come on, but they look dim. You turn the key and the engine does not crank. Instead you hear rapid clicking. The headlights look dull, and the horn sounds weak. The car has spent the week on short trips. Nothing is moving in the engine bay, so you can check what the car shows and says without opening a hot cap or touching a running engine.",
+      "checks": [
+        {
+          "do": "Turn the key and listen without holding it for a long time.",
+          "result": "You hear rapid clicking, and the engine does not spin. Rapid clicking points to a weak battery, not to the silence of a starter that never answers.",
+          "view": "starter",
+          "facts": [
+            "wont-start/F5",
+            "wont-start/F12"
+          ]
+        },
+        {
+          "do": "Look at the dashboard lights as you turn the key, then switch the headlights on and sound the horn.",
+          "result": "The lights work but look dim, the headlights are dull, and the horn is weak. Dim lights and a weak horn point to a flat or weak battery.",
+          "view": "dashboard",
+          "facts": [
+            "wont-start/F5",
+            "wont-start/F14",
+            "wont-start/F1"
+          ]
+        },
+        {
+          "do": "Check that an automatic is in Park with the brake pressed, or that a manual clutch is pressed firmly, then try the key again.",
+          "result": "The car still clicks. A safety switch would have left the starter silent if the gear or clutch were wrong, so that switch is not what you are hearing.",
+          "view": "whole",
+          "facts": [
+            "wont-start/F3",
+            "wont-start/F5"
+          ]
+        },
+        {
+          "do": "Look at the security indicator while you use the matching key.",
+          "result": "The security light does not stay on or flash as a fault warning. The starter is being asked to work, which is not the usual picture of an immobiliser that stops the car being driven away.",
+          "view": "dashboard",
+          "facts": [
+            "wont-start/F25",
+            "wont-start/F19"
+          ]
+        },
+        {
+          "do": "Think about the weather and the week's driving, without opening the bonnet.",
+          "result": "The morning is cold, and the car has done short trips. Cold slows the battery and thickens the oil, and short trips leave the battery poorly charged.",
+          "view": "whole",
+          "facts": [
+            "wont-start/F15",
+            "wont-start/F18"
+          ]
+        },
+        {
+          "do": "Try the key once more and notice whether the engine ever turns over.",
+          "result": "The engine never turns over. Strong cranking without firing would mean the battery and starter were working. This car does neither: it clicks, and it does not crank.",
+          "view": "starter",
+          "facts": [
+            "wont-start/F5",
+            "wont-start/F19"
+          ]
+        }
+      ],
+      "causes": [
+        {
+          "text": "The battery is too weak to crank the starter.",
+          "right": true,
+          "why": "Rapid clicking, dim lights, a weak horn, a cold morning and short trips all fit a battery that cannot supply enough starting current.",
+          "facts": [
+            "wont-start/F5",
+            "wont-start/F12",
+            "wont-start/F14",
+            "wont-start/F15",
+            "wont-start/F18"
+          ]
+        },
+        {
+          "text": "The starter motor has failed.",
+          "right": false,
+          "why": "A failed starter is grouped with silence, dim lights and a weak horn. This car makes rapid clicking, and that sound points to a weak battery.",
+          "facts": [
+            "wont-start/F5"
+          ]
+        },
+        {
+          "text": "A safety switch is blocking the starter because the car is in the wrong gear.",
+          "right": false,
+          "why": "That switch leaves the car silent. This car clicks, and the gear and clutch were checked.",
+          "facts": [
+            "wont-start/F3"
+          ]
+        },
+        {
+          "text": "The immobiliser does not recognise the key.",
+          "right": false,
+          "why": "An immobiliser fault is tied to a security light that stays on or flashes, and a car that cranks but will not fire still has a working starter.",
+          "facts": [
+            "wont-start/F25",
+            "wont-start/F19"
+          ]
+        }
+      ],
+      "explain": "Rapid clicking is the clue that separates the causes. A weak battery cannot hold its voltage when the starter asks for a heavy burst, so the relay clicks and the engine does not turn. The dim lights and weak horn fit the same weakness, because the battery's voltage drops under a heavy load. The cold morning and the short trips explain why it fails now: cold slows the battery, and short trips never let the alternator replace the charge used at the last start. A failed starter can dim the lights, but that failure is tied to silence, while rapid clicking points to a weak battery. A safety switch would have left the car silent, and an immobiliser fault shows as a security light that stays on or flashes. Stop trying to start it. Call roadside assistance or a mechanic. This page gives no jump-start steps. If acid splashes you, flush with clean water and seek urgent medical help.",
+      "facts": [
+        "wont-start/F12",
+        "wont-start/F14",
+        "wont-start/F5",
+        "wont-start/F15",
+        "wont-start/F18",
+        "wont-start/F3",
+        "wont-start/F25",
+        "wont-start/F19",
+        "wont-start/F33",
+        "wont-start/F32",
+        "wont-start/F29"
+      ]
+    },
+    {
+      "id": "cranks-wont-fire",
+      "title": "It cranks strongly but won't fire",
+      "opening": "The same cold morning, a different failure. The dashboard lights come on brightly, and when you turn the key the starter spins the engine strongly. The engine does not fire. The fuel gauge is not empty. You are using the matching key. Because the starter is doing its job, the fault is no longer the first turn. It is something that stops the burn, or something that tells the car not to run.",
+      "checks": [
+        {
+          "do": "Turn the key and listen to the starter, then look at the dashboard lights.",
+          "result": "The engine cranks strongly and the lights look normal. The battery and starter are working, so a flat battery is ruled out.",
+          "view": "starter",
+          "facts": [
+            "wont-start/F5",
+            "wont-start/F19"
+          ]
+        },
+        {
+          "do": "Look at the fuel gauge before trying again.",
+          "result": "The gauge is not on empty. An empty tank is ruled out as the reason the engine will not fire.",
+          "view": "dashboard",
+          "facts": [
+            "wont-start/F19"
+          ]
+        },
+        {
+          "do": "Switch the ignition on without starting, and listen near the fuel tank if it is safe to stand there with the engine off.",
+          "result": "Mazda's manual says it is normal to hear the fuel pump near the tank when the ignition is switched on. You hear that brief run, so a silent pump is not the clue.",
+          "view": "whole",
+          "facts": [
+            "wont-start/F21"
+          ]
+        },
+        {
+          "do": "Watch the security indicator while you use the matching key.",
+          "result": "Mazda's manual says that if the car will not start with the right key and the security indicator stays on or flashes, there may be a fault for a dealer to look at. The light stays on.",
+          "view": "dashboard",
+          "facts": [
+            "wont-start/F25"
+          ]
+        },
+        {
+          "do": "Notice whether the engine almost catches, or only spins with no change in sound.",
+          "result": "It spins evenly and never tries to fire. Cold petrol can stay liquid in the cylinders and stop the mixture lighting, but that flooding does not make the security light stay on.",
+          "view": "cut-open",
+          "facts": [
+            "wont-start/F22",
+            "wont-start/F25"
+          ]
+        },
+        {
+          "do": "Check that you are using the matching key, not a spare with a damaged fob, and do not keep cranking for a long time.",
+          "result": "It is the right key, and the security light still stays on. The immobiliser is meant to stop the car being driven unless it recognises the chip in that key.",
+          "view": "dashboard",
+          "facts": [
+            "wont-start/F25",
+            "wont-start/F26"
+          ]
+        }
+      ],
+      "causes": [
+        {
+          "text": "The immobiliser is not letting the engine run.",
+          "right": true,
+          "why": "The engine cranks strongly, the tank is not empty, the fuel pump is heard, and the security light stays on with the matching key.",
+          "facts": [
+            "wont-start/F19",
+            "wont-start/F21",
+            "wont-start/F25"
+          ]
+        },
+        {
+          "text": "The tank is empty.",
+          "right": false,
+          "why": "An empty tank can stop a car firing, but the gauge is not empty, and an empty tank does not make the security light stay on.",
+          "facts": [
+            "wont-start/F19",
+            "wont-start/F25"
+          ]
+        },
+        {
+          "text": "The fuel pump is not delivering petrol.",
+          "right": false,
+          "why": "No fuel would stop the burn, but the pump is heard running when the ignition is switched on.",
+          "facts": [
+            "wont-start/F21"
+          ]
+        },
+        {
+          "text": "The spark plugs are too worn to light the mixture.",
+          "right": false,
+          "why": "Worn plugs can make starting hard, and the engine might still crank. They do not make the security light stay on with the matching key.",
+          "facts": [
+            "servicing/F24",
+            "wont-start/F25"
+          ]
+        }
+      ],
+      "explain": "Strong cranking with normal lights rules out the battery and the starter. The engine is turning, so the missing event is the fire, or permission for the engine to run. An empty tank and a silent fuel pump were possible at first, and the gauge and the pump sound rule both out. Worn spark plugs can make starting hard, and cold flooding can leave liquid petrol in the cylinders. Neither explains the security light. Mazda's manual says that if the right key is used and the security indicator stays on or flashes, there may be an immobiliser fault for a dealer. The immobiliser stops the car being driven away unless it recognises the chip in the matching key. That is the one cause that fits every clue. Do not keep cranking. A dealer or mechanic with diagnostic tools should look at it. Call roadside assistance if the car cannot be left safely where it is.",
+      "facts": [
+        "wont-start/F5",
+        "wont-start/F19",
+        "wont-start/F21",
+        "wont-start/F22",
+        "wont-start/F25",
+        "wont-start/F26",
+        "servicing/F24",
+        "wont-start/F2"
+      ]
+    },
+    {
+      "id": "needle-climbs",
+      "title": "The needle climbs in slow traffic",
+      "opening": "Later the same day the engine has run normally on the open road, and the temperature needle has stayed in its usual place. In slow traffic the needle climbs toward the red zone. There is no steam yet. The car is not towing, and the road is flat. You can watch the gauge and, after a safe stop and a full cool-down, look for signs on the ground. You must not open a hot cap.",
+      "checks": [
+        {
+          "do": "Watch the temperature gauge on the open road, then again while the car crawls.",
+          "result": "The needle stayed in its usual place at speed and climbs only in slow traffic. That is when a dead cooling fan often shows up, because natural airflow disappears.",
+          "view": "dashboard",
+          "facts": [
+            "overheating/F1",
+            "overheating/F2",
+            "overheating/F25"
+          ]
+        },
+        {
+          "do": "After you pull over safely, switch the engine off and wait until it is cold, then look under the car.",
+          "result": "There is no brightly coloured puddle. The usual ground sign of a coolant leak is absent.",
+          "view": "coolant",
+          "facts": [
+            "overheating/F7",
+            "overheating/F27"
+          ]
+        },
+        {
+          "do": "With the engine cold and switched off, notice whether there is a sweet smell around the car.",
+          "result": "There is no sweet smell. The other usual sign that coolant is leaking or boiling off is absent too.",
+          "view": "radiator",
+          "facts": [
+            "overheating/F7"
+          ]
+        },
+        {
+          "do": "Look at the temperature gauge again while the car is stopped, without opening the bonnet.",
+          "result": "The needle is high and stays high. It has not dropped as it can when coolant has leaked away and the sensor is no longer sitting in liquid.",
+          "view": "dashboard",
+          "facts": [
+            "overheating/F2",
+            "overheating/F5"
+          ]
+        },
+        {
+          "do": "Recall whether the climb began on a hill, with a heavy load, or only after the traffic slowed.",
+          "result": "The road was flat, the car was not towing, and the needle climbed when traffic slowed. Extra load is not what started this climb.",
+          "view": "whole",
+          "facts": [
+            "overheating/F26",
+            "overheating/F25"
+          ]
+        },
+        {
+          "do": "Remember how the temperature gauge behaved while the car was moving freely on the open road.",
+          "result": "The needle stayed in its usual place for that whole open-road drive, and climbed only after the traffic slowed and the road airflow stopped.",
+          "view": "radiator",
+          "facts": [
+            "overheating/F25",
+            "overheating/F22",
+            "overheating/F23"
+          ]
+        }
+      ],
+      "causes": [
+        {
+          "text": "The cooling fan is not moving air through the radiator in slow traffic.",
+          "right": true,
+          "why": "The needle was normal at speed and climbed only when the car slowed, which is when a dead fan shows up because natural airflow has disappeared.",
+          "facts": [
+            "overheating/F25",
+            "overheating/F17",
+            "overheating/F24"
+          ]
+        },
+        {
+          "text": "Coolant is leaking out of a hose or the radiator.",
+          "right": false,
+          "why": "A leak is a common cause of overheating, but there is no coloured puddle, no sweet smell, and the gauge stayed high instead of falsely cooling after coolant leaked away.",
+          "facts": [
+            "overheating/F19",
+            "overheating/F7",
+            "overheating/F5"
+          ]
+        },
+        {
+          "text": "The thermostat is stuck closed.",
+          "right": false,
+          "why": "A stuck thermostat disrupts coolant circulation and can overheat the engine, but this engine stayed at its usual temperature whenever road air crossed the radiator.",
+          "facts": [
+            "overheating/F22",
+            "overheating/F15",
+            "overheating/F25"
+          ]
+        },
+        {
+          "text": "The climb is only the extra heat of a hill or a heavy load.",
+          "right": false,
+          "why": "Hills, heavy loads and towing can push the temperature higher, but this climb began on a flat road with no trailer.",
+          "facts": [
+            "overheating/F26"
+          ]
+        }
+      ],
+      "explain": "At speed, air is forced across the radiator, so a weak fan can stay hidden. In slow traffic that airflow disappears, and the fan should pull air through the fins. A climb that starts only then fits a fan that is not doing that job. A fan can stop because of a fuse, relay, sensor, wiring or the motor. A leak is a leading cause of overheating, but there is no puddle, no sweet smell, and the gauge did not falsely cool as it can after coolant leaks away. A stuck thermostat or failed pump spoils circulation, yet this engine cooled normally whenever road air crossed the radiator. Pull over safely, switch on the hazards and switch off the engine. Never open a hot radiator cap, and do not open the bonnet if steam is escaping. Wait until the engine is cool, which can take more than an hour, then call roadside assistance. Adding water will not fix the cause.",
+      "facts": [
+        "overheating/F25",
+        "overheating/F17",
+        "overheating/F24",
+        "overheating/F19",
+        "overheating/F7",
+        "overheating/F5",
+        "overheating/F22",
+        "overheating/F23",
+        "overheating/F26",
+        "overheating/F27",
+        "overheating/F29",
+        "overheating/F31",
+        "overheating/F32",
+        "overheating/F34"
+      ]
+    }
+  ],
+  "use": [
+    {
+      "notice": "You turn the key and hear rapid clicking. The engine does not crank.",
+      "means": "Rapid clicking points to a weak battery. Cold weather and short trips can leave it unable to supply the starter's burst of current.",
+      "drive": "stop now",
+      "tell": "Tell the mechanic the clicking was rapid, whether the lights were dim, and that the morning was cold. Ask for roadside help rather than repeated start attempts.",
+      "facts": [
+        "wont-start/F5",
+        "wont-start/F12",
+        "wont-start/F15",
+        "wont-start/F18"
+      ]
+    },
+    {
+      "notice": "The engine cranks strongly, the lights look normal, and the car will not fire.",
+      "means": "The battery and starter are working. The fault may be fuel, spark, a sensor, a fuse, an empty tank or the immobiliser.",
+      "drive": "stop now",
+      "tell": "Tell the mechanic the engine cranked strongly, what the fuel gauge showed, whether you heard the fuel pump, and whether the security light stayed on or flashed.",
+      "facts": [
+        "wont-start/F5",
+        "wont-start/F19",
+        "wont-start/F21",
+        "wont-start/F25"
+      ]
+    },
+    {
+      "notice": "The temperature needle climbs towards the red zone, or a red thermometer light comes on.",
+      "means": "The coolant is too hot. The cause may be low coolant, a leak, a fan, a pump or a stuck thermostat. Driving on can wreck the engine.",
+      "drive": "stop now",
+      "tell": "Pull over, switch off, and leave a hot cap shut. Tell the mechanic when the needle climbed, and whether you saw steam, smell or a puddle.",
+      "facts": [
+        "overheating/F2",
+        "overheating/F15",
+        "overheating/F27",
+        "overheating/F29",
+        "overheating/F41"
+      ]
+    },
+    {
+      "notice": "The red oil-can light stays on after the engine has started.",
+      "means": "Oil pressure is below a safe level. Without the oil film, moving metal parts can be damaged quickly, and the engine can seize.",
+      "drive": "stop now",
+      "tell": "Pull over safely and switch the engine off immediately. Tell the mechanic the oil light stayed on, and do not restart the engine to see if it clears.",
+      "facts": [
+        "warning-lights/F11",
+        "warning-lights/F12",
+        "warning-lights/F10"
+      ]
+    },
+    {
+      "notice": "The battery-shaped warning light comes on while you are driving.",
+      "means": "This usually means the charging system has failed, not only that the battery is old. The car may run until the remaining charge is gone, then stop.",
+      "drive": "stop now",
+      "tell": "Mazda and Hyundai manuals advise stopping safely at once when this light comes on. Tell the mechanic the light appeared while driving, and whether the lights dimmed.",
+      "facts": [
+        "warning-lights/F32",
+        "warning-lights/F33",
+        "warning-lights/F34",
+        "wont-start/F6"
+      ]
+    },
+    {
+      "notice": "The check engine light stays on steadily, and the car otherwise drives normally.",
+      "means": "The engine computer has found a fault in a system it watches, including fuel, ignition or exhaust. Fuel use or the way the car drives may worsen.",
+      "drive": "stop soon",
+      "tell": "You can usually finish limited careful driving and book a mechanic soon. Tell them the light was steady, not flashing, and whether the car felt different.",
+      "facts": [
+        "warning-lights/F20",
+        "warning-lights/F21",
+        "warning-lights/F22"
+      ]
+    },
+    {
+      "notice": "The check engine light flashes, or a steady light comes with smoke, noise or lost power.",
+      "means": "A flashing light can mean a misfire that damages the catalytic converter. Smoke, noise or lost power make even a steady light a reason to stop.",
+      "drive": "stop now",
+      "tell": "Avoid high speeds, pull over safely and call roadside assistance. Tell the mechanic the light was flashing, and describe any smoke, noise or loss of power.",
+      "facts": [
+        "warning-lights/F22",
+        "warning-lights/F24"
+      ]
+    },
+    {
+      "notice": "You notice a sweet smell, or a green, orange, pink, red or blue puddle under the parked car.",
+      "means": "Coolant may be leaking or boiling off. It is poisonous to people and pets, and a leak can lead to overheating.",
+      "drive": "stop soon",
+      "tell": "Keep children and pets away. Tell the mechanic the puddle colour, any sweet smell, and whether the gauge moved.",
+      "facts": [
+        "overheating/F7",
+        "overheating/F12",
+        "overheating/F13",
+        "overheating/F5"
+      ]
+    },
+    {
+      "notice": "The car has been running in a garage, or you feel unwell near a running exhaust.",
+      "means": "Carbon monoxide may be building up. You cannot see, smell or taste it, and breathing it can kill within minutes.",
+      "drive": "stop now",
+      "tell": "Never leave a petrol car running inside a garage, even with the door open. The car must be outside. Tell emergency services if anyone was exposed in a closed space.",
+      "facts": [
+        "petrol-engines/F46",
+        "petrol-engines/F47",
+        "petrol-engines/F48"
+      ]
+    },
+    {
+      "notice": "The red brake warning light stays on after the handbrake is fully released.",
+      "means": "The light can warn of low brake fluid or a brake fault. The brakes could fail, even if a split system still slows the car.",
+      "drive": "stop now",
+      "tell": "Do not drive. Have a qualified mechanic inspect or tow the car. Tell them the handbrake was off and the red brake light stayed on.",
+      "facts": [
+        "wont-start/F7",
+        "warning-lights/F18",
+        "warning-lights/F19"
+      ]
+    }
+  ]
+}
