@@ -1311,9 +1311,76 @@ async function calendarText(fetchImpl) {
   return bits;
 }
 
-async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiKey }) {
-  if (callsLeft() < 3) return null;
+// What the fact check refuses. The writer, the editor and the repair all see this same list, so nobody asks for a line the check then turns down.
+const LONG_REFUSED = [
+  'A fact check reads every sentence against the sources and refuses each of these, even inside a joke or a comparison:',
+  '- an object, place, river, building, vehicle, person or scene the sources do not mention',
+  '- what somebody feels, wants or intends, or why they did something, unless the sources say so',
+  '- a claim, quote or finding given to the wrong person, group or study. If two facts come from different people, keep them apart',
+  '- a sum, rate or ranking you worked out yourself',
+  '- a cause, or a link between two facts, that the sources do not state',
+  '- a forecast, plan or possibility told as if it has happened, or a fact moved to another time',
+  '- a word that makes it stronger than the source does, such as record, immense, abandoned or confirmed',
+  '- a closing line about the future, what people should watch, or what it all means, unless the sources say it'
+].join('\n');
+const LONG_MIN = 300;
+const LONG_SHORTEST = 220;
+const LONG_CHECKS = 5;
+
+// Breaks a long read into numbered headings and sentences, so one bad sentence can be mended or cut on its own.
+export function longUnits(paragraphs) {
+  const units = [];
+  (paragraphs || []).forEach((p, i) => {
+    if (p.heading) units.push({ p: i, heading: true, text: p.heading });
+    const parts = [];
+    for (const piece of String(p.text || '').split(/(?<=[.!?]["”’']?)\s+(?=["“‘']?[A-Z0-9$])/)) {
+      // "Dr. Smith" and "J. Lee" are one sentence, not two.
+      const last = parts[parts.length - 1];
+      if (last && /(?:^|\s)(?:[A-Z]|Mr|Mrs|Ms|Dr|Prof|St|No|vs|Inc|Ltd|Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\.$/.test(last)) parts[parts.length - 1] = last + ' ' + piece;
+      else if (piece.trim()) parts.push(piece.trim());
+    }
+    for (const text of parts) units.push({ p: i, heading: false, text });
+  });
+  return units;
+}
+
+export function unitsToParagraphs(units) {
+  const out = [];
+  for (const key of [...new Set(units.map(u => u.p))]) {
+    const own = units.filter(u => u.p === key);
+    const text = own.filter(u => !u.heading).map(u => u.text).filter(Boolean).join(' ').trim();
+    if (text) out.push({ heading: own.find(u => u.heading)?.text || '', text });
+  }
+  return out;
+}
+
+const plainWords = text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+// Which numbered line a claim is about. The line's own words are trusted before the number.
+export function claimLine(claim, units) {
+  const said = plainWords(claim?.sentence);
+  if (said) {
+    const exact = units.findIndex(u => plainWords(u.text) === said);
+    if (exact >= 0) return exact;
+    if (wordCount(said) >= 4) {
+      const inside = units.findIndex(u => plainWords(u.text).includes(said) || (wordCount(u.text) >= 4 && said.includes(plainWords(u.text))));
+      if (inside >= 0) return inside;
+    }
+  }
+  const n = Number(claim?.n);
+  return Number.isInteger(n) && n >= 1 && n <= units.length ? n - 1 : -1;
+}
+
+const LONG_CLAIMS = {
+  type: 'object',
+  properties: { claims: { type: 'array', items: { type: 'object', properties: { n: { type: 'integer' }, sentence: { type: 'string' }, problem: { type: 'string' } }, required: ['sentence', 'problem'] } } },
+  required: ['claims']
+};
+
+export async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiKey, failed = () => {} }) {
+  if (callsLeft() < 3) { failed('Too few Gemini calls were left to write and check it.'); return null; }
   const sourceText = sources.map(s => s.name + '\n' + s.link + '\n' + s.text).join('\n\n');
+  const fillable = wordCount(sourceText) > 450;
   const schema = {
     type: 'object',
     properties: {
@@ -1330,26 +1397,53 @@ async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiK
   };
   const voice = sad
     ? 'This story involves deaths, injuries or people losing their homes. Drop the humour. Write plainly and warmly.'
-    : 'Write like a witty magazine columnist explaining it to a smart friend: dry humour, vivid verbs, short sentences mixed with long ones, and a comparison that makes a big number easy to picture. Joke about systems, jargon, money and absurd situations. Never joke about victims, a person\'s looks, or any group of people, and take no side in politics.';
+    : 'Write like a witty magazine columnist explaining it to a smart friend: dry humour, vivid verbs, and short sentences mixed with long ones. Find the humour in the facts themselves: an odd true detail, two figures that sit strangely side by side, plain understatement, or the way a sentence turns. Compare a big number only with another number the sources give. Joke about systems, jargon, money and absurd situations. Never joke about victims, a person\'s looks, or any group of people, and take no side in politics.';
+  const cleanParas = list => (Array.isArray(list) ? list : []).map(p => ({
+    heading: australianise(String(p?.heading || '').trim(), sourceText),
+    text: australianise(String(p?.text || '').trim(), sourceText)
+  })).filter(p => p.text);
+  const asLong = paragraphs => {
+    const long = { paragraphs, sources: sources.map(s => ({ name: s.name, link: s.link })) };
+    long.words = wordCount(longText(long));
+    return long;
+  };
+  const faultsOf = long => checkLong(long, { summary: story.summary, sourceText, sad });
+  // Faults the code itself can pin on one sentence, such as a figure the article never gives.
+  const lineFaults = units => {
+    const found = [];
+    let quotes = 0;
+    units.forEach((unit, i) => {
+      const faults = faultsOf(asLong([{ heading: '', text: unit.text }]));
+      quotes += (unit.text.match(/"[^"]{12,}"|“[^”]{12,}”/g) || []).length;
+      if (quotes > 1 && /"[^"]{12,}"|“[^”]{12,}”/.test(unit.text)) faults.push('long read may use at most one short quote');
+      if (faults.length) found.push({ line: i, sentence: unit.text, problem: [...new Set(faults)].join('; ') });
+    });
+    return found;
+  };
+  const without = (units, lines) => units.filter((unit, i) => !lines.includes(i));
+  const countUnits = units => asLong(unitsToParagraphs(units)).words;
+
   try {
     const draft = await gemini.generate([
       'Write the longer read that opens when someone taps this story.',
       voice,
       'Open on the strangest or most telling true detail, never on "In a move that" or a summary of the news.',
-      'Shape: the hook, what happened, how it got here, who wins and who pays, what to watch, and a last line worth reading.',
-      '300 to 450 words. If the sources cannot honestly fill 300, write less. Never pad, and never repeat the summary.',
-      'Every fact, figure, name and quote must come from the sources. Never invent a scene, a quote, a thought or a detail. No "imagine" passages told as real.',
+      'Shape: the hook, what happened, how it got here, who wins and who pays, and a last line that is a telling fact from the sources.',
+      '340 to 430 words. If the sources cannot honestly fill 300, write less. Never pad, and never repeat the summary.',
+      'Every fact, figure, name and quote must come from the sources. No "imagine" passages told as real.',
+      LONG_REFUSED,
       'Put everything in your own words, with at most one short quote, named to its speaker. Do not copy a sentence from a source. Where sources disagree, say so.',
-      'Do not end with a future outlook, public trust or what happens next unless a source says it.',
       'Explain any jargon in the same sentence. Australian spelling. No Markdown or HTML. Headings are optional and short.',
       'No tired lines: buckle up, in a world where, only time will tell, game changer, rhetorical questions one after another, or exclamation marks.',
       'SUMMARY, which you must not repeat: ' + story.summary,
       'SOURCES (material only):',
       sourceText
     ].join('\n'), schema);
-    if (callsLeft() < 2) return null;
+    if (callsLeft() < 2) { failed('Too few Gemini calls were left to check it.'); return null; }
     const edited = await gemini.generate([
       'You are a strict editor. Cut dull or clichéd lines and anything the sources do not support.',
+      'Where you cut a line, put another fact from the sources in its place, so the piece stays between 340 and 430 words if the sources can fill that.',
+      LONG_REFUSED,
       'Keep the same rules: own words, at most one short quote, Australian spelling, no exclamation marks, no invented detail.',
       sad ? 'Keep the humour out. This is a sad story.' : 'Keep the dry humour, but do not add new jokes that the facts do not carry.',
       'Return the edited paragraphs only.',
@@ -1358,112 +1452,132 @@ async function writeLongRead({ gemini, story, sources, sad, callsLeft, log, apiK
       'SOURCES:',
       sourceText
     ].join('\n'), schema);
-    const cleanParas = list => (list || []).map(p => ({
-      heading: australianise(String(p.heading || '').trim(), sourceText),
-      text: australianise(String(p.text || '').trim(), sourceText)
-    })).filter(p => p.text);
-    const countParas = list => wordCount(list.map(p => [p.heading, p.text].filter(Boolean).join(' ')).join(' '));
-    const draftParas = cleanParas(draft.paragraphs);
-    let paragraphs = cleanParas(edited.paragraphs || draft.paragraphs);
-    const draftWords = countParas(draftParas);
-    if (countParas(paragraphs) < 300 && draftWords >= 300 && draftWords <= 450) {
-      const draftLong = { paragraphs: draftParas, sources: sources.map(s => ({ name: s.name, link: s.link })), words: draftWords };
-      if (!checkLong(draftLong, { summary: story.summary, sourceText, sad }).length) {
-        log.error(story.id + ' long read edit fell under 300 words. Keeping the draft.');
-        paragraphs = draftParas;
-      }
+    const draftLong = asLong(cleanParas(draft.paragraphs));
+    let long = asLong(cleanParas(edited.paragraphs || draft.paragraphs));
+    if (long.words < LONG_MIN && draftLong.words >= LONG_MIN && !faultsOf(draftLong).length) {
+      log.error(story.id + ' long read edit fell under 300 words. Keeping the draft.');
+      long = draftLong;
     }
-    const long = {
-      paragraphs,
-      sources: sources.map(s => ({ name: s.name, link: s.link })),
-      words: countParas(paragraphs)
-    };
-    let errors = checkLong(long, { summary: story.summary, sourceText, sad });
-    if (long.words < 300 && wordCount(sourceText) > 450) errors.push('long read is under 300 words and the sources can fill that');
-    for (let attempt = 0; attempt < 2 && errors.length && long.words < 300 && wordCount(sourceText) > 450 && callsLeft() >= 2; attempt++) {
-      log.error(story.id + ' long read was short. Asking for a fuller one.');
+    for (let attempt = 0; attempt < 2 && fillable && (long.words < LONG_MIN || long.words > 450) && callsLeft() >= 2; attempt++) {
+      log.error(story.id + ' long read was ' + (long.words > 450 ? 'too long. Asking for a shorter one.' : 'short. Asking for a fuller one.'));
       const fuller = await gemini.generate([
         'Rewrite this long read so it is 340 to 420 words. Use only facts from the sources. Do not pad with invented detail. Australian spelling. No exclamation marks.',
-        'Do not add a place, motive, object or feeling the sources do not report.',
+        LONG_REFUSED,
         sad ? 'Keep the humour out. This is a sad story.' : 'Keep the dry humour.',
         'DRAFT:',
         JSON.stringify(long.paragraphs),
         'SOURCES:',
         sourceText
       ].join('\n'), schema);
-      long.paragraphs = cleanParas(fuller.paragraphs);
-      long.words = countParas(long.paragraphs);
-      errors = checkLong(long, { summary: story.summary, sourceText, sad });
-      if (long.words < 300 && wordCount(sourceText) > 450) errors.push('long read is under 300 words and the sources can fill that');
+      long = asLong(cleanParas(fuller.paragraphs));
     }
-    if (errors.length) {
-      log.error(story.id + ' long read failed checks: ' + errors.join('; '));
-      return null;
-    }
-    if (callsLeft() < 1) return null;
-    const fact = await gemini.generate([
-      'Check this long read against the sources, sentence by sentence. List every claim the sources do not support.',
-      'Count a hypothetical told as fact, a made-up figure, an invented scene, quote, thought or detail, and a what-if number told as real.',
-      'Also flag an added place, motive, object or feeling the sources do not report.',
-      'Flag a copied sentence, and flag a closing line about future rules, public trust or what happens next unless the source says it.',
-      'Write in your own words. A sentence copied from a source is not allowed.',
-      'Return JSON with a claims array. Empty if every sentence is supported.',
-      'LONG READ:',
-      longText(long),
-      'SOURCES:',
-      sourceText
-    ].join('\n'), {
-      type: 'object',
-      properties: { claims: { type: 'array', items: { type: 'object', properties: { sentence: { type: 'string' }, problem: { type: 'string' } }, required: ['sentence', 'problem'] } } },
-      required: ['claims']
-    });
-    let claims = Array.isArray(fact?.claims) ? fact.claims.filter(c => c && (c.sentence || c.problem)) : [{ problem: 'fact check returned no claim list' }];
-    if (claims.length && callsLeft() >= 2) {
-      log.error(story.id + ' long read failed the fact check: ' + claims.map(c => c.problem || c.sentence).join('; '));
-      const fixed = await gemini.generate([
-        'Rewrite this long read so every sentence is supported by the sources. Remove or correct each failed claim. Use your own words. Do not copy a sentence. Australian spelling. No exclamation marks.',
-        'Stay at 450 words or fewer. Keep 300 to 450 words if the sources can fill that. Do not add an outlook the sources do not report.',
-        'If the source says researchers were embedded at a named organisation, name that organisation. Do not add commentary the sources do not report.',
-        sad ? 'Keep the humour out. This is a sad story.' : 'Keep the dry humour.',
-        'FAILED CLAIMS:',
-        JSON.stringify(claims),
-        'DRAFT:',
-        JSON.stringify(long.paragraphs),
-        'SOURCES:',
-        sourceText
-      ].join('\n'), schema);
-      long.paragraphs = cleanParas(fixed.paragraphs);
-      long.words = countParas(long.paragraphs);
-      const again = checkLong(long, { summary: story.summary, sourceText, sad });
-      if (long.words < 300 && wordCount(sourceText) > 450) again.push('long read is under 300 words and the sources can fill that');
-      if (again.length) {
-        log.error(story.id + ' long read rewrite failed checks: ' + again.join('; '));
-        return null;
+
+    // Check, mend, check again. Only the refused sentences change, so a good sentence is never put at risk twice.
+    // The exact text that is saved has always passed a full check, with nothing refused.
+    let units = longUnits(long.paragraphs);
+    let mended = false;
+    let toppedUp = false;
+    let lastProblem = '';
+    for (let round = 0; round < LONG_CHECKS; round++) {
+      // A sentence the code refuses goes at once when enough is left without it.
+      let known = lineFaults(units);
+      if (known.length) {
+        const rest = without(units, known.map(c => c.line));
+        if (mended || countUnits(rest) >= LONG_MIN || !countUnits(rest)) {
+          for (const claim of known) log.error(story.id + ' long read: cut a sentence. ' + claim.problem);
+          units = rest;
+          known = [];
+        }
       }
-      if (callsLeft() < 1) return null;
-      const factAgain = await gemini.generate([
+      if (!units.some(u => !u.heading)) { failed('Nothing was left of it after the checks.'); return null; }
+      if (callsLeft() < 1) { failed('The Gemini calls for this run ran out before it passed the fact check.'); return null; }
+      long = asLong(unitsToParagraphs(units));
+      units = longUnits(long.paragraphs);
+      const fact = await gemini.generate([
         'Check this long read against the sources, sentence by sentence. List every claim the sources do not support.',
+        'Count a hypothetical told as fact, a made-up figure, an invented scene, quote, thought or detail, and a what-if number told as real.',
+        'Also flag an added place, motive, object or feeling the sources do not report.',
+        'Flag a claim or quote given to the wrong person or study, and a sentence whose "he", "she", "it" or "they" points to the wrong one.',
         'Flag a copied sentence, and flag a closing line about future rules, public trust or what happens next unless the source says it.',
+        'Each line below has a number. For each claim return n, the number of the line it is in, the sentence copied exactly, and the problem.',
         'Return JSON with a claims array. Empty if every sentence is supported.',
         'LONG READ:',
-        longText(long),
+        units.map((u, i) => (i + 1) + '. ' + (u.heading ? 'HEADING: ' : '') + u.text).join('\n'),
         'SOURCES:',
         sourceText
-      ].join('\n'), {
-        type: 'object',
-        properties: { claims: { type: 'array', items: { type: 'object', properties: { sentence: { type: 'string' }, problem: { type: 'string' } }, required: ['sentence', 'problem'] } } },
-        required: ['claims']
-      });
-      claims = Array.isArray(factAgain?.claims) ? factAgain.claims.filter(c => c && (c.sentence || c.problem)) : [{ problem: 'fact check returned no claim list' }];
+      ].join('\n'), LONG_CLAIMS);
+      if (!Array.isArray(fact?.claims)) { lastProblem = 'The fact check gave no answer.'; log.error(story.id + ' long read fact check returned no claim list.'); continue; }
+      const claims = fact.claims.filter(c => c && (c.sentence || c.problem)).map(c => ({ ...c, line: claimLine(c, units) }));
+      const all = [...lineFaults(units), ...claims];
+      if (!all.length) {
+        const faults = faultsOf(long);
+        if (!faults.length && (long.words >= LONG_MIN || !fillable)) return long;
+        if (faults.length) { log.error(story.id + ' long read failed checks: ' + faults.join('; ')); failed('It failed the writing checks: ' + faults.join('; ') + '.'); return null; }
+      } else {
+        lastProblem = all[0].problem || all[0].sentence;
+        log.error(story.id + ' long read: ' + all.length + ' of ' + units.length + ' lines refused. ' + all.map(c => c.problem || c.sentence).join('; '));
+        // A claim that fits no line can't be mended or cut safely.
+        if (claims.some(c => c.line < 0) && mended) { failed('A fact check claim could not be matched to a sentence.'); return null; }
+        const bad = [...new Set(all.map(c => c.line).filter(n => n >= 0))];
+        if (!mended && callsLeft() >= 2) {
+          mended = true;
+          const repair = await gemini.generate([
+            'Some lines of this long read were refused by a fact check. Mend only those lines.',
+            'For each refused line return n and text. text is a replacement that the sources fully support and that still reads on from the line before it, at about the same length. If you cannot do that, return an empty text and the line is cut.',
+            'Prefer another true detail from the sources over a vaguer version of the same claim.',
+            LONG_REFUSED,
+            'Own words, no exclamation marks, no new quotes, Australian spelling. ' + (sad ? 'Keep the humour out. This is a sad story.' : 'Keep the dry tone.'),
+            'REFUSED LINES:',
+            JSON.stringify(all.map(c => ({ n: c.line + 1 || undefined, sentence: c.sentence, problem: c.problem }))),
+            'LONG READ:',
+            units.map((u, i) => (i + 1) + '. ' + (u.heading ? 'HEADING: ' : '') + u.text).join('\n'),
+            'SOURCES:',
+            sourceText
+          ].join('\n'), {
+            type: 'object',
+            properties: { lines: { type: 'array', items: { type: 'object', properties: { n: { type: 'integer' }, text: { type: 'string' } }, required: ['n', 'text'] } } },
+            required: ['lines']
+          });
+          const fixes = new Map((Array.isArray(repair?.lines) ? repair.lines : []).map(row => [Number(row?.n) - 1, australianise(String(row?.text || '').replace(/^HEADING:\s*/, '').trim(), sourceText)]));
+          units = units.map((u, i) => bad.includes(i) ? { ...u, text: fixes.get(i) || '' } : u).filter(u => u.text);
+        } else {
+          mended = true;
+          units = without(units, bad);
+        }
+      }
+      const left = countUnits(units);
+      if (!left) { failed('Nothing was left of it after the fact check.'); return null; }
+      if (left < LONG_MIN && fillable && !toppedUp && callsLeft() >= 2) {
+        toppedUp = true;
+        log.error(story.id + ' long read is down to ' + left + ' words. Asking for one more paragraph.');
+        const extra = await gemini.generate([
+          'This long read is ' + left + ' words and needs about ' + Math.max(60, 350 - left) + ' more. Write one or two new paragraphs using facts from the sources that it does not use yet.',
+          LONG_REFUSED,
+          'They go just before the last paragraph. Do not repeat anything already there. Own words, no quotes, no exclamation marks, Australian spelling, no headings. ' + (sad ? 'Keep the humour out. This is a sad story.' : 'Keep the dry tone.'),
+          'LONG READ:',
+          longText(asLong(unitsToParagraphs(units))),
+          'SOURCES:',
+          sourceText
+        ].join('\n'), schema);
+        const now = unitsToParagraphs(units);
+        const added = cleanParas(extra.paragraphs).map(p => ({ heading: '', text: p.text }));
+        units = longUnits(now.length > 1 ? [...now.slice(0, -1), ...added, now[now.length - 1]] : [...now, ...added]);
+        continue;
+      }
+      // Nothing was refused and there is no more to add: a shorter true read beats none.
+      if (!all.length) {
+        if (left >= LONG_SHORTEST) { log.error(story.id + ' long read is ' + left + ' words, shorter than usual.'); return long; }
+        failed('Only ' + left + ' words of it passed the fact check.');
+        return null;
+      }
     }
-    if (claims.length) {
-      log.error(story.id + ' long read failed the fact check: ' + claims.map(c => c.problem || c.sentence).join('; '));
-      return null;
-    }
-    return long;
+    log.error(story.id + ' long read never passed a full fact check.');
+    failed('It never passed a full fact check. ' + lastProblem);
+    return null;
   } catch (e) {
     if (e.quota || /free limit is used up|stopped after/.test(String(e.message || e))) throw e;
     log.error('Long read skipped. ' + redact(e.message || e, apiKey));
+    failed('Gemini could not be reached.');
     return null;
   }
 }
@@ -2233,15 +2347,19 @@ export async function runDailyNews(opts = {}) {
           if (page.ok) sources[story.link] = [story.title, feed?.body, page.text].filter(Boolean).join('\n');
         }
         const sad = isSadStory((sources[story.link] || '') + ' ' + story.title + ' ' + story.summary);
+        // One stubborn story must not use up the calls the others need. Each one still waiting keeps four.
+        const waiting = leadFirst().slice(leadFirst().indexOf(story) + 1).filter(s => !s.long?.paragraphs?.length).length;
+        const kept = Math.min(4 * waiting, Math.max(0, callsLeft() - 6));
         const long = await writeLongRead({
-          gemini, story, sources: [{ name: story.source, link: story.link, text: sources[story.link] || '' }], sad, callsLeft, log, apiKey
+          gemini, story, sources: [{ name: story.source, link: story.link, text: sources[story.link] || '' }], sad, callsLeft: () => callsLeft() - kept, log, apiKey,
+          failed: why => { notes.long[story.id] = why; }
         });
         if (long) {
           story.long = long;
           delete notes.long[story.id];
           await persist();
         } else {
-          notes.long[story.id] = callsLeft() < 1 ? 'The Gemini calls for this run ran out.' : 'It failed the writing or fact checks.';
+          notes.long[story.id] ||= 'It failed the writing or fact checks.';
           log.error(story.id + ' saved without a long read.');
         }
       } catch (e) {
