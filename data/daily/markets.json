@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T22:49:24.443Z",
+  "updated": "2026-12-25T23:28:04.298Z",
   "items": [
     {
       "id": "oil",
@@ -476,16 +476,16 @@
     {
       "id": "btc",
       "name": "Bitcoin",
-      "value": 49821,
+      "value": 49852,
       "unit": "US dollars",
       "asOf": "2026-12-25",
       "previous": {
         "value": 47005,
         "date": "2026-12-24"
       },
-      "change": 2816,
-      "changePct": 5.99,
-      "yearAverage": 71999,
+      "change": 2847,
+      "changePct": 6.06,
+      "yearAverage": 72000,
       "yearLow": 43042,
       "yearHigh": 96899,
       "level": "below",
@@ -701,7 +701,7 @@
         },
         {
           "date": "2026-12-25",
-          "value": 49821
+          "value": 49852
         }
       ],
       "source": "Powered by CoinGecko",
