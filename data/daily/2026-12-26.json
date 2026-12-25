@@ -13,7 +13,6 @@
     "markets.lenses",
     "politics.lenses",
     "tech.lenses",
-    "insurance.long",
     "insurance.lenses"
   ],
   "missing_why": "The paid lens call limit is reached.",
@@ -590,7 +589,34 @@
       "link": "https://www.insurancebusinessmag.com/au/news/cyber/australian-cyber-insurers-face-rising-incident-notifications-despite-falling-premiums-601758.aspx",
       "published": "22 December 2026",
       "lead": false,
-      "rank": 11
+      "rank": 11,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "A crowded queue",
+            "text": "Australian cyber insurers have recorded a rise in incident notifications following a stretch of declining premiums and broadening coverage. Incidents across government, retail, and banking have compounded uncertainty surrounding future claims expenses. In December, the Department of Home Affairs took several online forms and portals offline while investigating a cyber incident affecting non-core digital services, introducing alternative arrangements where feasible. This disruption followed breaches involving Woolworths, Australia Post, National Australia Bank, Coles, Kmart, and Aldi."
+          },
+          {
+            "heading": "Cheap cover meets sharp tools",
+            "text": "These intrusions unfolded during intense competition among underwriters. Aon’s third-quarter 2026 market analysis indicated that abundant capacity across Australia supported further premium cuts and improved policy terms, particularly for organisations with stronger cyber security controls. Multiyear insurance agreements remained readily available, whilst cover for cyber-related property damage was becoming standard. Yet Cyber Security and Home Affairs Minister Tony Burke noted that organisations were enduring strikes \"at a rate not previously seen.\" He tied artificial intelligence tools to the incidents at Woolworths and Australia Post, adding that syndicates were supercharging digital offences across the globe."
+          },
+          {
+            "heading": "Dwindling caps",
+            "text": "Financial exposures were widening well before the December attacks. Figures from the Australian Signals Directorate revealed that the average self-reported cost of cyber crime for medium-sized enterprises climbed 45 per cent to $141,300 in 2025-26. The agency also responded to more than 1,500 cyber security incidents across the financial year, an increase of more than 20 per cent. While those figures measure cyber crime costs and incidents rather than insured losses, they provide context for changing underwriter exposures, with the December attacks illustrating liabilities from data theft, system restoration, and business interruption."
+          },
+          {
+            "heading": "The reinsurance puzzle",
+            "text": "Multiple breaches also test policy limits. Where claims draw on a shared annual aggregate limit, organisations that have suffered an incident retain less protection for subsequent attacks during that policy period. Recoveries are further governed by separate excesses, reinstatement provisions, and how insurers treat related events. Furthermore, independent breaches can lift cumulative claims costs without qualifying as a single accumulation event for reinsurance purposes. KPMG’s 2026 general insurance analysis identified scarce historical loss data, fluctuating loss ratios, and high-severity claims as enduring hurdles for cyber insurance pricing and market sustainability. Underwriters have maintained competitive terms so far, but whether the December attacks reshape the market will hinge on the frequency, severity, and nature of coming claims. While businesses nearing renewal might still obtain broader protection and larger limits, organisations already managing an incident face the immediate concern of how much cover remains on their current policies."
+          }
+        ],
+        "sources": [
+          {
+            "name": "Insurance Business Australia",
+            "link": "https://www.insurancebusinessmag.com/au/news/cyber/australian-cyber-insurers-face-rising-incident-notifications-despite-falling-premiums-601758.aspx"
+          }
+        ],
+        "words": 420
+      }
     }
   ],
   "frameworks": {

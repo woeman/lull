@@ -3,106 +3,39 @@
   "stories": [
     {
       "id": "politics",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     },
     {
       "id": "markets",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     },
     {
       "id": "tech",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     },
     {
       "id": "insurance",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     }
   ],
-  "panels": [
-    {
-      "script": "Foreign Takeover",
-      "panel": 1,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "script": "Foreign Takeover",
-      "panel": 2,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "script": "Foreign Takeover",
-      "panel": 3,
-      "passed": true,
-      "reasons": []
-    }
-  ],
-  "scripts": [
-    {
-      "title": "The Nest Egg",
-      "lastLine": "The healthy choice is terrible for your pension.",
-      "localErrors": [],
-      "scores": {
-        "funny": 7,
-        "clear": 8,
-        "kind": 8,
-        "total": 23
-      }
-    },
-    {
-      "title": "Corporate Consolidation",
-      "lastLine": "The new wealth just goes to the people leaving.",
-      "localErrors": [],
-      "scores": {
-        "funny": 6,
-        "clear": 8,
-        "kind": 8,
-        "total": 22
-      }
-    },
-    {
-      "title": "Index Exits",
-      "lastLine": "A better market has fewer shares for you.",
-      "localErrors": [],
-      "scores": {
-        "funny": 5,
-        "clear": 7,
-        "kind": 8,
-        "total": 20
-      }
-    },
-    {
-      "title": "Hands-Off Investment",
-      "lastLine": "Now you only have to wonder where it went.",
-      "localErrors": [],
-      "scores": {
-        "funny": 7,
-        "clear": 8,
-        "kind": 8,
-        "total": 23
-      }
-    },
-    {
-      "title": "Foreign Takeover",
-      "lastLine": "Everyone involved did not include us.",
-      "localErrors": [],
-      "scores": {
-        "funny": 8,
-        "clear": 8,
-        "kind": 8,
-        "total": 24
-      }
-    }
-  ],
-  "chosen": "Foreign Takeover",
+  "panels": [],
+  "scripts": [],
+  "chosen": null,
   "skipped": null
 }
