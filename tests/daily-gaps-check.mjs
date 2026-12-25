@@ -522,7 +522,7 @@ await withRoot(async root => {
   check(JSON.stringify(mended.frameworks.behav) === JSON.stringify(mended.before.behav) && mended.text.includes(para('Constraints')), 'the sentences and lenses that passed are untouched');
   const cut = await go({ bad: [legal], claims: refuse('Adams'), repair: p => ({ lines: JSON.parse(p.split('REFUSED:')[1].split('LINES:')[0]).map(c => ({ n: c.n, text: 'Adams wants to be famous.' })) }) });
   check(!cut.text.includes('Adams'), 'a sentence still refused after mending is cut');
-  check(Object.values(cut.frameworks).every(f => Object.values(f.positions).every(t => t[0].split(' ').length >= 40)), 'every lens that is kept still has something to say');
+  check(Object.values(cut.frameworks).every(f => Object.values(f.positions).every(t => t[0].split(' ').length >= 30)), 'every lens that is kept still has something to say');
   const thin = await go({ claims: shown => shown.split('\n').filter(l => l.includes('/ Constraints]')).map(l => ({ n: parseInt(l, 10), sentence: '', problem: 'Not in the source.' })) });
   check(!thin.frameworks.geopol && thin.why.geopol && thin.frameworks.behav, 'a lens with too little left is dropped with its reason, and the others stay');
   const silent = await go({ claims: () => undefined });

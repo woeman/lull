@@ -1585,7 +1585,7 @@ export const LENS_REFUSED = [
   'What is allowed: a general statement of the view\'s own idea that names nobody in the story, a judgement about facts the source does give, and what should or could follow from them, said as a view.'
 ].join('\n');
 
-const LENS_KEEP_WORDS = 40;
+const LENS_KEEP_WORDS = 30;
 
 // Every sentence of the new lens readings, so one refused sentence can be mended without touching the rest.
 export function lensUnits(frameworks, lenses, spotlight) {
@@ -1642,6 +1642,7 @@ export async function checkLenses({ story, frameworks, lenses, spotlight = null,
       kept[lens.id] = { ...kept[lens.id], summary: of('summary'), misses: of('misses'), positions: Object.fromEntries(lens.positions.map(p => [p.key, Array.isArray(frameworks[lens.id].positions[p.key]) ? [positions[p.key]] : positions[p.key]])) };
       const thin = lens.positions.find(p => wordCount(positions[p.key]) < LENS_KEEP_WORDS);
       const faults = lensOk(lens, kept[lens.id]).filter(e => !/words and needs 60 to 90|needs one sentence on what this lens misses/.test(e));
+      if (!kept[lens.id].misses) delete kept[lens.id].misses;
       if (!of('summary') || thin) drop(lens.id, 'Too little of it passed the fact check.');
       else if (faults.length) drop(lens.id, 'It failed the checks after mending: ' + faults.join('; ') + '.');
     }
