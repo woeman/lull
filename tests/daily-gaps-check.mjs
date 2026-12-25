@@ -3,7 +3,7 @@
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, checkStory, newNotes, publishedLine, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
+import { claimLine, longText, longUnits, unitsToParagraphs, writeLongRead, FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, checkStory, newNotes, publishedLine, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
 import { MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
 import { findGaps, selfCheck } from '../tools/daily-check.mjs';
 
@@ -428,6 +428,71 @@ await withRoot(async root => {
   const notes = newNotes();
   const { day } = await run(root, world(f), g, { notes });
   check(!story(day, 'tech') && asked === 2 && notes.turnedDown.some(x => x.topic === 'tech' && /gave no reason/.test(x.why)), 'a story passed over twice stays out, so the run cannot loop');
+});
+
+// ---------- Full write-ups that kept failing on 25 December ----------
+{
+  const units = longUnits([{ heading: 'One', text: 'Dr. Lee said it cost $1.5 million. J. Park agreed. It ends here.' }, { heading: '', text: 'A second part.' }]);
+  check(units.map(u => u.text).join('|') === 'One|Dr. Lee said it cost $1.5 million.|J. Park agreed.|It ends here.|A second part.', 'a write-up is split into whole sentences');
+  check(JSON.stringify(unitsToParagraphs(units)) === JSON.stringify([{ heading: 'One', text: 'Dr. Lee said it cost $1.5 million. J. Park agreed. It ends here.' }, { heading: '', text: 'A second part.' }]), 'and goes back together unchanged');
+  check(claimLine({ n: 5, sentence: 'J. Park agreed.' }, units) === 2 && claimLine({ n: 4, sentence: 'x' }, units) === 3 && claimLine({ sentence: 'nothing like it at all here' }, units) === -1, 'a refused sentence is found by its own words first');
+}
+{
+  const facts = Array.from({ length: 40 }, (_, i) => `Officials in Cowra counted visitors at gate number ${i + 1} and wrote the total in a public register that anybody could read.`);
+  const source = { name: 'Gadgets', link: 'https://www.abc.net.au/news/1', text: 'Cowra opened a new map room this week. ' + facts.join(' ') };
+  const good = i => `At gate ${i}, the tally went into a register open to all comers in Cowra, which is a modest sort of glamour.`;
+  const page = lines => ({ paragraphs: [{ heading: 'The map room', text: lines.slice(0, 8).join(' ') }, { heading: '', text: lines.slice(8).join(' ') }] });
+  const lines16 = Array.from({ length: 16 }, (_, i) => good(i + 1));
+  const invented = 'Getaway drivers would find the Cowra map room about as roomy as a bunk bed on a quiet night.';
+  const story = { id: 'tech', summary: 'Cowra opened a map room.' };
+  const go = async ({ draft, claims, repair, extra, calls = 40 }) => {
+    const prompts = [], lines = [], why = [];
+    let used = 0;
+    const gemini = { generate: async prompt => {
+      used++; prompts.push(prompt);
+      if (/^Write the longer read|^You are a strict editor|^Rewrite this long read/.test(prompt)) return draft;
+      if (/^Check this long read/.test(prompt)) return { claims: claims(prompt.split('LONG READ:')[1].split('SOURCES:')[0], prompts.filter(p => /^Check this long read/.test(p)).length) };
+      if (/^Some lines of this long read/.test(prompt)) return repair(prompt);
+      if (/^This long read is/.test(prompt)) return extra;
+      throw new Error('unexpected prompt');
+    } };
+    const long = await writeLongRead({ gemini, story, sources: [source], sad: false, callsLeft: () => calls - used, log: { log() {}, error: x => lines.push(x) }, apiKey: '', failed: x => why.push(x) });
+    const checks = prompts.filter(p => /^Check this long read/.test(p));
+    return { long, prompts, lines, why, checks, used };
+  };
+  const refuse = text => shown => shown.split('\n').filter(l => l.includes(text)).map(l => ({ n: parseInt(l, 10), sentence: l.replace(/^\d+\. /, ''), problem: 'The source does not mention it.' }));
+  const withBad = [...lines16.slice(0, 5), invented, ...lines16.slice(5)];
+  const lineOf = p => Number(p.split('REFUSED LINES:')[1].match(/"n":(\d+)/)[1]);
+
+  const mended = await go({ draft: page(withBad), claims: refuse('Getaway drivers'), repair: p => ({ lines: [{ n: lineOf(p), text: 'Gate 20 got its own line in the same Cowra register.' }, { n: 2, text: 'A line nobody asked to change.' }] }) });
+  check(mended.long && !longText(mended.long).includes('Getaway') && longText(mended.long).includes('Gate 20 got its own line'), 'only the refused sentence is mended');
+  check(mended.long && lines16.every(l => longText(mended.long).includes(l)) && !longText(mended.long).includes('nobody asked'), 'every sentence that passed is kept word for word');
+  check(mended.checks.length === 2 && mended.used === 5, 'a write-up with one bad sentence takes five calls');
+
+  const cut = await go({ draft: page(withBad), claims: refuse('Getaway drivers'), repair: p => ({ lines: [{ n: lineOf(p), text: 'Getaway drivers were seen in Cowra.' }] }) });
+  check(cut.long && !longText(cut.long).includes('Getaway') && cut.long.words >= 300, 'a sentence that is still wrong after mending is cut, and the rest is saved');
+  const lastSeen = cut.checks[cut.checks.length - 1];
+  check(cut.long.paragraphs.every(p => longUnits([p]).every(u => lastSeen.includes('. ' + (u.heading ? 'HEADING: ' : '') + u.text + '\n'))) && !lastSeen.includes('Getaway'), 'the exact text that is saved has passed a full check');
+
+  const never = await go({ draft: page(withBad), claims: shown => [{ n: 2, sentence: shown.split('\n')[2].replace(/^\d+\. /, ''), problem: 'Not in the source.' }], repair: () => ({ lines: [] }), extra: { paragraphs: [] } });
+  check(never.long === null && never.why.length > 0, 'a write-up that never passes a full check is not saved');
+  const silent = await go({ draft: page(withBad), claims: () => undefined, repair: () => ({ lines: [] }) });
+  check(silent.long === null, 'no answer from the fact check is not a pass');
+  const lost = await go({ draft: page(withBad), claims: () => [{ sentence: 'Words that are nowhere in this piece at all.', problem: 'Wrong.' }], repair: () => ({ lines: [] }) });
+  check(lost.long === null, 'a claim that fits no sentence is never waved through');
+
+  const thin = await go({ draft: page([...lines16.slice(0, 12), invented, invented.replace('bunk', 'camp'), invented.replace('bunk', 'sofa'), invented.replace('bunk', 'day')]), claims: refuse('Getaway drivers'), repair: () => ({ lines: [] }), extra: { paragraphs: [{ text: [21, 22, 23, 24, 25].map(good).join(' ') }] } });
+  check(thin.long && thin.long.words >= 300 && longText(thin.long).includes('gate 25') && thin.checks[thin.checks.length - 1].includes('gate 25'), 'a write-up cut too short gets more facts from the article, and those are checked too');
+  const figure = await go({ draft: page([...lines16, 'The Cowra map room drew 4,321 people on its first day alone, by one count.']), claims: () => [], repair: () => ({ lines: [] }) });
+  check(figure.long && !longText(figure.long).includes('4,321') && figure.used === 3, 'a sentence with a figure the article never gives is cut without another call');
+  check(!/comparison that makes a big number/.test(mended.prompts[0]) && ['longer read', 'strict editor', 'Some lines'].every(w => mended.prompts.find(p => p.includes(w)).includes('A fact check reads every sentence')), 'the writer, the editor and the mending all see what the fact check refuses');
+}
+await withRoot(async root => {
+  // One story that never passes must not starve the other three.
+  const f = basic();
+  const g = model(itemsOf(f), { bend: text => /^Check this long read/.test(text) && text.includes('Albury has a promise') ? { claims: [{ sentence: 'Nothing here fits.', problem: 'Wrong.' }] } : undefined });
+  const { day } = await run(root, world(f), g);
+  check(['politics', 'tech', 'insurance'].every(id => story(day, id)?.long) && !story(day, 'markets')?.long, 'one write-up that keeps failing leaves enough calls for the others');
 });
 
 // ---------- The self-check ----------

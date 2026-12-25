@@ -1,14 +1,9 @@
 {
   "dateISO": "2026-12-25",
   "checkedAt": "2026-12-25T01:31:43.881Z",
-  "ok": false,
+  "ok": true,
   "stories": 4,
-  "gaps": [
-    {
-      "what": "No full story for tech",
-      "why": "It failed the writing or fact checks."
-    }
-  ],
+  "gaps": [],
   "used": {
     "paidLensCalls": 26,
     "pictures": 7

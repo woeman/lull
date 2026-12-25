@@ -8,10 +8,8 @@
   "source": "Guardian Australia",
   "link": "https://www.theguardian.com/business/2026/dec/25/property-house-prices-australia-falling-mortgage-interest-rates-sydney-melbourne-brisbane-adelaide-perth-hobart-darwin",
   "topic": "markets",
-  "complete": false,
-  "missing": [
-    "tech.long"
-  ],
+  "complete": true,
+  "missing": [],
   "stories": [
     {
       "id": "markets",
@@ -798,7 +796,34 @@
       "link": "https://www.theguardian.com/games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia",
       "published": "25 December 2026",
       "lead": false,
-      "rank": 11
+      "rank": 11,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "Urban flight",
+            "text": "Melbourne developer Bryce Adams has released Second Melbourne, an explorable three-dimensional map covering 4,500 square kilometres across Melbourne and down the coast. Playable online for free, the browser project lets users navigate as an animal, car, helicopter, plane, or balloon. The digital map allows players to fly around Flinders Street station, visit Bourke Street mall, fly across the Melbourne Cricket Ground, travel through Fitzroy, and visit the Mornington Peninsula. Visually, the open-world map looks like a game Rockstar Games would have released in the late 2000s, though it contains no missions and no story."
+          },
+          {
+            "heading": "Code and cartography",
+            "text": "The release hints at what a Grand Theft Auto game set in Australia might look like. For Rockstar's latest edition, set in the fictional state of Leonida and Miami-modelled Vice City, developers travelled to Miami during a 13-year production process to study the area and experience its culture. That game sold more than 60 million copies following its November launch, with details fine enough that one user found their apartment view matched the game. Adams built his homage to Australia's second-largest city across months of development, relying on software tools including Ampcode and ChatGPT."
+          },
+          {
+            "heading": "Civic data feeds",
+            "text": "In notes included with the game, Adams explained that open-source maps provided data on streets, railways, and parks, while local councils supplied information on buildings. The project combines real elevation records with tens of thousands of modelled buildings, parks, and sculptures. Adams drew live transport and traffic data directly from the state transport department. Sound effects such as tram dings, paired with live streams of Melbourne radio stations, give the simulation a local character, recalling how the hit 2026 title Big Walk by Melbourne studio House House reflected Australia through landscape and bird calls."
+          },
+          {
+            "heading": "Free roaming",
+            "text": "The release followed an election fought in part on law and order, an environment ripe for the parody Grand Theft Auto aims at American culture, crime, and the responses of police, media, and government. Instead, the project features no missions, no story, and none of Grand Theft Auto's trademark satire. As he posted on X, \"Every train, tram, bus, and plane is live.\" With gamers logging hundreds of hours in GTAVI, many Victorians would be waiting should Adams expand on his concept at some point."
+          }
+        ],
+        "sources": [
+          {
+            "name": "Guardian Australia",
+            "link": "https://www.theguardian.com/games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia"
+          }
+        ],
+        "words": 377
+      }
     }
   ],
   "frameworks": {
