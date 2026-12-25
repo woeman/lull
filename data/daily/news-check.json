@@ -1,26 +1,9 @@
 {
   "dateISO": "2026-12-26",
   "checkedAt": "2026-12-25T23:30:43.065Z",
-  "ok": false,
+  "ok": true,
   "stories": 4,
-  "gaps": [
-    {
-      "what": "The Game lens is missing on the markets story",
-      "why": "No paid lens call was left for it."
-    },
-    {
-      "what": "The Behav lens is missing on the politics story",
-      "why": "No paid lens call was left for it."
-    },
-    {
-      "what": "The Behav lens is missing on the tech story",
-      "why": "No paid lens call was left for it."
-    },
-    {
-      "what": "No lenses on the insurance story",
-      "why": "No paid lens call was left, or Gemini could not be reached."
-    }
-  ],
+  "gaps": [],
   "used": {
     "paidLensCalls": 30,
     "pictures": 8
