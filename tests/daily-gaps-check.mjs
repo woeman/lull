@@ -3,7 +3,7 @@
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { claimLine, longText, longUnits, unitsToParagraphs, writeLongRead, FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, checkStory, newNotes, publishedLine, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
+import { claimLine, longText, LENS_REFUSED, checkLenses, lensOf, longUnits, unitsToParagraphs, writeLongRead, FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, checkStory, newNotes, publishedLine, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
 import { MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
 import { findGaps, selfCheck } from '../tools/daily-check.mjs';
 
@@ -494,6 +494,49 @@ await withRoot(async root => {
   const { day } = await run(root, world(f), g);
   check(['politics', 'tech', 'insurance'].every(id => story(day, id)?.long) && !story(day, 'markets')?.long, 'one write-up that keeps failing leaves enough calls for the others');
 });
+
+// ---------- The lens fact check, one sentence at a time ----------
+{
+  const lens = lensOf('geopol'), other = lensOf('behav');
+  const source = 'Bryce Adams released a free map of Melbourne. It uses open street maps and live transport feeds. ' + 'The map covers 4,500 square kilometres. '.repeat(20);
+  const para = name => `${name} shapes how a free map of Melbourne is seen. Bryce Adams used open street maps and live transport feeds. A shared map gives people a common picture of the place they live in. Free tools could let more people draw their own city, and that is worth something on its own. The map covers 4,500 square kilometres, which is a lot of ground for one person to describe.`;
+  const block = l => ({ summary: 'A free map of Melbourne says something about who describes a city.', misses: 'It cannot see how much fun the map is to use.', positions: Object.fromEntries(l.positions.map(p => [p.key, [para(p.key)]])) });
+  const legal = 'Adams faces severe exposure to digital rights disputes.';
+  const go = async ({ bad = [], claims, repair = () => ({ lines: [] }), calls = 10, spotlight = null }) => {
+    const frameworks = { geopol: block(lens), behav: block(other) };
+    for (const text of bad) frameworks.geopol.positions.Constraints = [para('Constraints') + ' ' + text];
+    const prompts = [];
+    const out = await checkLenses({
+      story: { id: 'tech' }, frameworks, lenses: [lens, other], spotlight, sourceText: source, callsLeft: () => calls - prompts.length, log: { log() {}, error() {} },
+      generate: async prompt => { prompts.push(prompt); return /^Check these lens readings/.test(prompt) ? { claims: claims(prompt.split('LINES:')[1], prompts.length) } : repair(prompt); }
+    });
+    return { ...out, prompts, text: JSON.stringify(out.frameworks), before: frameworks };
+  };
+  const refuse = words => shown => shown.split('\n').filter(l => l.includes(words)).map(l => ({ n: parseInt(l, 10), sentence: l.replace(/^\d+\. \[[^\]]*\] /, ''), problem: 'The source does not say this.' }));
+  const lineOf = p => Number(p.split('REFUSED:')[1].match(/"n":(\d+)/)[1]);
+
+  const clean = await go({ claims: () => [] });
+  check(clean.prompts.length === 1 && JSON.stringify(clean.frameworks) === JSON.stringify(clean.before), 'lenses that pass take one check and are kept word for word');
+  const mended = await go({ bad: [legal], claims: refuse('digital rights'), repair: p => ({ lines: [{ n: lineOf(p), text: 'One person with open data could redraw a city.' }, { n: 1, text: 'A line nobody asked to change.' }] }) });
+  check(!mended.text.includes('digital rights') && mended.text.includes('could redraw a city') && !mended.text.includes('nobody asked') && mended.prompts.length === 3, 'a made-up legal risk about a real person is refused, and only that sentence is mended');
+  check(JSON.stringify(mended.frameworks.behav) === JSON.stringify(mended.before.behav) && mended.text.includes(para('Constraints')), 'the sentences and lenses that passed are untouched');
+  const cut = await go({ bad: [legal], claims: refuse('Adams'), repair: p => ({ lines: JSON.parse(p.split('REFUSED:')[1].split('LINES:')[0]).map(c => ({ n: c.n, text: 'Adams wants to be famous.' })) }) });
+  check(!cut.text.includes('Adams'), 'a sentence still refused after mending is cut');
+  check(Object.values(cut.frameworks).every(f => Object.values(f.positions).every(t => t[0].split(' ').length >= 40)), 'every lens that is kept still has something to say');
+  const thin = await go({ claims: shown => shown.split('\n').filter(l => l.includes('/ Constraints]')).map(l => ({ n: parseInt(l, 10), sentence: '', problem: 'Not in the source.' })) });
+  check(!thin.frameworks.geopol && thin.why.geopol && thin.frameworks.behav, 'a lens with too little left is dropped with its reason, and the others stay');
+  const silent = await go({ claims: () => undefined });
+  check(!Object.keys(silent.frameworks).length && Object.keys(silent.why).length === 2, 'no answer from the lens check is not a pass');
+  const lost = await go({ claims: () => [{ sentence: 'Words that are nowhere in these lenses at all.', problem: 'Wrong.' }] });
+  check(!Object.keys(lost.frameworks).length, 'a lens claim that fits no sentence is never waved through');
+  const figure = await go({ bad: [legal], claims: (shown, n) => n === 1 ? refuse('digital rights')(shown) : [], repair: p => ({ lines: [{ n: lineOf(p), text: 'Adams mapped 9,999 streets.' }] }) });
+  check(!figure.text.includes('9,999') && !figure.text.includes('digital rights'), 'a mended sentence with a new figure is cut');
+  const poor = await go({ bad: [legal], claims: refuse('digital rights'), calls: 1 });
+  check(poor.prompts.length === 1 && !poor.text.includes('digital rights') && poor.frameworks.geopol, 'with no calls left to mend, the refused sentence is cut and the rest is kept');
+  const spot = await go({ claims: refuse('/ spotlight]'), spotlight: { lens: 'geopol', position: 'Actors', text: 'Adams wants to beat the big studios at their own game in Melbourne.', fits: 'It fits.' } });
+  check(spot.spotlight.trimmed && spot.spotlight.lens === 'geopol' && spot.frameworks.geopol, 'the main lens line is checked too, and a refused one is left out');
+  check([mended.prompts[0], mended.prompts[1]].every(p => p.includes(LENS_REFUSED)), 'the lens check and the mending share one list of what is refused');
+}
 
 // ---------- The self-check ----------
 await withRoot(async root => {

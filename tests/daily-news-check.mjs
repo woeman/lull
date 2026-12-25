@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { COMIC_ON, IMAGE_MODEL, MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
 import {
-  FRAMEWORKS, LENS_QUIET, MAX_CALLS, MAX_PAID_LENS_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, formatDate, keepFactClaim, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
+  FRAMEWORKS, LENS_QUIET, lensOf, lensUnits, MAX_CALLS, MAX_PAID_LENS_CALLS, australianise, checkDay, checkLong, checkStory, choosePicture, createGemini, fitsTopic, formatDate, lastWeekApprovalMissing, lensNewsMissing, monthOnWrongEvent, quotedFigureAsFact, quickReadWords, repairSummary, watchLinkAllowed, weekdayClash,
   readArticle, runDailyNews, sydneyDate, wordCount
 } from '../tools/daily-news.mjs';
 import { buildItem, checkMarkets, levelFor, meaningFor, refreshMarkets } from '../tools/daily-numbers.mjs';
@@ -558,9 +558,6 @@ check(!monthOnWrongEvent('The commission released the returns in December.', 'Th
 check(checkLong({ ...base, paragraphs: [{ text: 'The Canberra team spent three months embedded at the local evaluator checking the 12 homes.' }], words: 14 }, { sourceText: sourceText + ' Five researchers spent three months embedded at Anthropic.' }).some(e => e.includes('wrong place')), 'a long read that names the wrong host for an embedding fails');
 }
 
-check(!keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask who pays.', problem: 'Karl Marx is not mentioned in the source text.' }, ARTICLE), 'a fact check that only rejects a lens opinion is ignored');
-check(keepFactClaim({ paragraph: 'Prism / Marx: Marx would ask about 999 homes.', problem: '999 is not in the source.' }, ARTICLE), 'a lens paragraph with a figure the source does not contain still fails');
-check(keepFactClaim({ paragraph: 'Signal / Transmission: Rescue travelled through emergency radio networks.', problem: 'Emergency radio networks are not in the source.' }, ARTICLE), 'a lens claim about a news detail the source does not report is kept');
 check(lensNewsMissing('Rescue travelled through emergency radio networks.', ARTICLE), 'a lens that names a radio network the source does not report fails');
 check(!lensNewsMissing('Builders had already signed the first contracts in Canberra.', ARTICLE), 'a lens detail that is in the source passes');
 check(!lensNewsMissing('A contract lens asks how the effect could travel from Canberra.', 'The minister in Canberra named 12 homes.'), 'a lens may use the word contract without inventing a hired contract');
@@ -822,7 +819,8 @@ await withRoot(async root => {
   const rewritten = lensReply('markets');
   const script = [];
   for (const id of TOPICS) script.push(longDraft(), longDraft(), { claims: [] });
-  script.push(weak, rewritten, rewritten, { claims: [{ paragraph: 'Spectrum / Far left: Canberra will finish 999 homes.', problem: '999 is not in the source.' }] });
+  const farLeft = lensUnits(rewritten.frameworks, [lensOf('spectrum')]).filter(u => u.part === 'Far left');
+  script.push(weak, rewritten, rewritten, { claims: farLeft.map(u => ({ sentence: u.text, problem: 'The source does not report this.' })) }, { lines: [] });
   for (const id of ['politics', 'tech', 'insurance']) script.push(...lensSteps(id));
   script.push({ text: '', date: '', source: '', link: '' });
   await run(root, script);

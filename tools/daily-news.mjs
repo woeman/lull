@@ -419,18 +419,6 @@ export function lensOf(name) {
   return LENS_BY_NAME[String(name || '').trim()] || LENS_BY_NAME[String(name || '').trim().toLowerCase()] || null;
 }
 
-export function keepFactClaim(claim, sourceText) {
-  const paragraph = String(claim?.paragraph || '');
-  const problem = String(claim?.problem || '');
-  const lensLine = /^(Spectrum|Prism|Ethos|Signal|Macro|Geopol|Game|Behav)\b/i.test(paragraph);
-  const frameworkOnly = /not mentioned|not in the source|not referenced|absent|made up|not present|do not appear|does not appear|not found|outside of the facts|speculative|not part of the source|not stated|not derived|commentary|framework|lens|thinker|viewpoint/i.test(problem);
-  const thinkerComplaint = /\b(marx|smith|keynes|hayek|friedman|north|buchanan|spectrum|prism|ethos|signal|macro|geopol|game|behav|lens|framework|thinker|viewpoint|opinion|reading|duty|duties|bias)\b/i.test(problem);
-  const newsComplaint = /\b(cost|costs|radio|contract|contracts|cancel|cancelled|cancellation|budget|budgets|levy|levies|insurance|network|networks|transport|phone|coverage|figure|name|place|date|quote|detail|details)\b/i.test(problem);
-  const sourceNums = numbersIn(sourceText);
-  const inventedNumber = [...numbersIn(paragraph)].some(n => !sourceNums.has(n) && !sourceNums.has(n.replace(/,/g, '')));
-  if (inventedNumber) return true;
-  return !(lensLine && frameworkOnly && thinkerComplaint && !newsComplaint);
-}
 export function monthOnWrongEvent(summary, source) {
   const months = 'january february march april may june july august september october november december'.split(' ');
   for (const month of months) {
@@ -1359,6 +1347,9 @@ const plainWords = text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/
 // Which numbered line a claim is about. The line's own words are trusted before the number.
 export function claimLine(claim, units) {
   const said = plainWords(claim?.sentence);
+  // The same sentence can stand in two places, so the number decides between them.
+  const own = units[Number(claim?.n) - 1];
+  if (said && own && plainWords(own.text) === said) return Number(claim.n) - 1;
   if (said) {
     const exact = units.findIndex(u => plainWords(u.text) === said);
     if (exact >= 0) return exact;
@@ -1580,6 +1571,144 @@ export async function writeLongRead({ gemini, story, sources, sad, callsLeft, lo
     failed('Gemini could not be reached.');
     return null;
   }
+}
+
+// What the lens fact check refuses. The writer, the checker and the mending step all see it.
+export const LENS_REFUSED = [
+  'A lens may argue, judge and explain a thinker\'s known idea. A fact check still reads every sentence, and refuses each of these even when it is worded as part of an argument:',
+  '- a figure, name, place, date, quote, event or detail the source does not give, or a made-up size such as "millions of dollars"',
+  '- something said as fact about a real person, company, agency or group in the story that the source does not report: what they want, feel, prefer, intend, own, rely on, risk or did',
+  '- any suggestion that a real person or organisation faces legal, money or safety trouble, or did something wrong, unless the source says so. Words like could or may do not make this all right',
+  '- a cause, an effect or a link between two facts told as having happened when the source does not say it',
+  '- a forecast, plan or possibility told as certain or as already done, or a fact made stronger than the source has it',
+  '- an idea or finding credited to a thinker who is not known for it',
+  'What is allowed: a general statement of the view\'s own idea that names nobody in the story, a judgement about facts the source does give, and what should or could follow from them, said as a view.'
+].join('\n');
+
+const LENS_KEEP_WORDS = 40;
+
+// Every sentence of the new lens readings, so one refused sentence can be mended without touching the rest.
+export function lensUnits(frameworks, lenses, spotlight) {
+  const units = [];
+  const add = (lens, part, text) => { for (const u of longUnits([{ text }])) units.push({ lens: lens.id, part, text: u.text }); };
+  for (const lens of lenses) {
+    const block = frameworks[lens.id];
+    if (!block) continue;
+    add(lens, 'summary', block.summary);
+    for (const p of lens.positions) add(lens, p.key, readingText(block.positions?.[p.key]));
+    add(lens, 'misses', block.misses);
+  }
+  const main = spotlight?.text && spotlight.text !== LENS_QUIET && !spotlight.trimmed ? lensOf(spotlight.lens) : null;
+  if (main) add(main, 'spotlight', spotlight.text);
+  return units;
+}
+
+// Checks new lens readings sentence by sentence. A refused sentence is mended once, then cut. Every sentence that is kept has passed a check.
+// Returns the frameworks and spotlight that passed, and why each lens that did not was left out.
+export async function checkLenses({ story, frameworks, lenses, spotlight = null, sourceText, generate, callsLeft, log = console, lensOk = () => [], mayStop = () => false }) {
+  const kept = { ...frameworks };
+  const why = {};
+  let spot = spotlight;
+  let units = lensUnits(kept, lenses, spot);
+  const nameOf = id => FRAMEWORKS.find(l => l.id === id)?.name || id;
+  const drop = (id, reason) => { delete kept[id]; why[id] = reason; units = units.filter(u => u.lens !== id || u.part === 'spotlight'); };
+  const dropAll = reason => { for (const lens of lenses) if (kept[lens.id]) drop(lens.id, reason); units = []; };
+  const shown = list => list.map((u, i) => (i + 1) + '. [' + nameOf(u.lens) + ' / ' + u.part + '] ' + u.text).join('\n');
+  const ask = async (prompt, schema) => {
+    if (callsLeft() < 1) return null;
+    try { return await generate(prompt, schema); } catch (e) { if (!mayStop(e)) throw e; return null; }
+  };
+  const check = async list => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const fact = await ask([
+        'Check these lens readings against the source text, one sentence at a time. Each reading argues a point of view, so an opinion is fine. A made-up fact is not.',
+        LENS_REFUSED,
+        'Do not flag a sentence only because a thinker, tradition, position or bias is not named in the source, or because you disagree with the view.',
+        'Each line has a number. For each refused line return n, the sentence copied exactly, and the problem. Return JSON with a claims array. Empty if nothing is refused.',
+        'SOURCE TEXT:', sourceText,
+        'LINES:', shown(list)
+      ].join('\n'), LONG_CLAIMS);
+      if (Array.isArray(fact?.claims)) return fact.claims.filter(c => c && (c.sentence || c.problem)).map(c => ({ ...c, sentence: String(c.sentence || '').replace(/^\s*(?:\d+\.\s*)?(?:\[[^\]]*\]\s*)?/, '') })).map(c => ({ ...c, line: claimLine(c, list) }));
+      if (callsLeft() < 1) return null;
+      log.error(story.id + ' lens fact check returned no claim list.');
+    }
+    return null;
+  };
+  // Puts the sentences back. A lens too thin to stand after a cut is left out.
+  const rebuild = ids => {
+    for (const lens of lenses.filter(l => ids.has(l.id) && kept[l.id])) {
+      const of = part => units.filter(u => u.lens === lens.id && u.part === part).map(u => u.text).join(' ');
+      const positions = Object.fromEntries(lens.positions.map(p => [p.key, of(p.key)]));
+      kept[lens.id] = { ...kept[lens.id], summary: of('summary'), misses: of('misses'), positions: Object.fromEntries(lens.positions.map(p => [p.key, Array.isArray(frameworks[lens.id].positions[p.key]) ? [positions[p.key]] : positions[p.key]])) };
+      const thin = lens.positions.find(p => wordCount(positions[p.key]) < LENS_KEEP_WORDS);
+      const faults = lensOk(lens, kept[lens.id]).filter(e => !/words and needs 60 to 90|needs one sentence on what this lens misses/.test(e));
+      if (!of('summary') || thin) drop(lens.id, 'Too little of it passed the fact check.');
+      else if (faults.length) drop(lens.id, 'It failed the checks after mending: ' + faults.join('; ') + '.');
+    }
+    if (spot && ids.has('spotlight')) {
+      const text = units.filter(u => u.part === 'spotlight').map(u => u.text).join(' ');
+      spot = text && wordCount(text) >= 6 && wordCount(text) <= 35 ? { ...spot, text } : { lens: spot.lens, position: spot.position, trimmed: true };
+    }
+  };
+  const touched = lines => new Set(lines.flatMap(u => u.part === 'spotlight' ? ['spotlight'] : [u.lens]));
+
+  if (!units.length) return { frameworks: kept, spotlight: spot, why };
+  const first = await check(units);
+  if (!first) { dropAll(callsLeft() < 1 ? 'No lens call was left for its fact check.' : 'The fact check gave no answer.'); return { frameworks: kept, spotlight: null, why }; }
+  if (!first.length) return { frameworks: kept, spotlight: spot, why };
+  log.error(story.id + ' lenses: ' + first.length + ' of ' + units.length + ' sentences refused. ' + first.map(c => (c.line < 0 ? '?' : nameOf(units[c.line].lens) + ' / ' + units[c.line].part) + ': ' + (c.problem || c.sentence)).join('; '));
+  const bad = new Set(first.map(c => c.line).filter(n => n >= 0));
+  if (callsLeft() < 2) {
+    if (first.some(c => c.line < 0)) { dropAll('A fact check claim could not be matched to a sentence.'); return { frameworks: kept, spotlight: null, why }; }
+    const lines = [...bad].map(n => units[n]);
+    units = units.filter((u, i) => !bad.has(i));
+    rebuild(touched(lines));
+    return { frameworks: kept, spotlight: spot, why };
+  }
+  const repair = await ask([
+    'Some sentences of these lens readings were refused by a fact check. Mend only those.',
+    'For each refused line return n and text. text is one sentence or two that make the same point of view\'s case, use only what the source says, read on from the sentence before and run to about the same length. If you cannot do that, return an empty text and the sentence is cut.',
+    LENS_REFUSED,
+    'Plain English, Australian spelling, no quotes, no stock phrases. Never write "this lens" or "the article does not". Leave off the label in square brackets.',
+    'REFUSED:',
+    JSON.stringify(first.map(c => ({ n: c.line + 1 || undefined, sentence: c.sentence, problem: c.problem }))),
+    'LINES:', shown(units),
+    'SOURCE TEXT:', sourceText
+  ].join('\n'), {
+    type: 'object',
+    properties: { lines: { type: 'array', items: { type: 'object', properties: { n: { type: 'integer' }, text: { type: 'string' } }, required: ['n', 'text'] } } },
+    required: ['lines']
+  });
+  const sourceNums = numbersIn(sourceText);
+  const fixes = new Map((Array.isArray(repair?.lines) ? repair.lines : []).map(row => [Number(row?.n) - 1, australianise(String(row?.text || '').replace(/^\s*(?:\d+\.\s*)?\[[^\]]*\]\s*/, '').trim(), sourceText)]));
+  const fits = text => text && [...numbersIn(text)].every(n => sourceNums.has(n) || sourceNums.has(n.replace(/,/g, '')));
+  const mendedLines = [...bad].map(n => units[n]);
+  units = units.map((u, i) => bad.has(i) ? { ...u, text: fits(fixes.get(i)) ? fixes.get(i) : '', mended: true } : u);
+  // A position holds 90 words at most, so a mend that runs over is cut instead.
+  for (const u of units.filter(x => x.mended && !['summary', 'misses', 'spotlight'].includes(x.part))) {
+    if (wordCount(units.filter(x => x.lens === u.lens && x.part === u.part).map(x => x.text).join(' ')) > 90) u.text = '';
+  }
+  units = units.filter(u => u.text)
+    .flatMap(u => longUnits([{ text: u.text }]).map(x => ({ ...u, text: x.text })));
+  const changed = touched(mendedLines);
+  rebuild(changed);
+  // Read again everything that changed, whole, because a mended sentence can upset the one after it.
+  const again = units.filter(u => first.some(c => c.line < 0) || changed.has(u.part === 'spotlight' ? 'spotlight' : u.lens));
+  if (!again.length) return { frameworks: kept, spotlight: spot, why };
+  const second = await check(again);
+  if (!second || second.some(c => c.line < 0)) {
+    const reason = second ? 'A fact check claim could not be matched to a sentence.' : 'Its mended sentences were never fact-checked.';
+    for (const id of new Set(again.filter(u => u.part !== 'spotlight').map(u => u.lens))) if (kept[id]) drop(id, reason);
+    if (again.some(u => u.part === 'spotlight')) spot = null;
+    return { frameworks: kept, spotlight: spot, why };
+  }
+  if (second.length) {
+    log.error(story.id + ' lenses: ' + second.length + ' sentences refused again and cut. ' + second.map(c => c.problem || c.sentence).join('; '));
+    const cut = new Set(second.map(c => again[c.line]));
+    units = units.filter(u => !cut.has(u));
+    rebuild(touched([...cut]));
+  }
+  return { frameworks: kept, spotlight: spot, why };
 }
 
 function withinSevenDays(dateISO, today) {
@@ -2448,6 +2577,7 @@ export async function runDailyNews(opts = {}) {
       withSpotlight ? 'Also return a spotlight, the main lens that tells the reader most about this story: lens, position, text of 35 words or fewer, and fits. fits is a few words, 12 or fewer, on why that lens fits.' : 'Do not return a spotlight in this reply.',
       withSpotlight ? (usedMains.length ? 'Main lenses already used today: ' + usedMains.join(', ') + '. Prefer a different main lens only where it truly fits.' : 'Choose the main lens that tells the reader most about this story.') : '',
       'Use only facts from the source. Australian spelling.',
+      LENS_REFUSED,
       lensWriteGuide(lenses),
       'TITLE: ' + story.title,
       'SUMMARY: ' + story.summary,
@@ -2457,7 +2587,6 @@ export async function runDailyNews(opts = {}) {
     ].filter(Boolean).join('\n'), batchLensSchema(lenses, withSpotlight));
 
     const fresh = new Set();
-    const rewritten = new Set();
     const why = {};
     try {
       const batches = full ? [FRAMEWORKS.slice(0, 4), FRAMEWORKS.slice(4)].map(batch => batch.filter(lens => todo.includes(lens))).filter(batch => batch.length) : [todo];
@@ -2474,7 +2603,7 @@ export async function runDailyNews(opts = {}) {
         const list = failed.map(lens => lens.name + ': ' + lensOk(lens).join('; ')).concat(spotFailed ? ['spotlight: ' + spotErrors().join('; ')] : []).join('\n');
         log.error(story.id + ' rewriting only the failed lenses' + (spotFailed ? ' and the spotlight' : '') + '. ' + list.replace(/\n/g, ' | '));
         mergeDraft(await ask(failed, spotFailed, list), failed, spotFailed);
-        for (const lens of failed) { rewritten.add(lens.id); why[lens.id] = lensOk(lens).join('; '); }
+        for (const lens of failed) why[lens.id] = lensOk(lens).join('; ');
       }
     } catch (e) {
       if (!e?.lensLimit) throw e;
@@ -2488,62 +2617,18 @@ export async function runDailyNews(opts = {}) {
     const written = () => todo.filter(lens => fresh.has(lens.id) && lensFilled(next.frameworks[lens.id]));
     for (const lens of todo) if (fresh.has(lens.id) && lensOk(lens).length) drop(lens, 'It failed the checks: ' + (why[lens.id] || lensOk(lens).join('; ')) + '.');
 
-    // The fact check reads only what is new. No answer means nothing new is kept.
-    const factSchema = {
-      type: 'object',
-      properties: { claims: { type: 'array', items: { type: 'object', properties: { paragraph: { type: 'string' }, problem: { type: 'string' } }, required: ['paragraph', 'problem'] } } },
-      required: ['claims']
-    };
-    const factCheck = async lenses => {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        if (lensCallsLeft() < 1) { lensLimit = paidLenses; return null; }
-        try {
-          const fact = await lensGenerate([
-            'Check these lens readings against the source text. List every claim the source does not support.',
-            'A lens paragraph is a reading, not a news report. Do not flag it merely because a thinker, political position, duty, market force or bias is not named in the source.',
-            'Flag a lens paragraph only when it states a news fact, figure, name, place, date or quote that the source does not contain.',
-            'Also flag a cost, cancellation, radio network, contract or other news detail the source does not report.',
-            'Start each paragraph with the name of its lens. Return JSON with a claims array. Empty if every claim is supported or is clearly an opinion.',
-            'SOURCE TEXT:', sourceText,
-            'DRAFT:', JSON.stringify(Object.fromEntries(lenses.map(lens => [lens.id, next.frameworks[lens.id]])))
-          ].join('\n'), factSchema);
-          if (Array.isArray(fact?.claims)) return fact.claims.filter(c => c && c.paragraph && c.problem && keepFactClaim(c, sourceText));
-          log.error(story.id + ' lens fact check returned no claim list.');
-        } catch (e) {
-          if (!e?.lensLimit) throw e;
-          lensLimit = true;
-          return null;
-        }
-      }
-      return null;
-    };
-    const flaggedIn = (claims, lenses) => lenses.filter(lens => claims.some(claim => new RegExp(lens.name + '|' + lens.id, 'i').test(claim.paragraph)
-      || (claim.paragraph.length > 20 && lensBlob(next.frameworks[lens.id], lens).includes(claim.paragraph.trim()))));
+    // The fact check reads only what is new, one sentence at a time. No answer means nothing new is kept.
     if (written().length) {
-      const claims = await factCheck(written());
-      if (!claims) for (const lens of written()) drop(lens, lensLimit ? 'No paid lens call was left for its fact check.' : 'The fact check gave no answer.');
-      else {
-        const flagged = flaggedIn(claims, written());
-        const again = full && lensCallsLeft() >= 2 ? flagged.filter(lens => !rewritten.has(lens.id)) : [];
-        for (const lens of flagged) if (!again.includes(lens)) drop(lens, 'It failed the fact check.');
-        if (again.length) {
-          const list = claims.map(c => c.paragraph + ': ' + c.problem).join('\n');
-          let checked = null;
-          try {
-            mergeDraft(await ask(again, false, list), again, false);
-            const passed = again.filter(lens => !lensOk(lens).length);
-            for (const lens of again) if (!passed.includes(lens)) drop(lens, 'Its rewrite failed the checks: ' + lensOk(lens).join('; ') + '.');
-            checked = passed.length ? await factCheck(passed) : [];
-          } catch (e) {
-            if (!e?.lensLimit) throw e;
-            lensLimit = true;
-          }
-          for (const lens of again.filter(l => lensFilled(next.frameworks[l.id]))) {
-            if (!checked) drop(lens, 'Its rewrite was never fact-checked.');
-            else if (flaggedIn(checked, [lens]).length) drop(lens, 'It failed the fact check twice.');
-          }
-        }
-      }
+      const newSpot = next.spotlight && next.spotlight !== story.spotlight && !spotErrors().length;
+      const checked = await checkLenses({
+        story, frameworks: next.frameworks, lenses: written(), spotlight: newSpot ? next.spotlight : null, sourceText, generate: lensGenerate, callsLeft: lensCallsLeft, log,
+        lensOk: (lens, block) => { const was = next.frameworks[lens.id]; next.frameworks[lens.id] = block; const errors = lensOk(lens); next.frameworks[lens.id] = was; return errors; },
+        mayStop: e => Boolean(e?.lensLimit)
+      });
+      if (paidLenses && lensCallsLeft() < 1) lensLimit = true;
+      next.frameworks = checked.frameworks;
+      if (newSpot) next.spotlight = checked.spotlight;
+      for (const [id, reason] of Object.entries(checked.why)) drop(FRAMEWORKS.find(lens => lens.id === id), reason);
     }
     for (const lens of todo) if (lensFilled(next.frameworks[lens.id])) delete notes.lens[story.id + '.' + lens.id];
     // A lens that could not be written is left out, never shown as filler, and a later run tries it again.
