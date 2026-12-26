@@ -3,7 +3,7 @@
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { claimLine, longText, LENS_REFUSED, checkLenses, lensOf, longUnits, unitsToParagraphs, writeLongRead, FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, checkStory, newNotes, publishedLine, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
+import { claimLine, longText, LENS_REFUSED, checkLenses, lensOf, longUnits, unitsToParagraphs, writeLongRead, LENS_MAX_OUTPUT_TOKENS, LENS_TIMEOUT_MS, FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, checkStory, newNotes, publishedLine, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
 import { MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
 import { findGaps, selfCheck } from '../tools/daily-check.mjs';
 
@@ -250,6 +250,17 @@ await withRoot(async root => {
   let limited = false;
   try { await gemini.generate('x', {}); } catch (e) { limited = Boolean(e.lensLimit); }
   check(limited && sent === 2, 'a retry counts as a paid lens call, so the limit of 30 holds');
+}
+{
+  // On 26 December eight of the 30 paid calls were lost to replies cut off at 8192 tokens.
+  let sent = null;
+  const gemini = createGemini({ apiKey: 'k', log: quiet, maxOutputTokens: LENS_MAX_OUTPUT_TOKENS, timeoutMs: LENS_TIMEOUT_MS, fetchImpl: async (url, init) => { sent = JSON.parse(init.body); return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"n":1}' }] } }] }) }; } });
+  await gemini.generate('x', {});
+  check(sent.generationConfig.maxOutputTokens >= 16384 && LENS_TIMEOUT_MS > 90000, 'a long lens check has room to finish its reply');
+  const flow = await readFile(new URL('../.github/workflows/daily-news.yml', import.meta.url), 'utf8');
+  const job = Number(flow.match(/runs-on: [^\n]+\n\s+timeout-minutes: (\d+)/)[1]);
+  const step = Number(flow.match(/id: news\n(?:\s+#[^\n]*\n)*\s+timeout-minutes: (\d+)/)[1]);
+  check(step + 5 + 9 < job, 'the writing step stops early enough for what it has to be saved and published');
 }
 
 await withRoot(async root => {

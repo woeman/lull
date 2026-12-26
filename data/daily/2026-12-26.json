@@ -8,14 +8,8 @@
   "source": "ABC News Australia",
   "link": "https://www.abc.net.au/news/2026-12-26/sa-mali-eoy-analysis/107535128",
   "topic": "politics",
-  "complete": false,
-  "missing": [
-    "markets.lenses",
-    "politics.lenses",
-    "tech.lenses",
-    "insurance.lenses"
-  ],
-  "missing_why": "The paid lens call limit is reached.",
+  "complete": true,
+  "missing": [],
   "stories": [
     {
       "id": "politics",
@@ -159,6 +153,24 @@
             ],
             "Both defect": [
               "Mutual antagonism between political rivals risks driving frustrated electors straight into the arms of minor insurgent movements. In an uncooperative prisoner's dilemma, dual betrayal leaves both traditional players worse off than shared compromise. Such sustained conflict between traditional rivals risks eroding voter goodwill, in an environment where One Nation climbed to 25 per cent and half of surveyed citizens felt the state was heading in the wrong direction."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "Psychological shortcuts dictate how voters judge a government because emotional reactions to prominent events overshadow balanced appraisals of overall policy. Public opinion shifts less on objective records than on which reference points, fears, and prominent controversies dominate current awareness.",
+          "misses": "This perspective overlooks how durable institutional realities, such as parliamentary seat majorities, protect governments from being displaced by mere swings in voter psychology.",
+          "positions": {
+            "Anchoring": [
+              "Initial figures trap human thinking by setting the baseline against which all later results get weighed. When voters and commentators remember the lofty 48 per cent primary vote from June 2025, Labor's slide to 33 per cent looks disastrous. Yet anchoring shows that this peak number creates an unrealistic standard. Labor still holds a parliamentary majority won in 2026, meaning the perceived decline is magnified simply because an exceptional poll established the comparison benchmark. Evaluating current performance against that artificial peak distorts the party's actual durability."
+            ],
+            "Loss aversion": [
+              "Shedding existing assets hurts far more than securing new benefits satisfies people. This pain explains why protests over losing parklands trees for a new golf course and MotoGP circuit provoked fierce public anger, even alongside broad policy rollouts. Psychological experiments demonstrate that perceived losses loom much larger than equivalent gains. Even if the government delivers fresh sporting attractions or preschool access, citizens mourn the physical trees cut down. Consequently, community backlash over visible destruction inevitably outweighs any gratitude felt for future social improvements."
+            ],
+            "Herding": [
+              "Social imitation often drives political trends as individuals copy peers rather than independently assessing government policy. The swift surge of One Nation to 25 per cent in the DemosAU poll illustrates how discontent spreads through social proof, where observing neighbours switch allegiance makes defection feel validated. Herding theory reveals that crowd dynamics gather momentum when people align their votes with emerging peer groups. Hence, rising dissatisfaction reflects mutual social signalling across regional communities instead of measured, isolated calculations about state governance."
+            ],
+            "Availability": [
+              "Memorable crises dominate human judgement because dramatic events come to mind far more easily than routine governance. When voters evaluate the premier, vivid headlines about Adelaide's ambulance ramping crisis and Whyalla losing around 600 jobs immediately crowd out complex systemic achievements. The availability heuristic shows that people estimate frequency or competence using whatever memories are easily retrieved. Therefore, graphic disruptions in healthcare and manufacturing exert an outsized influence on public opinion, completely eclipsing steady progress made on broader housing construction and approvals."
             ]
           }
         }
@@ -326,6 +338,24 @@
             ],
             "Constraints": [
               "Sovereign commitments and state-level regulatory systems severely restrict the commercial autonomy of international firms. Governments consistently curb tobacco marketing through domestic legislation and regional trade compacts, driving firms to pivot toward alternative devices. Although Altria and Japan Tobacco seek rapid international expansion, John Rishton noted that any binding transaction must satisfy deliverability hurdles and resolve the fate of 25,000 staff members. Cross-border acquisitions face intense domestic political scrutiny, foreign investment vetting and legal compliance checks that prevent multinational purchasers from freely reorganising overseas operations without friction."
+            ]
+          }
+        },
+        "game": {
+          "summary": "The proposed £30bn buyout represents a strategic bargaining game where firms calculate whether joining forces delivers higher returns than competing alone in a shrinking market. Each party weighs immediate sale premiums against long-term operational independence.",
+          "misses": "This game framework overlooks broader institutional fallout, such as the loss of London's dividend appeal and the welfare of thousands of employees, which cannot be captured in a simple corporate payoff matrix.",
+          "positions": {
+            "Both cooperate": [
+              "Mutual agreement secures scale that neither side can achieve in isolation. Imperial's board is minded to accept a £30bn buyout offer at £40 per share after turning down four previous bids. A concluded deal would give Altria and Japan Tobacco access to new markets and profits to fund alternatives like vapes as smoking rates fall globally. Partnering allows both parties to pool revenue, creating a durable foundation across key regions."
+            ],
+            "A acts alone": [
+              "Holding out exploits the buyer's commitment to extract superior commercial terms. Thomas Schelling explained that bargaining leverage, the power to shape an agreement to one's advantage, often belongs to the player willing to delay and say no. Imperial demonstrated this by rejecting four previous bids before entertaining the £40 per share proposal. Delaying a final decision until 15 January allows time for further talks while the board considers whether the offer protects its roughly 25,000 global employees. Pushing further forces buyers to yield greater financial concessions."
+            ],
+            "B acts alone": [
+              "Dominating the transaction allows the buyers to lock in vital foreign markets at an agreed price. In game theory, first-mover advantage, where an active player secures superior gains by seizing the initiative, lets bidders dictate structural outcomes. If accepted, the bid would give Altria entry into more than 100 countries including France and Germany, alongside Imperial brands such as Davidoff. The transaction would also grant Imperial's North America business to Japan Tobacco, easing the loss of its sizeable Russian business seized by the government there last month."
+            ],
+            "Both defect": [
+              "Walking away leaves each business exposed to acute commercial headwinds on its own. In the classic prisoner's dilemma, where individual self-interest drives participants to a suboptimal outcome that leaves everyone worse off, mutual refusal destroys value. Meanwhile, Altria remains confined to the US, and Japan Tobacco fails to offset its lost Russian business as global smoking numbers shrink to 1.2bn users. Splitting apart guarantees harsher independent struggles for both."
             ]
           }
         },
@@ -532,6 +562,24 @@
               "Hostile standoffs produce deadweight losses that penalise every participant. Game theory identifies the prisoner's dilemma, where individual self-interest prevents mutual collaboration and triggers the worst shared outcome. When Dutch courts impose daily fines of one hundred thousand euros and Meta wages bitter legal appeals, both sides absorb heavy costs. The manufacturer loses legitimate customers, Dutch retailer Hans Anders halts product sales entirely, and citizens endure prolonged uncertainty rather than clear standards. Total confrontation squanders wealth and leaves privacy protections tied up in courtrooms."
             ]
           }
+        },
+        "behav": {
+          "summary": "This perspective analyses the Dutch court ban by studying the mental shortcuts, habits and emotional biases that drive how consumers, judges and regulators respond to new technology.",
+          "misses": "It overlooks the formal legal mechanisms and technical product architecture that govern market regulation.",
+          "positions": {
+            "Anchoring": [
+              "Initial numbers quietly set the baseline against which every subsequent penalty looks modest or severe. Amos Tversky and Daniel Kahneman showed that an initial figure warps human judgement, pulling all later estimates towards itself. When the Amsterdam court set daily fines of €100,000 up to a maximum penalty of €10m, that top figure immediately locked in what severe punishment looks like. Observers evaluate the Dutch sanction by measuring it against that ceiling, rather than balancing the real harm against seven million devices sold worldwide."
+            ],
+            "Loss aversion": [
+              "Giving up an established right feels vastly more painful than missing out on an equivalent modern gadget. Kahneman and Tversky identified loss aversion as the human tendency to weigh losses roughly twice as heavily as corresponding gains. The Amsterdam court zeroed in on ordinary spontaneity being struck at its core because people might feel watched by normal-looking eyewear. That perceived surrender of basic peace of mind provokes fierce resistance, meaning citizens and campaigners fight harder to prevent losing uninhibited living than they do to acquire cutting-edge glasses."
+            ],
+            "Herding": [
+              "Collective choices often cascade because individuals imitate the crowd rather than independently testing every technical detail. Informational cascades occur when observers treat the actions of early movers as proof, leading groups to copy one another in sequence. Dutch retailer Hans Anders provided an early commercial example when it suspended sales of the glasses well before the ruling amid ongoing debate."
+            ],
+            "Availability": [
+              "Memories of vivid hazards dominate choices far more than bland safety statistics ever will. Psychologists identify the availability heuristic as our habit of judging danger by how easily an alarming mental image springs to mind. Attention naturally centres on vivid settings, as when Norwegian authorities focused on schools and playgrounds and proposed a temporary ban in fitness centres with showers. These vivid, easily imagined scenarios can quickly eclipse broader commercial figures, such as the more than seven million devices sold worldwide last year."
+            ]
+          }
         }
       },
       "art": {
@@ -616,6 +664,165 @@
           }
         ],
         "words": 420
+      },
+      "frameworks": {
+        "spectrum": {
+          "summary": "A political view highlights clashes between commercial market pricing, public regulatory intervention and sovereign digital defence during rising cyber incidents.",
+          "misses": "Political debate overlooks the mechanical contract clauses that govern how claim caps are depleted.",
+          "positions": {
+            "Far left": [
+              "Private insurers control critical financial protection that vital public bodies and private firms depend on during digital crises. Karl Marx argued that whoever owns productive capital dictates the terms of social safety and resilience. In this market, underwriters cut premiums to win commercial market share even as attacks hit the Department of Home Affairs, Coles and Aldi. When corporate underwriters hoard decision-making over annual limits and multiyear terms, commercial profit motives dictate whether essential communal infrastructure stays properly protected against devastating disruptions."
+            ],
+            "Centre-left": [
+              "Medium-sized enterprises shoulder immense burdens when digital disruption strikes, as shown by Australian Signals Directorate figures revealing average self-reported cybercrime costs jumped forty-five percent to $141,300. John Maynard Keynes maintained that public policy must actively step in to stabilise volatile markets when private enterprise leaves vulnerable participants exposed. Because commercial multiyear agreements and shared aggregate caps leave organisations depleted after a first claim, targeted public insurance pools or regulated backup funds could spread these escalating operational burdens across the wider economy more fairly."
+            ],
+            "Centre": [
+              "Regulators need a balanced framework reconciling falling policy rates with escalating breach reports across retailers like Kmart and banks like National Australia Bank. Jan Tinbergen argued that sound economic management matches distinct policy tools directly to specific practical problems. While Aon noted abundant underwriter capacity has lowered premiums, KPMG identified volatile loss ratios and thin historical loss data as ongoing hazards. Evidence suggests preserving competitive pricing incentives while standardising annual aggregate limits and disclosure rules so both insurers and enterprises manage risk sustainably."
+            ],
+            "Centre-right": [
+              "Market competition is already working effectively to discipline digital behaviour without heavy government interference. Adam Smith showed that self-interested enterprise drives service improvements, seen here as insurers offer lower premiums and broadened coverage to firms displaying stronger cybersecurity defences. When underwriters assess incidents at Australia Post or Woolworths, they adjust policy conditions and multiyear agreements organically. Imposing rigid mandates would distort these delicate pricing signals, whereas private contracts naturally reward prudent risk management and encourage businesses to fortify internal controls against commercial losses."
+            ],
+            "Far right": [
+              "Foreign criminal syndicates using artificial intelligence threaten Australia's core autonomy, requiring strict sovereign borders across digital networks. Thomas Hobbes believed that the primary purpose of a commonwealth is protecting national subjects from external chaos and aggression. Minister Tony Burke warned that global criminal gangs are supercharging attacks against bodies like the Department of Home Affairs. Rather than relying on commercial insurance policies with depleted aggregate limits to absorb incursions, the nation must strengthen state border authority and establish direct public retaliation against hostile overseas groups."
+            ]
+          }
+        },
+        "prism": {
+          "summary": "Economic thinkers debate whether competitive pricing, public-choice incentives, or aggregate demand uncertainties best explain the shifting landscape of cyber insurance under rising claims.",
+          "misses": "This economic prism overlooks the sovereign and geopolitical motives behind criminal gangs conducting automated digital intrusions.",
+          "positions": {
+            "Smith": [
+              "Specialisation and market competition remain the most effective tools for allocating resources against complex operational dangers. Underwriters compete vigorously, which Aon noted has driven premium reductions and spurred broadened coverage terms, such as property damage protection. When specialist insurers assess risk, they reward organisations possessing superior controls with lower costs, encouraging widespread operational diligence. This division of labour enables underwriters to focus on pricing vulnerability while businesses concentrate on trade, ensuring that decentralised rivalry continuously enhances overall systemic resilience better than any centrally planned mandate ever could."
+            ],
+            "Marx": [
+              "Private ownership of digital systems permits capital to capture surpluses while pushing the social fallout of security breaches onto the wider working public. Large corporations such as Kmart and National Australia Bank accumulate wealth, yet when automated breaches occur, ordinary users suffer identity exposure and disruption. Insurers and commercial enterprises treat cyber defence as a commodity, preserving their profit margins through restrictive aggregate policy limits. The productive forces of computation are thus turned against society, extracting value while leaving the collective working population to endure the resulting operational chaos."
+            ],
+            "Keynes": [
+              "Surging uncertainty over future claim costs threatens to depress business investment and diminish aggregate demand across the entire economy. As Minister Tony Burke noted, cyber incidents are arriving at unprecedented rates, which could suddenly lead underwriters to curtail coverage. John Maynard Keynes argued that volatile expectations and unpredictable animal spirits dampen private expenditure when confidence wavers. If Australian enterprises face multiple strikes that deplete their annual aggregate limits, mounting operational fear will induce precautionary cash hoarding, causing firms to curtail capital outlays and dampening wider economic activity."
+            ],
+            "Hayek": [
+              "Decentralised prices communicate fragmented knowledge about risk that no centralised regulatory authority could possibly assemble or duplicate on its own. Friedrich Hayek explained that market prices condense local information across millions of participants into actionable operational signals. Competitive premium adjustments and differing policy terms reflect local security realities across diverse enterprises far more accurately than state rules. Even as incident notifications climb after Home Affairs disruptions, market pricing directs capital efficiently by letting individual underwriters evaluate specific precautions, ensuring resources adapt organically to shifting local vulnerabilities."
+            ],
+            "Friedman": [
+              "Predictable institutional rules and market discipline should guide underwriting decisions rather than unpredictable government interventions or arbitrary regulatory mandates. Milton Friedman maintained that stability depends on steady frameworks that let private actors anticipate costs without state interference distorting market expectations. When medium-sized business cyber crime costs jump by forty-five per cent, competitive insurers adjust premiums and policy parameters based on real monetary risk. Distorting these pricing signals through state subsidies or administrative caps would merely generate moral hazard, blinding enterprises to the true financial consequences of their technological vulnerabilities."
+            ],
+            "North": [
+              "Formal contractual rules and institutional constraints dictate how effectively markets withstand unexpected technological and operational shocks. Douglass North demonstrated that economic performance hinges on the clarity of transaction rules and property rights. In cyber insurance, ambiguous contract clauses regarding reinstatement provisions, separate excesses, and annual aggregate limits introduce substantial institutional uncertainty after events like the Home Affairs breach. Developing robust, standardised legal definitions for multiyear agreements and related incidents is essential to reduce friction, stabilise market expectations, and ensure sustainable contracting mechanisms across the Australian financial sector."
+            ],
+            "Buchanan": [
+              "Public officials and regulatory agencies operate under self-interested political incentives that rarely align with efficient commercial risk allocation. James Buchanan showed that public choice theory reveals bureaucrats often leverage emerging crises to expand their budgets, prestige, and administrative authority. When minister Tony Burke publicises unprecedented cyber strikes on government systems, official agencies are incentivised to demand increased resources rather than address bureaucratic lapses. State interventions often cater to vocal organised interests, producing cumbersome rules that stifle private insurance innovation while protecting administrative offices from accountability for their own operational vulnerabilities."
+            ]
+          },
+          "focus": "Smith",
+          "takeaway": "With Australian Signals Directorate recording cyber crime costs of $141,300 for medium businesses, repeated attacks could leave firms with less insurance protection."
+        },
+        "ethos": {
+          "summary": "An ethical perspective balances administrative duties of public protection against collective economic consequences and underwriting prudence.",
+          "misses": "Moral deliberation overlooks the commercial pricing dynamics that expanded insurer capacity in the first place.",
+          "positions": {
+            "Duties": [
+              "Public bodies and corporate leaders bear an absolute moral obligation to safeguard public trust and civic safety regardless of financial expense. Immanuel Kant argued that duty is a categorical imperative, meaning moral rules must be upheld irrespective of convenience or price. When the Department of Home Affairs had to take online portals offline, or attacks struck Australia Post and National Australia Bank, managing the fallout went beyond contractual claims. Restoring data integrity and protecting civic access remain binding duties that transcend annual policy limits or cheapened insurance premiums."
+            ],
+            "Consequences": [
+              "Evaluating cyber turmoil requires weighing the practical distribution of harms across everyday citizens against financial perks for firms. Utilitarian thinker Jeremy Bentham argued that right action maximises net well-being while minimising widespread suffering. While corporate policyholders initially benefit from cheaper multiyear insurance agreements, repeated attacks rapidly deplete annual aggregate limits. If organisations like Woolworths, Coles or Aldi absorb system disruption costs and pass on disruptions to ordinary shoppers, the aggregated social harm swiftly overwhelms the temporary savings enjoyed by commercial policy buyers."
+            ],
+            "Virtues": [
+              "Prudence demands that underwriting executives and civic leaders look past short-term profits to build enduring operational resilience. Aristotle taught that virtue consists of finding the balanced mean between reckless overconfidence and paralysing panic. In an environment where minister Tony Burke warns attacks occur at unprecedented rates, cutting premiums to win accounts demonstrates commercial short-sightedness. Sound leadership requires steady temperance, ensuring that institutions carefully husband aggregate claim reserves rather than carelessly expanding liability coverage when historical loss data remains thin and unreliable."
+            ]
+          },
+          "weights": {
+            "Duties": 0.35,
+            "Consequences": 0.35,
+            "Virtues": 0.3
+          }
+        },
+        "signal": {
+          "summary": "An economic transmission view charts how cyber breach announcements travel through policy limits to impact organisational balance sheets.",
+          "misses": "Mechanical tracking ignores whether national defence or private commercial incentives provide a more legitimate social response.",
+          "positions": {
+            "Event": [
+              "Australian cyber insurers face rising incident notifications after a period of falling premiums, with successive attacks across retail, banking and government creating uncertainty over future claims costs. Reports revealed that the Department of Home Affairs suffered an intrusion that disabled several online services and forms, following earlier disruptions at Woolworths, Coles, Kmart and Aldi."
+            ],
+            "Transmission": [
+              "The economic shock moves through standard insurance contract terms, specifically annual aggregate limits, deductible excesses and policy reinstatement clauses. Ronald Coase explained that clear contractual definitions govern how unexpected business transaction costs flow between negotiating parties. When an enterprise files an initial claim for restoration expenses or privacy liabilities, that recovery draws down its shared policy cap. Consequently, any subsequent assault leaves the firm with smaller insurance payouts, pushing unexpected recovery bills directly back onto corporate balance sheets through depleted contract coverage."
+            ],
+            "Exposure": [
+              "Mounting financial strains fall directly on medium-sized business ledgers and underwriter balance sheets. Australian Signals Directorate data proves that medium firms saw average self-reported cybercrime losses climb forty-five percent to $141,300 in 2025-26. If retail chains like Aldi or Kmart face multiple assaults within a single coverage period, depleted aggregate limits force directors to fund business interruption losses and system repairs internally."
+            ]
+          }
+        },
+        "macro": {
+          "summary": "This view examines how rising cyber attacks alter operating costs, productive capacity, and aggregate demand across the wider economy.",
+          "misses": "It overlooks how individual insurance contracts determine which specific firms absorb the financial shock.",
+          "positions": {
+            "Demand": [
+              "Aggregate spending faces a drag when firms divert capital from productive expansion into protective expenditure. John Maynard Keynes argued that business investment depends heavily on confidence and expected returns rather than immediate cash holdings alone. When medium businesses face average crime costs surging 45% to $141,300, boards must divert discretionary capital toward crisis response and system restoration. Retail targets like Woolworths and Coles might hold back new capital projects, shifting money toward security. This dampening of business investment lowers overall demand across the economy."
+            ],
+            "Supply": [
+              "Economy-wide productive potential contracts when critical services encounter operational friction. Supply-side theory, associated with Jean-Baptiste Say, highlights how the total output of an economy depends directly on the smooth functioning of basic production networks. When attacks strike core institutions from Australia Post and NAB to the Department of Home Affairs, taking services offline hurts operational efficiency. Extra expenses to rebuild databases and absorb business interruption act like a tax on production, raising the baseline cost of delivering everyday goods and services."
+            ],
+            "Policy response": [
+              "Public authorities face tough choices between enforcing strict rules and letting market pricing manage risk. Jan Tinbergen demonstrated that governments need distinct, independent policy instruments for every separate economic target they pursue. Home Affairs and Cyber Security Minister Tony Burke highlighted that attacks are occurring at an unprecedented pace supercharged by AI tools. Ministers could mandatorily lift baseline defence standards or inject public funds, but legislative and administrative implementation naturally suffers lengthy delays before protecting exposed enterprise balance sheets."
+            ]
+          }
+        },
+        "geopol": {
+          "summary": "This view sees the surge in breaches as an asymmetric conflict where criminal groups exploit digital vulnerabilities across state borders.",
+          "misses": "It fails to account for how commercial underwriting competition affects the domestic affordability of insurance cover.",
+          "positions": {
+            "Actors": [
+              "Sovereign states and transnational criminal groups now dispute control over critical digital infrastructure. Realist theory, tracing back to Thomas Hobbes, holds that security depends on sovereign authority suppressing violent or predatory disorder. Minister Tony Burke warned that criminal gangs supercharge cyber crime globally, linking AI-powered tools directly to incidents involving Woolworths and Australia Post. While the Australian Signals Directorate responded to over 1,500 incidents, private networks remain vital targets. The primary players are dispersed illicit networks challenging sovereign domestic enforcement."
+            ],
+            "Interests": [
+              "Strategic rivals and state authorities pursue incompatible outcomes across the digital landscape. Hans Morgenthau explained that political entities naturally seek to maximise their relative security and tactical advantage. Hostile criminal gangs seek financial disruption and ransom extraction through wide-ranging system strikes. Conversely, Australian authorities aim to defend core civic functions, preserve public confidence, and prevent sensitive data theft across institutions like National Australia Bank. Because these external syndicates operate outside domestic jurisdiction, their predatory ambitions directly subvert state stability and institutional resilience."
+            ],
+            "Constraints": [
+              "Domestic legal jurisdictions face acute geographical limits when confronting modern international electronic crime. Kenneth Waltz argued that an anarchic international system severely constrains what individual states can accomplish without universal global mechanisms. Furthermore, domestic departments must maintain public access, as Home Affairs did with alternative arrangements. These administrative obligations restrict how aggressively authorities can sever digital links, leaving domestic networks permanently vulnerable to foreign disruption."
+            ]
+          }
+        },
+        "game": {
+          "summary": "This view models insurers and corporate buyers as strategic players balancing policy terms, pricing, and shared loss exposures.",
+          "misses": "It neglects macroeconomic supply disruptions caused when core logistical and retail systems go offline.",
+          "positions": {
+            "Both cooperate": [
+              "Shared commitments create market resilience when buyers and underwriters exchange transparent risk data. John Nash demonstrated that stable outcomes occur when no participant can unilaterally improve their position by breaking agreement. If businesses invest heavily in cyber security controls, Aon notes that insurers reward them with cheaper premiums and broadened terms like property damage coverage. When clients keep controls strong and underwriters maintain multiyear contracts, both sides preserve balance sheet stability despite heightened criminal activity across retail and banking networks."
+            ],
+            "A acts alone": [
+              "Insurers capture valuable market share if they expand coverage while corporate clients remain passive. Under strategic game theory, an opportunistic player gains first-mover advantage by offering broader terms before rivals can react. In Australia, underwriters leveraged abundant capacity to discount premiums and offer multiyear agreements to win competitive market share. Yet if clients do not upgrade their defences against emerging AI threats, underwriters carry concentrated exposure to severe cumulative losses. Competitive pricing wins underwriting volume, but shifts unhedged systemic risk entirely onto insurers."
+            ],
+            "B acts alone": [
+              "Enterprises secure an advantage when they exploit abundant underwriting capacity without spending heavily on internal safeguards. Mancur Olson showed how individuals often free-ride on collective goods or cheap protections when oversight is weak. With premium reductions and multiyear insurance readily available, companies like retailers or medium-sized firms might rely on insurance limits to cushion potential cyber crime costs. By passing data breach and business interruption exposures onto carriers, firms conserve internal cash, leaving insurers to shoulder rising incident notifications alone."
+            ],
+            "Both defect": [
+              "A breakdown in mutual discipline triggers a severe contraction in commercial coverage. In a classic prisoner's dilemma, uncoordinated defensive choices ultimately leave every party in a worse position. If corporate victims exhaust annual aggregate limits through repeated claims, carriers face fluctuating loss ratios and sparse historical data, as KPMG noted. Insurers would then slash policy capacity, hike excesses, and narrow coverage terms. Consequently, companies lose affordable protection against severe attacks, leaving the entire commercial sector dangerously exposed to mounting losses."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "This view focuses on cognitive heuristics and emotional reactions that distort how corporate leaders evaluate cyber risk.",
+          "misses": "It ignores systemic legal and geopolitical constraints that prevent authorities from suppressing offshore criminal groups.",
+          "positions": {
+            "Anchoring": [
+              "Past price points improperly fix current perceptions of risk across commercial markets. Amos Tversky and Daniel Kahneman established that people cling disproportionately to initial numbers when estimating uncertain values. Australian businesses got used to falling premiums and abundant capacity reported by Aon. This prior period of cheap cover leads executives to treat low insurance costs as normal baseline pricing. They underestimate changing exposures, ignoring the Australian Signals Directorate's warning that average incident costs for medium firms jumped 45% to $141,300."
+            ],
+            "Loss aversion": [
+              "The pain of surrendering existing protection provokes far stronger emotional reactions than potential future savings. Kahneman and Tversky proved that individuals experience the psychological distress of a loss twice as intensely as equivalent gains. While competitive renewals tempt firms with broader coverage, companies that just endured attacks face the immediate horror of seeing annual aggregate limits drained. The terrifying prospect of uncovered subsequent incidents compels managers to scramble for reinstatement provisions, obsessing over lost safety rather than baseline operating margins."
+            ],
+            "Herding": [
+              "Executives frequently mirror competitor actions instead of conducting rigorous, independent assessments of peril. Charles Mackay documented how crowd behaviour leads market participants to adopt identical strategies during times of collective enthusiasm or anxiety. When prominent names like Woolworths, Australia Post, Coles, and NAB all face attacks, surrounding businesses suddenly panic about systemic exposure. Rather than assessing unique IT weaknesses, firms blindly imitate peer responses, either rushing to file notifications or frantically seeking multiyear agreements because everyone else is doing so."
+            ],
+            "Availability": [
+              "High-profile headlines carry excessive emotional weight during corporate risk deliberations. Psychologists find that vivid, easily recalled memories distort probability calculations, an error known as the availability heuristic. The December targeting of the Department of Home Affairs, along with minister Tony Burke warning of supercharged AI attacks, dominates public attention. Because government disruption feels so immediate and frightening, executives assume their own systems face imminent failure, potentially overreacting to headline breaches while neglecting everyday operational controls that prevent ordinary digital losses."
+            ]
+          }
+        }
+      },
+      "spotlight": {
+        "lens": "game",
+        "position": "Both defect",
+        "text": "Rising breach notifications amid falling premiums test the market. If repeated claims exhaust shared aggregate limits, insurers will restrict terms, leaving both carriers and businesses exposed to unchecked digital losses.",
+        "fits": "Explains how shared aggregate limits risk systemic market breakdown."
       }
     }
   ],
