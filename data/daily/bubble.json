@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "dateISO": "2026-12-26",
+  "dateISO": "2026-12-27",
   "stage": "wobble",
   "name": "Wobble",
   "line": "Stretched, and some air is getting out.",
@@ -46,8 +46,8 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "Fears rise because Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment from July to September 2026, while their businesses made US$175.5 billion in cash. Yet comfort remains because Microsoft said on 28 October 2026 that customers still want more than it can supply.",
-        "by": "ai"
+        "text": "Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment. After running costs, their businesses made US$175.5 billion in cash.",
+        "by": "rule"
       },
       "links": [],
       "puffed": {
@@ -111,7 +111,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "Computer chips power AI systems, and tech firms buy them from Nvidia to run services. Thomas Malthus warned of a glut, meaning more goods made than people will buy at a price that pays. Nvidia sold US$115.8 billion in its quarter to 25 October 2026, with three buyers making up 36% of sales.",
+        "text": "Nvidia expects about US$130 billion in sales next, in a quarter that is one week longer. In its quarter to 25 October 2026, the main maker of AI chips sold US$115.8 billion, which was 103% higher than a year earlier. Three buyers made up 36% of Nvidia's sales in that quarter.",
         "by": "ai"
       },
       "links": [],
@@ -160,8 +160,8 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "OpenAI cut its latest round from US$30 billion to as much as US$20 billion, and its asking price from at least US$1.4 trillion to US$1.25 trillion. John Maynard Keynes said investors often guess what others will pay next, instead of what a thing will earn.",
-        "by": "rule"
+        "text": "This gauge turns better if investors put more money into young companies, and worse if funding rounds get cut. Robert Shiller studies the stories people tell about why this time is different, and how those stories move prices. Showing pressure, OpenAI cut its latest round from US$30 billion to as much as US$20 billion, reported 1 December 2026.",
+        "by": "ai"
       },
       "links": [],
       "puffed": {
@@ -213,7 +213,7 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "This gauge turns worse if extra interest rises or borrowers outspend their cash, and better if interest drops. Hyman Minsky argued that long good times tempt people to borrow more, and that this is what makes good times end. In Oracle's quarter to 30 November 2026, it spent US$24.4 billion more than its business made in cash.",
+        "text": "The Nasdaq share index peaked on 10 March 2000 and fell 78% by late 2002, but today involves massive data centres. Charles Kindleberger found that easy loans feed almost every mania he studied. Oracle's credit spread, meaning extra interest on borrowed cash, rose from about 1.6 points to about 3.56 points from June to 18 December 2026.",
         "by": "ai"
       },
       "links": [
@@ -261,7 +261,10 @@
         "term": "Credit spread",
         "means": "The extra interest a borrower pays on top of what the US government pays. When it widens, lenders are more worried about being paid back."
       },
-      "past": null
+      "past": {
+        "name": "Fortune",
+        "link": "https://fortune.com/2015/04/23/nasdaq-supasses-internet-bubble-peak-to-set-new-record/"
+      }
     },
     {
       "id": "sales",
@@ -270,7 +273,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "Their combined pace is up from about US$105 billion in August. OpenAI, though, was reported flat at about US$50 billion from the end of September to the end of November.",
+        "text": "OpenAI and Anthropic together sell at a pace of about US$131 billion a year. The big four are building at a pace of about US$808 billion a year. Joseph Schumpeter saw failures as part of how an economy renews itself, not proof that the invention was worthless.",
         "by": "rule"
       },
       "links": [],
@@ -322,33 +325,33 @@
     }
   ],
   "takeaway": {
-    "text": "Conditions are stretched and some air is getting out. This is because all five gauges are puffed up, while two of them, Funding and Loans, are losing air. Next, watch whether two more gauges lose air, as that would make it a shakeout. Even so, Eugene Fama doubts that anyone can reliably spot a bubble before it ends, so treat every gauge like this one with care.",
+    "text": "Matters are stretched, and some air is getting out. This is because 5 of 5 gauges are puffed up, while 2 of 5 are losing air. Those two gauges are Funding and Loans. Two more gauges losing air would turn this into a shakeout. Looking back at historical shifts, Carlota Perez notes that past rushes, railways among them, left behind things that people went on using.",
     "by": "ai"
   },
   "economists": [
     {
-      "name": "Thomas Malthus",
-      "years": "1766 to 1834",
-      "says": "Thomas Malthus warned of a glut: more goods made than people will buy at a price that pays.",
-      "link": "https://en.wikipedia.org/wiki/General_glut"
+      "name": "Robert Shiller",
+      "years": "born 1946",
+      "says": "Robert Shiller studies the stories people tell about why this time is different, and how those stories move prices.",
+      "link": "https://www.nobelprize.org/prizes/economic-sciences/2013/shiller/lecture/"
     },
     {
-      "name": "John Maynard Keynes",
-      "years": "1883 to 1946",
-      "says": "John Maynard Keynes said investors often guess what others will pay next, instead of what a thing will earn.",
-      "link": "https://www.chicagobooth.edu/review/keyness-beauty-contest"
+      "name": "Charles Kindleberger",
+      "years": "1910 to 2003",
+      "says": "Charles Kindleberger found that easy loans feed almost every mania he studied.",
+      "link": "https://www.progress.org/wiki/kindleberger-manias-panics-crashes/"
     },
     {
-      "name": "Hyman Minsky",
-      "years": "1919 to 1996",
-      "says": "Hyman Minsky argued that long good times tempt people to borrow more, and that this is what makes good times end.",
-      "link": "https://levyweb.bard.edu/wp-content/uploads/2024/02/wp74.pdf"
+      "name": "Joseph Schumpeter",
+      "years": "1883 to 1950",
+      "says": "Joseph Schumpeter saw failures as part of how an economy renews itself, not proof that the invention was worthless.",
+      "link": "https://www.econlib.org/library/Enc/CreativeDestruction.html"
     },
     {
-      "name": "Eugene Fama",
+      "name": "Carlota Perez",
       "years": "born 1939",
-      "says": "Eugene Fama doubts that anyone can reliably spot a bubble before it ends, so treat every gauge like this one with care.",
-      "link": "https://shleifer.scholars.harvard.edu/publications/bubbles-fama"
+      "says": "Carlota Perez notes that past rushes, railways among them, left behind things that people went on using.",
+      "link": "https://www.irishtimes.com/business/2025/08/23/brace-for-a-crash-before-the-golden-age-of-ai"
     }
   ],
   "terms": [
