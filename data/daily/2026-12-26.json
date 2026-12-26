@@ -627,43 +627,11 @@
       "title": "Cyber insurers face rising alerts after Home Affairs attack",
       "summary": "It was reported on 22 December that Australian cyber insurers are facing rising incident notifications following high-profile attacks, leaving future claims costs uncertain.",
       "why": "With Australian Signals Directorate recording cyber crime costs of $141,300 for medium businesses, repeated attacks could leave firms with less insurance protection.",
-      "art": {
-        "file": "data/daily/art/2026-12-26-insurance.webp",
-        "alt": "An engraving-style drawing shows a stream of papers and letters pouring out of a damaged house sitting on a stone arch, flowing down into several open wooden chests while three men watch in a landscape.",
-        "width": 900,
-        "height": 507
-      },
-      "source": "Insurance Business Australia",
-      "link": "https://www.insurancebusinessmag.com/au/news/cyber/australian-cyber-insurers-face-rising-incident-notifications-despite-falling-premiums-601758.aspx",
-      "published": "22 December 2026",
-      "lead": false,
-      "rank": 11,
-      "long": {
-        "paragraphs": [
-          {
-            "heading": "A crowded queue",
-            "text": "Australian cyber insurers have recorded a rise in incident notifications following a stretch of declining premiums and broadening coverage. Incidents across government, retail, and banking have compounded uncertainty surrounding future claims expenses. In December, the Department of Home Affairs took several online forms and portals offline while investigating a cyber incident affecting non-core digital services, introducing alternative arrangements where feasible. This disruption followed breaches involving Woolworths, Australia Post, National Australia Bank, Coles, Kmart, and Aldi."
-          },
-          {
-            "heading": "Cheap cover meets sharp tools",
-            "text": "These intrusions unfolded during intense competition among underwriters. Aon’s third-quarter 2026 market analysis indicated that abundant capacity across Australia supported further premium cuts and improved policy terms, particularly for organisations with stronger cyber security controls. Multiyear insurance agreements remained readily available, whilst cover for cyber-related property damage was becoming standard. Yet Cyber Security and Home Affairs Minister Tony Burke noted that organisations were enduring strikes \"at a rate not previously seen.\" He tied artificial intelligence tools to the incidents at Woolworths and Australia Post, adding that syndicates were supercharging digital offences across the globe."
-          },
-          {
-            "heading": "Dwindling caps",
-            "text": "Financial exposures were widening well before the December attacks. Figures from the Australian Signals Directorate revealed that the average self-reported cost of cyber crime for medium-sized enterprises climbed 45 per cent to $141,300 in 2025-26. The agency also responded to more than 1,500 cyber security incidents across the financial year, an increase of more than 20 per cent. While those figures measure cyber crime costs and incidents rather than insured losses, they provide context for changing underwriter exposures, with the December attacks illustrating liabilities from data theft, system restoration, and business interruption."
-          },
-          {
-            "heading": "The reinsurance puzzle",
-            "text": "Multiple breaches also test policy limits. Where claims draw on a shared annual aggregate limit, organisations that have suffered an incident retain less protection for subsequent attacks during that policy period. Recoveries are further governed by separate excesses, reinstatement provisions, and how insurers treat related events. Furthermore, independent breaches can lift cumulative claims costs without qualifying as a single accumulation event for reinsurance purposes. KPMG’s 2026 general insurance analysis identified scarce historical loss data, fluctuating loss ratios, and high-severity claims as enduring hurdles for cyber insurance pricing and market sustainability. Underwriters have maintained competitive terms so far, but whether the December attacks reshape the market will hinge on the frequency, severity, and nature of coming claims. While businesses nearing renewal might still obtain broader protection and larger limits, organisations already managing an incident face the immediate concern of how much cover remains on their current policies."
-          }
-        ],
-        "sources": [
-          {
-            "name": "Insurance Business Australia",
-            "link": "https://www.insurancebusinessmag.com/au/news/cyber/australian-cyber-insurers-face-rising-incident-notifications-despite-falling-premiums-601758.aspx"
-          }
-        ],
-        "words": 420
+      "spotlight": {
+        "lens": "game",
+        "position": "Both defect",
+        "text": "Rising breach notifications amid falling premiums test the market. If repeated claims exhaust shared aggregate limits, insurers will restrict terms, leaving both carriers and businesses exposed to unchecked digital losses.",
+        "fits": "Explains how shared aggregate limits risk systemic market breakdown."
       },
       "frameworks": {
         "spectrum": {
@@ -818,11 +786,43 @@
           }
         }
       },
-      "spotlight": {
-        "lens": "game",
-        "position": "Both defect",
-        "text": "Rising breach notifications amid falling premiums test the market. If repeated claims exhaust shared aggregate limits, insurers will restrict terms, leaving both carriers and businesses exposed to unchecked digital losses.",
-        "fits": "Explains how shared aggregate limits risk systemic market breakdown."
+      "art": {
+        "file": "data/daily/art/2026-12-26-insurance.webp",
+        "alt": "An engraving-style drawing shows a stream of papers and letters pouring out of a damaged house sitting on a stone arch, flowing down into several open wooden chests while three men watch in a landscape.",
+        "width": 900,
+        "height": 507
+      },
+      "source": "Insurance Business Australia",
+      "link": "https://www.insurancebusinessmag.com/au/news/cyber/australian-cyber-insurers-face-rising-incident-notifications-despite-falling-premiums-601758.aspx",
+      "published": "22 December 2026",
+      "lead": false,
+      "rank": 11,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "A crowded queue",
+            "text": "Australian cyber insurers have recorded a rise in incident notifications following a stretch of declining premiums and broadening coverage. Incidents across government, retail, and banking have compounded uncertainty surrounding future claims expenses. In December, the Department of Home Affairs took several online forms and portals offline while investigating a cyber incident affecting non-core digital services, introducing alternative arrangements where feasible. This disruption followed breaches involving Woolworths, Australia Post, National Australia Bank, Coles, Kmart, and Aldi."
+          },
+          {
+            "heading": "Cheap cover meets sharp tools",
+            "text": "These intrusions unfolded during intense competition among underwriters. Aon’s third-quarter 2026 market analysis indicated that abundant capacity across Australia supported further premium cuts and improved policy terms, particularly for organisations with stronger cyber security controls. Multiyear insurance agreements remained readily available, whilst cover for cyber-related property damage was becoming standard. Yet Cyber Security and Home Affairs Minister Tony Burke noted that organisations were enduring strikes \"at a rate not previously seen.\" He tied artificial intelligence tools to the incidents at Woolworths and Australia Post, adding that syndicates were supercharging digital offences across the globe."
+          },
+          {
+            "heading": "Dwindling caps",
+            "text": "Financial exposures were widening well before the December attacks. Figures from the Australian Signals Directorate revealed that the average self-reported cost of cyber crime for medium-sized enterprises climbed 45 per cent to $141,300 in 2025-26. The agency also responded to more than 1,500 cyber security incidents across the financial year, an increase of more than 20 per cent. While those figures measure cyber crime costs and incidents rather than insured losses, they provide context for changing underwriter exposures, with the December attacks illustrating liabilities from data theft, system restoration, and business interruption."
+          },
+          {
+            "heading": "The reinsurance puzzle",
+            "text": "Multiple breaches also test policy limits. Where claims draw on a shared annual aggregate limit, organisations that have suffered an incident retain less protection for subsequent attacks during that policy period. Recoveries are further governed by separate excesses, reinstatement provisions, and how insurers treat related events. Furthermore, independent breaches can lift cumulative claims costs without qualifying as a single accumulation event for reinsurance purposes. KPMG’s 2026 general insurance analysis identified scarce historical loss data, fluctuating loss ratios, and high-severity claims as enduring hurdles for cyber insurance pricing and market sustainability. Underwriters have maintained competitive terms so far, but whether the December attacks reshape the market will hinge on the frequency, severity, and nature of coming claims. While businesses nearing renewal might still obtain broader protection and larger limits, organisations already managing an incident face the immediate concern of how much cover remains on their current policies."
+          }
+        ],
+        "sources": [
+          {
+            "name": "Insurance Business Australia",
+            "link": "https://www.insurancebusinessmag.com/au/news/cyber/australian-cyber-insurers-face-rising-incident-notifications-despite-falling-premiums-601758.aspx"
+          }
+        ],
+        "words": 420
       }
     }
   ],
@@ -957,6 +957,24 @@
         ],
         "Both defect": [
           "Mutual antagonism between political rivals risks driving frustrated electors straight into the arms of minor insurgent movements. In an uncooperative prisoner's dilemma, dual betrayal leaves both traditional players worse off than shared compromise. Such sustained conflict between traditional rivals risks eroding voter goodwill, in an environment where One Nation climbed to 25 per cent and half of surveyed citizens felt the state was heading in the wrong direction."
+        ]
+      }
+    },
+    "behav": {
+      "summary": "Psychological shortcuts dictate how voters judge a government because emotional reactions to prominent events overshadow balanced appraisals of overall policy. Public opinion shifts less on objective records than on which reference points, fears, and prominent controversies dominate current awareness.",
+      "misses": "This perspective overlooks how durable institutional realities, such as parliamentary seat majorities, protect governments from being displaced by mere swings in voter psychology.",
+      "positions": {
+        "Anchoring": [
+          "Initial figures trap human thinking by setting the baseline against which all later results get weighed. When voters and commentators remember the lofty 48 per cent primary vote from June 2025, Labor's slide to 33 per cent looks disastrous. Yet anchoring shows that this peak number creates an unrealistic standard. Labor still holds a parliamentary majority won in 2026, meaning the perceived decline is magnified simply because an exceptional poll established the comparison benchmark. Evaluating current performance against that artificial peak distorts the party's actual durability."
+        ],
+        "Loss aversion": [
+          "Shedding existing assets hurts far more than securing new benefits satisfies people. This pain explains why protests over losing parklands trees for a new golf course and MotoGP circuit provoked fierce public anger, even alongside broad policy rollouts. Psychological experiments demonstrate that perceived losses loom much larger than equivalent gains. Even if the government delivers fresh sporting attractions or preschool access, citizens mourn the physical trees cut down. Consequently, community backlash over visible destruction inevitably outweighs any gratitude felt for future social improvements."
+        ],
+        "Herding": [
+          "Social imitation often drives political trends as individuals copy peers rather than independently assessing government policy. The swift surge of One Nation to 25 per cent in the DemosAU poll illustrates how discontent spreads through social proof, where observing neighbours switch allegiance makes defection feel validated. Herding theory reveals that crowd dynamics gather momentum when people align their votes with emerging peer groups. Hence, rising dissatisfaction reflects mutual social signalling across regional communities instead of measured, isolated calculations about state governance."
+        ],
+        "Availability": [
+          "Memorable crises dominate human judgement because dramatic events come to mind far more easily than routine governance. When voters evaluate the premier, vivid headlines about Adelaide's ambulance ramping crisis and Whyalla losing around 600 jobs immediately crowd out complex systemic achievements. The availability heuristic shows that people estimate frequency or competence using whatever memories are easily retrieved. Therefore, graphic disruptions in healthcare and manufacturing exert an outsized influence on public opinion, completely eclipsing steady progress made on broader housing construction and approvals."
         ]
       }
     }
