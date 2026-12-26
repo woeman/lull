@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:15:44.146Z",
+ "updated": "2026-12-26T23:22:38.050Z",
  "days": [
   {
    "date": "2026-12-24",
@@ -14,16 +14,7 @@
   {
    "date": "2026-12-26",
    "id": "hundreds",
-   "chart": "banknotes",
-   "title": "546 million $100 notes, so where are they?",
-   "fact": "In November 2026 there were $54.6 billion worth of $100 notes about, which is 546 million of them. You rarely see one, because many are kept as savings and not spent.",
-   "marks": [
-    {
-     "line": "hundreds",
-     "date": "2026-11-30",
-     "label": "$54.6 billion"
-    }
-   ]
+   "chart": "banknotes"
   },
   {
    "date": "2026-12-27",
@@ -628,6 +619,25 @@
      "line": "vacancies",
      "date": "2022-05-31",
      "label": "473 thousand"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "id": "us-lowest-jobless",
+   "chart": "us-unemployment",
+   "title": "Only 2.5% of Americans out of work",
+   "fact": "That was May 1953, the lowest since at least 1950. In November 2026 it was 4.0%.",
+   "marks": [
+    {
+     "line": "us-unemployment",
+     "date": "1953-05-31",
+     "label": "2.5%"
+    },
+    {
+     "line": "us-unemployment",
+     "date": "2026-11-30",
+     "label": "4.0%"
     }
    ]
   }

@@ -47,6 +47,18 @@
         "tech",
         "insurance"
       ]
+    },
+    {
+      "dateISO": "2026-12-27",
+      "title": "Iran declares Royal Australian Navy a terrorist group",
+      "topic": "politics",
+      "source": "Guardian Australia",
+      "topics": [
+        "politics",
+        "insurance",
+        "markets",
+        "tech"
+      ]
     }
   ]
 }

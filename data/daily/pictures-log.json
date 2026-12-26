@@ -1,41 +1,108 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "stories": [
     {
       "id": "politics",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
-    },
-    {
-      "id": "markets",
-      "tried": false,
-      "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
-    },
-    {
-      "id": "tech",
-      "tried": false,
-      "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "insurance",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
+    },
+    {
+      "id": "markets",
+      "tried": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "tech",
+      "tried": true,
+      "passed": true,
+      "reasons": []
     }
   ],
-  "panels": [],
-  "scripts": [],
-  "chosen": null,
+  "panels": [
+    {
+      "script": "The Product",
+      "panel": 1,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "The Product",
+      "panel": 2,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "The Product",
+      "panel": 3,
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "scripts": [
+    {
+      "title": "The Product",
+      "lastLine": "The parts are fine, you are the product.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 9,
+        "total": 26
+      }
+    },
+    {
+      "title": "Wall Cover",
+      "lastLine": "The paint never reported what time you went to bed.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 9,
+        "total": 26
+      }
+    },
+    {
+      "title": "The Discount",
+      "lastLine": "They just took the discount out of your privacy.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 9,
+        "kind": 9,
+        "total": 25
+      }
+    },
+    {
+      "title": "Living Space",
+      "lastLine": "The screen needs the space to study your habits.",
+      "localErrors": [],
+      "scores": {
+        "funny": 6,
+        "clear": 8,
+        "kind": 9,
+        "total": 23
+      }
+    },
+    {
+      "title": "Terms and Conditions",
+      "lastLine": "You did not buy a telly, you hired an auditor.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 9,
+        "total": 26
+      }
+    }
+  ],
+  "chosen": "The Product",
   "skipped": null
 }
