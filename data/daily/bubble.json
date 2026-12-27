@@ -46,7 +46,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "From July to September 2026, Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment. Their businesses made US$175.5 billion in cash after running costs. Anyone needing to borrow cash will lose out first if this goes wrong, while firms paying cash from past profits will not.",
+        "text": "Tech giants spent heavily on building. From July to September 2026, Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment, while their businesses made US$175.5 billion in cash after running costs. In October 2026, Microsoft trimmed its 2026 plan from about US$175 billion to about US$170 billion, blaming late deliveries.",
         "by": "ai"
       },
       "links": [],
@@ -111,7 +111,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "This gauge turns better if sales spread out across more buyers, and worse if orders concentrate or drop. Thomas Malthus argued that making more does not guarantee buyers, so whole industries can overbuild. In the quarter to 25 October 2026, three buyers made up 36% of sales for Nvidia, even as sales reached US$115.8 billion.",
+        "text": "This gauge turns worse if sales fall or rely on fewer buyers, and better if broad demand spreads. Thomas Malthus argued that making more does not guarantee buyers, so whole industries can overbuild. For Nvidia's quarter to 25 October 2026, three buyers made up 36% of sales, even as sales reached US$115.8 billion.",
         "by": "ai"
       },
       "links": [],
@@ -160,8 +160,8 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "OpenAI cut its latest round from US$30 billion to as much as US$20 billion, and its asking price from at least US$1.4 trillion to US$1.25 trillion. John Maynard Keynes likened markets to a beauty contest where you win by guessing who the other judges will pick.",
-        "by": "rule"
+        "text": "The Nasdaq share index peaked on 10 March 2000 and fell 78% by late 2002, but today differs because massive deals continue. In November 2026, Anthropic raised US$81.3 billion when it listed on the share market, the largest listing on record. John Maynard Keynes likened markets to a beauty contest where you win by guessing who the other judges will pick.",
+        "by": "ai"
       },
       "links": [],
       "puffed": {
@@ -204,7 +204,10 @@
         "term": "Valuation",
         "means": "What investors agree a whole company is worth when they buy a slice of it. It is a price people accept, not money in the bank."
       },
-      "past": null
+      "past": {
+        "name": "Fortune",
+        "link": "https://fortune.com/2015/04/23/nasdaq-supasses-internet-bubble-peak-to-set-new-record/"
+      }
     },
     {
       "id": "loans",
@@ -213,7 +216,7 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "Picture spending US$24.4 billion more than every dollar made in cash. In its quarter to 30 November 2026, Oracle did that and is raising money to cover it. Hyman Minsky sorted borrowers into three: those who can repay in full, those who can only cover the interest, and those who must borrow more or sell something to cover either.",
+        "text": "Picture US$24.4 billion more going out than cash coming in. In its quarter to 30 November 2026, Oracle spent that much extra building data centres. Hyman Minsky sorted borrowers into three: those who can repay in full, those who can only cover the interest, and those who must borrow more or sell something to cover either.",
         "by": "ai"
       },
       "links": [
@@ -270,7 +273,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "At the end of November 2026, OpenAI was reported flat at about US$50 billion since the end of September. This tells us revenue at the lab paused, but it does not tell the full story. It leaves out AI sold inside big tech products, where Google Cloud's sales rose 103% in a year for July to September 2026.",
+        "text": "From the end of September to the end of November 2026, OpenAI was reported flat at about US$50 billion. That tells us a leading maker stalled, but not the whole picture. It leaves out AI sold inside big tech's own products, which they do not report separately, even as Google Cloud's sales rose 103% in a year for July to September 2026.",
         "by": "ai"
       },
       "links": [],
@@ -322,7 +325,7 @@
     }
   ],
   "takeaway": {
-    "text": "Markets are stretched and some air is getting out, because Funding and Loans are losing air among the five puffed-up gauges. Eugene Fama argues that calling something a bubble is easy afterwards and unreliable beforehand. To see what happens next, watch whether two more gauges drop to make this a shakeout, and keep an eye on how much debt data centre builders take on.",
+    "text": "The sector is stretched, and some air is now getting out. This is because all five gauges are puffed up, while two gauges, Funding and Loans, are losing air. For what comes next, Nvidia expects about US$130 billion in a quarter that is one week longer, after selling US$115.8 billion in its quarter to 25 October 2026. Even so, Eugene Fama argues that calling something a bubble is easy afterwards and unreliable beforehand.",
     "by": "ai"
   },
   "economists": [
