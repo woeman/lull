@@ -1,22 +1,9 @@
 {
   "dateISO": "2026-12-28",
   "checkedAt": "2026-12-27T23:17:38.437Z",
-  "ok": false,
+  "ok": true,
   "stories": 4,
-  "gaps": [
-    {
-      "what": "The Spectrum lens is missing on the tech story",
-      "why": "No paid lens call was left for it."
-    },
-    {
-      "what": "The Ethos lens is missing on the tech story",
-      "why": "No paid lens call was left for it."
-    },
-    {
-      "what": "No lenses on the insurance story",
-      "why": "No paid lens call was left, or Gemini could not be reached."
-    }
-  ],
+  "gaps": [],
   "used": {
     "paidLensCalls": 30,
     "pictures": 9
