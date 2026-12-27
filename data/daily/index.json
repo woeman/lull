@@ -59,6 +59,18 @@
         "markets",
         "tech"
       ]
+    },
+    {
+      "dateISO": "2026-12-28",
+      "title": "Reserve Bank rate hikes slow the Australian economy",
+      "topic": "markets",
+      "source": "ABC News Australia",
+      "topics": [
+        "markets",
+        "insurance",
+        "politics",
+        "tech"
+      ]
     }
   ]
 }

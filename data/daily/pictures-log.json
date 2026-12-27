@@ -1,41 +1,108 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "stories": [
     {
-      "id": "politics",
-      "tried": false,
+      "id": "markets",
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "insurance",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
-      "id": "markets",
-      "tried": false,
+      "id": "politics",
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "tech",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     }
   ],
-  "panels": [],
-  "scripts": [],
-  "chosen": null,
+  "panels": [
+    {
+      "script": "Fast Service",
+      "panel": 1,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "Fast Service",
+      "panel": 2,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "Fast Service",
+      "panel": 3,
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "scripts": [
+    {
+      "title": "Fast Service",
+      "lastLine": "It means the invoices will arrive faster.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 9,
+        "total": 26
+      }
+    },
+    {
+      "title": "Plenty of Choice",
+      "lastLine": "You can choose who sends the bill.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 9,
+        "total": 26
+      }
+    },
+    {
+      "title": "Peace of Mind",
+      "lastLine": "Your peace of mind has an administration fee.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 9,
+        "kind": 9,
+        "total": 25
+      }
+    },
+    {
+      "title": "Court Approval",
+      "lastLine": "It protects them from our savings.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 8,
+        "total": 25
+      }
+    },
+    {
+      "title": "Financial Muscle",
+      "lastLine": "It helps them lift the price.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 9,
+        "total": 26
+      }
+    }
+  ],
+  "chosen": "Fast Service",
   "skipped": null
 }
