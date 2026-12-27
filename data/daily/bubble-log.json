@@ -121,11 +121,11 @@
       },
       "texts": {
         "spending": "Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment. After running costs, their businesses made US$175.5 billion in cash.",
-        "chips": "Nvidia expects about US$130 billion in sales next, in a quarter that is one week longer. In its quarter to 25 October 2026, the main maker of AI chips sold US$115.8 billion, which was 103% higher than a year earlier. Three buyers made up 36% of Nvidia's sales in that quarter.",
-        "funding": "This gauge turns better if investors put more money into young companies, and worse if funding rounds get cut. Robert Shiller studies the stories people tell about why this time is different, and how those stories move prices. Showing pressure, OpenAI cut its latest round from US$30 billion to as much as US$20 billion, reported 1 December 2026.",
-        "loans": "The Nasdaq share index peaked on 10 March 2000 and fell 78% by late 2002, but today involves massive data centres. Charles Kindleberger found that easy loans feed almost every mania he studied. Oracle's credit spread, meaning extra interest on borrowed cash, rose from about 1.6 points to about 3.56 points from June to 18 December 2026.",
+        "chips": "Three buyers made up 36% of Nvidia's sales.",
+        "funding": "AI companies took about US$37 billion of the US$50 billion that investors put into young companies worldwide. Robert Shiller studies the stories people tell about why this time is different, and how those stories move prices.",
+        "loans": "Oracle, which builds data centres for AI firms, spent US$24.4 billion more than its business made in cash, and is raising money to cover it. Charles Kindleberger found that easy loans feed almost every mania he studied.",
         "sales": "OpenAI and Anthropic together sell at a pace of about US$131 billion a year. The big four are building at a pace of about US$808 billion a year. Joseph Schumpeter saw failures as part of how an economy renews itself, not proof that the invention was worthless.",
-        "end": "Matters are stretched, and some air is getting out. This is because 5 of 5 gauges are puffed up, while 2 of 5 are losing air. Those two gauges are Funding and Loans. Two more gauges losing air would turn this into a shakeout. Looking back at historical shifts, Carlota Perez notes that past rushes, railways among them, left behind things that people went on using."
+        "end": "5 of 5 gauges are puffed up and 2 of 5 are losing air. That is what the rules call a wobble. Carlota Perez notes that past rushes, railways among them, left behind things that people went on using."
       }
     }
   ]
