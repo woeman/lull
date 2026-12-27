@@ -266,6 +266,13 @@ const numbersIn = text => {
   return out;
 };
 
+// The numbers in a text that its source does not have. 6.00, 6 and $6 are the same number.
+const sameNumber = raw => { const n = raw.replace(/,/g, ''); return /^\d+\.\d+$/.test(n) ? n.replace(/\.?0+$/, '') : n; };
+export function strayNumbers(text, source) {
+  const has = new Set([...numbersIn(source)].map(sameNumber));
+  return [...new Set([...String(text || '').matchAll(/\d+(?:[.,]\d+)*/g)].map(m => m[0]))].filter(raw => !has.has(sameNumber(raw)));
+}
+
 const sentences = text => String(text || '').split(/(?<=[.!?])\s+/).map(s => s.replace(/\s+/g, ' ').trim()).filter(s => wordCount(s) >= 8);
 
 const isPlain = s => typeof s === 'string' && s.trim() && !/<[^>]+>/.test(s) && !/&[a-z]+;/i.test(s);
@@ -418,6 +425,19 @@ function lensHasFact(text, names, sourceText) {
   return mentionsName(text, names) || [...numbersIn(text)].some(n => numbersIn(sourceText).has(n));
 }
 
+// The writer aims for 60 to 90 words. A reading a few words either side is still a good reading, so it is never a reason to leave a lens blank.
+export const LENS_WORDS_MIN = 50;
+export const LENS_WORDS_MAX = 100;
+const wordsNearly = e => { const m = String(e).match(/ has (\d+) words and needs 60 to 90$/); return Boolean(m) && Number(m[1]) >= LENS_WORDS_MIN && Number(m[1]) <= LENS_WORDS_MAX; };
+const oneFactShort = e => / \/ .+ needs a specific fact from the story$/.test(e);
+// The faults worth another call. A near miss on length is not one.
+export const lensRewrites = errors => errors.filter(e => !wordsNearly(e));
+// The faults that leave a lens out. One reading with no fact of its own can stay when most of the others have one.
+export function lensStops(errors, lens) {
+  const short = errors.filter(oneFactShort).length;
+  return lensRewrites(errors).filter(e => !oneFactShort(e) || short * 2 >= lens.positions.length);
+}
+
 export function lensOf(name) {
   return LENS_BY_NAME[String(name || '').trim()] || LENS_BY_NAME[String(name || '').trim().toLowerCase()] || null;
 }
@@ -522,7 +542,7 @@ export function checkStory(story, item, opts = {}) {
       if (text === LENS_QUIET) continue;
       if (!isPlain(text)) errors.push(lens.name + ' / ' + p.key + ' needs plain text');
       else if (opts.lenses && (n < 60 || n > 90)) errors.push(lens.name + ' / ' + p.key + ' has ' + n + ' words and needs 60 to 90');
-      else if (!opts.lenses && (n < 25 || n > 90)) errors.push(lens.name + ' / ' + p.key + ' has ' + n + ' words and needs 25 to 90');
+      else if (!opts.lenses && (n < 25 || n > LENS_WORDS_MAX)) errors.push(lens.name + ' / ' + p.key + ' has ' + n + ' words and needs 25 to ' + LENS_WORDS_MAX);
       if (opts.lenses && !lensHasFact(text, names, item?.text || '')) errors.push(lens.name + ' / ' + p.key + ' needs a specific fact from the story');
       if (opts.lenses && LENS_STOCK.test(text)) errors.push(lens.name + ' / ' + p.key + ' uses a stock lens phrase');
       if (opts.lenses) openings.push(openingOf(text));
@@ -558,12 +578,9 @@ export function checkStory(story, item, opts = {}) {
     return !(titled && new RegExp('\\b' + word + '\\b').test(item?.text || ''));
   });
   if (usHit) errors.push('US spelling: ' + usHit[1]);
-  const feedNums = numbersIn(item.text + '\n' + item.link);
   // The day the news site gave counts as the source, but only written out as that date.
   const dated = /^\d{1,2} [A-Z][a-z]+ \d{4}$/.test(story.published || '') ? blob.replace(new RegExp('\\b' + story.published.replace(/ (\d{4})$/, '(?: $1)?') + '\\b', 'g'), 'that day') : blob;
-  for (const n of numbersIn(dated)) {
-    if (!feedNums.has(n) && !feedNums.has(n.replace(/,/g, ''))) errors.push('number ' + n + ' is not in the source text');
-  }
+  for (const n of strayNumbers(dated, item.text + '\n' + item.link)) errors.push('number ' + n + ' is not in the source text');
   const feedSentences = new Set(sentences(item.text).map(s => s.toLowerCase()));
   for (const s of sentences(blob)) if (feedSentences.has(s.toLowerCase())) errors.push('copied a sentence from the news site');
   return errors;
@@ -647,10 +664,7 @@ export function checkLong(long, opts = {}) {
   if (opts.summary && text.includes(opts.summary)) errors.push('long read repeats the summary');
   const sourceText = opts.sourceText || '';
   if (sourceText) {
-    const sourceNums = numbersIn(sourceText);
-    for (const n of numbersIn(text)) {
-      if (!sourceNums.has(n) && !sourceNums.has(n.replace(/,/g, ''))) errors.push('long read number ' + n + ' is not in the sources');
-    }
+    for (const n of strayNumbers(text, sourceText)) errors.push('long read number ' + n + ' is not in the sources');
   }
   if (sourceText && copiedLongSentence(text, sourceText)) errors.push('long read copied a sentence from the source');
   if (sourceText && longAddsOutlook(text, sourceText)) errors.push('long read adds an outlook the source does not report');
@@ -1644,7 +1658,7 @@ export async function checkLenses({ story, frameworks, lenses, spotlight = null,
       const positions = Object.fromEntries(lens.positions.map(p => [p.key, of(p.key)]));
       kept[lens.id] = { ...kept[lens.id], summary: of('summary'), misses: of('misses'), positions: Object.fromEntries(lens.positions.map(p => [p.key, Array.isArray(frameworks[lens.id].positions[p.key]) ? [positions[p.key]] : positions[p.key]])) };
       const thin = lens.positions.find(p => wordCount(positions[p.key]) < LENS_KEEP_WORDS);
-      const faults = lensOk(lens, kept[lens.id]).filter(e => !/words and needs 60 to 90|needs one sentence on what this lens misses/.test(e));
+      const faults = lensStops(lensOk(lens, kept[lens.id]).filter(e => !/words and needs 60 to 90|needs one sentence on what this lens misses/.test(e)), lens);
       if (!kept[lens.id].misses) delete kept[lens.id].misses;
       if (!of('summary') || thin) drop(lens.id, 'Too little of it passed the fact check.');
       else if (faults.length) drop(lens.id, 'It failed the checks after mending: ' + faults.join('; ') + '.');
@@ -1683,14 +1697,13 @@ export async function checkLenses({ story, frameworks, lenses, spotlight = null,
     properties: { lines: { type: 'array', items: { type: 'object', properties: { n: { type: 'integer' }, text: { type: 'string' } }, required: ['n', 'text'] } } },
     required: ['lines']
   });
-  const sourceNums = numbersIn(sourceText);
   const fixes = new Map((Array.isArray(repair?.lines) ? repair.lines : []).map(row => [Number(row?.n) - 1, australianise(String(row?.text || '').replace(/^\s*(?:\d+\.\s*)?\[[^\]]*\]\s*/, '').trim(), sourceText)]));
-  const fits = text => text && [...numbersIn(text)].every(n => sourceNums.has(n) || sourceNums.has(n.replace(/,/g, '')));
+  const fits = text => text && !strayNumbers(text, sourceText).length;
   const mendedLines = [...bad].map(n => units[n]);
   units = units.map((u, i) => bad.has(i) ? { ...u, text: fits(fixes.get(i)) ? fixes.get(i) : '', mended: true } : u);
-  // A position holds 90 words at most, so a mend that runs over is cut instead.
+  // A mend that makes a position run too long is cut instead.
   for (const u of units.filter(x => x.mended && !['summary', 'misses', 'spotlight'].includes(x.part))) {
-    if (wordCount(units.filter(x => x.lens === u.lens && x.part === u.part).map(x => x.text).join(' ')) > 90) u.text = '';
+    if (wordCount(units.filter(x => x.lens === u.lens && x.part === u.part).map(x => x.text).join(' ')) > LENS_WORDS_MAX) u.text = '';
   }
   units = units.filter(u => u.text)
     .flatMap(u => longUnits([{ text: u.text }]).map(x => ({ ...u, text: x.text })));
@@ -2546,13 +2559,19 @@ export async function runDailyNews(opts = {}) {
       const errors = checkStory({ ...next, frameworks: { ...Object.fromEntries(FRAMEWORKS.map(f => [f.id, f.id === lens.id ? next.frameworks[lens.id] : quietLens(f)])) }, spotlight: undefined }, item, { lenses: true })
         .filter(e => e.startsWith(lens.name) || (lens.id === 'prism' && /prism/.test(e)) || (lens.id === 'ethos' && /ethos/.test(e)));
       if (lensNewsMissing(lensBlob(next.frameworks[lens.id], lens), sourceText)) errors.push(lens.name + ' states a news detail the source does not report');
-      return errors;
+      return errors.concat(blobFaults({ frameworks: { [lens.id]: next.frameworks[lens.id] } }).map(e => lens.name + ': ' + e));
+    };
+    // These faults are found in the whole story's text. Found here, they cost one lens. Found when the day is saved, they would cost the story all of its new lenses.
+    const blobFaults = part => {
+      const bare = checkStory({ ...next, frameworks: undefined, spotlight: undefined }, item);
+      return checkStory({ ...next, frameworks: undefined, spotlight: undefined, ...part }, item).filter(e => !bare.includes(e) && /^(number |US spelling|stock phrase|copied a sentence)/.test(e));
     };
     const spotErrors = () => {
       const spot = next.spotlight;
       if (!spot) return ['spotlight is missing'];
       const errors = checkStory({ ...next, frameworks: undefined }, item).filter(e => /spotlight/.test(e));
       if (spot.text === LENS_QUIET) errors.push('spotlight is blank');
+      if (!spot.trimmed) errors.push(...blobFaults({ spotlight: spot }).map(e => 'spotlight: ' + e));
       const lens = lensOf(spot.lens);
       if (lens && !lensFilled(next.frameworks[lens.id])) errors.push('spotlight names a lens that is not written yet');
       return errors;
@@ -2591,7 +2610,6 @@ export async function runDailyNews(opts = {}) {
     ].filter(Boolean).join('\n'), batchLensSchema(lenses, withSpotlight));
 
     const fresh = new Set();
-    const why = {};
     try {
       const batches = full ? [FRAMEWORKS.slice(0, 4), FRAMEWORKS.slice(4)].map(batch => batch.filter(lens => todo.includes(lens))).filter(batch => batch.length) : [todo];
       for (const batch of batches) {
@@ -2600,14 +2618,12 @@ export async function runDailyNews(opts = {}) {
         const withSpotlight = last && spotErrors().length > 0;
         mergeDraft(await ask(batch, withSpotlight), batch, withSpotlight);
         for (const lens of batch) fresh.add(lens.id);
-        const failed = batch.filter(lens => lensOk(lens).length);
+        const failed = batch.filter(lens => lensRewrites(lensOk(lens)).length);
         const spotFailed = withSpotlight && spotErrors().some(e => !/not written yet/.test(e));
-        for (const lens of failed) why[lens.id] = lensOk(lens).join('; ');
         if (!full || (!failed.length && !spotFailed) || lensCallsLeft() < 1) continue;
         const list = failed.map(lens => lens.name + ': ' + lensOk(lens).join('; ')).concat(spotFailed ? ['spotlight: ' + spotErrors().join('; ')] : []).join('\n');
         log.error(story.id + ' rewriting only the failed lenses' + (spotFailed ? ' and the spotlight' : '') + '. ' + list.replace(/\n/g, ' | '));
         mergeDraft(await ask(failed, spotFailed, list), failed, spotFailed);
-        for (const lens of failed) why[lens.id] = lensOk(lens).join('; ');
       }
     } catch (e) {
       if (!e?.lensLimit) throw e;
@@ -2619,7 +2635,7 @@ export async function runDailyNews(opts = {}) {
       log.error(story.id + ' ' + lens.name + ' lens is still missing. ' + reason);
     };
     const written = () => todo.filter(lens => fresh.has(lens.id) && lensFilled(next.frameworks[lens.id]));
-    for (const lens of todo) if (fresh.has(lens.id) && lensOk(lens).length) drop(lens, 'It failed the checks: ' + (why[lens.id] || lensOk(lens).join('; ')) + '.');
+    for (const lens of todo) if (fresh.has(lens.id) && lensStops(lensOk(lens), lens).length) drop(lens, 'It failed the checks: ' + lensStops(lensOk(lens), lens).join('; ') + '.');
 
     // The fact check reads only what is new, one sentence at a time. No answer means nothing new is kept.
     if (written().length) {
