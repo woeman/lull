@@ -127,6 +127,38 @@
         "sales": "OpenAI and Anthropic together sell at a pace of about US$131 billion a year. The big four are building at a pace of about US$808 billion a year. Joseph Schumpeter saw failures as part of how an economy renews itself, not proof that the invention was worthless.",
         "end": "5 of 5 gauges are puffed up and 2 of 5 are losing air. That is what the rules call a wobble. Carlota Perez notes that past rushes, railways among them, left behind things that people went on using."
       }
+    },
+    {
+      "dateISO": "2026-12-28",
+      "stage": "wobble",
+      "colours": {
+        "spending": "amber",
+        "chips": "amber",
+        "funding": "red",
+        "loans": "red",
+        "sales": "amber"
+      },
+      "economists": [
+        "malthus",
+        "keynes",
+        "minsky",
+        "fama"
+      ],
+      "angles": {
+        "spending": "who",
+        "chips": "next",
+        "funding": "past",
+        "loans": "number",
+        "sales": "today"
+      },
+      "texts": {
+        "spending": "From July to September 2026, Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment. Their businesses made US$175.5 billion in cash after running costs. Anyone needing to borrow cash will lose out first if this goes wrong, while firms paying cash from past profits will not.",
+        "chips": "This gauge turns better if sales spread out across more buyers, and worse if orders concentrate or drop. Thomas Malthus argued that making more does not guarantee buyers, so whole industries can overbuild. In the quarter to 25 October 2026, three buyers made up 36% of sales for Nvidia, even as sales reached US$115.8 billion.",
+        "funding": "OpenAI cut its latest round from US$30 billion to as much as US$20 billion, and its asking price from at least US$1.4 trillion to US$1.25 trillion. John Maynard Keynes likened markets to a beauty contest where you win by guessing who the other judges will pick.",
+        "loans": "Picture spending US$24.4 billion more than every dollar made in cash. In its quarter to 30 November 2026, Oracle did that and is raising money to cover it. Hyman Minsky sorted borrowers into three: those who can repay in full, those who can only cover the interest, and those who must borrow more or sell something to cover either.",
+        "sales": "At the end of November 2026, OpenAI was reported flat at about US$50 billion since the end of September. This tells us revenue at the lab paused, but it does not tell the full story. It leaves out AI sold inside big tech products, where Google Cloud's sales rose 103% in a year for July to September 2026.",
+        "end": "Markets are stretched and some air is getting out, because Funding and Loans are losing air among the five puffed-up gauges. Eugene Fama argues that calling something a bubble is easy afterwards and unreliable beforehand. To see what happens next, watch whether two more gauges drop to make this a shakeout, and keep an eye on how much debt data centre builders take on."
+      }
     }
   ]
 }
