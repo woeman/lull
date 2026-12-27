@@ -10,8 +10,6 @@
   "topic": "politics",
   "complete": false,
   "missing": [
-    "markets.long",
-    "tech.long",
     "insurance.lenses"
   ],
   "missing_why": "The paid lens call limit is reached.",
@@ -588,7 +586,34 @@
       "link": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
       "published": "23 December 2026",
       "lead": false,
-      "rank": 10
+      "rank": 10,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "Vanishing stock",
+            "text": "One shopkeeper explained that manufacturers only want to deal with larger chains that can guarantee high sales volumes. At Don's TV and Appliance in Tyler, Texas, manager Tony Ray has sold sets for thirty years, having watched cathode-ray tubes and plasma give way to giant screens. Ray notes that average shoppers with enough space can now buy a hundred-inch unit, whereas a decade ago most could not afford one. Industry data supports his observation. Matthew Rubin of research firm Omdia finds that global television prices fell eighteen per cent on average between 2021 and 2025, while average screen sizes increased by eight per cent."
+          },
+          {
+            "heading": "Factory scale",
+            "text": "For retailers, earnings on individual units have declined. Jeff Moody, chief commercial officer at the British Independent Retailers Association, explains that televisions have commoditised, becoming the only retail sector he knows where prices have gone backwards. Lower shelf prices persisted through most of 2026 partly because manufacturers secured component contracts ahead of the World Cup, sheltering them from rising memory chip costs driven by the artificial intelligence industry. With component supplies now running low, Omdia expects manufacturing costs to rise slightly before the year ends. Chinese brands Hisense and TCL have also invested billions into large factories to cut unit costs, and TCL will assemble Sony's Bravia range from 2027."
+          },
+          {
+            "heading": "The living room billboard",
+            "text": "Manufacturers also generate substantial revenue across a set's lifespan by collecting data on viewing habits. In 2024, Walmart spent 2.3 billion dollars acquiring maker Vizio to capitalise on eighteen million active accounts for targeted advertising. Smart screens now present promotions on home menus and deliver free ad-supported streaming television channels. Martin Pratt, a television expert at consumer group Which?, notes that consumers accept these advertisements because people are accustomed to seeing commercials on television screens. Pratt adds that terms and conditions around data collection remain impenetrable, remarking that \"nobody actually reads this stuff.\""
+          },
+          {
+            "heading": "Opting out",
+            "text": "Although Matthew Rubin notes that regulations ensuring consumers can disable targeted advertising data collection are stronger in Europe than in the United States, Martin Pratt points out that every brand tested by Which? allows owners to turn tracking off."
+          }
+        ],
+        "sources": [
+          {
+            "name": "BBC business",
+            "link": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss"
+          }
+        ],
+        "words": 356
+      }
     },
     {
       "id": "tech",
@@ -764,7 +789,30 @@
       "link": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss",
       "published": "23 December 2026",
       "lead": false,
-      "rank": 11
+      "rank": 11,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "Locked Out",
+            "text": "A major network outage left Xbox gamers unable to sign in to their Xbox Live accounts or play digital games. Outage tracker Downdetector recorded thousands of problem reports from 1030 GMT on Tuesday, particularly with launching games and logging in. The Xbox status page reported a major outage in the account and profile section. It stated that users might be unable to sign in, might be disconnected while signed in, or could encounter other related problems. Features requiring a sign-in, including social activity, apps, and most games, were unavailable. Xbox stated that it was examining the incident and striving to restore standard service as quickly as possible. Jez Corden from Windows Central noted that whilst Xbox does feature an offline mode, it requires a console to be configured for it beforehand."
+          },
+          {
+            "heading": "Code in a Box",
+            "text": "The disruption highlighted how such issues can leave players locked out of digital-only titles such as Grand Theft Auto 6. When the game launched in November, it arrived as a digital version alongside a physical release offering a code in a box rather than a disc. The topic surrounding digital game ownership and the push away from physical media has proven controversial. In an August interview with the BBC, Xbox boss Asha Sharma revealed that gamers would be able to obtain digital versions of many physical games they currently own. This would potentially allow older titles to run on future Xbox consoles without inserting a disc into a drive. Sharma noted that whilst players love physical media and digital options carry benefits, she wants to ensure people have a choice."
+          },
+          {
+            "heading": "Subscription Frustration",
+            "text": "As Corden observed, for customers paying a monthly fee for access to the Xbox network for premium online games like Call of Duty, not getting access to a paid subscription service can be particularly aggravating. One player on X asked after the disruption whether users could be allowed to play games they own offline. Xbox support later stated on X that sign-in and other online services had recovered, adding, \"we're sorry for the disruption.\" What caused the disruption remains unclear. Meanwhile, the move away from physical software continues, with Sony announcing that new PlayStation games will no longer be released on discs from January 2028."
+          }
+        ],
+        "sources": [
+          {
+            "name": "BBC technology",
+            "link": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss"
+          }
+        ],
+        "words": 374
+      }
     }
   ],
   "frameworks": {
