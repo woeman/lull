@@ -3,7 +3,7 @@
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { claimLine, longText, LENS_REFUSED, checkLenses, lensOf, longUnits, unitsToParagraphs, writeLongRead, LENS_MAX_OUTPUT_TOKENS, LENS_TIMEOUT_MS, FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, checkStory, newNotes, publishedLine, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
+import { claimLine, longText, LENS_REFUSED, checkLenses, lensOf, longUnits, unitsToParagraphs, writeLongRead, LENS_MAX_OUTPUT_TOKENS, LENS_TIMEOUT_MS, lensRewrites, lensStops, strayNumbers, FRAMEWORKS, LENS_QUIET, checkDay, createGemini, lensFilled, mixFeeds, checkStory, newNotes, publishedLine, quickReadWords, runDailyNews, sydneyDate } from '../tools/daily-news.mjs';
 import { MAX_PICTURES_PER_DAY } from '../tools/daily-pictures.mjs';
 import { findGaps, selfCheck } from '../tools/daily-check.mjs';
 
@@ -548,6 +548,31 @@ await withRoot(async root => {
   check(spot.spotlight.trimmed && spot.spotlight.lens === 'geopol' && spot.frameworks.geopol, 'the main lens line is checked too, and a refused one is left out');
   check([mended.prompts[0], mended.prompts[1]].every(p => p.includes(LENS_REFUSED)), 'the lens check and the mending share one list of what is refused');
 }
+
+// ---------- One bad lens costs one lens ----------
+check(!strayNumbers('It pays $6.00 a share, or 1,200 in all, and 7.50 more.', 'It pays $6 a share, or 1200 in all, and 7.5 more.').length && strayNumbers('It pays 6.05.', 'It pays 6.').join() === '6.05', '6.00 and 6 are the same number, and 6.05 is not');
+{
+  const lens = lensOf('behav');
+  const near = 'Behav / Anchoring has 92 words and needs 60 to 90', far = 'Behav / Anchoring has 31 words and needs 60 to 90', factless = 'Behav / Herding needs a specific fact from the story';
+  check(!lensRewrites([near]).length && lensRewrites([far]).length === 1 && lensRewrites([factless]).length === 1, 'a reading two words over does not cost another call');
+  check(!lensStops([near, factless], lens).length && lensStops([far], lens).length === 1, 'one reading with no fact of its own does not blank the lens');
+  check(lensStops([factless, factless.replace('Herding', 'Anchoring')], lens).length === 2 && lensStops(['Behav needs a specific fact from the story'], lens).length === 1, 'a lens where half the readings have no fact is still left out');
+}
+await withRoot(async root => {
+  // On 28 December one figure in one lens threw away all eight of the insurance story's lenses, already checked and paid for.
+  const f = basic();
+  const g = model(itemsOf(f), { bend: text => {
+    if (!/^(Write lens readings|Rewrite only)/.test(text) || !text.includes('(geopol)') || !text.includes('Albury')) return undefined;
+    const line = text.match(/(?:Write only|Rewrite) these lenses: (.*)/)[1];
+    const blocks = Object.fromEntries(FRAMEWORKS.filter(l => line.includes('(' + l.id + ')')).map(l => [l.id, lensBlock(l, 'Albury')]));
+    blocks.geopol.positions.Actors += ' It pays 777 dollars.';
+    return { frameworks: blocks, spotlight: { lens: 'behav', position: 'Anchoring', text: 'People in Albury remember the last promise when they hear a new one.', fits: 'habits of mind' } };
+  } });
+  const { day, lines } = await run(root, world(f), g);
+  const s = day.stories.find(x => x.title.includes('Albury'));
+  check(s && !s.frameworks.geopol && FRAMEWORKS.filter(l => l.id !== 'geopol').every(l => lensFilled(s.frameworks[l.id])), 'a wrong figure in one lens leaves out that lens and keeps the other seven');
+  check(!lines.some(l => l.includes('kept its last saved version')), 'the story is not put back to how it was before its lenses');
+});
 
 // ---------- The self-check ----------
 await withRoot(async root => {

@@ -8,12 +8,8 @@
   "source": "ABC News Australia",
   "link": "https://www.abc.net.au/news/2026-12-28/inflation-interest-rates-and-ai-generated-familiar-looking-force/107463410",
   "topic": "markets",
-  "complete": false,
-  "missing": [
-    "tech.lenses",
-    "insurance.lenses"
-  ],
-  "missing_why": "The paid lens call limit is reached.",
+  "complete": true,
+  "missing": [],
   "stories": [
     {
       "id": "markets",
@@ -143,24 +139,6 @@
             ]
           }
         },
-        "behav": {
-          "summary": "Psychological biases, emotional overreactions, and herd instincts drive erratic market swings and distorted perceptions of economic risk.",
-          "misses": "It cannot calculate the exact mathematical impact of global crude oil barrel prices on transport logistics.",
-          "positions": {
-            "Anchoring": [
-              "Initial figures fixate minds and skew subsequent evaluations of economic reality. Amos Tversky and Daniel Kahneman demonstrated anchoring bias, the tendency to rely heavily on an initial reference number when making judgements. Australians became anchored to the Reserve Bank's 2 to 3 per cent inflation target band and earlier 3.6 per cent cash rate. When interest rates jumped to 4.85 per cent, the shift felt exceptionally severe. Borrowers judge current economic strain against familiar low figures from previous years rather than objective prevailing conditions."
-            ],
-            "Loss aversion": [
-              "Pain from surrendered wealth prompts far stronger emotional reactions than equivalent financial gains ever generate. Prospect theory, pioneered by Daniel Kahneman and Amos Tversky, establishes that people experience losses far more intensely than identical gains. When Australian property prices fell significantly after decades of growth, homeowners suffered intense psychological distress over depleted wealth. Compounded by government tax changes discouraging property investment, the sharp drop in home valuations triggered immediate household retrenchment and deep gloom, showing how fear of loss drives cautious economic behaviour."
-            ],
-            "Herding": [
-              "Market crowds mindlessly copy one another's speculative behaviour rather than evaluating underlying fundamentals. Charles Mackay chronicled popular delusions, showing how investors abandon independent analysis to chase speculative manias. An acute fear of missing out gripped equity markets as investors rushed unthinkingly into Anthropic's public listing and poured money into data centres, tripling related investment over the year. Yet when sentiment reversed, Sydney startup Firmus saw its float flop. Market participants followed the crowd blindly into technology bets without understanding what race they were running."
-            ],
-            "Availability": [
-              "Recent dramatic incidents unduly dominate public perception and distort assessments of broader systemic risks. Amos Tversky and Daniel Kahneman identified the availability heuristic, where people judge likelihood based on how easily vivid examples come to mind. When an inner-city protest using wheelie bins pushed back NEXTDC's expansion, causing shares to plunge 42 per cent, observers concluded the sector was friendless. A single confrontation overshadowed broader reality: AI and data centre investment actually tripled over the year, providing a rare bright point for economic growth."
-            ]
-          }
-        },
         "game": {
           "summary": "Game theory views the economy as an interactive arena where the Reserve Bank and the private sector make strategic moves that shape each other's fortunes. Decisions to raise rates or expand business investment create shifting payoffs that determine whether the nation achieves price stability or sliding growth.",
           "misses": "This strategic framework cannot account for unpredicted external shocks like the Middle East conflict closing the Strait of Hormuz, which upend economic conditions regardless of domestic bargaining.",
@@ -176,6 +154,24 @@
             ],
             "Both defect": [
               "Mutual defiance traps the whole economy in a deadlock where neither side achieves its goals. In the classic prisoner's dilemma, where two independent decision-makers pursue self-interest and end up worse off than if they cooperated, uncoordinated actions damage everyone. While inflation reached 4.9 per cent a year and firms kept expanding, five central bank rate hikes lifted borrowing costs to 4.85 per cent. Consequently, the private sector confronts falling house prices and 4.9 per cent unemployment, while policymakers still face stubborn inflation outside their target band."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "Psychological biases, emotional overreactions, and herd instincts drive erratic market swings and distorted perceptions of economic risk.",
+          "misses": "It cannot calculate the exact mathematical impact of global crude oil barrel prices on transport logistics.",
+          "positions": {
+            "Anchoring": [
+              "Initial figures fixate minds and skew subsequent evaluations of economic reality. Amos Tversky and Daniel Kahneman demonstrated anchoring bias, the tendency to rely heavily on an initial reference number when making judgements. Australians became anchored to the Reserve Bank's 2 to 3 per cent inflation target band and earlier 3.6 per cent cash rate. When interest rates jumped to 4.85 per cent, the shift felt exceptionally severe. Borrowers judge current economic strain against familiar low figures from previous years rather than objective prevailing conditions."
+            ],
+            "Loss aversion": [
+              "Pain from surrendered wealth prompts far stronger emotional reactions than equivalent financial gains ever generate. Prospect theory, pioneered by Daniel Kahneman and Amos Tversky, establishes that people experience losses far more intensely than identical gains. When Australian property prices fell significantly after decades of growth, homeowners suffered intense psychological distress over depleted wealth. Compounded by government tax changes discouraging property investment, the sharp drop in home valuations triggered immediate household retrenchment and deep gloom, showing how fear of loss drives cautious economic behaviour."
+            ],
+            "Herding": [
+              "Market crowds mindlessly copy one another's speculative behaviour rather than evaluating underlying fundamentals. Charles Mackay chronicled popular delusions, showing how investors abandon independent analysis to chase speculative manias. An acute fear of missing out gripped equity markets as investors rushed unthinkingly into Anthropic's public listing and poured money into data centres, tripling related investment over the year. Yet when sentiment reversed, Sydney startup Firmus saw its float flop. Market participants followed the crowd blindly into technology bets without understanding what race they were running."
+            ],
+            "Availability": [
+              "Recent dramatic incidents unduly dominate public perception and distort assessments of broader systemic risks. Amos Tversky and Daniel Kahneman identified the availability heuristic, where people judge likelihood based on how easily vivid examples come to mind. When an inner-city protest using wheelie bins pushed back NEXTDC's expansion, causing shares to plunge 42 per cent, observers concluded the sector was friendless. A single confrontation overshadowed broader reality: AI and data centre investment actually tripled over the year, providing a rare bright point for economic growth."
             ]
           }
         }
@@ -262,6 +258,164 @@
           }
         ],
         "words": 400
+      },
+      "frameworks": {
+        "spectrum": {
+          "summary": "The sale divides a massive private insurance network between global investment funds and overseas operators, shifting who controls Australian risk infrastructure.",
+          "misses": "This perspective overlooks the operational mechanics of court schemes and regulatory clearance procedures.",
+          "positions": {
+            "Far left": [
+              "Control over vital social protection should not rest with private equity conglomerates. The corporate takeover of Steadfast Group for 7.7 billion dollars concentrates immense financial power into the hands of investment firms KKR and Dragoneer. Steadfast manages around 26 billion dollars in gross written premium across its broker and agency networks. When private capital dictates terms across essential distribution channels and sixty-two brokerage equity stakes, public accountability vanishes, subordinating community safety and policyholder security to foreign private profit accumulation."
+            ],
+            "Centre-left": [
+              "Regulators must protect everyday consumers and regional businesses when large market reorganisations occur. While the Australian Competition and Consumer Commission cleared this takeover, splitting Steadfast into broking assets under Starboard BidCo and underwriting agencies under Amwins still reshapes local industry channels. Steadfast places 26 billion dollars in gross written premium annually. Public policy should monitor the individual shareholder agreements across sixty-two brokerages to ensure that local operators and vulnerable policyholders do not bear unexpected administrative burdens or disrupted service from this overseas transaction."
+            ],
+            "Centre": [
+              "Pragmatic regulation balances investor rights with market stability by examining evidence before approving complex deals. The Supreme Court of New South Wales approved the scheme of arrangement after the competition regulator confirmed that limited overlap between the buyers and Steadfast made a substantial lessening of competition unlikely. Removing the vertical relationship between insurance broking and underwriting agency services provides a structured commercial division. Clear statutory procedures and regulatory sign-offs from Australia, Singapore, and the United Kingdom support an orderly corporate transition."
+            ],
+            "Centre-right": [
+              "Commercial freedom and clear market incentives allow capital to flow toward its most productive uses. In this transaction, 99.58 per cent of voting shareholders backed the 7.7 billion dollar valuation, demonstrating high investor confidence in the deal. Splitting broking operations under KKR and Dragoneer from underwriting agencies acquired by Amwins unlocks operational focus and rewards enterprise. Rewarding equity owners with a special dividend of 7.25 cents and 5.80 dollars cash per share properly compensates investors who backed Steadfast since its 2013 listing."
+            ],
+            "Far right": [
+              "Sovereign nations must maintain domestic authority over essential business networks rather than ceding them to global buyout funds. Approving the sale of Steadfast hands control of distribution handling 26 billion dollars in gross written premium to American investment firms and offshore operators. Despite foreign investment clearance, allowing foundational national infrastructure to be delisted from the Australian Securities Exchange diminishes local economic autonomy. Domestic commerce should remain anchored by Australian institutions accountable to national interests rather than dispersed among international financiers across foreign jurisdictions."
+            ]
+          }
+        },
+        "prism": {
+          "summary": "Economic thinkers evaluate how splitting an insurance giant alters operational efficiency, ownership rewards, contracts, and market competition.",
+          "misses": "The economic framework does not account for the emotional ties local communities hold with independent neighbourhood brokers.",
+          "positions": {
+            "Smith": [
+              "Specialisation increases productive efficiency by allowing businesses to focus on distinct commercial strengths. The separation removes the vertical relationship between broking operations and specialist underwriting agencies. By transferring underwriting agencies to Amwins and broking networks to Starboard BidCo, both enterprises can compete directly within their separate niches. As division of labour deepens across the sixty-two equity brokerages handling part of 26 billion dollars in gross written premium, competition thrives when intermediary advice is kept structurally separate from the manufacturing of insurance risk cover."
+            ],
+            "Marx": [
+              "Ownership of productive assets determines who extracts surplus value from economic activity. Steadfast expanded its holdings until equity brokers accounted for more than half of network gross written premium, compared with about a quarter in 2013. Now, investment firms KKR and Dragoneer take control of broking and complementary businesses through Starboard BidCo under the 7.7 billion dollar takeover. The front-line brokers and agency staff generating the daily revenue face new corporate masters who harvest the surplus wealth produced by labour across four countries."
+            ],
+            "Keynes": [
+              "Large capital transfers and shifts in corporate ownership directly affect liquidity and general expenditure patterns. Eligible shareholders receive a special dividend of 7.25 cents per share on 24 December followed by a cash payment of 5.80 dollars per share on implementation. Injecting these billions into investor bank accounts during January 2027 releases substantial liquid purchasing power into financial markets. Such decisive cash payouts reduce balance-sheet uncertainty for holding firms, potentially encouraging fresh business investment across other commercial segments."
+            ],
+            "Hayek": [
+              "Market prices convey dispersed knowledge that central planners cannot replicate. When Starboard BidCo adjusted its original six-dollar offer to account for dividends, delivering 5.80 dollars cash alongside a 7.25-cent payout, it reflected updated valuation data agreed by 99.58 per cent of voting shares. Furthermore, separating underwriting from broking lets independent prices signal actual underwriting risk directly, rather than obscuring true costs within an integrated conglomerate placing 26 billion dollars in gross written premium across Australia, New Zealand, Singapore, and the United States."
+            ],
+            "Friedman": [
+              "Predictable institutional rules and reliable monetary payments keep capital markets operating smoothly. The scheme of arrangement provides explicit monetary certainty, substituting equity risk with cash payments of 5.80 dollars per share alongside a 7.25-cent special dividend. Steadfast shares will be suspended from trading on the Australian Securities Exchange on 22 December, cleanly ending public equity speculation. Clear settlement timetables anchored in formal legal terms prevent price instability and allow investors to reallocate financial resources without distorting expectations regarding long-term currency values."
+            ],
+            "North": [
+              "Formal rules, legal codes, and regulatory institutions govern transaction costs in advanced economies. The Steadfast takeover required clearances from the competition watchdog and the court, alongside approvals covering foreign investment in Australia and financial regulation in Singapore and the United Kingdom. Additionally, the individual shareholder agreements governing sixty-two equity brokerages create micro-level institutional rules that shape how authority shifts. Well-defined contractual frameworks ensure orderly asset sales, minimising institutional friction when reorganising operations handling 26 billion dollars in annual gross written premium."
+            ],
+            "Buchanan": [
+              "Public choice theory highlights how organised commercial interests interact with state regulators to secure lucrative private outcomes. Steadfast expanded by acquiring specialist businesses like Arena Underwriting through Miramar Group before finalising its 7.7 billion dollar deal. Meanwhile, regulatory bodies such as the competition watchdog and overseas investment authorities granted the necessary approvals after assessing competition overlap. Corporate managers and private equity buyers navigate statutory gatekeepers to lock in favourable structural splits, ensuring regulatory outcomes align neatly with commercial shareholder strategies."
+            ]
+          },
+          "focus": "Smith",
+          "takeaway": "Australian policyholders could see changes to their broker services as Steadfast splits its network managing 26 billion dollars in annual premiums."
+        },
+        "ethos": {
+          "summary": "Ethical analysis evaluates the legal and moral obligations owed to stakeholders, the tangible financial outcomes, and executive prudence.",
+          "misses": "Ethical views struggle to capture the complex technical procedures involved in lodging scheme orders with financial regulators.",
+          "positions": {
+            "Duties": [
+              "Directors and legal authorities have a strict duty to honour procedural rules and contractual covenants regardless of commercial pressure. The Supreme Court of New South Wales and corporate regulators fulfilled their legal duties by verifying statutory requirements before approving the 7.7 billion dollar scheme. Furthermore, management must respect the specific shareholder agreements across sixty-two brokerages where equity stakes exist. Upholding these established institutional obligations protects the rule of law and preserves basic trust between public markets, regulatory institutions, and participating enterprise partners."
+            ],
+            "Consequences": [
+              "Good decisions are judged by whether they generate beneficial outcomes for the greatest number of affected participants. The takeover delivers immediate tangible gains to Steadfast investors through a 7.25-cent special dividend and a cash payment of 5.80 dollars per share, backed by 99.58 per cent shareholder assent. Concurrently, removing the vertical link between underwriting agencies and broking networks across 26 billion dollars in gross premium may prevent conflicts of interest, delivering better market discipline for business clients seeking fair insurance rates across diverse sectors."
+            ],
+            "Virtues": [
+              "Practical wisdom and integrity demand that corporate leaders act with transparent judgement when dismantling an established domestic public enterprise. Steering a 7.7 billion dollar reorganisation requires prudence, particularly when deciding to separate underwriting platforms like Miramar Group and Arena Underwriting from traditional broking networks. Decision-makers demonstrated responsible commercial leadership by securing necessary regulatory approvals across foreign investment and competition watchdogs before court sanction, ensuring that pride and haste did not undermine the long-term professional standing of the insurance community."
+            ]
+          },
+          "weights": {
+            "Duties": 0.3,
+            "Consequences": 0.4,
+            "Virtues": 0.3
+          }
+        },
+        "signal": {
+          "summary": "The sequence traces how a legal ruling triggers corporate division, cash distributions, and altered contracts across brokerage networks.",
+          "misses": "The transmission model cannot track informal professional loyalties between brokers and underwriting underwriters outside written contracts.",
+          "positions": {
+            "Event": [
+              "The primary operational shift occurred when the Supreme Court of New South Wales legally approved the 7.7 billion dollar takeover of Steadfast Group. Court orders were formally lodged with the Australian Securities and Investments Commission on 22 December, rendering the scheme legally effective. Following this filing, Steadfast announced that its shares would be suspended from trading on the Australian Securities Exchange at the close of trading, with full commercial implementation officially scheduled to take place on 19 January 2027."
+            ],
+            "Transmission": [
+              "Impacts propagate through corporate balance sheets and binding legal contracts. Steadfast pays an eligible special dividend of 7.25 cents per share on 24 December, followed by 5.80 dollars cash per share upon completion. The transaction splits the enterprise, sending broking operations to Starboard BidCo and underwriting agencies to Amwins. This ownership shift directly activates individual shareholder agreements across sixty-two brokerages, where terms regarding changes in control dictate how local equity stakes and management relationships will function under new ownership."
+            ],
+            "Exposure": [
+              "Financial exposure settles heavily upon participating brokerage balance sheets and investor accounts. Steadfast’s equity brokers now account for more than half of its network’s 26 billion dollars in annual gross written premium, meaning local partners face revised governing structures under KKR and Dragoneer. Public shareholders trade equity ownership for fixed cash sums, closing their exposure to the Australian Securities Exchange. Meanwhile, specialist underwriting agencies like Arena Underwriting must adapt their operations under the incoming international ownership of Amwins."
+            ]
+          }
+        },
+        "macro": {
+          "summary": "A large corporate restructuring redistributes ownership and capital across the insurance market without expanding overall economic output.",
+          "misses": "This perspective cannot account for how private shareholder agreements inside individual brokerages determine managerial control.",
+          "positions": {
+            "Demand": [
+              "Capital flows directly to owners through this transaction rather than sparking broader consumer spending. John Maynard Keynes argued that cash windfalls alter private consumption depending on who receives the liquidity. Here, eligible Steadfast investors receive a special dividend of 7.25 cents alongside a final cash payout of $5.80 per share. Such institutional payouts typically flow into other investment portfolios rather than consumer purchases. Consequently, aggregate household demand across the real economy remains broadly unchanged despite the headline $7.7 billion valuation changing hands."
+            ],
+            "Supply": [
+              "Productive capacity in intermediation expands when vertical links dissolve. Adam Smith observed that specialisation deepens efficiency by allowing distinct enterprises to hone their operations without conflicting internal interests. Dividing Steadfast into separate broking under Starboard BidCo and underwriting agencies under Amwins untangles operations handling $26 billion in gross written premium. Removing the vertical connection between broking and underwriting services lets each arm independently allocate resources. This restructuring strengthens aggregate market capacity by lowering coordination costs across the 62 brokerages and specialist platforms."
+            ],
+            "Policy response": [
+              "Regulators intervene with significant lag because judicial and administrative scrutiny takes time. Arthur Pigou highlighted that state supervision must correct market structures before structural consolidation creates distortions. Here, the Australian Competition and Consumer Commission reviewed and cleared the buyout on 4 December, concluding that limited overlap between the buyers and Steadfast would not substantially lessen competition. The scheme became legally effective on 22 December following the lodgement of court orders, before implementation in January. By the time public authorities finish examining such transactions, private ownership contracts have already set the structural pace."
+            ]
+          }
+        },
+        "geopol": {
+          "summary": "Cross-border financial takeovers rely on sovereign legal clearances across multiple national jurisdictions before private assets can change hands.",
+          "misses": "This perspective cannot identify the behavioural framing effects that shape how domestic equity holders evaluate takeovers.",
+          "positions": {
+            "Actors": [
+              "Sovereign legal authorities ultimately command the transfer of corporate control across borders. Realist scholar Hans Morgenthau explained that state institutions hold decisive power over private entities by exercising sovereign administrative authority. In this transaction, the Supreme Court of New South Wales holds authority to approve the scheme of arrangement, alongside regulators in Australia, Singapore and the United Kingdom. Although private equity buyers Starboard BidCo and Amwins finance the acquisition, ownership of Steadfast only shifts legally because these distinct judicial and national bodies validate the transfers."
+            ],
+            "Interests": [
+              "National jurisdictions prioritise maintaining open cross-border commerce rather than shielding domestic incumbents from foreign purchases. Liberal internationalist thinkers argue that states seek mutual economic gains through integrated investment environments. Australian authorities demonstrated this priority by granting foreign investment approvals to KKR, Dragoneer and US group Amwins. Rather than restricting foreign control over distribution networks handling $26 billion in gross written premium, regulators cleared the takeover once competition standards were satisfied. The resulting separation suits cross-border investors while maintaining market flow across Australia, New Zealand, Singapore and America."
+            ],
+            "Constraints": [
+              "Multi-country regulatory compliance severely bounds how acquiring syndicates structure global acquisitions. Institutionalist Robert Keohane showed that international regimes constrain strategic actors through overlapping national rules. Here, closing the $7.7 billion buyout required formal regulatory clearance across foreign investment screening in Australia alongside financial supervision in Singapore and the United Kingdom. KKR, Dragoneer and Amwins could not simply conclude a bilateral commercial purchase; their execution timetable remained subordinate to formal approvals from ASIC, the ACCC and the New South Wales Supreme Court before shares ceased trading."
+            ]
+          }
+        },
+        "game": {
+          "summary": "The takeover functions as an interdependent bargain where buyers, shareholders and brokerage partners align strategies to capture commercial gains.",
+          "misses": "This perspective cannot evaluate the broad macroeconomic capacity changes that occur after vertical industry links dissolve.",
+          "positions": {
+            "Both cooperate": [
+              "Joint alignment between buyers and Steadfast shareholders unlocks mutual financial payoffs. Game theorist John Nash demonstrated that cooperative equilibria arise when both sides receive outcomes superior to walking away. Shareholders voted 99.58 per cent in favour to secure 7.25 cents in dividends plus $5.80 cash per share. Concurrently, KKR, Dragoneer and Amwins gain control over an operating network handling $26 billion in annual premiums. Cooperating smoothly ensures the $7.7 billion buyout becomes effective under court orders without expensive transactional delays or protracted valuation disputes."
+            ],
+            "A acts alone": [
+              "Buying entities extract greater strategic value if existing network brokers stay passive. Thomas Schelling observed that an active first mover secures decisive leverage when counterparts do not bargain collectively. By acquiring the group through Starboard BidCo, the investment firms assume control over equity stakes in 62 brokerages generating over half of network premiums. If individual brokerages accept the ownership transition without challenging their bespoke shareholder agreements, the buyers capture the broad distribution network without having to renegotiate terms or offer additional financial concessions to individual brokers."
+            ],
+            "B acts alone": [
+              "Local brokerage partners gain defensive protection by asserting their individual contractual rights against new holding entities. In non-cooperative games, individual agents preserve autonomy by using contractual vetoes. Steadfast’s equity brokers now account for more than half of gross written premium, meaning their agreements carry immense commercial weight. If these brokerages leverage their specific shareholder agreements to challenge changes in ownership control, they can protect local operating independence. Standing firm forces incoming private equity managers to address local broker autonomy rather than dictating terms from above."
+            ],
+            "Both defect": [
+              "Simultaneous resistance from both sides destroys the mutual financial value created by the buyout. In classic prisoner's dilemma scenarios, universal non-cooperation leaves every participant worse off. Had Steadfast shareholders rejected the scheme at the November vote and the buyers withdrawn their capital, investors would have forfeited their $5.80 cash payout and dividend. Meanwhile, KKR, Dragoneer and Amwins would have lost access to an extensive distribution footprint placing $26 billion across four countries, leaving the vertical structure intact without fresh expansion capital."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "Market participants rely on cognitive shortcuts, reference pricing and collective momentum when navigating complex corporate reorganisations.",
+          "misses": "This perspective cannot capture the mandatory international regulatory approvals required to validate cross-border corporate takeovers.",
+          "positions": {
+            "Anchoring": [
+              "Numerical baselines establish powerful reference points that dictate how participants evaluate financial value. Daniel Kahneman and Amos Tversky showed that an initial figure disproportionately shapes subsequent fairness judgements. Here, the initial $6 takeover offer served as an unshakeable benchmark for Steadfast investors. The starting offer framed the entire debate over fair company value."
+            ],
+            "Loss aversion": [
+              "Investors perceive the forfeiture of tangible cash payouts far more intensely than hypothetical future gains. Prospect theory demonstrates that people experience the pain of losing an existing benefit roughly twice as sharply as gaining equivalent value. Steadfast shareholders secured a definite $5.80 cash distribution and a 7.25 cent dividend through the scheme."
+            ],
+            "Herding": [
+              "Consensus momentum rapidly overrides individual hesitation when large groups face major corporate votes. Solomon Asch revealed that individuals frequently conform to group direction when choices appear overwhelming. In this transaction, an overwhelming 99.58 per cent of voting shareholders backed the $7.7 billion scheme of arrangement. In large corporate ballots, investors often follow collective momentum rather than independently evaluating complex separations across sixty-two brokerage agreements."
+            ],
+            "Availability": [
+              "Vivid recent acquisitions distort corporate appraisals by making expansion seem universally advantageous. Amos Tversky and Daniel Kahneman demonstrated that memorable recent events unduly bias strategic decisions. In November, Steadfast’s Miramar platform completed the acquisition of Arena Underwriting, adding a ninth specialist agency focused on events and entertainment. Focusing on a vivid recent acquisition can make transferring underwriting agencies to Amwins appear straightforward, deflecting attention from the broader scale of dividing network operations."
+            ]
+          }
+        }
+      },
+      "spotlight": {
+        "lens": "geopol",
+        "position": "Actors",
+        "trimmed": true
       }
     },
     {
@@ -480,6 +634,27 @@
         "trimmed": true
       },
       "frameworks": {
+        "spectrum": {
+          "summary": "The spectrum reveals conflicting approaches to digital platform regulation, contrasting public control and state enforcement with enterprise incentives and national sovereignty.",
+          "misses": "This spectrum overlooks the personal moral responsibility of executives and the interior ethical character required to govern online spaces.",
+          "positions": {
+            "Far left": [
+              "Private ownership of digital spaces turns children into raw material for commercial expansion. Karl Marx highlighted how capital compels owners to seek surplus value by cutting corners on human welfare. In this dispute, Roblox generated over ninety billion hours of engagement across one hundred and thirty million daily users, while allegedly failing to protect youngsters from grooming and exploitation. When a commercial firm controls the common digital playground, private revenue consistently takes precedence over safeguarding users. True protection requires stripping private owners of unfettered control over shared social networks."
+            ],
+            "Centre-left": [
+              "Vulnerable families should never carry the entire burden of online safety alone. The state must step in when corporate negligence shifts risks onto households, exactly as John Maynard Keynes envisioned public authorities correcting market failures. While an independent developer suggested parents must monitor games constantly, federal regulators rightly sued over breaches of privacy laws protecting under-thirteens. With Roblox facing more than two hundred lawsuits across various states, public enforcement must compel technology providers to pay for robust safeguards, ensuring corporate balance sheets rather than fragile households absorb the cost of child protection."
+            ],
+            "Centre": [
+              "Measured policy requires balancing user access with verifiable security measures grounded in technical proof. Roblox has introduced mandatory age checks to separate young children from adult strangers in chat and earned certification under an approved privacy programme. Meanwhile, the Federal Trade Commission highlights unresolved vulnerabilities where children might disclose sensitive information without verified parental approval. A pragmatic resolution should focus on verifiable technical benchmarks, refining automated filters and chat restrictions so platform interaction continues safely without imposing impossible monitoring demands on either families or digital innovators."
+            ],
+            "Centre-right": [
+              "Clear rules and predictable property rights allow enterprise to flourish while maintaining commercial accountability. Adam Smith recognised that market competition works only within a dependable framework of law that prevents genuine harm. Roblox has demonstrated technical innovation by implementing mandatory age verification before users can chat and filtering out addresses and telephone numbers. Threatening enterprise with more than two hundred concurrent lawsuits risks chilling digital investment unless regulatory bodies set transparent compliance standards. Protecting enterprise requires stable legal guidelines that reward proactive technical security rather than open-ended penalties."
+            ],
+            "Far right": [
+              "Sovereign legal authority must defend domestic communities against corporate entities that disregard national statutes. National law exists to uphold public order, and no multinational platform operating across borders stands above federal jurisdiction. By filing suit in a federal court, national regulators assert that community standards and domestic statutes like child privacy protections override corporate autonomy. Facing claims of severe harms within domestic borders, a sovereign nation must enforce its legal boundaries against corporate negligence, ensuring technological platforms respect national laws and protect young citizens from predatory adult contact."
+            ]
+          }
+        },
         "prism": {
           "summary": "Economic analysis weighs corporate incentives and administrative rule-making against the practical difficulty of monitoring private digital transactions across vast online networks.",
           "misses": "Economic theory fails to convey the direct emotional trauma inflicted on young victims subjected to online grooming and exploitation.",
@@ -508,6 +683,26 @@
           },
           "focus": "North",
           "takeaway": "Australian families must weigh whether Roblox is safe for their children as the platform faces over 200 lawsuits alleging grooming risks."
+        },
+        "ethos": {
+          "summary": "Ethos weighs the non-negotiable moral duties owed to vulnerable children against aggregate platform utility and executive character.",
+          "misses": "This ethical lens ignores how market competition and broad economic incentives shape corporate platform design.",
+          "positions": {
+            "Duties": [
+              "Moral duties must never yield to commercial expediency or corporate profit goals. Immanuel Kant argued that people must be treated as ends in themselves, never merely as instruments for monetary gain. Roblox has a strict ethical obligation to uphold legal standards like parental consent before allowing young children into chat environments, regardless of compliance costs. While the platform has implemented text filters and mandatory age checks, protecting minors from sexual exploitation and grooming remains an absolute imperative that cannot be bargained away for higher revenue."
+            ],
+            "Consequences": [
+              "Evaluating outcomes requires measuring broad social benefits against severe collective harm. Utilitarian thinker John Stuart Mill judged actions by their overall contribution to human happiness. On one hand, Roblox offers immense enjoyment, hosting over one hundred and thirty million daily active users spending over ninety billion hours playing and creating. On the other hand, the platform faces allegations of grooming, kidnapping, and more than two hundred lawsuits. When digital services produce acute trauma for children, no amount of recreational engagement can justify or outweigh such devastating human damage."
+            ],
+            "Virtues": [
+              "Good corporate leadership demands practical wisdom, honesty, and genuine stewardship toward vulnerable participants. Aristotle taught that virtue lies in exercising prudence and integrity rather than pursuing reckless excess. When platform executives such as David Baszucki make deliberate design choices, true excellence requires aligning commercial ambition with an unyielding care for younger players. Virtuous leadership means actively choosing child wellbeing over raw interaction statistics, setting an honourable example for the entire gaming industry."
+            ]
+          },
+          "weights": {
+            "Duties": 0.4,
+            "Consequences": 0.35,
+            "Virtues": 0.25
+          }
         },
         "signal": {
           "summary": "The public announcement of federal litigation against the gaming company transmits regulatory and financial risks directly across the enterprise and connected content makers.",
