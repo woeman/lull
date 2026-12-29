@@ -1,12 +1,226 @@
 {
-  "dateISO": "2026-12-28",
-  "checkedAt": "2026-12-28T01:15:01.714Z",
-  "ok": true,
+  "dateISO": "2026-12-29",
+  "checkedAt": "2026-12-29T01:41:41.773Z",
+  "ok": false,
   "stories": 4,
-  "gaps": [],
+  "gaps": [
+    {
+      "what": "The Behav lens is missing on the politics story",
+      "why": "Too little of it passed the fact check."
+    },
+    {
+      "what": "The Prism lens is missing on the tech story",
+      "why": "It failed the checks: Prism: number 19 is not in the source text."
+    }
+  ],
   "used": {
-    "paidLensCalls": 30,
-    "pictures": 9
+    "paidLensCalls": 29,
+    "pictures": 8
   },
-  "leftOut": []
+  "leftOut": [
+    {
+      "topic": "markets",
+      "title": "AI, inflation and interest rate problems hit our 2026 economy",
+      "source": "ABC business",
+      "why": "Lull already ran it on Monday 28 December."
+    },
+    {
+      "topic": "markets",
+      "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
+      "source": "BBC business",
+      "why": "Lull already ran it on Saturday 26 December."
+    },
+    {
+      "topic": "markets",
+      "title": "Why TV prices are beating inflation",
+      "source": "BBC business",
+      "why": "Lull already ran it on Sunday 27 December."
+    },
+    {
+      "topic": "markets",
+      "title": "Roblox sued for 'empty promises' over child safety",
+      "source": "BBC business",
+      "why": "Lull already ran it on Monday 28 December."
+    },
+    {
+      "topic": "politics",
+      "title": "Serbia's student-led movement declares victory in presidential election",
+      "source": "BBC World",
+      "why": "Lull already ran it on Monday 28 December."
+    },
+    {
+      "topic": "politics",
+      "title": "Iran designates Australian navy as terrorist organisation in political retaliation",
+      "source": "Guardian Australia",
+      "why": "Lull already ran it on Sunday 27 December."
+    },
+    {
+      "topic": "tech",
+      "title": "Why TV prices are beating inflation",
+      "source": "BBC business",
+      "why": "Lull already ran it on Sunday 27 December."
+    },
+    {
+      "topic": "tech",
+      "title": "Roblox sued for 'empty promises' over child safety",
+      "source": "BBC business",
+      "why": "Lull already ran it on Monday 28 December."
+    },
+    {
+      "topic": "tech",
+      "title": "Major Xbox outage resolved after gamers were unable to log in and play games",
+      "source": "BBC technology",
+      "why": "Lull already ran it on Sunday 27 December."
+    },
+    {
+      "topic": "insurance",
+      "title": "Court approves $7.7 billion Steadfast takeover and business split",
+      "source": "Insurance Business Australia",
+      "why": "Lull already ran it on Monday 28 December."
+    },
+    {
+      "topic": "insurance",
+      "title": "Preventive bushfire power cuts may not trigger business interruption cover",
+      "source": "Insurance Business Australia",
+      "why": "Lull already ran it on Sunday 27 December."
+    },
+    {
+      "topic": "markets",
+      "title": "David Jones shoppers snap up bargains as several stores open for last time",
+      "source": "ABC business",
+      "why": "Gemini: Focuses on retail store closures and consumer bargain hunting."
+    },
+    {
+      "topic": "markets",
+      "title": "The year in Australian politics: one moment made sure inflation would drive Labor to distraction",
+      "source": "Guardian Australia business",
+      "why": "Gemini: Retrospective political analysis rather than current market or economic reporting."
+    },
+    {
+      "topic": "markets",
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "source": "BBC World",
+      "why": "Gemini: About a political legislative decision rather than financial markets."
+    },
+    {
+      "topic": "markets",
+      "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
+      "source": "BBC business",
+      "why": "Gemini: Consumer guidance on return rights, not financial markets."
+    },
+    {
+      "topic": "markets",
+      "title": "The card or cash dilemma in the cyber attack world",
+      "source": "ABC business",
+      "why": "Gemini: Covers cash usage and cyberattacks rather than financial markets."
+    },
+    {
+      "topic": "markets",
+      "title": "London has had biggest exodus of residents among global capitals, says OECD",
+      "source": "Guardian Australia business",
+      "why": "Gemini: Focuses on demographic migration trends rather than financial markets."
+    },
+    {
+      "topic": "markets",
+      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "source": "BBC World",
+      "why": "Gemini: Criminal charges regarding chip smuggling, not economic market news."
+    },
+    {
+      "topic": "markets",
+      "title": "Was 2026 the year that bitcoin ran out of hype? | Nils Pratley",
+      "source": "Guardian Australia business",
+      "why": "Gemini: Opinion piece reviewing cryptocurrency trends over the year."
+    },
+    {
+      "topic": "politics",
+      "title": "The moments that defined the US's volatile relationship with Cuba",
+      "source": "ABC News Australia",
+      "why": "Gemini: Historical overview of international relations, not a political decision or election."
+    },
+    {
+      "topic": "politics",
+      "title": "Two arrested after man and teenage girl die in jetski incident at Melbourne beach",
+      "source": "Guardian Australia",
+      "why": "Gemini: Police investigation into a fatal accident, not a political decision."
+    },
+    {
+      "topic": "politics",
+      "title": "The year in Australian politics: one moment made sure inflation would drive Labor to distraction",
+      "source": "Guardian Australia business",
+      "why": "Gemini: Year-end retrospective commentary rather than a concrete decision or vote."
+    },
+    {
+      "topic": "politics",
+      "title": "Queensland union boss calls for fresh Labor team, adding to pressure on Steven Miles",
+      "source": "Guardian Australian politics",
+      "why": "Gemini: Union commentary calling for leadership renewal, not a decision or election."
+    },
+    {
+      "topic": "politics",
+      "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+      "source": "BBC World",
+      "why": "Gemini: Analysis of diplomatic tensions rather than an election or legislative decision."
+    },
+    {
+      "topic": "politics",
+      "title": "Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’",
+      "source": "Guardian Australia",
+      "why": "Gemini: Diplomatic rhetoric and statements, not a decision, vote, or law."
+    },
+    {
+      "topic": "politics",
+      "title": "Protest rallies planned across Australia and calls to end Aukus after US strikes on Cuba",
+      "source": "Guardian Australia",
+      "why": "Gemini: Report on planned street protests, not a government decision or law."
+    },
+    {
+      "topic": "politics",
+      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "source": "BBC World",
+      "why": "Gemini: Law enforcement prosecution in Singapore, not a political decision or election."
+    },
+    {
+      "topic": "politics",
+      "title": "Farewell 2026 – a year in which nothing was what it seemed, and everyone was trying to deceive us | Brigid Delaney",
+      "source": "Guardian Australia",
+      "why": "Gemini: Opinion piece reflecting on societal deception over the past year."
+    },
+    {
+      "topic": "tech",
+      "title": "Was 2026 the year that bitcoin ran out of hype? | Nils Pratley",
+      "source": "Guardian Australia business",
+      "why": "Gemini: Opinion column about bitcoin performance."
+    },
+    {
+      "topic": "tech",
+      "title": "Labour’s Darren Jones creates ‘apocalypse app’ to help people stockpile",
+      "source": "Guardian technology",
+      "why": "Gemini: Feature on a politician's emergency app rather than major tech news."
+    },
+    {
+      "topic": "tech",
+      "title": "Bakers bemoan impossible cake designs inspired by AI",
+      "source": "Guardian technology",
+      "why": "Gemini: Lifestyle feature about bakers dealing with customer briefs."
+    },
+    {
+      "topic": "tech",
+      "title": "The 10 most anticipated video games of 2027",
+      "source": "Guardian technology",
+      "why": "Gemini: Listicle previewing upcoming video game releases, not a news event."
+    },
+    {
+      "topic": "insurance",
+      "title": "Happy holidays from Insurance Business: thank you, Australia",
+      "source": "Insurance Business Australia",
+      "why": "Gemini: Holiday greeting message, not an insurance news event."
+    },
+    {
+      "topic": "insurance",
+      "title": "Businesses risk uninsured losses from cyberattacks on customers and suppliers",
+      "source": "Insurance Business Australia",
+      "why": "Gemini: The Home Affairs cyber incident story has run already in Lull."
+    }
+  ]
 }

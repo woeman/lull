@@ -71,6 +71,18 @@
         "politics",
         "tech"
       ]
+    },
+    {
+      "dateISO": "2026-12-29",
+      "title": "Poundstretcher nears collapse as rescue talks stall",
+      "topic": "markets",
+      "source": "Guardian Australia business",
+      "topics": [
+        "markets",
+        "politics",
+        "tech",
+        "insurance"
+      ]
     }
   ]
 }
