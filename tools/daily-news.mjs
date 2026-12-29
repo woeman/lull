@@ -270,7 +270,9 @@ const numbersIn = text => {
 const sameNumber = raw => { const n = raw.replace(/,/g, ''); return /^\d+\.\d+$/.test(n) ? n.replace(/\.?0+$/, '') : n; };
 export function strayNumbers(text, source) {
   const has = new Set([...numbersIn(source)].map(sameNumber));
-  return [...new Set([...String(text || '').matchAll(/\d+(?:[.,]\d+)*/g)].map(m => m[0]))].filter(raw => !has.has(sameNumber(raw)));
+  // A source decimal may be rounded to its nearest whole number when that moves it by less than 1 per cent: $19.04m is $19m.
+  const rounded = new Set([...has].filter(n => /^\d+\.\d+$/.test(n)).filter(n => Math.abs(Math.round(+n) - +n) < +n / 100).map(n => String(Math.round(+n))));
+  return [...new Set([...String(text || '').matchAll(/\d+(?:[.,]\d+)*/g)].map(m => m[0]))].filter(raw => !has.has(sameNumber(raw)) && !rounded.has(sameNumber(raw)));
 }
 
 const sentences = text => String(text || '').split(/(?<=[.!?])\s+/).map(s => s.replace(/\s+/g, ' ').trim()).filter(s => wordCount(s) >= 8);

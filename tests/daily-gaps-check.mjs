@@ -551,6 +551,7 @@ await withRoot(async root => {
 
 // ---------- One bad lens costs one lens ----------
 check(!strayNumbers('It pays $6.00 a share, or 1,200 in all, and 7.50 more.', 'It pays $6 a share, or 1200 in all, and 7.5 more.').length && strayNumbers('It pays 6.05.', 'It pays 6.').join() === '6.05', '6.00 and 6 are the same number, and 6.05 is not');
+check(!strayNumbers('Servers worth $19 million, and $143 million.', 'Servers worth $19.04m, and $142.8m.').length && strayNumbers('Prices rose 4 per cent, on 18 servers.', 'Prices rose 3.8 per cent, on $19.04m.').join() === '4,18', '$19.04m may be called $19 million, but 3.8 per cent is not 4');
 {
   const lens = lensOf('behav');
   const near = 'Behav / Anchoring has 92 words and needs 60 to 90', far = 'Behav / Anchoring has 31 words and needs 60 to 90', factless = 'Behav / Herding needs a specific fact from the story';
