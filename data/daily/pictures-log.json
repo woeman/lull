@@ -3,106 +3,39 @@
   "stories": [
     {
       "id": "markets",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     },
     {
       "id": "politics",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     },
     {
       "id": "tech",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     },
     {
       "id": "insurance",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     }
   ],
-  "panels": [
-    {
-      "script": "Double Speed",
-      "panel": 1,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "script": "Double Speed",
-      "panel": 2,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "script": "Double Speed",
-      "panel": 3,
-      "passed": true,
-      "reasons": []
-    }
-  ],
-  "scripts": [
-    {
-      "title": "Double Speed",
-      "lastLine": "They can say no twice as fast now.",
-      "localErrors": [],
-      "scores": {
-        "funny": 9,
-        "clear": 9,
-        "kind": 8,
-        "total": 26
-      }
-    },
-    {
-      "title": "Smart Calculations",
-      "lastLine": "A computer still knows how to ask for more money.",
-      "localErrors": [],
-      "scores": {
-        "funny": 6,
-        "clear": 8,
-        "kind": 8,
-        "total": 22
-      }
-    },
-    {
-      "title": "Paperwork Machine",
-      "lastLine": "Now a machine ignores your paperwork instead.",
-      "localErrors": [],
-      "scores": {
-        "funny": 7,
-        "clear": 8,
-        "kind": 8,
-        "total": 23
-      }
-    },
-    {
-      "title": "Human Error",
-      "lastLine": "Now nobody is responsible when the bill doubles.",
-      "localErrors": [],
-      "scores": {
-        "funny": 6,
-        "clear": 8,
-        "kind": 8,
-        "total": 22
-      }
-    },
-    {
-      "title": "Fine Print",
-      "lastLine": "It takes very little thought to reject a claim.",
-      "localErrors": [],
-      "scores": {
-        "funny": 8,
-        "clear": 8,
-        "kind": 8,
-        "total": 24
-      }
-    }
-  ],
-  "chosen": "Double Speed",
+  "panels": [],
+  "scripts": [],
+  "chosen": null,
   "skipped": null
 }
