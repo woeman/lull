@@ -8,12 +8,8 @@
   "source": "Guardian Australia business",
   "link": "https://www.theguardian.com/business/2026/dec/28/poundstretcher-nears-administration-thousands-of-jobs-at-risk",
   "topic": "markets",
-  "complete": false,
-  "missing": [
-    "politics.lenses",
-    "tech.lenses"
-  ],
-  "missing_why": "The paid lens call limit is reached.",
+  "complete": true,
+  "missing": [],
   "stories": [
     {
       "id": "markets",
@@ -98,6 +94,21 @@
             "Virtues": 0.3
           }
         },
+        "signal": {
+          "summary": "This perspective interprets commercial distress through visible announcements and prices, following how warnings travel across market participants. It reveals how shifting operational costs and formal filings alert creditors, owners, and workers to failing viability.",
+          "misses": "It overlooks how local shopping communities lose non-monetary value and social familiarity that price metrics cannot register.",
+          "positions": {
+            "Event": [
+              "Markets learn bad news the moment hidden struggles turn into public legal declarations. Friedrich Hayek argued that market prices and alerts coordinate dispersed knowledge, showing everyone where resources are failing. That decisive signal arrived when reports revealed Poundstretcher prepared to file a notice of intention to appoint administrators. Owners had already told employees that the business was up for sale, but filing this notice creates a ten-day moratorium, allowing rescue talks to continue without creditors pursuing debts."
+            ],
+            "Transmission": [
+              "Public notices merely confirm damage that price signals had already carried through operating contracts months earlier. In economic theory, price signals transmit vital information by directly altering business incentives and forcing balance sheets to adjust. Poundstretcher felt this pressure travel straight through soaring fuel and shipping costs, alongside general inflation that squeezed household budgets. These steep expenses wiped out commercial margins, yielding a 44 million pound loss on sales of 247 million pounds. Those relentless cost pressures, not courtroom filings, drove the retailer toward insolvency."
+            ],
+            "Exposure": [
+              "Financial buffers determine who truly absorbs an economic shock when a company breaks down. Market signals reach everyone simultaneously, yet substantial capital reserves ensure that institutional owners can absorb losses that would overwhelm ordinary participants. Fortress manages 57 billion dollars in assets and can offer to write off its retail debt without failing. Instead, the real burden falls upon 3,200 staff across 300 stores and a Leicester distribution centre who face potential redundancy. Unequal capital exposure ensures this distress damages wage earners rather than diversified institutional investors."
+            ]
+          }
+        },
         "macro": {
           "summary": "Macroeconomics frames Poundstretcher's distress as the consequence of broad inflationary shocks, higher freight costs and shifts in consumer spending.",
           "misses": "This view overlooks the specific bargaining tactics between private equity owners, restructuring advisers and landlords during rescue negotiations.",
@@ -161,21 +172,6 @@
             ],
             "Availability": [
               "Fresh memories of dramatic rescues distort expectations about commercial turnarounds. The availability heuristic shows that people estimate how likely an outcome is based on how vividly a recent example springs to mind. Because Salim Patel swooped in to save Poundland and ten thousand jobs just before Christmas, observers easily imagine a similar white knight will appear for Poundstretcher. Relying on that memorable precedent creates false optimism, blinding onlookers to the reality that restructuring talks with advisers have produced no viable offer."
-            ]
-          }
-        },
-        "signal": {
-          "summary": "This perspective interprets commercial distress through visible announcements and prices, following how warnings travel across market participants. It reveals how shifting operational costs and formal filings alert creditors, owners, and workers to failing viability.",
-          "misses": "It overlooks how local shopping communities lose non-monetary value and social familiarity that price metrics cannot register.",
-          "positions": {
-            "Event": [
-              "Markets learn bad news the moment hidden struggles turn into public legal declarations. Friedrich Hayek argued that market prices and alerts coordinate dispersed knowledge, showing everyone where resources are failing. That decisive signal arrived when reports revealed Poundstretcher prepared to file a notice of intention to appoint administrators. Owners had already told employees that the business was up for sale, but filing this notice creates a ten-day moratorium, allowing rescue talks to continue without creditors pursuing debts."
-            ],
-            "Transmission": [
-              "Public notices merely confirm damage that price signals had already carried through operating contracts months earlier. In economic theory, price signals transmit vital information by directly altering business incentives and forcing balance sheets to adjust. Poundstretcher felt this pressure travel straight through soaring fuel and shipping costs, alongside general inflation that squeezed household budgets. These steep expenses wiped out commercial margins, yielding a 44 million pound loss on sales of 247 million pounds. Those relentless cost pressures, not courtroom filings, drove the retailer toward insolvency."
-            ],
-            "Exposure": [
-              "Financial buffers determine who truly absorbs an economic shock when a company breaks down. Market signals reach everyone simultaneously, yet substantial capital reserves ensure that institutional owners can absorb losses that would overwhelm ordinary participants. Fortress manages 57 billion dollars in assets and can offer to write off its retail debt without failing. Instead, the real burden falls upon 3,200 staff across 300 stores and a Leicester distribution centre who face potential redundancy. Unequal capital exposure ensures this distress damages wage earners rather than diversified institutional investors."
             ]
           }
         }
@@ -368,6 +364,24 @@
               "Mutual confrontation locks both nations into an inferior outcome where every participant suffers preventable harm. The famous prisoner's dilemma shows how rational self-interest leads competing actors to adopt retaliatory strategies that leave everyone worse off than before. If the United States restricts chipmaking gear and China responds by slashing American farm imports and withholding critical minerals, bilateral commerce disintegrates into chaos. Each nation sacrifices vital markets and essential industrial components, perfectly illustrating how mutual distrust destroys shared economic welfare."
             ]
           }
+        },
+        "behav": {
+          "summary": "Behavioural analysis views policy debates as products of cognitive shortcuts, emotional reactions to potential harm, and social imitation rather than detached calculation. Both the congressional stampede to curb technology sales and Donald Trump's reluctance to sign reflect human psychological biases under pressure.",
+          "misses": "This focus on psychological biases overlooks the formal institutional rules and veto-proof legislative majorities that determine whether a measure becomes law regardless of personal mindsets.",
+          "positions": {
+            "Anchoring": [
+              "Initial figures fix our baseline for what seems reasonable. When the House of Representatives backed the export restrictions in a 331-0 vote following a unanimous Senate decision, that absolute consensus established a powerful mental reference point. Anyone reading those lopsided numbers instinctively assumes the policy must be sound, making Donald Trump’s solitary resistance appear irrational. Amos Tversky and Daniel Kahneman showed how starting numbers skew subsequent assessments, and here that lopsided tally anchors public debate firmly against any alternative viewpoint."
+            ],
+            "Loss aversion": [
+              "Threats of tangible harm always feel heavier than distant prospects of success. Donald Trump warned that passing the curbs would force American farmers to pay a very big price if Beijing cancels purchases of soya beans and corn. Kahneman and Tversky demonstrated that the pain of an immediate loss hurts roughly twice as much as the pleasure of an equal gain. Consequently, avoiding direct agricultural retaliation and rare earth curbs matters far more to critics than preserving abstract technological advantages."
+            ],
+            "Herding": [
+              "Crowds frequently rush together simply because nobody wants to be left standing alone. Lawmakers demonstrated classic herd behaviour when the Senate passed the export package unanimously and the House endorsed it without a single dissenting voice. Rather than conducting detached evaluations, politicians copy their peers during moments of anxiety about national competitiveness. This rush to conform creates a false impression of certainty, convincing observers that uniform agreement reflects indisputable strategic wisdom rather than mutual imitation driven by peer pressure."
+            ],
+            "Availability": [
+              "Memorable, colourful anecdotes warp how leaders calculate probability and danger. Tversky and Kahneman identified the availability heuristic to explain why memorable, emotionally charged events dominate our reasoning. American politicians rushed through restrictions after learning the head of Nvidia had an affair with an alleged Chinese spy. That story lodged firmly in minds, making technological diversion feel urgent and pervasive. A single dramatic episode overpowered cooler, systemic analysis about how restricting older semiconductor manufacturing machines might disrupt supply chains globally."
+            ]
+          }
         }
       },
       "art": {
@@ -442,6 +456,35 @@
               "National sovereignty demands total control over critical technological frontiers, ensuring high-grade computer hardware never strengthens foreign competitors. The transfer of 576 high-grade computing servers to destinations linked to China demonstrates why borders and export restrictions must be enforced with uncompromising resolve. Allowing vital computational resources to slip through intermediaries like Megaspeed endangers strategic autonomy and national defence. A sovereign state must put its security interests first, strictly guarding sovereign borders, blocking technology transfers, and severely penalising any multinational entity that evades export curbs to assist strategic rivals abroad."
             ]
           }
+        },
+        "prism": {
+          "summary": "The Prism framework examines how export controls, legal institutions, market price signals, and bureaucratic motives interact around the illicit movement of advanced computer servers.",
+          "misses": "This framework overlooks the personal relationship dynamics between corporate leaders and suspected intelligence operatives that initially drew public scrutiny.",
+          "positions": {
+            "Smith": [
+              "Specialisation drives wealth, but trade barriers distort the natural division of labour, where firms focus on what they do best. When American export controls restricted advanced computing equipment from reaching China, they interrupted normal trade. Instead of ordinary commerce, companies are alleged to have stepped into illicit distribution channels. Dell and Asustek hardware worth over one hundred and sixty million dollars, containing Nvidia artificial intelligence chips, reportedly moved through intermediaries like Megaspeed and Aperia. Shielding markets from foreign buyers simply pushes enterprise into secretive routes rather than productive, open competition."
+            ],
+            "Marx": [
+              "Capital seeks profit wherever surplus value can be realised, regardless of state boundaries. The means of production, which are the physical tools required to produce goods, are concentrated in cutting-edge computing assets. Nvidia artificial intelligence processors built into Dell servers worth 142.8 million dollars represent massive capitalist wealth. Capitalist ownership ensures that private accumulation overrides official bans whenever vast technological value is at stake."
+            ],
+            "Keynes": [
+              "Uncertainty disrupts commercial expectations and damages business confidence, which describes the willingness of firms to invest under unpredictable conditions. When geopolitical rivalry leads to export controls, businesses face shifting regulatory risks. Megaspeed now faces prosecution in Singapore over transfers of 576 servers containing Nvidia processors, alongside accusations spanning multiple jurisdictions. Meanwhile, political scrutiny falls on American trade enforcement under Howard Lutnick. When trading rules become unpredictable and suppliers face sudden criminal charges, enterprises hesitate to commit funds, dampening long-term international investment across advanced technological sectors."
+            ],
+            "Hayek": [
+              "Prices act as signals, meaning they communicate scarcity and demand across the globe far better than central planners can track. A price gap informs enterprising middlemen that immense gains await anyone who bridges the divide. The alleged movement of 512 Dell servers and 64 Asustek units to Superphi reveals how underlying market information defies top-down bans. Suppressing formal trade cannot silence the powerful economic realities that price differences convey."
+            ],
+            "Friedman": [
+              "Predictable rules govern stable enterprise, yet political interventions destabilise the business environment by introducing arbitrary legal hazards. While monetary policy directly controls the money supply to anchor economic expectations, state trade interventions distort commercial predictability. American export restrictions and legislative threats to toughen controls over Nvidia artificial intelligence chips foster an erratic regulatory climate. Accusations levelled against firms like Megaspeed for handling proceeds of crime illustrate the collateral damage of selective prohibitions. When governments abandon clear, neutral frameworks in favour of discretionary bans, honest commerce inevitably gives way to disruption."
+            ],
+            "North": [
+              "Formal rules, meaning written laws and state enforcement mechanisms, determine the transaction costs of doing business. Singapore charged Megaspeed under legislation designed to confiscate the proceeds of crime, while American authorities investigate export violations concerning advanced Nvidia chips. These formal legal sanctions create high institutional hurdles for international commerce. Yet when informal networks, such as personal alliances between intermediaries across borders, circumvent export prohibitions, enforcement costs escalate sharply. Stable long-run economic growth requires strong, coherent institutions whose regulations cannot be readily undermined by complex transnational evasions."
+            ],
+            "Buchanan": [
+              "Public officials act out of self-interest rather than a detached pursuit of the public good, a core premise of public choice theory. From this perspective, accusations by lawmakers that commerce secretary Howard Lutnick failed to adequately police chip flows to China can be interpreted as serving individual political incentives. Similarly, this lens would suggest that enforcement bodies and public bureaucracies are motivated by institutional self-interest rather than impartial civic concern."
+            ]
+          },
+          "focus": "North",
+          "takeaway": "Tighter oversight of Nvidia components may delay international software rollouts and push up prices for everyday technology users."
         },
         "ethos": {
           "summary": "Ethical scrutiny weighs the strict duty to obey legal mandates against the geopolitical harms and virtues of commercial stewardship.",

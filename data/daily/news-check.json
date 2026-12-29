@@ -1,18 +1,9 @@
 {
   "dateISO": "2026-12-29",
   "checkedAt": "2026-12-29T01:41:41.773Z",
-  "ok": false,
+  "ok": true,
   "stories": 4,
-  "gaps": [
-    {
-      "what": "The Behav lens is missing on the politics story",
-      "why": "Too little of it passed the fact check."
-    },
-    {
-      "what": "The Prism lens is missing on the tech story",
-      "why": "It failed the checks: Prism: number 19 is not in the source text."
-    }
-  ],
+  "gaps": [],
   "used": {
     "paidLensCalls": 29,
     "pictures": 8
