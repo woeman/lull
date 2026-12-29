@@ -159,6 +159,38 @@
         "sales": "From the end of September to the end of November 2026, OpenAI was reported flat at about US$50 billion. That tells us a leading maker stalled, but not the whole picture. It leaves out AI sold inside big tech's own products, which they do not report separately, even as Google Cloud's sales rose 103% in a year for July to September 2026.",
         "end": "The sector is stretched, and some air is now getting out. This is because all five gauges are puffed up, while two gauges, Funding and Loans, are losing air. For what comes next, Nvidia expects about US$130 billion in a quarter that is one week longer, after selling US$115.8 billion in its quarter to 25 October 2026. Even so, Eugene Fama argues that calling something a bubble is easy afterwards and unreliable beforehand."
       }
+    },
+    {
+      "dateISO": "2026-12-29",
+      "stage": "wobble",
+      "colours": {
+        "spending": "amber",
+        "chips": "amber",
+        "funding": "red",
+        "loans": "red",
+        "sales": "amber"
+      },
+      "economists": [
+        "shiller",
+        "kindleberger",
+        "schumpeter",
+        "perez"
+      ],
+      "angles": {
+        "spending": "next",
+        "chips": "past",
+        "funding": "number",
+        "loans": "today",
+        "sales": "both"
+      },
+      "texts": {
+        "spending": "Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment. After running costs, their businesses made US$175.5 billion in cash.",
+        "chips": "The Nasdaq share index peaked on 10 March 2000 and fell 78% by late 2002, but today differs because chip sales show huge growth. For Nvidia's quarter to 25 October 2026, sales were US$115.8 billion, which was 103% higher than a year earlier, though three buyers made up 36% of sales.",
+        "funding": "AI companies took about US$37 billion of the US$50 billion that investors put into young companies worldwide. Robert Shiller describes a bubble as excitement that spreads from person to person, with rising prices as the news that spreads it.",
+        "loans": "Oracle, which builds data centres for AI firms, spent US$24.4 billion more than its business made in cash, and is raising money to cover it. Charles Kindleberger traced past manias from a real invention, to easy credit, to euphoria, to distress.",
+        "sales": "A worried view notes that OpenAI was reported flat at about US$50 billion from late September to late November 2026. A calmer view answers that Google Cloud sales rose 103% in a year for July to September 2026. Joseph Schumpeter called it creative destruction: new industries grow by knocking over old ones, and some of the newcomers fall too.",
+        "end": "Things look stretched today, with some air getting out. Five of five gauges are puffed up, but two gauges, Funding and Loans, are losing air. Carlota Perez says a new technology goes through a rush of overbuilding first, and the years when most people gain from it come after. For what to watch next, see whether two more gauges lose air, as that would make it a shakeout."
+      }
     }
   ]
 }
