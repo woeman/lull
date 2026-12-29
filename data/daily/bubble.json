@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "dateISO": "2026-12-28",
+  "dateISO": "2026-12-29",
   "stage": "wobble",
   "name": "Wobble",
   "line": "Stretched, and some air is getting out.",
@@ -46,8 +46,8 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "Tech giants spent heavily on building. From July to September 2026, Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment, while their businesses made US$175.5 billion in cash after running costs. In October 2026, Microsoft trimmed its 2026 plan from about US$175 billion to about US$170 billion, blaming late deliveries.",
-        "by": "ai"
+        "text": "Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment. After running costs, their businesses made US$175.5 billion in cash.",
+        "by": "rule"
       },
       "links": [],
       "puffed": {
@@ -111,10 +111,18 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "This gauge turns worse if sales fall or rely on fewer buyers, and better if broad demand spreads. Thomas Malthus argued that making more does not guarantee buyers, so whole industries can overbuild. For Nvidia's quarter to 25 October 2026, three buyers made up 36% of sales, even as sales reached US$115.8 billion.",
+        "text": "The Nasdaq share index peaked on 10 March 2000 and fell 78% by late 2002, but today differs because chip sales show huge growth. For Nvidia's quarter to 25 October 2026, sales were US$115.8 billion, which was 103% higher than a year earlier, though three buyers made up 36% of sales.",
         "by": "ai"
       },
-      "links": [],
+      "links": [
+        {
+          "kind": "story",
+          "id": "politics",
+          "title": "Donald Trump refuses to sign US bill curbing AI chip exports",
+          "from": "BBC World",
+          "dateISO": "2026-12-29"
+        }
+      ],
       "puffed": {
         "q": "Is it puffed up?",
         "rule": "Yes when a few very large buyers make up more than a third of Nvidia's sales.",
@@ -151,7 +159,10 @@
         "term": "Guidance",
         "means": "A company's own forecast of what it will sell next. A forecast below the last result is an early sign of trouble."
       },
-      "past": null
+      "past": {
+        "name": "Fortune",
+        "link": "https://fortune.com/2015/04/23/nasdaq-supasses-internet-bubble-peak-to-set-new-record/"
+      }
     },
     {
       "id": "funding",
@@ -160,8 +171,8 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "The Nasdaq share index peaked on 10 March 2000 and fell 78% by late 2002, but today differs because massive deals continue. In November 2026, Anthropic raised US$81.3 billion when it listed on the share market, the largest listing on record. John Maynard Keynes likened markets to a beauty contest where you win by guessing who the other judges will pick.",
-        "by": "ai"
+        "text": "AI companies took about US$37 billion of the US$50 billion that investors put into young companies worldwide. Robert Shiller describes a bubble as excitement that spreads from person to person, with rising prices as the news that spreads it.",
+        "by": "rule"
       },
       "links": [],
       "puffed": {
@@ -204,10 +215,7 @@
         "term": "Valuation",
         "means": "What investors agree a whole company is worth when they buy a slice of it. It is a price people accept, not money in the bank."
       },
-      "past": {
-        "name": "Fortune",
-        "link": "https://fortune.com/2015/04/23/nasdaq-supasses-internet-bubble-peak-to-set-new-record/"
-      }
+      "past": null
     },
     {
       "id": "loans",
@@ -216,8 +224,8 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "Picture US$24.4 billion more going out than cash coming in. In its quarter to 30 November 2026, Oracle spent that much extra building data centres. Hyman Minsky sorted borrowers into three: those who can repay in full, those who can only cover the interest, and those who must borrow more or sell something to cover either.",
-        "by": "ai"
+        "text": "Oracle, which builds data centres for AI firms, spent US$24.4 billion more than its business made in cash, and is raising money to cover it. Charles Kindleberger traced past manias from a real invention, to easy credit, to euphoria, to distress.",
+        "by": "rule"
       },
       "links": [
         {
@@ -225,7 +233,7 @@
           "id": "us10y",
           "title": "US 10-year yield: 5.04%, above its year average of 4.59%",
           "from": "US Department of the Treasury",
-          "dateISO": "2026-12-24"
+          "dateISO": "2026-12-28"
         }
       ],
       "puffed": {
@@ -273,7 +281,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "From the end of September to the end of November 2026, OpenAI was reported flat at about US$50 billion. That tells us a leading maker stalled, but not the whole picture. It leaves out AI sold inside big tech's own products, which they do not report separately, even as Google Cloud's sales rose 103% in a year for July to September 2026.",
+        "text": "A worried view notes that OpenAI was reported flat at about US$50 billion from late September to late November 2026. A calmer view answers that Google Cloud sales rose 103% in a year for July to September 2026. Joseph Schumpeter called it creative destruction: new industries grow by knocking over old ones, and some of the newcomers fall too.",
         "by": "ai"
       },
       "links": [],
@@ -325,33 +333,33 @@
     }
   ],
   "takeaway": {
-    "text": "The sector is stretched, and some air is now getting out. This is because all five gauges are puffed up, while two gauges, Funding and Loans, are losing air. For what comes next, Nvidia expects about US$130 billion in a quarter that is one week longer, after selling US$115.8 billion in its quarter to 25 October 2026. Even so, Eugene Fama argues that calling something a bubble is easy afterwards and unreliable beforehand.",
+    "text": "Things look stretched today, with some air getting out. Five of five gauges are puffed up, but two gauges, Funding and Loans, are losing air. Carlota Perez says a new technology goes through a rush of overbuilding first, and the years when most people gain from it come after. For what to watch next, see whether two more gauges lose air, as that would make it a shakeout.",
     "by": "ai"
   },
   "economists": [
     {
-      "name": "Thomas Malthus",
-      "years": "1766 to 1834",
-      "says": "Thomas Malthus argued that making more does not guarantee buyers, so whole industries can overbuild.",
-      "link": "https://en.wikipedia.org/wiki/General_glut"
+      "name": "Robert Shiller",
+      "years": "born 1946",
+      "says": "Robert Shiller describes a bubble as excitement that spreads from person to person, with rising prices as the news that spreads it.",
+      "link": "https://www.nobelprize.org/prizes/economic-sciences/2013/shiller/lecture/"
     },
     {
-      "name": "John Maynard Keynes",
-      "years": "1883 to 1946",
-      "says": "John Maynard Keynes likened markets to a beauty contest where you win by guessing who the other judges will pick.",
-      "link": "https://www.chicagobooth.edu/review/keyness-beauty-contest"
+      "name": "Charles Kindleberger",
+      "years": "1910 to 2003",
+      "says": "Charles Kindleberger traced past manias from a real invention, to easy credit, to euphoria, to distress.",
+      "link": "https://www.progress.org/wiki/kindleberger-manias-panics-crashes/"
     },
     {
-      "name": "Hyman Minsky",
-      "years": "1919 to 1996",
-      "says": "Hyman Minsky sorted borrowers into three: those who can repay in full, those who can only cover the interest, and those who must borrow more or sell something to cover either.",
-      "link": "https://levyweb.bard.edu/wp-content/uploads/2024/02/wp74.pdf"
+      "name": "Joseph Schumpeter",
+      "years": "1883 to 1950",
+      "says": "Joseph Schumpeter called it creative destruction: new industries grow by knocking over old ones, and some of the newcomers fall too.",
+      "link": "https://www.econlib.org/library/Enc/CreativeDestruction.html"
     },
     {
-      "name": "Eugene Fama",
+      "name": "Carlota Perez",
       "years": "born 1939",
-      "says": "Eugene Fama argues that calling something a bubble is easy afterwards and unreliable beforehand.",
-      "link": "https://shleifer.scholars.harvard.edu/publications/bubbles-fama"
+      "says": "Carlota Perez says a new technology goes through a rush of overbuilding first, and the years when most people gain from it come after.",
+      "link": "https://www.irishtimes.com/business/2025/08/23/brace-for-a-crash-before-the-golden-age-of-ai"
     }
   ],
   "terms": [

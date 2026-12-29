@@ -1,41 +1,108 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "stories": [
     {
       "id": "markets",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
-    },
-    {
-      "id": "insurance",
-      "tried": false,
-      "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "politics",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "tech",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
+    },
+    {
+      "id": "insurance",
+      "tried": true,
+      "passed": true,
+      "reasons": []
     }
   ],
-  "panels": [],
-  "scripts": [],
-  "chosen": null,
+  "panels": [
+    {
+      "script": "Double Speed",
+      "panel": 1,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "Double Speed",
+      "panel": 2,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "Double Speed",
+      "panel": 3,
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "scripts": [
+    {
+      "title": "Double Speed",
+      "lastLine": "They can say no twice as fast now.",
+      "localErrors": [],
+      "scores": {
+        "funny": 9,
+        "clear": 9,
+        "kind": 8,
+        "total": 26
+      }
+    },
+    {
+      "title": "Smart Calculations",
+      "lastLine": "A computer still knows how to ask for more money.",
+      "localErrors": [],
+      "scores": {
+        "funny": 6,
+        "clear": 8,
+        "kind": 8,
+        "total": 22
+      }
+    },
+    {
+      "title": "Paperwork Machine",
+      "lastLine": "Now a machine ignores your paperwork instead.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 8,
+        "kind": 8,
+        "total": 23
+      }
+    },
+    {
+      "title": "Human Error",
+      "lastLine": "Now nobody is responsible when the bill doubles.",
+      "localErrors": [],
+      "scores": {
+        "funny": 6,
+        "clear": 8,
+        "kind": 8,
+        "total": 22
+      }
+    },
+    {
+      "title": "Fine Print",
+      "lastLine": "It takes very little thought to reject a claim.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 8,
+        "kind": 8,
+        "total": 24
+      }
+    }
+  ],
+  "chosen": "Double Speed",
   "skipped": null
 }
