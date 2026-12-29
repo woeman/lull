@@ -111,8 +111,8 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "Three buyers made up 36% of Nvidia's sales.",
-        "by": "rule"
+        "text": "The Nasdaq share index peaked on 10 March 2000 and fell 78% by late 2002. Today is different because Nvidia's sales were 103% higher than a year earlier in its quarter to 25 October 2026, reaching US$115.8 billion. Even so, three buyers made up 36% of Nvidia's sales in that quarter.",
+        "by": "ai"
       },
       "links": [
         {
@@ -159,7 +159,10 @@
         "term": "Guidance",
         "means": "A company's own forecast of what it will sell next. A forecast below the last result is an early sign of trouble."
       },
-      "past": null
+      "past": {
+        "name": "Fortune",
+        "link": "https://fortune.com/2015/04/23/nasdaq-supasses-internet-bubble-peak-to-set-new-record/"
+      }
     },
     {
       "id": "funding",
@@ -221,7 +224,7 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "On 28 December 2026, the US 10-year yield, the annual interest on government debt, reached 5.04%, above its year average of 4.59%. That tells us market interest rates are high, but not whether data centre builders can pay. Charles Kindleberger traced past manias from a real invention, to easy credit, to euphoria, to distress.",
+        "text": "On 28 December 2026, the US 10-year yield, which is the interest rate on government loans, stood at 5.04%, above its year average of 4.59%. That tells us debt is expensive, but not whether borrowers are failing. Charles Kindleberger traced past manias from a real invention, to easy credit, to euphoria, to distress.",
         "by": "ai"
       },
       "links": [
@@ -330,8 +333,8 @@
     }
   ],
   "takeaway": {
-    "text": "We are in a wobble state because all five gauges are puffed up, and two of them, Funding and Loans, are losing air. Carlota Perez says a new technology goes through a rush of overbuilding first, and the years when most people gain from it come after. To understand where things go next, watch whether OpenAI keeps its sales flat or if Nvidia meets its target of about US$130 billion in its next quarter.",
-    "by": "ai"
+    "text": "5 of 5 gauges are puffed up and 2 of 5 are losing air. That is what the rules call a wobble. Carlota Perez says a new technology goes through a rush of overbuilding first, and the years when most people gain from it come after.",
+    "by": "rule"
   },
   "economists": [
     {
