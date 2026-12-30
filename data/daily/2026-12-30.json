@@ -228,8 +228,7 @@
       "spotlight": {
         "lens": "game",
         "position": "A acts alone",
-        "text": "By deploying automated tools against unpaid judges, an entrant captures prize money and acclaim, exploiting high trust while panels lack defensive scanning software.",
-        "fits": "Explains the temptation to break trust for prize money."
+        "trimmed": true
       },
       "frameworks": {
         "spectrum": {
@@ -954,5 +953,11 @@
         ]
       }
     }
+  },
+  "watch": {
+    "text": "A range of new Australian laws and regulations will take effect on Friday 1 January 2027, introducing new political donation caps, welfare payment increases, and restrictions on gambling advertising.",
+    "date": "2027-01-01",
+    "source": "ABC News",
+    "link": "https://www.abc.net.au/news/2026-12-30/2027-new-laws-regulations-changes-come-into-effect/107529830"
   }
 }
