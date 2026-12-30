@@ -83,6 +83,18 @@
         "tech",
         "insurance"
       ]
+    },
+    {
+      "dateISO": "2026-12-30",
+      "title": "Reserve Bank faces rate pressure as Australian dollar drops",
+      "topic": "markets",
+      "source": "ABC business",
+      "topics": [
+        "markets",
+        "tech",
+        "insurance",
+        "politics"
+      ]
     }
   ]
 }

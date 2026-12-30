@@ -1,41 +1,112 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "stories": [
     {
       "id": "markets",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
-    },
-    {
-      "id": "politics",
-      "tried": false,
-      "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "tech",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "insurance",
-      "tried": false,
+      "tried": true,
       "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "politics",
+      "tried": true,
+      "passed": false,
       "reasons": [
-        "already drawn"
+        "lettering"
       ]
     }
   ],
-  "panels": [],
-  "scripts": [],
-  "chosen": null,
-  "skipped": null
+  "panels": [
+    {
+      "script": "Human Element",
+      "panel": 1,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "Human Element",
+      "panel": 2,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "Human Element",
+      "panel": 3,
+      "passed": false,
+      "reasons": [
+        "the day's 10 pictures ran out"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "title": "Unpaid Labour",
+      "lastLine": "The computer did not even ask for a cut.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 9,
+        "kind": 8,
+        "total": 24
+      }
+    },
+    {
+      "title": "Standard Specifications",
+      "lastLine": "The box gave the committee exactly what they wanted.",
+      "localErrors": [],
+      "scores": {
+        "funny": 5,
+        "clear": 8,
+        "kind": 8,
+        "total": 21
+      }
+    },
+    {
+      "title": "Human Element",
+      "lastLine": "Turns out the most human voice was a software update.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 8,
+        "total": 25
+      }
+    },
+    {
+      "title": "Prize Motives",
+      "lastLine": "The robot did not even want the money.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 8,
+        "kind": 8,
+        "total": 23
+      }
+    },
+    {
+      "title": "Hard Yards",
+      "lastLine": "Now the honest labour is proving you wrote anything.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 8,
+        "total": 25
+      }
+    }
+  ],
+  "chosen": "Human Element",
+  "skipped": "the day's 10 pictures ran out"
 }
