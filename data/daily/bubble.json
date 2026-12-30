@@ -213,8 +213,8 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "The extra interest on Oracle's 10-year debt, its credit spread, went from about 1.6 points to about 3.56 points. Hyman Minsky argued that long good times tempt people to borrow more, and that this is what makes good times end.",
-        "by": "rule"
+        "text": "In its quarter to 30 November 2026, Oracle spent US$24.4 billion more than its business made in cash and must raise money. On the calmer side, US banks kept their lending rules for large and mid-sized firms about the same from July to September 2026. Hyman Minsky argued that long good times tempt people to borrow more, ending the good times.",
+        "by": "ai"
       },
       "links": [
         {
@@ -270,8 +270,8 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "Their combined pace is up from about US$105 billion in August. OpenAI, though, was reported flat at about US$50 billion from the end of September to the end of November.",
-        "by": "rule"
+        "text": "Building AI infrastructure costs vast sums, which developers hope to earn back by selling subscriptions and tools to users. Currently, the gap is wide. OpenAI and Anthropic together sold at a yearly pace of about US$131 billion across October and November 2026, while the big four spent at a yearly pace of about US$808 billion from July to September 2026.",
+        "by": "ai"
       },
       "links": [],
       "puffed": {
