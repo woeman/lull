@@ -1,41 +1,102 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "stories": [
     {
       "id": "markets",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "tech",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
-    },
-    {
-      "id": "insurance",
-      "tried": false,
-      "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
     },
     {
       "id": "politics",
       "tried": true,
-      "passed": false,
-      "reasons": [
-        "picture check never answered"
-      ]
+      "passed": true,
+      "reasons": []
     }
   ],
-  "panels": [],
-  "scripts": [],
-  "chosen": null,
+  "panels": [
+    {
+      "script": "A Bitter Pill",
+      "panel": 1,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "A Bitter Pill",
+      "panel": 2,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "A Bitter Pill",
+      "panel": 3,
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "scripts": [
+    {
+      "title": "Cooling the Room",
+      "lastLine": "Now staying broke costs more money as well.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 8,
+        "total": 25
+      }
+    },
+    {
+      "title": "A Bitter Pill",
+      "lastLine": "You save heaps when you cannot afford to buy anything.",
+      "localErrors": [],
+      "scores": {
+        "funny": 9,
+        "clear": 9,
+        "kind": 8,
+        "total": 26
+      }
+    },
+    {
+      "title": "Braking Distance",
+      "lastLine": "Quiet shops mean the system is working perfectly.",
+      "localErrors": [],
+      "scores": {
+        "funny": 4,
+        "clear": 8,
+        "kind": 8,
+        "total": 20
+      }
+    },
+    {
+      "title": "Cold Comfort",
+      "lastLine": "That means you are helping the economy recover.",
+      "localErrors": [],
+      "scores": {
+        "funny": 6,
+        "clear": 8,
+        "kind": 8,
+        "total": 22
+      }
+    },
+    {
+      "title": "Standing Still",
+      "lastLine": "The goal is keeping you right where you are.",
+      "localErrors": [],
+      "scores": {
+        "funny": 3,
+        "clear": 8,
+        "kind": 8,
+        "total": 19
+      }
+    }
+  ],
+  "chosen": "A Bitter Pill",
   "skipped": null
 }

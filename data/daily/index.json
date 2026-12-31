@@ -95,6 +95,17 @@
         "insurance",
         "politics"
       ]
+    },
+    {
+      "dateISO": "2026-12-31",
+      "title": "US Federal Reserve signals further interest rate rises",
+      "topic": "markets",
+      "source": "Guardian Australia business",
+      "topics": [
+        "markets",
+        "tech",
+        "politics"
+      ]
     }
   ]
 }
