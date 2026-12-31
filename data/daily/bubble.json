@@ -111,7 +111,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "In Nvidia's quarter to 25 October 2026, sales were 103% higher than a year earlier. The company sold US$115.8 billion and expects about US$130 billion next, in a quarter that is one week longer. Even with those figures, three buyers made up 36% of Nvidia's sales in that same quarter.",
+        "text": "In Nvidia's quarter to 25 October 2026, sales hit US$115.8 billion, which tells us current demand stays strong with sales 103% higher than a year earlier. It does not tell us demand is secure. Three buyers made up 36% of Nvidia's sales, while the firm expects about US$130 billion next in a quarter one week longer.",
         "by": "ai"
       },
       "links": [],
@@ -160,7 +160,7 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "Reported on 1 December 2026, OpenAI cut its latest round from US$30 billion to as much as US$20 billion. In November 2026, Anthropic raised US$81.3 billion when it listed on the share market, the largest listing on record. Robert Shiller studies the stories people tell about why this time is different, and how those stories move prices.",
+        "text": "Investors grew cautious when OpenAI cut its latest fundraising round from US$30 billion to as much as US$20 billion, as reported on 1 December 2026. Yet immense appetite remains, seen when Anthropic raised US$81.3 billion in November 2026 during its share market listing. Robert Shiller studies the stories people tell about why this time is different, and how those stories move prices.",
         "by": "ai"
       },
       "links": [],
@@ -322,8 +322,8 @@
     }
   ],
   "takeaway": {
-    "text": "5 of 5 gauges are puffed up and 2 of 5 are losing air. That is what the rules call a wobble. Carlota Perez notes that past rushes, railways among them, left behind things that people went on using.",
-    "by": "rule"
+    "text": "Air is now getting out of a stretched market. All five gauges are puffed up, but Funding and Loans are losing air, and two more would make it a shakeout. Next ahead is Nvidia, which sold US$115.8 billion in its quarter to 25 October 2026 and expects about US$130 billion next, in a quarter that is one week longer. Carlota Perez notes that past rushes, railways among them, left behind things that people went on using.",
+    "by": "ai"
   },
   "economists": [
     {
