@@ -223,6 +223,38 @@
         "sales": "Building AI infrastructure costs vast sums, which developers hope to earn back by selling subscriptions and tools to users. Currently, the gap is wide. OpenAI and Anthropic together sold at a yearly pace of about US$131 billion across October and November 2026, while the big four spent at a yearly pace of about US$808 billion from July to September 2026.",
         "end": "5 of 5 gauges are puffed up and 2 of 5 are losing air. That is what the rules call a wobble. Eugene Fama doubts that anyone can reliably spot a bubble before it ends, so treat every gauge like this one with care."
       }
+    },
+    {
+      "dateISO": "2026-12-31",
+      "stage": "wobble",
+      "colours": {
+        "spending": "amber",
+        "chips": "amber",
+        "funding": "red",
+        "loans": "red",
+        "sales": "amber"
+      },
+      "economists": [
+        "shiller",
+        "kindleberger",
+        "schumpeter",
+        "perez"
+      ],
+      "angles": {
+        "spending": "number",
+        "chips": "today",
+        "funding": "both",
+        "loans": "how",
+        "sales": "who"
+      },
+      "texts": {
+        "spending": "Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment. After running costs, their businesses made US$175.5 billion in cash.",
+        "chips": "In Nvidia's quarter to 25 October 2026, sales were 103% higher than a year earlier. The company sold US$115.8 billion and expects about US$130 billion next, in a quarter that is one week longer. Even with those figures, three buyers made up 36% of Nvidia's sales in that same quarter.",
+        "funding": "Reported on 1 December 2026, OpenAI cut its latest round from US$30 billion to as much as US$20 billion. In November 2026, Anthropic raised US$81.3 billion when it listed on the share market, the largest listing on record. Robert Shiller studies the stories people tell about why this time is different, and how those stories move prices.",
+        "loans": "Oracle, which builds data centres for AI firms, spent US$24.4 billion more than its business made in cash, and is raising money to cover it. Charles Kindleberger found that easy loans feed almost every mania he studied.",
+        "sales": "OpenAI and Anthropic together sell at a pace of about US$131 billion a year. The big four are building at a pace of about US$808 billion a year. Joseph Schumpeter saw failures as part of how an economy renews itself, not proof that the invention was worthless.",
+        "end": "5 of 5 gauges are puffed up and 2 of 5 are losing air. That is what the rules call a wobble. Carlota Perez notes that past rushes, railways among them, left behind things that people went on using."
+      }
     }
   ]
 }
