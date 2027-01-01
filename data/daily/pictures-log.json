@@ -4,82 +4,103 @@
     {
       "id": "markets",
       "tried": true,
-      "passed": false,
-      "reasons": [
-        "lettering: OIL"
-      ]
+      "passed": true,
+      "reasons": []
     },
     {
       "id": "politics",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     },
     {
       "id": "tech",
-      "tried": true,
+      "tried": false,
+      "passed": true,
+      "reasons": [
+        "already drawn"
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "script": "The Recipe",
+      "panel": 1,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "The Recipe",
+      "panel": 2,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "script": "The Recipe",
+      "panel": 3,
       "passed": true,
       "reasons": []
     }
   ],
-  "panels": [],
   "scripts": [
     {
-      "title": "Local Transport",
-      "lastLine": "Now walking is the only local transport left.",
-      "localErrors": [],
-      "scores": {
-        "funny": 8,
-        "clear": 9,
-        "kind": 5,
-        "total": 22
-      }
-    },
-    {
-      "title": "Part by Part",
-      "lastLine": "You are protecting yourself from your own engine.",
-      "localErrors": [],
-      "scores": {
-        "funny": 8,
-        "clear": 9,
-        "kind": 5,
-        "total": 22
-      }
-    },
-    {
-      "title": "Price Logic",
-      "lastLine": "Cheaper cars have never been so expensive.",
+      "title": "The Recipe",
+      "lastLine": "Now someone else can write average poetry for free.",
       "localErrors": [],
       "scores": {
         "funny": 9,
         "clear": 9,
-        "kind": 5,
-        "total": 23
+        "kind": 9,
+        "total": 27
       }
     },
     {
-      "title": "Nearby Jobs",
-      "lastLine": "Nobody is working, but everyone is very nearby.",
+      "title": "Holiday Hours",
+      "lastLine": "The machine was not smart enough to lock the door.",
       "localErrors": [],
       "scores": {
         "funny": 9,
         "clear": 9,
-        "kind": 5,
-        "total": 23
+        "kind": 9,
+        "total": 27
       }
     },
     {
-      "title": "Full Circle",
-      "lastLine": "You have successfully taxed your own scrap metal.",
+      "title": "Super Intelligence",
+      "lastLine": "It only knows how to summarise emails nobody reads.",
       "localErrors": [],
       "scores": {
         "funny": 8,
         "clear": 9,
-        "kind": 5,
-        "total": 22
+        "kind": 9,
+        "total": 26
+      }
+    },
+    {
+      "title": "Digital Padlocks",
+      "lastLine": "A three-dollar padlock would have saved them a fortune.",
+      "localErrors": [],
+      "scores": {
+        "funny": 6,
+        "clear": 8,
+        "kind": 9,
+        "total": 23
+      }
+    },
+    {
+      "title": "Outsmarted",
+      "lastLine": "Humans are still better at taking things without paying.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 8,
+        "total": 25
       }
     }
   ],
-  "chosen": null,
-  "skipped": "no script scored at least 6 for funny, clear and kind"
+  "chosen": "The Recipe",
+  "skipped": null
 }

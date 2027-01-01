@@ -179,8 +179,8 @@
         }
       },
       "art": {
-        "file": "data/daily/art/cb-07-lever-pulled.webp",
-        "alt": "A gloved hand pulls one lever in a long row of tall signal levers.",
+        "file": "data/daily/art/2027-01-01-markets.webp",
+        "alt": "A faceless man in a suit presses buttons on a console connected by a chain of gears to barrels of oil and launching rockets in a desert landscape.",
         "width": 900,
         "height": 507
       },
@@ -777,5 +777,32 @@
         ]
       }
     }
+  },
+  "comic": {
+    "title": "The Recipe",
+    "story": "tech",
+    "panels": [
+      {
+        "file": "data/daily/art/2027-01-01-comic-1.webp",
+        "alt": "An elderly man in a cap sits at a wooden table in a garden, holding a mug and a smartphone with a shocked expression, while a woman in a yellow jumper and a greyhound look at the phone screen with him.",
+        "who": "The Gaffer",
+        "says": "Criminals broke in and pinched the recipe for the world's smartest machines.",
+        "scene": "The Gaffer, the young woman in the mustard jumper, and the greyhound are on a sunlit backyard patio. The Gaffer holds a mug and stares at his phone in disbelief. Medium shot."
+      },
+      {
+        "file": "data/daily/art/2027-01-01-comic-2.webp",
+        "alt": "An elderly man sitting at an outdoor wooden table with a dog beside him, looking surprised at a phone he holds while a woman stands nearby looking at it too.",
+        "who": "The young woman in the mustard jumper",
+        "says": "Years of genius maths and billions of dollars, vanished overnight.",
+        "scene": "The young woman in the mustard jumper sits across the small patio table, frowning thoughtfully into the distance. The Gaffer and the greyhound remain beside her. Medium shot."
+      },
+      {
+        "file": "data/daily/art/2027-01-01-comic-3.webp",
+        "alt": "A comic panel shows a white dog lying asleep under a wooden garden table, with the lower body of an elderly man sitting at the table and the lower legs of a woman standing nearby on a paved patio.",
+        "who": "The greyhound",
+        "says": "Now someone else can write average poetry for free.",
+        "scene": "The greyhound lies flat on the cool patio concrete beside the chairs, blinking lazily with a calm expression. Close-up."
+      }
+    ]
   }
 }
