@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "dateISO": "2026-12-31",
+  "dateISO": "2027-01-01",
   "stage": "wobble",
   "name": "Wobble",
   "line": "Stretched, and some air is getting out.",
@@ -46,7 +46,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "Microsoft, Alphabet, Amazon and Meta spent US$201.9 billion on buildings and equipment. After running costs, their businesses made US$175.5 billion in cash.",
+        "text": "One of the four has trimmed its plan for 2026. Microsoft went from about US$175 billion to about US$170 billion and blamed late deliveries.",
         "by": "rule"
       },
       "links": [],
@@ -111,8 +111,8 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "In Nvidia's quarter to 25 October 2026, sales hit US$115.8 billion, which tells us current demand stays strong with sales 103% higher than a year earlier. It does not tell us demand is secure. Three buyers made up 36% of Nvidia's sales, while the firm expects about US$130 billion next in a quarter one week longer.",
-        "by": "ai"
+        "text": "Nvidia sold US$115.8 billion and expects about US$130 billion next, in a quarter that is one week longer. Thomas Malthus argued that making more does not guarantee buyers, so whole industries can overbuild.",
+        "by": "rule"
       },
       "links": [],
       "puffed": {
@@ -160,8 +160,8 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "Investors grew cautious when OpenAI cut its latest fundraising round from US$30 billion to as much as US$20 billion, as reported on 1 December 2026. Yet immense appetite remains, seen when Anthropic raised US$81.3 billion in November 2026 during its share market listing. Robert Shiller studies the stories people tell about why this time is different, and how those stories move prices.",
-        "by": "ai"
+        "text": "OpenAI cut its latest round from US$30 billion to as much as US$20 billion, and its asking price from at least US$1.4 trillion to US$1.25 trillion. John Maynard Keynes likened markets to a beauty contest where you win by guessing who the other judges will pick.",
+        "by": "rule"
       },
       "links": [],
       "puffed": {
@@ -213,7 +213,7 @@
       "colour": "red",
       "label": "Warning",
       "today": {
-        "text": "Oracle, which builds data centres for AI firms, spent US$24.4 billion more than its business made in cash, and is raising money to cover it. Charles Kindleberger found that easy loans feed almost every mania he studied.",
+        "text": "The extra interest on Oracle's 10-year debt, its credit spread, went from about 1.6 points to about 3.56 points. Hyman Minsky sorted borrowers into three: those who can repay in full, those who can only cover the interest, and those who must borrow more or sell something to cover either.",
         "by": "rule"
       },
       "links": [
@@ -270,7 +270,7 @@
       "colour": "amber",
       "label": "Watch",
       "today": {
-        "text": "OpenAI and Anthropic together sell at a pace of about US$131 billion a year. The big four are building at a pace of about US$808 billion a year. Joseph Schumpeter saw failures as part of how an economy renews itself, not proof that the invention was worthless.",
+        "text": "Their combined pace is up from about US$105 billion in August. OpenAI, though, was reported flat at about US$50 billion from the end of September to the end of November.",
         "by": "rule"
       },
       "links": [],
@@ -322,33 +322,33 @@
     }
   ],
   "takeaway": {
-    "text": "Air is now getting out of a stretched market. All five gauges are puffed up, but Funding and Loans are losing air, and two more would make it a shakeout. Next ahead is Nvidia, which sold US$115.8 billion in its quarter to 25 October 2026 and expects about US$130 billion next, in a quarter that is one week longer. Carlota Perez notes that past rushes, railways among them, left behind things that people went on using.",
-    "by": "ai"
+    "text": "5 of 5 gauges are puffed up and 2 of 5 are losing air. That is what the rules call a wobble. Eugene Fama argues that calling something a bubble is easy afterwards and unreliable beforehand.",
+    "by": "rule"
   },
   "economists": [
     {
-      "name": "Robert Shiller",
-      "years": "born 1946",
-      "says": "Robert Shiller studies the stories people tell about why this time is different, and how those stories move prices.",
-      "link": "https://www.nobelprize.org/prizes/economic-sciences/2013/shiller/lecture/"
+      "name": "Thomas Malthus",
+      "years": "1766 to 1834",
+      "says": "Thomas Malthus argued that making more does not guarantee buyers, so whole industries can overbuild.",
+      "link": "https://en.wikipedia.org/wiki/General_glut"
     },
     {
-      "name": "Charles Kindleberger",
-      "years": "1910 to 2003",
-      "says": "Charles Kindleberger found that easy loans feed almost every mania he studied.",
-      "link": "https://www.progress.org/wiki/kindleberger-manias-panics-crashes/"
+      "name": "John Maynard Keynes",
+      "years": "1883 to 1946",
+      "says": "John Maynard Keynes likened markets to a beauty contest where you win by guessing who the other judges will pick.",
+      "link": "https://www.chicagobooth.edu/review/keyness-beauty-contest"
     },
     {
-      "name": "Joseph Schumpeter",
-      "years": "1883 to 1950",
-      "says": "Joseph Schumpeter saw failures as part of how an economy renews itself, not proof that the invention was worthless.",
-      "link": "https://www.econlib.org/library/Enc/CreativeDestruction.html"
+      "name": "Hyman Minsky",
+      "years": "1919 to 1996",
+      "says": "Hyman Minsky sorted borrowers into three: those who can repay in full, those who can only cover the interest, and those who must borrow more or sell something to cover either.",
+      "link": "https://levyweb.bard.edu/wp-content/uploads/2024/02/wp74.pdf"
     },
     {
-      "name": "Carlota Perez",
+      "name": "Eugene Fama",
       "years": "born 1939",
-      "says": "Carlota Perez notes that past rushes, railways among them, left behind things that people went on using.",
-      "link": "https://www.irishtimes.com/business/2025/08/23/brace-for-a-crash-before-the-golden-age-of-ai"
+      "says": "Eugene Fama argues that calling something a bubble is easy afterwards and unreliable beforehand.",
+      "link": "https://shleifer.scholars.harvard.edu/publications/bubbles-fama"
     }
   ],
   "terms": [
