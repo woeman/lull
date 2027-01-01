@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:45:28.989Z",
+ "updated": "2027-01-01T01:11:23.071Z",
  "days": [
   {
    "date": "2026-12-24",
@@ -39,20 +39,7 @@
   {
    "date": "2026-12-31",
    "id": "us-prices-fell",
-   "chart": "us-inflation",
-   "title": "The month America got cheaper",
-   "fact": "In July 2009, US prices were 2.1% lower than a year before, the biggest fall since at least 1960. Petrol had come down with a bump after the financial crisis.",
-   "marks": [
-    {
-     "line": "us-inflation",
-     "date": "2009-07-31",
-     "label": "Down 2.1%"
-    }
-   ],
-   "story": {
-    "id": "markets",
-    "title": "US Federal Reserve signals further interest rate rises"
-   }
+   "chart": "us-inflation"
   },
   {
    "date": "2027-01-01",
@@ -652,6 +639,20 @@
      "line": "cash-rate",
      "date": "2016-08-03",
      "label": "1.50%, 34 months"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "id": "hundreds",
+   "chart": "banknotes",
+   "title": "546 million $100 notes, so where are they?",
+   "fact": "In November 2026 there were $54.6 billion worth of $100 notes about, which is 546 million of them. You rarely see one, because many are kept as savings and not spent.",
+   "marks": [
+    {
+     "line": "hundreds",
+     "date": "2026-11-30",
+     "label": "$54.6 billion"
     }
    ]
   }

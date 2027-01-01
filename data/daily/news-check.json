@@ -1,42 +1,274 @@
 {
-  "dateISO": "2026-12-31",
-  "checkedAt": "2026-12-31T01:45:28.940Z",
+  "dateISO": "2027-01-01",
+  "checkedAt": "2027-01-01T01:11:23.020Z",
   "ok": false,
   "stories": 3,
   "gaps": [
     {
       "what": "No insurance story",
-      "why": "4 stories were looked at: 4 did not fit the topic."
+      "why": "7 stories were looked at: 7 did not fit the topic."
+    },
+    {
+      "what": "No comic",
+      "why": "no script scored at least 6 for funny, clear and kind"
     }
   ],
   "used": {
-    "paidLensCalls": 21,
-    "pictures": 8
+    "paidLensCalls": 24,
+    "pictures": 5
   },
   "leftOut": [
     {
-      "topic": "insurance",
-      "title": "Black Caps claim to have 'a lot of gas' as they chase rare series win",
+      "topic": "markets",
+      "title": "'Perfect storm' for Aussie dollar hits travellers' pockets",
+      "source": "ABC business",
+      "why": "Lull already ran it on Wednesday 30 December."
+    },
+    {
+      "topic": "markets",
+      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+      "source": "BBC World",
+      "why": "Lull already ran it on Thursday 31 December."
+    },
+    {
+      "topic": "markets",
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "source": "BBC business",
+      "why": "Lull already ran it on Tuesday 29 December."
+    },
+    {
+      "topic": "politics",
+      "title": "New rules in 2027: Here's what's changing from January 1",
+      "source": "ABC politics",
+      "why": "Lull already ran it on Wednesday 30 December."
+    },
+    {
+      "topic": "politics",
+      "title": "Iran designates Australian navy as terrorist organisation in political retaliation",
+      "source": "Guardian Australian politics",
+      "why": "Lull already ran it on Thursday 31 December."
+    },
+    {
+      "topic": "politics",
+      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+      "source": "BBC World",
+      "why": "Lull already ran it on Thursday 31 December."
+    },
+    {
+      "topic": "tech",
+      "title": "Australian writer who won multiple literary prizes in his debut year accused of wholesale use of generative AI",
+      "source": "Guardian technology",
+      "why": "Lull already ran it on Wednesday 30 December."
+    },
+    {
+      "topic": "tech",
+      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+      "source": "BBC World",
+      "why": "Lull already ran it on Thursday 31 December."
+    },
+    {
+      "topic": "markets",
+      "title": "Woolworths announces $1bn in lost sales from cyber-attacks while David Jones pauses gift cards",
+      "source": "Guardian Australia business",
+      "why": "Gemini: Redundant coverage of Woolworths cyber-attack costs."
+    },
+    {
+      "topic": "markets",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "source": "BBC World",
+      "why": "Gemini: About legislation banning cars, better suited to politics."
+    },
+    {
+      "topic": "markets",
+      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+      "source": "BBC business",
+      "why": "Gemini: Analysis of executive blunders rather than market data or company results."
+    },
+    {
+      "topic": "markets",
+      "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+      "source": "Guardian Australia business",
+      "why": "Gemini: Trade policy decision rather than market movements."
+    },
+    {
+      "topic": "markets",
+      "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+      "source": "BBC World",
+      "why": "Gemini: Redundant coverage of Woolworths financial impact."
+    },
+    {
+      "topic": "markets",
+      "title": "Why has the US banned Chinese cars?",
+      "source": "BBC World",
+      "why": "Gemini: Explainer piece about automotive trade policy."
+    },
+    {
+      "topic": "politics",
+      "title": "1996 cabinet records show NT grappling with same issues as today",
       "source": "ABC News Australia",
-      "why": "Gemini: About cricket, not insurance claims or insurers."
+      "why": "Gemini: Historical archive release from 1996, not a current decision or vote."
+    },
+    {
+      "topic": "politics",
+      "title": "The 2006 super 'surprise' that shocked the finance minister",
+      "source": "ABC politics",
+      "why": "Gemini: Historical release regarding the 2006 budget."
+    },
+    {
+      "topic": "politics",
+      "title": "Nick Minchin casts doubt on 9/11 attacks, saying there is ‘some dispute’ about Pentagon crash",
+      "source": "Guardian Australia",
+      "why": "Gemini: Conspiracy remarks by a former minister, not an official decision."
+    },
+    {
+      "topic": "politics",
+      "title": "Howard government considered forcing Queensland to introduce daylight saving, cabinet papers show",
+      "source": "Guardian Australian politics",
+      "why": "Gemini: Historical 2006 cabinet documents release."
+    },
+    {
+      "topic": "politics",
+      "title": "What these unsealed 1996 documents reveal about Queensland",
+      "source": "ABC News Australia",
+      "why": "Gemini: Historical 1996 Queensland cabinet document release."
+    },
+    {
+      "topic": "politics",
+      "title": "Howard cabinet minister Minchin questions 9/11 Pentagon terror attack",
+      "source": "ABC politics",
+      "why": "Gemini: Personal comments on 9/11, not a political decision."
+    },
+    {
+      "topic": "politics",
+      "title": "Australia pushed to lead 2006 Timor-Leste military operation, cabinet papers show",
+      "source": "Guardian Australia",
+      "why": "Gemini: Historical 2006 cabinet records release."
+    },
+    {
+      "topic": "politics",
+      "title": "Turning Point USA cuts ties with Australian offshoot, saying it has ‘zero interest’ in the country",
+      "source": "Guardian Australian politics",
+      "why": "Gemini: Dispute within a political advocacy group, not an official political decision."
+    },
+    {
+      "topic": "politics",
+      "title": "'The toughest year for Cubans' - BBC reports from Havana",
+      "source": "BBC World",
+      "why": "Gemini: General video report on conditions in Cuba."
+    },
+    {
+      "topic": "tech",
+      "title": "Google treated consent as a ‘speed bump’ in the AI race – a $1bn miscalculation",
+      "source": "Guardian technology",
+      "why": "Gemini: Retrospective feature article examining past actions, not a new event."
+    },
+    {
+      "topic": "tech",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "source": "BBC World",
+      "why": "Gemini: Automotive trade legislation rather than a tech development."
+    },
+    {
+      "topic": "tech",
+      "title": "FTSE 100 ends the year 10% up despite war and rising interest rates",
+      "source": "Guardian technology",
+      "why": "Gemini: Financial markets performance report."
+    },
+    {
+      "topic": "tech",
+      "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+      "source": "BBC World",
+      "why": "Gemini: Financial fallout of an earlier cyberattack on a supermarket."
+    },
+    {
+      "topic": "tech",
+      "title": "She spent 30 years rewilding Patagonia. Can Kris Tompkins save her legacy from a big tech invasion?",
+      "source": "Guardian technology",
+      "why": "Gemini: Environmental rewilding feature, not a new tech event."
+    },
+    {
+      "topic": "tech",
+      "title": "Blocked GPS, arrests and cancelled dives: how the Russia-Ukraine war is interfering with scientific work at sea",
+      "source": "Guardian technology",
+      "why": "Gemini: Maritime science and warfare report."
+    },
+    {
+      "topic": "tech",
+      "title": "‘Our deep soul need for intimacy gets buried by AI rubble’: Andrew Garfield on cults, daddies and doomsday",
+      "source": "Guardian technology",
+      "why": "Gemini: Actor interview about a film."
+    },
+    {
+      "topic": "tech",
+      "title": "Monkey see, monkey tee: how internet memes become merch ‘within minutes’",
+      "source": "Guardian technology",
+      "why": "Gemini: Feature story about internet meme merchandising."
+    },
+    {
+      "topic": "tech",
+      "title": "Australia’s arts sector sounds alarm on AI copyright plans after invite-only government briefing",
+      "source": "Guardian Australia",
+      "why": "Gemini: Arts sector reaction to government briefing."
+    },
+    {
+      "topic": "tech",
+      "title": "AI will bring ‘magical’ medical advances in 2027 but humans run risk of losing control, says expert",
+      "source": "Guardian technology",
+      "why": "Gemini: Future predictions and opinions, not a new event."
+    },
+    {
+      "topic": "tech",
+      "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+      "source": "BBC technology",
+      "why": "Gemini: Gadget preview listicle, not a new event."
+    },
+    {
+      "topic": "tech",
+      "title": "AI agents could be tasked with running disinformation drives, experts warn",
+      "source": "Guardian technology",
+      "why": "Gemini: Warning about hypothetical risks, not a new event."
+    },
+    {
+      "topic": "insurance",
+      "title": "Stokes shines as Strikers smash Stars to claim BBL's top spot",
+      "source": "ABC News Australia",
+      "why": "Gemini: Cricket match report."
+    },
+    {
+      "topic": "insurance",
+      "title": "Nick Minchin casts doubt on 9/11 attacks, saying there is ‘some dispute’ about Pentagon crash",
+      "source": "Guardian Australia",
+      "why": "Gemini: Conspiracy claims regarding 9/11."
+    },
+    {
+      "topic": "insurance",
+      "title": "Revelation of John Howard-Peter Costello leadership ‘deal’ sparked huge cabinet row in 2006, former minister says",
+      "source": "Guardian Australia",
+      "why": "Gemini: Historical political dispute from 2006."
     },
     {
       "topic": "insurance",
       "title": "Prosecutor casts doubt on Elizabeth Holmes's fraud appeal",
       "source": "ABC business",
-      "why": "Gemini: About a criminal fraud appeal, not insurance."
+      "why": "Gemini: Criminal fraud appeal for a blood-testing startup."
     },
     {
       "topic": "insurance",
-      "title": "Millions of workers to gain stronger unfair dismissal rights from Friday",
-      "source": "Guardian Australia business",
-      "why": "Gemini: About employment law rights, not insurance."
+      "title": "Turning Point USA cuts ties with Australian offshoot, saying it has ‘zero interest’ in the country",
+      "source": "Guardian Australian politics",
+      "why": "Gemini: About political activist groups, not insurance."
     },
     {
       "topic": "insurance",
-      "title": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
+      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
       "source": "BBC World",
-      "why": "Gemini: Not about insurers, premiums, claims, payouts or regulators."
+      "why": "Gemini: About a prisoner exchange in Ukraine, not insurance."
+    },
+    {
+      "topic": "insurance",
+      "title": "Bet365 boss gets £276m payout but profits fall",
+      "source": "BBC business",
+      "why": "Gemini: About gambling executive compensation, not insurance."
     }
   ]
 }

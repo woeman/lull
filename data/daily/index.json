@@ -106,6 +106,17 @@
         "tech",
         "politics"
       ]
+    },
+    {
+      "dateISO": "2027-01-01",
+      "title": "Donald Trump weighs fresh Iran strikes as global oil prices surge",
+      "topic": "markets",
+      "source": "Guardian Australia business",
+      "topics": [
+        "markets",
+        "politics",
+        "tech"
+      ]
     }
   ]
 }

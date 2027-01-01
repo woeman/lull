@@ -1,33 +1,85 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "stories": [
     {
       "id": "markets",
-      "tried": false,
-      "passed": true,
+      "tried": true,
+      "passed": false,
       "reasons": [
-        "already drawn"
-      ]
-    },
-    {
-      "id": "tech",
-      "tried": false,
-      "passed": true,
-      "reasons": [
-        "already drawn"
+        "lettering: OIL"
       ]
     },
     {
       "id": "politics",
-      "tried": false,
+      "tried": true,
       "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
+      "reasons": []
+    },
+    {
+      "id": "tech",
+      "tried": true,
+      "passed": true,
+      "reasons": []
     }
   ],
   "panels": [],
-  "scripts": [],
+  "scripts": [
+    {
+      "title": "Local Transport",
+      "lastLine": "Now walking is the only local transport left.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 5,
+        "total": 22
+      }
+    },
+    {
+      "title": "Part by Part",
+      "lastLine": "You are protecting yourself from your own engine.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 5,
+        "total": 22
+      }
+    },
+    {
+      "title": "Price Logic",
+      "lastLine": "Cheaper cars have never been so expensive.",
+      "localErrors": [],
+      "scores": {
+        "funny": 9,
+        "clear": 9,
+        "kind": 5,
+        "total": 23
+      }
+    },
+    {
+      "title": "Nearby Jobs",
+      "lastLine": "Nobody is working, but everyone is very nearby.",
+      "localErrors": [],
+      "scores": {
+        "funny": 9,
+        "clear": 9,
+        "kind": 5,
+        "total": 23
+      }
+    },
+    {
+      "title": "Full Circle",
+      "lastLine": "You have successfully taxed your own scrap metal.",
+      "localErrors": [],
+      "scores": {
+        "funny": 8,
+        "clear": 9,
+        "kind": 5,
+        "total": 22
+      }
+    }
+  ],
   "chosen": null,
-  "skipped": null
+  "skipped": "no script scored at least 6 for funny, clear and kind"
 }
