@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T00:45:10.046Z",
+  "updated": "2027-01-02T02:00:10.359Z",
   "items": [
     {
       "id": "oil",
@@ -480,16 +480,16 @@
     {
       "id": "btc",
       "name": "Bitcoin",
-      "value": 46615,
+      "value": 47151,
       "unit": "US dollars",
       "asOf": "2027-01-02",
       "previous": {
         "value": 49331,
         "date": "2027-01-01"
       },
-      "change": -2716,
-      "changePct": -5.51,
-      "yearAverage": 71146,
+      "change": -2180,
+      "changePct": -4.42,
+      "yearAverage": 71148,
       "yearLow": 43042,
       "yearHigh": 96899,
       "level": "below",
@@ -705,12 +705,12 @@
         },
         {
           "date": "2027-01-02",
-          "value": 46615
+          "value": 47151
         }
       ],
       "source": "Powered by CoinGecko",
       "link": "https://www.coingecko.com/en/coins/bitcoin",
-      "big": true,
+      "big": false,
       "why": ""
     },
     {

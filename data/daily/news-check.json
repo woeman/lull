@@ -1,6 +1,6 @@
 {
   "dateISO": "2027-01-02",
-  "checkedAt": "2027-01-02T01:05:48.668Z",
+  "checkedAt": "2027-01-02T02:02:42.568Z",
   "ok": false,
   "stories": 2,
   "gaps": [
@@ -15,33 +15,9 @@
   ],
   "used": {
     "paidLensCalls": 11,
-    "pictures": 6
+    "pictures": 8
   },
   "leftOut": [
-    {
-      "topic": "markets",
-      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "source": "BBC World",
-      "why": "Lull already ran it on Friday 1 January."
-    },
-    {
-      "topic": "markets",
-      "title": "'Perfect storm' for Aussie dollar hits travellers' pockets",
-      "source": "ABC business",
-      "why": "Lull already ran it on Wednesday 30 December."
-    },
-    {
-      "topic": "markets",
-      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
-      "source": "BBC business",
-      "why": "Lull already ran it on Thursday 31 December."
-    },
-    {
-      "topic": "markets",
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "source": "BBC business",
-      "why": "Lull already ran it on Friday 1 January."
-    },
     {
       "topic": "politics",
       "title": "Trump raises US auto tariffs on Canada in trade war escalation",
@@ -61,364 +37,118 @@
       "why": "Lull already ran it on Thursday 31 December."
     },
     {
-      "topic": "tech",
-      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
-      "source": "BBC business",
-      "why": "Lull already ran it on Thursday 31 December."
-    },
-    {
-      "topic": "tech",
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "source": "BBC business",
-      "why": "Lull already ran it on Friday 1 January."
-    },
-    {
-      "topic": "markets",
-      "title": "Subsidiary of veterinary group ‘unlawfully’ collected direct debits from pet owners, legal filings set out",
-      "source": "Guardian Australia business",
-      "why": "Gemini: Legal dispute over direct debits, not market prices or financial results."
-    },
-    {
-      "topic": "markets",
-      "title": "Energy bills are soaring - here are four things you can do",
-      "source": "BBC business",
-      "why": "Gemini: Consumer advice guide rather than market or economic reporting."
-    },
-    {
-      "topic": "markets",
-      "title": "It's now easier to end a subscription - here's how to do it",
-      "source": "BBC business",
-      "why": "Gemini: Consumer advice on subscription cancellations."
-    },
-    {
-      "topic": "markets",
-      "title": "Why it's getting easier to end your subscriptions",
-      "source": "BBC business",
-      "why": "Gemini: Consumer explainer video on subscription rules."
-    },
-    {
-      "topic": "markets",
-      "title": "Could you be entitled to a £100 energy payment?",
-      "source": "BBC business",
-      "why": "Gemini: Consumer eligibility guide for energy payments."
-    },
-    {
-      "topic": "markets",
-      "title": "Woolworths reveals $1 billion cost of cyber attack",
-      "source": "ABC business",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "markets",
-      "title": "Woolworths announces $1bn in lost sales from cyber-attacks while David Jones pauses gift cards",
-      "source": "Guardian Australia business",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "markets",
-      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "topic": "politics",
+      "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
       "source": "BBC World",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "markets",
-      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
-      "source": "BBC business",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "markets",
-      "title": "Iran's energy crisis is bringing its economy to a standstill",
-      "source": "ABC business",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "markets",
-      "title": "The year in Australian politics: one moment made sure inflation would drive Labor to distraction",
-      "source": "Guardian Australia business",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "politics",
-      "title": "Live: US and Israel launch fresh strikes on Iran, Trump and IDF confirm",
-      "source": "ABC News Australia",
-      "why": "Gemini: Military strikes, not a government decision, vote, law or election."
-    },
-    {
-      "topic": "politics",
-      "title": "London offers ‘message of togetherness’ as world welcomes in new year",
-      "source": "Guardian Australia",
-      "why": "Gemini: New Year celebration message, not politics."
-    },
-    {
-      "topic": "politics",
-      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
-      "source": "BBC World",
-      "why": "Gemini: Natural disaster rescue, not politics."
+      "why": "It is already one of today's stories."
     },
     {
       "topic": "politics",
       "title": "Rubio wanted to take Cuba long before Trump became president",
       "source": "ABC News Australia",
-      "why": "Gemini: Political analysis and profile, not a decision, vote or election."
+      "why": "Gemini: Not a decision, vote, law or election."
+    },
+    {
+      "topic": "politics",
+      "title": "London offers ‘message of togetherness’ as world welcomes in new year",
+      "source": "Guardian Australia",
+      "why": "Gemini: About New Year celebrations, not politics."
+    },
+    {
+      "topic": "politics",
+      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+      "source": "BBC World",
+      "why": "Gemini: About an avalanche rescue, not politics."
     },
     {
       "topic": "politics",
       "title": "Pauline Hanson has released an AI-generated story of her life. What does it say about One Nation’s pitch to voters?",
       "source": "Guardian Australia",
-      "why": "Gemini: Analysis of a campaign video, not a decision, vote or law."
+      "why": "Gemini: About an AI campaign video, not a decision, vote or law."
     },
     {
       "topic": "politics",
       "title": "Inside Havana shipyard targeted by US strikes",
       "source": "BBC World",
-      "why": "Gemini: Military strike aftermath, not politics."
+      "why": "Gemini: About military strikes, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "One Nation’s NSW leader is opposing datacentres. That could put him at odds with Gina Rinehart",
       "source": "Guardian Australia",
-      "why": "Gemini: Opposition campaign stance, not an enacted decision, vote or election."
+      "why": "Gemini: Party policy proposal, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
       "source": "BBC World",
-      "why": "Gemini: Military drone statement, not a decision, vote, law or election."
+      "why": "Gemini: Military statement on drones, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
       "source": "BBC World",
-      "why": "Gemini: Conflict casualties reporting, not a decision, vote, law or election."
+      "why": "Gemini: Conflict and military strikes, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
       "source": "BBC World",
-      "why": "Gemini: Anniversary of ski resort fire, not politics."
-    },
-    {
-      "topic": "politics",
-      "title": "Andrew Forrest-backed $400m shopping centre refurb continues to lag",
-      "source": "ABC business",
-      "why": "Gemini: Shopping centre refurbishment delay, not politics."
-    },
-    {
-      "topic": "politics",
-      "title": "The 2006 super 'surprise' that shocked the finance minister",
-      "source": "ABC politics",
-      "why": "Gemini: Historical 2006 cabinet budget decision, not current politics."
-    },
-    {
-      "topic": "politics",
-      "title": "Nick Minchin casts doubt on 9/11 attacks, saying there is ‘some dispute’ about Pentagon crash",
-      "source": "Guardian Australia",
-      "why": "Gemini: Former minister's comments on 9/11, not politics."
-    },
-    {
-      "topic": "politics",
-      "title": "The year in Australian politics: one moment made sure inflation would drive Labor to distraction",
-      "source": "Guardian Australia business",
-      "why": "Gemini: Retrospective political analysis of 2026, not a new decision."
-    },
-    {
-      "topic": "politics",
-      "title": "Revelation of John Howard-Peter Costello leadership ‘deal’ sparked huge cabinet row in 2006, former minister says",
-      "source": "Guardian Australian politics",
-      "why": "Gemini: Historical 2006 cabinet row, not current politics."
-    },
-    {
-      "topic": "politics",
-      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
-      "source": "BBC World",
-      "why": "Gemini: Prisoner exchange and ceasefire, not a decision, vote, law or election."
-    },
-    {
-      "topic": "tech",
-      "title": "Black Box: The Chatbots | The Line | Episode 5",
-      "source": "Guardian technology",
-      "why": "Gemini: Podcast episode discussion on chatbots, not a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "How to speak AI: ‘meat proxy’, ‘agentic’ and 38 more terms for surviving our new reality",
-      "source": "Guardian technology",
-      "why": "Gemini: Glossary of AI terms, not a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Inside the lobbying war over the US AI laws",
-      "source": "Guardian technology",
-      "why": "Gemini: Feature on lobbying trends, not a specific new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Secondhand electronics marketplaces boomed in 2026 as device prices soared",
-      "source": "Guardian technology",
-      "why": "Gemini: Trend analysis of secondhand electronics sales, not a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "The iPhone is turning 20: share your memories",
-      "source": "Guardian technology",
-      "why": "Gemini: Anniversary callout for memories, not a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Risks for economy and environment if datacentre rollout bungled, MP warns",
-      "source": "Guardian technology",
-      "why": "Gemini: Parliamentary warning on datacentres, not a tech event."
-    },
-    {
-      "topic": "tech",
-      "title": "Steady growth or rough landing? What City and Wall Street analysts are predicting for 2027",
-      "source": "Guardian technology",
-      "why": "Gemini: Economic predictions for 2027, not a tech event."
-    },
-    {
-      "topic": "tech",
-      "title": "Ballet without barriers: how smart fashion is evolving for dancers in wheelchairs",
-      "source": "Guardian technology",
-      "why": "Gemini: Feature story on smart fashion, not a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "End of the payphone? BT to scrap charges at all 10,000 UK phone boxes",
-      "source": "Guardian technology",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "tech",
-      "title": "Trump signs legislation to ban Chinese cars from US market",
-      "source": "BBC World",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "tech",
-      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-      "source": "BBC business",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "tech",
-      "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
-      "source": "BBC technology",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "tech",
-      "title": "FTSE 100 ends the year 10% up despite war and rising interest rates",
-      "source": "Guardian technology",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "tech",
-      "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
-      "source": "BBC World",
-      "why": "Gemini: Older story; last 24 hours story was selected."
-    },
-    {
-      "topic": "insurance",
-      "title": "Prosecutor casts doubt on Elizabeth Holmes's fraud appeal",
-      "source": "ABC business",
-      "why": "Gemini: Theranos criminal fraud appeal, not insurance."
-    },
-    {
-      "topic": "insurance",
-      "title": "Nick Minchin casts doubt on 9/11 attacks, saying there is ‘some dispute’ about Pentagon crash",
-      "source": "Guardian Australia",
-      "why": "Gemini: Historical comments regarding 9/11 attacks, not insurance."
-    },
-    {
-      "topic": "markets",
-      "title": "Energy bills rise for millions as price cap jumps by 26%",
-      "source": "BBC business",
-      "why": "It failed the fact check."
-    },
-    {
-      "topic": "tech",
-      "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
-      "source": "Guardian technology",
-      "why": "It failed the fact check."
-    },
-    {
-      "topic": "markets",
-      "title": "Can Gucci boss stay on after ‘self-damaging’ comments about customers?",
-      "source": "Guardian Australia business",
-      "why": "Gemini: Focuses on executive controversy rather than financial results."
-    },
-    {
-      "topic": "markets",
-      "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
-      "source": "BBC World",
-      "why": "Gemini: Focuses on cyber-attack costs rather than broader company results."
-    },
-    {
-      "topic": "markets",
-      "title": "Prosecutor casts doubt on Elizabeth Holmes's fraud appeal",
-      "source": "ABC business",
-      "why": "Gemini: Concerns a criminal fraud appeal, not financial markets."
-    },
-    {
-      "topic": "markets",
-      "title": "Europe needs cohesion and courage to tackle China’s economic threat and avoid further tilt to right | George Magnus",
-      "source": "Guardian Australia business",
-      "why": "Gemini: Opinion piece on European trade and economic policy."
-    },
-    {
-      "topic": "markets",
-      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
-      "source": "BBC World",
-      "why": "Gemini: Focuses on executive remarks and apology rather than company results."
-    },
-    {
-      "topic": "markets",
-      "title": "Rising costs and fears of blackouts: Inside the battle to keep Britain's lights on",
-      "source": "BBC business",
-      "why": "Gemini: Analysis of UK energy grid challenges, not markets."
-    },
-    {
-      "topic": "markets",
-      "title": "Five reasons to be cheerful about a UK economy defying the pessimists | Heather Stewart",
-      "source": "Guardian Australia business",
-      "why": "Gemini: Opinion column reviewing the UK economy."
-    },
-    {
-      "topic": "markets",
-      "title": "Why has the US banned Chinese cars?",
-      "source": "BBC World",
-      "why": "Gemini: Explainer on automotive trade policy, not market news."
-    },
-    {
-      "topic": "markets",
-      "title": "Drugs are a drain on Britain’s economy. Politicians must tackle the issue head on",
-      "source": "Guardian Australia business",
-      "why": "Gemini: Opinion column regarding drug policy and the economy."
-    },
-    {
-      "topic": "markets",
-      "title": "The end of the world? Why some experts are worried - and others aren't",
-      "source": "BBC business",
-      "why": "Gemini: Discusses end-of-the-world predictions, not economic markets."
-    },
-    {
-      "topic": "markets",
-      "title": "India's biggest corporate feuds that went public in 2026",
-      "source": "BBC business",
-      "why": "Gemini: Overview of corporate governance feuds, not financial results."
-    },
-    {
-      "topic": "markets",
-      "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
-      "source": "BBC business",
-      "why": "Gemini: Consumer advice on return policies, not market news."
+      "why": "Gemini: Anniversary of a deadly fire, not politics."
     },
     {
       "topic": "politics",
       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
       "source": "BBC World",
-      "why": "Gemini: Reports on diplomatic discussion, not a decision, vote, law or election."
+      "why": "Gemini: Diplomatic discussion, not an actual decision, vote, law or election."
+    },
+    {
+      "topic": "politics",
+      "title": "Andrew Forrest-backed $400m shopping centre refurb continues to lag",
+      "source": "ABC business",
+      "why": "Gemini: Local retail redevelopment, not a decision, vote, law or election."
+    },
+    {
+      "topic": "politics",
+      "title": "The 2006 super 'surprise' that shocked the finance minister",
+      "source": "ABC politics",
+      "why": "Gemini: Historical budget reflection, not a current decision, vote, law or election."
+    },
+    {
+      "topic": "politics",
+      "title": "Nick Minchin casts doubt on 9/11 attacks, saying there is ‘some dispute’ about Pentagon crash",
+      "source": "Guardian Australia",
+      "why": "Gemini: Comments on 9/11 attacks, not a decision, vote, law or election."
+    },
+    {
+      "topic": "politics",
+      "title": "The year in Australian politics: one moment made sure inflation would drive Labor to distraction",
+      "source": "Guardian Australia business",
+      "why": "Gemini: Yearly political retrospective, not a decision, vote, law or election."
+    },
+    {
+      "topic": "politics",
+      "title": "Revelation of John Howard-Peter Costello leadership ‘deal’ sparked huge cabinet row in 2006, former minister says",
+      "source": "Guardian Australian politics",
+      "why": "Gemini: Historical 2006 cabinet leaks, not a decision, vote, law or election."
+    },
+    {
+      "topic": "politics",
+      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+      "source": "BBC World",
+      "why": "Gemini: Criminal assault allegations, not politics."
+    },
+    {
+      "topic": "insurance",
+      "title": "Prosecutor casts doubt on Elizabeth Holmes's fraud appeal",
+      "source": "ABC business",
+      "why": "Gemini: About fraud trial appeal, not insurance or insurance claims."
+    },
+    {
+      "topic": "insurance",
+      "title": "Nick Minchin casts doubt on 9/11 attacks, saying there is ‘some dispute’ about Pentagon crash",
+      "source": "Guardian Australia",
+      "why": "Gemini: About 9/11 conspiracy comments, not insurance."
     },
     {
       "topic": "politics",
@@ -436,289 +166,199 @@
       "topic": "politics",
       "title": "Celebratory gunfire during Texas new year celebrations leaves one dead and eight hurt",
       "source": "BBC World",
-      "why": "Gemini: Shooting incident, not a decision, vote, law or election."
-    },
-    {
-      "topic": "politics",
-      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
-      "source": "BBC World",
-      "why": "Gemini: Criminal assault charges against an actor, not politics."
+      "why": "Gemini: Celebratory gunfire incident, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Rose Bowl halted for first time ever as tornado and heavy rain slam Los Angeles",
       "source": "BBC World",
-      "why": "Gemini: Sporting event postponement due to weather, not politics."
+      "why": "Gemini: Storm delays football game, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "California's Rose Parade postponed for first time ever over relentless storm",
       "source": "BBC World",
-      "why": "Gemini: Parade postponement due to severe weather, not politics."
+      "why": "Gemini: Weather postpones parade, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "'A flood of emotions' - One year on from deadly Swiss ski resort fire",
       "source": "BBC World",
-      "why": "Gemini: Anniversary commemoration of a fire disaster, not politics."
+      "why": "Gemini: Anniversary of resort fire, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "As war drags on, what are Russians' hopes and fears for 2027?",
       "source": "BBC World",
-      "why": "Gemini: Public opinion interviews about the war, not a decision."
+      "why": "Gemini: Vox pop interviews, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Howard cabinet minister Minchin questions 9/11 Pentagon terror attack",
       "source": "ABC politics",
-      "why": "Gemini: Historical speech disputing 9/11, not a decision, vote or law."
+      "why": "Gemini: Historical commentary, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Australia pushed to lead 2006 Timor-Leste military operation, cabinet papers show",
       "source": "Guardian Australia",
-      "why": "Gemini: Historical cabinet papers from 2006, not a current decision or vote."
+      "why": "Gemini: Release of 2006 cabinet papers, not a new decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Howard government considered forcing Queensland to introduce daylight saving, cabinet papers show",
       "source": "Guardian Australian politics",
-      "why": "Gemini: Historical cabinet papers from 2006, not a decision, vote or law."
+      "why": "Gemini: Historical 2006 cabinet records, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
-      "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
       "source": "BBC World",
-      "why": "Gemini: Story already ran in Lull."
+      "why": "Gemini: Prisoner exchange and ceasefire, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Prime minister urges Australians to face 2027 challenges 'united'",
       "source": "ABC politics",
-      "why": "Gemini: New Year message, not a decision, vote, law or election."
+      "why": "Gemini: New Year address, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "US strikes on Cuba are yet another test for Australia’s relations with an apparently indispensable ally | Donald Rothwell",
       "source": "Guardian Australia",
-      "why": "Gemini: Opinion column on foreign policy, not a decision or vote."
+      "why": "Gemini: Opinion piece, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Turning Point USA cuts ties with Australian offshoot, saying it has ‘zero interest’ in the country",
       "source": "Guardian Australian politics",
-      "why": "Gemini: Internal factional split in an organisation, not a decision or law."
-    },
-    {
-      "topic": "tech",
-      "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
-      "source": "Guardian technology",
-      "why": "Gemini: Story already ran in Lull."
-    },
-    {
-      "topic": "tech",
-      "title": "Indian courts have more than 50 million pending cases - can AI help?",
-      "source": "BBC technology",
-      "why": "Gemini: Feature article exploring AI use, not a specific new event."
-    },
-    {
-      "topic": "tech",
-      "title": "She spent 30 years rewilding Patagonia. Can Kris Tompkins save her legacy from a big tech invasion?",
-      "source": "Guardian technology",
-      "why": "Gemini: Feature article on conservation and AI, not a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Tech Life",
-      "source": "BBC technology",
-      "why": "Gemini: Podcast review of past tech moments, not a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Google treated consent as a ‘speed bump’ in the AI race – a $1bn miscalculation",
-      "source": "Guardian technology",
-      "why": "Gemini: Investigative retrospective analysis, not a breaking new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Blocked GPS, arrests and cancelled dives: how the Russia-Ukraine war is interfering with scientific work at sea",
-      "source": "Guardian technology",
-      "why": "Gemini: Feature on maritime research disruption, not a tech news event."
-    },
-    {
-      "topic": "tech",
-      "title": "Was 2026 the year that bitcoin ran out of hype? | Nils Pratley",
-      "source": "Guardian technology",
-      "why": "Gemini: Opinion piece on cryptocurrency trends."
-    },
-    {
-      "topic": "tech",
-      "title": "AI is everywhere. Why aren’t more businesses embracing it? | Eduardo Porter",
-      "source": "Guardian technology",
-      "why": "Gemini: Opinion piece on artificial intelligence adoption."
-    },
-    {
-      "topic": "tech",
-      "title": "From GTA to gamer brain to retro C64s: our most popular gaming articles of the year",
-      "source": "Guardian technology",
-      "why": "Gemini: Roundup of year-end gaming articles, not a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "I thought GTA VI would make me a criminal mastermind, not a birdwatcher | Harriet Mogie",
-      "source": "Guardian technology",
-      "why": "Gemini: First-person opinion review of a video game."
-    },
-    {
-      "topic": "tech",
-      "title": "The 10 most anticipated video games of 2027",
-      "source": "Guardian technology",
-      "why": "Gemini: Listicle previewing upcoming video games, not a new event."
-    },
-    {
-      "topic": "tech",
-      "title": "Massive missions and family play-alongs: 15 great games to binge on into next year",
-      "source": "Guardian technology",
-      "why": "Gemini: Curated gaming listicle, not a new tech event."
-    },
-    {
-      "topic": "tech",
-      "title": "Cash for cachet: tech bros are buying their way into fashion and film",
-      "source": "Guardian technology",
-      "why": "Gemini: Feature article on cultural trends, not a new tech event."
-    },
-    {
-      "topic": "tech",
-      "title": "Outrageously good, ludicrously cheap: De’Longhi Stilosa EC230 coffee machine review",
-      "source": "Guardian technology",
-      "why": "Gemini: Product review of an espresso machine, not tech news."
-    },
-    {
-      "topic": "tech",
-      "title": "Gigs, AI and the hellish job hunt in today’s San Francisco",
-      "source": "Guardian technology",
-      "why": "Gemini: Personal essay on job hunting, not a new event."
-    },
-    {
-      "topic": "insurance",
-      "title": "Revelation of John Howard-Peter Costello leadership ‘deal’ sparked huge cabinet row in 2006, former minister says",
-      "source": "Guardian Australian politics",
-      "why": "Gemini: Concerns political history, not insurance."
-    },
-    {
-      "topic": "insurance",
-      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
-      "source": "BBC World",
-      "why": "Gemini: Concerns military conflict and prisoner exchange, not insurance."
-    },
-    {
-      "topic": "insurance",
-      "title": "Bet365 boss gets £276m payout but profits fall",
-      "source": "BBC business",
-      "why": "Gemini: Executive remuneration payout from gambling, not insurance."
-    },
-    {
-      "topic": "insurance",
-      "title": "Turning Point USA cuts ties with Australian offshoot, saying it has ‘zero interest’ in the country",
-      "source": "Guardian Australian politics",
-      "why": "Gemini: Concerns political organisation dispute, not insurance."
+      "why": "Gemini: Organisational split, not a decision, vote, law or election."
     },
     {
       "topic": "politics",
-      "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+      "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
       "source": "BBC World",
-      "why": "It is already one of today's stories."
+      "why": "Gemini: Already ran in Lull."
     },
     {
       "topic": "politics",
       "title": "Taipei alarmed after Trump describes Taiwan as part of China",
       "source": "ABC politics",
-      "why": "Gemini: Social media remarks are not a formal decision, vote, law, or election."
+      "why": "Gemini: Social media statements, not a decision, vote, law or election."
     },
     {
-      "topic": "politics",
-      "title": "Farewell 2026 – a year in which nothing was what it seemed, and everyone was trying to deceive us | Brigid Delaney",
-      "source": "Guardian Australia",
-      "why": "Gemini: This is an opinion column reflecting on the year."
-    },
-    {
-      "topic": "politics",
-      "title": "Australia’s arts sector sounds alarm on AI copyright plans after invite-only government briefing",
+      "topic": "insurance",
+      "title": "Revelation of John Howard-Peter Costello leadership ‘deal’ sparked huge cabinet row in 2006, former minister says",
       "source": "Guardian Australian politics",
-      "why": "Gemini: Briefings on policy proposals are not a decision, vote, or enacted law."
+      "why": "Gemini: Historical political dispute, not about insurance."
     },
     {
-      "topic": "politics",
-      "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+      "topic": "insurance",
+      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
       "source": "BBC World",
-      "why": "Gemini: A lawsuit against a video game company is not politics."
+      "why": "Gemini: Prisoner exchange and ceasefire, not about insurance."
+    },
+    {
+      "topic": "insurance",
+      "title": "Bet365 boss gets £276m payout but profits fall",
+      "source": "BBC business",
+      "why": "Gemini: Executive remuneration payout, not an insurance payout."
+    },
+    {
+      "topic": "insurance",
+      "title": "Turning Point USA cuts ties with Australian offshoot, saying it has ‘zero interest’ in the country",
+      "source": "Guardian Australian politics",
+      "why": "Gemini: Political group dispute, not about insurance."
     },
     {
       "topic": "politics",
       "title": "The first half of 2027 will be make or break for Labor",
       "source": "ABC politics",
-      "why": "Gemini: Political analysis piece, not a decision, vote, law, or election."
+      "why": "Gemini: Political analysis, not a decision, vote, law or election."
+    },
+    {
+      "topic": "politics",
+      "title": "Farewell 2026 – a year in which nothing was what it seemed, and everyone was trying to deceive us | Brigid Delaney",
+      "source": "Guardian Australia",
+      "why": "Gemini: Personal opinion piece reflecting on the past year."
+    },
+    {
+      "topic": "politics",
+      "title": "Australia’s arts sector sounds alarm on AI copyright plans after invite-only government briefing",
+      "source": "Guardian Australian politics",
+      "why": "Gemini: Industry reaction to flagged proposals, not a enacted law or decision."
+    },
+    {
+      "topic": "politics",
+      "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+      "source": "BBC World",
+      "why": "Gemini: Copyright lawsuit, not a government decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "'Uncontrollable, unpredictable' fire conditions expected for Victoria, commissioner says – video",
       "source": "Guardian Australia",
-      "why": "Gemini: Covers weather and fire conditions, not politics."
+      "why": "Gemini: Fire weather forecast, not politics."
     },
     {
       "topic": "politics",
       "title": "Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’",
       "source": "Guardian Australian politics",
-      "why": "Gemini: Diplomatic statements are not a decision, vote, law, or election."
+      "why": "Gemini: Diplomatic commentary, not a policy decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Protest rallies planned across Australia and calls to end Aukus after US strikes on Cuba",
       "source": "Guardian Australian politics",
-      "why": "Gemini: Public protests are not a government decision, vote, law, or election."
+      "why": "Gemini: Public protests, not a government decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Tour bus crashes in Turkey, killing 23 and injuring 25",
       "source": "BBC World",
-      "why": "Gemini: Covers a bus crash, not politics."
+      "why": "Gemini: Bus accident report, not politics."
     },
     {
       "topic": "politics",
       "title": "Queensland union boss calls for fresh Labor team, adding to pressure on Steven Miles",
       "source": "Guardian Australian politics",
-      "why": "Gemini: A union's call for renewal is not an election or decision."
+      "why": "Gemini: Union commentary on party renewal, not a vote, decision or election."
     },
     {
       "topic": "politics",
       "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
       "source": "BBC World",
-      "why": "Gemini: Reports a journalist death in a conflict, not politics."
+      "why": "Gemini: Report on war casualty, not politics."
     },
     {
       "topic": "politics",
       "title": "Jacinda Ardern chose Sydney over Melbourne because it’s closer to New Zealand and has great beaches",
       "source": "Guardian Australian politics",
-      "why": "Gemini: Relates to personal lifestyle choices, not politics."
+      "why": "Gemini: Personal lifestyle feature about a former politician."
     },
     {
       "topic": "politics",
       "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
       "source": "BBC World",
-      "why": "Gemini: An inquiry into trafficking is not a decision, vote, or law."
+      "why": "Gemini: Inquiry allegations into trafficking, not a law, decision or vote."
     },
     {
       "topic": "politics",
       "title": "There were dark clouds over Australia’s economy this year. Will the sun finally break through in 2027?",
       "source": "Guardian Australian politics",
-      "why": "Gemini: Economic forecast article, not politics."
+      "why": "Gemini: Economic outlook, not a political decision, vote, law or election."
     },
     {
       "topic": "politics",
       "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
       "source": "BBC World",
-      "why": "Gemini: Covers cyber-attack costs for a supermarket, not politics."
+      "why": "Gemini: Corporate cyber attack costs, not politics."
+    },
+    {
+      "topic": "politics",
+      "title": "We may live in a world of hatred and greed. But we must choose community and love – actually | Zoe Daniel",
+      "source": "Guardian Australian politics",
+      "why": "Gemini: Opinion piece, not a political decision, vote, law or election."
     },
     {
       "topic": "politics",

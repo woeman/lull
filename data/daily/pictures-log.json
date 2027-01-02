@@ -3,96 +3,21 @@
   "stories": [
     {
       "id": "markets",
-      "tried": true,
+      "tried": false,
       "passed": true,
-      "reasons": []
+      "reasons": [
+        "already drawn"
+      ]
     },
     {
       "id": "tech",
       "tried": true,
-      "passed": false,
-      "reasons": [
-        "extra or missing limbs"
-      ]
-    }
-  ],
-  "panels": [
-    {
-      "script": "Loose Change Boom",
-      "panel": 1,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "script": "Loose Change Boom",
-      "panel": 2,
-      "passed": true,
-      "reasons": []
-    },
-    {
-      "script": "Loose Change Boom",
-      "panel": 3,
       "passed": true,
       "reasons": []
     }
   ],
-  "scripts": [
-    {
-      "title": "Loose Change Boom",
-      "lastLine": "It costs a fortune to produce things nobody uses.",
-      "localErrors": [],
-      "scores": {
-        "funny": 7,
-        "clear": 8,
-        "kind": 9,
-        "total": 24
-      }
-    },
-    {
-      "title": "Jar in the Cupboard",
-      "lastLine": "That makes your laundry a reserve bank.",
-      "localErrors": [],
-      "scores": {
-        "funny": 5,
-        "clear": 8,
-        "kind": 9,
-        "total": 22
-      }
-    },
-    {
-      "title": "Metal Value",
-      "lastLine": "Now we pay card fees to keep metal in boxes.",
-      "localErrors": [],
-      "scores": {
-        "funny": 5,
-        "clear": 8,
-        "kind": 9,
-        "total": 22
-      }
-    },
-    {
-      "title": "The Mint Run",
-      "lastLine": "The car seat is where profits go to hide.",
-      "localErrors": [],
-      "scores": {
-        "funny": 4,
-        "clear": 8,
-        "kind": 9,
-        "total": 21
-      }
-    },
-    {
-      "title": "Price of Shrapnel",
-      "lastLine": "We paid extra to buy our own change back.",
-      "localErrors": [],
-      "scores": {
-        "funny": 7,
-        "clear": 8,
-        "kind": 9,
-        "total": 24
-      }
-    }
-  ],
-  "chosen": "Loose Change Boom",
+  "panels": [],
+  "scripts": [],
+  "chosen": null,
   "skipped": null
 }
