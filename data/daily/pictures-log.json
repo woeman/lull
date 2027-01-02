@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "stories": [
     {
       "id": "markets",
@@ -8,37 +8,29 @@
       "reasons": []
     },
     {
-      "id": "politics",
-      "tried": false,
-      "passed": true,
-      "reasons": [
-        "already drawn"
-      ]
-    },
-    {
       "id": "tech",
-      "tried": false,
-      "passed": true,
+      "tried": true,
+      "passed": false,
       "reasons": [
-        "already drawn"
+        "extra or missing limbs"
       ]
     }
   ],
   "panels": [
     {
-      "script": "The Recipe",
+      "script": "Loose Change Boom",
       "panel": 1,
       "passed": true,
       "reasons": []
     },
     {
-      "script": "The Recipe",
+      "script": "Loose Change Boom",
       "panel": 2,
       "passed": true,
       "reasons": []
     },
     {
-      "script": "The Recipe",
+      "script": "Loose Change Boom",
       "panel": 3,
       "passed": true,
       "reasons": []
@@ -46,61 +38,61 @@
   ],
   "scripts": [
     {
-      "title": "The Recipe",
-      "lastLine": "Now someone else can write average poetry for free.",
+      "title": "Loose Change Boom",
+      "lastLine": "It costs a fortune to produce things nobody uses.",
       "localErrors": [],
       "scores": {
-        "funny": 9,
-        "clear": 9,
-        "kind": 9,
-        "total": 27
-      }
-    },
-    {
-      "title": "Holiday Hours",
-      "lastLine": "The machine was not smart enough to lock the door.",
-      "localErrors": [],
-      "scores": {
-        "funny": 9,
-        "clear": 9,
-        "kind": 9,
-        "total": 27
-      }
-    },
-    {
-      "title": "Super Intelligence",
-      "lastLine": "It only knows how to summarise emails nobody reads.",
-      "localErrors": [],
-      "scores": {
-        "funny": 8,
-        "clear": 9,
-        "kind": 9,
-        "total": 26
-      }
-    },
-    {
-      "title": "Digital Padlocks",
-      "lastLine": "A three-dollar padlock would have saved them a fortune.",
-      "localErrors": [],
-      "scores": {
-        "funny": 6,
+        "funny": 7,
         "clear": 8,
         "kind": 9,
-        "total": 23
+        "total": 24
       }
     },
     {
-      "title": "Outsmarted",
-      "lastLine": "Humans are still better at taking things without paying.",
+      "title": "Jar in the Cupboard",
+      "lastLine": "That makes your laundry a reserve bank.",
       "localErrors": [],
       "scores": {
-        "funny": 8,
-        "clear": 9,
-        "kind": 8,
-        "total": 25
+        "funny": 5,
+        "clear": 8,
+        "kind": 9,
+        "total": 22
+      }
+    },
+    {
+      "title": "Metal Value",
+      "lastLine": "Now we pay card fees to keep metal in boxes.",
+      "localErrors": [],
+      "scores": {
+        "funny": 5,
+        "clear": 8,
+        "kind": 9,
+        "total": 22
+      }
+    },
+    {
+      "title": "The Mint Run",
+      "lastLine": "The car seat is where profits go to hide.",
+      "localErrors": [],
+      "scores": {
+        "funny": 4,
+        "clear": 8,
+        "kind": 9,
+        "total": 21
+      }
+    },
+    {
+      "title": "Price of Shrapnel",
+      "lastLine": "We paid extra to buy our own change back.",
+      "localErrors": [],
+      "scores": {
+        "funny": 7,
+        "clear": 8,
+        "kind": 9,
+        "total": 24
       }
     }
   ],
-  "chosen": "The Recipe",
+  "chosen": "Loose Change Boom",
   "skipped": null
 }

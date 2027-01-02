@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:57:42.262Z",
+ "updated": "2027-01-02T01:05:48.714Z",
  "days": [
   {
    "date": "2026-12-24",
@@ -44,21 +44,7 @@
   {
    "date": "2027-01-01",
    "id": "jobless-high",
-   "chart": "unemployment",
-   "title": "One in nine couldn’t find work",
-   "fact": "Unemployment peaked at 11.2% in December 1992, the highest since monthly records began in 1978. In November 2026 it was 4.8%.",
-   "marks": [
-    {
-     "line": "unemployment",
-     "date": "1992-12-31",
-     "label": "11.2%"
-    },
-    {
-     "line": "unemployment",
-     "date": "2026-11-30",
-     "label": "4.8%"
-    }
-   ]
+   "chart": "unemployment"
   },
   {
    "date": "2027-01-02",
@@ -653,6 +639,30 @@
      "line": "hundreds",
      "date": "2026-11-30",
      "label": "$54.6 billion"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "id": "atm-1994",
+   "chart": "atm",
+   "title": "Fewer trips to the ATM than in 1994",
+   "fact": "Debit cards took cash out 27.6 million times in October 2026. In May 1994, when far fewer people lived here, it was 28.7 million. The peak was 74.9 million, in December 2008.",
+   "marks": [
+    {
+     "line": "atm",
+     "date": "1994-05-31",
+     "label": "28.7 million"
+    },
+    {
+     "line": "atm",
+     "date": "2008-12-31",
+     "label": "74.9 million"
+    },
+    {
+     "line": "atm",
+     "date": "2026-10-31",
+     "label": "27.6 million"
     }
    ]
   }

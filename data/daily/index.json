@@ -117,6 +117,16 @@
         "politics",
         "tech"
       ]
+    },
+    {
+      "dateISO": "2027-01-02",
+      "title": "Royal Australian Mint profits jump as coin demand rebounds",
+      "topic": "markets",
+      "source": "ABC business",
+      "topics": [
+        "markets",
+        "tech"
+      ]
     }
   ]
 }

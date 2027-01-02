@@ -1,0 +1,602 @@
+{
+  "dateISO": "2027-01-02",
+  "date": "Saturday 2 January",
+  "title": "Royal Australian Mint profits jump as coin demand rebounds",
+  "summary": "On 31 December, reports showed the Royal Australian Mint made a decade-high profit, returning over $60 million to the government despite rising production costs.",
+  "reason": "Assistant Treasury Minister Andrew Leigh confirmed the government will keep five-cent and ten-cent coins in circulation.",
+  "takeaway": "Assistant Treasury Minister Andrew Leigh confirmed the government will keep five-cent and ten-cent coins in circulation.",
+  "source": "ABC business",
+  "link": "https://www.abc.net.au/news/2026-12-31/mint-profit-from-making-coins-jumps-to-ten-year-high/107529296",
+  "topic": "markets",
+  "complete": false,
+  "missing": [
+    "politics",
+    "insurance"
+  ],
+  "stories": [
+    {
+      "id": "markets",
+      "topic": "markets",
+      "title": "Royal Australian Mint profits jump as coin demand rebounds",
+      "summary": "On 31 December, reports showed the Royal Australian Mint made a decade-high profit, returning over $60 million to the government despite rising production costs.",
+      "why": "Assistant Treasury Minister Andrew Leigh confirmed the government will keep five-cent and ten-cent coins in circulation.",
+      "spotlight": {
+        "lens": "macro",
+        "position": "Policy response",
+        "text": "Treasury absorbs minor production losses on five-cent pieces because massive overall seigniorage of 60.25 million dollars keeps physical cash circulation stable and profitable for the state.",
+        "fits": "Explains why overall currency profits outweigh individual coin production losses."
+      },
+      "frameworks": {
+        "spectrum": {
+          "summary": "Political viewpoints evaluate whether state-controlled coinage should operate as a public service or an efficient sovereign revenue stream.",
+          "misses": "A purely political view misses the operational vulnerability created by global metal price swings.",
+          "positions": {
+            "Far left": [
+              "Public control over money creation prevents private banking monopolies from completely dictating ordinary exchange. The Royal Australian Mint handed over $60.25 million in seigniorage, meaning the profit between face value and manufacturing cost, directly to the federal government. When the state retains physical currency production, this surplus can support the public purse rather than disappearing into commercial fees. Producing over 42 million five-cent pieces guarantees that everyday transactions remain accessible to everyone without mandatory digital tollgates owned by finance companies."
+            ],
+            "Centre-left": [
+              "Providing reliable physical money is a universal service that shields lower-income households who rely on small coins. The mint produced almost 190 million circulating coins in 2025-26, even though five-cent and ten-cent pieces now cost more to make than their actual face value. Absorbing that modest loss ensures fair access, because the broader public system benefits from easy cash change. Government subsidisation of low-denomination coinage is therefore justified to maintain an inclusive, dependable payment framework that does not force poor people into electronic channels."
+            ],
+            "Centre": [
+              "Pragmatic governance requires balancing real community demand with fiscal sustainability across the entire currency portfolio. Even while five-cent pieces lose money, the mint dispatched more than 200 million pieces and collected over $60 million in net profit. This healthy surplus occurs because higher-denomination one-dollar and two-dollar coins are made far below their stamped value. Keeping smaller coins in circulation avoids disruptive rounding issues at shop tills, provided the aggregate returns from other coins continue to cover the rising input costs of cupronickel alloys."
+            ],
+            "Centre-right": [
+              "Efficient public agencies must respect market disciplines and avoid chronic resource waste on unprofitable product lines. Raw material costs for zinc and nickel have pushed the production expense of five-cent coins well above their actual face value. Although the mint doubled its overall return to the government last financial year, continuing to stamp loss-making pieces misallocates physical capital. Policy makers should investigate alternative metal compositions, just as other nations have done, to ensure enterprise efficiency and protect taxpayers from avoidable losses."
+            ],
+            "Far right": [
+              "Sovereign nations must maintain absolute authority over their own physical currency rather than yielding to global electronic networks. Assistant Treasury Minister Andrew Leigh confirmed there are no plans to remove five-cent or ten-cent coins from circulation, safeguarding national independence in trade. Dispatching over 200 million physical coins ensures domestic transactions remain resilient against offshore technical failures or international payment platform dominance. A self-reliant commonwealth protects its autonomy by issuing hard, tangible cash that every citizen can hold and trade without foreign corporate permission."
+            ]
+          }
+        },
+        "prism": {
+          "summary": "Economic traditions disagree on whether state coinage reflects fiscal exploitation, market coordination, or an institutional baseline for stability.",
+          "misses": "Economic theory often overlooks the personal social habits that keep small physical coins in active everyday use.",
+          "positions": {
+            "Smith": [
+              "Specialisation in manufacturing allows an economy to reduce the friction of daily commerce through reliable standard units. When a specialised public mint standardises currency, commercial exchange flows faster across all trades. Although making small coins is expensive due to rising metal prices, the efficiency dividend gained by the whole market from frictionless commerce easily outweighs that factory cost."
+            ],
+            "Marx": [
+              "Money production exposes how the state extracts surplus value from circulation while managing the tools of exchange. The mint returned $60.25 million in seigniorage, which represents raw state profit extracted because a coin's legal purchasing power exceeds its production expense. While workers handle physical five-cent coins to buy basic necessities, the government captures millions by manufacturing cheap one-dollar and two-dollar pieces. This surplus extraction cushions government revenue while preserving the monetary infrastructure that enables wage labour and everyday market exploitation to proceed."
+            ],
+            "Keynes": [
+              "Fluctuations in total transaction activity drive liquidity demand and influence broad economic confidence. Mint dispatches rebounded dramatically from 47 million pieces in 2023-24 to over 200 million pieces last financial year as cash use stabilised. When public demand for circulating currency picks up, providing adequate cash prevents unnecessary transaction bottlenecks in retail spending. The state appropriately absorbs higher manufacturing costs on five-cent pieces, because ensuring adequate liquidity in consumer hands stabilises aggregate spending during periods of shifting consumer habits."
+            ],
+            "Hayek": [
+              "Distorted price signals occur when a mint creates legal tender without reflecting the shifting market prices of its raw materials. Cupronickel metal costs have surged so high that five-cent coins now cost more to stamp than their nominal face value. Under competitive markets, such an imbalance signals an urgent need to substitute materials or alter denominations. By ignoring these cost signals and refusing to change coin composition, administrative authorities freeze price discovery and preserve an artificial price structure that misinforms producers."
+            ],
+            "Friedman": [
+              "Monetary authorities must distinguish between passive coin provision and the active monetary expansion that drives persistent general inflation. The mint doubled its profit contribution to $60.25 million simply by meeting higher public demand for physical change, producing 186.8 million coins. Supplying these circulating pieces merely accommodates people's preferred mix of physical currency without altering overall bank reserves. So long as the government does not expand the aggregate money supply to finance deficits, issuing coins to meet transactional demand remains entirely sound."
+            ],
+            "North": [
+              "Formal institutions establish the underlying rules that make everyday exchange predictable, trusted and legally enforceable. Managing this institutional framework requires the mint to supply over 42 million small pieces despite raw material cost inflation. Stable transaction rules lower uncertainty across millions of retail contracts, proving that preserving institutional continuity often matters far more than short-term manufacturing profits."
+            ],
+            "Buchanan": [
+              "Public choice dynamics explain why government officials resist rationalising coin production even when individual denominations lose money. At the same time, generating an almost ten-year high seigniorage profit of $60.25 million allows high-margin gold coins to comfortably offset loss-making five-cent pieces. For public choice theorists, healthy aggregate revenue removes any urgent institutional incentive to reform unprofitable lines. Bureaucrats and elected ministers naturally preserve existing programs that grant them credit while quietly deferring difficult reforms."
+            ]
+          },
+          "focus": "Smith",
+          "takeaway": "Assistant Treasury Minister Andrew Leigh confirmed the government will keep five-cent and ten-cent coins in circulation."
+        },
+        "ethos": {
+          "summary": "Ethical frameworks evaluate whether the state owes citizens reliable physical cash or should adjust minting to conserve public funds.",
+          "misses": "Ethical considerations cannot measure the precise operational cost thresholds where producing a coin becomes completely unsustainable.",
+          "positions": {
+            "Duties": [
+              "Governments have an unwavering duty to provide dependable currency that every citizen can access freely and equally. The mint produced more than 42 million five-cent coins even though their manufacturing cost exceeded their face value. Upholding this fundamental civic obligation means the state cannot abandon small denominations simply because metal prices climbed. Serving the public requires ensuring that people who rely on cash for small transactions are never disenfranchised by administrative choices that prioritise balance sheet accounting over universal public service."
+            ],
+            "Consequences": [
+              "Good governance evaluates overall systemic welfare rather than isolated losses on individual coin denominations. While five-cent coins run at a manufacturing loss, the mint generated a massive $60.25 million net profit because one-dollar and two-dollar coins are cheap to make. This handsome overall surplus flows straight back to public revenue, funding community services while keeping retail rounding frictionless. The aggregate outcome produces extensive social utility, demonstrating that retaining small coins alongside highly lucrative larger coins benefits the entire population."
+            ],
+            "Virtues": [
+              "Prudent stewardship demands practical wisdom and proportional balance when responding to changing economic circumstances. Emily Martin noted that raw material costs fluctuate, meaning official policy should not overreact to temporary metal price spikes by hastily eliminating convenient small change. True administrative virtue lies in maintaining steady payment stability and avoiding unnecessary disruption for shopkeepers and shoppers. A disciplined decision-maker carefully monitors alloy expenses without rushing into sudden composition changes that might undermine public confidence in the national currency."
+            ]
+          },
+          "weights": {
+            "Duties": 0.35,
+            "Consequences": 0.45,
+            "Virtues": 0.2
+          }
+        },
+        "signal": {
+          "summary": "The data demonstrates how surging physical currency turnover transmitted substantial seigniorage profits into government coffers despite high input costs.",
+          "misses": "Tracking coin production metrics fails to capture how digital payment alternatives are reshaping long-term consumer transaction preferences.",
+          "positions": {
+            "Event": [
+              "Public reporting on 31 December revealed that the Royal Australian Mint generated a ten-year record profit from coin production. Last financial year, the agency dispatched over 200 million coins, rebounding dramatically from just 47 million pieces sent out two years earlier. This sharp jump confirmed that cash usage among consumers has stabilised after years of steady decline. However, the announcement also made public that producing five-cent and ten-cent coins now costs more than their stamped legal value."
+            ],
+            "Transmission": [
+              "Rising raw material costs for zinc and nickel transmitted higher production expenses directly into the mint's manufacturing balance sheet. Because silver-coloured coins are composed of cupronickel, fluctuating metal commodity prices pushed the per-unit expense above the five-cent denomination's face value. Conversely, aluminium-bronze gold coins retain manufacturing costs well below their face value. This cost divergence transmits healthy net seigniorage through government accounts, because high-margin one-dollar and two-dollar pieces heavily outweigh the losses incurred stamping lower-value change."
+            ],
+            "Exposure": [
+              "The federal budget directly absorbs this operational outcome, receiving a doubled seigniorage return of $60.25 million to fund public spending. Meanwhile, commercial retail tills and ordinary household budgets feel the exposure through the continued availability of change, having received 52.7 million 20-cent pieces and 42 million five-cent pieces. Because the government rejected cash rounding or composition changes, consumers remain completely insulated from metal cost pressures, preserving normal cash purchasing power for small everyday cash purchases."
+            ]
+          }
+        },
+        "macro": {
+          "summary": "The macro lens views the mint's record profit and coin production rebound through the balance of physical money demand, rising metal commodity costs and fiscal revenues.",
+          "misses": "This view overlooks how political fear of voter anger over price rounding prevents ministers from retiring loss-making small coins.",
+          "positions": {
+            "Demand": [
+              "Shoppers still decide how much cash circulates, regardless of digital payment trends. John Maynard Keynes argued that money demand depends on practical transaction needs rather than official decree. Dispatches jumped from 47 million pieces in 2023-24 to over 200 million last financial year because ordinary transactions require physical change. Reserve Bank survey data shows Australians have stabilised their cash use, lifting demand for 5c and 20c coins. Public consumption habits therefore directly dictate minting volume, proving that consumers determine currency circulation through their everyday checkout choices."
+            ],
+            "Supply": [
+              "Physical input costs place a hard boundary on industrial efficiency. Classical economists like David Ricardo showed that manufacturing costs, especially raw materials, determine whether producing physical goods remains viable. Surging metal prices mean minting five-cent coins and occasionally ten-cent pieces now costs more than their face value. Even though the mint produced 186.8 million circulating coins, zinc and nickel prices squeeze small coin operations. Higher input expenses compel manufacturers to reconsider production, because running lines at an outright loss on specific items undermines productive logic."
+            ],
+            "Policy response": [
+              "State authorities can ignore individual production losses because total sovereign revenue remains positive. Arthur Pigou showed that governments weigh broad public benefits against narrow ledger costs when supplying public infrastructure. While producing five-cent pieces costs more than face value, total seigniorage, meaning the net profit the state earns from coin making, reached 60.25 million dollars. Assistant Treasury Minister Andrew Leigh confirmed there are no plans to remove five-cent coins, as cash facilitates daily commerce. Authorities willingly absorb minor deficits to preserve stable exchange, showing social utility easily outweighs unit losses."
+            ]
+          }
+        },
+        "geopol": {
+          "summary": "The geopolitical lens interprets currency production as an exercise of sovereign state power navigating domestic political stability and global commodity supply pressures.",
+          "misses": "This view cannot account for individual psychological biases and daily consumer habits that stabilise physical coin demand at the checkout.",
+          "positions": {
+            "Actors": [
+              "Sovereign power over money creation sits squarely with the national Treasury and executive government. Max Weber defined sovereign authority by its monopoly over legitimate rule-making within a territory, including issuing official legal tender, which is money that must be accepted for debts. While the Royal Australian Mint makes circulating coins and chief executive Emily Martin manages factory operations, formal coin composition remains a government decision. Assistant Treasury Minister Andrew Leigh directs currency policy, ensuring adequate coin supply reaches citizens. Because currency embodies state power, ministers retain total control over design."
+            ],
+            "Interests": [
+              "Political leaders prefer maintaining public confidence and budget dividends over chasing marginal cost savings. Niccolo Machiavelli observed that rulers seek stability and avoid upsetting ordinary citizens with disruptive reforms. Handing over 60.25 million dollars in seigniorage profits, which represents money earned by issuing currency above production expenses, provides useful revenue without taxing voters directly. Phasing out five-cent pieces would spark unwanted controversies about retail price rounding. Ministers therefore keep circulating forty-two million small coins despite metal losses, as maintaining public convenience easily outweighs trimming fractional manufacturing expenses."
+            ],
+            "Constraints": [
+              "Global commodity markets and international precedents bind domestic policy choices. Realist political thinker Hans Morgenthau explained that external international conditions strictly limit what domestic policymakers can execute at home. While American authorities consider altering the composition of their five-cent nickel due to metal costs exceeding face value, Australia faces identical global market pressures on zinc and nickel. Emily Martin noted silver coins are made of cupronickel, which is a copper and nickel alloy, leaving local production exposed to fluctuating worldwide commodity prices. External market forces continuously restrict policy options."
+            ]
+          }
+        },
+        "game": {
+          "summary": "The game theory lens analyses currency circulation as a strategic coordination problem between state authorities supplying physical money and shoppers choosing whether to use it.",
+          "misses": "This perspective ignores external macroeconomic shocks such as global zinc and nickel price spikes that disrupt production costs regardless of player choices.",
+          "positions": {
+            "Both cooperate": [
+              "Mutual reliance creates stability when the state supplies cash and citizens willingly accept it. John Nash demonstrated that cooperative agreements produce optimal collective outcomes when both sides honour shared expectations. The mint dispatched over 200 million coins, while consumers stabilised their cash use and accepted coins for everyday trade. Citizens obtain exact change for small transactions without price rounding, and the government collects 60.25 million dollars in seigniorage, which is coin-making profit. When both supplier and users maintain the currency system, daily commerce functions smoothly for everyone."
+            ],
+            "A acts alone": [
+              "Government officials capture immediate savings by unilaterally cutting high-cost coin production. Thomas Schelling showed how a dominant player can reshape choices unilaterally to protect its financial baseline. With zinc and nickel pushing five-cent coin manufacturing costs past face value, the mint could alter metal mixtures or halt unprofitable production. While Assistant Treasury Minister Andrew Leigh currently refuses this, acting alone would eliminate negative unit margins on 42 million pieces. The state thus secures pure budget efficiency while leaving shoppers with payment inconveniences."
+            ],
+            "B acts alone": [
+              "Shoppers and businesses gain personal convenience by abandoning coins even as the mint continues production. Mancur Olson demonstrated how individual actors follow private convenience rather than sustaining shared public institutions. Even though the mint ramped up production to 186.8 million coins, consumers could shift entirely to cards for speed and ease. Individual retail shoppers avoid carrying heavy change, leaving the government stuck with idle capacity and expensive raw materials. Private convenience wins out over civic infrastructure, letting citizens bypass coins while public mints absorb losses."
+            ],
+            "Both defect": [
+              "Mutual withdrawal from physical currency creates severe transaction friction and dismantles state revenue. Game theorists explain that non-cooperative outcomes destroy collective welfare when both sides withdraw commitment from a common platform. If the mint stopped producing five-cent coins to avoid cost overruns and consumers completely rejected physical cash, daily trade would suffer retail rounding chaos. The state would forfeit its 60.25 million dollars in annual seigniorage profits, while vulnerable citizens face commercial card fees. Both sides lose when the shared cash system collapses."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "The behavioural lens explains coin demand and policy debates through cognitive biases, loss aversion around price rounding and social imitation.",
+          "misses": "This view misses the legal and fiscal reality that sovereign governments deliberately cross-subsidise loss-making coins using profitable high-denomination seigniorage.",
+          "positions": {
+            "Anchoring": [
+              "Numerical baselines distort how observers evaluate current financial recoveries. Amos Tversky and Daniel Kahneman established that arbitrary reference figures anchor perception, causing people to misjudge later performance. Dispatches plunged to 47 million pieces in 2023-24, creating an exceptionally depressed benchmark against which the recent rebound appears enormous. Observers fixated on that trough overlook longer-term trends, mistaking an inventory rebound for structural coin revival."
+            ],
+            "Loss aversion": [
+              "Citizens react with intense alarm when familiar coinage is threatened with abolition. Richard Thaler observed that psychological pain from parting with an existing asset far exceeds the pleasure of gaining an equivalent benefit. Assistant Treasury Minister Andrew Leigh confirmed there are no plans to remove five-cent or ten-cent coins from circulation. Preserving these coins avoids triggering the acute sense of loss that often accompanies the withdrawal of everyday currency. People fiercely defend small coins because perceived rounding losses outweigh digital convenience."
+            ],
+            "Herding": [
+              "Imitative behaviour often drives public adoption more than independent calculations of transaction costs. Charles Mackay demonstrated that crowd psychology leads groups to follow collective momentum rather than evaluating fundamentals. If shops maintain cash registers, customers continue carrying five-cent and twenty-cent pieces to match customary habits. Demand surges because neither shoppers nor businesses wish to break peer norms."
+            ],
+            "Availability": [
+              "Prominent headlines about overseas currency changes distort domestic policy debates. Daniel Kahneman showed that vivid, easily recalled anecdotes exert outsized influence on human judgements while dry statistical realities get ignored. Yet Australia generated 60.25 million dollars in overall seigniorage profits and maintains stable circulation. Fixating on sensational foreign examples makes minor local metal losses look like a crisis, ignoring domestic success."
+            ]
+          }
+        }
+      },
+      "art": {
+        "file": "data/daily/art/2027-01-02-markets.webp",
+        "alt": "An engraving-style drawing showing a large bank building with a massive wave of coins surging out of pipes, with workers and mine carts collecting them below.",
+        "width": 900,
+        "height": 507
+      },
+      "source": "ABC business",
+      "link": "https://www.abc.net.au/news/2026-12-31/mint-profit-from-making-coins-jumps-to-ten-year-high/107529296",
+      "published": "31 December 2026",
+      "lead": true,
+      "rank": 9,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "The Small Change Deficit",
+            "text": "The Royal Australian Mint pays more to produce five-cent pieces, and ten-cent coins from time to time, than the coins are worth at face value. Yet making change at a loss still yielded strong returns. Amid a spike in coin demand, the mint handed over $60.25 million in seigniorage to the federal government last financial year, more than doubling the amount paid the year before. Seigniorage is an ancient French term describing the profit the mint makes when manufacturing costs are subtracted from face value. Profit from coin making rebounded to an almost ten-year high, with seigniorage crossing the $60 million threshold for the first time since the 2016-17 financial year, prior to the COVID-19 pandemic."
+          },
+          {
+            "heading": "Rescued by Gold",
+            "text": "Production expenses vary across denominations. Silver coins are cupronickel, made predominantly of zinc and nickel, where raw material costs fluctuate and can exceed face value for five-cent and ten-cent coins, sit closer for twenty-cent pieces, and remain below for fifty-cent coins. By contrast, the gold-coloured one-dollar and two-dollar pieces consist of an aluminium-bronze alloy and cost far less to make than their face value. The mint dispatched more than 200 million circulating coins in 2025-26, up from 130 million the year before and 47 million in 2023-24. Chief executive Emily Martin noted that Reserve Bank consumer payment surveys show Australians have stabilised their cash use, despite decades of steady decline. Since 2020, the mint has experienced increased demand for five-cent and twenty-cent coins, followed by one-dollar and two-dollar coins."
+          },
+          {
+            "heading": "Staying the Course",
+            "text": "Martin noted five-cent coins remain an important part of the payment system for making change. Other nations are reviewing the metal in their money, including the United States considering changing the composition of the nickel because metal values far exceed face value. However, Martin said, \"We are not having those conversations here in Australia.\" Changing coin materials remains a government decision, and Martin noted that phasing out the five-cent coin would quickly raise conversations about price rounding. Assistant Treasury Minister Andrew Leigh stated that cash remains an important payment form for many Australians and there are no plans to remove five-cent or ten-cent coins from circulation. In total, the mint made 186.8 million circulating coins last financial year, including more than 42 million five-cent pieces, 52.7 million twenty-cent coins, and about 34.9 million one-dollar coins."
+          }
+        ],
+        "sources": [
+          {
+            "name": "ABC business",
+            "link": "https://www.abc.net.au/news/2026-12-31/mint-profit-from-making-coins-jumps-to-ten-year-high/107529296"
+          }
+        ],
+        "words": 390
+      }
+    },
+    {
+      "id": "tech",
+      "topic": "tech",
+      "title": "Snapchat owner agrees to 500 million dollar US settlement",
+      "summary": "On 30 December, Snap agreed to pay up to 500 million dollars to resolve claims by American states that Snapchat harmed young users.",
+      "why": "The settlement pushes Snap to enforce a ninety-minute daily time limit and stricter controls for teens.",
+      "spotlight": {
+        "lens": "game",
+        "position": "Both cooperate",
+        "text": "Snap agreed to daily screen limits, offering a one-hour cap if TikTok matches terms. Coordinated agreements let platforms protect young users without surrendering competitive attention to rivals.",
+        "fits": "Explicit conditional commitments demonstrate classic game-theoretic bargaining."
+      },
+      "frameworks": {
+        "spectrum": {
+          "summary": "The settlement shows how public authorities and platform owners bargain over user safety, financial penalties, and product controls. It balances corporate autonomy against the state's responsibility to protect teenagers from harm.",
+          "misses": "This framework overlooks the personal household routines and parental relationships that dictate screen usage away from state or corporate rules.",
+          "positions": {
+            "Far left": [
+              "Private ownership of online platforms concentrates immense power in corporate boardrooms over communication tools that young people rely on daily. When Snap agrees to pay 350 million dollars initially and up to 500 million dollars over eight years, it treats public well-being as a negotiable operating cost. Democratic control requires communities and workers to manage these digital assets directly, rather than leaving basic safety features, nighttime restrictions, and age verification to settlement bargains struck between corporate executives and state attorneys."
+            ],
+            "Centre-left": [
+              "Public policy must step in to protect vulnerable citizens whenever market activities push private harms onto families and youth. A coalition of 38 attorneys general demonstrated that coordinated legal intervention can compel firms to share the burden of protecting young people. By securing 49 million dollars for California alongside mandatory parental controls and screen restrictions, regulators proved that structured public oversight can hold tech firms accountable and direct financial resources back toward remedying widespread social and health costs."
+            ],
+            "Centre": [
+              "Regulatory compromise provides a workable path to reform corporate practices without waiting for lengthy courtroom battles to conclude. The agreement allows Snap to phase in safeguards like a 90-minute daily limit from February 2027 while keeping financial penalties predictable across an eight-year schedule. This negotiated outcome balances commercial viability against child welfare, using evidence from the multi-state inquiry to establish proportionate rules on cosmetic procedure filters and parental visibility that other digital competitors can realistically emulate."
+            ],
+            "Centre-right": [
+              "Preserving enterprise dynamism requires that legal settlements preserve corporate incentives to innovate and compete fairly rather than imposing rigid mandates. Snap's agreement sensibly links its 90-minute teen limit to competitor actions, dropping the cap to one hour only if rival app TikTok adopts matching terms. Conditional rules protect commercial incentives by ensuring proactive firms are not unfairly penalised in the marketplace for adopting safety features, demonstrating how market-sensitive agreements encourage compliance without destroying digital entrepreneurship."
+            ],
+            "Far right": [
+              "National legal sovereignty provides the ultimate check on global technology corporations that operate without regard for local community standards. By leveraging sovereign state jurisdiction, the 38 attorneys general forced Snap to curtail cosmetic filters and addictive design elements for domestic users aged 13 to 17. Independent states must vigorously defend their jurisdictions against multinational firms, using legal enforcement to protect domestic youth, assert territorial borders across cyberspace, and ensure foreign platform practices conform to community laws."
+            ]
+          }
+        },
+        "prism": {
+          "summary": "Economic thinkers view the Snap agreement through the separate mechanics of market competition, property ownership, pricing information, and institutional rules. These perspectives highlight the tension between commercial incentives and public supervision.",
+          "misses": "This framework does not capture the emotional distress and subjective well-being experienced by teenagers using social media platforms.",
+          "positions": {
+            "Smith": [
+              "Specialisation and open competition drive commercial innovation, but functioning markets require clear guardrails against deceitful practices. Adam Smith observed that market participants often seek narrow advantages unless disciplined by fair rules that prevent underhand harm. Snap agreeing to reduce its teen limit from 90 minutes to one hour if competitor TikTok matches the terms illustrates how competitive pressure shapes business conduct. Once rivals are bound by identical standards, genuine competition can flourish around service quality rather than exploitative design."
+            ],
+            "Marx": [
+              "Capitalist enterprise relentlessly exploits human attention to extract surplus value, converting the social interactions of young users into corporate wealth. Karl Marx argued that owners of productive capital inevitably prioritise profit over human welfare until constrained by external struggle. Snap settling claims over deliberately addictive design by paying up to 500 million dollars over eight years represents a minor concession to protect ongoing capital accumulation. The underlying productive platform remains private property dedicated to capturing user engagement for profit."
+            ],
+            "Keynes": [
+              "Market sentiment and business expenditure fluctuate dramatically when companies face unresolved legal liabilities that create deep uncertainty. John Maynard Keynes highlighted how business confidence depends on the animal spirits of investors, which falter when legal disputes remain open. By agreeing to pay an initial 350 million dollars spread over eight years, Snap settles with 38 state attorneys general and clarifies its financial commitments. In Keynesian terms, replacing open-ended disputes with structured multi-year obligations helps stabilise commercial expectations, allowing enterprise management to plan ahead with greater clarity."
+            ],
+            "Hayek": [
+              "Decentralised coordination works best when local actors possess the autonomy and knowledge to manage their immediate circumstances. Friedrich Hayek explained that central bodies cannot match the specific, time-sensitive knowledge held by individuals on the ground. Snap's agreement to strengthen its Family Center tools and grant parents greater visibility into friend lists and group chats aligns with this principle. Empowering individual households to observe and guide teen use respects local decision-making far better than any uniform mandate."
+            ],
+            "Friedman": [
+              "Predictable rules and sound expectations form the core foundation of a stable economic environment for commercial enterprise. Milton Friedman maintained that transparent guidelines reduce institutional distortions, allowing companies to pursue regular business activities within the law. The structured settlement spreads payments over eight years and sets a clear operational deadline of February 2027. Establishing these definite terms enables management to budget future obligations accurately, anchoring commercial expectations without relying on volatile and unexpected regulatory interventions."
+            ],
+            "North": [
+              "Formal constraints and legal contracts establish the institutional framework that reduces uncertainty and coordinates complex social transactions. Douglass North demonstrated that economic development hinges on robust legal institutions that enforce rules and lower transaction costs between conflicting parties. The formal agreement negotiated between Snap and 38 state attorneys general creates binding rules regarding age verification, cosmetic image filters, and teen safety. These institutional constraints establish stable precedents that govern how digital firms behave across the wider economy."
+            ],
+            "Buchanan": [
+              "Public officials and regulators respond to institutional incentives that advance their own professional influence and career visibility. James Buchanan pioneered public choice theory, which shows that civil servants pursue personal and institutional interests rather than an abstract common good. State attorneys general, such as California's official securing 49 million dollars from the deal, earn significant political credit and public attention from high-profile corporate settlements. These political payoffs naturally incentivise legal officers to target prominent technology firms for public investigations."
+            ]
+          },
+          "focus": "North",
+          "takeaway": "The settlement pushes Snap to enforce a ninety-minute daily time limit and stricter controls for teens."
+        },
+        "ethos": {
+          "summary": "The ethical perspectives weigh corporate duties of care against overall social welfare and the virtuous exercise of managerial judgment. Each approach assesses whether financial compensation and platform safeguards adequately address harms to young users.",
+          "misses": "This framework misses the mechanical financial realities of corporate balance sheets and municipal budget allocations resulting from the settlement.",
+          "positions": {
+            "Duties": [
+              "Platform operators bear an inescapable moral duty to protect vulnerable young people from exploitation and harm, regardless of the financial cost. Categorical moral duties require companies to treat people as ends in themselves, never merely as profitable instruments for ad engagement. Snap's agreement to ban cosmetic procedure filters for minors, enhance age verification, and introduce nighttime restrictions reflects this basic obligation. Meeting these vital duties cannot depend on whether competitors like TikTok follow suit or whether profits decline."
+            ],
+            "Consequences": [
+              "Ethical action must be evaluated by calculating the net balance of benefits and harms across all affected members of society. Utilitarian thought measures success by the greatest good produced for the greatest number of people. Committing up to 500 million dollars over eight years and capping daily platform use at 90 minutes for teenagers in participating states directly advances overall public welfare. The widespread social benefits of reduced platform addiction clearly outweigh the commercial costs imposed on Snap."
+            ],
+            "Virtues": [
+              "Sound governance demands that corporate leaders cultivate practical wisdom, moderation, and genuine concern for the community's moral health. Aristotle taught that virtue lies in exercising good character and avoiding destructive excess through prudent moderation. Snap's leadership demonstrated responsible stewardship by cooperating with 38 attorneys general, accepting parental visibility controls, and voluntarily seeking industry-wide teen norms. True commercial integrity requires executives to exhibit restraint and care for youth rather than pursuing engagement at the expense of developing adolescent character."
+            ]
+          },
+          "weights": {
+            "Duties": 0.35,
+            "Consequences": 0.4,
+            "Virtues": 0.25
+          }
+        },
+        "signal": {
+          "summary": "The settlement signals an immediate shift in legal liabilities that transmits through platform feature adjustments and alters corporate and state balance sheets. These steps demonstrate how regulatory enforcement reshapes digital business models.",
+          "misses": "This framework overlooks the political ideology and social debates that motivated attorneys general to launch platform investigations initially.",
+          "positions": {
+            "Event": [
+              "The public announcement confirmed that the social media firm would settle extensive allegations regarding platform addiction, mental health risks, and exploitation among young users. Reaching this public agreement concludes a multi-state investigation, with initial terms requiring 350 million dollars and mandating operational adjustments across the platform starting on 1 February 2027."
+            ],
+            "Transmission": [
+              "The settlement's effects travel through legal agreements and operational design changes that alter Snapchat's platform interface and competitor standards. Snap committed to technical alterations including daily 90-minute limits, nighttime curfews, enhanced age verification, and restrictions on cosmetic filters for users aged 13 to 17. Furthermore, the operational condition linking a stricter one-hour limit to whether rival TikTok adopts matching restrictions creates a direct competitive transmission mechanism across the wider social media industry."
+            ],
+            "Exposure": [
+              "The financial consequences of the agreement fall directly upon Snap's corporate balance sheet while bolstering the public budgets of participating states. Snap faces a committed initial outlay of 350 million dollars spread over an eight-year payment schedule, potentially rising to 500 million dollars. Concurrently, California is due to receive 49 million dollars under the deal, while teenage users aged 13 to 17 in participating states encounter new daily screen limits and enhanced parental oversight."
+            ]
+          }
+        },
+        "macro": {
+          "summary": "Seen from the heights of the whole economy, large corporate settlements and operating curbs redirect cash flows and reshape how firms deliver digital services. These shifts alter how much money circulates through states and how productively digital networks function overall.",
+          "misses": "This aggregate view misses the personal distress and daily household routines of individual teenagers whose well-being prompted the legal settlements.",
+          "positions": {
+            "Demand": [
+              "Cash transfers from corporate accounts into state budgets can shift where money gets spent across an economy. John Maynard Keynes argued that aggregate demand, which is the total spending on goods and services, drives overall economic momentum. When Snap pays an initial 350 million dollars over eight years, including 49 million dollars heading to California, funds move away from private tech balances into public treasuries. This reallocation gives state governments fresh revenue to fund public outlays, directly redirecting commercial resources into broader public spending streams."
+            ],
+            "Supply": [
+              "Mandated design barriers and operating controls inevitably diminish commercial service capacity by lifting the friction of doing business. Classical supply theorists emphasise productive capacity, which measures how readily businesses can generate output without administrative encumbrance. Requiring Snap to introduce daily screen-time limits of 90 minutes for teenage users, improve age verification, and ban cosmetic procedure image filters for minors raises ongoing technical costs. By restricting platform access and adding verification hurdles, these measures constrain service delivery and lower the volume of activity the digital sector can efficiently produce."
+            ],
+            "Policy response": [
+              "Relying on negotiated legal bargains creates sluggish macroeconomic interventions due to prolonged execution intervals. Milton Friedman highlighted policy lags, meaning the considerable delay between discovering a market concern and seeing a chosen remedy alter actual behaviour. Because this pact led by 38 attorneys general requires court approval, does not take effect until 1 February 2027, and implements safeguards over time, its economic impact arrives slowly. Rather than acting as a nimble correction, such lengthy enforcement processes reveal how legal governance trails fast-moving market dynamics by several years."
+            ]
+          }
+        },
+        "geopol": {
+          "summary": "American state legal authorities exert sovereign jurisdictional power over international digital platforms operating within their borders. This illustrates the domestic state apparatus enforcing legal boundaries against multinational technology companies without direct interstate warfare.",
+          "misses": "It ignores the microeconomic incentives and competitive rivalry driving individual social media firms to negotiate conditional settlements.",
+          "positions": {
+            "Actors": [
+              "Sovereignty within modern federal systems grants regional authorities significant power to dictate corporate operational boundaries. Realist scholar Hans Morgenthau explained that political authority fundamentally seeks to establish control over institutional decisions and domestic territory. By dictating software safeguards within participating jurisdictions, state legal officials proved that sovereign regional governments command legal supremacy over global technological networks operating within their territory."
+            ],
+            "Interests": [
+              "State prosecutors and digital enterprises pursue divergent strategic objectives during jurisdictional negotiations. Political theorist Niccolo Machiavelli argued that governing entities prioritise defending public order and sustaining institutional influence above abstract ideals. California's attorney general secured forty-nine million dollars while seeking industry-wide digital modifications, demonstrating a clear public goal to curtail alleged youth harm and curb online exploitation risks. Conversely, commercial entities navigate such jurisdictional pressure by agreeing to settlements spread over eight years, trading financial concessions to conclude state investigations."
+            ],
+            "Constraints": [
+              "Institutional limits and cross-border commercial dynamics constantly constrain the execution of state sovereign authority. Sociologist Max Weber highlighted how bureaucratic governance remains bounded by formal administrative rules and jurisdictional borders. Snap's agreement applies only to teenage users in participating American jurisdictions, demonstrating how regional legal boundaries prevent immediate, uniform enforcement across all sovereign territories."
+            ]
+          }
+        },
+        "game": {
+          "summary": "Competing digital networks and state prosecutors navigate strategic bargains using contingent commitments to prevent losing audience share. Strategic behaviour highlights how platform concessions are explicitly tied to the regulatory choices of rival industry participants.",
+          "misses": "It does not capture the broader macroeconomic impact of multi-million dollar payouts on state budgets and regional employment.",
+          "positions": {
+            "Both cooperate": [
+              "Mutual coordination between regulatory authorities and social media competitors creates a shared, stable operating standard. In game theory, John Nash established that stable equilibria emerge when competing parties coordinate their strategies so neither suffers an unhedged disadvantage. Snap agreed to set a ninety-minute screen limit, promising a reduction to one hour if rivals like TikTok match the measure. If competing platforms agree to identical youth guardrails, no single network sacrifices market share, allowing public authorities to secure child safety while firms avoid competitive penalties."
+            ],
+            "A acts alone": [
+              "A company implementing restrictions independently bears immediate competitive disadvantages if other market actors decline to follow. Mancur Olson highlighted the vulnerability of unilateral actors, showing how singular actions often impose individual costs while distributing broad public benefits. Snap accepted an initial three hundred and fifty million dollar penalty and ninety-minute restrictions without waiting for all rivals to settle. If TikTok and YouTube retain unconstrained platforms, the firm risks losing active teenage engagement to competitors who face no immediate operational limits or age checks."
+            ],
+            "B acts alone": [
+              "Rival networks benefit commercially when a competing platform alone accepts restrictive constraints and financial penalties. Under strategic game theory, non-participating players exploit competitive openings whenever an industry counterpart accepts unilateral limits on its primary product. Meta had already accepted an eighteen-billion-dollar settlement and supported Snap's pact, publicly encouraging TikTok and YouTube to follow suit. Uncommitted social media platforms might capture displaced adolescent screen attention without paying penalties, capitalising on competitors' legally binding parental oversight requirements to strengthen their own relative digital reach."
+            ],
+            "Both defect": [
+              "Unrestricted competition in the absence of enforceable legal accords prompts severe regulatory and judicial retaliation. Thomas Hobbes famously demonstrated that unregulated conflict causes systemic instability that damages all participating competitors. If social media companies had collectively refused settlement negotiations, thirty-eight attorneys general would have escalated litigation regarding youth mental health risks and deliberate platform addiction. Protracted courtroom confrontations threaten commercial operations with uncontrolled financial penalties, severe brand damage, and unpredictable statutory mandates that eliminate the strategic control firms preserved through agreed settlements."
+            ]
+          }
+        },
+        "behav": {
+          "summary": "Human choices on social platforms are guided by default screen settings, vivid concerns over teen safety, and industry conformity. This demonstrates how psychological reference points and peer influence govern online habits and commercial settlements alike.",
+          "misses": "It overlooks the formal constitutional constraints and jurisdictional mechanisms that govern American state attorneys general.",
+          "positions": {
+            "Anchoring": [
+              "Numerical reference points shape how people perceive the true magnitude of subsequent legal settlements. Daniel Kahneman and Amos Tversky showed that initial figures create an anchor that distorts all later evaluations of quantity. Observers evaluate Snap's five hundred million dollar settlement against Meta's earlier eighteen-billion-dollar landmark resolution from August. By contrast, five hundred million dollars spread over eight years appears modest, despite representing a substantial commercial sum. The initial mega-settlement anchors expectations, making subsequent corporate penalties seem comparatively minor to the casual reader."
+            ],
+            "Loss aversion": [
+              "People experience the psychological pain of forfeiting an established possession far more acutely than gaining equivalent benefits. Kahneman and Tversky demonstrated through prospect theory that humans fight harder to avoid perceived losses than to secure equal gains. From this viewpoint, scheduled safeguards such as a ninety-minute daily limit and nighttime restrictions from February 2027 represent a tangible curtailment of existing usage. Prospect theory suggests that individuals naturally evaluate regulatory interventions by what is surrendered, weighing lost options more heavily than new protective safeguards."
+            ],
+            "Herding": [
+              "Corporate competitors frequently replicate peer choices to reduce institutional uncertainty rather than charting independent commercial paths. Economist Sushil Bikhchandani demonstrated that herding occurs when organisations mimic peer behaviour because departing from the crowd brings greater reputational danger. Following industry leaders allows corporate boards to normalise operational compromises, relying on collective movement to legitimise defensive regulatory choices across social media."
+            ],
+            "Availability": [
+              "Vivid, emotionally charged narratives disproportionately influence public judgement and regulatory urgency far beyond everyday baseline facts. Amos Tversky and Daniel Kahneman identified the availability heuristic as the cognitive tendency to judge likelihood by how easily vivid instances come to mind. These salient allegations underpinned growing legal pressure across the industry, resulting in agreed terms that ban cosmetic filters for minors and introduce stronger parental controls."
+            ]
+          }
+        }
+      },
+      "art": {
+        "file": "data/daily/art/tech-05-cloud-scale.webp",
+        "alt": "A balance scale weighs a cloud on one side against metal weights on the other.",
+        "width": 900,
+        "height": 507
+      },
+      "source": "BBC World",
+      "link": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
+      "published": "31 December 2026",
+      "lead": false,
+      "rank": 9,
+      "long": {
+        "paragraphs": [
+          {
+            "heading": "",
+            "text": "Snap Inc., the parent company of Snapchat, has agreed to pay up to 500 million dollars to settle allegations that its platform was deliberately designed to be addictive to young people. The agreement follows an investigation involving thirty-eight US attorneys general into the service's impact on children, including mental health risks and online exploitation. Under the terms, cosmetic procedure image filters will be banned for users under eighteen. Snap will also introduce daily screen-time limits, nighttime restrictions, improved age verification, and safeguards against inappropriate images for users aged thirteen to seventeen in participating US states. Parents will gain greater visibility into their children's friend lists and group chats."
+          },
+          {
+            "heading": "",
+            "text": "The settlement sets a daily time limit of ninety minutes for teenagers, which Snap has agreed to reduce to one hour if competitors such as TikTok adopt similar terms. Meta had earlier agreed in August to cap adolescent use on Instagram and Facebook at two hours per day, also offering to lower its limit to one hour if rival platforms matched the restriction. In September, Snap chief executive Evan Spiegel told the BBC he was willing to implement teen time limits, pointing out that Snap already offers monitoring tools through its Family Center feature."
+          },
+          {
+            "heading": "",
+            "text": "Snap expects an initial payout of 350 million dollars, with the sum potentially rising to 500 million dollars if more states join the agreement, spread over eight years. California alone is set to receive 49 million dollars. Snap's general counsel, Zachary Briers, stated that the company will continue working with additional states in the new year, including incoming attorneys general, aiming to extend the measures nationwide. Even so, the changes will not take effect until 1 February 2027, subject to court approval, with the safeguards introduced over time rather than immediately."
+          },
+          {
+            "heading": "",
+            "text": "The deal arrives amid mounting legal pressure on social media companies, including Meta, TikTok, and Google, regarding claims that their platforms harm the mental health of children. Meta's own landmark settlement with US states and territories reached up to 18 billion dollars. California Attorney General Rob Bonta described the Snap pact as \"a further step\" towards industry-wide change. On Wednesday, Meta noted it was encouraged by the agreement, adding that it hopes TikTok and YouTube follow suit, as those are the two platforms where teenagers spend most of their time."
+          }
+        ],
+        "sources": [
+          {
+            "name": "BBC World",
+            "link": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss"
+          }
+        ],
+        "words": 383
+      }
+    }
+  ],
+  "frameworks": {
+    "spectrum": {
+      "summary": "Political viewpoints evaluate whether state-controlled coinage should operate as a public service or an efficient sovereign revenue stream.",
+      "misses": "A purely political view misses the operational vulnerability created by global metal price swings.",
+      "positions": {
+        "Far left": [
+          "Public control over money creation prevents private banking monopolies from completely dictating ordinary exchange. The Royal Australian Mint handed over $60.25 million in seigniorage, meaning the profit between face value and manufacturing cost, directly to the federal government. When the state retains physical currency production, this surplus can support the public purse rather than disappearing into commercial fees. Producing over 42 million five-cent pieces guarantees that everyday transactions remain accessible to everyone without mandatory digital tollgates owned by finance companies."
+        ],
+        "Centre-left": [
+          "Providing reliable physical money is a universal service that shields lower-income households who rely on small coins. The mint produced almost 190 million circulating coins in 2025-26, even though five-cent and ten-cent pieces now cost more to make than their actual face value. Absorbing that modest loss ensures fair access, because the broader public system benefits from easy cash change. Government subsidisation of low-denomination coinage is therefore justified to maintain an inclusive, dependable payment framework that does not force poor people into electronic channels."
+        ],
+        "Centre": [
+          "Pragmatic governance requires balancing real community demand with fiscal sustainability across the entire currency portfolio. Even while five-cent pieces lose money, the mint dispatched more than 200 million pieces and collected over $60 million in net profit. This healthy surplus occurs because higher-denomination one-dollar and two-dollar coins are made far below their stamped value. Keeping smaller coins in circulation avoids disruptive rounding issues at shop tills, provided the aggregate returns from other coins continue to cover the rising input costs of cupronickel alloys."
+        ],
+        "Centre-right": [
+          "Efficient public agencies must respect market disciplines and avoid chronic resource waste on unprofitable product lines. Raw material costs for zinc and nickel have pushed the production expense of five-cent coins well above their actual face value. Although the mint doubled its overall return to the government last financial year, continuing to stamp loss-making pieces misallocates physical capital. Policy makers should investigate alternative metal compositions, just as other nations have done, to ensure enterprise efficiency and protect taxpayers from avoidable losses."
+        ],
+        "Far right": [
+          "Sovereign nations must maintain absolute authority over their own physical currency rather than yielding to global electronic networks. Assistant Treasury Minister Andrew Leigh confirmed there are no plans to remove five-cent or ten-cent coins from circulation, safeguarding national independence in trade. Dispatching over 200 million physical coins ensures domestic transactions remain resilient against offshore technical failures or international payment platform dominance. A self-reliant commonwealth protects its autonomy by issuing hard, tangible cash that every citizen can hold and trade without foreign corporate permission."
+        ]
+      }
+    },
+    "prism": {
+      "summary": "Economic traditions disagree on whether state coinage reflects fiscal exploitation, market coordination, or an institutional baseline for stability.",
+      "misses": "Economic theory often overlooks the personal social habits that keep small physical coins in active everyday use.",
+      "positions": {
+        "Smith": [
+          "Specialisation in manufacturing allows an economy to reduce the friction of daily commerce through reliable standard units. When a specialised public mint standardises currency, commercial exchange flows faster across all trades. Although making small coins is expensive due to rising metal prices, the efficiency dividend gained by the whole market from frictionless commerce easily outweighs that factory cost."
+        ],
+        "Marx": [
+          "Money production exposes how the state extracts surplus value from circulation while managing the tools of exchange. The mint returned $60.25 million in seigniorage, which represents raw state profit extracted because a coin's legal purchasing power exceeds its production expense. While workers handle physical five-cent coins to buy basic necessities, the government captures millions by manufacturing cheap one-dollar and two-dollar pieces. This surplus extraction cushions government revenue while preserving the monetary infrastructure that enables wage labour and everyday market exploitation to proceed."
+        ],
+        "Keynes": [
+          "Fluctuations in total transaction activity drive liquidity demand and influence broad economic confidence. Mint dispatches rebounded dramatically from 47 million pieces in 2023-24 to over 200 million pieces last financial year as cash use stabilised. When public demand for circulating currency picks up, providing adequate cash prevents unnecessary transaction bottlenecks in retail spending. The state appropriately absorbs higher manufacturing costs on five-cent pieces, because ensuring adequate liquidity in consumer hands stabilises aggregate spending during periods of shifting consumer habits."
+        ],
+        "Hayek": [
+          "Distorted price signals occur when a mint creates legal tender without reflecting the shifting market prices of its raw materials. Cupronickel metal costs have surged so high that five-cent coins now cost more to stamp than their nominal face value. Under competitive markets, such an imbalance signals an urgent need to substitute materials or alter denominations. By ignoring these cost signals and refusing to change coin composition, administrative authorities freeze price discovery and preserve an artificial price structure that misinforms producers."
+        ],
+        "Friedman": [
+          "Monetary authorities must distinguish between passive coin provision and the active monetary expansion that drives persistent general inflation. The mint doubled its profit contribution to $60.25 million simply by meeting higher public demand for physical change, producing 186.8 million coins. Supplying these circulating pieces merely accommodates people's preferred mix of physical currency without altering overall bank reserves. So long as the government does not expand the aggregate money supply to finance deficits, issuing coins to meet transactional demand remains entirely sound."
+        ],
+        "North": [
+          "Formal institutions establish the underlying rules that make everyday exchange predictable, trusted and legally enforceable. Managing this institutional framework requires the mint to supply over 42 million small pieces despite raw material cost inflation. Stable transaction rules lower uncertainty across millions of retail contracts, proving that preserving institutional continuity often matters far more than short-term manufacturing profits."
+        ],
+        "Buchanan": [
+          "Public choice dynamics explain why government officials resist rationalising coin production even when individual denominations lose money. At the same time, generating an almost ten-year high seigniorage profit of $60.25 million allows high-margin gold coins to comfortably offset loss-making five-cent pieces. For public choice theorists, healthy aggregate revenue removes any urgent institutional incentive to reform unprofitable lines. Bureaucrats and elected ministers naturally preserve existing programs that grant them credit while quietly deferring difficult reforms."
+        ]
+      },
+      "focus": "Smith",
+      "takeaway": "Assistant Treasury Minister Andrew Leigh confirmed the government will keep five-cent and ten-cent coins in circulation."
+    },
+    "ethos": {
+      "summary": "Ethical frameworks evaluate whether the state owes citizens reliable physical cash or should adjust minting to conserve public funds.",
+      "misses": "Ethical considerations cannot measure the precise operational cost thresholds where producing a coin becomes completely unsustainable.",
+      "positions": {
+        "Duties": [
+          "Governments have an unwavering duty to provide dependable currency that every citizen can access freely and equally. The mint produced more than 42 million five-cent coins even though their manufacturing cost exceeded their face value. Upholding this fundamental civic obligation means the state cannot abandon small denominations simply because metal prices climbed. Serving the public requires ensuring that people who rely on cash for small transactions are never disenfranchised by administrative choices that prioritise balance sheet accounting over universal public service."
+        ],
+        "Consequences": [
+          "Good governance evaluates overall systemic welfare rather than isolated losses on individual coin denominations. While five-cent coins run at a manufacturing loss, the mint generated a massive $60.25 million net profit because one-dollar and two-dollar coins are cheap to make. This handsome overall surplus flows straight back to public revenue, funding community services while keeping retail rounding frictionless. The aggregate outcome produces extensive social utility, demonstrating that retaining small coins alongside highly lucrative larger coins benefits the entire population."
+        ],
+        "Virtues": [
+          "Prudent stewardship demands practical wisdom and proportional balance when responding to changing economic circumstances. Emily Martin noted that raw material costs fluctuate, meaning official policy should not overreact to temporary metal price spikes by hastily eliminating convenient small change. True administrative virtue lies in maintaining steady payment stability and avoiding unnecessary disruption for shopkeepers and shoppers. A disciplined decision-maker carefully monitors alloy expenses without rushing into sudden composition changes that might undermine public confidence in the national currency."
+        ]
+      },
+      "weights": {
+        "Duties": 0.35,
+        "Consequences": 0.45,
+        "Virtues": 0.2
+      }
+    },
+    "signal": {
+      "summary": "The data demonstrates how surging physical currency turnover transmitted substantial seigniorage profits into government coffers despite high input costs.",
+      "misses": "Tracking coin production metrics fails to capture how digital payment alternatives are reshaping long-term consumer transaction preferences.",
+      "positions": {
+        "Event": [
+          "Public reporting on 31 December revealed that the Royal Australian Mint generated a ten-year record profit from coin production. Last financial year, the agency dispatched over 200 million coins, rebounding dramatically from just 47 million pieces sent out two years earlier. This sharp jump confirmed that cash usage among consumers has stabilised after years of steady decline. However, the announcement also made public that producing five-cent and ten-cent coins now costs more than their stamped legal value."
+        ],
+        "Transmission": [
+          "Rising raw material costs for zinc and nickel transmitted higher production expenses directly into the mint's manufacturing balance sheet. Because silver-coloured coins are composed of cupronickel, fluctuating metal commodity prices pushed the per-unit expense above the five-cent denomination's face value. Conversely, aluminium-bronze gold coins retain manufacturing costs well below their face value. This cost divergence transmits healthy net seigniorage through government accounts, because high-margin one-dollar and two-dollar pieces heavily outweigh the losses incurred stamping lower-value change."
+        ],
+        "Exposure": [
+          "The federal budget directly absorbs this operational outcome, receiving a doubled seigniorage return of $60.25 million to fund public spending. Meanwhile, commercial retail tills and ordinary household budgets feel the exposure through the continued availability of change, having received 52.7 million 20-cent pieces and 42 million five-cent pieces. Because the government rejected cash rounding or composition changes, consumers remain completely insulated from metal cost pressures, preserving normal cash purchasing power for small everyday cash purchases."
+        ]
+      }
+    },
+    "macro": {
+      "summary": "The macro lens views the mint's record profit and coin production rebound through the balance of physical money demand, rising metal commodity costs and fiscal revenues.",
+      "misses": "This view overlooks how political fear of voter anger over price rounding prevents ministers from retiring loss-making small coins.",
+      "positions": {
+        "Demand": [
+          "Shoppers still decide how much cash circulates, regardless of digital payment trends. John Maynard Keynes argued that money demand depends on practical transaction needs rather than official decree. Dispatches jumped from 47 million pieces in 2023-24 to over 200 million last financial year because ordinary transactions require physical change. Reserve Bank survey data shows Australians have stabilised their cash use, lifting demand for 5c and 20c coins. Public consumption habits therefore directly dictate minting volume, proving that consumers determine currency circulation through their everyday checkout choices."
+        ],
+        "Supply": [
+          "Physical input costs place a hard boundary on industrial efficiency. Classical economists like David Ricardo showed that manufacturing costs, especially raw materials, determine whether producing physical goods remains viable. Surging metal prices mean minting five-cent coins and occasionally ten-cent pieces now costs more than their face value. Even though the mint produced 186.8 million circulating coins, zinc and nickel prices squeeze small coin operations. Higher input expenses compel manufacturers to reconsider production, because running lines at an outright loss on specific items undermines productive logic."
+        ],
+        "Policy response": [
+          "State authorities can ignore individual production losses because total sovereign revenue remains positive. Arthur Pigou showed that governments weigh broad public benefits against narrow ledger costs when supplying public infrastructure. While producing five-cent pieces costs more than face value, total seigniorage, meaning the net profit the state earns from coin making, reached 60.25 million dollars. Assistant Treasury Minister Andrew Leigh confirmed there are no plans to remove five-cent coins, as cash facilitates daily commerce. Authorities willingly absorb minor deficits to preserve stable exchange, showing social utility easily outweighs unit losses."
+        ]
+      }
+    },
+    "geopol": {
+      "summary": "The geopolitical lens interprets currency production as an exercise of sovereign state power navigating domestic political stability and global commodity supply pressures.",
+      "misses": "This view cannot account for individual psychological biases and daily consumer habits that stabilise physical coin demand at the checkout.",
+      "positions": {
+        "Actors": [
+          "Sovereign power over money creation sits squarely with the national Treasury and executive government. Max Weber defined sovereign authority by its monopoly over legitimate rule-making within a territory, including issuing official legal tender, which is money that must be accepted for debts. While the Royal Australian Mint makes circulating coins and chief executive Emily Martin manages factory operations, formal coin composition remains a government decision. Assistant Treasury Minister Andrew Leigh directs currency policy, ensuring adequate coin supply reaches citizens. Because currency embodies state power, ministers retain total control over design."
+        ],
+        "Interests": [
+          "Political leaders prefer maintaining public confidence and budget dividends over chasing marginal cost savings. Niccolo Machiavelli observed that rulers seek stability and avoid upsetting ordinary citizens with disruptive reforms. Handing over 60.25 million dollars in seigniorage profits, which represents money earned by issuing currency above production expenses, provides useful revenue without taxing voters directly. Phasing out five-cent pieces would spark unwanted controversies about retail price rounding. Ministers therefore keep circulating forty-two million small coins despite metal losses, as maintaining public convenience easily outweighs trimming fractional manufacturing expenses."
+        ],
+        "Constraints": [
+          "Global commodity markets and international precedents bind domestic policy choices. Realist political thinker Hans Morgenthau explained that external international conditions strictly limit what domestic policymakers can execute at home. While American authorities consider altering the composition of their five-cent nickel due to metal costs exceeding face value, Australia faces identical global market pressures on zinc and nickel. Emily Martin noted silver coins are made of cupronickel, which is a copper and nickel alloy, leaving local production exposed to fluctuating worldwide commodity prices. External market forces continuously restrict policy options."
+        ]
+      }
+    },
+    "game": {
+      "summary": "The game theory lens analyses currency circulation as a strategic coordination problem between state authorities supplying physical money and shoppers choosing whether to use it.",
+      "misses": "This perspective ignores external macroeconomic shocks such as global zinc and nickel price spikes that disrupt production costs regardless of player choices.",
+      "positions": {
+        "Both cooperate": [
+          "Mutual reliance creates stability when the state supplies cash and citizens willingly accept it. John Nash demonstrated that cooperative agreements produce optimal collective outcomes when both sides honour shared expectations. The mint dispatched over 200 million coins, while consumers stabilised their cash use and accepted coins for everyday trade. Citizens obtain exact change for small transactions without price rounding, and the government collects 60.25 million dollars in seigniorage, which is coin-making profit. When both supplier and users maintain the currency system, daily commerce functions smoothly for everyone."
+        ],
+        "A acts alone": [
+          "Government officials capture immediate savings by unilaterally cutting high-cost coin production. Thomas Schelling showed how a dominant player can reshape choices unilaterally to protect its financial baseline. With zinc and nickel pushing five-cent coin manufacturing costs past face value, the mint could alter metal mixtures or halt unprofitable production. While Assistant Treasury Minister Andrew Leigh currently refuses this, acting alone would eliminate negative unit margins on 42 million pieces. The state thus secures pure budget efficiency while leaving shoppers with payment inconveniences."
+        ],
+        "B acts alone": [
+          "Shoppers and businesses gain personal convenience by abandoning coins even as the mint continues production. Mancur Olson demonstrated how individual actors follow private convenience rather than sustaining shared public institutions. Even though the mint ramped up production to 186.8 million coins, consumers could shift entirely to cards for speed and ease. Individual retail shoppers avoid carrying heavy change, leaving the government stuck with idle capacity and expensive raw materials. Private convenience wins out over civic infrastructure, letting citizens bypass coins while public mints absorb losses."
+        ],
+        "Both defect": [
+          "Mutual withdrawal from physical currency creates severe transaction friction and dismantles state revenue. Game theorists explain that non-cooperative outcomes destroy collective welfare when both sides withdraw commitment from a common platform. If the mint stopped producing five-cent coins to avoid cost overruns and consumers completely rejected physical cash, daily trade would suffer retail rounding chaos. The state would forfeit its 60.25 million dollars in annual seigniorage profits, while vulnerable citizens face commercial card fees. Both sides lose when the shared cash system collapses."
+        ]
+      }
+    },
+    "behav": {
+      "summary": "The behavioural lens explains coin demand and policy debates through cognitive biases, loss aversion around price rounding and social imitation.",
+      "misses": "This view misses the legal and fiscal reality that sovereign governments deliberately cross-subsidise loss-making coins using profitable high-denomination seigniorage.",
+      "positions": {
+        "Anchoring": [
+          "Numerical baselines distort how observers evaluate current financial recoveries. Amos Tversky and Daniel Kahneman established that arbitrary reference figures anchor perception, causing people to misjudge later performance. Dispatches plunged to 47 million pieces in 2023-24, creating an exceptionally depressed benchmark against which the recent rebound appears enormous. Observers fixated on that trough overlook longer-term trends, mistaking an inventory rebound for structural coin revival."
+        ],
+        "Loss aversion": [
+          "Citizens react with intense alarm when familiar coinage is threatened with abolition. Richard Thaler observed that psychological pain from parting with an existing asset far exceeds the pleasure of gaining an equivalent benefit. Assistant Treasury Minister Andrew Leigh confirmed there are no plans to remove five-cent or ten-cent coins from circulation. Preserving these coins avoids triggering the acute sense of loss that often accompanies the withdrawal of everyday currency. People fiercely defend small coins because perceived rounding losses outweigh digital convenience."
+        ],
+        "Herding": [
+          "Imitative behaviour often drives public adoption more than independent calculations of transaction costs. Charles Mackay demonstrated that crowd psychology leads groups to follow collective momentum rather than evaluating fundamentals. If shops maintain cash registers, customers continue carrying five-cent and twenty-cent pieces to match customary habits. Demand surges because neither shoppers nor businesses wish to break peer norms."
+        ],
+        "Availability": [
+          "Prominent headlines about overseas currency changes distort domestic policy debates. Daniel Kahneman showed that vivid, easily recalled anecdotes exert outsized influence on human judgements while dry statistical realities get ignored. Yet Australia generated 60.25 million dollars in overall seigniorage profits and maintains stable circulation. Fixating on sensational foreign examples makes minor local metal losses look like a crisis, ignoring domestic success."
+        ]
+      }
+    }
+  },
+  "comic": {
+    "title": "Loose Change Boom",
+    "story": "markets",
+    "panels": [
+      {
+        "file": "data/daily/art/2027-01-02-comic-1.webp",
+        "alt": "An older man, a younger woman holding a folder, and a greyhound look at a small coin the man is holding near a park bench.",
+        "who": "The Gaffer",
+        "says": "The government made sixty million dollars just by making small coins again.",
+        "scene": "The Gaffer, the young woman in the mustard jumper, and the greyhound are standing by a park bench. The Gaffer inspects a tiny silver coin between his fingers with wide eyes. Medium shot."
+      },
+      {
+        "file": "data/daily/art/2027-01-02-comic-2.webp",
+        "alt": "An elderly man, a young woman, and a greyhound dog look down at a small coin bouncing in front of them in a park.",
+        "who": "The young woman in the mustard jumper",
+        "says": "And people swore nobody would ever use pocket change again.",
+        "scene": "In the park, the young woman leans over the bench with her hands in her jumper pockets, frowning curiously at the coin. Medium shot."
+      },
+      {
+        "file": "data/daily/art/2027-01-02-comic-3.webp",
+        "alt": "A woman leans down to show a small blue object to a sitting white dog, while an older man looks on with a surprised expression in a park.",
+        "who": "The greyhound",
+        "says": "It costs a fortune to produce things nobody uses.",
+        "scene": "Beside the park bench, the greyhound sits tall on the grass, staring forward with a deadpan face. Close-up shot."
+      }
+    ]
+  }
+}
